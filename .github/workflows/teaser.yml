@@ -1,0 +1,114 @@
+name: Teaser Video
+
+# Renders the short, high-motion "hook" teaser (see scripts/lesson-video/teaser.js)
+# entirely on a GitHub runner, then publishes the MP4 to a Release so it can be
+# watched and embedded. Nothing runs on the maintainer's machine.
+
+on:
+  workflow_dispatch:
+    inputs:
+      out:
+        description: 'Output folder name under out/'
+        required: false
+        default: 'teaser-ashoka'
+      fps:
+        description: 'Frames per second'
+        required: false
+        default: '24'
+      voice:
+        description: 'Piper voice'
+        required: false
+        default: 'en_US-lessac-medium'
+      tag:
+        description: 'Release tag to publish under'
+        required: false
+        default: 'teaser-ashoka'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: teaser-video
+  cancel-in-progress: false
+
+jobs:
+  teaser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      PIPER_VOICE: ${{ inputs.voice || 'en_US-lessac-medium' }}
+      PIPER_DATA_DIR: .cache/piper
+      PYTHON: python3
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            /*
+            !/data/questions/
+          sparse-checkout-cone-mode: false
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install ffmpeg, Python and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-liberation python3 python3-pip
+
+      - name: Install Node dependencies
+        run: npm ci
+
+      - name: Install Chromium for frame capture
+        run: npx playwright install --with-deps chromium
+
+      - name: Install Piper
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install piper-tts==1.8.0
+
+      - name: Cache the Piper voice
+        uses: actions/cache@v4
+        with:
+          path: .cache/piper
+          key: teaser-piper-${{ inputs.voice || 'en_US-lessac-medium' }}
+
+      - name: Render the teaser
+        run: |
+          set -euo pipefail
+          node scripts/lesson-video/teaser.js \
+            --tts piper \
+            --voice "$PIPER_VOICE" \
+            --fps "${{ inputs.fps || '24' }}" \
+            --out "out/${{ inputs.out || 'teaser-ashoka' }}"
+          ls -la "out/${{ inputs.out || 'teaser-ashoka' }}"/*.mp4
+
+      - name: Upload teaser artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.out || 'teaser-ashoka' }}
+          if-no-files-found: error
+          retention-days: 14
+          path: out/${{ inputs.out || 'teaser-ashoka' }}/teaser.mp4
+
+      - name: Publish to Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          MP4="out/${{ inputs.out || 'teaser-ashoka' }}/teaser.mp4"
+          test -f "$MP4"
+          TAG="${{ inputs.tag || 'teaser-ashoka' }}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$MP4" --clobber
+          else
+            gh release create "$TAG" "$MP4" \
+              --title "Teaser — Ashoka" \
+              --notes "90-second motion teaser: kinetic type, animated counters, edict quote, quick check. Rendered on GitHub Actions." \
+              --prerelease
+          fi
+          echo "::notice::Teaser: https://github.com/${{ github.repository }}/releases/download/$TAG/teaser.mp4"
