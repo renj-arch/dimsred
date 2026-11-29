@@ -54,6 +54,49 @@ function lessonCartoon(lessonRel, keyword) {
   });
 }
 
+function stripSvg(svg) {
+  if (!svg) return '';
+  const vb = (svg.match(/viewBox="([^"]+)"/) || [])[1] || '0 0 560 320';
+  return svg.replace(/<svg\b([^>]*?)\/?>/i, (m, a) => {
+    const clean = a.replace(/\s(width|height|class|viewBox|preserveAspectRatio)="[^"]*"/gi, '');
+    return '<svg class="draw" viewBox="' + vb + '" preserveAspectRatio="xMidYMid meet" ' + clean + '>';
+  });
+}
+
+// Build a cinematic film for ONE chapter of a lesson: every bullet, table and
+// cartoon in that chapter becomes a scene, so it is a real lesson, not a hook.
+function buildLessonScenes(rel, chapterFilter) {
+  const { parseLesson } = require('../lib/lesson-doc');
+  const { planLesson } = require('./plan');
+  const { status } = require('./audit-gate');
+  const html = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+  const doc = parseLesson(html, { rel });
+  const gate = status(rel, doc);
+  if (!gate.eligible && !process.argv.includes('--allow-unaudited')) {
+    throw new Error('refusing to film an unaudited lesson: ' + gate.reasons.join('; '));
+  }
+  const plan = planLesson(doc, {});
+  const groups = [];
+  let cur = null;
+  for (const s of plan.slides) {
+    if (s.kind === 'section' && s.level === 2) { cur = { heading: s.heading, slides: [] }; groups.push(cur); }
+    if (!cur) { cur = { heading: 'Introduction', slides: [] }; groups.push(cur); }
+    cur.slides.push(s);
+  }
+  const want = String(chapterFilter || '').toLowerCase();
+  const g = groups.find((x) => want && x.heading.toLowerCase().includes(want)) || groups[1] || groups[0];
+  const scenes = [{ kind: 'split', kicker: 'Chapter', headline: g.heading, grad: true, lines: [], narration: g.heading + '.', min: 4.5 }];
+  for (const s of g.slides) {
+    if (s.kind === 'section' || s.kind === 'title' || s.kind === 'takeaways') continue;
+    scenes.push({
+      kind: 'content', chapter: g.heading, heading: s.heading,
+      bullets: s.bullets || [], table: s.table || null, svg: s.svg ? stripSvg(s.svg) : '',
+      narration: s.narration || s.heading || '', min: 4.5
+    });
+  }
+  return { heading: g.heading, scenes, coverage: plan.coverage };
+}
+
 // ------------------------------------------------------- tiny icon set
 const I = 'fill="none" stroke-linecap="round" stroke-linejoin="round"';
 const ICONS = {
@@ -211,6 +254,12 @@ html,body{width:100%;height:100%;overflow:hidden;background:#05050a;color:#f6f6f
 .opt.right{background:rgba(34,197,94,.16);border-color:#22c55e;box-shadow:0 0 0 1px #22c55e inset,0 0 30px rgba(34,197,94,.25)}
 .opt .tick{float:right;font-weight:900;color:#22c55e;opacity:0}
 .opt.right .tick{opacity:1}
+.bullets{list-style:none;display:flex;flex-direction:column;gap:15px;margin-top:10px}
+.bullets li{position:relative;padding-left:30px;font-size:26px;line-height:1.4;color:#e7e7ea}
+.bullets li:before{content:'';position:absolute;left:0;top:.6em;width:12px;height:12px;border-radius:4px;background:linear-gradient(135deg,#f5b301,#22d3ee)}
+table.tbl{width:100%;border-collapse:collapse;font-size:20px;margin-top:14px}
+table.tbl th,table.tbl td{text-align:left;padding:8px 12px;border-bottom:1px solid rgba(255,255,255,.10)}
+table.tbl th{color:#f5b301;font-size:15px;text-transform:uppercase;letter-spacing:.08em}
 `;
 
 let seed = 1337;
@@ -224,6 +273,14 @@ function particles(n) {
     out += `<i class="p" style="left:${x}%;top:${y}%;width:${size}px;height:${size}px" data-dx="${dx}" data-dy="${dy}"></i>`;
   }
   return out;
+}
+
+function renderTable(t) {
+  if (!t) return '';
+  const h = t.header || [], rows = t.rows || [];
+  return '<table class="tbl" data-at="0.10"><thead><tr>' + h.map((c) => '<th>' + esc(c) + '</th>').join('') +
+    '</tr></thead><tbody>' + rows.map((r) => '<tr>' + r.map((c) => '<td>' + esc(c) + '</td>').join('') + '</tr>').join('') +
+    '</tbody></table>';
 }
 
 function bodyFor(s) {
@@ -247,6 +304,14 @@ function bodyFor(s) {
     const w = s.quote.split(/\s+/).filter(Boolean).map((x, i) => `<span class="word" data-at="${(0.08 + i * 0.04).toFixed(3)}">${esc(x)}</span>`).join('');
     const art = s.cartoon ? `<div class="band" data-at="0.10" data-tr="scale"><div class="card">${lessonCartoon(s.lesson, s.cartoon)}</div></div>` : '';
     return `<div class="stack"><div class="kicker" data-at="0.01">${esc(s.kicker)}</div><div class="quote">${w}</div><div class="small" data-at="0.66" style="margin-top:10px">${esc(s.by || '')}</div>${art}</div>`;
+  }
+  if (s.kind === 'content') {
+    const bullets = (s.bullets || []).map((b, i) => `<li data-at="${(0.06 + i * 0.10).toFixed(2)}">${esc(b)}</li>`).join('');
+    const head = `<div class="kicker" data-at="0.01">${esc(s.chapter || '')}</div><div class="big" data-at="0.05">${esc(s.heading || '')}</div>`;
+    if (s.svg) {
+      return `<div class="split"><div class="text">${head}<ul class="bullets">${bullets}</ul>${renderTable(s.table)}</div><div class="art" data-at="0.08"><div class="card">${s.svg}</div></div></div>`;
+    }
+    return `<div class="stack" style="gap:10px">${head}<ul class="bullets">${bullets}</ul>${renderTable(s.table)}</div>`;
   }
   if (s.kind === 'cards') {
     const cards = (s.cards || []).map((c, i) => `<div class="card" data-at="${(0.10 + i * 0.16).toFixed(2)}" data-tr="scale">${ICONS[c.icon] || ''}<h3>${esc(c.title)}</h3><p>${esc(c.text)}</p></div>`).join('');
@@ -339,15 +404,26 @@ async function main() {
   if (process.argv.includes('--remaining')) { console.log('LANE_REMAINING=' + missing().length); return; }
 
   let topicKey = String(arg('topic', ''));
-  if (process.argv.includes('--next') || !topicKey) {
-    const m = missing();
-    if (!m.length) { console.log('LANE_REMAINING=0'); console.log('ALL_TOPICS_DONE=1'); return; }
-    topicKey = m[0];
+  let topic;
+  if (process.argv.includes('--lesson-film')) {
+    // Detailed lesson film: one whole chapter, every bullet and cartoon.
+    const rel = String(arg('lesson', 'upsc/course/mains-gs1/lesson-ancient-india.html'));
+    const built = buildLessonScenes(rel, String(arg('chapter', '')));
+    const slugf = String(built.heading).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'chapter';
+    topicKey = 'film-' + slugf;
+    topic = { tag: topicKey, lesson: rel, scenes: built.scenes, heading: built.heading };
+    console.log('lesson film: ' + built.heading + ' — ' + built.scenes.length + ' scenes');
+  } else {
+    if (process.argv.includes('--next') || !topicKey) {
+      const m = missing();
+      if (!m.length) { console.log('LANE_REMAINING=0'); console.log('ALL_TOPICS_DONE=1'); return; }
+      topicKey = m[0];
+    }
+    topic = TOPICS[topicKey];
+    if (!topic) throw new Error('unknown topic ' + topicKey);
+    topic.lesson = topic.lesson || 'upsc/course/mains-gs1/lesson-ancient-india.html';
+    topic.scenes.forEach((s) => { s.lesson = topic.lesson; });
   }
-  const topic = TOPICS[topicKey];
-  if (!topic) throw new Error('unknown topic ' + topicKey);
-  topic.lesson = topic.lesson || 'upsc/course/mains-gs1/lesson-ancient-india.html';
-  topic.scenes.forEach((s) => { s.lesson = topic.lesson; });
 
   const outDir = path.resolve(String(arg('out', 'out/' + topic.tag)));
   const fps = parseInt(arg('fps', '24'), 10) || 24;
@@ -449,4 +525,4 @@ async function main() {
 }
 
 if (require.main === module) main().catch((e) => { console.error(e); process.exit(1); });
-module.exports = { buildSceneHtml: sceneHtml, TOPICS };
+module.exports = { buildSceneHtml: sceneHtml, buildLessonScenes, TOPICS };
