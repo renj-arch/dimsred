@@ -257,6 +257,8 @@ async function callNvidia(messages, opts) {
     warnedUnknownNvidia = true;
     log('NVIDIA_MODEL "' + NVIDIA_MODEL + '" is not in the curated catalogue (docs/model-backends.md) - sending it anyway');
   }
+  const wanted = opts && opts.model ? require('./nvidia-models').resolve(opts.model) : null;
+  const modelId = (wanted && wanted.id) ? wanted.id : NVIDIA_MODEL;
   const ctrl = new AbortController();
   const timer = setTimeout(function () { ctrl.abort(); }, opts.timeoutMs || 240000);
   try {
@@ -268,7 +270,7 @@ async function callNvidia(messages, opts) {
         'Authorization': 'Bearer ' + NVIDIA_KEY
       },
       body: JSON.stringify({
-        model: NVIDIA_MODEL,
+        model: modelId,
         messages: messages,
         temperature: opts.temperature == null ? 0.4 : opts.temperature,
         max_tokens: Math.min(opts.numPredict || 2400, NVIDIA_MAX_TOKENS),

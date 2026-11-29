@@ -47,7 +47,12 @@ const DRY = has('dry');
 const GRAN = String(arg('granularity', 'h2')).toLowerCase(); // h2 | h3
 const MAX_PER_LESSON = Math.max(1, parseInt(arg('max', '6'), 10) || 6);
 const LIMIT_LESSONS = parseInt(arg('limit', '0'), 10) || 0;
-const WORKERS = Math.max(1, Math.min(6, parseInt(arg('workers', '3'), 10) || 3));
+const WORKERS = Math.max(1, Math.min(6, parseInt(arg('workers', '6'), 10) || 6));
+// Primary model first, failover on the retry. Super VL is ~4x smaller than
+// Ultra and much faster, and it can see (so a later vision-QA pass is possible);
+// Ultra stays as the quality fallback. Override with --model a,b.
+const MODEL_CHAIN = String(arg('model', process.env.PASSAGE_CARTOON_MODEL || 'nemotron-3.5-super-vl,nemotron-3-ultra'))
+  .split(',').map(function (s) { return s.trim(); }).filter(Boolean);
 const DEADLINE_MIN = parseFloat(arg('deadline', '40')) || 40;
 const MIN_WORDS = Math.max(60, parseInt(arg('min-words', '180'), 10) || 180);
 const ONLY_FILE = arg('file', '');
@@ -241,14 +246,16 @@ function figureBlock(id, title, svg) {
   ].join('\n');
 }
 
-async function makeOne(hosted, lessonTitle, p, model) {
+async function makeOne(hosted, lessonTitle, p, models) {
+  const chain = (Array.isArray(models) && models.length) ? models : MODEL_CHAIN;
   for (let attempt = 1; attempt <= 2; attempt++) {
+    const model = chain[Math.min(attempt - 1, chain.length - 1)] || '';
     let text;
     try {
       text = await hosted.chat(
         'You are an editorial cartoonist. You output a single valid SVG element and nothing else.',
         prompt(p.title, p.text, lessonTitle) + (attempt > 1 ? '\n\nYour last output was rejected. Return ONLY a valid <svg viewBox="0 0 560 320"> with at least 4 <text> labels.' : ''),
-        { numPredict: 7000, temperature: 0.6, model }
+        { numPredict: 6000, temperature: 0.6, model }
       );
     } catch (e) {
       console.error('  model failed: ' + e.message);
@@ -317,7 +324,7 @@ async function main() {
     // Insert from the end so earlier offsets stay valid.
     const targets = ps.map((p) => ({ p, id: hash(p.title + '|' + strip(p.text).slice(0, 400)) }))
       .filter((t) => !existing.has(t.id)).slice(0, MAX_PER_LESSON);
-    const results = await pool(targets, WORKERS, (t) => makeOne(hosted, lessonTitle, t.p, process.env.PASSAGE_CARTOON_MODEL || ''));
+    const results = await pool(targets, WORKERS, (t) => makeOne(hosted, lessonTitle, t.p, MODEL_CHAIN));
     results.forEach((svg, idx) => {
       const t = targets[idx];
       if (!svg) { failed++; return; }

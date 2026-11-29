@@ -73,7 +73,7 @@ jobs:
           GRAN: ${{ github.event.inputs.granularity || 'h3' }}
           FILE: ${{ github.event.inputs.file || '' }}
         run: |
-          ARGS="--limit $LIMIT --max $MAX --granularity $GRAN --workers 4 --deadline 70"
+          ARGS="--limit $LIMIT --max $MAX --granularity $GRAN --workers 6 --deadline 70"
           if [ -n "$FILE" ]; then ARGS="--file $FILE $ARGS"; else ARGS="--all $ARGS"; fi
           node scripts/invent-passage-cartoons.js $ARGS
 
