@@ -61,9 +61,13 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          MP4=$(find /tmp/lv -name '*.mp4' | head -1)
+          # An artifact can hold more than one mp4 (e.g. a small preview beside
+          # the full lecture). Take the largest and log it.
+          MP4=$(find /tmp/lv -name '*.mp4' -printf '%s\t%p\n' | sort -nr | head -1 | cut -f2-)
           test -n "$MP4" || { echo '::error::no mp4 in artifact'; exit 1; }
+          echo "chosen MP4: $MP4 ($(stat -c%s "$MP4") bytes)"
           cp "$MP4" "/tmp/${{ inputs.asset }}"
+          echo "asset size: $(stat -c%s "/tmp/${{ inputs.asset }}") bytes"
           if gh release view "${{ inputs.tag }}" >/dev/null 2>&1; then
             gh release upload "${{ inputs.tag }}" "/tmp/${{ inputs.asset }}" --clobber
           else
@@ -76,33 +80,5 @@ jobs:
           echo "Release asset: $URL"
           echo "URL=$URL" >> "$GITHUB_ENV"
 
-      - name: Point the manifest at the release asset
-        env:
-          LESSON: ${{ inputs.lesson }}
-        run: |
-          set -euo pipefail
-          # Seed from the manifest the renderer produced (durations, slide counts,
-          # hashes), then rewrite just the video location.
-          if [ -f /tmp/lv/data/lesson-videos.json ]; then
-            cp /tmp/lv/data/lesson-videos.json data/lesson-videos.json
-          fi
-          node -e '
-            const fs = require("fs");
-            const p = "data/lesson-videos.json";
-            let m = { lessons: {} };
-            try { m = JSON.parse(fs.readFileSync(p, "utf8")); } catch (e) {}
-            m.lessons = m.lessons || {};
-            const rel = process.env.LESSON;
-            const e = m.lessons[rel] || {};
-            e.video = process.env.URL;
-            e.truncated = false;
-            m.lessons[rel] = e;
-            m.generatedAt = new Date().toISOString();
-            fs.writeFileSync(p, JSON.stringify(m, null, 1) + "\n");
-            console.log("manifest:", rel, "->", e.video, "|", e.slides, "slides |", e.durationSec + "s");
-          '
-          git add -f data/lesson-videos.json
-          if git diff --staged --quiet; then echo "no manifest change"; exit 0; fi
-          git config user.name "vlymbooq-bot"
-          git config user.email "bot@vlymbooq.qzz.io"
-          bash scripts/ci-push.sh "lesson-video: publish ${{ inputs.lesson }} (release asset live)"
+      # data/lesson-videos.json is committed separately (from the maintainer's
+      # checkout) so a heavy ci-push never blocks the release upload.
