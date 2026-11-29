@@ -110,6 +110,50 @@ const TOPICS = {
       { kind: 'close', lines: ['An age that', 'counted <span class="gold">everything</span>.'], mark: 'vlymbooq', narration: 'An age that counted everything. vlymbooq.' },
     ],
   },
+  'vedic-society': {
+    tag: 'teaser-vedic',
+    lesson: 'upsc/course/mains-gs1/lesson-ancient-india.html',
+    scenes: [
+      { kind: 'hook', kicker: '1500 BCE', headline: 'Hymns before <span class="gold">writing</span>.', sub: 'The Vedas were remembered, not written.', narration: '1500 BCE. Long before writing, the Vedas were remembered and recited.' },
+      { kind: 'split', kicker: 'The Society', headline: 'RIGVEDIC INDIA', grad: true, lines: ['Tribes led by a <span class="gold">rajan</span>.', 'Cattle, ritual and the hymn.'], cartoon: 'Yajna', narration: 'Rigvedic India. Tribes led by a rajan, a world of cattle, ritual and the hymn.' },
+      { kind: 'cards', kicker: 'The Varna', cards: [{ icon: 'book', title: 'Brahmana', text: 'The priest and the hymn.' }, { icon: 'star', title: 'Kshatriya', text: 'The warrior and the king.' }, { icon: 'grid', title: 'Vaishya', text: 'Herder, farmer, trader.' }], narration: 'Society divided into varnas: the brahmana priest, the kshatriya warrior, the vaishya herder and trader.' },
+      { kind: 'mcq', kicker: 'Quick Check', q: 'Which Veda is the oldest?', options: ['Samaveda', 'Rigveda', 'Atharvaveda'], answer: 1, narration: 'Quick check. Which Veda is oldest? The Rigveda.' },
+      { kind: 'close', lines: ['A world held', 'in <span class="gold">memory</span>.'], mark: 'vlymbooq', narration: 'A world held in memory. vlymbooq.' },
+    ],
+  },
+  'mahajanapadas': {
+    tag: 'teaser-mahajanapadas',
+    lesson: 'upsc/course/mains-gs1/lesson-ancient-india.html',
+    scenes: [
+      { kind: 'hook', kicker: '600 BCE', headline: 'Sixteen states. <span class="gold">One rises</span>.', sub: 'Iron, coins, and a new kind of war.', narration: '600 BCE. Sixteen states. Iron, coins, and a new kind of war.' },
+      { kind: 'split', kicker: 'The Map', headline: 'MAHAJANAPADAS', grad: true, lines: ['Sixteen territorial states.', 'Magadha wins the long game.'], cartoon: 'SIEGE', narration: 'The mahajanapadas: sixteen territorial states, and Magadha wins the long game.' },
+      { kind: 'cards', kicker: 'Why Magadha', cards: [{ icon: 'brick', title: 'Iron', text: 'Mines and better weapons.' }, { icon: 'drop', title: 'Rivers', text: 'Ganga and Son trade routes.' }, { icon: 'star', title: 'Elephants', text: 'A war machine of the age.' }], narration: 'Why Magadha? Iron mines, the Ganga and Son routes, and a battle-winning elephant corps.' },
+      { kind: 'mcq', kicker: 'Quick Check', q: 'Which state rose to empire?', options: ['Kosala', 'Magadha', 'Avanti'], answer: 1, narration: 'Quick check. Which state rose to empire? Magadha.' },
+      { kind: 'close', lines: ['From sixteen states,', 'one <span class="gold">empire</span>.'], mark: 'vlymbooq', narration: 'From sixteen states, one empire. vlymbooq.' },
+    ],
+  },
+  'buddhism': {
+    tag: 'teaser-buddhism',
+    lesson: 'upsc/course/mains-gs1/lesson-ancient-india.html',
+    scenes: [
+      { kind: 'hook', kicker: '528 BCE', headline: 'A prince walks <span class="cyan">away</span>.', sub: 'And returns with a middle path.', narration: '528 BCE. A prince walks away from his palace, and returns with a middle path.' },
+      { kind: 'split', kicker: 'The Teaching', headline: 'THE MIDDLE PATH', grad: true, lines: ['The Four Noble Truths.', 'The Eightfold Path.'], cartoon: 'SCHISM', narration: 'The teaching: the Four Noble Truths, and the Eightfold Path between indulgence and denial.' },
+      { kind: 'cards', kicker: 'The Three Jewels', cards: [{ icon: 'lotus', title: 'Buddha', text: 'The awakened teacher.' }, { icon: 'book', title: 'Dhamma', text: 'The teaching itself.' }, { icon: 'dove', title: 'Sangha', text: 'The community of monks.' }], narration: 'The three jewels: the Buddha, the Dhamma, and the Sangha.' },
+      { kind: 'mcq', kicker: 'Quick Check', q: 'Where did the Buddha attain enlightenment?', options: ['Lumbini', 'Bodh Gaya', 'Sarnath'], answer: 1, narration: 'Quick check. Where did the Buddha attain enlightenment? Bodh Gaya.' },
+      { kind: 'close', lines: ['One mind,', 'a <span class="gold">middle way</span>.'], mark: 'vlymbooq', narration: 'One mind, a middle way. vlymbooq.' },
+    ],
+  },
+  'mauryan-admin': {
+    tag: 'teaser-mauryan-admin',
+    lesson: 'upsc/course/mains-gs1/lesson-ancient-india.html',
+    scenes: [
+      { kind: 'hook', kicker: '320 BCE', headline: 'An empire on <span class="gold">paper</span>.', sub: 'Taxes, spies, and the Arthashastra.', narration: '320 BCE. An empire run on paper: taxes, spies, and the Arthashastra.' },
+      { kind: 'split', kicker: 'The Machine', headline: 'MAURYAN STATE', grad: true, lines: ['Provincial governors, the <span class="gold">kumara</span>.', 'A collector-general, the samaharta.'], cartoon: 'ASHOKA', narration: 'The Mauryan state: provincial governors called kumaras, and a collector-general, the samaharta.' },
+      { kind: 'cards', kicker: 'The Pillars', cards: [{ icon: 'brick', title: 'Taxation', text: 'Bhaga on the harvest.' }, { icon: 'grid', title: 'Espionage', text: 'Spies in every office.' }, { icon: 'well', title: 'Roads', text: 'Uttarapatha and Dakshinapatha.' }], narration: 'Its pillars: the bhaga land tax, a network of spies, and the great roads north and south.' },
+      { kind: 'mcq', kicker: 'Quick Check', q: 'Who wrote the Arthashastra?', options: ['Kautilya', 'Panini', 'Kalidasa'], answer: 0, narration: 'Quick check. Who wrote the Arthashastra? Kautilya.' },
+      { kind: 'close', lines: ['Power,', 'written <span class="gold">down</span>.'], mark: 'vlymbooq', narration: 'Power, written down. vlymbooq.' },
+    ],
+  },
 };
 
 // ------------------------------------------------------- cinematic shell
