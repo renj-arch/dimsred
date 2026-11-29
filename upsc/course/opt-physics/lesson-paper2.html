@@ -545,6 +545,44 @@ The advanced sections above provide the depth and problem‑solving techniques r
 <p>The path integral approach, introduced by Feynman, replaces the operator‑based Schrödinger picture with a sum over all possible histories of a system. For a non‑relativistic particle of mass <em>m</em> moving in a potential <em>V</em>(<em>x</em>), the transition amplitude from (<em>x</em><sub>a</sub>, <em>t</em><sub>a</sub>) to (<em>x</em><sub>b</sub>, <em>t</em><sub>b</sub>) is written as ∫𝒟[<em>x</em>(<em>t</em>)] exp[<em>i</em>S[<em>x</em>]/ℏ] where the action S = ∫<sub>t<sub>a</sub></sub><sup>t<sub>b</sub></sup> (½ <em>m</em>ẋ² − V(<em>x</em>)) d<em>t</em>. Discretising time into N slices yields a product of Gaussian integrals that reproduces the standard propagator. In quantum field theory the same philosophy extends to fields φ(<em>x</em>, <em>t</em>); the generating functional Z[J] = ∫𝒟φ exp[<em>i</em>∫d⁴x (ℒ + Jφ)] produces all Green’s functions by functional differentiation with respect to the source J. Gauge theories require the Faddeev–Popov determinant and ghost fields to fix the redundant gauge orbits, leading to the BRST symmetry that guarantees unitarity. Renormalisation appears naturally as the need to absorb ultraviolet divergences into redefinitions of bare parameters; the renormalisation group equation ∂g/∂ln μ = β(g) follows from the requirement that physical amplitudes be independent of the arbitrary momentum scale μ. Instanton solutions in non‑abelian gauge theories give non‑perturbative contributions proportional to exp(−8π²/g²) and are essential for understanding the θ‑vacuum and the strong CP problem. Mastery of functional differentiation, Gaussian integration over Grassmann variables for fermions, and the background‑field method for gauge‑invariant effective actions is required for solving problems on anomalies, running couplings, and lattice regularisation.</p>
 
 <h3>Density Functional Theory for Electronic Structure Calculations</h3>
+<!-- passage-cartoon:c58f8b056c8e -->
+<figure class="passage-cartoon" data-cartoon="c58f8b056c8e">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
+
+  <!-- Ladder: Jacob's Ladder -->
+  <line x1="280" y1="70" x2="280" y2="190" stroke="#1f2937" stroke-width="3"/>
+  <line x1="320" y1="70" x2="320" y2="190" stroke="#1f2937" stroke-width="3"/>
+  <line x1="280" y1="80" x2="320" y2="80" stroke="#1f2937" stroke-width="3"/>
+  <line x1="280" y1="110" x2="320" y2="110" stroke="#1f2937" stroke-width="3"/>
+  <line x1="280" y1="140" x2="320" y2="140" stroke="#1f2937" stroke-width="3"/>
+  <line x1="280" y1="170" x2="320" y2="170" stroke="#1f2937" stroke-width="3"/>
+
+  <!-- Labels for ladder -->
+  <text x="300" y="55" font-family="sans-serif" font-size="14" fill="#1f2937" text-anchor="middle">Jacob's Ladder</text>
+  <text x="330" y="85" font-family="sans-serif" font-size="14" fill="#1f2937">LDA</text>
+  <text x="330" y="115" font-family="sans-serif" font-size="14" fill="#1f2937">GGA</text>
+  <text x="330" y="145" font-family="sans-serif" font-size="14" fill="#1f2937">Hybrid</text>
+  <text x="330" y="175" font-family="sans-serif" font-size="14" fill="#1f2937">DFT+U</text>
+
+  <!-- Student figure -->
+  <circle cx="80" cy="220" r="10" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <line x1="80" y1="230" x2="80" y2="260" stroke="#1f2937" stroke-width="3"/>
+  <line x1="80" y1="260" x2="70" y2="270" stroke="#1f2937" stroke-width="3"/>
+  <line x1="80" y1="260" x2="90" y2="270" stroke="#1f2937" stroke-width="3"/>
+
+  <!-- Band gap sign -->
+  <rect x="40" y="180" width="120" height="40" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <text x="50" y="195" font-family="sans-serif" font-size="12" fill="#1f2937">Band Gap</text>
+
+  <!-- Caption strip -->
+  <rect x="14" y="276" width="532" height="30" fill="none" stroke="#1f2937" stroke-width="2"/>
+  <text x="280" y="270" font-family="sans-serif" font-size="12" fill="#1f2937" text-anchor="middle">Density Functional Theory for Electronic Structure Calculations</text>
+</svg></div>
+  <figcaption>Density Functional Theory for Electronic Structure Calculations</figcaption>
+</figure>
+
 <p>Density functional theory (DFT) provides an exact reformulation of the many‑electron problem in terms of the ground‑state electron density n(<em>r</em>). The Hohenberg–Kohn theorems state that (i) the external potential is a unique functional of n(<em>r</em>) up to an additive constant, and (ii) the ground‑state energy is obtained by minimising the energy functional E[n] = T[n] + V<sub>ext</sub>[n] + E<sub>H</sub>[n] + E<sub>xc</sub>[n] subject to ∫n(<em>r</em>) d³r = N. The Kohn–Sham construction introduces a fictitious non‑interacting system with the same density, leading to single‑particle equations [−½∇² + V<sub>eff</sub>(<em>r</em>)] ψ<sub>i</sub>(<em>r</em>) = ε<sub>i</sub> ψ<sub>i</sub>(<em>r</em>) where V<sub>eff</sub> = V<sub>ext</sub> + V<sub>H</sub> + V<sub>xc</sub> and V<sub>xc</sub>(<em>r</em>) = δE<sub>xc</sub>/δn(<em>r</em>). Approximations to the exchange‑correlation functional dominate practical accuracy: the local density approximation (LDA) uses the homogeneous electron gas ε<sub>xc</sub>(n), the generalised gradient approximation (GGA) adds ∇n dependence (e.g., PBE), and hybrid functionals such as B3LYP or HSE06 mix a fraction of exact Hartree–Fock exchange. For strongly correlated materials, DFT+U adds an on‑site Hubbard term, while dynamical mean‑field theory (DMFT) treats local quantum fluctuations non‑perturbatively. Plane‑wave basis sets with pseudopotentials (norm‑conserving, ultrasoft, or projector‑augmented wave) enable efficient periodic calculations; convergence with respect to kinetic‑energy cutoff and k‑point mesh must be demonstrated. Forces are obtained from the Hellmann–Feynman theorem plus Pulay corrections, allowing structural relaxation and phonon calculations via density‑functional perturbation theory. Understanding the Jacob’s ladder of functionals, the self‑interaction error, and the derivative discontinuity of the exact functional is essential for interpreting band gaps, magnetic moments, and reaction barriers in examination problems.</p>
 
 <div class="example-box">
@@ -559,6 +597,37 @@ The advanced sections above provide the depth and problem‑solving techniques r
 </div>
 
 <h3>Neutrino Masses, Mixing and Oscillation Phenomenology</h3>
+<!-- passage-cartoon:1bba5a52c7ac -->
+<figure class="passage-cartoon" data-cartoon="1bba5a52c7ac">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
+  <!-- Central PMNS Matrix -->
+  <rect x="230" y="120" width="100" height="60" stroke="#1f2937" stroke-width="3" fill="none"/>
+  <text x="280" y="110" font-size="14" fill="#1f2937" text-anchor="middle">PMNS Matrix</text>
+  <!-- Solar MSW (Sun) -->
+  <circle cx="100" cy="80" r="20" stroke="#1f2937" stroke-width="2.5" fill="none"/>
+  <path d="M 85 80 Q 90 75 95 80 Q 100 85 105 80 Q 110 75 115 80" stroke="#1f2937" stroke-width="2" fill="none"/>
+  <text x="100" y="50" font-size="14" fill="#1f2937" text-anchor="middle">Solar MSW</text>
+  <!-- Reactor θ13 -->
+  <rect x="440" y="60" width="40" height="40" stroke="#1f2937" stroke-width="2.5" fill="none"/>
+  <ellipse cx="460" cy="60" rx="20" ry="5" stroke="#1f2937" stroke-width="2.5" fill="none"/>
+  <text x="460" y="50" font-size="14" fill="#1f2937" text-anchor="middle">Reactor θ13</text>
+  <!-- Atmospheric θ23 -->
+  <line x1="90" y1="210" x2="90" y2="270" stroke="#1f2937" stroke-width="2.5"/>
+  <line x1="100" y1="210" x2="100" y2="270" stroke="#1f2937" stroke-width="2.5"/>
+  <line x1="110" y1="210" x2="110" y2="270" stroke="#1f2937" stroke-width="2.5"/>
+  
+  <!-- Long-baseline Detector (Mass Ordering) -->
+  <rect x="440" y="220" width="40" height="40" stroke="#1f2937" stroke-width="2.5" fill="none"/>
+  <line x1="460" y1="220" x2="460" y2="260" stroke="#1f2937" stroke-width="2.5"/>
+  
+  <!-- Bottom caption strip -->
+  <rect x="14" y="280" width="532" height="40" fill="#1f2937"/>
+  <text x="280" y="274" font-size="12" fill="#fbf7ec" text-anchor="middle">Neutrino Masses, Mixing and Oscillation Phenomenology</text>
+</svg></div>
+  <figcaption>Neutrino Masses, Mixing and Oscillation Phenomenology</figcaption>
+</figure>
+
 <p>Neutrino flavour eigenstates (ν<sub>e</sub>, ν<sub>μ</sub>, ν<sub>τ</sub>) are related to mass eigenstates (ν<sub>1</sub>, ν<sub>2</sub>, ν<sub>3</sub>) by the unitary PMNS matrix U, parameterised by three mixing angles θ<sub>12</sub>, θ<sub>23</sub>, θ<sub>13</sub> and a CP‑violating phase δ. In the standard three‑flavour framework the vacuum oscillation probability for ν<sub>α</sub> → ν<sub>β</sub> over baseline L and energy E is P<sub>αβ</sub> = δ<sub>αβ</sub> − 4 ∑<sub>i&lt;j&lt;/sub&gt; Re(U<sub>αi</sub>U<sub>βi</sub>*U<sub>αj</sub>*U<sub>βj</sub>) sin²(Δm²<sub>ij</sub>L/4E) ± 2 ∑<sub>i&lt;j&lt;/sub&gt; Im(U<sub>αi</sub>U<sub>βi</sub>*U<sub>αj</sub>*U<sub>βj</sub>) sin(Δm²<sub>ij</sub>L/2E). Solar and reactor data determine Δm²<sub>21</sub> ≈ 7.5 × 10⁻⁵ eV² and θ<sub>12</sub> ≈ 33°, while atmospheric and accelerator data give |Δm²<sub>31</sub>| ≈ 2.5 × 10⁻³ eV² and θ<sub>23</sub> ≈ 45°. The reactor angle θ<sub>13</sub> ≈ 8.5° is non‑zero, enabling CP violation searches. Matter effects in the Sun (MSW resonance) modify the effective Hamiltonian by adding a potential V = √2 G<sub>F</sub> n<sub>e</sub> for ν<sub>e</sub>, leading to the observed energy‑dependent survival probability. The sign of Δm²<sub>31</sub> (normal vs inverted ordering) remains unknown; future long‑baseline experiments (DUNE, Hyper‑K) and reactor experiments (JUNO) aim to resolve it. Neutrinoless double‑beta decay (0νββ) probes the Majorana nature and the effective Majorana mass m<sub>ββ</sub> = |∑ U<sub>ei</sub>² m<sub>i</sub>|. Cosmological observations constrain the sum of neutrino masses Σm<sub>i</sub> < 0.12 eV (95 % C.L.). Problems often require deriving the two‑flavour approximation, evaluating the MSW adiabaticity condition γ = Δm² sin²2θ / (2E cos2θ dln n<sub>e</sub>/dx) ≫ 1, or estimating the sensitivity of a given experiment to δ.</sub></sub></p>
 
 <h3>Heavy Ion Collisions and the Quark–Gluon Plasma</h3>
@@ -573,6 +642,38 @@ The advanced sections above provide the depth and problem‑solving techniques r
 <p>Ultra‑relativistic heavy ion collisions at RHIC (√s<sub>NN</sub> = 200 GeV) and the LHC (√s<sub>NN</sub> = 5.02 TeV) create a deconfined state of quarks and gluons — the quark–gluon plasma (QGP). The initial energy density, estimated via the Bjorken formula ε<sub>Bj</sub> = (1/τ₀A<sub>T</sub>) dE<sub>T</sub>/dy, exceeds 10 GeV/fm³, well above the lattice QCD crossover temperature T<sub>c</sub> ≈ 155 MeV. Hydrodynamic modelling with a near‑ideal equation of state and shear viscosity to entropy ratio η/s ≈ 0.1–0.2 reproduces the observed elliptic flow v₂(p<sub>T</sub>) and higher‑order flow coefficients v<sub>n</sub>. Jet quenching, quantified by the nuclear modification factor R<sub>AA</sub> < 1 for high‑p<sub>T</sub> hadrons, signals parton energy loss in the coloured medium; the transport coefficient q̂ characterises the average transverse momentum squared transferred per unit path length. Electromagnetic probes (direct photons, dileptons) escape unscathed and provide a tomographic measure of the temperature evolution. Heavy‑flavour observables (D‑meson R<sub>AA</sub>, non‑photonic electron v₂) test the diffusion of charm quarks. The critical point search exploits event‑by‑event fluctuations of net‑proton kurtosis κσ² as a function of collision energy. Theoretical tools include the colour glass condensate for initial gluon saturation, relativistic viscous hydrodynamics (Israel–Stewart or DNMR), and perturbative QCD energy‑loss formalisms (BDMPS‑Z, ASW). Examination questions frequently ask to derive the Bjorken estimate, explain the physical meaning of η/s, or compute the path‑length dependence of radiative energy loss ΔE ∝ L².</p>
 
 <h3>Quantum Information Theory and Fault‑Tolerant Quantum Computation</h3>
+<!-- passage-cartoon:b150539de96c -->
+<figure class="passage-cartoon" data-cartoon="b150539de96c">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
+  <!-- Central surface code lattice -->
+  <path d="M180 80 H380 M180 130 H380 M180 180 H380 M180 230 H380 M180 280 H380 M180 80 V280 M230 80 V280 M280 80 V280 M330 80 V280 M380 80 V280" stroke="#1f2937" stroke-width="2.5" fill="none"/>
+  <text x="280" y="50" font-size="12" fill="#1f2937" text-anchor="middle">Surface code</text>
+  <!-- Top-left: Entanglement entropy -->
+  <circle cx="80" cy="60" r="10" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <circle cx="120" cy="60" r="10" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <path d="M90 60 Q100 40 110 60" stroke="#1f2937" stroke-width="2" fill="none"/>
+  <text x="100" y="30" font-size="12" fill="#1f2937" text-anchor="middle">Entanglement entropy</text>
+  <!-- Top-right: Quantum channel -->
+  <rect x="440" y="50" width="80" height="40" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <path d="M420 70 L530 70 M520 65 L530 70 L520 75" stroke="#1f2937" stroke-width="2" fill="none"/>
+  <text x="480" y="30" font-size="12" fill="#1f2937" text-anchor="middle">Quantum channel</text>
+  <!-- Bottom-left: Magic state distillation -->
+  <polygon points="80,260 70,280 90,280" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <circle cx="120" cy="270" r="10" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <path d="M90 270 L110 270 M105 265 L110 270 L105 275" stroke="#1f2937" stroke-width="2" fill="none"/>
+  <text x="100" y="230" font-size="12" fill="#1f2937" text-anchor="middle">Magic state distillation</text>
+  <!-- Bottom-right: Eastin–Knill limit -->
+  <circle cx="480" cy="270" r="15" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <path d="M465 270 L470 260 L475 270 L480 260 L485 270 L490 260 L495 270" stroke="#1f2937" stroke-width="2" fill="none"/>
+  <text x="480" y="230" font-size="12" fill="#1f2937" text-anchor="middle">Eastin–Knill limit</text>
+  <!-- Bottom caption strip -->
+  <line x1="14" y1="290" x2="546" y2="290" stroke="#1f2937" stroke-width="1"/>
+  <text x="280" y="305" font-size="12" fill="#1f2937" text-anchor="middle">Quantum Information Theory &amp; Fault‑Tolerant QC</text>
+</svg></div>
+  <figcaption>Quantum Information Theory and Fault‑Tolerant Quantum Computation</figcaption>
+</figure>
+
 <!-- passage-image:68168fb39722 -->
 <figure class="passage-photo" data-image="68168fb39722">
   <a href="https://commons.wikimedia.org/wiki/File:Knill_2008.jpg" target="_blank" rel="noopener">
@@ -615,9 +716,65 @@ The advanced sections above provide the depth and problem‑solving techniques r
 <p>Quantum phase transitions (QPTs) occur at zero temperature as a non‑thermal control parameter (magnetic field, pressure, doping) tunes the ground state across a critical point. In one‑dimensional spin‑½ chains the transverse‑field Ising model H = −J Σ Sᶻ_i Sᶻ<sub>i+1</sub> − h Σ Sˣ_i exhibits a QPT at h/J = 1 from a ferromagnetic to a paramagnetic phase. The critical theory is a conformal field theory with central charge c = ½, and the correlation length diverges as ξ ∝ |h − h_c|<sup>−ν</sup> with ν = 1. The dynamical exponent z = 1 leads to ω ∝ k scaling. The XXZ chain H = J Σ (Sˣ_i Sˣ<sub>i+1</sub> + Sʸ_i Sʸ<sub>i+1</sub> + Δ Sᶻ_i Sᶻ<sub>i+1</sub>) shows a line of gapless Luttinger‑liquid critical points for −1 < Δ ≤ 1, described by a Tomonaga‑Luttinger parameter K(Δ). At Δ = 1 the SU(2)‑symmetric Heisenberg point has K = ½ and logarithmic corrections. Numerical techniques (DMRG, QMC) extract critical exponents from finite‑size scaling of the spin gap ΔE(L) ∝ L<sup>−z</sup> and the entanglement entropy S(L) = (c/6) log L + const. Experimental realisations include Cu(C₄H₄N₂)(NO₃)₂ (CuPzN) for the spin‑½ Heisenberg chain and CoNb₂O₆ for the transverse‑field Ising chain, where neutron scattering measures the dynamical structure factor S(q, ω) and confirms the predicted scaling. UPSC questions often require writing the Jordan‑Wigner transformation that maps the transverse‑field Ising chain to free fermions, deriving the critical field h_c = J, or explaining why the Mermin‑Wagner theorem forbids spontaneous breaking of continuous symmetry at finite temperature in 1‑D but not at T = 0.</p>
 
 <h3>Fluctuation Theorems and Non‑Equilibrium Work Relations</h3>
+<!-- passage-cartoon:53150ae836e1 -->
+<figure class="passage-cartoon" data-cartoon="53150ae836e1">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
+  <!-- Central particle -->
+  <circle cx="280" cy="150" r="20" stroke="#1f2937" stroke-width="3" fill="none"/>
+  <!-- Optical tweezers beams -->
+  <line x1="280" y1="30" x2="280" y2="130" stroke="#1f2937" stroke-width="2.5"/>
+  <line x1="280" y1="170" x2="280" y2="270" stroke="#1f2937" stroke-width="2.5"/>
+  <!-- Forward protocol arrow -->
+  <path d="M120,120 L240,120 M230,115 L240,120 L230,125" stroke="#1f2937" stroke-width="3" fill="none"/>
+  <!-- Reverse protocol arrow -->
+  <path d="M440,180 L320,180 M330,175 L320,180 L330,185" stroke="#1f2937" stroke-width="3" fill="none"/>
+  <!-- Gaussian work distribution -->
+  <path d="M220,200 Q280,140 340,200" stroke="#1f2937" stroke-width="3" fill="none"/>
+  <!-- Harmonic trap stiffness change -->
+  <path d="M180,150 L190,140 L200,160 L210,140 L220,160 L230,140 L240,150" stroke="#1f2937" stroke-width="2.5" fill="none"/>
+  <!-- Caption strip -->
+  <rect x="14" y="276" width="532" height="30" stroke="#1f2937" stroke-width="1" fill="none"/>
+  <!-- Labels -->
+  <text x="180" y="100" font-size="14" font-family="sans-serif" fill="#1f2937" text-anchor="middle">Jarzynski Equality</text>
+  <text x="380" y="160" font-size="14" font-family="sans-serif" fill="#1f2937" text-anchor="middle">Crooks Theorem</text>
+  <text x="280" y="120" font-size="14" font-family="sans-serif" fill="#1f2937" text-anchor="middle">Work Distribution</text>
+  <text x="250" y="60" font-size="14" font-family="sans-serif" fill="#1f2937" text-anchor="middle">Optical Tweezers</text>
+  <text x="350" y="180" font-size="14" font-family="sans-serif" fill="#1f2937" text-anchor="middle">Free Energy ΔF</text>
+  <!-- Section title -->
+  <text x="280" y="269.8" font-size="13" font-family="sans-serif" fill="#1f2937" text-anchor="middle">Fluctuation Theorems &amp; Non‑Equilibrium Work Relations</text>
+</svg></div>
+  <figcaption>Fluctuation Theorems and Non‑Equilibrium Work Relations</figcaption>
+</figure>
+
 <p>Fluctuation theorems quantify the probability of observing entropy‑decreasing trajectories in small systems driven out of equilibrium. The Jarzynski equality ⟨e<sup>−βW</sup>⟩ = e<sup>−βΔF</sup> relates the exponential average of work W performed during a finite‑time protocol to the free‑energy difference ΔF between initial and final equilibrium states. The Crooks fluctuation theorem P_F(W) / P_R(−W) = e<sup>β(W − ΔF)</sup> connects the work distribution of a forward protocol to that of the time‑reversed protocol. For a harmonic trap with stiffness k(t) varied from k_i to k_f, the work distribution is Gaussian, allowing an analytical verification of both theorems. The integral fluctuation theorem for total entropy production Σ_tot, ⟨e<sup>−Σ_tot</sup>⟩ = 1, holds for any Markovian dynamics satisfying local detailed balance. In stochastic thermodynamics, the housekeeping heat Q_hk and excess heat Q_ex separate the steady‑state dissipation from the transient relaxation. Experimental tests use optical tweezers on colloidal particles, single‑molecule RNA pulling, and superconducting qubits. Typical exam problems: (i) derive the Jarzynski equality from the Crooks theorem; (ii) compute the work distribution for a linear quench of a harmonic oscillator; (iii) discuss why the equality fails if the initial state is not canonical. Mastery of the path‑integral representation of the generating function Z(λ) = ⟨e<sup>−λW</sup>⟩ and its connection to the large‑deviation function is a high‑scoring differentiator.</p>
 
 <h3>Effective Field Theory for Nuclear Forces</h3>
+<!-- passage-cartoon:aa9e8fa6df53 -->
+<figure class="passage-cartoon" data-cartoon="aa9e8fa6df53">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
+  <rect x="220" y="50" width="120" height="50" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <rect x="220" y="110" width="120" height="50" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <rect x="220" y="170" width="120" height="50" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <rect x="220" y="230" width="120" height="50" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <circle cx="100" cy="60" r="15" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <line x1="100" y1="60" x2="130" y2="60" stroke="#1f2937" stroke-width="3"/>
+  <circle cx="460" cy="60" r="12" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <circle cx="480" cy="60" r="12" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <line x1="460" y1="60" x2="480" y2="60" stroke="#1f2937" stroke-width="3"/>
+  <rect x="420" y="240" width="30" height="30" fill="none" stroke="#1f2937" stroke-width="3"/>
+  
+  <text x="180" y="75" font-size="14" fill="#1f2937" text-anchor="end">LO OPE</text>
+  <text x="380" y="135" font-size="14" fill="#1f2937" text-anchor="start">NLO TPE</text>
+  <text x="140" y="195" font-size="14" fill="#1f2937" text-anchor="end">N²LO 3N</text>
+  <text x="420" y="255" font-size="14" fill="#1f2937" text-anchor="start">Regulator</text>
+  <rect x="14" y="280" width="532" height="20" fill="#1f2937"/>
+  <text x="280" y="273.5" font-size="14" fill="#fbf7ec" text-anchor="middle">Effective Field Theory for Nuclear Forces</text>
+</svg></div>
+  <figcaption>Effective Field Theory for Nuclear Forces</figcaption>
+</figure>
+
 <!-- passage-image:217a42491935 -->
 <figure class="passage-photo" data-image="217a42491935">
   <a href="https://commons.wikimedia.org/wiki/File:Panorama_von_Monaco-La_Turbie.jpg" target="_blank" rel="noopener">
