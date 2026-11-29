@@ -1992,6 +1992,52 @@ The advanced sections above equip you with the mechanisms, exceptions, and exami
   <figcaption>5. Speed Distance and Time (11)</figcaption>
 </figure>
 <h3>Relative Motion on Circular Tracks with Multiple Runners and Staggered Starts</h3>
+<!-- passage-cartoon:3417c9888acf -->
+<figure class="passage-cartoon" data-cartoon="3417c9888acf">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
+  <!-- Central circular track -->
+  <circle cx="280" cy="160" r="90" stroke="#1f2937" stroke-width="3" fill="none"/>
+  <!-- Runners on track -->
+  <circle cx="358" cy="115" r="8" fill="#1f2937"/>
+  <circle cx="202" cy="115" r="8" fill="#1f2937"/>
+  <circle cx="280" cy="250" r="8" fill="#1f2937"/>
+  <!-- Staggered start lines -->
+  <line x1="280" y1="160" x2="350" y2="100" stroke="#1f2937" stroke-width="2.5" stroke-dasharray="4,4"/>
+  <line x1="280" y1="160" x2="210" y2="100" stroke="#1f2937" stroke-width="2.5" stroke-dasharray="4,4"/>
+  <line x1="280" y1="160" x2="280" y2="250" stroke="#1f2937" stroke-width="2.5" stroke-dasharray="4,4"/>
+  <!-- Top-left: Relative speed diagram -->
+  <circle cx="100" cy="80" r="10" fill="#1f2937"/>
+  <circle cx="160" cy="80" r="10" fill="#1f2937"/>
+  <line x1="110" y1="80" x2="150" y2="80" stroke="#1f2937" stroke-width="3" marker-end="url(#arrow)"/>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 Z" fill="#1f2937"/></marker></defs>
+  <!-- Top-right: Unit circle -->
+  <circle cx="460" cy="80" r="30" stroke="#1f2937" stroke-width="2" fill="none"/>
+  <circle cx="460" cy="50" r="4" fill="#1f2937"/>
+  <circle cx="486" cy="92" r="4" fill="#1f2937"/>
+  <circle cx="434" cy="92" r="4" fill="#1f2937"/>
+  <!-- Bottom-left: LCM/CRT gear -->
+  <circle cx="100" cy="240" r="30" stroke="#1f2937" stroke-width="2" fill="none"/>
+  <line x1="100" y1="210" x2="100" y2="270" stroke="#1f2937" stroke-width="2"/>
+  <line x1="70" y1="240" x2="130" y2="240" stroke="#1f2937" stroke-width="2"/>
+  <line x1="79" y1="211" x2="121" y2="269" stroke="#1f2937" stroke-width="1.5"/>
+  <line x1="121" y1="211" x2="79" y2="269" stroke="#1f2937" stroke-width="1.5"/>
+  <!-- Bottom-right: k-th meeting formula -->
+  <text x="460" y="240" font-size="13" fill="#1f2937" text-anchor="middle" font-family="monospace">tₖ = (offset + k·L)/v_rel</text>
+  <!-- Labels -->
+  <text x="280" y="50" font-size="14" fill="#1f2937" text-anchor="middle">Circular Track</text>
+  <text x="280" y="30" font-size="13" fill="#1f2937" text-anchor="middle">Staggered Starts</text>
+  <text x="130" y="60" font-size="13" fill="#1f2937" text-anchor="middle">Relative Speed</text>
+  <text x="460" y="120" font-size="13" fill="#1f2937" text-anchor="middle">Unit Circle</text>
+  <text x="100" cy="280" font-size="13" fill="#1f2937" text-anchor="middle">LCM / CRT</text>
+  <text x="460" y="270" font-size="13" fill="#1f2937" text-anchor="middle">k-th Meeting</text>
+  <!-- Caption strip -->
+  <rect x="14" y="290" width="532" height="26" fill="#1f2937" opacity="0.08"/>
+  <text x="280" y="283.5" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="bold">Relative Motion on Circular Tracks</text>
+</svg></div>
+  <figcaption>Relative Motion on Circular Tracks with Multiple Runners and Staggered Starts</figcaption>
+</figure>
+
 <p>Circular track problems with more than two runners and staggered start times require a clear separation of two concepts: meeting points and meeting times. For any pair of runners moving in the same direction, the relative speed is the difference of their speeds; in opposite directions, it is the sum. The time for the faster runner to gain one full lap on the slower is track length ÷ relative speed. When three or more runners start together, the time when all meet at the starting point is the LCM of their individual lap times. However, if they start at different times, the first simultaneous meeting at the start occurs at the smallest time <em>t</em> such that for each runner <em>i</em>, (<em>t</em> − <em>start_i</em>) is a multiple of <em>lap_i</em>. This is a system of congruences solvable by the Chinese Remainder Theorem when the lap times are pairwise coprime, or by iterative search otherwise.</p>
 <p>Meeting anywhere on the track (not necessarily at the start) is more frequent. For two runners, the number of distinct meeting points on the track equals the relative speed divided by the GCD of their speeds (when expressed in integer units per lap). For multiple runners, the set of meeting points is the intersection of the pairwise meeting‑point sets. A practical shortcut: convert all speeds to a common unit (e.g., laps per minute), then the positions of runners at time <em>t</em> are fractional parts of (<em>speed_i</em> × <em>t</em> + <em>offset_i</em>). Runners meet when these fractional parts coincide. Plotting the positions on a unit circle for a few LCM‑based time intervals often reveals the pattern without heavy algebra.</p>
 <p>Staggered starts are equivalent to giving each runner an initial angular offset. If runner A starts 2 minutes before runner B on a 400 m track, and their speeds are 5 m/s and 7 m/s, then at the moment B starts, A has already covered 600 m, i.e., 1.5 laps. The effective offset for A relative to B is 0.5 lap. The first meeting after B’s start occurs when the relative distance (7−5)×<em>t</em> equals 0.5 lap (200 m), giving <em>t</em> = 100 s. Subsequent meetings occur every 200 s (track length ÷ relative speed). When three runners have different offsets, compute pairwise meeting times and then find the common time satisfying all pairwise conditions.</p>
@@ -2795,6 +2841,38 @@ The advanced sections above equip you with the mechanisms, exceptions, and exami
 <p>For a monic polynomial P(x) = xⁿ + c₁ xⁿ⁻¹ + c₂ xⁿ⁻² + … + cₙ with roots α₁, α₂, …, αₙ, Vieta’s formulas state that the elementary symmetric sums of the roots equal (−1)ᵏ cₖ: ∑ αᵢ = −c₁, ∑<sub>i&lt;j&lt;/sub&gt; αᵢαⱼ = c₂, …, α₁α₂…αₙ = (−1)ⁿ cₙ. These relations hold for any polynomial after dividing by the leading coefficient. Newton’s identities connect power sums pₖ = ∑ αᵢᵏ to the elementary symmetric sums eₖ: p₁ = e₁, p₂ = e₁p₁ − 2e₂, p₃ = e₁p₂ − e₂p₁ + 3e₃, and in general pₖ = ∑<sub>i=1</sub><sup>k</sup> (−1)<sup>i-1</sup> eᵢ p<sub>k-i</sub> + (−1)<sup>k-1</sup> k eₖ. This allows evaluation of expressions such as α₁²+α₂²+α₃² = (α₁+α₂+α₃)² − 2(α₁α₂+α₂α₃+α₃α₁) without solving the cubic. In competitive questions, a system of equations symmetric in the variables can be transformed into a polynomial whose roots are the unknowns; Vieta then gives the required symmetric functions directly. A frequent examiner twist is to present a non‑monic polynomial and ask for a symmetric expression; forgetting to normalise by the leading coefficient leads to sign errors. Another trap is to assume Vieta applies to non‑polynomial equations (e.g., rational equations) without first clearing denominators and checking for extraneous roots.</sub></p>
 
 <h3>Expected Value and Decision Trees in Quantitative Reasoning</h3>
+<!-- passage-cartoon:5784227f84aa -->
+<figure class="passage-cartoon" data-cartoon="5784227f84aa">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
+  <!-- Decision tree -->
+  <rect x="265" y="65" width="30" height="30" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <circle cx="200" cy="160" r="20" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <circle cx="360" cy="160" r="20" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <rect x="130" y="230" width="40" height="20" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <rect x="230" y="230" width="40" height="20" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <rect x="310" y="230" width="40" height="20" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <rect x="410" y="230" width="40" height="20" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <!-- Branches -->
+  <line x1="280" y1="95" x2="200" y2="140" stroke="#1f2937" stroke-width="3"/>
+  <line x1="280" y1="95" x2="360" y2="140" stroke="#1f2937" stroke-width="3"/>
+  <line x1="200" y1="180" x2="150" y2="230" stroke="#1f2937" stroke-width="3"/>
+  <line x1="200" y1="180" x2="250" y2="230" stroke="#1f2937" stroke-width="3"/>
+  <line x1="360" y1="180" x2="330" y2="230" stroke="#1f2937" stroke-width="3"/>
+  <line x1="360" y1="180" x2="430" y2="230" stroke="#1f2937" stroke-width="3"/>
+  <!-- Labels -->
+  <text x="280" y="55" font-size="14" fill="#1f2937" text-anchor="middle">Decision Node</text>
+  <text x="170" y="160" font-size="14" fill="#1f2937" text-anchor="end">Chance Node</text>
+  <text x="390" y="160" font-size="14" fill="#1f2937" text-anchor="start">Expected Value</text>
+  <text x="130" y="220" font-size="14" fill="#1f2937" text-anchor="start">Do Nothing</text>
+  
+  <!-- Caption strip -->
+  <rect x="14" y="280" width="532" height="26" fill="none" stroke="#1f2937" stroke-width="1"/>
+  <text x="280" y="274" font-size="12" fill="#1f2937" text-anchor="middle">Expected Value and Decision Trees</text>
+</svg></div>
+  <figcaption>Expected Value and Decision Trees in Quantitative Reasoning</figcaption>
+</figure>
+
 <p>The expected value of a discrete random variable X is E[X] = ∑ xᵢ P(X = xᵢ). Linearity of expectation holds regardless of dependence: E[X+Y] = E[X] + E[Y]. A decision tree models sequential choices under uncertainty: square nodes represent decisions, circular nodes represent chance events with associated probabilities, and leaf nodes carry payoffs. To evaluate a tree, work backwards from the leaves: at each chance node compute the expected payoff, at each decision node choose the branch with the highest expected payoff (or lowest expected cost). This framework appears in profit‑loss scenarios with probabilistic demand, insurance premium calculations, and simple game‑theory payoffs. Examiners may embed a decision tree inside a caselet where probabilities are derived from a table of historical frequencies. A common twist is to ask for the expected value of a product of dependent variables; linearity does not apply to products, so one must either compute the joint distribution or use conditional expectation E[XY] = E[X·E[Y|X]]. Another pitfall is to ignore the requirement that chance‑node probabilities sum to one; missing a branch invalidates the expected‑value computation. When the tree includes a “do nothing” option with zero cost, that branch must be included in the maximisation step.</p>
 
 <h3>Optimization with Convex Functions and Jensen’s Inequality</h3>
@@ -2877,6 +2955,36 @@ The advanced sections above equip you with the mechanisms, exceptions, and exami
   <figcaption>5. Speed Distance and Time (19)</figcaption>
 </figure>
 <h3>Inclusion–Exclusion Principle and Derangements in Counting Problems</h3>
+<!-- passage-cartoon:66015b5887b4 -->
+<figure class="passage-cartoon" data-cartoon="66015b5887b4">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
+  <!-- Venn circles -->
+  <circle cx="280" cy="100" r="70" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <circle cx="220" cy="200" r="70" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <circle cx="340" cy="200" r="70" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <!-- Envelope (derangement) -->
+  <rect x="50" y="170" width="60" height="50" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <polyline points="50,170 80,140 110,170" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <rect x="60" y="180" width="40" height="30" fill="none" stroke="#1f2937" stroke-width="2"/>
+  <!-- Alternating sum ladder -->
+  <line x1="280" y1="40" x2="280" y2="80" stroke="#1f2937" stroke-width="2"/>
+  <line x1="270" y1="50" x2="290" y2="50" stroke="#1f2937" stroke-width="2"/>
+  <line x1="270" y1="60" x2="290" y2="60" stroke="#1f2937" stroke-width="2"/>
+  <line x1="270" y1="70" x2="290" y2="70" stroke="#1f2937" stroke-width="2"/>
+  <!-- Caption strip line -->
+  <line x1="14" y1="290" x2="546" y2="290" stroke="#1f2937" stroke-width="1"/>
+  <!-- Labels -->
+  <text x="280" y="30" font-size="14" fill="#1f2937" text-anchor="middle" font-family="sans-serif">Inclusion–Exclusion</text>
+  <text x="280" y="55" font-size="12" fill="#1f2937" text-anchor="middle" font-family="sans-serif">Alternating Sum</text>
+  <text x="80" y="160" font-size="14" fill="#1f2937" text-anchor="middle" font-family="sans-serif">Derangement</text>
+  <text x="80" y="230" font-size="12" fill="#1f2937" text-anchor="middle" font-family="sans-serif">Wrong Envelopes</text>
+  <text x="480" y="160" font-size="12" fill="#1f2937" text-anchor="end" font-family="sans-serif">Complement Method</text>
+  <text x="280" y="305" font-size="13" fill="#1f2937" text-anchor="middle" font-family="sans-serif">Inclusion–Exclusion &amp; Derangements</text>
+</svg></div>
+  <figcaption>Inclusion–Exclusion Principle and Derangements in Counting Problems</figcaption>
+</figure>
+
 <p>The inclusion–exclusion principle provides a systematic way to count the number of elements in the union of several finite sets by alternately adding and subtracting the sizes of their intersections. For three sets A, B, C the formula is |A ∪ B ∪ C| = |A| + |B| + |C| − |A ∩ B| − |A ∩ C| − |B ∩ C| + |A ∩ B ∩ C|. The pattern extends to any number of sets: add the sizes of all single sets, subtract the sizes of all pairwise intersections, add the sizes of all triple intersections, and so on, alternating signs until the intersection of all sets is reached. This principle is indispensable when direct counting is obstructed by overlapping conditions, such as counting integers up to N that are divisible by at least one of several given divisors.</p>
 <p>A classic application is the derangement problem: the number of permutations of n distinct objects in which no object appears in its original position. Let Dₙ denote this number. Using inclusion–exclusion on the sets Aᵢ = {permutations where object i is fixed}, we obtain Dₙ = n! ∑<sub>k=0</sub><sup>n</sup> (−1)ᵏ / k!. The recurrence Dₙ = (n−1)(Dₙ₋₁ + Dₙ₋₂) with D₀ = 1, D₁ = 0 follows from a simple combinatorial argument and is often faster for computation. In examinations, derangements appear disguised as “letters placed in wrong envelopes”, “secret Santa assignments with no self‑gifts”, or “seating arrangements where no person sits in their designated chair”. Recognising the underlying structure allows the candidate to apply the closed form or the recurrence without enumerating cases.</p>
 <p>When the sets involved are not symmetric, the principle still works but the bookkeeping becomes heavier. A useful shortcut is to compute the complement: count the total number of objects and subtract those that satisfy none of the conditions. For instance, to find how many integers between 1 and 1000 are divisible by 2, 3, or 5, compute 1000 − (numbers divisible by none of 2,3,5). The latter is obtained by inclusion–exclusion on the complements, which often involves fewer terms because the least common multiples grow quickly. Candidates should practice converting word problems into set notation, identifying the universal set, and writing the alternating sum explicitly before simplifying.</p>
