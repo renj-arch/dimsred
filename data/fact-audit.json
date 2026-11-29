@@ -1,10 +1,91 @@
 {
- "generatedAt": "2026-11-29T17:31:05.033Z",
+ "generatedAt": "2026-11-29T17:47:32.038Z",
  "lessonsAudited": 18,
- "flagged": 0,
- "applied": 0,
- "modelCalls": 4,
- "modelFailures": 54,
+ "flagged": 8,
+ "applied": 5,
+ "modelCalls": 7,
+ "modelFailures": 40,
  "deadlineHit": false,
- "problems": []
+ "problems": [
+  {
+   "file": "ibps-po/course/reasoning/lesson-data-sufficiency.html",
+   "quote": " , so the combination is sufficient.",
+   "problem": "The example first correctly states the combination is insufficient (no common candidate), then incorrectly says it is sufficient and that the constraints produce a unique answer. In fact, no two-digit number satisfies both conditions (digit sum 9 and multiple of 11), so the combination is insufficie",
+   "correction": "Together they have no common candidate, so the combination is insufficient.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Original says sufficient but no common candidate exists; correction correctly states insufficient.",
+   "applied": false
+  },
+  {
+   "file": "jee/course/chemistry/lesson-biomolecules-polymers.html",
+   "quote": "two successive additions occur, ultimately furnishing tertiary alcohols from ketones and secondary alcohols from aldehydes",
+   "problem": "Grignard/organolithium reagents add only once to aldehydes and ketones; two additions occur with esters, not with these carbonyls.",
+   "correction": "a single addition occurs, giving tertiary alcohols from ketones and secondary alcohols from aldehydes",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Grignard adds once to aldehydes/ketones; two additions occur with esters. Correction is accurate.",
+   "applied": true
+  },
+  {
+   "file": "jee/course/chemistry/lesson-biomolecules-polymers.html",
+   "quote": "The migration aptitude of the groups attached to the carbonyl follows the order tertiary > secondary > primary > aryl, so the more substituted alkyl group migrates preferentially",
+   "problem": "Aryl groups migrate more readily than primary alkyl groups; the correct order is tertiary > secondary > aryl > primary.",
+   "correction": "The migration aptitude follows the order tertiary > secondary > aryl > primary, so the more substituted group migrates preferentially",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Migration order in Baeyer-Villiger is tertiary > secondary > aryl > primary; original reverses aryl/primary.",
+   "applied": false
+  },
+  {
+   "file": "ibps-po/course/reasoning/lesson-data-sufficiency.html",
+   "quote": "Adding “arg(z) ∈ (0, π)” eliminates the negative‑imaginary root and leaves two possibilities, still insufficient.",
+   "problem": "The condition arg(z) ∈ (0, π) excludes both the root with arg=π (Im=0) and the root with arg=5π/3 (Im<0), leaving only the root with arg=π/3 (Im>0). Thus the data become sufficient, not insufficient.",
+   "correction": "Adding “arg(z) ∈ (0, π)” eliminates the root with arg=π and the negative‑imaginary root, leaving only arg=π/3, which makes the answer determinate.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Original incorrectly states two roots remain; condition arg(z)∈(0,π) leaves only arg=π/3.",
+   "applied": true
+  },
+  {
+   "file": "ibps-po/course/reasoning/lesson-data-sufficiency.html",
+   "quote": "“c is a multiple of 6” together with “gcd(a, b) = 3” does not guarantee divisibility unless we know the exact gcd.",
+   "problem": "Given gcd(a,b)=3 and c a multiple of 6, 3 divides c, so divisibility is guaranteed. The statement incorrectly claims it does not guarantee divisibility.",
+   "correction": "“c is a multiple of 6” together with “gcd(a, b) = 3” guarantees divisibility because 3 divides 6.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "gcd(a,b)=3 divides any multiple of 6, so divisibility guaranteed; original incorrectly claims otherwise.",
+   "applied": true
+  },
+  {
+   "file": "ibps-po/course/reasoning/lesson-data-sufficiency.html",
+   "quote": "Statement 2 (y –19 → t ≥ –18.",
+   "problem": "The condition y > 0 for the general solution y = -47 - 3t gives -47 - 3t > 0 → t ≤ -16, not t ≥ -18.",
+   "correction": "Statement 2 (y > 0) gives -47 - 3t > 0 → t ≤ -16.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "y=-47-3t>0 => t≤-16, not t≥-18; correction correctly solves inequality.",
+   "applied": false
+  },
+  {
+   "file": "ibps-po/course/reasoning/lesson-data-sufficiency.html",
+   "quote": "Combined, t ≥ –18. Still infinite integer t (–18, –17, …).",
+   "problem": "Combining x>0 (t ≥ -18) and y>0 (t ≤ -16) yields only three integer solutions: t = -18, -17, -16, not infinitely many.",
+   "correction": "Combined, t ≥ –18 and t ≤ –16, giving exactly three integer solutions: t = –18, –17, –16.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Combining t≥-18 and t≤-16 yields exactly three integers; original incorrectly states infinite.",
+   "applied": true
+  },
+  {
+   "file": "ibps-po/course/reasoning/lesson-data-sufficiency.html",
+   "quote": "If the question asks “How many integer solutions exist?”, the prime statement is sufficient (answer 2).",
+   "problem": "For N=2 (prime), x² – y² = 2 has no integer solutions because factor pairs (1,2) and (-1,-2) have opposite parity. The answer would be 0, not 2.",
+   "correction": "If the question asks “How many integer solutions exist?”, the prime statement is sufficient only for odd primes (answer 2); for N=2 the answer is 0.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "x^2-y^2=2 has no integer solutions; prime statement only sufficient for odd primes; correction accurate.",
+   "applied": true
+  }
+ ]
 }
