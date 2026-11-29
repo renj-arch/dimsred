@@ -36,6 +36,14 @@ function arg(name, def) {
 const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 // ------------------------------------------------------- lesson cartoons
+// Remove the lesson's baked-in section caption (e.g. "4. Mahajanapadas and the
+// Rise of Magadha") from a cartoon: at video scale it reads as leftover
+// textbook metadata and cheapens the frame.
+function stripSectionTitle(svg) {
+  return String(svg || '').replace(/<text([^>]*)>([\s\S]*?)<\/text>/g, (m, attrs, inner) =>
+    /^\s*\d+\.\s/.test(String(inner).replace(/<[^>]+>/g, '')) ? '' : m);
+}
+
 const CARTOON_RE = /<figure class="passage-cartoon"[\s\S]*?<\/figure>/g;
 const cartoonCache = {};
 function lessonCartoon(lessonRel, keyword) {
@@ -46,7 +54,7 @@ function lessonCartoon(lessonRel, keyword) {
   const re = new RegExp(keyword, 'i');
   const blk = figs.find((b) => re.test(b));
   if (!blk) { console.error('  no cartoon matching /' + keyword + '/ in ' + lessonRel); return ''; }
-  const svg = (blk.match(/<svg[\s\S]*?<\/svg>/) || [''])[0];
+  const svg = stripSectionTitle((blk.match(/<svg[\s\S]*?<\/svg>/) || [''])[0]);
   return svg.replace(/<svg\b([^>]*?)\/?>/i, (m, a) => {
     const clean = a.replace(/\s(width|height|class)="[^"]*"/gi, '').replace(/\sviewBox="[^"]*"/gi, '');
     const vb = (svg.match(/viewBox="([^"]+)"/) || [])[1] || '0 0 560 320';
@@ -57,7 +65,7 @@ function lessonCartoon(lessonRel, keyword) {
 function stripSvg(svg) {
   if (!svg) return '';
   const vb = (svg.match(/viewBox="([^"]+)"/) || [])[1] || '0 0 560 320';
-  return svg.replace(/<svg\b([^>]*?)\/?>/i, (m, a) => {
+  return stripSectionTitle(svg).replace(/<svg\b([^>]*?)\/?>/i, (m, a) => {
     const clean = a.replace(/\s(width|height|class|viewBox|preserveAspectRatio)="[^"]*"/gi, '');
     return '<svg class="draw" viewBox="' + vb + '" preserveAspectRatio="xMidYMid meet" ' + clean + '>';
   });
@@ -216,48 +224,52 @@ html,body{width:100%;height:100%;overflow:hidden;background:#05050a;color:#f6f6f
   background:linear-gradient(90deg,transparent,rgba(255,255,255,.07),transparent);filter:blur(8px);z-index:8}
 .p{position:absolute;width:5px;height:5px;border-radius:50%;background:rgba(245,179,1,.55);
   filter:blur(.6px);z-index:9;box-shadow:0 0 12px rgba(245,179,1,.5)}
-.content{position:absolute;inset:0;padding:66px 84px 100px;display:flex;flex-direction:column;justify-content:center;z-index:20}
+.content{position:absolute;inset:0;padding:96px 128px 140px;display:flex;flex-direction:column;justify-content:center;z-index:20}
 .content.center{align-items:center;text-align:center}
 .grade{position:absolute;inset:0;z-index:30;pointer-events:none;
   background:radial-gradient(130% 110% at 50% 48%,transparent 52%,rgba(0,0,0,.62) 100%)}
 .bars:before,.bars:after{content:'';position:absolute;left:0;right:0;height:6.2%;background:#000;z-index:40}
 .bars:before{top:0}.bars:after{bottom:0}
 .fade{position:absolute;inset:0;background:#000;z-index:45;opacity:0}
-.kicker{color:#f5b301;font-weight:800;letter-spacing:.30em;text-transform:uppercase;font-size:16px;margin-bottom:22px;
+.kicker{color:#f5b301;font-weight:800;letter-spacing:.30em;text-transform:uppercase;font-size:22px;margin-bottom:26px;
   text-shadow:0 0 22px rgba(245,179,1,.35)}
-.huge{font-size:106px;line-height:.98;font-weight:900;letter-spacing:-.035em}
-.big{font-size:66px;line-height:1.07;font-weight:900;letter-spacing:-.02em}
-.mid{font-size:40px;line-height:1.22;font-weight:700;color:#e9e9ef}
-.small{font-size:25px;color:#a9a9b4;line-height:1.45}
+.huge{font-size:150px;line-height:.98;font-weight:900;letter-spacing:-.035em;text-shadow:0 0 60px rgba(245,179,1,.18)}
+.big{font-size:96px;line-height:1.06;font-weight:900;letter-spacing:-.02em;text-shadow:0 0 50px rgba(245,179,1,.16)}
+.mid{font-size:54px;line-height:1.22;font-weight:700;color:#f2f2f5}
+.small{font-size:30px;color:#d6d6dc;line-height:1.45}
 .gold{color:#f5b301}.red{color:#ef4444}.cyan{color:#22d3ee}.green{color:#22c55e}
 .grad{background:linear-gradient(92deg,#f5b301,#fb7185);-webkit-background-clip:text;background-clip:text;color:transparent}
 .rule{width:104px;height:6px;border-radius:99px;background:linear-gradient(90deg,#f5b301,#fb7185);margin:26px 0;box-shadow:0 0 24px rgba(245,179,1,.5)}
 .rule.c{margin-left:auto;margin-right:auto}
 .heart{width:560px;height:3px;background:linear-gradient(90deg,#ef4444,#fb7185);border-radius:99px;transform-origin:left center;margin:30px auto;box-shadow:0 0 18px rgba(239,68,68,.7)}
-.count{font-size:128px;font-weight:900;letter-spacing:-.045em;line-height:.98;text-shadow:0 0 30px rgba(0,0,0,.6)}
-.lbl{color:#9ca3af;font-size:22px;margin-top:8px;letter-spacing:.04em}
-.stack{display:flex;flex-direction:column;width:100%;gap:14px}
-.band{width:100%;height:288px;margin-top:12px}
+.count{font-size:176px;font-weight:900;letter-spacing:-.045em;line-height:.98;text-shadow:0 0 30px rgba(0,0,0,.6)}
+.lbl{color:#c7c7cf;font-size:28px;margin-top:8px;letter-spacing:.04em}
+.stack{display:flex;flex-direction:column;width:100%;gap:14px;align-items:center;text-align:center}
+.band{width:100%;height:520px;margin-top:16px}
 .band .card{height:100%;display:flex;align-items:center;justify-content:center}
 .card{background:linear-gradient(180deg,rgba(245,179,1,.07),rgba(10,10,16,.55));border:1px solid rgba(245,179,1,.22);
   border-radius:24px;padding:20px;box-shadow:0 30px 90px rgba(0,0,0,.55),inset 0 0 40px rgba(245,179,1,.05)}
 .card svg{max-width:100%;max-height:100%;display:block;filter:drop-shadow(0 0 16px rgba(245,179,1,.22))}
 .cards{display:flex;gap:26px;margin-top:14px;width:100%}
 .cards .card{flex:1;text-align:center;padding:26px 20px}
-.cards .card svg{width:92px;height:92px;margin:0 auto 10px}
-.cards h3{font-size:30px;margin-bottom:8px}
-.cards p{color:#b7b7c2;font-size:19px;line-height:1.4}
-.quote{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:46px;line-height:1.24;max-width:22ch}
+.cards .card svg{width:120px;height:120px;margin:0 auto 12px}
+.cards h3{font-size:40px;margin-bottom:10px}
+.cards p{color:#d6d6dc;font-size:26px;line-height:1.4}
+.quote{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:64px;line-height:1.22;max-width:24ch}
 .word{display:inline-block;margin-right:.26em}
-.mcq{margin-top:16px;display:flex;flex-direction:column;gap:16px;width:900px;max-width:100%}
-.opt{font-size:30px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13);border-radius:16px;padding:18px 24px;text-align:left}
-.opt.right{background:rgba(34,197,94,.16);border-color:#22c55e;box-shadow:0 0 0 1px #22c55e inset,0 0 30px rgba(34,197,94,.25)}
-.opt .tick{float:right;font-weight:900;color:#22c55e;opacity:0}
+.mcq{margin-top:16px;display:flex;flex-direction:column;gap:18px;width:1150px;max-width:100%}
+.opt{font-size:38px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13);border-radius:16px;padding:20px 28px;text-align:left}
+.opt.right{background:rgba(245,179,1,.16);border-color:#f5b301;box-shadow:0 0 0 1px #f5b301 inset,0 0 40px rgba(245,179,1,.35)}
+.opt .tick{float:right;font-weight:900;color:#f5b301;opacity:0}
 .opt.right .tick{opacity:1}
-.bullets{list-style:none;display:flex;flex-direction:column;gap:15px;margin-top:10px}
-.bullets li{position:relative;padding-left:30px;font-size:26px;line-height:1.4;color:#e7e7ea}
+.bullets{list-style:none;display:flex;flex-direction:column;gap:18px;margin-top:12px;text-align:left;width:100%;max-width:1200px}
+.bullets li{position:relative;padding-left:36px;font-size:32px;line-height:1.4;color:#f0f0f3}
 .bullets li:before{content:'';position:absolute;left:0;top:.6em;width:12px;height:12px;border-radius:4px;background:linear-gradient(135deg,#f5b301,#22d3ee)}
-table.tbl{width:100%;border-collapse:collapse;font-size:20px;margin-top:14px}
+.split{display:flex;align-items:center;gap:70px;width:100%}
+.split .text{flex:1;min-width:0;text-align:left}
+.split .art{flex:0 0 50%;min-width:0}
+.split .big,.split .quote,.split .small{text-align:left}
+table.tbl{width:100%;border-collapse:collapse;font-size:22px;margin-top:14px;text-align:left}
 table.tbl th,table.tbl td{text-align:left;padding:8px 12px;border-bottom:1px solid rgba(255,255,255,.10)}
 table.tbl th{color:#f5b301;font-size:15px;text-transform:uppercase;letter-spacing:.08em}
 `;
@@ -428,7 +440,7 @@ async function main() {
   const outDir = path.resolve(String(arg('out', 'out/' + topic.tag)));
   const fps = parseInt(arg('fps', '24'), 10) || 24;
   const tts = String(arg('tts', 'sapi'));
-  const width = 1280, height = 720;
+  const width = 1920, height = 1080;
   const framesRoot = path.join(outDir, 'frames');
   const clipsDir = path.join(outDir, 'clips');
   fs.mkdirSync(framesRoot, { recursive: true });
