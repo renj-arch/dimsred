@@ -55,6 +55,7 @@
   var grid = document.getElementById('grid');
   var empty = document.getElementById('empty');
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+  function srcOf(v) { return /^https?:\/\//i.test(String(v || '')) ? esc(v) : '/' + esc(v); }
   function titleOf(rel) { var s = rel.split('/').pop().replace(/^lesson-/, '').replace(/\.html$/, ''); return s.replace(/-/g, ' '); }
   fetch('/data/lesson-videos.json?cb=' + Date.now(), { cache: 'no-store' })
     .then(function (r) { return r.ok ? r.json() : null; })
@@ -63,7 +64,7 @@
       if (m && m.lessons) {
         Object.keys(m.lessons).forEach(function (rel) {
           var e = m.lessons[rel];
-          if (!e || !e.video || e.video.indexOf('media/') !== 0 || e.truncated) return;
+          if (!e || !e.video || !(/^media\//.test(e.video) || /^https?:\/\//i.test(e.video)) || e.truncated) return;
           items.push({ rel: rel, e: e });
         });
       }
@@ -75,7 +76,7 @@
         var mins = Math.max(1, Math.round((e.durationSec || 0) / 60));
         var exam = rel.split('/')[0].toUpperCase();
         return '<div class="card">' +
-          '<video controls preload="metadata" src="/' + esc(e.video) + '"></video>' +
+          '<video controls preload="metadata" src="' + srcOf(e.video) + '"></video>' +
           '<div class="body">' +
             '<div class="t">' + esc(titleOf(rel)) + '</div>' +
             '<div class="l">' + esc(exam) + ' · ' + mins + ' min · ' + (e.slides || 0) + ' slides · ' + (e.coverage || 100) + '% of the lesson covered</div>' +
