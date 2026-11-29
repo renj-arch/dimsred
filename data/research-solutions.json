@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-28T19:46:34.576Z",
+  "updatedAt": "2026-11-29T06:12:46.025Z",
   "note": "Original methods from the Vlymbooq Research Team. Every published method is checked against an independent solve. \"Original\" means original to this lab; no world-first claim is made.",
   "solutions": [
     {
@@ -35023,6 +35023,445 @@
       "note": "The Scientist and Verifier disagreed; this method is kept for review, not published as verified.",
       "model": "qwen3.5:9b",
       "generatedAt": "2026-11-28T19:46:34.060Z"
+    },
+    {
+      "id": "6cddfba8cb7d353c",
+      "exam": "jee",
+      "paperSlug": "full-2026-11-28-jee-paper2b",
+      "paperTitle": "JEE Main — Paper 2B (B.Planning) (Full Paper)",
+      "paperPath": "jee/mock-tests/full-2026-11-28-jee-paper2b.html",
+      "paperFile": "full-2026-11-28-jee-paper2b.json",
+      "questionNumber": 1,
+      "section": "Mathematics",
+      "question": "Using the Maclaurin polynomial of degree 3 for sin x, the error in approximating sin(0.1) is at most:",
+      "options": [
+        {
+          "label": "A",
+          "text": "4.2×10^-6",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "1.7×10^-4",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "8.3×10^-5",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "2.1×10^-7",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": false,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Identify Maclaurin polynomial of degree 3 for sin x: P₃(x)=x−x³/6",
+        "Use Lagrange remainder: |R₃| ≤ M|x|⁴/4! where M = max|sin⁽⁴⁾(ξ)| = 1",
+        "Plug x=0.1: |R₃| ≤ (0.1)⁴/24 = 1×10⁻⁴/24 ≈ 4.2×10⁻⁶"
+      ],
+      "verifierCheck": "",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Lagrange bound with 1",
+          "idea": "Use max derivative = 1 for sin/cos to bound error",
+          "kind": "shortcut",
+          "seconds": 5,
+          "steps": [
+            "Error ≤ (0.1)^4/4! since |sin^(4)(c)|≤1",
+            "Compute 0.0001/24 = 4.17e-6",
+            "Match to 4.2e-6 → A"
+          ]
+        },
+        {
+          "name": "Recall error formula",
+          "idea": "Memorize sin x degree-3 error bound is x^4/24",
+          "kind": "mnemonic",
+          "seconds": 8,
+          "steps": [
+            "Recall: sin x error after degree 3 ≤ x^4/24",
+            "Plug x=0.1: 1e-4/24 ≈ 4.2e-6",
+            "Select A"
+          ]
+        },
+        {
+          "name": "Quick mental division",
+          "idea": "Compute (0.1)^4/24 by simple arithmetic",
+          "kind": "estimate",
+          "seconds": 10,
+          "steps": [
+            "0.1^4 = 0.0001",
+            "24*4 = 96, so 0.0001/24 ≈ 4.1667e-6",
+            "Round to 4.2e-6 → A"
+          ]
+        }
+      ],
+      "status": "review",
+      "note": "The Scientist and Verifier disagreed; this method is kept for review, not published as verified.",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-11-29T06:10:54.036Z"
+    },
+    {
+      "id": "6f287a2dff44a7aa",
+      "exam": "jee",
+      "paperSlug": "full-2026-11-28-jee-paper2b",
+      "paperTitle": "JEE Main — Paper 2B (B.Planning) (Full Paper)",
+      "paperPath": "jee/mock-tests/full-2026-11-28-jee-paper2b.html",
+      "paperFile": "full-2026-11-28-jee-paper2b.json",
+      "questionNumber": 2,
+      "section": "Mathematics",
+      "question": "Let f : ℝ → ℝ satisfy the Cauchy functional equation f(x + y) = f(x) + f(y) for all real x, y. If f is differentiable at x = 0, then f'(x) for any x is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "f'(0)",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "x f'(0)",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "0",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "f'(0) + x",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "f(0) = f(0+0) = f(0)+f(0) ⇒ f(0)=0",
+        "f'(0) = lim_{h→0} f(h)/h exists by differentiability at 0",
+        "For any x, f'(x) = lim_{h→0} (f(x+h)-f(x))/h = lim_{h→0} (f(x)+f(h)-f(x))/h = lim_{h→0} f(h)/h = f'(0)",
+        "Thus f'(x) = f'(0) for all x"
+      ],
+      "verifierCheck": "Since f satisfies f(x+y)=f(x)+f(y), we have f(0)=0. Differentiability at 0 gives f'(0)=lim_{h→0} f(h)/h. For any x, f'(x)=lim_{h→0} (f(x+h)-f(x))/h = lim_{h→0} f(h)/h = f'(0). Hence f'(x)=f'(0) for all x.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Constant Derivative",
+          "idea": "Derivative of additive function is constant if it exists at 0",
+          "kind": "mnemonic",
+          "seconds": 3,
+          "steps": [
+            "Additive functions have f'(x)=f'(0) if differentiable at 0.",
+            "No computation needed; recall standard result."
+          ]
+        },
+        {
+          "name": "Difference Quotient",
+          "idea": "Use additivity to relate f'(x) to f'(0) directly",
+          "kind": "shortcut",
+          "seconds": 5,
+          "steps": [
+            "Write f(x+h) = f(x) + f(h) by additivity.",
+            "Form difference quotient: (f(x+h)-f(x))/h = f(h)/h.",
+            "Take limit h→0: f'(x) = f'(0)."
+          ]
+        },
+        {
+          "name": "Linear Form",
+          "idea": "Additive + differentiable at 0 implies f(x)=f'(0)x",
+          "kind": "shortcut",
+          "seconds": 5,
+          "steps": [
+            "Additivity gives f(q)=qf(1) for rational q.",
+            "Differentiability at 0 implies continuity, so f(x)=cx for all real x.",
+            "Then f'(x)=c=f'(0)."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-11-29T06:11:26.720Z"
+    },
+    {
+      "id": "d94901b38cb46df9",
+      "exam": "jee",
+      "paperSlug": "full-2026-11-28-jee-paper2b",
+      "paperTitle": "JEE Main — Paper 2B (B.Planning) (Full Paper)",
+      "paperPath": "jee/mock-tests/full-2026-11-28-jee-paper2b.html",
+      "paperFile": "full-2026-11-28-jee-paper2b.json",
+      "questionNumber": 4,
+      "section": "Mathematics",
+      "question": "The composition of a binary azeotrope shifts with a change in total pressure primarily because:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Total pressure alters the molecular weights of components",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "Pure-component vapor pressures have different temperature dependencies",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "Liquid molar volumes of the components become equal at the azeotrope",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "Activity coefficients of both components become unity",
+          "correct": false
+        }
+      ],
+      "key": "B",
+      "answer": "B",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "At a binary azeotrope, the vapor and liquid compositions are equal, leading to the condition γ₁P₁ˢᵃᵗ = γ₂P₂ˢᵃᵗ = P.",
+        "Changing total pressure alters the boiling temperature, which changes the pure-component saturation vapor pressures P₁ˢᵃᵗ and P₂ˢᵃᵗ.",
+        "Because the temperature dependencies of P₁ˢᵃᵗ and P₂ˢᵃᵗ differ (different enthalpies of vaporization), their ratio changes with temperature, shifting the composition at which the activity coefficients satisfy the azeotropic condition."
+      ],
+      "verifierCheck": "A binary azeotrope occurs when the liquid and vapor compositions are identical, which depends on the relative volatilities of the components. Changing the total pressure alters the boiling temperature of the mixture, and because the pure‑component vapor pressures have different temperature dependencies (different enthalpies of vaporization), the relative volatility changes with pressure. This shift in relative volatility moves the composition at which the liquid and vapor phases become identical, i.e., the azeotropic composition. The other options do not directly affect the pressure‑dependent shift: molecular weights are unchanged, liquid molar volumes do not become equal at the azeotrope, and activity coefficients are not forced to unity by pressure.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "P-T-x Chain",
+          "idea": "Pressure sets T, T sets vapor pressures, vapor pressures set azeotrope",
+          "kind": "mnemonic",
+          "seconds": 3,
+          "steps": [
+            "P_total ↑/↓ → Boiling T ↑/↓",
+            "T change → P1° and P2° change at DIFFERENT rates",
+            "P1°/P2° ratio shifts → Azeotrope composition shifts"
+          ]
+        },
+        {
+          "name": "Eliminate Impossibles",
+          "idea": "Three options violate basic thermodynamics; only B remains",
+          "kind": "shortcut",
+          "seconds": 4,
+          "steps": [
+            "A: Molecular weights are constants, pressure-independent",
+            "C: Molar volumes never equal at azeotrope (no such rule)",
+            "D: Activity coefficients = 1 only for ideal solutions, not azeotropes",
+            "B is the only physically valid statement"
+          ]
+        },
+        {
+          "name": "Vapor Pressure Divergence",
+          "idea": "Different dP°/dT slopes shift P1°/P2° ratio when boiling T changes",
+          "kind": "invariant",
+          "seconds": 5,
+          "steps": [
+            "Total pressure change alters boiling temperature",
+            "Pure component vapor pressures have different temperature dependencies (Antoine slopes)",
+            "Vapor pressure ratio P1°/P2° changes at new temperature",
+            "Azeotrope composition depends on this ratio → shifts"
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-11-29T06:11:46.020Z"
+    },
+    {
+      "id": "1eb8e95492d55b90",
+      "exam": "jee",
+      "paperSlug": "full-2026-11-28-jee-paper2b",
+      "paperTitle": "JEE Main — Paper 2B (B.Planning) (Full Paper)",
+      "paperPath": "jee/mock-tests/full-2026-11-28-jee-paper2b.html",
+      "paperFile": "full-2026-11-28-jee-paper2b.json",
+      "questionNumber": 7,
+      "section": "Mathematics",
+      "question": "The number of ways to triangulate a convex polygon with 7 vertices is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "42",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "132",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "429",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "1430",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": false,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "The number of triangulations of a convex polygon with n vertices is the (n-2)th Catalan number.",
+        "For n=7, we need the 5th Catalan number C_5.",
+        "Catalan numbers: C_0=1, C_1=1, C_2=2, C_3=5, C_4=14, C_5=42.",
+        "Thus the number of ways is 42.",
+        "Option A corresponds to 42."
+      ],
+      "verifierCheck": "",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Known Sequence",
+          "idea": "Memorized Catalan numbers",
+          "kind": "mnemonic",
+          "seconds": 3,
+          "steps": [
+            "Catalan sequence: 1, 1, 2, 5, 14, 42, 132, 429...",
+            "7 vertices corresponds to 5th Catalan = 42"
+          ]
+        },
+        {
+          "name": "Recursive Catalan",
+          "idea": "Build Catalan numbers up to C5",
+          "kind": "mnemonic",
+          "seconds": 4,
+          "steps": [
+            "Recall C0=1, C1=1, C2=2, C3=5, C4=14",
+            "Next Catalan C5 = 42"
+          ]
+        },
+        {
+          "name": "Catalan Formula",
+          "idea": "Direct binomial computation",
+          "kind": "shortcut",
+          "seconds": 5,
+          "steps": [
+            "Compute binomial coefficient C(10,5) = 252",
+            "Divide by 6 to get 42"
+          ]
+        }
+      ],
+      "status": "review",
+      "note": "The Scientist and Verifier disagreed; this method is kept for review, not published as verified.",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-11-29T06:12:07.139Z"
+    },
+    {
+      "id": "bafd7a9ee866f994",
+      "exam": "jee",
+      "paperSlug": "full-2026-11-28-jee-paper2b",
+      "paperTitle": "JEE Main — Paper 2B (B.Planning) (Full Paper)",
+      "paperPath": "jee/mock-tests/full-2026-11-28-jee-paper2b.html",
+      "paperFile": "full-2026-11-28-jee-paper2b.json",
+      "questionNumber": 15,
+      "section": "Mathematics",
+      "question": "Which of the following is a primitive 12th root of unity?",
+      "options": [
+        {
+          "label": "A",
+          "text": "cos(π/6) + i sin(π/6)",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "cos(π/3) + i sin(π/3)",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "cos(π/2) + i sin(π/2)",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "cos(2π/3) + i sin(2π/3)",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": false,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "A primitive nth root of unity is a complex number z such that z^n = 1 and z^k ≠ 1 for 1 ≤ k < n.",
+        "The 12th roots of unity are e^(2πi k/12) for k = 0,1,...,11. The primitive ones correspond to k with gcd(k,12)=1, i.e., k = 1,5,7,11.",
+        "Option A: cos(π/6)+i sin(π/6) = e^(iπ/6) = e^(2πi·1/12) → k=1, gcd(1,12)=1 → primitive.",
+        "Option B: cos(π/3)+i sin(π/3) = e^(iπ/3) = e^(2πi·4/12) → k=4, gcd(4,12)=4 ≠ 1 → not primitive.",
+        "Option C: cos(π/2)+i sin(π/2) = e^(iπ/2) = e^(2πi·6/12) → k=6, gcd(6,12)=6 ≠ 1 → not primitive.",
+        "Option D: cos(2π/3)+i sin(2π/3) = e^(i2π/3) = e^(2πi·8/12) → k=8, gcd(8,12)=4 ≠ 1 → not primitive."
+      ],
+      "verifierCheck": "",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Primitive Root Angles",
+          "idea": "Memorize the four primitive 12th root angles and match",
+          "kind": "mnemonic",
+          "seconds": 3,
+          "steps": [
+            "Recall primitive 12th roots: π/6, 5π/6, 7π/6, 11π/6",
+            "Scan options: only A (π/6) is in the list",
+            "Select A"
+          ]
+        },
+        {
+          "name": "Coprime Angle Check",
+          "idea": "Express angles as kπ/6 and test gcd(k,12)=1",
+          "kind": "shortcut",
+          "seconds": 5,
+          "steps": [
+            "Write each option angle as kπ/6: A=π/6→k=1, B=π/3=2π/6→k=2, C=π/2=3π/6→k=3, D=2π/3=4π/6→k=4",
+            "Check which k is coprime to 12: gcd(1,12)=1, others >1",
+            "Only A satisfies primitive condition"
+          ]
+        },
+        {
+          "name": "Order Elimination",
+          "idea": "Compute multiplicative order of each candidate; primitive 12th root has order 12",
+          "kind": "invariant",
+          "seconds": 10,
+          "steps": [
+            "For angle θ, order = smallest n with nθ multiple of 2π",
+            "A: θ=π/6 → n=12; B: π/3 → n=6; C: π/2 → n=4; D: 2π/3 → n=3",
+            "Only A has order 12"
+          ]
+        }
+      ],
+      "status": "review",
+      "note": "The Scientist and Verifier disagreed; this method is kept for review, not published as verified.",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-11-29T06:12:45.284Z"
     }
   ]
 }
