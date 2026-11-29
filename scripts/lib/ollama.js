@@ -59,6 +59,7 @@ const NVAPI = process.env.NVAPI === '1';
 const _nvModel = require('./nvidia-models').resolve(process.env.NVIDIA_MODEL);
 const NVIDIA_MODEL = _nvModel.id;
 const NVIDIA_MODEL_TIER = _nvModel.tier;
+let LAST_MODEL_ID = NVIDIA_MODEL;
 const NVIDIA_KEY = process.env.NVIDIA_API_KEY || '';
 const NVIDIA_URL = process.env.NVIDIA_URL || 'https://integrate.api.nvidia.com/v1/chat/completions';
 const NVIDIA_MAX_TOKENS = 16384;
@@ -259,6 +260,7 @@ async function callNvidia(messages, opts) {
   }
   const wanted = opts && opts.model ? require('./nvidia-models').resolve(opts.model) : null;
   const modelId = (wanted && wanted.id) ? wanted.id : NVIDIA_MODEL;
+  LAST_MODEL_ID = modelId;
   const ctrl = new AbortController();
   const timer = setTimeout(function () { ctrl.abort(); }, opts.timeoutMs || 240000);
   try {
@@ -426,8 +428,8 @@ async function callLLMOnce(messages, opts) {
   if (NVAPI && NVIDIA_KEY) {
     try {
       const nv = await callNvidia(messages, opts);
-      LAST_SERVED = 'NVIDIA NIM ' + NVIDIA_MODEL;
-      log('served by NVIDIA NIM ' + NVIDIA_MODEL);
+      LAST_SERVED = 'NVIDIA NIM ' + LAST_MODEL_ID;
+      log('served by NVIDIA NIM ' + LAST_MODEL_ID);
       return nv;
     } catch (e) {
       log('NVIDIA NIM failed (' + e.message + ') - trying the next backend');
