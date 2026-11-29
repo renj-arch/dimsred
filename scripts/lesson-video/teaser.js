@@ -410,7 +410,7 @@ async function main() {
     const rel = String(arg('lesson', 'upsc/course/mains-gs1/lesson-ancient-india.html'));
     const built = buildLessonScenes(rel, String(arg('chapter', '')));
     const slugf = String(built.heading).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'chapter';
-    topicKey = 'film-' + slugf;
+    topicKey = 'lessonfilm-' + slugf;
     topic = { tag: topicKey, lesson: rel, scenes: built.scenes, heading: built.heading };
     console.log('lesson film: ' + built.heading + ' — ' + built.scenes.length + ' scenes');
   } else {
@@ -481,7 +481,7 @@ async function main() {
       }
       const clip = path.join(clipsDir, 'scene-' + String(i).padStart(2, '0') + '.mp4');
       sh('ffmpeg', ['-y', '-framerate', String(fps), '-i', path.join(dir, '%05d.png'), '-i', wav,
-        '-af', 'apad', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p',
+        '-af', 'apad', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '23', '-pix_fmt', 'yuv420p',
         '-c:a', 'aac', '-b:a', '160k', '-ar', '44100', '-ac', '2', '-t', duration.toFixed(3), clip]);
       clips.push(clip);
       total += duration;
@@ -506,9 +506,9 @@ async function main() {
   // Film grade + grain, and the bed under the narration.
   const outFile = path.join(outDir, 'teaser.mp4');
   sh('ffmpeg', ['-y', '-i', raw, '-i', bed, '-filter_complex',
-    '[0:v]curves=preset=medium_contrast,eq=saturation=1.12:contrast=1.05,vignette=PI/5,noise=alls=5:allf=t[v];' +
+    '[0:v]curves=preset=medium_contrast,eq=saturation=1.12:contrast=1.05,vignette=PI/6[v];' +
     '[1:a]volume=0.16[b];[0:a][b]amix=inputs=2:duration=first:dropout_transition=0[a]',
-    '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p',
+    '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '23', '-pix_fmt', 'yuv420p',
     '-c:a', 'aac', '-b:a', '160k', outFile]);
 
   const dur = ffprobeDuration(outFile);
