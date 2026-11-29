@@ -1,24 +1,25 @@
 'use strict';
 /**
- * teaser.js — a short, high-motion "hook" video for one topic.
+ * teaser.js — cinematic topic videos (a "hook", not a whole lecture).
  *
- * The long lecture renderer (render.js) narrates a whole lesson slide by slide.
- * This is the opposite: ~90 seconds, one idea, kinetic typography, animated
- * counters and a quote that lands word by word, ending on a quick check.
+ * Visuals are built as a deterministic HTML timeline: window.__seek(p) drives a
+ * camera push-in, parallax, kinetic type, particle drift, cartoon draw-on and a
+ * dip-to-black, so Playwright can screenshot exact frames for the whole scene.
+ * The lesson's own passage cartoons are reused (extracted by keyword), and the
+ * final cut gets a film grade, grain and a low ambient score.
  *
- * Frames are driven by window.__seek(p), so Playwright screenshots exact frames
- * at p = t/duration for the *whole* scene — animation runs the entire time, not
- * just for the first few seconds.
- *
- * Usage:
- *   node scripts/lesson-video/teaser.js --out out/teaser-ashoka --fps 24
- *   node scripts/lesson-video/teaser.js --tts piper --piper-model /path/en_US-lessac-medium.onnx
+ * Runs on CI:  node scripts/lesson-video/teaser.js --next --tts piper
+ *              node scripts/lesson-video/teaser.js --topic ashoka-kalinga --tts piper
+ *              node scripts/lesson-video/teaser.js --remaining
  */
 
 const fs = require('fs');
 const path = require('path');
 const { spawnSync } = require('child_process');
 const { sapi, silentWav, ffprobeDuration } = require('./render');
+
+const ROOT = path.resolve(__dirname, '..', '..');
+const STATE = path.join(ROOT, 'data', 'teaser-state.json');
 
 function sh(cmd, args, opts) {
   const r = spawnSync(cmd, args, { encoding: 'utf8', maxBuffer: 128 * 1024 * 1024, ...(opts || {}) });
@@ -34,173 +35,277 @@ function arg(name, def) {
 }
 const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
+// ------------------------------------------------------- lesson cartoons
+const CARTOON_RE = /<figure class="passage-cartoon"[\s\S]*?<\/figure>/g;
+const cartoonCache = {};
+function lessonCartoon(lessonRel, keyword) {
+  if (!keyword) return '';
+  if (!cartoonCache[lessonRel]) cartoonCache[lessonRel] = fs.readFileSync(path.join(ROOT, lessonRel), 'utf8');
+  const html = cartoonCache[lessonRel];
+  const figs = html.match(CARTOON_RE) || [];
+  const re = new RegExp(keyword, 'i');
+  const blk = figs.find((b) => re.test(b));
+  if (!blk) { console.error('  no cartoon matching /' + keyword + '/ in ' + lessonRel); return ''; }
+  const svg = (blk.match(/<svg[\s\S]*?<\/svg>/) || [''])[0];
+  return svg.replace(/<svg\b([^>]*?)\/?>/i, (m, a) => {
+    const clean = a.replace(/\s(width|height|class)="[^"]*"/gi, '').replace(/\sviewBox="[^"]*"/gi, '');
+    const vb = (svg.match(/viewBox="([^"]+)"/) || [])[1] || '0 0 560 320';
+    return '<svg class="draw" viewBox="' + vb + '" preserveAspectRatio="xMidYMid meet" ' + clean + '>';
+  });
+}
+
+// ------------------------------------------------------- tiny icon set
+const I = 'fill="none" stroke-linecap="round" stroke-linejoin="round"';
+const ICONS = {
+  dove: `<svg class="draw" data-art-at="0.22" viewBox="0 0 120 120" ${I} stroke="#22d3ee" stroke-width="5"><path d="M58 34 C70 20 96 22 104 42 C112 62 98 80 78 80 C72 90 58 92 50 84 C40 90 26 84 28 72 C16 72 10 58 18 50 C26 42 38 44 44 52 C46 42 50 38 58 34 Z"/><path d="M58 34 L58 22 L70 26"/><circle cx="86" cy="44" r="2.6" fill="#22d3ee" stroke="none"/></svg>`,
+  lotus: `<svg class="draw" data-art-at="0.26" viewBox="0 0 120 120" ${I} stroke="#f5b301" stroke-width="5"><path d="M60 34 C50 50 50 70 60 84 C70 70 70 50 60 34 Z"/><path d="M60 84 C46 78 30 80 20 90 C32 100 50 98 60 84 Z"/><path d="M60 84 C74 78 90 80 100 90 C88 100 70 98 60 84 Z"/><path d="M60 84 C56 94 54 102 56 108 C62 104 64 96 60 84 Z"/></svg>`,
+  well: `<svg class="draw" data-art-at="0.30" viewBox="0 0 120 120" ${I} stroke="#22d3ee" stroke-width="5"><path d="M30 52 L90 52 L82 104 L38 104 Z"/><path d="M30 52 L38 42 L82 42 L90 52"/><path d="M42 18 L78 18 M60 18 L60 42"/><path d="M60 42 L60 58"/><circle cx="60" cy="64" r="6"/><path d="M42 80 C50 88 70 88 78 80"/></svg>`,
+  grid: `<svg class="draw" data-art-at="0.22" viewBox="0 0 120 120" ${I} stroke="#22d3ee" stroke-width="5"><rect x="22" y="22" width="76" height="76" rx="6"/><path d="M22 48 L98 48 M22 74 L98 74 M48 22 L48 98 M74 22 L74 98"/></svg>`,
+  drop: `<svg class="draw" data-art-at="0.26" viewBox="0 0 120 120" ${I} stroke="#22d3ee" stroke-width="5"><path d="M60 20 C80 48 92 66 92 80 C92 98 78 108 60 108 C42 108 28 98 28 80 C28 66 40 48 60 20 Z"/><path d="M46 82 C50 90 60 92 68 88"/></svg>`,
+  brick: `<svg class="draw" data-art-at="0.30" viewBox="0 0 120 120" ${I} stroke="#f5b301" stroke-width="5"><rect x="18" y="30" width="84" height="62" rx="4"/><path d="M18 51 L102 51 M18 72 L102 72 M46 30 L46 51 M74 51 L74 72 M46 72 L46 93"/></svg>`,
+  zero: `<svg class="draw" data-art-at="0.22" viewBox="0 0 120 120" ${I} stroke="#f5b301" stroke-width="6"><ellipse cx="60" cy="60" rx="30" ry="40"/></svg>`,
+  book: `<svg class="draw" data-art-at="0.26" viewBox="0 0 120 120" ${I} stroke="#22d3ee" stroke-width="5"><path d="M60 30 C46 20 26 20 18 26 L18 92 C26 86 46 86 60 96 C74 86 94 86 102 92 L102 26 C94 20 74 20 60 30 Z"/><path d="M60 30 L60 96"/></svg>`,
+  star: `<svg class="draw" data-art-at="0.30" viewBox="0 0 120 120" ${I} stroke="#f5b301" stroke-width="5"><path d="M60 18 L74 48 L106 52 L82 74 L88 106 L60 90 L32 106 L38 74 L14 52 L46 48 Z"/></svg>`,
+};
+
+// ------------------------------------------------------- topics
+const TOPICS = {
+  'ashoka-kalinga': {
+    tag: 'teaser-ashoka',
+    lesson: 'upsc/course/mains-gs1/lesson-ancient-india.html',
+    scenes: [
+      { kind: 'hook', kicker: '261 BCE', headline: '<span class="red">Kalinga</span> refused&nbsp;to&nbsp;kneel.', sub: 'The war that followed broke the man who won it.', narration: '261 BCE. In eastern India, one kingdom refused to kneel. The war that followed would break the man who won it.' },
+      { kind: 'split', kicker: 'The Emperor', headline: 'ASHOKA', grad: true, lines: ['Conscience over conquest.'], cartoon: 'ASHOKA', narration: 'Ashoka. The emperor who chose conscience over conquest.' },
+      { kind: 'split', kicker: 'The War', headline: 'One kingdom stood <span class="gold">independent</span>.', lines: ['Ashoka\u2019s armies <span class="red">crushed</span> Kalinga.', 'Victory had a price.'], cartoon: 'SIEGE', narration: 'Kalinga was rich, independent and proud. Ashoka\u2019s armies crushed it \u2014 but victory came with a body count no throne could justify.' },
+      { kind: 'stats', kicker: 'The Cost', stats: [{ value: 100000, label: 'killed', cls: 'red' }, { value: 150000, label: 'taken away', cls: 'gold' }], narration: 'The edicts record it plainly. Over one hundred thousand dead. One hundred and fifty thousand taken away.' },
+      { kind: 'quote', kicker: 'Rock Edict XIII', quote: 'The slaughter, the death, the deportation \u2014 weighed heavily on the Beloved of the Gods.', by: '\u2014 Ashoka, on Kalinga', cartoon: 'Edict', narration: 'In Rock Edict Thirteen he writes: the slaughter, the death, the deportation \u2014 weighed heavily on the Beloved of the Gods. This is a king, confessing.' },
+      { kind: 'cards', kicker: 'The Turn', cards: [{ icon: 'dove', title: 'Ahimsa', text: 'Non-violence as policy.' }, { icon: 'lotus', title: 'Tolerance', text: 'Respect for every sect.' }, { icon: 'well', title: 'Welfare', text: 'Roads, wells, hospitals.' }], narration: 'So he changed course. Ahimsa, non-violence. Tolerance for every sect. And welfare: roads, wells, hospitals. Power, redirected.' },
+      { kind: 'split', kicker: 'The Legacy', headline: 'Dhamma crossed <span class="grad">borders</span>.', lines: ['<span class="cyan">Sri Lanka</span> \u00b7 <span class="gold">Central Asia</span> \u00b7 the <span class="cyan">Greek world</span>', 'The lion capital still stands on India\u2019s emblem.'], cartoon: 'ASHOKA', narration: 'His Dhamma crossed borders \u2014 to Sri Lanka, to Central Asia, to the Greek world. The lion capital still stands on India\u2019s emblem today.' },
+      { kind: 'mcq', kicker: 'Quick Check', q: 'What did Ashoka do after Kalinga?', options: ['Built a larger army', 'Embraced Dhamma', 'Abandoned India'], answer: 1, narration: 'Quick check. What did Ashoka do after Kalinga? ... He embraced Dhamma. Not conquest \u2014 conscience.' },
+      { kind: 'close', lines: ['History isn\u2019t dates.', 'It\u2019s <span class="gold">decisions</span>.'], mark: 'vlymbooq', narration: 'History isn\u2019t just dates. It\u2019s decisions. vlymbooq.' },
+    ],
+  },
+  'indus-cities': {
+    tag: 'teaser-indus',
+    lesson: 'upsc/course/mains-gs1/lesson-ancient-india.html',
+    scenes: [
+      { kind: 'hook', kicker: '2500 BCE', headline: 'A city on a <span class="cyan">grid</span>.', sub: 'With drains some cities still envy.', narration: '2500 BCE. A city laid out on a perfect grid, with covered drains running under the streets.' },
+      { kind: 'split', kicker: 'The Plan', headline: 'MOHENJO-DARO', grad: true, lines: ['North\u2013south and east\u2013west streets.', 'A citadel above a lower town.'], cartoon: 'Citadel', narration: 'Mohenjo-daro. Streets ran north to south and east to west, with a raised citadel above the lower town.' },
+      { kind: 'cards', kicker: 'The Engineering', cards: [{ icon: 'grid', title: 'Grid streets', text: 'Aligned, wide, planned.' }, { icon: 'drop', title: 'Covered drains', text: 'House to street to soak-pit.' }, { icon: 'brick', title: 'Standard bricks', text: 'Same ratio, everywhere.' }], narration: 'Grid streets. Covered drains connecting every house to the street. And bricks cut to one standard ratio across a thousand kilometres.' },
+      { kind: 'split', kicker: 'The Great Bath', headline: 'Water at the <span class="cyan">centre</span>.', lines: ['A tank sealed with bitumen.', 'Steps down on every side.'], cartoon: 'Grid Streets', narration: 'At the centre, the Great Bath: a tank sealed with bitumen, with steps down on every side.' },
+      { kind: 'split', kicker: 'The Decline', headline: 'The cities <span class="red">emptied</span>.', lines: ['Rivers shifted; trade thinned.', 'The script remains unread.'], cartoon: 'Standard Bricks', narration: 'Then the rivers shifted and the trade thinned. The cities emptied \u2014 and their script is still unread.' },
+      { kind: 'mcq', kicker: 'Quick Check', q: 'What defines an Indus city?', options: ['Temple pyramids', 'Grid streets and covered drains', 'Iron weapons'], answer: 1, narration: 'Quick check. What defines an Indus city? Grid streets and covered drains.' },
+      { kind: 'close', lines: ['Cities that planned', 'for <span class="gold">people</span>.'], mark: 'vlymbooq', narration: 'Cities that planned for people. vlymbooq.' },
+    ],
+  },
+  'gupta-golden-age': {
+    tag: 'teaser-gupta',
+    lesson: 'upsc/course/mains-gs1/lesson-ancient-india.html',
+    scenes: [
+      { kind: 'hook', kicker: '320\u2013550 CE', headline: 'Zero. Decimal. <span class="gold">Gold.</span>', sub: 'The age India still calls golden.', narration: '320 to 550 CE. Zero, the decimal place, and gold. The age India still calls golden.' },
+      { kind: 'split', kicker: 'The Science', headline: 'GUPTA INDIA', grad: true, lines: ['Aryabhata\u2019s Aryabhatiya, 499 CE.', 'Place value and the zero sign.'], cartoon: 'Archer Type', narration: 'Aryabhata\u2019s Aryabhatiya in 499 CE set out place value and the zero sign.' },
+      { kind: 'cards', kicker: 'The Achievements', cards: [{ icon: 'zero', title: 'Zero', text: 'A number, not a gap.' }, { icon: 'star', title: 'Astronomy', text: 'Eclipses, planetary motion.' }, { icon: 'book', title: 'Nalanda', text: 'A university of the world.' }], narration: 'Zero became a number. Astronomers tracked the planets. And Nalanda drew students from across Asia.' },
+      { kind: 'split', kicker: 'The Art', headline: 'Stone into <span class="gold">poetry</span>.', lines: ['Temples at Deogarh and Udayagiri.', 'Kalidasa\u2019s plays and verse.'], cartoon: 'Var\u0101ha Relief', narration: 'Temples at Deogarh and Udayagiri turned stone into poetry, while Kalidasa wrote plays and verse.' },
+      { kind: 'mcq', kicker: 'Quick Check', q: 'Who wrote the Aryabhatiya?', options: ['Varahamihira', 'Aryabhata', 'Brahmagupta'], answer: 1, narration: 'Quick check. Who wrote the Aryabhatiya? Aryabhata.' },
+      { kind: 'close', lines: ['An age that', 'counted <span class="gold">everything</span>.'], mark: 'vlymbooq', narration: 'An age that counted everything. vlymbooq.' },
+    ],
+  },
+};
+
+// ------------------------------------------------------- cinematic shell
 const CSS = `
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{width:100%;height:100%;overflow:hidden;background:#07070c;color:#f6f6f8;
+html,body{width:100%;height:100%;overflow:hidden;background:#05050a;color:#f6f6f8;
   font-family:Inter,'Segoe UI',system-ui,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-.stage{position:absolute;inset:0;padding:66px 84px 92px;display:flex;flex-direction:column;justify-content:center;
+.viewport{position:absolute;inset:0;overflow:hidden;background:#05050a}
+.bg{position:absolute;inset:-12%;
   background:
-    radial-gradient(1200px 720px at 82% -12%,rgba(245,179,1,.12),transparent 60%),
-    radial-gradient(900px 620px at -12% 112%,rgba(34,211,238,.11),transparent 60%),
-    #07070c}
-.center{align-items:center;text-align:center}
-.kicker{color:#f5b301;font-weight:800;letter-spacing:.30em;text-transform:uppercase;font-size:16px;margin-bottom:24px}
-.huge{font-size:108px;line-height:.98;font-weight:900;letter-spacing:-.035em}
-.big{font-size:70px;line-height:1.06;font-weight:900;letter-spacing:-.02em}
+    radial-gradient(1200px 760px at 78% -8%,rgba(245,179,1,.20),transparent 58%),
+    radial-gradient(900px 640px at -8% 112%,rgba(34,211,238,.15),transparent 60%),
+    radial-gradient(760px 520px at 52% 122%,rgba(239,68,68,.10),transparent 60%),
+    #05050a}
+.world{position:absolute;inset:0;transform-origin:50% 46%;will-change:transform}
+.sweep{position:absolute;top:-40%;left:-30%;width:20%;height:180%;transform:rotate(16deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.07),transparent);filter:blur(8px);z-index:8}
+.p{position:absolute;width:5px;height:5px;border-radius:50%;background:rgba(245,179,1,.55);
+  filter:blur(.6px);z-index:9;box-shadow:0 0 12px rgba(245,179,1,.5)}
+.content{position:absolute;inset:0;padding:66px 84px 100px;display:flex;flex-direction:column;justify-content:center;z-index:20}
+.content.center{align-items:center;text-align:center}
+.grade{position:absolute;inset:0;z-index:30;pointer-events:none;
+  background:radial-gradient(130% 110% at 50% 48%,transparent 52%,rgba(0,0,0,.62) 100%)}
+.bars:before,.bars:after{content:'';position:absolute;left:0;right:0;height:6.2%;background:#000;z-index:40}
+.bars:before{top:0}.bars:after{bottom:0}
+.fade{position:absolute;inset:0;background:#000;z-index:45;opacity:0}
+.kicker{color:#f5b301;font-weight:800;letter-spacing:.30em;text-transform:uppercase;font-size:16px;margin-bottom:22px;
+  text-shadow:0 0 22px rgba(245,179,1,.35)}
+.huge{font-size:106px;line-height:.98;font-weight:900;letter-spacing:-.035em}
+.big{font-size:66px;line-height:1.07;font-weight:900;letter-spacing:-.02em}
 .mid{font-size:40px;line-height:1.22;font-weight:700;color:#e9e9ef}
-.small{font-size:26px;color:#a9a9b4;line-height:1.4}
+.small{font-size:25px;color:#a9a9b4;line-height:1.45}
 .gold{color:#f5b301}.red{color:#ef4444}.cyan{color:#22d3ee}.green{color:#22c55e}
 .grad{background:linear-gradient(92deg,#f5b301,#fb7185);-webkit-background-clip:text;background-clip:text;color:transparent}
-.rule{width:104px;height:6px;border-radius:99px;background:linear-gradient(90deg,#f5b301,#fb7185);margin:26px 0}
+.rule{width:104px;height:6px;border-radius:99px;background:linear-gradient(90deg,#f5b301,#fb7185);margin:26px 0;box-shadow:0 0 24px rgba(245,179,1,.5)}
 .rule.c{margin-left:auto;margin-right:auto}
-.progress{position:absolute;left:84px;right:84px;bottom:44px;height:4px;border-radius:99px;background:rgba(255,255,255,.08)}
-.progress>i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#f5b301,#22d3ee)}
-.heart{width:560px;height:3px;background:linear-gradient(90deg,#ef4444,#fb7185);border-radius:99px;transform-origin:left center;margin:30px auto}
-.count{font-size:136px;font-weight:900;letter-spacing:-.045em;line-height:.98}
+.heart{width:560px;height:3px;background:linear-gradient(90deg,#ef4444,#fb7185);border-radius:99px;transform-origin:left center;margin:30px auto;box-shadow:0 0 18px rgba(239,68,68,.7)}
+.count{font-size:128px;font-weight:900;letter-spacing:-.045em;line-height:.98;text-shadow:0 0 30px rgba(0,0,0,.6)}
 .lbl{color:#9ca3af;font-size:22px;margin-top:8px;letter-spacing:.04em}
+.stack{display:flex;flex-direction:column;width:100%;gap:14px}
+.band{width:100%;height:288px;margin-top:12px}
+.band .card{height:100%;display:flex;align-items:center;justify-content:center}
+.card{background:linear-gradient(180deg,rgba(245,179,1,.07),rgba(10,10,16,.55));border:1px solid rgba(245,179,1,.22);
+  border-radius:24px;padding:20px;box-shadow:0 30px 90px rgba(0,0,0,.55),inset 0 0 40px rgba(245,179,1,.05)}
+.card svg{max-width:100%;max-height:100%;display:block;filter:drop-shadow(0 0 16px rgba(245,179,1,.22))}
 .cards{display:flex;gap:26px;margin-top:14px;width:100%}
-.card{flex:1;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.10);border-radius:22px;padding:30px;text-align:left}
-.card .num{font-size:40px;font-weight:900;color:#f5b301;letter-spacing:-.02em;margin-bottom:12px}
-.card h3{font-size:30px;margin-bottom:8px}
-.card p{color:#b7b7c2;font-size:20px;line-height:1.4}
-.quote{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:52px;line-height:1.24;max-width:23ch}
+.cards .card{flex:1;text-align:center;padding:26px 20px}
+.cards .card svg{width:92px;height:92px;margin:0 auto 10px}
+.cards h3{font-size:30px;margin-bottom:8px}
+.cards p{color:#b7b7c2;font-size:19px;line-height:1.4}
+.quote{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:46px;line-height:1.24;max-width:22ch}
 .word{display:inline-block;margin-right:.26em}
 .mcq{margin-top:16px;display:flex;flex-direction:column;gap:16px;width:900px;max-width:100%}
-.opt{font-size:30px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13);border-radius:16px;padding:18px 24px;text-align:left;transition:none}
-.opt.right{background:rgba(34,197,94,.16);border-color:#22c55e;box-shadow:0 0 0 1px #22c55e inset}
+.opt{font-size:30px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13);border-radius:16px;padding:18px 24px;text-align:left}
+.opt.right{background:rgba(34,197,94,.16);border-color:#22c55e;box-shadow:0 0 0 1px #22c55e inset,0 0 30px rgba(34,197,94,.25)}
 .opt .tick{float:right;font-weight:900;color:#22c55e;opacity:0}
 .opt.right .tick{opacity:1}
 `;
 
-function sceneHtml(s) {
+let seed = 1337;
+function rnd() { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; }
+function particles(n) {
+  let out = '';
+  for (let i = 0; i < n; i++) {
+    const x = (rnd() * 100).toFixed(2), y = (rnd() * 100).toFixed(2);
+    const dx = ((rnd() * 2 - 1) * 60).toFixed(0), dy = ((rnd() * 2 - 1) * 40 - 30).toFixed(0);
+    const size = (2 + rnd() * 4).toFixed(1);
+    out += `<i class="p" style="left:${x}%;top:${y}%;width:${size}px;height:${size}px" data-dx="${dx}" data-dy="${dy}"></i>`;
+  }
+  return out;
+}
+
+function bodyFor(s) {
+  if (s.kind === 'hook') {
+    return `<div class="kicker" data-at="0.01">${esc(s.kicker)}</div>
+      <div class="huge" data-at="0.06">${s.headline}</div>
+      <div class="heart" data-at="0.02" data-dur="0.85" data-tr="none" style="transform:scaleX(0)"></div>
+      <div class="mid" data-at="0.44">${s.sub}</div>`;
+  }
+  if (s.kind === 'split') {
+    const lines = (s.lines || []).map((l, i) => `<div class="small" data-at="${(0.34 + i * 0.12).toFixed(2)}" style="margin-top:12px">${l}</div>`).join('');
+    const head = `<div class="${s.huge ? 'huge' : 'big'}${s.grad ? ' grad' : ''}" data-at="0.06">${s.headline}</div>`;
+    const art = s.cartoon ? `<div class="band" data-at="0.10" data-tr="scale"><div class="card">${lessonCartoon(s.lesson, s.cartoon)}</div></div>` : '';
+    return `<div class="stack"><div class="kicker" data-at="0.01">${esc(s.kicker)}</div>${head}${lines}${art}</div>`;
+  }
+  if (s.kind === 'stats') {
+    const st = (s.stats || []).map((x, i) => `<div class="count ${x.cls || ''}" id="k${i}" style="font-size:${i ? 100 : 128}px;margin-top:${i ? 24 : 0}px">0</div><div class="lbl" data-at="0.04">${esc(x.label)}</div>`).join('');
+    return `<div class="kicker" data-at="0.01">${esc(s.kicker)}</div>${st}`;
+  }
+  if (s.kind === 'quote') {
+    const w = s.quote.split(/\s+/).filter(Boolean).map((x, i) => `<span class="word" data-at="${(0.08 + i * 0.04).toFixed(3)}">${esc(x)}</span>`).join('');
+    const art = s.cartoon ? `<div class="band" data-at="0.10" data-tr="scale"><div class="card">${lessonCartoon(s.lesson, s.cartoon)}</div></div>` : '';
+    return `<div class="stack"><div class="kicker" data-at="0.01">${esc(s.kicker)}</div><div class="quote">${w}</div><div class="small" data-at="0.66" style="margin-top:10px">${esc(s.by || '')}</div>${art}</div>`;
+  }
+  if (s.kind === 'cards') {
+    const cards = (s.cards || []).map((c, i) => `<div class="card" data-at="${(0.10 + i * 0.16).toFixed(2)}" data-tr="scale">${ICONS[c.icon] || ''}<h3>${esc(c.title)}</h3><p>${esc(c.text)}</p></div>`).join('');
+    return `<div class="kicker" data-at="0.01">${esc(s.kicker)}</div><div class="cards">${cards}</div>`;
+  }
+  if (s.kind === 'mcq') {
+    const opts = (s.options || []).map((o, i) => `<div class="opt" id="o${i}" data-at="${(0.20 + i * 0.08).toFixed(2)}" data-tr="x">${String.fromCharCode(65 + i)}. ${esc(o)} <span class="tick">✓</span></div>`).join('');
+    return `<div class="kicker" data-at="0.01">${esc(s.kicker)}</div><div class="mid" data-at="0.06" style="font-size:36px;max-width:920px">${esc(s.q)}</div><div class="mcq">${opts}</div>`;
+  }
+  if (s.kind === 'close') {
+    const lines = (s.lines || []).map((l, i) => `<div class="huge${i === 0 ? ' grad' : ''}" data-at="${(0.04 + i * 0.22).toFixed(2)}" style="margin-top:${i ? 6 : 0}px">${l}</div>`).join('');
+    return `${lines}<div class="kicker" data-at="0.60" style="margin-top:40px">${esc(s.mark || 'vlymbooq')}</div>`;
+  }
+  return '';
+}
+
+function tickFor(s) {
+  if (s.kind === 'hook') return `var h=document.querySelector('.heart'); if(h){ h.style.transform='scaleX('+clamp((p-0.02)/0.86)+')'; h.style.opacity=0.35+0.65*Math.abs(Math.sin(p*22)); }`;
+  if (s.kind === 'stats') {
+    return (s.stats || []).map((x, i) => `var e${i}=document.getElementById('k${i}'); if(e${i}) e${i}.textContent=Math.round(${x.value}*clamp((p-${(0.12 + i * 0.34).toFixed(2)})/0.40)).toLocaleString('en-US');`).join(' ');
+  }
+  if (s.kind === 'mcq') {
+    return `var o=document.getElementById('o${s.answer}'); if(o){ if(p>0.60) o.classList.add('right'); else o.classList.remove('right'); }`;
+  }
+  return '';
+}
+
+function sceneHtml(s, duration) {
+  const fa = (0.22 / Math.max(1, duration)).toFixed(4);
+  const zoom = s.zoom != null ? s.zoom : 0.06;
+  const camx = (s.cam && s.cam[0]) || 0;
+  const camy = (s.cam && s.cam[1]) || 0;
   return `<!DOCTYPE html><html><head><meta charset="utf-8"><style>${CSS}</style></head><body>
-<div class="stage ${s.center === false ? '' : 'center'}">
-${s.body}
-<div class="progress"><i></i></div>
+<div class="viewport">
+  <div class="bg"></div>
+  <div class="world" id="world">
+    <div class="sweep" id="sweep"></div>
+    ${particles(18)}
+    <div class="content ${s.kind === 'split' || s.kind === 'quote' || s.kind === 'cards' || s.kind === 'stats' ? '' : 'center'}">${bodyFor(s)}</div>
+  </div>
+  <div class="grade"></div><div class="bars"></div><div class="fade" id="fade"></div>
 </div>
 <script>
 (function(){
   function clamp(x){return Math.max(0,Math.min(1,x));}
+  var ZOOM=${zoom}, CAMX=${camx}, CAMY=${camy}, FA=${fa};
+  var world=document.getElementById('world'), sweep=document.getElementById('sweep'), fade=document.getElementById('fade');
+  var ps=Array.prototype.slice.call(document.querySelectorAll('.p'));
+  function prep(svg){ var a=[]; svg.querySelectorAll('path,line,polyline,polygon,circle,ellipse,rect').forEach(function(el){ var len=0; try{len=el.getTotalLength?el.getTotalLength():0;}catch(e){len=0;} a.push({el:el,len:len}); }); return a; }
   function seek(p){
     p=clamp(p);
+    if(world) world.style.transform='scale('+(1+ZOOM*p).toFixed(4)+') translate('+(((0.5-p)*CAMX)).toFixed(1)+'px,'+(((0.5-p)*CAMY)).toFixed(1)+'px)';
+    if(sweep) sweep.style.transform='rotate(16deg) translateX('+(-40+p*180).toFixed(1)+'%)';
+    ps.forEach(function(el){ var dx=parseFloat(el.dataset.dx||'0'), dy=parseFloat(el.dataset.dy||'0'); el.style.transform='translate('+(dx*p).toFixed(1)+'px,'+(dy*p).toFixed(1)+'px)'; el.style.opacity=(0.25+0.75*Math.abs(Math.sin((p*6)+dx))).toFixed(3); });
     document.querySelectorAll('[data-at]').forEach(function(el){
-      var at=parseFloat(el.dataset.at||'0'), d=parseFloat(el.dataset.dur||'0.32');
-      var lp=clamp((p-at)/d);
-      el.style.opacity=lp;
+      var at=parseFloat(el.dataset.at||'0'), d=parseFloat(el.dataset.dur||'0.32'); var lp=clamp((p-at)/d);
+      el.style.opacity=lp.toFixed(3);
+      el.style.filter='blur('+((1-lp)*7).toFixed(2)+'px)';
       var tr=el.dataset.tr||'y';
-      if(tr==='x') el.style.transform='translateX('+((1-lp)*46)+'px)';
-      else if(tr==='scale') el.style.transform='scale('+(0.82+lp*0.18)+')';
+      if(tr==='x') el.style.transform='translateX('+((1-lp)*46).toFixed(1)+'px)';
+      else if(tr==='scale') el.style.transform='scale('+(0.86+lp*0.14).toFixed(3)+')';
       else if(tr==='none') el.style.transform='none';
-      else el.style.transform='translateY('+((1-lp)*26)+'px)';
+      else el.style.transform='translateY('+((1-lp)*26).toFixed(1)+'px)';
     });
-    var bar=document.querySelector('.progress>i'); if(bar) bar.style.width=(p*100)+'%';
-    ${s.tick || ''}
+    document.querySelectorAll('svg.draw').forEach(function(svg){
+      if(!svg.__s) svg.__s=prep(svg);
+      var at=parseFloat(svg.dataset.artAt||'0.08'); var draw=clamp((p-at)/0.5);
+      svg.__s.forEach(function(o){ if(o.len>1){ o.el.style.strokeDasharray=o.len; o.el.style.strokeDashoffset=o.len*(1-draw); } else { o.el.style.opacity=draw; } });
+    });
+    if(fade){ var fin=clamp(p/FA), fout=clamp((1-p)/FA); fade.style.opacity=(1-Math.min(fin,fout)).toFixed(3); }
+    ${tickFor(s)}
   }
   window.__seek=seek; seek(0);
 })();
 </script></body></html>`;
 }
 
-const words = (text, start, step) =>
-  text.split(/\s+/).filter(Boolean).map((w, i) =>
-    `<span class="word" data-at="${(start + i * step).toFixed(3)}">${esc(w)}</span>`).join('');
-
-const SCENES = [
-  {
-    name: 'hook', min: 8,
-    narration: "261 BCE. In eastern India, one kingdom refused to kneel. The war that followed would break the man who won it.",
-    body: `
-      <div class="kicker" data-at="0.01">261 BCE</div>
-      <div class="huge" data-at="0.08"><span class="red">Kalinga</span> refused&nbsp;to&nbsp;kneel.</div>
-      <div class="heart" data-at="0.02" data-dur="0.85" data-tr="none" style="transform:scaleX(0)"></div>
-      <div class="mid" data-at="0.46">The war that followed broke the man who won&nbsp;it.</div>`,
-    tick: `var h=document.querySelector('.heart'); if(h){ h.style.transform='scaleX('+clamp((p-0.02)/0.86)+')'; h.style.opacity=0.35+0.65*Math.abs(Math.sin(p*22)); }`,
-  },
-  {
-    name: 'title', min: 5,
-    narration: "Ashoka. The emperor who chose conscience over conquest.",
-    body: `
-      <div class="kicker" data-at="0.01">The Emperor</div>
-      <div class="huge grad" data-at="0.06">ASHOKA</div>
-      <div class="rule c" data-at="0.28"></div>
-      <div class="mid" data-at="0.40">Conscience over conquest.</div>`,
-  },
-  {
-    name: 'war', min: 10,
-    narration: "Kalinga was rich, independent and proud. Ashoka's armies crushed it — but victory came with a body count no throne could justify.",
-    body: `
-      <div class="kicker" data-at="0.01">The War</div>
-      <div class="big" data-at="0.06">One kingdom stood <span class="gold">independent</span>.</div>
-      <div class="mid" data-at="0.40" style="margin-top:22px">Ashoka's armies <span class="red">crushed</span> Kalinga.</div>
-      <div class="mid" data-at="0.66" style="margin-top:14px" class="small">But victory had a price.</div>`,
-  },
-  {
-    name: 'cost', min: 9,
-    narration: "The edicts record it plainly. Over one hundred thousand dead. One hundred and fifty thousand taken away.",
-    body: `
-      <div class="kicker" data-at="0.01">The Cost</div>
-      <div class="count red" id="k1">0</div>
-      <div class="lbl" data-at="0.04">killed</div>
-      <div class="count gold" id="k2" style="font-size:104px;margin-top:30px">0</div>
-      <div class="lbl" data-at="0.04">taken away</div>`,
-    tick: `var a=document.getElementById('k1'), b=document.getElementById('k2');
-      if(a) a.textContent=Math.round(100000*clamp((p-0.10)/0.42)).toLocaleString('en-US');
-      if(b) b.textContent=Math.round(150000*clamp((p-0.46)/0.42)).toLocaleString('en-US');`,
-  },
-  {
-    name: 'quote', min: 11,
-    narration: "In Rock Edict Thirteen he writes: the slaughter, the death, the deportation — weighed heavily on the Beloved of the Gods. This is a king, confessing.",
-    body: `
-      <div class="kicker" data-at="0.01">Rock Edict XIII</div>
-      <div class="quote">${words('The slaughter, the death, the deportation — weighed heavily on the Beloved of the Gods.', 0.10, 0.045)}</div>
-      <div class="mid" data-at="0.66" style="margin-top:28px;color:#9ca3af;font-size:28px">— Ashoka, on Kalinga</div>`,
-  },
-  {
-    name: 'turn', min: 11,
-    narration: "So he changed course. Ahimsa, non-violence. Tolerance for every sect. And welfare: roads, wells, hospitals. Power, redirected.",
-    center: false,
-    body: `
-      <div class="kicker" data-at="0.01" style="text-align:center">The Turn</div>
-      <div class="cards">
-        <div class="card" data-at="0.10" data-tr="scale"><div class="num">01</div><h3>Ahimsa</h3><p>Non-violence as state policy.</p></div>
-        <div class="card" data-at="0.26" data-tr="scale"><div class="num">02</div><h3>Tolerance</h3><p>Respect for every sect.</p></div>
-        <div class="card" data-at="0.42" data-tr="scale"><div class="num">03</div><h3>Welfare</h3><p>Roads, wells, hospitals.</p></div>
-      </div>`,
-  },
-  {
-    name: 'legacy', min: 10,
-    narration: "His Dhamma crossed borders — to Sri Lanka, to Central Asia, to the Greek world. The lion capital still stands on India's emblem today.",
-    body: `
-      <div class="kicker" data-at="0.01">The Legacy</div>
-      <div class="big" data-at="0.06">Dhamma crossed <span class="grad">borders</span>.</div>
-      <div class="mid" data-at="0.38" style="margin-top:22px"><span class="cyan">Sri Lanka</span> · <span class="gold">Central Asia</span> · the <span class="cyan">Greek world</span></div>
-      <div class="mid" data-at="0.62" style="margin-top:14px;color:#9ca3af;font-size:30px">The lion capital still stands on India's emblem.</div>`,
-  },
-  {
-    name: 'question', min: 9,
-    narration: "Quick check. What did Ashoka do after Kalinga? ... He embraced Dhamma. Not conquest — conscience.",
-    body: `
-      <div class="kicker" data-at="0.01">Quick Check</div>
-      <div class="mid" data-at="0.08" style="font-size:36px;max-width:920px">What did Ashoka do after Kalinga?</div>
-      <div class="mcq">
-        <div class="opt" data-at="0.22" data-tr="x">A. Built a larger army</div>
-        <div class="opt" id="optB" data-at="0.30" data-tr="x">B. Embraced Dhamma <span class="tick">✓</span></div>
-        <div class="opt" data-at="0.38" data-tr="x">C. Abandoned India</div>
-      </div>`,
-    tick: `var b=document.getElementById('optB'); if(b){ if(p>0.58) b.classList.add('right'); else b.classList.remove('right'); }`,
-  },
-  {
-    name: 'close', min: 5,
-    narration: "History isn't just dates. It's decisions. vlymbooq.",
-    body: `
-      <div class="huge grad" data-at="0.04">History isn't dates.</div>
-      <div class="huge" data-at="0.26" style="margin-top:6px">It's <span class="gold">decisions</span>.</div>
-      <div class="kicker" data-at="0.60" style="margin-top:40px">vlymbooq</div>`,
-  },
-];
-
+// ------------------------------------------------------- main
 async function main() {
-  const outDir = path.resolve(String(arg('out', 'out/teaser-ashoka')));
+  // A topic counts as done once its Release asset exists, so progress survives
+  // without committing a state file. The lane re-queues while topics remain.
+  const haveGh = (() => { try { return spawnSync('gh', ['--version'], { stdio: 'ignore' }).status === 0; } catch (e) { return false; } })();
+  function stateDone() { let st = { done: {} }; try { st = JSON.parse(fs.readFileSync(STATE, 'utf8')); } catch (e) {} return (st.done = st.done || {}); }
+  function published(tag) {
+    if (haveGh) return spawnSync('gh', ['release', 'view', tag], { stdio: 'ignore' }).status === 0;
+    return !!stateDone()[Object.keys(TOPICS).find((k) => TOPICS[k].tag === tag) || ''];
+  }
+  const missing = () => Object.keys(TOPICS).filter((k) => !published(TOPICS[k].tag));
+
+  if (process.argv.includes('--remaining')) { console.log('LANE_REMAINING=' + missing().length); return; }
+
+  let topicKey = String(arg('topic', ''));
+  if (process.argv.includes('--next') || !topicKey) {
+    const m = missing();
+    if (!m.length) { console.log('LANE_REMAINING=0'); console.log('ALL_TOPICS_DONE=1'); return; }
+    topicKey = m[0];
+  }
+  const topic = TOPICS[topicKey];
+  if (!topic) throw new Error('unknown topic ' + topicKey);
+  topic.lesson = topic.lesson || 'upsc/course/mains-gs1/lesson-ancient-india.html';
+  topic.scenes.forEach((s) => { s.lesson = topic.lesson; });
+
+  const outDir = path.resolve(String(arg('out', 'out/' + topic.tag)));
   const fps = parseInt(arg('fps', '24'), 10) || 24;
   const tts = String(arg('tts', 'sapi'));
   const width = 1280, height = 720;
@@ -209,14 +314,12 @@ async function main() {
   fs.mkdirSync(framesRoot, { recursive: true });
   fs.mkdirSync(clipsDir, { recursive: true });
 
-  // Piper: synthesize every scene in one batch so the voice loads once and is
-  // downloaded on first use (same wrapper the lecture renderer uses).
   let piperAudio = null;
   if (tts === 'piper') {
     const pdir = path.join(outDir, 'vo');
     fs.mkdirSync(pdir, { recursive: true });
     const input = path.join(outDir, 'narration.json');
-    fs.writeFileSync(input, JSON.stringify({ texts: SCENES.map((s) => s.narration) }, null, 1));
+    fs.writeFileSync(input, JSON.stringify({ texts: topic.scenes.map((s) => s.narration) }, null, 1));
     const voice = String(arg('voice', process.env.PIPER_VOICE || 'en_US-lessac-medium'));
     const dataDir = process.env.PIPER_DATA_DIR || path.join(process.cwd(), '.cache', 'piper');
     const py = process.env.PYTHON || 'python3';
@@ -225,7 +328,7 @@ async function main() {
     if (r.error) throw r.error;
     if (r.status !== 0) throw new Error('piper batch failed (' + r.status + ')');
     const durs = JSON.parse(fs.readFileSync(path.join(pdir, 'durations.json'), 'utf8')).durations;
-    piperAudio = SCENES.map((_, i) => ({ file: path.join(pdir, 'audio-' + String(i).padStart(4, '0') + '.wav'), duration: durs[i] || 0 }));
+    piperAudio = topic.scenes.map((_, i) => ({ file: path.join(pdir, 'audio-' + String(i).padStart(4, '0') + '.wav'), duration: durs[i] || 0 }));
   }
 
   const { chromium } = require('playwright');
@@ -234,24 +337,23 @@ async function main() {
   const clips = [];
   let total = 0;
   try {
-    for (let i = 0; i < SCENES.length; i++) {
-      const s = SCENES[i];
-      const dir = path.join(framesRoot, String(i).padStart(2, '0'));
-      fs.mkdirSync(dir, { recursive: true });
-      await page.setContent(sceneHtml(s), { waitUntil: 'load' });
-
-      // Narration first, so the scene lasts exactly as long as the voice.
-      let wav = path.join(dir, 'voice.wav'), audioDur = 0;
+    for (let i = 0; i < topic.scenes.length; i++) {
+      const s = topic.scenes[i];
+      // Narration first: the scene lasts exactly as long as the voice.
+      let wav = path.join(outDir, 'voice-' + i + '.wav'), audioDur = 0;
       try {
         if (piperAudio) { wav = piperAudio[i].file; audioDur = piperAudio[i].duration || ffprobeDuration(wav); }
         else if (tts === 'sapi') { sapi(s.narration, wav); audioDur = ffprobeDuration(wav); }
         else throw new Error('tts=none');
       } catch (e) {
-        console.error('  tts failed (' + s.name + '): ' + e.message);
-        silentWav(wav, Math.max(s.min || 5, s.narration.split(/\s+/).length / 2.5));
+        console.error('  tts failed (' + s.kind + '): ' + e.message);
+        silentWav(wav, Math.max(4, s.narration.split(/\s+/).length / 2.5));
         audioDur = ffprobeDuration(wav);
       }
-      const duration = Math.max(s.min || 4, audioDur + 0.55);
+      const duration = Math.max(s.min || 4.5, audioDur + 0.55);
+      const dir = path.join(framesRoot, String(i).padStart(2, '0'));
+      fs.mkdirSync(dir, { recursive: true });
+      await page.setContent(sceneHtml(s, duration), { waitUntil: 'load' });
       const n = Math.max(2, Math.round(fps * duration));
       for (let f = 0; f < n; f++) {
         await page.evaluate((x) => window.__seek(x), n === 1 ? 1 : f / (n - 1));
@@ -259,11 +361,11 @@ async function main() {
       }
       const clip = path.join(clipsDir, 'scene-' + String(i).padStart(2, '0') + '.mp4');
       sh('ffmpeg', ['-y', '-framerate', String(fps), '-i', path.join(dir, '%05d.png'), '-i', wav,
-        '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p',
-        '-c:a', 'aac', '-b:a', '160k', '-ar', '44100', '-ac', '2', '-shortest', clip]);
+        '-af', 'apad', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p',
+        '-c:a', 'aac', '-b:a', '160k', '-ar', '44100', '-ac', '2', '-t', duration.toFixed(3), clip]);
       clips.push(clip);
       total += duration;
-      console.log('  ' + s.name + ': ' + duration.toFixed(1) + 's (' + n + ' frames)');
+      console.log('  ' + s.kind + ': ' + duration.toFixed(1) + 's (' + n + ' frames)');
       try { fs.rmSync(dir, { recursive: true, force: true }); } catch (e) {}
     }
   } finally {
@@ -272,11 +374,35 @@ async function main() {
 
   const listFile = path.join(outDir, 'clips.txt');
   fs.writeFileSync(listFile, clips.map((c) => "file '" + path.resolve(c).replace(/'/g, "'\\''") + "'").join('\n') + '\n');
+  const raw = path.join(outDir, 'raw.mp4');
+  sh('ffmpeg', ['-y', '-f', 'concat', '-safe', '0', '-i', listFile, '-c', 'copy', raw]);
+
+  // Ambient score: a low drone with a slow tremolo swell.
+  const bed = path.join(outDir, 'bed.wav');
+  sh('ffmpeg', ['-y', '-f', 'lavfi', '-i',
+    'aevalsrc=0.06*sin(2*PI*55*t)+0.04*sin(2*PI*82.41*t)+0.025*sin(2*PI*110*t):s=44100:d=' + total.toFixed(2),
+    '-af', 'tremolo=f=0.12:d=0.35,lowpass=f=900,aformat=sample_rates=44100:channel_layouts=stereo,afade=t=in:st=0:d=2,afade=t=out:st=' + (total - 3).toFixed(2) + ':d=3,volume=0.9', bed]);
+
+  // Film grade + grain, and the bed under the narration.
   const outFile = path.join(outDir, 'teaser.mp4');
-  sh('ffmpeg', ['-y', '-f', 'concat', '-safe', '0', '-i', listFile, '-c', 'copy', outFile]);
+  sh('ffmpeg', ['-y', '-i', raw, '-i', bed, '-filter_complex',
+    '[0:v]curves=preset=medium_contrast,eq=saturation=1.12:contrast=1.05,vignette=PI/5,noise=alls=5:allf=t[v];' +
+    '[1:a]volume=0.16[b];[0:a][b]amix=inputs=2:duration=first:dropout_transition=0[a]',
+    '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p',
+    '-c:a', 'aac', '-b:a', '160k', outFile]);
+
   const dur = ffprobeDuration(outFile);
-  console.log('DONE ' + outFile + ' (' + dur.toFixed(1) + 's, ' + SCENES.length + ' scenes)');
-  return { video: outFile, durationSec: dur };
+  // Record completion for the continuous lane.
+  let st = { done: {} };
+  try { st = JSON.parse(fs.readFileSync(STATE, 'utf8')); } catch (e) {}
+  st.done = st.done || {};
+  st.done[topicKey] = { at: new Date().toISOString(), durationSec: Math.round(dur), tag: topic.tag };
+  try { fs.writeFileSync(STATE, JSON.stringify(st, null, 1) + '\n', 'utf8'); } catch (e) {}
+  console.log('DONE ' + outFile + ' (' + dur.toFixed(1) + 's, ' + topic.scenes.length + ' scenes)');
+  console.log('LANE_DONE=1 LANE_REMAINING=' + Object.keys(TOPICS).filter((k) => !st.done[k]).length);
+  console.log('TAG=' + topic.tag + ' TOPIC=' + topicKey);
+  return { video: outFile, durationSec: dur, topic: topicKey, tag: topic.tag };
 }
 
-main().catch((e) => { console.error(e); process.exit(1); });
+if (require.main === module) main().catch((e) => { console.error(e); process.exit(1); });
+module.exports = { buildSceneHtml: sceneHtml, TOPICS };

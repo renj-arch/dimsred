@@ -57,6 +57,8 @@ on:
 permissions:
   contents: write
   models: read
+  # Self-chaining: re-dispatch the next video run while certified lessons remain.
+  actions: write
 
 concurrency:
   group: lesson-video
@@ -152,8 +154,8 @@ jobs:
           GH_MODELS_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PYTHON: python3
         run: |
-          set -euo pipefail
-          node scripts/lesson-video/build.js ${{ steps.target.outputs.args }}
+          set -o pipefail
+          node scripts/lesson-video/build.js ${{ steps.target.outputs.args }} 2>&1 | tee /tmp/build.log
           echo '--- manifest ---'
           cat data/lesson-videos.json 2>/dev/null | head -c 4000 || true
 
@@ -201,3 +203,26 @@ jobs:
           done
           echo "::warning::could not push; artefacts are still uploaded"
           exit 0
+
+      # Self-chain: render the next certified, stale lesson while any remain.
+      - name: Queue the next run
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          REMAIN=$(node scripts/lesson-video/build.js --remaining | grep -o 'LANE_REMAINING=[0-9]*' | tail -1 | cut -d= -f2)
+          DONE=$(grep -o 'rendered [0-9]*' /tmp/build.log 2>/dev/null | tail -1 | awk '{print $2}')
+          echo "remaining=${REMAIN:-?} rendered=${DONE:-0}"
+          if [ -z "$REMAIN" ] || [ "$REMAIN" -le 0 ]; then
+            echo "::notice::Lesson-video lane has no certified stale lesson waiting."; exit 0
+          fi
+          if [ "${DONE:-0}" -le 0 ]; then
+            echo "::warning::no video rendered this run; not chaining — the cron will retry."; exit 0
+          fi
+          for i in 1 2 3; do
+            if gh workflow run lesson-video.yml --ref main -f mode=changed -f limit=1 -f commit="${{ inputs.commit || 'false' }}"; then
+              echo "Queued the next Lesson Video run."; exit 0
+            fi
+            echo "Dispatch attempt $i failed; retrying..."; sleep 10
+          done
+          echo "::warning::could not dispatch the next run"

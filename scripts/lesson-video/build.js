@@ -72,6 +72,15 @@ async function main() {
   if (has('lesson')) lessons = [arg('lesson')];
   else lessons = walk(courseRoot).sort();
 
+  if (has('remaining')) {
+    let n = 0;
+    for (const rel of lessons) {
+      try { const info = lessonInfo(rel); if (info.gate.eligible && info.stale) n++; } catch (e) {}
+    }
+    console.log('LANE_REMAINING=' + n);
+    return;
+  }
+
   if (has('check')) {
     const rows = [];
     for (const rel of lessons) {

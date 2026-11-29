@@ -1,16 +1,18 @@
 name: Teaser Video
 
-# Renders the short, high-motion "hook" teaser (see scripts/lesson-video/teaser.js)
-# entirely on a GitHub runner, then publishes the MP4 to a Release so it can be
-# watched and embedded. Nothing runs on the maintainer's machine.
+# Cinematic topic teasers, rendered entirely on GitHub runners (nothing on the
+# maintainer's machine). This is a continuous lane: each run renders the next
+# un-published topic, publishes it to its own Release, then re-dispatches itself
+# while topics remain — the same self-chaining pattern as expand-course. The
+# cron is only a restart net.
 
 on:
   workflow_dispatch:
     inputs:
-      out:
-        description: 'Output folder name under out/'
+      topic:
+        description: 'Topic key (blank = pick the next unpublished topic)'
         required: false
-        default: 'teaser-ashoka'
+        default: ''
       fps:
         description: 'Frames per second'
         required: false
@@ -19,13 +21,13 @@ on:
         description: 'Piper voice'
         required: false
         default: 'en_US-lessac-medium'
-      tag:
-        description: 'Release tag to publish under'
-        required: false
-        default: 'teaser-ashoka'
+  schedule:
+    - cron: '17 */3 * * *'
 
 permissions:
   contents: write
+  # Self-chaining: the lane dispatches its own next run while topics remain.
+  actions: write
 
 concurrency:
   group: teaser-video
@@ -77,38 +79,66 @@ jobs:
           path: .cache/piper
           key: teaser-piper-${{ inputs.voice || 'en_US-lessac-medium' }}
 
-      - name: Render the teaser
+      - name: Render the next teaser
+        id: render
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          set -euo pipefail
-          node scripts/lesson-video/teaser.js \
-            --tts piper \
-            --voice "$PIPER_VOICE" \
-            --fps "${{ inputs.fps || '24' }}" \
-            --out "out/${{ inputs.out || 'teaser-ashoka' }}"
-          ls -la "out/${{ inputs.out || 'teaser-ashoka' }}"/*.mp4
+          set -o pipefail
+          if [ -n "${{ inputs.topic }}" ]; then ARGS="--topic ${{ inputs.topic }}"; else ARGS="--next"; fi
+          node scripts/lesson-video/teaser.js $ARGS --tts piper --voice "$PIPER_VOICE" \
+            --fps "${{ inputs.fps || '24' }}" 2>&1 | tee /tmp/teaser.log
+          TAG=$(grep -o 'TAG=[a-z0-9-]*' /tmp/teaser.log | tail -1 | cut -d= -f2)
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "rendered=$([ -n "$TAG" ] && echo yes || echo no)" >> "$GITHUB_OUTPUT"
 
       - name: Upload teaser artifact
+        if: steps.render.outputs.rendered == 'yes'
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ inputs.out || 'teaser-ashoka' }}
+          name: ${{ steps.render.outputs.tag }}
           if-no-files-found: error
           retention-days: 14
-          path: out/${{ inputs.out || 'teaser-ashoka' }}/teaser.mp4
+          path: out/${{ steps.render.outputs.tag }}/teaser.mp4
 
       - name: Publish to Release
+        if: steps.render.outputs.rendered == 'yes'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          MP4="out/${{ inputs.out || 'teaser-ashoka' }}/teaser.mp4"
+          TAG="${{ steps.render.outputs.tag }}"
+          MP4="out/$TAG/teaser.mp4"
           test -f "$MP4"
-          TAG="${{ inputs.tag || 'teaser-ashoka' }}"
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "$MP4" --clobber
           else
             gh release create "$TAG" "$MP4" \
-              --title "Teaser — Ashoka" \
-              --notes "90-second motion teaser: kinetic type, animated counters, edict quote, quick check. Rendered on GitHub Actions." \
+              --title "Teaser — $TAG" \
+              --notes "Cinematic topic teaser: camera push-in, kinetic type, lesson cartoons, film grade and score. Rendered on GitHub Actions." \
               --prerelease
           fi
           echo "::notice::Teaser: https://github.com/${{ github.repository }}/releases/download/$TAG/teaser.mp4"
+
+      # Self-chain while unpublished topics remain; cron is the restart net.
+      - name: Queue the next run
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          REMAIN=$(node scripts/lesson-video/teaser.js --remaining | grep -o 'LANE_REMAINING=[0-9]*' | tail -1 | cut -d= -f2)
+          DONE=$(grep -o 'LANE_DONE=[0-9]*' /tmp/teaser.log 2>/dev/null | tail -1 | cut -d= -f2)
+          echo "remaining=${REMAIN:-?} done=${DONE:-0}"
+          if [ -z "$REMAIN" ] || [ "$REMAIN" -le 0 ]; then
+            echo "::notice::Teaser lane complete — every queued topic is published."; exit 0
+          fi
+          if [ "${DONE:-0}" -le 0 ]; then
+            echo "::warning::no topic rendered this run; not chaining — the cron will retry."; exit 0
+          fi
+          for i in 1 2 3; do
+            if gh workflow run teaser.yml --ref main -f fps="${{ inputs.fps || '24' }}"; then
+              echo "Queued the next Teaser run."; exit 0
+            fi
+            echo "Dispatch attempt $i failed; retrying..."; sleep 10
+          done
+          echo "::warning::could not dispatch the next run"
