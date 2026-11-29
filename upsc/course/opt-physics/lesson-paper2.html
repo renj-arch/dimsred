@@ -763,6 +763,62 @@ The advanced sections above provide the depth and problem‑solving techniques r
 <p>The GW approximation provides a systematic route to quasiparticle energies beyond the Kohn–Sham eigenvalues of density‑functional theory. Starting from the Dyson equation for the one‑particle Green’s function G(ω) = G₀(ω) + G₀(ω) Σ(ω) G(ω), the self‑energy Σ is approximated as the product of the interacting Green’s function G and the screened Coulomb interaction W, i.e. Σ = i G W. The screened interaction W is obtained from the dielectric function ε(q, ω) within the random‑phase approximation (RPA): W(q, ω) = v(q) / ε(q, ω), where v(q) = 4πe²/q². In practice one computes the polarizability χ₀ from Kohn–Sham orbitals, builds ε = 1 − v χ₀, and then evaluates Σ(ω). The quasiparticle equation (H₀ + Σ(ω) − Vₓc) ψₙ = Eₙ ψₙ is solved iteratively, yielding corrected band gaps that agree with experiment for semiconductors (Si, GaAs) and insulators (MgO) to within ~0.1 eV. Vertex corrections beyond GW (e.g. GWΓ) improve satellite structures in photoemission spectra but increase computational cost dramatically. For the UPSC optional, examiners often ask to write the Dyson equation, explain why the Kohn–Sham gap underestimates the fundamental gap, and outline the steps of a one‑shot G₀W₀ calculation versus a self‑consistent GW₀ cycle.</p>
 
 <h3>Quantum Monte Carlo Methods for Strongly Correlated Electrons</h3>
+<!-- passage-cartoon:f5ec972447e5 -->
+<figure class="passage-cartoon" data-cartoon="f5ec972447e5">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect width="560" height="320" fill="#fbf7ec"/>
+  <!-- Central nodal surface fence -->
+  <path d="M180 100 Q280 80 380 140 Q420 180 360 240" fill="none" stroke="#1f2937" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Exact ground state target -->
+  <circle cx="130" cy="170" r="22" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <line x1="108" y1="170" x2="152" y2="170" stroke="#1f2937" stroke-width="2.5"/>
+  <line x1="130" y1="148" x2="130" y2="192" stroke="#1f2937" stroke-width="2.5"/>
+  <!-- Trial wavefunction figure (surveyor) -->
+  <circle cx="440" cy="150" r="14" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+  <line x1="440" y1="164" x2="440" y2="200" stroke="#1f2937" stroke-width="2.5"/>
+  <line x1="420" y1="180" x2="460" y2="180" stroke="#1f2937" stroke-width="2.5"/>
+  <line x1="440" y1="200" x2="420" y2="225" stroke="#1f2937" stroke-width="2.5"/>
+  <line x1="440" y1="200" x2="460" y2="225" stroke="#1f2937" stroke-width="2.5"/>
+  <rect x="425" y="175" width="30" height="20" fill="none" stroke="#1f2937" stroke-width="2"/>
+  <!-- DMC walkers diffusing -->
+  <circle cx="300" cy="70" r="6" fill="#1f2937"/>
+  <line x1="300" y1="76" x2="300" y2="90" stroke="#1f2937" stroke-width="2" marker-end="url(#arrow)"/>
+  <circle cx="340" cy="60" r="6" fill="#1f2937"/>
+  <line x1="340" y1="66" x2="340" y2="85" stroke="#1f2937" stroke-width="2" marker-end="url(#arrow)"/>
+  <circle cx="260" cy="80" r="6" fill="#1f2937"/>
+  <line x1="260" y1="86" x2="260" y2="100" stroke="#1f2937" stroke-width="2" marker-end="url(#arrow)"/>
+  <circle cx="380" cy="90" r="6" fill="#1f2937"/>
+  <line x1="380" y1="96" x2="380" y2="115" stroke="#1f2937" stroke-width="2" marker-end="url(#arrow)"/>
+  <!-- Backflow figure bending fence -->
+  <circle cx="280" cy="270" r="12" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+  <line x1="280" y1="282" x2="280" y2="305" stroke="#1f2937" stroke-width="2.5"/>
+  <line x1="260" y1="295" x2="300" y2="295" stroke="#1f2937" stroke-width="2.5"/>
+  <line x1="280" y1="305" x2="265" y2="318" stroke="#1f2937" stroke-width="2.5"/>
+  <line x1="280" y1="305" x2="295" y2="318" stroke="#1f2937" stroke-width="2.5"/>
+  <path d="M270 295 Q280 260 290 295" fill="none" stroke="#1f2937" stroke-width="2" stroke-dasharray="4 3"/>
+  <!-- Jastrow cushions on nodal surface -->
+  <ellipse cx="240" cy="130" rx="10" ry="6" fill="none" stroke="#1f2937" stroke-width="2"/>
+  <ellipse cx="320" cy="160" rx="10" ry="6" fill="none" stroke="#1f2937" stroke-width="2"/>
+  <ellipse cx="300" cy="200" rx="10" ry="6" fill="none" stroke="#1f2937" stroke-width="2"/>
+  <!-- Labels -->
+  <text x="130" y="110" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#1f2937">Exact Energy</text>
+  <text x="440" y="130" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#1f2937">VMC Sampling</text>
+  <text x="300" y="40" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#1f2937">DMC Walkers</text>
+  <text x="280" y="250" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#1f2937">Backflow Shift</text>
+  <text x="240" y="115" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1f2937">Jastrow Factor</text>
+  <text x="260" y="90" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1f2937">Fixed-Node Error</text>
+  <!-- Caption strip -->
+  <rect x="14" y="290" width="532" height="16" fill="#1f2937"/>
+  <text x="280" y="283.8" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#fbf7ec">Quantum Monte Carlo Methods</text>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0 0 L0 7 L7 3.5 Z" fill="#1f2937"/>
+    </marker>
+  </defs>
+</svg></div>
+  <figcaption>Quantum Monte Carlo Methods for Strongly Correlated Electrons</figcaption>
+</figure>
+
 <p>Quantum Monte Carlo (QMC) encompasses a family of stochastic algorithms that solve the many‑body Schrödinger equation without the exponential scaling of exact diagonalisation. Variational Monte Carlo (VMC) evaluates the expectation value of the Hamiltonian with a trial wavefunction Ψ_T(R; α) parameterised by α, using Metropolis sampling of electron configurations R. The energy variance σ² = ⟨(H − E)²⟩ provides a quality metric; minimising σ² often yields better parameters than energy minimisation alone. Diffusion Monte Carlo (DMC) projects the ground state by evolving walkers in imaginary time τ: Ψ(τ) = e<sup>−τ(H−E_T)</sup> Ψ_T. The fixed‑node approximation restricts walkers to the nodal surface of Ψ_T, making the method exact for bosons and variational for fermions. Reptation Monte Carlo and auxiliary‑field QMC extend the approach to finite temperature and lattice models (Hubbard, t‑J). Key practical points: (i) the Jastrow factor captures dynamic correlation and enforces cusp conditions; (ii) backflow transformations improve nodal topology; (iii) population control bias is removed by reweighting or using a large walker ensemble. Typical exam questions ask to derive the DMC short‑time Green’s function, explain the fixed‑node error, or compare the computational scaling of VMC (O(N³)) with that of coupled‑cluster methods.</p>
 
 <div class="example-box">
@@ -1083,6 +1139,41 @@ The advanced sections above provide the depth and problem‑solving techniques r
 <p>Key challenges include controlling gauge‑violating errors, scaling to two dimensions, and reaching the continuum limit where the lattice spacing a → 0 while keeping physical couplings fixed. The Kogut‑Susskind Hamiltonian for pure gauge theory <em>H = (g<sup>2</sup>/2) ∑<sub>l</sub> E<sub>l</sub><sup>2</sup> − (1/2g<sup>2</sup>) ∑<sub>p</sub> Tr[U<sub>p</sub> + U<sub>p</sub>†]</em> is the target; the plaquette term U<sub>p</sub> is engineered via four‑body ring‑exchange processes. Examiners may ask for the mapping of the quantum‑link model to the Kogut‑Susskind Hamiltonian in the large‑spin limit, the role of the penalty term in enforcing Gauss’s law, or the experimental signatures of confinement (linear potential between static charges) in a cold‑atom simulator.</p>
 
 <h3>Quantum Thermodynamics: Resource Theory, Thermal Operations and the Second Law at the Nanoscale</h3>
+<!-- passage-cartoon:4a791d0a678b -->
+<figure class="passage-cartoon" data-cartoon="4a791d0a678b">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
+  <!-- Central: Thermo-majorization (Lorenz curves) -->
+  <polyline points="180,190 230,150 280,130 330,120 380,110" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <polyline points="180,190 230,170 280,150 330,140 380,130" fill="none" stroke="#1f2937" stroke-width="3" stroke-dasharray="6,4"/>
+  <line x1="280" y1="130" x2="280" y2="150" stroke="#1f2937" stroke-width="3"/>
+  <polygon points="275,145 280,150 285,145" fill="#1f2937"/>
+  <!-- Left: Thermal operations -->
+  <path d="M80,170 Q70,140 80,110 Q90,140 80,170" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <rect x="110" y="130" width="40" height="40" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <circle cx="150" cy="150" r="10" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <!-- Right: Catalyst -->
+  <circle cx="480" cy="150" r="15" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <path d="M495,150 A15,15 0 0,1 465,150" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <polygon points="465,150 470,145 470,155" fill="#1f2937"/>
+  <!-- Top: Fluctuation theorems -->
+  <path d="M180,80 Q280,30 380,80" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <!-- Bottom: Free energies -->
+  <rect x="180" y="250" width="60" height="20" fill="#1f2937"/>
+  <rect x="250" y="250" width="60" height="20" fill="#1f2937"/>
+  <rect x="320" y="250" width="60" height="20" fill="#1f2937"/>
+  <!-- Labels -->
+  <text x="280" y="100" font-family="sans-serif" font-size="14" fill="#1f2937" text-anchor="middle">Thermo-majorization</text>
+  <text x="80" y="100" font-family="sans-serif" font-size="14" fill="#1f2937" text-anchor="middle">Thermal ops</text>
+  <text x="480" y="100" font-family="sans-serif" font-size="14" fill="#1f2937" text-anchor="middle">Catalyst</text>
+  <text x="280" y="30" font-family="sans-serif" font-size="14" fill="#1f2937" text-anchor="middle">Fluctuation theorems</text>
+  <text x="280" y="230" font-family="sans-serif" font-size="14" fill="#1f2937" text-anchor="middle">Free energies</text>
+  <!-- Section title -->
+  <text x="280" y="305" font-family="sans-serif" font-size="16" fill="#1f2937" text-anchor="middle">Quantum Thermodynamics</text>
+</svg></div>
+  <figcaption>Quantum Thermodynamics: Resource Theory, Thermal Operations and the Second Law at the Nanoscale</figcaption>
+</figure>
+
 <p>Quantum thermodynamics extends classical thermodynamic laws to regimes where coherence, entanglement, and finite‑size fluctuations dominate. The resource‑theoretic approach defines a set of free operations — thermal operations — that map a system state ρ to another state σ using an arbitrary heat bath at temperature T and energy‑conserving unitaries. A state ρ can be converted to σ under thermal operations iff the thermo‑majorisation condition holds: the Lorenz curve of ρ lies nowhere below that of σ. This yields a family of second laws <em>F<sub>α</sub>(ρ) ≥ F<sub>α</sub>(σ)</em> for all Rényi divergences <em>D<sub>α</sub>(ρ‖γ)</em> with α ≥ 0, where γ = e<sup>−βH</sup>/Z is the Gibbs state.</p>
 <p>The standard free energy <em>F = Tr[Hρ] − T S(ρ)</em> corresponds to α = 1. For α → ∞ the min‑free energy <em>F<sub>min</sub> = k<sub>B</sub>T D<sub>max</sub>(ρ‖γ)</em> governs single‑shot work extraction, while α → 0 gives the max‑free energy relevant for work formation. These inequalities reduce to the ordinary second law only in the asymptotic i.i.d. limit where the smooth entropies converge to the von Neumann entropy. Catalytic thermal operations allow temporary use of an auxiliary system (catalyst) that is returned unchanged, enabling transitions otherwise forbidden.</p>
 <p>Fluctuation theorems such as the Jarzynski equality <em>⟨e<sup>−βW</sup>⟩ = e<sup>−βΔF</sup></em> and the Crooks relation <em>P<sub>F</sub>(W)/P<sub>R</sub>(−W) = e<sup>β(W−ΔF)</sup></em> hold for quantum trajectories defined by two‑point measurement protocols. In the presence of initial coherence in the energy basis, the work distribution acquires interference terms, and the standard fluctuation theorems must be modified (e.g. using the full counting statistics of the battery). Recent experiments with trapped ions and superconducting qubits have verified the quantum Jarzynski equality and measured the entropy production distribution. UPSC questions often test the distinction between the von Neumann entropy and the smooth min/max entropies in single‑shot thermodynamics, the construction of the thermo‑majorisation diagram, and the derivation of the Crooks relation from the detailed balance condition for the forward and reverse protocols.</p>
