@@ -8,6 +8,7 @@
   'use strict';
   function norm(p) { return String(p || '').replace(/\\/g, '/').replace(/\/+$/, '').replace(/\.html$/i, '').toLowerCase(); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+  function srcOf(v) { return /^https?:\/\//i.test(String(v || '')) ? esc(v) : '/' + esc(v); }
 
   fetch('/data/lesson-videos.json?cb=' + Date.now(), { cache: 'no-store' })
     .then(function (r) { return r.ok ? r.json() : null; })
@@ -18,7 +19,7 @@
       Object.keys(m.lessons).forEach(function (k) { if (norm(k) === here) key = k; });
       if (!key) return;
       var e = m.lessons[key];
-      if (!e || !e.video || e.video.indexOf('media/') !== 0 || e.truncated) return;
+      if (!e || !e.video || !(/^media\//.test(e.video) || /^https?:\/\//i.test(e.video)) || e.truncated) return;
 
       var mins = Math.max(1, Math.round((e.durationSec || 0) / 60));
       var host = document.getElementById('lesson-body') || document.querySelector('.lesson-body') || document.querySelector('h1');
@@ -31,7 +32,7 @@
           '<div style="font-weight:800;letter-spacing:.02em">🎬 Lecture video <span style="color:#6ee7b7;font-size:.78em;font-weight:700;margin-left:6px">✓ fact-audited</span></div>' +
           '<a href="/lesson-videos.html" style="font-size:.8em;color:#a78bfa;text-decoration:none">All lecture videos →</a>' +
         '</div>' +
-        '<video controls preload="metadata" playsinline src="/' + esc(e.video) + '" style="width:100%;display:block;aspect-ratio:16/9;background:#000"></video>' +
+        '<video controls preload="metadata" playsinline src="' + srcOf(e.video) + '" style="width:100%;display:block;aspect-ratio:16/9;background:#000"></video>' +
         '<div style="padding:8px 16px 12px;color:#a1a1aa;font-size:.78em;line-height:1.5">' +
           mins + ' min · ' + (e.slides || 0) + ' slides · ' + (e.coverage || 100) + '% of this lesson covered' +
           (e.generatedAt ? ' · generated ' + esc(String(e.generatedAt).slice(0, 10)) : '') +
