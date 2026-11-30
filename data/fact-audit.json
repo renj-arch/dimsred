@@ -1,59 +1,40 @@
 {
- "generatedAt": "2026-11-30T01:45:10.035Z",
+ "generatedAt": "2026-11-30T01:53:38.942Z",
  "lessonsAudited": 18,
- "flagged": 5,
+ "flagged": 3,
  "applied": 1,
- "modelCalls": 11,
- "modelFailures": 55,
+ "modelCalls": 9,
+ "modelFailures": 49,
  "deadlineHit": false,
  "problems": [
   {
-   "file": "upsc/course/opt-animal-husbandry/lesson-overview.html",
-   "quote": "each litre of cool water consumed can dissipate approximately 1.2 MJ",
-   "problem": "The energy dissipated by consuming 1 litre of cool water is far less than 1.2 MJ; specific heat of water is 4.18 kJ/kg·K, so for a 20°C difference it is ~0.08 MJ.",
-   "correction": "each litre of cool water consumed can dissipate approximately 0.1 MJ",
+   "file": "agniveer/course/science/lesson-physics-basics.html",
+   "quote": "makes the horizontal velocity decay exponentially",
+   "problem": "Quadratic drag (F_d = ½ ρ C_d A v²) does not cause exponential decay of horizontal velocity; exponential decay occurs only for linear drag (F_d ∝ v).",
+   "correction": "makes the horizontal velocity decrease",
    "confidence": "high",
    "verified": true,
-   "verifierReason": "Physics calculation: 1L water × 4.18 kJ/kg·K × ~25K ≈ 0.1 MJ, not 1.2 MJ",
-   "applied": false
-  },
-  {
-   "file": "upsc/course/opt-animal-husbandry/lesson-overview.html",
-   "quote": "CIRB studies have reported a 12 % increase in milk yield and 18 % reduction in methane intensity with a combined genetic‑nutritional‑housing package in a 200‑cow herd",
-   "problem": "CIRB (Central Institute for Research on Buffaloes) focuses on buffalo research; a study on a 200-cow herd is likely from a cattle institute (e.g., ICAR-CIRC) or refers to buffaloes.",
-   "correction": "ICAR‑CIRC studies have reported a 12 % increase in milk yield and 18 % reduction in methane intensity with a combined genetic‑nutritional‑housing package in a 200‑cow herd",
-   "confidence": "medium",
-   "verified": true,
-   "verifierReason": "CIRB researches buffaloes; cattle studies are by ICAR-CIRC, correction fixes institute"
-  },
-  {
-   "file": "agniveer/course/reasoning/lesson-coding-decoding.html",
-   "quote": "If CAT → DDU, then how is DOG coded? (Each letter +1: D→E, O→P, G→H → EPH)",
-   "problem": "The example claims CAT → DDU with each letter shifted +1, but A+1=B not D; CAT with a uniform +1 shift becomes DBU, not DDU.",
-   "correction": "If CAT → DBU, then how is DOG coded? (Each letter +1: D→E, O→P, G→H → EPH)",
-   "confidence": "high",
-   "verified": true,
-   "verifierReason": "Original CAT→DDU contradicts +1 shift (CAT→DBU). Correction fixes example; DOG→EPH remains correct.",
-   "applied": false
-  },
-  {
-   "file": "agniveer/course/maths/lesson-percentage.html",
-   "quote": "The overall percentage decrease is 1 − (1 − d/100)ⁿ.",
-   "problem": "Missing multiplication by 100 to express as percentage; formula gives decimal fraction, not percentage.",
-   "correction": "The overall percentage decrease is [1 − (1 − d/100)ⁿ] × 100.",
-   "confidence": "high",
-   "verified": true,
-   "verifierReason": "The formula yields a decimal; to express a percentage you must multiply by 100.",
+   "verifierReason": "Quadratic drag yields a non‑exponential decay; correction removes the false exponential claim.",
    "applied": true
   },
   {
-   "file": "agniveer/course/maths/lesson-percentage.html",
-   "quote": "Equating P (1 + r/100)ⁿ = P (1 + R/100)ⁿ (where R is the simple rate per period)",
-   "problem": "Simple interest formula is P(1 + nR/100), not P(1+R/100)ⁿ; the equation incorrectly uses compound formula for simple rate.",
-   "correction": "Equating P(1+r/100)ⁿ = P(1+nR/100) (R = simple annual rate)",
+   "file": "cds/course/english/lesson-grammar.html",
+   "quote": "Reduction is impossible when the relative clause contains a modal or a perfect tense ( *The files which have been sent cannot become *The files sent without ambiguity)",
+   "problem": "The claim that reduction is impossible for perfect tense relative clauses is false. Perfect passive relative clauses (e.g., 'which have been sent') can be reduced to past participle phrases ('The files sent'), though the perfect aspect is lost. The example incorrectly marks the reduced form as ungra",
+   "correction": "Reduction is impossible when the relative clause contains a modal; perfect passive clauses can be reduced to a past participle phrase (e.g., 'The files sent'), but the perfect aspect is not retained.",
    "confidence": "high",
    "verified": true,
-   "verifierReason": "Simple interest is P(1 + nR/100); the original uses the compound form incorrectly.",
+   "verifierReason": "Original claim is wrong; perfect passive relatives can be reduced, losing perfect aspect. Correction accurately reflects this.",
+   "applied": false
+  },
+  {
+   "file": "cds/course/maths/lesson-algebra.html",
+   "quote": "|z| 2 = zz",
+   "problem": "The fundamental property is |z|^2 = z * conjugate(z) (z \\bar{z}), not z*z (z^2).",
+   "correction": "|z|^2 = z \\bar{z}",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Original states |z|^2 = z^2, false for complex numbers; correction correctly gives |z|^2 = z\\bar{z}.",
    "applied": false
   }
  ]
