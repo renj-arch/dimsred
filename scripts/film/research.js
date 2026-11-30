@@ -42,11 +42,11 @@ function fail(msg) {
 
 function fetch(url) {
   const res = spawnSync('curl', [
-    '-sS', '--max-time', '15', '--location',
+    '-sS', '--compressed', '--max-time', '20', '--location',
     '-H', 'Accept: text/html,application/xhtml+xml',
     '-H', 'User-Agent: Mozilla/5.0 (research-bot; educational)',
     url
-  ], { encoding: 'utf8', maxBuffer: 4 * 1024 * 1024, timeout: 20000 });
+  ], { encoding: 'utf8', maxBuffer: 24 * 1024 * 1024, timeout: 30000 });
   if (res.error) return null;
   if (res.status !== 0) return null;
   return res.stdout || '';
