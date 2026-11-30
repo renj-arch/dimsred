@@ -71,6 +71,33 @@ function stripSvg(svg) {
   });
 }
 
+// ------------------------------------------------------- beat "modes"
+// Pick a demonstration style from the text so the film is not cartoon-only.
+function extractYears(text) {
+  const out = [];
+  const re = /\b(?:c\.\s*)?(1\d{3}|20\d{2}|\d{1,3})\s*(BCE|BC|CE|AD)\b|\b(1\d{3}|20\d{2})\b/gi;
+  let m;
+  while ((m = re.exec(text))) { out.push(String(m[0]).replace(/\s+/g, ' ').trim()); if (out.length >= 4) break; }
+  return Array.from(new Set(out));
+}
+function extractStats(text) {
+  const out = [];
+  const re = /\b(\d[\d,.]*)\s*(%|crore|lakh|million|billion|km|kg|tonnes|years?|dinaras?)\b/gi;
+  let m;
+  while ((m = re.exec(text))) { out.push({ value: m[1], unit: m[2] }); if (out.length >= 3) break; }
+  return out;
+}
+function pickMode(text) {
+  const t = String(text || '');
+  if (extractYears(t).length >= 2) return 'timeline';
+  const cmp = t.split(/\b(?:whereas|while|but|versus|vs\.?|compared\s+(?:to|with))\b/i).map((x) => x.trim()).filter(Boolean);
+  if (cmp.length >= 2 && cmp[0].length > 24 && cmp.slice(1).join(' ').length > 24) return 'compare';
+  if (extractStats(t).length >= 2) return 'stat';
+  const steps = t.split(/\s*;\s*|\s+→\s+|\s+(?:then|next|finally|first)\s+/i).map((x) => x.trim()).filter(Boolean);
+  if (steps.length >= 2 && steps.length <= 5) return 'flow';
+  return 'visual';
+}
+
 // Build a cinematic film for ONE chapter of a lesson: every bullet, table and
 // cartoon in that chapter becomes a scene, so it is a real lesson, not a hook.
 function buildLessonScenes(rel, chapterFilter) {
@@ -92,17 +119,78 @@ function buildLessonScenes(rel, chapterFilter) {
     cur.slides.push(s);
   }
   const want = String(chapterFilter || '').toLowerCase();
-  const g = groups.find((x) => want && x.heading.toLowerCase().includes(want)) || groups[1] || groups[0];
-  const scenes = [{ kind: 'split', kicker: 'Chapter', headline: g.heading, grad: true, lines: [], narration: g.heading + '.', min: 4.5 }];
-  for (const s of g.slides) {
-    if (s.kind === 'section' || s.kind === 'title' || s.kind === 'takeaways') continue;
-    scenes.push({
-      kind: 'content', chapter: g.heading, heading: s.heading,
-      bullets: s.bullets || [], table: s.table || null, svg: s.svg ? stripSvg(s.svg) : '',
-      narration: s.narration || s.heading || '', min: 4.5
-    });
+  const chosen = want === 'all' ? groups
+    : [groups.find((x) => want && x.heading.toLowerCase().includes(want)) || groups[1] || groups[0]];
+
+  const { sentences } = require('./plan');
+  const scenes = [];
+  for (const g of chosen) {
+    // Art available per section (h3) and a chapter-level thematic fallback.
+    const sectionArt = {};
+    let chapterSvg = '';
+    for (const s of g.slides) {
+      if (s.kind === 'cartoon' && s.svg) {
+        if (!sectionArt[s.section]) sectionArt[s.section] = s.svg;
+        if (!chapterSvg) chapterSvg = s.svg;
+      }
+    }
+    scenes.push({ kind: 'split', kicker: 'Chapter', headline: g.heading, grad: true, lines: [], narration: g.heading + '.', min: 4.5 });
+    const chunkSent = (text, max) => {
+      const ss = sentences(text), out = []; let cur = '';
+      for (const x of ss) {
+        const wx = x.split(/\s+/).filter(Boolean);
+        if (wx.length > max) {
+          if (cur) { out.push(cur); cur = ''; }
+          for (let i = 0; i < wx.length; i += max) out.push(wx.slice(i, i + max).join(' '));
+          continue;
+        }
+        if (cur && (cur + ' ' + x).split(/\s+/).length > max) { out.push(cur); cur = ''; }
+        cur = cur ? cur + ' ' + x : x;
+      }
+      if (cur) out.push(cur);
+      return out.length ? out : [String(text || '')];
+    };
+    const CAMS = [
+      { zoom: 0.05, cam: [0, 0] }, { zoom: 0.12, cam: [-40, 10] }, { zoom: 0.14, cam: [40, -10] },
+      { zoom: 0.10, cam: [0, 25] }, { zoom: 0.16, cam: [-25, -20] }, { zoom: 0.09, cam: [25, 20] }
+    ];
+    let beat = 0;
+    for (const s of g.slides) {
+      if (s.kind === 'title' || s.kind === 'takeaways') continue;
+      if (s.kind === 'section') {
+        // A short card for every subsection keeps the rhythm visual.
+        if (s.level > 2) scenes.push({ kind: 'split', kicker: 'Section', headline: s.heading, lines: [], narration: s.heading + '.', min: 2.5 });
+        continue;
+      }
+      if (s.kind === 'cartoon') continue;
+      const nar = s.narration || s.heading || '';
+      if (s.table) { scenes.push({ kind: 'content', chapter: g.heading, heading: s.heading, bullets: [], table: s.table, svg: '', narration: nar, min: 4 }); continue; }
+      const art = sectionArt[s.section] || chapterSvg || '';
+      // One beat per ~22 words => ~8s scenes, each with a different camera.
+      for (const chunk of chunkSent(nar, 22)) {
+        const c = CAMS[beat++ % CAMS.length];
+        const mode = pickMode(chunk);
+        const base = { chapter: g.heading, heading: s.heading, narration: chunk, min: 4, zoom: c.zoom, cam: c.cam };
+        if (mode === 'timeline') {
+          scenes.push(Object.assign({}, base, { kind: 'timeline', years: extractYears(chunk) }));
+        } else if (mode === 'stat') {
+          scenes.push(Object.assign({}, base, { kind: 'stat', stats: extractStats(chunk) }));
+        } else if (mode === 'compare') {
+          const parts = chunk.split(/\b(?:whereas|while|but|versus|vs\.?|compared\s+(?:to|with))\b/i).map((x) => x.trim()).filter(Boolean);
+          scenes.push(Object.assign({}, base, { kind: 'compare', left: parts[0], right: parts.slice(1).join(' — ') }));
+        } else if (mode === 'flow') {
+          const steps = chunk.split(/\s*;\s*|\s+→\s+|\s+(?:then|next|finally|first)\s+/i).map((x) => x.trim()).filter(Boolean);
+          scenes.push(Object.assign({}, base, { kind: 'flow', steps: steps }));
+        } else if (art) {
+          scenes.push(Object.assign({}, base, { kind: 'visual', svg: stripSvg(art), captions: sentences(chunk).slice(0, 4) }));
+        } else {
+          scenes.push(Object.assign({}, base, { kind: 'content', bullets: sentences(chunk).slice(0, 4), table: null, svg: s.svg ? stripSvg(s.svg) : '', min: 3.5 }));
+        }
+      }
+    }
   }
-  return { heading: g.heading, scenes, coverage: plan.coverage };
+  const heading = chosen.length === 1 ? chosen[0].heading : 'Full lesson';
+  return { heading, scenes, coverage: plan.coverage };
 }
 
 // ------------------------------------------------------- tiny icon set
@@ -272,6 +360,31 @@ html,body{width:100%;height:100%;overflow:hidden;background:#05050a;color:#f6f6f
 table.tbl{width:100%;border-collapse:collapse;font-size:22px;margin-top:14px;text-align:left}
 table.tbl th,table.tbl td{text-align:left;padding:8px 12px;border-bottom:1px solid rgba(255,255,255,.10)}
 table.tbl th{color:#f5b301;font-size:15px;text-transform:uppercase;letter-spacing:.08em}
+.content.bare{padding:0}
+.vf{position:absolute;inset:0}
+.vf-art{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:130px 120px 220px}
+.vf-art svg{width:100%;height:100%;max-height:100%;display:block;filter:drop-shadow(0 0 26px rgba(245,179,1,.22))}
+.vf-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,10,.45) 0%,rgba(5,5,10,.05) 28%,rgba(5,5,10,.35) 62%,rgba(5,5,10,.94) 100%)}
+.vf-top{position:absolute;left:128px;right:128px;top:92px}
+.vf-head{font-size:62px;font-weight:900;letter-spacing:-.02em;text-shadow:0 2px 30px rgba(0,0,0,.85)}
+.vf-caps{position:absolute;left:128px;right:128px;bottom:140px;min-height:170px}
+.vf-cap{font-size:40px;line-height:1.34;font-weight:600;color:#f4f4f6;text-shadow:0 2px 22px rgba(0,0,0,.95);opacity:0;transform:translateY(14px)}
+.tl{position:absolute;left:128px;right:128px;top:44%}
+.tl-line{height:5px;border-radius:99px;background:linear-gradient(90deg,#f5b301,#22d3ee);transform-origin:left}
+.tl-ticks{display:flex;justify-content:space-between;margin-top:-14px}
+.tl-tick{display:flex;flex-direction:column;align-items:center;gap:10px}
+.tl-tick i{display:block;width:26px;height:26px;border-radius:50%;background:#f5b301;box-shadow:0 0 20px rgba(245,179,1,.6)}
+.tl-tick span{font-size:30px;font-weight:800;color:#fff}
+.stats{position:absolute;left:128px;right:128px;top:34%;display:flex;gap:56px;justify-content:center;align-items:flex-end}
+.stats .st{text-align:center}
+.stats .st b{display:block;font-size:150px;font-weight:900;letter-spacing:-.04em;background:linear-gradient(90deg,#f5b301,#fb7185);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats .st span{font-size:26px;color:#d6d6dc;text-transform:uppercase;letter-spacing:.18em}
+.cmp{position:absolute;left:128px;right:128px;top:30%;display:flex;align-items:stretch;gap:24px}
+.cmp .p{flex:1;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:34px;font-size:36px;line-height:1.35}
+.cmp .vs{display:flex;align-items:center;font-weight:900;color:#f5b301;font-size:32px;letter-spacing:.1em}
+.flow{position:absolute;left:128px;right:128px;top:34%;display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center}
+.flow .s{background:rgba(245,179,1,.10);border:1px solid rgba(245,179,1,.35);border-radius:16px;padding:22px 28px;font-size:30px;font-weight:700;max-width:460px}
+.flow .a{color:#f5b301;font-size:38px;font-weight:900}
 `;
 
 let seed = 1337;
@@ -325,6 +438,28 @@ function bodyFor(s) {
     }
     return `<div class="stack" style="gap:10px">${head}<ul class="bullets">${bullets}</ul>${renderTable(s.table)}</div>`;
   }
+  if (s.kind === 'timeline') {
+    const ticks = (s.years || []).map((y, i) => `<div class="tl-tick" data-at="${(0.08 + i * 0.12).toFixed(2)}"><i></i><span>${esc(y)}</span></div>`).join('');
+    return `<div class="vf"><div class="vf-top"><div class="kicker" data-at="0.01">${esc(s.chapter || '')}</div><div class="vf-head" data-at="0.03">${esc(s.heading || '')}</div></div><div class="tl"><div class="tl-line" data-at="0.05"></div><div class="tl-ticks">${ticks}</div></div></div>`;
+  }
+  if (s.kind === 'stat') {
+    const st = (s.stats || []).map((x, i) => `<div class="st" data-at="${(0.06 + i * 0.12).toFixed(2)}"><b>${esc(x.value)}</b><span>${esc(x.unit || '')}</span></div>`).join('');
+    return `<div class="vf"><div class="vf-top"><div class="kicker" data-at="0.01">${esc(s.chapter || '')}</div><div class="vf-head" data-at="0.03">${esc(s.heading || '')}</div></div><div class="stats">${st}</div></div>`;
+  }
+  if (s.kind === 'compare') {
+    return `<div class="vf"><div class="vf-top"><div class="kicker" data-at="0.01">${esc(s.chapter || '')}</div><div class="vf-head" data-at="0.03">${esc(s.heading || '')}</div></div><div class="cmp"><div class="p" data-at="0.06">${esc(s.left || '')}</div><div class="vs" data-at="0.18">VS</div><div class="p" data-at="0.14">${esc(s.right || '')}</div></div></div>`;
+  }
+  if (s.kind === 'flow') {
+    const list = s.steps || [];
+    const steps = list.map((x, i) => `<div class="s" data-at="${(0.06 + i * 0.10).toFixed(2)}">${esc(x)}</div>` + (i < list.length - 1 ? '<div class="a" data-at="' + (0.10 + i * 0.10).toFixed(2) + '">→</div>' : '')).join('');
+    return `<div class="vf"><div class="vf-top"><div class="kicker" data-at="0.01">${esc(s.chapter || '')}</div><div class="vf-head" data-at="0.03">${esc(s.heading || '')}</div></div><div class="flow">${steps}</div></div>`;
+  }
+  if (s.kind === 'visual') {
+    const caps = (s.captions || []).map((c) => `<div class="vf-cap">${esc(c)}</div>`).join('');
+    return `<div class="vf"><div class="vf-art">${s.svg}</div><div class="vf-shade"></div>` +
+      `<div class="vf-top"><div class="kicker" data-at="0.01">${esc(s.chapter || '')}</div><div class="vf-head" data-at="0.03">${esc(s.heading || '')}</div></div>` +
+      `<div class="vf-caps">${caps}</div></div>`;
+  }
   if (s.kind === 'cards') {
     const cards = (s.cards || []).map((c, i) => `<div class="card" data-at="${(0.10 + i * 0.16).toFixed(2)}" data-tr="scale">${ICONS[c.icon] || ''}<h3>${esc(c.title)}</h3><p>${esc(c.text)}</p></div>`).join('');
     return `<div class="kicker" data-at="0.01">${esc(s.kicker)}</div><div class="cards">${cards}</div>`;
@@ -345,6 +480,9 @@ function tickFor(s) {
   if (s.kind === 'stats') {
     return (s.stats || []).map((x, i) => `var e${i}=document.getElementById('k${i}'); if(e${i}) e${i}.textContent=Math.round(${x.value}*clamp((p-${(0.12 + i * 0.34).toFixed(2)})/0.40)).toLocaleString('en-US');`).join(' ');
   }
+  if (s.kind === 'visual') {
+    return `var caps=document.querySelectorAll('.vf-cap'); var nc=caps.length; caps.forEach(function(el,i){ var s0=i/nc, e0=(i+1)/nc; var on=(p>=s0-0.015 && p<e0+0.015); el.style.opacity=on?1:0; el.style.transform='translateY('+(on?0:14)+'px)'; });`;
+  }
   if (s.kind === 'mcq') {
     return `var o=document.getElementById('o${s.answer}'); if(o){ if(p>0.60) o.classList.add('right'); else o.classList.remove('right'); }`;
   }
@@ -362,7 +500,7 @@ function sceneHtml(s, duration) {
   <div class="world" id="world">
     <div class="sweep" id="sweep"></div>
     ${particles(18)}
-    <div class="content ${s.kind === 'split' || s.kind === 'quote' || s.kind === 'cards' || s.kind === 'stats' ? '' : 'center'}">${bodyFor(s)}</div>
+    <div class="content ${['split','quote','cards','stats','visual','timeline','stat','compare','flow'].indexOf(s.kind) !== -1 ? '' : 'center'}${['visual','timeline','stat','compare','flow'].indexOf(s.kind) !== -1 ? ' bare' : ''}">${bodyFor(s)}</div>
   </div>
   <div class="grade"></div><div class="bars"></div><div class="fade" id="fade"></div>
 </div>
@@ -420,6 +558,13 @@ async function main() {
   if (process.argv.includes('--lesson-film')) {
     // Detailed lesson film: one whole chapter, every bullet and cartoon.
     const rel = String(arg('lesson', 'upsc/course/mains-gs1/lesson-ancient-india.html'));
+    if (process.argv.includes('--audit')) {
+      console.log('fact-audit before film: ' + rel);
+      const ar = spawnSync(process.execPath, ['scripts/audit-lesson-facts.js', '--file', rel, '--apply'],
+        { cwd: ROOT, stdio: 'inherit', env: process.env });
+      if (ar.error) console.error('  audit could not start: ' + ar.error.message);
+      else if (ar.status !== 0) console.log('  audit exited ' + ar.status + ' (the gate still decides)');
+    }
     const built = buildLessonScenes(rel, String(arg('chapter', '')));
     const slugf = String(built.heading).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'chapter';
     topicKey = 'lessonfilm-' + slugf;
