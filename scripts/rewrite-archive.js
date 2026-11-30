@@ -88,7 +88,7 @@ async function rewriteBatch(hosted, topic, catName, subject, facts) {
     { numPredict: 2200, temperature: 0.3, model: process.env.ARCHIVE_REWRITE_MODEL || '' }
   );
   const j = parseJson(res);
-  if (!j || !Array.isArray(j.questions)) return { questions: [], rejected: facts.map((f) => f.id) };
+  if (!j || !Array.isArray(j.questions)) return { ok: false, questions: [], rejected: [] };
   const out = [];
   for (const q of j.questions) {
     if (!q || !Array.isArray(q.options) || q.options.length !== 4) continue;
@@ -106,7 +106,7 @@ async function rewriteBatch(hosted, topic, catName, subject, facts) {
       fact: expl, claims: Array.isArray(q.claims) ? q.claims : facts.map((f) => f.id),
     });
   }
-  return { questions: out, rejected: (j.rejected || []).map((r) => String(r.id || '')) };
+  return { ok: true, questions: out, rejected: (j.rejected || []).map((r) => String(r.id || '')) };
 }
 
 function writeRewritten(catName, questions) {
@@ -197,10 +197,12 @@ async function main() {
     return;
   }
   for (const b of batches) {
+    let ok = false;
     try {
       const r = await rewriteBatch(hosted, b.ss || catName, catName, b.ss || catName, b.items);
-      if (r.questions.length) { added += writeRewritten(catName, r.questions); used++; }
+      if (r && r.ok) { ok = true; if (r.questions.length) { added += writeRewritten(catName, r.questions); used++; } }
     } catch (e) { console.error('  batch failed: ' + e.message); }
+    if (!ok) { console.error('  not advancing cursor (batch will retry next run)'); break; }
     state.cats[catName] = cursor + b.start + b.items.length;
     saveState(state);
   }

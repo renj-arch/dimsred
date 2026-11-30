@@ -74,6 +74,9 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           rm -f .git/config.lock .git/index.lock .git/HEAD.lock
+          # The rewritten store lives under data/questions, which the sparse
+          # checkout excluded; re-include it or git silently drops the files.
+          git sparse-checkout add data/questions/rewritten data/questions/rewritten-cat-index.json 2>/dev/null || true
           git config user.name "vlymbooq-bot"
           git config user.email "bot@vlymbooq.qzz.io"
           git add -f data/questions/rewritten data/questions/rewritten-cat-index.json data/archive-rewrite-state.json 2>/dev/null || true
