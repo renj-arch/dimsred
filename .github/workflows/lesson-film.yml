@@ -18,7 +18,7 @@ on:
       fps:
         description: 'Frames per second'
         required: false
-        default: '12'
+        default: '8'
       voice:
         description: 'Piper voice'
         required: false
@@ -34,7 +34,7 @@ concurrency:
 jobs:
   film:
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    timeout-minutes: 360
     env:
       PIPER_VOICE: ${{ inputs.voice || 'en_US-lessac-medium' }}
       PIPER_DATA_DIR: .cache/piper
