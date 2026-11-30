@@ -34,6 +34,7 @@ const LIMIT = parseInt(arg('limit', '5'), 10) || 5;
 const WORKERS = Math.max(1, Math.min(4, parseInt(arg('workers', '2'), 10) || 2));
 const PER_BATCH = 6;
 const DRY = has('dry');
+const TAXONOMY = ['Ancient India', 'Medieval India', 'Modern India', 'World History', 'Art & Culture', 'Polity', 'Governance', 'Economy', 'Geography', 'Environment', 'Science & Technology', 'International Relations', 'Current Affairs', 'Awards & Honours', 'Sports', 'Static GK', 'Aptitude', 'Reasoning', 'English'];
 
 const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 const hash = (s) => crypto.createHash('sha1').update(norm(s)).digest('hex').slice(0, 12);
@@ -65,13 +66,15 @@ async function pool(items, n, fn) {
 
 function prompt(topic, facts) {
   return 'Topic: ' + topic + '\n\nFacts:\n' + JSON.stringify(facts, null, 1) +
+    '\n\nAssign each question a category from EXACTLY this list:\n' + TAXONOMY.join(' | ') +
     '\n\nRules:\n' +
     '- Fact-check each claim. Reject dubious or pure list-trivia facts (do not use them).\n' +
+    '- IGNORE the source topic label: categorise by what the question is actually about.\n' +
     '- Merge 3-6 closely related facts into ONE coherent exam question when that makes a better question; otherwise write separate questions.\n' +
     '- Each question: exactly 4 options, exactly one correct (answerIndex 0-3).\n' +
     '- The explanation must be justified by the facts; never invent facts.\n' +
     '- Prefer conceptual/analytical questions over isolated date or name trivia.\n' +
-    '- Return STRICT JSON only: {"questions":[{"stem":"...","options":["a","b","c","d"],"answerIndex":0,"explanation":"...","claims":["id"]}],"rejected":[{"id":"...","reason":"..."}]}';
+    '- Return STRICT JSON only: {"questions":[{"stem":"...","options":["a","b","c","d"],"answerIndex":0,"explanation":"...","category":"<one from the list>","subject":"<short sub-topic>","claims":["id"]}],"rejected":[{"id":"...","reason":"..."}]}';
 }
 
 function parseJson(text) {
@@ -98,10 +101,12 @@ async function rewriteBatch(hosted, topic, catName, subject, facts) {
     if (stem.length < 12 || expl.length < 12) continue;
     const opts = q.options.map((x) => String(x).trim());
     if (opts.some((x) => !x)) continue;
+    const cat = TAXONOMY.indexOf(String(q.category || '').trim()) >= 0 ? String(q.category).trim() : 'Static GK';
+    const subj = String(q.subject || cat).trim() || cat;
     out.push({
-      id: 'rw-' + hash(catName + '|' + stem),
-      type: 'mcq', category: '\u2728 ' + catName, region: '', source: 'rewritten',
-      pubDate: new Date().toISOString(), subject, subSubject: '\u2728 ' + subject,
+      id: 'rw-' + hash(cat + '|' + stem),
+      type: 'mcq', category: '\u2728 ' + cat, region: '', source: 'rewritten',
+      pubDate: new Date().toISOString(), subject: subj, subSubject: '\u2728 ' + subj,
       emoji: '', question: stem, answer: opts[ai], opts,
       fact: expl, claims: Array.isArray(q.claims) ? q.claims : facts.map((f) => f.id),
     });
@@ -200,7 +205,16 @@ async function main() {
     let ok = false;
     try {
       const r = await rewriteBatch(hosted, b.ss || catName, catName, b.ss || catName, b.items);
-      if (r && r.ok) { ok = true; if (r.questions.length) { added += writeRewritten(catName, r.questions); used++; } }
+      if (r && r.ok) {
+        ok = true;
+        const byCat = {};
+        for (const q of r.questions) {
+          const c = String(q.category || 'Static GK').replace(/^\u2728 /, '');
+          (byCat[c] = byCat[c] || []).push(q);
+        }
+        for (const c of Object.keys(byCat)) added += writeRewritten(c, byCat[c]);
+        if (r.questions.length) used++;
+      }
     } catch (e) { console.error('  batch failed: ' + e.message); }
     if (!ok) { console.error('  not advancing cursor (batch will retry next run)'); break; }
     state.cats[catName] = cursor + b.start + b.items.length;
