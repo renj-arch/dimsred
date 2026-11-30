@@ -45,7 +45,7 @@
       var html =
         '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.08)">' +
           '<b style="font-weight:800;letter-spacing:.02em">🎬 Full lesson video</b>' +
-          '<a href="/teasers" style="font-size:.8em;color:#f5b301;text-decoration:none">All videos →</a>' +
+          '<a href="/lesson-videos" style="font-size:.8em;color:#f5b301;text-decoration:none">All videos →</a>' +
         '</div>' +
         '<video controls preload="none" playsinline src="' + esc(main.asset.browser_download_url) + '" style="width:100%;display:block;aspect-ratio:16/9;background:#000"></video>' +
         '<div style="padding:8px 16px 12px;color:#a1a1aa;font-size:.78em;line-height:1.5">Long-form lecture — every slide narrated · ' + money(main.asset.size) + '</div>';
