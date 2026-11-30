@@ -90,7 +90,7 @@ function loadIndex() {
   // originals stay until their rewritten form exists.
   Promise.all([
     get('data/questions/curated-cat-index.json'),
-    get('data/questions/rewritten-cat-index.json'),
+    get('data/questions/rewritten-cat-index.json?v=' + Date.now()),
     get('data/questions/archive-cat-index.json')
   ]).then(function (res) {
     var curated = Array.isArray(res[0]) ? res[0] : [];
