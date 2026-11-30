@@ -26,6 +26,7 @@ const LEGACY_INDEX = path.join(ROOT, 'data', 'questions', 'archive-cat-index.jso
 const RW_DIR = path.join(ROOT, 'data', 'questions', 'rewritten');
 const RW_INDEX = path.join(ROOT, 'data', 'questions', 'rewritten-cat-index.json');
 const STATE = path.join(ROOT, 'data', 'archive-rewrite-state.json');
+const STATE_DIR = path.join(ROOT, 'data', 'archive-rewrite-state');
 
 const args = process.argv.slice(2);
 const has = (n) => args.includes('--' + n);
@@ -41,8 +42,14 @@ const hash = (s) => crypto.createHash('sha1').update(norm(s)).digest('hex').slic
 const slug = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'misc';
 
 function loadJson(p, fb) { try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch (e) { return fb; } }
-function loadState() { const s = loadJson(STATE, { cats: {} }); s.cats = s.cats || {}; return s; }
-function saveState(s) { try { fs.writeFileSync(STATE, JSON.stringify(s, null, 1) + '\n', 'utf8'); } catch (e) {} }
+function loadCursor(cat) {
+  try { const p = path.join(STATE_DIR, slug(cat) + '.json'); if (fs.existsSync(p)) return JSON.parse(fs.readFileSync(p, 'utf8')).cursor || 0; } catch (e) {}
+  try { const s = JSON.parse(fs.readFileSync(STATE, 'utf8')); return (s.cats && s.cats[cat]) || 0; } catch (e) {}
+  return 0;
+}
+function saveCursor(cat, cursor) {
+  try { fs.mkdirSync(STATE_DIR, { recursive: true }); fs.writeFileSync(path.join(STATE_DIR, slug(cat) + '.json'), JSON.stringify({ category: cat, cursor }, null, 1) + '\n', 'utf8'); } catch (e) {}
+}
 
 function flatten(catData) {
   const out = [];
@@ -152,11 +159,12 @@ function rebuildIndex() {
 
 async function main() {
   const idx = loadJson(LEGACY_INDEX, []);
-  const state = loadState();
+
+  if (has('reindex')) { const index = rebuildIndex(); console.log('reindexed ' + index.length + ' categor(ies)'); return; }
 
   if (has('remaining')) {
     let remain = 0;
-    for (const c of idx) remain += Math.max(0, (c.total || 0) - (state.cats[c.name] || 0));
+    for (const c of idx) remain += Math.max(0, (c.total || 0) - loadCursor(c.name));
     console.log('LANE_REMAINING=' + remain);
     return;
   }
@@ -169,14 +177,14 @@ async function main() {
     if (!d) { console.error('no such file ' + fileArg); process.exitCode = 1; return; }
     catName = Object.keys(d)[0];
     files = [fileArg];
-    cursor = state.cats[catName] || 0;
+    cursor = loadCursor(catName);
   } else {
     const want = String(arg('category', '')).toLowerCase();
     let cat = want ? idx.find((c) => String(c.name).toLowerCase().includes(want)) : idx.find((c) => (c.total || 0) > (state.cats[c.name] || 0));
     if (!cat) { console.log('ALL_CATEGORIES_DONE=1'); console.log('LANE_REMAINING=0'); return; }
     catName = cat.name;
     files = Array.isArray(cat.file) ? cat.file : [cat.file];
-    cursor = state.cats[catName] || 0;
+    cursor = loadCursor(catName);
   }
 
   const all = [];
@@ -185,7 +193,7 @@ async function main() {
     if (d) all.push.apply(all, flatten(d));
   }
   const todo = all.slice(cursor);
-  if (!todo.length) { state.cats[catName] = all.length; saveState(state); console.log('LANE_DONE=0 LANE_REMAINING=0'); return; }
+  if (!todo.length) { saveCursor(catName, all.length); console.log('LANE_DONE=0 LANE_REMAINING=0'); return; }
 
   const hosted = require('./lib/hosted');
   if (!DRY && !hosted.enabled()) { console.error('no model route configured'); process.exitCode = 1; return; }
@@ -217,10 +225,9 @@ async function main() {
       }
     } catch (e) { console.error('  batch failed: ' + e.message); }
     if (!ok) { console.error('  not advancing cursor (batch will retry next run)'); break; }
-    state.cats[catName] = cursor + b.start + b.items.length;
-    saveState(state);
+    saveCursor(catName, cursor + b.start + b.items.length);
   }
-  const remain = Math.max(0, all.length - (state.cats[catName] || 0));
+  const remain = Math.max(0, all.length - loadCursor(catName));
   console.log('rewrote ' + added + ' question(s) from ' + used + ' batch(es) in ' + catName);
   console.log('LANE_DONE=' + added + ' LANE_REMAINING=' + remain);
   console.log('CATEGORY=' + catName);

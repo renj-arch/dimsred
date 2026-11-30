@@ -29,7 +29,7 @@ permissions:
   actions: write
 
 concurrency:
-  group: archive-rewrite
+  group: archive-rewrite-${{ github.event.inputs.file || 'default' }}
   cancel-in-progress: false
 
 jobs:
@@ -77,9 +77,12 @@ jobs:
           # The rewritten store lives under data/questions, which the sparse
           # checkout excluded; re-include it or git silently drops the files.
           git sparse-checkout add data/questions/rewritten data/questions/rewritten-cat-index.json 2>/dev/null || true
+          # Rebuild the index from ALL rewritten files now present, so a run for
+          # one category never drops the others (important for parallel runs).
+          node scripts/rewrite-archive.js --reindex
           git config user.name "vlymbooq-bot"
           git config user.email "bot@vlymbooq.qzz.io"
-          git add -f data/questions/rewritten data/questions/rewritten-cat-index.json data/archive-rewrite-state.json 2>/dev/null || true
+          git add -f data/questions/rewritten data/questions/rewritten-cat-index.json data/archive-rewrite-state 2>/dev/null || true
           if git diff --staged --quiet; then echo "nothing to publish"; exit 0; fi
           bash scripts/ci-push.sh "archive-rewrite: audited+rewritten questions (run #${{ github.run_number }})"
 
@@ -98,11 +101,12 @@ jobs:
             const fs=require("fs");
             let idx=[]; try{idx=JSON.parse(fs.readFileSync("data/questions/archive-cat-index.json","utf8"))}catch(e){}
             let st={cats:{}}; try{st=JSON.parse(fs.readFileSync("data/archive-rewrite-state.json","utf8"))}catch(e){}
-            const cur=st.cats||{};
+            const slug=(s)=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")||"misc";
+            const curOf=(name)=>{ try{ return JSON.parse(fs.readFileSync("data/archive-rewrite-state/"+slug(name)+".json","utf8")).cursor||0 }catch(e){ return (st.cats&&st.cats[name])||0 } };
             const fileOf=(c)=>Array.isArray(c.file)?c.file[0]:c.file;
             const here=idx.find(c=>fileOf(c)===(process.env.CUR_FILE||""));
-            if(here && (here.total||0)>(cur[here.name]||0)){ console.log(process.env.CUR_FILE); process.exit(0); }
-            const n=idx.find(c=>(c.total||0)>(cur[c.name]||0));
+            if(here && (here.total||0)>curOf(here.name)){ console.log(process.env.CUR_FILE); process.exit(0); }
+            const n=idx.find(c=>(c.total||0)>curOf(c.name));
             console.log(n?fileOf(n):"");
           ')
           echo "done=${DONE:-0} next=${NEXT:-none}"
