@@ -108,21 +108,52 @@ function buildLessonScenes(rel, chapterFilter) {
       }
     }
     scenes.push({ kind: 'split', kicker: 'Chapter', headline: g.heading, grad: true, lines: [], narration: g.heading + '.', min: 4.5 });
+    const chunkSent = (text, max) => {
+      const ss = sentences(text), out = []; let cur = '';
+      for (const x of ss) {
+        const wx = x.split(/\s+/).filter(Boolean);
+        if (wx.length > max) {
+          if (cur) { out.push(cur); cur = ''; }
+          for (let i = 0; i < wx.length; i += max) out.push(wx.slice(i, i + max).join(' '));
+          continue;
+        }
+        if (cur && (cur + ' ' + x).split(/\s+/).length > max) { out.push(cur); cur = ''; }
+        cur = cur ? cur + ' ' + x : x;
+      }
+      if (cur) out.push(cur);
+      return out.length ? out : [String(text || '')];
+    };
+    const CAMS = [
+      { zoom: 0.05, cam: [0, 0] }, { zoom: 0.12, cam: [-40, 10] }, { zoom: 0.14, cam: [40, -10] },
+      { zoom: 0.10, cam: [0, 25] }, { zoom: 0.16, cam: [-25, -20] }, { zoom: 0.09, cam: [25, 20] }
+    ];
+    let beat = 0;
     for (const s of g.slides) {
-      if (s.kind === 'section' || s.kind === 'title' || s.kind === 'takeaways') continue;
+      if (s.kind === 'title' || s.kind === 'takeaways') continue;
+      if (s.kind === 'section') {
+        // A short card for every subsection keeps the rhythm visual.
+        if (s.level > 2) scenes.push({ kind: 'split', kicker: 'Section', headline: s.heading, lines: [], narration: s.heading + '.', min: 2.5 });
+        continue;
+      }
+      if (s.kind === 'cartoon') continue;
       const nar = s.narration || s.heading || '';
+      if (s.table) { scenes.push({ kind: 'content', chapter: g.heading, heading: s.heading, bullets: [], table: s.table, svg: '', narration: nar, min: 4 }); continue; }
       const art = sectionArt[s.section] || chapterSvg || '';
-      if (art) {
-        scenes.push({
-          kind: 'visual', chapter: g.heading, heading: s.heading, svg: stripSvg(art),
-          captions: sentences(nar).slice(0, 8), narration: nar, min: 6
-        });
-      } else {
-        scenes.push({
-          kind: 'content', chapter: g.heading, heading: s.heading,
-          bullets: s.bullets || [], table: s.table || null, svg: s.svg ? stripSvg(s.svg) : '',
-          narration: nar, min: 4.5
-        });
+      // One beat per ~22 words => ~8s scenes, each with a different camera.
+      for (const chunk of chunkSent(nar, 22)) {
+        const c = CAMS[beat++ % CAMS.length];
+        if (art) {
+          scenes.push({
+            kind: 'visual', chapter: g.heading, heading: s.heading, svg: stripSvg(art),
+            captions: sentences(chunk).slice(0, 4), narration: chunk, min: 4, zoom: c.zoom, cam: c.cam
+          });
+        } else {
+          scenes.push({
+            kind: 'content', chapter: g.heading, heading: s.heading,
+            bullets: sentences(chunk).slice(0, 4), table: null, svg: s.svg ? stripSvg(s.svg) : '',
+            narration: chunk, min: 3.5
+          });
+        }
       }
     }
   }
