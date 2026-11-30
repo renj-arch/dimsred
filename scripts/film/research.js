@@ -159,6 +159,19 @@ function main() {
       entry.error = 'fetch failed';
     }
 
+    if (html) {
+      const text = html
+        .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+        .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+        .replace(/<[^>]+>/g, ' ')
+        .replace(/&nbsp;/g, ' ')
+        .replace(/&amp;/g, '&')
+        .replace(/&#39;/g, "'")
+        .replace(/&quot;/g, '"')
+        .replace(/\s+/g, ' ')
+        .trim();
+      try { fs.writeFileSync(path.join(outDir, srcId + '.txt'), text, 'utf8'); entry.file = srcId + '.txt'; } catch (e) {}
+    }
     sources.push(entry);
   }
 
@@ -177,6 +190,29 @@ function main() {
 
   fs.writeFileSync(path.join(outDir, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
   fs.writeFileSync(path.join(outDir, 'sources.json'), JSON.stringify(sources, null, 2) + '\n');
+
+  // author.js reads <out>/corpus.json and one <id>.txt per source; write that
+  // shape too so the news -> film path actually reaches the author.
+  const corpus = {
+    schema: 'vlymbooq.film-corpus.v1',
+    __file: path.join(outDir, 'corpus.json'),
+    topicId: topic.id,
+    title: topic.title,
+    category: topic.category,
+    angle: topic.angle,
+    why: topic.why,
+    sources: sources.map((s) => ({
+      id: s.id,
+      title: s.titleExtracted || s.title || s.url,
+      url: s.url,
+      publisher: s.publisher,
+      fetched: s.fetched,
+      file: s.file || (s.id + '.txt'),
+    })),
+    fetchedAt: new Date().toISOString(),
+    fetchedCount: sources.filter((s) => s.fetched).length,
+  };
+  fs.writeFileSync(path.join(outDir, 'corpus.json'), JSON.stringify(corpus, null, 2) + '\n');
 
   // Human-readable summary
   let md = '# Research: ' + topic.title + '\n\n';
