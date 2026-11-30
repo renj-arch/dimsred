@@ -19,6 +19,7 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..');
 const NEWS = path.join(ROOT, 'data', 'news.json');
 const SLATE = path.join(ROOT, 'data', 'film-slate.json');
+const BANK = path.join(ROOT, 'data', 'films', 'topic-bank.json');
 
 const args = process.argv.slice(2);
 const has = (n) => args.includes('--' + n);
@@ -39,6 +40,9 @@ function main() {
   try { news = JSON.parse(fs.readFileSync(NEWS, 'utf8')); } catch (e) { console.error('cannot read news.json: ' + e.message); return; }
   try { slate = JSON.parse(fs.readFileSync(SLATE, 'utf8')); } catch (e) { slate = { topics: [] }; }
   slate.topics = slate.topics || [];
+  let bank;
+  try { bank = JSON.parse(fs.readFileSync(BANK, 'utf8')); } catch (e) { bank = { topics: [] }; }
+  bank.topics = bank.topics || [];
 
   const seen = new Set(slate.topics.map((t) => norm(t.title)));
   const ids = new Set(slate.topics.map((t) => t.id));
@@ -80,12 +84,25 @@ function main() {
       news: { source: c.it.source || '', publishedAt: c.it.publishedAt || '', section: c.sid },
       addedAt: new Date().toISOString().slice(0, 10),
     });
+    // research.js reads the topic bank, so keep it in sync.
+    if (!bank.topics.some((t) => t.id === id)) {
+      bank.topics.push({
+        id, title: c.it.title, category: c.sid,
+        why: String(c.it.summary || c.it.title).slice(0, 240),
+        angle: 'Why this matters for India now, plus the exam angle: the policy, rights, science or economy at stake.',
+        sources: [c.it.link].filter(Boolean),
+      });
+    }
     added++;
     console.log('proposed: ' + id + ' | ' + c.sid + ' | ' + c.it.title.slice(0, 90));
   }
 
   if (!added) console.log('no candidate cleared the source gate (recent, exam-relevant, not noise)');
-  if (!DRY) fs.writeFileSync(SLATE, JSON.stringify(slate, null, 2) + '\n', 'utf8');
+  if (!DRY) {
+    fs.mkdirSync(path.dirname(BANK), { recursive: true });
+    fs.writeFileSync(SLATE, JSON.stringify(slate, null, 2) + '\n', 'utf8');
+    fs.writeFileSync(BANK, JSON.stringify(bank, null, 2) + '\n', 'utf8');
+  }
   console.log('LANE_DONE=' + added);
 }
 
