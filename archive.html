@@ -76,20 +76,33 @@ var _cache = {};
 var _currentCat = null, _currentSubj = null, _currentSubSub = null;
 function loadIndex() {
   if (_indexLoaded) return;
-  var xhr = new XMLHttpRequest();
-  xhr.timeout = 60000;
-  xhr.onload = function() {
-    if (xhr.status !== 200) { showIndexError(); return; }
-    try { CAT_INDEX = JSON.parse(xhr.responseText); }
-    catch (e) { showIndexError(); return; }
+  function get(url) {
+    return new Promise(function (resolve) {
+      var x = new XMLHttpRequest();
+      x.timeout = 60000;
+      x.onload = function () { if (x.status === 200) { try { resolve(JSON.parse(x.responseText)); return; } catch (e) {} } resolve(null); };
+      x.onerror = x.ontimeout = function () { resolve(null); };
+      x.open('GET', url); x.send();
+    });
+  }
+  // No loss: curated (audited course) + rewritten (audit->rewrite lane) + legacy
+  // (the full wiki archive). The rewrite lane moves items forward over time; the
+  // originals stay until their rewritten form exists.
+  Promise.all([
+    get('data/questions/curated-cat-index.json'),
+    get('data/questions/rewritten-cat-index.json'),
+    get('data/questions/archive-cat-index.json')
+  ]).then(function (res) {
+    var curated = Array.isArray(res[0]) ? res[0] : [];
+    var rewritten = Array.isArray(res[1]) ? res[1] : [];
+    var legacy = Array.isArray(res[2]) ? res[2] : [];
+    if (!curated.length && !rewritten.length && !legacy.length) { showIndexError(); return; }
+    CAT_INDEX = curated.concat(rewritten, legacy);
     _indexLoaded = true;
     buildSidebar();
     buildWelcomeGrid();
     if (_pendingSearch !== null) { var q = _pendingSearch; _pendingSearch = null; doSearch(q); }
-  };
-  xhr.onerror = xhr.ontimeout = showIndexError;
-  xhr.open('GET', 'data/questions/archive-cat-index.json');
-  xhr.send();
+  });
 }
 function showIndexError() {
   var root = document.getElementById('sidebar-root');
