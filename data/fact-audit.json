@@ -1,10 +1,110 @@
 {
- "generatedAt": "2026-11-30T05:49:34.091Z",
+ "generatedAt": "2026-11-30T06:04:38.495Z",
  "lessonsAudited": 18,
- "flagged": 0,
- "applied": 0,
- "modelCalls": 1,
- "modelFailures": 46,
+ "flagged": 10,
+ "applied": 2,
+ "modelCalls": 20,
+ "modelFailures": 32,
  "deadlineHit": false,
- "problems": []
+ "problems": [
+  {
+   "file": "gate/course/maths/lesson-calculus.html",
+   "quote": "f''(x) 0",
+   "problem": "Missing inequality sign for second derivative test; should indicate local maxima condition.",
+   "correction": "f''(x) < 0 → local maxima",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Original 'f''(x) 0' incomplete; correction 'f''(x)<0 → local maxima' correctly states 2nd derivative test for maxima (given critical point).",
+   "applied": false
+  },
+  {
+   "file": "gate/course/aptitude/lesson-logical-reasoning.html",
+   "quote": "“B above C” means row(B) = row(C) − 1 in a bottom‑to‑top numbering",
+   "problem": "In bottom-to-top numbering (floor 1 at bottom), 'B above C' means B's row number is greater than C's, so row(B) = row(C) + 1, not minus 1.",
+   "correction": "“B above C” means row(B) = row(C) + 1 in a bottom‑to‑top numbering",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Original incorrectly states row(B)=row(C)-1; in bottom-to-top numbering, above means higher row number, so row(B)=row(C)+1.",
+   "applied": false
+  },
+  {
+   "file": "english/course/writing/lesson-essay-writing.html",
+   "quote": "approximately 300 million beneficiaries under PM‑KISAN",
+   "problem": "Incorrect beneficiary count for PM-KISAN scheme; actual figure is around 115 million",
+   "correction": "approximately 115 million beneficiaries under PM‑KISAN",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "300M (30 cr) is far above actual ~11.5-11.8 cr registered beneficiaries per PM-KISAN dashboard/PIB releases.",
+   "applied": false
+  },
+  {
+   "file": "english/course/grammar/lesson-sentence-improvement.html",
+   "quote": "In It seems that he knows the answer, the logical subject he originates as the subject of knows and raises to become the subject of seems",
+   "problem": "Misanalyzes extraposition as subject-to-subject raising. In 'It seems that he knows the answer', 'he' does not raise to matrix subject; the matrix subject is expletive 'it'. Raising is shown by 'He seems to know the answer'.",
+   "correction": "In He seems to know the answer, the logical subject he originates as the subject of know and raises to become the subject of seems",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Original misanalysis is correct; correction accurately describes raising construction.",
+   "applied": false
+  },
+  {
+   "file": "english/course/grammar/lesson-sentence-improvement.html",
+   "quote": "formal norms prefer the nominative He, I saw him or a full integration I saw him",
+   "problem": "The left-dislocation 'He, I saw him' with nominative fronted phrase is not standard formal English; formal usage avoids left-dislocation, preferring clefts or integration. Colloquial form uses accusative 'Him, I saw him'.",
+   "correction": "formal norms avoid left-dislocation, preferring a cleft (It is he whom I saw) or full integration (I saw him)",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "Formal English avoids nominative left‑dislocation; prefers cleft or integrated forms."
+  },
+  {
+   "file": "ibps-po/course/quant/lesson-number-system.html",
+   "quote": "The unit digit of powers repeats in cycles of 4 for most digits.",
+   "problem": "Incorrect generalization; only digits 2,3,7,8 have cycle 4; 4,9 have cycle 2; 0,1,5,6 have cycle 1.",
+   "correction": "The unit digit of powers repeats in cycles of 1, 2, or 4 depending on the digit.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Only 4 of 10 digits (2,3,7,8) have cycle 4; 'most' is false. Correction accurately states cycles are 1, 2, or 4.",
+   "applied": true
+  },
+  {
+   "file": "english/course/writing/lesson-letter-writing.html",
+   "quote": "The Companies Act, 2013 (Section 212) and SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015 (Regulation 27) prescribe the format for replies",
+   "problem": "Section 212 of the Companies Act, 2013 deals with investigation powers, not reply formats; SEBI LODR Regulation 27 concerns compliance certificates, not show‑cause notice replies.",
+   "correction": "The Companies Act, 2013 and SEBI LODR Regulations do not prescribe a format for show‑cause replies.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Section 212 deals with investigation, not reply formats; Reg 27 is compliance certificate.",
+   "applied": false
+  },
+  {
+   "file": "english/course/writing/lesson-letter-writing.html",
+   "quote": "The Ministry of Home Affairs’ “National Disaster Management Guidelines — Media Communication” (2016) prescribes a three‑tier release structure.",
+   "problem": "The guidelines were issued by the National Disaster Management Authority (NDMA), not the Ministry of Home Affairs.",
+   "correction": "The National Disaster Management Authority’s “National Disaster Management Guidelines — Media Communication” (2016) prescribes a three‑tier release structure.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Guidelines issued by NDMA, not MHA; NDMA is apex disaster body.",
+   "applied": true
+  },
+  {
+   "file": "english/course/grammar/lesson-subject-verb-agreement.html",
+   "quote": "Conditional sentences with would, could, should, or might also employ invariant modals, so number agreement is irrelevant in the conditional clause.",
+   "problem": "Invariant modals (would, could, should, might) appear in the main clause of a conditional sentence, not in the conditional (if-) clause; number agreement is irrelevant in the main clause because modals are invariant.",
+   "correction": "Conditional sentences with would, could, should, or might also employ invariant modals in the main clause, so number agreement is irrelevant there.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Modal verbs (would, could, etc.) appear in the main clause, not the if-clause; number agreement is irrelevant for the modal in the main clause.",
+   "applied": false
+  },
+  {
+   "file": "english/course/writing/lesson-letter-writing.html",
+   "quote": "statutory timeframe (typically 30 days after consultation closure under the Pre‑Legislative Consultation Policy, 2014)",
+   "problem": "The Pre‑Legislative Consultation Policy, 2014 is a policy, not a statute, and does not prescribe a 30‑day deadline for publishing the consultation response.",
+   "correction": "policy requirement to publish the response within a reasonable time under the Pre‑Legislative Consultation Policy, 2014",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Original wrongly calls it 'statutory' and invents a 30-day post-consultation deadline; the 2014 Policy only mandates a minimum 30-day consultation period, not a response deadline. Correction accuratel",
+   "applied": false
+  }
+ ]
 }
