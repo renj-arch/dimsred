@@ -35,7 +35,21 @@ const EXCLUDE = /\b(cricket|bollywood|movie|film|celebrity|actor|actress|box off
 const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
 const norm = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 
-function main() {
+// A film needs >=5 readable sources; a news item gives one. Expand to related
+// encyclopaedia articles so the argument map has more than one page behind it.
+async function wikiSearch(query) {
+  try {
+    const url = 'https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=' +
+      encodeURIComponent(query) + '&format=json&srlimit=6&origin=*';
+    const r = await fetch(url, { headers: { 'User-Agent': 'vlymbooq-film/1.0 (educational)' } });
+    if (!r.ok) return [];
+    const j = await r.json();
+    const hits = (j.query && j.query.search) || [];
+    return hits.map((h) => 'https://en.wikipedia.org/wiki/' + encodeURIComponent(String(h.title).replace(/ /g, '_')));
+  } catch (e) { return []; }
+}
+
+async function main() {
   let news, slate;
   try { news = JSON.parse(fs.readFileSync(NEWS, 'utf8')); } catch (e) { console.error('cannot read news.json: ' + e.message); return; }
   try { slate = JSON.parse(fs.readFileSync(SLATE, 'utf8')); } catch (e) { slate = { topics: [] }; }
@@ -70,6 +84,10 @@ function main() {
   let prio = Math.max(0, ...slate.topics.map((t) => t.priority || 0));
   for (const c of cands) {
     if (added >= LIMIT) break;
+    // Expand to >=5 sources (author.js refuses a thin corpus).
+    const extra = await wikiSearch(c.it.title);
+    const sources = Array.from(new Set([c.it.link].concat(extra).filter(Boolean))).slice(0, 8);
+    if (sources.length < 5) continue;
     let id = slug(c.it.title) || 'news-topic';
     let n = 2; while (ids.has(id)) { id = slug(c.it.title) + '-' + (n++); }
     ids.add(id); seen.add(norm(c.it.title));
@@ -80,7 +98,7 @@ function main() {
       priority: ++prio,
       why: String(c.it.summary || c.it.title).slice(0, 240),
       angle: 'Why this matters for India now, plus the exam angle: the policy, rights, science or economy at stake.',
-      sources: [c.it.link].filter(Boolean),
+      sources: sources,
       news: { source: c.it.source || '', publishedAt: c.it.publishedAt || '', section: c.sid },
       addedAt: new Date().toISOString().slice(0, 10),
     });
@@ -90,7 +108,7 @@ function main() {
         id, title: c.it.title, category: c.sid,
         why: String(c.it.summary || c.it.title).slice(0, 240),
         angle: 'Why this matters for India now, plus the exam angle: the policy, rights, science or economy at stake.',
-        sources: [c.it.link].filter(Boolean),
+        sources: sources,
       });
     }
     added++;
@@ -106,4 +124,4 @@ function main() {
   console.log('LANE_DONE=' + added);
 }
 
-main();
+main().catch((e) => { console.error(e && e.stack || e); process.exitCode = 1; });
