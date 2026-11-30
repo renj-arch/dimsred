@@ -1,100 +1,39 @@
 {
- "generatedAt": "2026-11-29T18:13:02.647Z",
+ "generatedAt": "2026-11-30T02:00:37.883Z",
  "lessonsAudited": 18,
- "flagged": 9,
- "applied": 2,
- "modelCalls": 16,
- "modelFailures": 31,
+ "flagged": 3,
+ "applied": 1,
+ "modelCalls": 4,
+ "modelFailures": 60,
  "deadlineHit": false,
  "problems": [
   {
-   "file": "jee/course/maths/lesson-probability-statistics.html",
-   "quote": "Real-life example: 'There's a 1% chance of an accident on this flight.'",
-   "problem": "The 1% flight accident probability is not a real-life statistic; actual commercial aviation accident rates are orders of magnitude lower (~0.0001%).",
-   "correction": "Hypothetical example: 'There's a 1% chance of an accident on this flight.'",
+   "file": "cds/course/maths/lesson-percentage.html",
+   "quote": "In examination questions, the phrase “increased by 2 %” almost always means a 2 percentage‑point rise, whereas “increased by 2 % of the original rate” signals a relative change.",
+   "problem": "The claim about exam convention is incorrect; “increased by 2%” typically denotes a relative increase (multiply by 1.02), not a percentage-point rise.",
+   "correction": "In examination questions, the phrase “increased by 2 %” usually means a 2% relative rise, whereas “increased by 2 percentage points” signals an absolute rise.",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "Original misstates convention; 'increased by 2%' standardly means relative increase, not percentage points."
+  },
+  {
+   "file": "cds/course/maths/lesson-percentage.html",
+   "quote": "Hence P = 102,960 / (1.12 × 0.92) = 100,000.",
+   "problem": "The calculation is wrong; 1.12 × 0.92 = 1.0304, and 102,960 / 1.0304 ≈ 99,922, not 100,000.",
+   "correction": "Hence P = 102,960 / (1.12 × 0.92) ≈ 99,922.",
    "confidence": "high",
    "verified": true,
-   "verifierReason": "Commercial aviation accident rate is ~0.0001%, not 1%. Labeling 1% as 'real-life' is false; 'hypothetical' is correct.",
+   "verifierReason": "1.12×0.92=1.0304; 102,960/1.0304≈99,922, not 100,000.",
    "applied": false
   },
   {
-   "file": "jee/course/chemistry/lesson-organic-functional-groups.html",
-   "quote": "biomass‑derived alcohols (e.g., 5‑hydroxymethylfurfural)",
-   "problem": "5‑hydroxymethylfurfural (HMF) is an aldehyde (furan‑2‑carbaldehyde with a hydroxymethyl substituent), not an alcohol; its principal functional group is the aldehyde.",
-   "correction": "biomass‑derived aldehydes (e.g., 5‑hydroxymethylfurfural)",
+   "file": "cds/course/gk/lesson-indian-economy.html",
+   "quote": "0.644 in the 2022 report",
+   "problem": "The 2022 Human Development Report (released in 2022) records India's HDI as 0.633 with rank 132; the value 0.644 and rank 134 belong to the 2023-24 report.",
+   "correction": "0.633 in the 2022 report",
    "confidence": "high",
    "verified": true,
-   "verifierReason": "HMF's principal functional group is aldehyde (suffix -al); it is a furfural derivative, not an alcohol.",
-   "applied": true
-  },
-  {
-   "file": "jee/course/maths/lesson-vector-3d.html",
-   "quote": "if one vector can be written as a linear combination of the other two",
-   "problem": "Collinearity of three points is not equivalent to one position vector being a linear combination of the other two; the correct condition is that the vectors (b-a) and (c-a) are parallel, or there exist scalars λ, μ with λ+μ=1 such that c = λa + μb.",
-   "correction": "Three points are collinear if there exist scalars λ, μ with λ+μ=1 such that c = λa + μb (or (b-a) ∥ (c-a)).",
-   "confidence": "high",
-   "verified": true,
-   "verifierReason": "Original misses λ+μ=1 condition; correction adds it correctly.",
-   "applied": false
-  },
-  {
-   "file": "jee/course/maths/lesson-differentiation-applications.html",
-   "quote": "For even n, if f^{(n)}(c) > 0 the point is a local minimum; if f^{(n)}(c) n, the point is a point of inflection, not an extremum.",
-   "problem": "The condition for even n when the derivative is negative is incorrectly stated as leading to an inflection point; also the phrase \"if f^{(n)}(c) n\" is garbled. For even n, a negative derivative gives a local maximum, not an inflection point. Inflection points occur for odd n.",
-   "correction": "For even n, if f^{(n)}(c) > 0 local minimum; if f^{(n)}(c) < 0 local maximum; for odd n, inflection point.",
-   "confidence": "high",
-   "verified": true,
-   "verifierReason": "Original garbled and wrong: even n with negative derivative gives max, not inflection; correction states correct higher-order derivative test.",
-   "applied": false
-  },
-  {
-   "file": "jee/course/maths/lesson-differentiation-applications.html",
-   "quote": "since e^ξ ≤ e |x| for ξ between 0 and x, the error is bounded by e |x| |x|^{n+1}/(n+1)!",
-   "problem": "The bound e^ξ ≤ e|x| is incorrect; the correct bound is e^ξ ≤ e^{|x|} for ξ between 0 and x.",
-   "correction": "since e^ξ ≤ e^{|x|} for ξ between 0 and x, the error is bounded by e^{|x|} |x|^{n+1}/(n+1)!",
-   "confidence": "high",
-   "verified": true,
-   "verifierReason": "Original bound e^ξ ≤ e|x| is false; correct bound is e^ξ ≤ e^{|x|}, giving proper error estimate.",
-   "applied": false
-  },
-  {
-   "file": "jee/course/physics/lesson-electrostatics.html",
-   "quote": "k = 1/(4 0 ) = 9 10 9 Nm 2 /C 2",
-   "problem": "Coulomb's constant k is 1/(4πε₀), not 1/(4ε₀); π is missing and ε₀ is written as 0.",
-   "correction": "k = 1/(4πε₀) = 9×10⁹ Nm²/C²",
-   "confidence": "high",
-   "verified": true,
-   "verifierReason": "Original misses π and ε₀; correction gives standard Coulomb constant formula.",
-   "applied": false
-  },
-  {
-   "file": "jee/course/physics/lesson-electrostatics.html",
-   "quote": "Φ E = ∮E dA = Q enc / 0",
-   "problem": "Gauss's law uses vacuum permittivity ε₀, not 0.",
-   "correction": "Φ_E = ∮E·dA = Q_enc/ε₀",
-   "confidence": "high",
-   "verified": true,
-   "verifierReason": "Original uses 0 instead of ε₀ and omits dot product; correction matches Gauss's law.",
-   "applied": false
-  },
-  {
-   "file": "jee/course/physics/lesson-electrostatics.html",
-   "quote": "C = 0 A/d",
-   "problem": "Parallel-plate capacitance formula uses ε₀, not 0.",
-   "correction": "C = ε₀A/d",
-   "confidence": "high",
-   "verified": true,
-   "verifierReason": "Original uses 0 instead of ε₀; correction gives correct parallel-plate capacitance formula.",
-   "applied": false
-  },
-  {
-   "file": "jee/course/maths/lesson-quadratic-sequences.html",
-   "quote": "This formula is linear in n², which explains why the sequence of partial sums of an AP is itself a quadratic sequence.",
-   "problem": "The sum formula Sₙ = n/2[2a+(n-1)d] is a quadratic polynomial in n, not linear in n². It contains both n² and n terms.",
-   "correction": "This formula is quadratic in n, which explains why the sequence of partial sums of an AP is itself a quadratic sequence.",
-   "confidence": "high",
-   "verified": true,
-   "verifierReason": "Sₙ = (d/2)n² + (a-d/2)n is a quadratic polynomial in n, not linear in n² (which would require form A·n²+B). Correction uses standard terminology.",
+   "verifierReason": "2022 HDR (released Sept 2022) shows India HDI 0.633; 0.644 appears in 2023-24 report.",
    "applied": true
   }
  ]

@@ -61,6 +61,8 @@
   <div id="grid" class="grid"></div>
   <h2 id="films-h" style="font-size:1.5em;margin:40px 0 14px;letter-spacing:-.01em" hidden>Detailed lesson films</h2>
   <div id="films" class="grid"></div>
+  <h2 id="lectures-h" style="font-size:1.5em;margin:40px 0 14px;letter-spacing:-.01em" hidden>Full lesson lectures</h2>
+  <div id="lectures" class="grid"></div>
   <div id="empty" class="empty" hidden>
     <b>Nothing published yet.</b><br>The teaser lane is rendering. This page reads the Releases feed directly, so the first video will appear here automatically.
   </div>
@@ -137,6 +139,28 @@
           '<div class="body"><div class="t">' + esc(title) + '</div>' +
             '<div class="l">Full chapter — every point narrated, with the lesson diagram.</div>' +
             '<div class="row"><span class="pill gold">lesson</span>' +
+              '<span class="pill">' + (it.asset.size / 1048576).toFixed(0) + ' MB</span>' +
+              '<a href="' + LESSON + '">Lesson →</a></div>' +
+          '</div></div>';
+      }).join('');
+    }
+
+    var lectures = releases
+      .filter(function (r) { return (/^lecture-/.test(r.tag_name) || /^Lecture video/.test(r.name || '')) && (r.assets || []).length; })
+      .map(function (r) { return { tag: r.tag_name, name: r.name, at: r.published_at || r.created_at, asset: r.assets[0] }; })
+      .sort(function (a, b) { return String(b.at).localeCompare(String(a.at)); });
+    var lh = document.getElementById('lectures-h'), lg = document.getElementById('lectures');
+    if (lh && lg && lectures.length) {
+      lh.hidden = false;
+      lg.innerHTML = lectures.map(function (it) {
+        var t = String(it.name || it.tag).replace(/^Lecture video\s*[—-]\s*/i, '')
+          .replace(/^upsc\/course\//, '').replace(/\.html$/i, '').replace(/^.*\/lesson-/, '')
+          .replace(/-/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+        return '<div class="card">' +
+          '<video controls preload="none" playsinline src="' + esc(it.asset.browser_download_url) + '"></video>' +
+          '<div class="body"><div class="t">' + esc(t) + '</div>' +
+            '<div class="l">Full lesson — every slide narrated (the long-form audited lecture).</div>' +
+            '<div class="row"><span class="pill">full lesson</span>' +
               '<span class="pill">' + (it.asset.size / 1048576).toFixed(0) + ' MB</span>' +
               '<a href="' + LESSON + '">Lesson →</a></div>' +
           '</div></div>';
