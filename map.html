@@ -172,7 +172,7 @@ p.none{color:var(--text-sec);font-style:italic}
   </div>
 
   <div class="type-filter" id="typeFilter">
-    <span class="legend" style="margin:0"><span><span class="dot" style="background:var(--purple)"></span>Person</span><span><span class="dot" style="background:var(--amber)"></span>Event/Movement</span><span><span class="dot" style="background:var(--rose)"></span>Disease</span><span><span class="dot" style="background:var(--cyan)"></span>Scheme/Org</span><span><span class="dot" style="background:#71717a"></span>Topic</span><span>~ era-inferred (no exact year)</span><span>undated = timeless/general</span></span>
+    <span class="legend" style="margin:0"><span><span class="dot" style="background:var(--purple)"></span>Person</span><span><span class="dot" style="background:var(--amber)"></span>Event</span><span><span class="dot" style="background:#ef4444"></span>Battle</span><span><span class="dot" style="background:#f97316"></span>War/Revolt</span><span><span class="dot" style="background:#eab308"></span>Treaty</span><span><span class="dot" style="background:#8b5cf6"></span>Dynasty</span><span><span class="dot" style="background:#22c55e"></span>Movement</span><span><span class="dot" style="background:var(--rose)"></span>Disease</span><span><span class="dot" style="background:var(--cyan)"></span>Scheme/Org</span><span>~ era-inferred</span></span>
     <span id="zoomInfo" style="font-size:.75em;color:var(--text-sec)"></span>
   </div>
 
@@ -225,8 +225,8 @@ var FULL = { start: MIN_YEAR, end: MAX_YEAR };
 var HISTORY = [];
 var SHOW_ALL = false;   // "Show all" forces every level (including sub-topics) on screen
 
-var TYPE_COLOR = { person: 'var(--purple,#a78bfa)', event: 'var(--amber,#f59e0b)', disease: 'var(--rose,#fb7185)', scheme: 'var(--cyan,#22d3ee)', org: 'var(--cyan,#22d3ee)', place: 'var(--emerald,#34d399)', volcano: '#fb923c', concept: '#71717a' };
-var TYPE_FILTERS = { person: true, event: true, disease: true, scheme: true, org: true, place: true, volcano: true, concept: true };
+var TYPE_COLOR = { person: 'var(--purple,#a78bfa)', event: 'var(--amber,#f59e0b)', disease: 'var(--rose,#fb7185)', scheme: 'var(--cyan,#22d3ee)', org: 'var(--cyan,#22d3ee)', place: 'var(--emerald,#34d399)', volcano: '#fb923c', concept: '#71717a', battle: '#ef4444', war: '#f97316', treaty: '#eab308', dynasty: '#8b5cf6', movement: '#22c55e' };
+var TYPE_FILTERS = { person: true, event: true, disease: true, scheme: true, org: true, place: true, volcano: true, concept: true, battle: true, war: true, treaty: true, dynasty: true, movement: true };
 
 function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 
@@ -349,6 +349,7 @@ function render() {
   var undated = [];
   for (var u of NODES) {
     if (u.timebase !== 'undated') continue;
+    if (u.type === 'concept') continue;
     if (activeCat && !(u.cats || []).some(function (c) { return c.key === activeCat; })) continue;
     if (!TYPE_FILTERS[u.type]) continue;
     if (searchActive && u.name.toLowerCase().indexOf(searchText) === -1) continue;
@@ -389,6 +390,7 @@ function render() {
   // Nodes
   var filtered = [];
   for (var n of NODES) {
+    if (n.axis === false) continue;
     var levelOk = searchActive || activeCat || nodeLevel(n) <= th;
     if (!levelOk) continue;
     if (activeCat && !(n.cats || []).some(function (c) { return c.key === activeCat; })) continue;
@@ -1413,7 +1415,8 @@ function loadTimelineData() {
   return fetchTimelineJson('data/timeline.json').then(function (t) {
     if (Array.isArray(t.nodes)) return t;
     var nodeUrls = [];
-    for (var i = 0; i < (t.nodesParts || 0); i++) nodeUrls.push('data/timeline.nodes.' + i + '.json');
+    if (t.cleanParts) { for (var i = 0; i < t.cleanParts; i++) nodeUrls.push('data/timeline.clean.' + i + '.json'); }
+    else { for (var i = 0; i < (t.nodesParts || 0); i++) nodeUrls.push('data/timeline.nodes.' + i + '.json'); }
     var linkUrls = [];
     for (var i = 0; i < (t.linksParts || 0); i++) linkUrls.push('data/timeline-links.' + i + '.json');
     return Promise.all(nodeUrls.map(fetchTimelineJson)).then(function (nodeParts) {
