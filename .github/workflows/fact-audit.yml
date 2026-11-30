@@ -62,6 +62,11 @@ jobs:
         with:
           node-version: '22'
 
+      # Hard facts must not depend on a model. Fail BEFORE the audit if a
+      # canonical fact (SEBI T+1 dates, DPDP section numbers, ...) regressed.
+      - name: Canonical facts (deterministic)
+        run: node scripts/check-canonical-facts.js
+
       - name: Read the lessons for wrong claims
         env:
           NVAPI: '1'
