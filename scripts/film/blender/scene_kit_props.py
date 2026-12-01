@@ -18,7 +18,7 @@ import random
 import bpy
 
 from salt_scenes import cone as _cone, cube as _cube, cylinder as _cylinder
-from salt_scenes import ico as _ico, limb, plane as _plane, sphere as _sphere
+from salt_scenes import figure, ico as _ico, limb, plane as _plane, sphere as _sphere
 from stock_sets import flat_sheet, ruling, scaled, sheet
 
 
