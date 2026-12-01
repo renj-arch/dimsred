@@ -1,51 +1,80 @@
 {
- "generatedAt": "2026-12-01T11:32:04.138Z",
+ "generatedAt": "2026-12-01T11:36:01.045Z",
  "lessonsAudited": 18,
- "flagged": 4,
- "applied": 0,
- "modelCalls": 11,
- "modelFailures": 50,
+ "flagged": 7,
+ "applied": 4,
+ "modelCalls": 10,
+ "modelFailures": 70,
  "deadlineHit": false,
  "problems": [
   {
-   "file": "jee/course/physics/lesson-thermal-physics.html",
-   "quote": "Sackur–Tetrode equation S = N k_B [ ln( V/N (4πmU/3Nh²) 3/2 ) + 5/2 ]",
-   "problem": "The exponent 3/2 is written as a linear factor instead of being applied to the entire quantity inside the logarithm; the correct expression has (4πmU/3Nh²)^{3/2}.",
-   "correction": "Sackur–Tetrode equation S = N k_B [ ln( V/N (4πmU/3Nh²)^{3/2} ) + 5/2 ]",
+   "file": "jee/course/physics/lesson-rotational-motion.html",
+   "quote": "the torque due to mass ejection is τ = u × (dm/dt) r e",
+   "problem": "The formula is dimensionally incorrect and misstates the torque from mass ejection. Torque is r × (dm/dt) u (or r_e × u dm/dt), not u × (dm/dt) r_e. The cross product order matters for sign, and r_e is a vector, not a scalar multiplier after (dm/dt).",
+   "correction": "the torque due to mass ejection is τ = r_e × u (dm/dt)",
    "confidence": "high",
    "verified": true,
-   "verifierReason": "Original omitted exponent; correction adds ^{3/2} correctly.",
+   "verifierReason": "Original formula has wrong cross-product order and treats r_e as scalar; correction fixes both.",
    "applied": false
   },
   {
-   "file": "jee/course/physics/lesson-properties-of-matter.html",
-   "quote": "n 1 shear‑thickening (e.g., concentrated cornstarch suspensions)",
-   "problem": "Missing relational operator; should be n > 1 for shear‑thickening.",
-   "correction": "n > 1 shear‑thickening (e.g., concentrated cornstarch suspensions)",
+   "file": "jee/course/physics/lesson-rotational-motion.html",
+   "quote": "I dω/dt + ω dI/dt = τ thrust",
+   "problem": "The equation is missing the angular momentum flux term from mass ejection. For a variable-mass system, the correct rotational equation is I dω/dt = τ_thrust + τ_reactive, where τ_reactive accounts for angular momentum carried away by ejected mass. The term ω dI/dt alone does not capture this unless ",
+   "correction": "I dω/dt = τ_thrust + (r_e × u) dm/dt",
    "confidence": "high",
    "verified": true,
-   "verifierReason": "Shear‑thickening requires n>1; correction adds correct operator.",
+   "verifierReason": "Original equation omits reactive torque from ejected mass; correction adds the correct r_e × u dm/dt term.",
    "applied": false
   },
   {
-   "file": "jee/course/physics/lesson-properties-of-matter.html",
-   "quote": "subsonic (M 1)",
-   "problem": "Missing relational operator; should be M < 1 for subsonic.",
-   "correction": "subsonic (M < 1)",
-   "confidence": "high",
+   "file": "jee/course/physics/lesson-rotational-motion.html",
+   "quote": "If the thrust is aligned with the symmetry axis, τ thrust = 0 and the spin rate increases as ω ∝ 1/I ∝ 1/M",
+   "problem": "This conclusion is wrong for a rocket losing mass along its symmetry axis. If thrust is axial and mass is ejected axially (u parallel to symmetry axis), the ejected mass carries no angular momentum about the CM, so L = Iω is conserved. Since I decreases, ω increases as 1/I. But the text says ω ∝ 1/I",
+   "correction": "If the thrust is aligned with the symmetry axis, τ_thrust = 0 and angular momentum is conserved: L = Iω = constant, so ω ∝ 1/I. For a slender rocket with I ∝ M, ω ∝ 1/M.",
+   "confidence": "medium",
    "verified": true,
-   "verifierReason": "Subsonic flow is defined by Mach number M<1; correction is accurate.",
-   "applied": false
+   "verifierReason": "Original states ω ∝ 1/I ∝ 1/M as unconditional; correction properly conditions the 1/M proportionality on I ∝ M."
   },
   {
-   "file": "jee/course/physics/lesson-properties-of-matter.html",
-   "quote": "θ 0) and a concave meniscus",
-   "problem": "Missing relational operator; should be θ < 90° for wetting/concave meniscus.",
-   "correction": "θ < 90°) and a concave meniscus",
+   "file": "jee/course/physics/lesson-rotational-motion.html",
+   "quote": "The accreted material carries specific angular momentum ℓ = √(G M R) at the inner edge of the accretion disk.",
+   "problem": "The formula for specific angular momentum at the inner edge of an accretion disk around a neutron star is incorrect. For a Keplerian disk, ℓ = √(G M r) where r is the orbital radius. At the inner edge, r ≈ R (neutron star radius) only if the disk extends to the surface. But the standard expression i",
+   "correction": "The accreted material carries specific angular momentum ℓ = √(G M r_in) at the inner edge of the accretion disk (r_in ≈ R for a disk reaching the surface).",
    "confidence": "high",
    "verified": true,
-   "verifierReason": "A contact angle θ<90° yields wetting and a concave meniscus; correction is correct.",
-   "applied": false
+   "verifierReason": "Original uses neutron-star radius R instead of inner-disk radius r_in; correction replaces R with r_in and notes r_in ≈ R.",
+   "applied": true
+  },
+  {
+   "file": "neet/course/biology/lesson-human-control-systems.html",
+   "quote": "The brain itself is subdivided into the cerebrum, cerebellum, diencephalon, brainstem, and limbic structures",
+   "problem": "Limbic structures are not a primary anatomical subdivision of the brain on par with cerebrum, cerebellum, diencephalon, and brainstem; they are a functional system spanning multiple subdivisions.",
+   "correction": "The brain itself is subdivided into the cerebrum, cerebellum, diencephalon, and brainstem",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Limbic system is a functional network, not a primary anatomical division like cerebrum/cerebellum/diencephalon/brainstem.",
+   "applied": true
+  },
+  {
+   "file": "neet/course/biology/lesson-cell-biology.html",
+   "quote": "Why sky is blue (Rayleigh scattering), how pressure cookers work, why apples turn brown (oxidation)",
+   "problem": "These are physics/chemistry examples, not cell biology real-world applications.",
+   "correction": "Connect concepts to real-world applications: mitochondrial diseases (e.g., Leigh syndrome), cancer from checkpoint failure, cystic fibrosis from CFTR defect.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Original examples are physics/chemistry, not cell biology; correction provides appropriate cell‑biology examples.",
+   "applied": true
+  },
+  {
+   "file": "neet/course/biology/lesson-cell-biology.html",
+   "quote": "the cytoplasmic ring (Nup358/RanBP2, Nup214, Nup88), the nuclear ring (Nup153, Nup50, Tpr)",
+   "problem": "Nup153 is a nuclear basket nucleoporin, not a component of the nuclear ring; the nuclear ring is formed by the Nup107-160 complex (Y-complex).",
+   "correction": "the cytoplasmic ring (Nup358/RanBP2, Nup214, Nup88), the nuclear ring (Nup107-160 complex), and the nuclear basket (Nup153, Nup50, Tpr)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Nup153 is a nuclear basket protein, not part of the nuclear ring; the nuclear ring is formed by the Nup107-160 (Y) complex.",
+   "applied": true
   }
  ]
 }
