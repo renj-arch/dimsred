@@ -294,6 +294,13 @@
     <div id="reelEmpty" class="empty" hidden>No shorts yet. Run the <code>reel-cut.yml</code> workflow to generate them from the current renders.</div>
   </div>
 
+  <section id="authored-films">
+    <h2 style="font-family:var(--serif);font-size:clamp(28px,4vw,42px);line-height:1.1;letter-spacing:-.03em;margin:56px 0 10px">Films authored by the agent</h2>
+    <p style="color:var(--muted);font-size:.9rem;max-width:700px">Every storyboard below was written from sourced material and passed the ledger gate. A film appears here the moment its board is committed, before the render finishes.</p>
+    <div id="filmGrid" class="grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:16px"></div>
+    <div id="filmEmpty" class="empty" hidden>No agent-authored films yet.</div>
+  </section>
+
   <section id="build-new">
     <h2 style="font-family:var(--serif);font-size:clamp(28px,4vw,42px);line-height:1.1;letter-spacing:-.03em;margin:56px 0 18px">Build a new film</h2>
     <p style="color:var(--muted);font-size:.9rem;max-width:700px">These topics are sourced and ready. Click Build to have the model agent write the storyboard on a GitHub runner, then render the film.</p>
@@ -368,11 +375,62 @@ function buildFilm(topicId, topicData) {
   }
 }
 
+function escapeHtml(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+
+// The authored catalogue is data/films/index.json (scripts/film/build-index.js,
+// committed with each storyboard). The old hard-coded cards never picked up a
+// film the agent wrote.
+function loadFilms() {
+  fetch('data/films/index.json').then(function (r) {
+    if (!r.ok) throw new Error('no index');
+    return r.json();
+  }).then(function (doc) {
+    var films = (doc && doc.films) || [];
+    var grid = document.getElementById('filmGrid');
+    var empty = document.getElementById('filmEmpty');
+    if (!grid) return;
+    grid.innerHTML = '';
+    if (!films.length) { if (empty) empty.hidden = false; return; }
+    films.forEach(function (f) {
+      var mins = Math.max(1, Math.round((f.seconds || 0) / 60));
+      var card = document.createElement('article');
+      card.className = 'card';
+      card.innerHTML = [
+        '<div class="copy" style="padding:24px 28px 20px">',
+        '  <div class="status" style="color:var(--gold)">' + (f.video ? 'Master ready' : 'Storyboard authored') + '</div>',
+        '  <h3 style="font-family:var(--serif);font-size:1.25rem;margin:0 0 8px">' + escapeHtml(f.title) + '</h3>',
+        '  <p style="color:var(--muted);font-size:.85rem">' + escapeHtml(f.logline || f.subtitle || '') + '</p>',
+        '  <div class="tags"><span>' + f.scenes + ' scenes</span><span>' + mins + ' min</span><span>' + f.sources + ' sources</span></div>',
+        f.video
+          ? '  <a class="btn strong" href="' + escapeHtml(f.video) + '">Watch the film &rarr;</a>'
+          : '  <a class="btn" href="watch.html?film=' + encodeURIComponent(f.id) + '">Open the film page &rarr;</a>',
+        '</div>'
+      ].join('');
+      grid.appendChild(card);
+    });
+  }).catch(function () {
+    var empty = document.getElementById('filmEmpty');
+    if (empty) empty.hidden = false;
+  });
+}
+
 // Load topic bank and render the "Build new film" section dynamically
 function loadTopics() {
-  fetch('data/films/topic-bank.json').then(function (r) {
-    if (!r.ok) return [];
+  fetch('data/films/index.json').then(function (r) {
+    if (!r.ok) return null;
     return r.json();
+  }).catch(function () { return null; }).then(function (index) {
+    // Prefer the committed index (it survives deploy); fall back to the raw
+    // topic bank a local run may have written.
+    if (index && index.pending) return { topics: index.pending };
+    return fetch('data/films/topic-bank.json').then(function (r) {
+      if (!r.ok) return [];
+      return r.json();
+    });
   }).then(function (bank) {
     var topics = bank && bank.topics ? bank.topics : [];
     var grid = document.getElementById('topicGrid');
@@ -517,6 +575,7 @@ function loadReels() {
 
 if (location.hash === '#shorts') showPanel('shorts');
 
+loadFilms();
 loadTopics();
 </script>
 </body>

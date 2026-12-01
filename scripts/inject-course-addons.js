@@ -15,9 +15,12 @@ const path = require('path');
 const MARK_START = '<!-- course-addon:start -->';
 const MARK_END = '<!-- course-addon:end -->';
 const ROOT = path.resolve(process.argv[2] || path.join(__dirname, '..'));
+const addonStore = require('./lib/course-addons');
+// COURSE_ADDONS_FILE still points at a single JSON file for tests and one-off
+// runs; otherwise the sharded store is the source.
 const FILE = process.env.COURSE_ADDONS_FILE
   ? path.resolve(process.env.COURSE_ADDONS_FILE)
-  : path.join(__dirname, 'course-addons.json');
+  : null;
 
 // Hub pages have no lesson-body styles, so the wrapper brings its own.
 const HUB_STYLE = [
@@ -61,7 +64,9 @@ function stripExisting(html) {
 
 let addons;
 try {
-  addons = JSON.parse(fs.readFileSync(FILE, 'utf-8'));
+  addons = FILE
+    ? JSON.parse(fs.readFileSync(FILE, 'utf-8'))
+    : addonStore.load();
 } catch (e) {
   console.log('inject-course-addons: no addon file yet (' + e.message + ')');
   process.exit(0);

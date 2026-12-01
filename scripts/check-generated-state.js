@@ -20,7 +20,6 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 
 const FILES = [
-  'scripts/course-addons.json',
   'scripts/course-data.json',
   'scripts/course-practice.json',
   'scripts/course-versions.json',
@@ -30,7 +29,19 @@ const FILES = [
 ];
 
 let failed = 0;
-for (const rel of FILES) {
+const targets = FILES.slice();
+// The addenda are sharded (lib/course-addons.js); check every shard plus the
+// legacy single file when a checkout still carries it.
+try {
+  for (const f of require('./lib/course-addons').shardFiles()) {
+    targets.push(path.relative(ROOT, f).replace(/\\/g, '/'));
+  }
+} catch { /* no shards yet */ }
+if (fs.existsSync(path.join(ROOT, 'scripts', 'course-addons.json'))) {
+  targets.push('scripts/course-addons.json');
+}
+
+for (const rel of targets) {
   const p = path.join(ROOT, rel);
   if (!fs.existsSync(p)) continue;
   const text = fs.readFileSync(p, 'utf8');

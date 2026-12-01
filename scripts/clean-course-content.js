@@ -193,8 +193,10 @@ var touchedKeys = [];
 var touchedFiles = [];
 
 // --- addons -------------------------------------------------------------
-var addonsFile = path.join(ROOT, 'scripts', 'course-addons.json');
-var addons = readJson(addonsFile);
+// The addenda live in scripts/course-addons/ shards (lib/course-addons.js);
+// one 100 MB file exceeded GitHub's per-file limit and blocked every publish.
+var addonStore = require('./lib/course-addons');
+var addons = addonStore.load();
 var keys = addons.keys || {};
 Object.keys(keys).forEach(function (key) {
   var entry = keys[key] || {};
@@ -214,7 +216,7 @@ Object.keys(keys).forEach(function (key) {
   }
 });
 if (!CHECK && dirty) {
-  writeJson(addonsFile, addons);
+  addonStore.save(addons);
   mergeTouched(touchedKeys, touchedFiles);
 }
 

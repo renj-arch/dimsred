@@ -180,8 +180,11 @@ jobs:
         run: |
           git config user.name "vlymbooq"
           git config user.email "vlymbooq@users.noreply.github.com"
+          # The site reads data/films/index.json, not the directory.
+          node scripts/film/build-index.js
           git add "data/films/$FILM.json" "data/films/$FILM-ledger.json" \
-                  "data/films/$FILM-sets.json" "data/films/$FILM-debates.json" data/film-slate.json
+                  "data/films/$FILM-sets.json" "data/films/$FILM-debates.json" \
+                  data/films/index.json data/film-slate.json
           if git diff --cached --quiet; then
             echo "nothing new to commit"
             exit 0
