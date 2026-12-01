@@ -40,16 +40,20 @@ function fail(msg) {
   process.exitCode = 1;
 }
 
-function fetch(url) {
-  const res = spawnSync('curl', [
-    '-sS', '--compressed', '--max-time', '20', '--location',
-    '-H', 'Accept: text/html,application/xhtml+xml',
-    '-H', 'User-Agent: Mozilla/5.0 (research-bot; educational)',
-    url
-  ], { encoding: 'utf8', maxBuffer: 24 * 1024 * 1024, timeout: 30000 });
-  if (res.error) return null;
-  if (res.status !== 0) return null;
-  return res.stdout || '';
+async function fetchText(url) {
+  try {
+    const r = await fetch(url, {
+      redirect: 'follow',
+      headers: {
+        'Accept': 'text/html,application/xhtml+xml',
+        'User-Agent': 'Mozilla/5.0 (research-bot; educational)'
+      }
+    });
+    if (!r.ok) return null;
+    return await r.text();
+  } catch (e) {
+    return null;
+  }
 }
 
 function extractTitle(html) {
@@ -101,7 +105,7 @@ function slugify(s) {
     .replace(/^-|-$/g, '');
 }
 
-function main() {
+async function main() {
   const topicId = arg('topic');
   const outDir = arg('out');
   if (!topicId || !outDir) {
@@ -148,7 +152,7 @@ function main() {
       error: ''
     };
 
-    const html = fetch(src.url);
+    const html = await fetchText(srcUrl);
     if (html) {
       entry.fetched = true;
       entry.titleExtracted = extractTitle(html) || entry.title;
@@ -237,8 +241,4 @@ function main() {
   console.log('research: ' + topic.title + ' — ' + sources.filter((s) => s.fetched).length + '/' + sources.length + ' sources fetched');
 }
 
-try {
-  main();
-} catch (err) {
-  fail(err.message);
-}
+main().catch((err) => fail(err.message));
