@@ -3,12 +3,14 @@ name: Film autopilot
 # The agent maintains data/film-slate.json. This job chooses the next topic,
 # validates that its sourced storyboard is complete, and dispatches the normal
 # film pipeline. A topic that is still only researched is handed to the
-# authoring pass, which writes and validates the storyboard on the same runner
-# and dispatches the render itself. A finished film dispatches this workflow
-# again, so production runs back-to-back until the daily cap is reached. When
-# the slate has no brief left, the topic brain checks the news feeds; if none
-# qualifies, the authoring pass asks the local model to choose from the day's
-# cited events, with the curated bank as the last resort.
+# authoring pass, which writes and validates the storyboard and dispatches the
+# render itself. A finished film dispatches this workflow again, so production
+# runs back-to-back until the daily cap is reached. When the slate has no brief
+# left, the news proposer refills it; if nothing qualifies, the authoring pass
+# invents one from the day's cited events.
+#
+# It runs on main, not on the old film-ci branch: film-ci had drifted 25,000
+# commits behind, so every film authored there was invisible on the site.
 
 on:
   schedule:
@@ -38,16 +40,14 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          # The pipeline lives on film-ci: it carries the current slate, the
-          # local writer, QC gate and site publish step. A scheduled workflow
-          # can only be defined on the default branch, but it can check out the
-          # branch it dispatches, so both halves agree on one tree.
-          ref: film-ci
+          # main carries the deployed site and the current slate.
+          ref: main
           filter: blob:none
           sparse-checkout: |
             scripts
             data/film-slate.json
             data/films
+            data/news.json
             docs
             film.html
             films.html
@@ -76,22 +76,20 @@ jobs:
           git add data/film-slate.json
           git commit -m "slate: reclaim stale render leases"
           for i in 1 2 3; do
-            git push origin "HEAD:film-ci" && exit 0
-            git fetch origin film-ci || true
+            git push origin "HEAD:main" && exit 0
+            git fetch origin main || true
             git merge --no-edit -X ours FETCH_HEAD 2>/dev/null || true
           done
           exit 1
 
-      # Keep the idea source from collapsing to one feed. News first, with the
-      # existing second-outlet or official-document gate. If nothing qualifies,
-      # leave the slate empty: the authoring pass has the local model and the
-      # cited current-events digest, and it proposes the next brief there. No
-      # facts are written in this step.
+      # Refill the slate from the news feeds. topic-propose.js scores recent,
+      # exam-relevant items, drops noise, expands each to >=5 citable sources
+      # (the author gate's floor) and keeps data/films/topic-bank.json in step.
       - name: Refill the slate
         run: |
           set -euo pipefail
           mkdir -p out/autopilot
-          node scripts/film/topic-brain.js --json | tee out/autopilot/topic-brain-result.json
+          node scripts/film/topic-propose.js --limit 2 | tee out/autopilot/topic-propose.log
 
       - name: Commit a refilled slate
         run: |
@@ -102,10 +100,10 @@ jobs:
           git config user.name "vlymbooq"
           git config user.email "vlymbooq@users.noreply.github.com"
           git add data/film-slate.json
-          git commit -m "slate: refill from the topic brain"
+          git commit -m "slate: refill from the news proposer"
           for i in 1 2 3; do
-            git push origin "HEAD:film-ci" && exit 0
-            git fetch origin film-ci || true
+            git push origin "HEAD:main" && exit 0
+            git fetch origin main || true
             git merge --no-edit -X ours FETCH_HEAD 2>/dev/null || true
           done
           exit 1
@@ -140,14 +138,16 @@ jobs:
           fi
           git commit -m "slate: claim ${{ steps.choose.outputs.film }} for render"
           for i in 1 2 3; do
-            git push origin "HEAD:film-ci" && exit 0
-            git fetch origin film-ci || true
+            git push origin "HEAD:main" && exit 0
+            git fetch origin main || true
             git merge --no-edit -X ours FETCH_HEAD 2>/dev/null || true
           done
           exit 1
 
       # Draft first. film.yml runs the independent QC gate before it is allowed
       # to dispatch the final render, so a bad board cannot reach the site.
+      # Only film/quality/release exist as inputs; passing anything else makes
+      # GitHub reject the dispatch with "Unexpected inputs provided".
       - name: Dispatch validated film for a draft gate
         if: steps.choose.outputs.kind == 'ready'
         env:
@@ -155,13 +155,10 @@ jobs:
           FILM_ID: ${{ steps.choose.outputs.film }}
         run: |
           gh workflow run film.yml \
-            --ref film-ci \
+            --ref main \
             -f film="$FILM_ID" \
             -f quality=draft \
-            -f release=false \
-            -f publish=false \
-            -f promote=true \
-            -f autopilot=true
+            -f release=false
 
       - name: Dispatch authoring pass
         if: steps.choose.outputs.kind == 'research'
@@ -174,17 +171,17 @@ jobs:
           # 2026-11-17 chose "... actor David Walliams about "alleged
           # serious..."". Interpolating that straight into `echo "..."` is a
           # shell syntax error: the step died with exit 2 before `gh` ran, so
-          # authoring never started for exactly the topics the brain picked.
+          # authoring never started for exactly the topics the proposer picked.
           # Everything the title touches now goes through an env var.
           printf '::notice title=Authoring %s::%s\n' "$FILM_ID" "$FILM_TITLE"
           gh workflow run author.yml \
-            --ref film-ci \
+            --ref main \
             -f film="$FILM_ID" \
             -f render=true \
             -f stub=false
 
       # An empty slate is not a stop condition. One run invents a topic with the
-      # local model, probes its sources, authors the storyboard and dispatches
+      # hosted model, probes its sources, authors the storyboard and dispatches
       # the render, so the next slot always has something in flight.
       - name: Invent the next topic
         if: steps.choose.outputs.kind == 'invent'
@@ -193,7 +190,7 @@ jobs:
         run: |
           echo "::notice title=Slate empty::Inventing and authoring one sourced topic."
           gh workflow run author.yml \
-            --ref film-ci \
+            --ref main \
             -f film=invent \
             -f render=true \
             -f stub=false
