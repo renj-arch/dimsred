@@ -277,12 +277,16 @@ function recordCorrection(file, quote, correction, problem) {
 // Mauryan succession fix). Rewrite the same quote in the source stores so the
 // corrected sentence survives every rebuild.
 function applyToSource(quote, marked) {
-  for (const rel of ['scripts/course-data.json', 'scripts/course-addons.json']) {
-    const p = path.join(ROOT, rel);
+  const addonStore = require('./lib/course-addons');
+  for (const rel of ['scripts/course-data.json', 'scripts/course-addons']) {
     let doc;
-    try { doc = JSON.parse(fs.readFileSync(p, 'utf8')); } catch (e) { continue; }
+    if (rel === 'scripts/course-addons') {
+      doc = addonStore.load();
+    } else {
+      try { doc = JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8')); } catch (e) { continue; }
+    }
     let touched = 0;
-    if (rel.endsWith('course-addons.json')) {
+    if (rel === 'scripts/course-addons') {
       for (const key of Object.keys(doc.keys || {})) {
         const entry = doc.keys[key];
         if (!entry || typeof entry.html !== 'string' || !entry.html.includes(quote)) continue;
@@ -297,7 +301,8 @@ function applyToSource(quote, marked) {
       }
     }
     if (touched) {
-      fs.writeFileSync(p, JSON.stringify(doc, null, 2) + '\n', 'utf8');
+      if (rel === 'scripts/course-addons') addonStore.save(doc);
+      else fs.writeFileSync(path.join(ROOT, rel), JSON.stringify(doc, null, 2) + '\n', 'utf8');
       console.log('  corrected in ' + rel + ' (' + touched + ' entr' + (touched === 1 ? 'y' : 'ies') + ')');
     }
   }

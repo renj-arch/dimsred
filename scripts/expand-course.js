@@ -32,6 +32,7 @@ var cp = require('child_process');
 var htmlRepair = require('./lib/html-repair');
 var handwritten = require('./lib/handwritten');
 var hosted = require('./lib/hosted');
+var addonStore = require('./lib/course-addons');
 
 var ROOT = path.join(__dirname, '..');
 var CONFIGS_FILE = path.join(__dirname, 'exam-configs.json');
@@ -79,7 +80,9 @@ var DEPTH_TARGET_WORDS = Math.max(1000, parseInt(process.env.EXPAND_DEPTH_TARGET
 var DEPTH_TARGET_WORDS_BUILT = Math.max(1000, parseInt(process.env.EXPAND_DEPTH_TARGET_WORDS_BUILT || '45000', 10));
 var DEPTH_PASS_MAX = Math.max(1, parseInt(process.env.EXPAND_DEPTH_PASS_MAX || '60', 10));
 var DEPTH_FILE = path.join(__dirname, 'course-depth.json');
-var ADDONS_FILE = path.join(__dirname, 'course-addons.json');
+// The addenda live in scripts/course-addons/ shards: one 100 MB file exceeded
+// GitHub's per-file limit and blocked every publish. See lib/course-addons.js.
+var ADDONS_FILE = addonStore.DIR;
 
 // The syllabus audit writes the exact thin/missing UPSC topics and the lesson
 // that should carry them (data/upsc-syllabus-coverage.json, report.gaps). The
@@ -196,7 +199,7 @@ if (!depthState || typeof depthState !== 'object') depthState = { keys: {} };
 if (!depthState.keys || typeof depthState.keys !== 'object') depthState.keys = {};
 // Hand-built pages are NOT regenerated. Their extra sections live here and are
 // injected at deploy time, so the page keeps every line a human wrote.
-var addons = loadJson(ADDONS_FILE, { keys: {} });
+var addons = addonStore.load();
 if (!addons || typeof addons !== 'object') addons = { keys: {} };
 if (!addons.keys || typeof addons.keys !== 'object') addons.keys = {};
 
@@ -212,14 +215,14 @@ Object.keys(ADDON_DENYLIST).forEach(function (k) { delete addons.keys[k]; });
 // this job's stale whole-file snapshot.
 var addonTouched = {};
 function saveAddons() {
-  var fresh = loadJson(ADDONS_FILE, { keys: {} });
+  var fresh = addonStore.load();
   if (!fresh || typeof fresh !== 'object') fresh = { keys: {} };
   if (!fresh.keys || typeof fresh.keys !== 'object') fresh.keys = {};
   Object.keys(ADDON_DENYLIST).forEach(function (k) { delete fresh.keys[k]; });
   Object.keys(addonTouched).forEach(function (k) {
     fresh.keys[k] = addons.keys[k];
   });
-  saveJson(ADDONS_FILE, fresh);
+  addonStore.save(fresh);
 }
 
 function hasContent(mk, slug) {
