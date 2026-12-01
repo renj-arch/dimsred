@@ -569,13 +569,13 @@ function validateDirector(answer, scenes) {
   return picks.size ? picks : null;
 }
 
-function directPlates(film, topic, scenes, preferred) {
+async function directPlates(film, topic, scenes, preferred) {
   if (!process.env.NVIDIA_API_KEY) {
     console.log('[author] no LM_MODEL set; the director pass will use deterministic casting');
     return null;
   }
   try {
-    const result = ask({
+    const result = await ask({
       system: DIRECTOR_SYSTEM,
       prompt: directorPrompt(film, topic, scenes, preferred),
       schema: DIRECTOR_SCHEMA,
@@ -1325,7 +1325,7 @@ function buildScenes(film, plans, grammar, counts, sets) {
   return { scenes, total: round1(start) };
 }
 
-function main() {
+async function main() {
   const filmId = arg('film');
   if (!filmId || filmId === true) {
     throw new Error('usage: node scripts/film/author.js --film <topic-id> [--stub] [--force]');
@@ -1399,7 +1399,7 @@ function main() {
 
   const directed = stub || noDirector
     ? null
-    : directPlates({ id: filmId, title: topic.title }, topic, SCENES, [...setPool]);
+    : await directPlates({ id: filmId, title: topic.title }, topic, SCENES, [...setPool]);
   if (directed) console.log(`[author] director chose extra plates for ${directed.size}/${SCENES.length} scenes`);
 
   for (const scene of SCENES) {
@@ -1430,7 +1430,7 @@ function main() {
           scene,
           rows
         ) + (feedback ? `\n\nTHE LAST ANSWER WAS REJECTED:\n${feedback}\nWrite five new lines that fix every item above.` : '');
-        const result = ask({
+        const result = await ask({
           system: SYSTEM,
           prompt,
           schema: SCHEMA,
@@ -1610,21 +1610,24 @@ function main() {
 }
 
 if (require.main === module) {
-  try {
-    main();
-  } catch (e) {
-    const msg = String(e.message || '');
-    if (/MODEL_UNAVAILABLE/.test(msg)) {
-      // All free model backends are rate-limited or otherwise down. Do not
-      // fail the workflow — the next scheduled run will retry when a quota
-      // resets. Exit 0 so the autopilot chain is not broken by a hard error.
-      console.error('[author] SKIP ' + msg.slice(0, 200));
-      process.exitCode = 0;
-      return;
-    }
-    console.error('[author] FAIL ' + msg);
-    process.exitCode = 1;
-  }
+  // main() is async now: the model call is a real HTTP request, not a
+  // synchronous local process, so it must be awaited or every scene sees an
+  // unawaited Promise and reports "expected five lines, got none".
+  Promise.resolve()
+    .then(main)
+    .catch((e) => {
+      const msg = String((e && e.message) || '');
+      if (/MODEL_UNAVAILABLE/.test(msg)) {
+        // All free model backends are rate-limited or otherwise down. Do not
+        // fail the workflow — the next scheduled run will retry when a quota
+        // resets. Exit 0 so the autopilot chain is not broken by a hard error.
+        console.error('[author] SKIP ' + msg.slice(0, 200));
+        process.exitCode = 0;
+        return;
+      }
+      console.error('[author] FAIL ' + msg);
+      process.exitCode = 1;
+    });
 }
 
 module.exports = {

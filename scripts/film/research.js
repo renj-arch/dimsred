@@ -114,7 +114,20 @@ async function main() {
   }
 
   const bank = JSON.parse(fs.readFileSync(TOPIC_BANK, 'utf8'));
-  const topic = bank.topics.find((t) => t.id === topicId);
+  let topic = (bank.topics || []).find((t) => t.id === topicId);
+  if (!topic) {
+    // The topic bank is generated per run, so a manual `--film <id>` (or a run
+    // that reused a slate entry) may name a topic only the slate knows. The
+    // slate entry carries the same sourced brief, so fall back to it.
+    const slateFile = path.join(ROOT, 'data', 'film-slate.json');
+    if (fs.existsSync(slateFile)) {
+      try {
+        const slate = JSON.parse(fs.readFileSync(slateFile, 'utf8'));
+        topic = (slate.topics || []).find((t) => t.id === topicId);
+        if (topic) console.log('research: ' + topicId + ' is not in the topic bank; using the slate brief');
+      } catch { /* fall through to the error below */ }
+    }
+  }
   if (!topic) {
     fail('topic not found in topic-bank: ' + topicId);
     return;

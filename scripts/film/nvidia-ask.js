@@ -133,7 +133,9 @@ function backends() {
         'z-ai/glm-5.3-flash',
         'nvidia/nemotron-3.5-lightning-30b-a3b',
       ],
-      head: () => [{ model: process.env.NVIDIA_MODEL }].filter((x) => x.model),
+      // The configured model goes first, as a plain id (a wrapper object here
+      // turned into the literal string "[object Object]" and every call 400ed).
+      head: () => [process.env.NVIDIA_MODEL].filter(Boolean),
     });
   }
   if (process.env.GROQ_API_KEY) {
@@ -259,13 +261,13 @@ async function ask({
       if (calls >= MAX_CALLS) break;
       if (!model || tried.has(model)) continue;
       tried.add(model);
-      // NVIDIA: thinking suppressed first, plain as the 400 fallback.
-      // JSON-mode providers: json first, plain as the 400 fallback.
+      // NVIDIA: thinking suppressed first, then the same model with no extra
+      // fields (mistral-large rejects chat_template_kwargs with a 400).
+      // JSON-mode providers: json first, then plain.
       const variants = [];
       if (backend.thinking) variants.push({ thinking: true, jsonMode: false });
       if (backend.jsonMode) variants.push({ thinking: false, jsonMode: true });
-      if (!variants.length) variants.push({ thinking: false, jsonMode: false });
-      if (backend.jsonMode) variants.push({ thinking: false, jsonMode: false });
+      variants.push({ thinking: false, jsonMode: false });
 
       let fatal = false;
       for (const opts of variants) {

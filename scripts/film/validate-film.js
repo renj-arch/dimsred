@@ -66,7 +66,20 @@ function validate(file) {
   const topic = lectures
     ? (lectures.topics || []).find((t) => String(t.id).toLowerCase() === String(film.topicId).toLowerCase())
     : null;
-  if (lectures && !topic) warn(`topicId ${JSON.stringify(film.topicId)} is not in data/lectures.json`);
+  if (lectures && !topic) {
+    // A film may be authored from a researched news brief rather than a
+    // lecture. That is the normal path for the news -> film pipeline, so accept
+    // a slate entry (it carries the sourced brief the ledger was built from).
+    const slateFile = path.join(ROOT, 'data', 'film-slate.json');
+    const slate = fs.existsSync(slateFile) ? readJson(slateFile) : null;
+    const brief = slate && Array.isArray(slate.topics)
+      ? slate.topics.find((t) => String(t.id).toLowerCase() === String(film.topicId).toLowerCase())
+      : null;
+    if (!brief) warn(`topicId ${JSON.stringify(film.topicId)} is not in data/lectures.json or data/film-slate.json`);
+    else if (!Array.isArray(brief.sources) || brief.sources.length < 5) {
+      warn(`slate brief ${JSON.stringify(film.topicId)} has ${(brief.sources || []).length} sources; a film needs at least five`);
+    }
+  }
 
   if (!Array.isArray(film.scenes) || film.scenes.length < 3) fail('film needs at least three scenes');
 

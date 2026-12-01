@@ -261,42 +261,60 @@ async function callNvidia(messages, opts) {
   const wanted = opts && opts.model ? require('./nvidia-models').resolve(opts.model) : null;
   const modelId = (wanted && wanted.id) ? wanted.id : NVIDIA_MODEL;
   LAST_MODEL_ID = modelId;
-  const ctrl = new AbortController();
-  const timer = setTimeout(function () { ctrl.abort(); }, opts.timeoutMs || 240000);
-  try {
-    const res = await fetch(NVIDIA_URL, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json',
-        'Authorization': 'Bearer ' + NVIDIA_KEY
-      },
-      body: JSON.stringify({
-        model: modelId,
-        messages: messages,
-        temperature: opts.temperature == null ? 0.4 : opts.temperature,
-        max_tokens: Math.min(opts.numPredict || 2400, NVIDIA_MAX_TOKENS),
-        // Nemotron is a reasoning model. Without this, a question batch spends
-        // its whole max_tokens on private reasoning and returns empty content
-        // with finish_reason=length.
-        reasoning_effort: opts.reasoningEffort || 'low',
-        stream: false
-      }),
-      signal: ctrl.signal
-    });
-    if (!res.ok) {
-      const detail = await res.text().catch(function () { return ''; });
-      // A 404 here almost always means NVIDIA has the model in playground but
-      // not behind the API. Say so instead of letting it look like a bad key.
-      const hint = res.status === 404 || res.status === 403
-        ? ' (model may be playground-only on build.nvidia.com - check NVIDIA_MODEL)'
-        : '';
-      throw new Error('NVIDIA NIM HTTP ' + res.status + hint + ' ' + detail.slice(0, 200));
+  const budget = Math.min(opts.numPredict || 2400, NVIDIA_MAX_TOKENS);
+  // First try the requested budget; if the model still spends it all on
+  // reasoning (finish_reason=length with empty content), one retry with the
+  // full budget. That is the same failure that emptied the storyboard author.
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(function () { ctrl.abort(); }, opts.timeoutMs || 240000);
+    try {
+      const res = await fetch(NVIDIA_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+          'Authorization': 'Bearer ' + NVIDIA_KEY
+        },
+        body: JSON.stringify({
+          model: modelId,
+          messages: messages,
+          temperature: opts.temperature == null ? 0.4 : opts.temperature,
+          max_tokens: attempt === 0 ? budget : NVIDIA_MAX_TOKENS,
+          // Nemotron is a reasoning model. Without this, a question batch spends
+          // its whole max_tokens on private reasoning and returns empty content
+          // with finish_reason=length. reasoning_effort alone was not enough:
+          // the 550B still ran to `length`, so also ask the chat template to skip
+          // the thinking channel outright.
+          reasoning_effort: opts.reasoningEffort || 'none',
+          chat_template_kwargs: { thinking: false },
+          stream: false
+        }),
+        signal: ctrl.signal
+      });
+      if (!res.ok) {
+        const detail = await res.text().catch(function () { return ''; });
+        // A 404 here almost always means NVIDIA has the model in playground but
+        // not behind the API. Say so instead of letting it look like a bad key.
+        const hint = res.status === 404 || res.status === 403
+          ? ' (model may be playground-only on build.nvidia.com - check NVIDIA_MODEL)'
+          : '';
+        throw new Error('NVIDIA NIM HTTP ' + res.status + hint + ' ' + detail.slice(0, 200));
+      }
+      const j = await res.json();
+      try {
+        return { text: answerText(j, 'NVIDIA NIM'), httpCode: '200', doneReason: 'stop' };
+      } catch (e) {
+        // Only the "ran out of budget thinking" case is worth a second call.
+        if (attempt === 0 && /budget on reasoning/.test(String(e.message))) {
+          log('NVIDIA NIM ran to length on reasoning; retrying with the full token budget');
+          continue;
+        }
+        throw e;
+      }
+    } finally {
+      clearTimeout(timer);
     }
-    const j = await res.json();
-    return { text: answerText(j, 'NVIDIA NIM'), httpCode: '200', doneReason: 'stop' };
-  } finally {
-    clearTimeout(timer);
   }
 }
 
