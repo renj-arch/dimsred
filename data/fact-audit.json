@@ -1,10 +1,31 @@
 {
- "generatedAt": "2026-12-01T21:48:39.921Z",
+ "generatedAt": "2026-12-01T21:51:31.544Z",
  "lessonsAudited": 18,
- "flagged": 0,
- "applied": 0,
- "modelCalls": 6,
- "modelFailures": 91,
+ "flagged": 2,
+ "applied": 2,
+ "modelCalls": 10,
+ "modelFailures": 61,
  "deadlineHit": false,
- "problems": []
+ "problems": [
+  {
+   "file": "rbi/course/quant/lesson-profit-loss.html",
+   "quote": "BG = F × (r × t / 100)² / (1 − r × t / 100)",
+   "problem": "The formula for Banker's Gain (BG) in terms of Face Value (F) is incorrect. The correct formula is BG = F × (r × t / 100)² / (1 + r × t / 100). The denominator should have a plus sign because Present Worth = F / (1 + rt/100).",
+   "correction": "BG = F × (r × t / 100)² / (1 + r × t / 100)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Banker's Gain = BD - TD. BD = F*r*t/100, TD = F*r*t/(100+r*t). Algebra gives BG = F*(r*t/100)^2/(1+r*t/100). Original minus sign is wrong.",
+   "applied": true
+  },
+  {
+   "file": "rbi/course/quant/lesson-profit-loss.html",
+   "quote": "The effective rate = spot × (1 + domestic rate × t) / (1 + foreign rate × t)",
+   "problem": "The formula for money-market hedging effective rate is inverted. For an importer paying foreign currency, the correct effective domestic cost per unit of foreign currency is Spot × (1 + foreign rate × t) / (1 + domestic rate × t). The given formula reverses the interest rates.",
+   "correction": "The effective rate = spot × (1 + foreign rate × t) / (1 + domestic rate × t)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "For an importer paying foreign currency, domestic cost = Spot * (1+foreign rate*t)/(1+domestic rate*t). Original formula inverts the rates.",
+   "applied": true
+  }
+ ]
 }
