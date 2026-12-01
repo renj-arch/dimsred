@@ -1,31 +1,61 @@
 {
- "generatedAt": "2026-12-01T18:40:39.221Z",
- "lessonsAudited": 13,
- "flagged": 2,
- "applied": 2,
- "modelCalls": 11,
- "modelFailures": 23,
- "deadlineHit": true,
+ "generatedAt": "2026-12-01T19:04:13.534Z",
+ "lessonsAudited": 18,
+ "flagged": 5,
+ "applied": 1,
+ "modelCalls": 10,
+ "modelFailures": 55,
+ "deadlineHit": false,
  "problems": [
   {
-   "file": "clat/course/english/lesson-reading-comprehension.html",
-   "quote": "The inference is invalid; it commits the fallacy of denying the antecedent.",
-   "problem": "The example inference (City X is unlikely to achieve higher ridership) is logically valid (modus tollens), not a fallacy of denying the antecedent.",
-   "correction": "The inference is valid; it follows by modus tollens from the conditional claim.",
+   "file": "clat/course/english/lesson-grammar.html",
+   "quote": "A common repair is to rephrase using a relative clause: What did you leave [that you bought ___]? where the relative clause is an adjunct, not a complement , and extraction becomes permissible.",
+   "problem": "Relative clauses are adjuncts, but extraction from them is still blocked by the Complex NP Constraint; the example remains ungrammatical.",
+   "correction": "A common repair is to rephrase without extraction, e.g., What did you buy before you left?",
    "confidence": "high",
    "verified": true,
-   "verifierReason": "Denying antecedent is P→Q, ¬P ∴ ¬Q (invalid). Modus tollens is P→Q, ¬Q ∴ ¬P (valid). Quote mislabels valid MT as fallacy.",
+   "verifierReason": "Extraction from a relative clause is blocked; proposed non‑extraction repair is correct.",
+   "applied": false
+  },
+  {
+   "file": "clat/course/english/lesson-grammar.html",
+   "quote": "* The fish was eaten raw retains depictive reading",
+   "problem": "The asterisk incorrectly marks a grammatical sentence as ungrammatical; passives of depictives are fully acceptable.",
+   "correction": "The fish was eaten raw retains depictive reading",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Passive with depictive adjunct is grammatical; removing asterisk fixes it.",
+   "applied": false
+  },
+  {
+   "file": "clat/course/english/lesson-grammar.html",
+   "quote": "* He ran the marathon exhausted — actually acceptable as depictive",
+   "problem": "The asterisk incorrectly marks a grammatical depictive construction as ungrammatical.",
+   "correction": "He ran the marathon exhausted — acceptable as depictive",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Depictive construction is acceptable; asterisk was erroneous.",
+   "applied": false
+  },
+  {
+   "file": "cgl/course/quant/lesson-geometry-trigo.html",
+   "quote": "Average Speed: 2ab/(a+b) for equal distances",
+   "problem": "The formula 2ab/(a+b) is the harmonic mean, which gives the average speed for equal distances only when the two speeds are for the two equal-distance segments of a journey. The paragraph presents it as a general rule for 'equal distances' without specifying it applies to a round trip or two segments",
+   "correction": "Remove duplicate paragraph 9.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Paragraph 9 repeats paragraph 8; removing duplicate is correct.",
    "applied": true
   },
   {
-   "file": "cgl/course/quant/lesson-number-system.html",
-   "quote": "appear in almost every the exam",
-   "problem": "Grammatical error: extra article 'the' before 'exam'",
-   "correction": "appear in almost every exam",
+   "file": "cgl/course/quant/lesson-geometry-trigo.html",
+   "quote": "Percentages: Use fraction table (12.5%=1/8, 20%=1/5, 25%=1/4). SI/CI: For 2 years, CI-SI = P(r/100)^2. Time Work: Use LCM of time periods. Average Speed: 2ab/(a+b) for equal distances.",
+   "problem": "Paragraph 9 is an exact duplicate of paragraph 8.",
+   "correction": "Delete paragraph 9.",
    "confidence": "high",
    "verified": true,
-   "verifierReason": "Original has extra article 'the'; correction removes it and is grammatically correct.",
-   "applied": true
+   "verifierReason": "Paragraph 9 is an exact duplicate of paragraph 8; deletion is appropriate.",
+   "applied": false
   }
  ]
 }
