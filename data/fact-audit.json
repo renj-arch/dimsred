@@ -1,60 +1,2354 @@
 {
- "generatedAt": "2026-12-01T11:57:01.001Z",
+ "generatedAt": "2026-12-01T12:38:27.050Z",
  "lessonsAudited": 18,
- "flagged": 5,
- "applied": 0,
- "modelCalls": 10,
- "modelFailures": 54,
+ "flagged": 240,
+ "applied": 59,
+ "modelCalls": 24,
+ "modelFailures": 114,
  "deadlineHit": false,
  "problems": [
   {
-   "file": "ssc-gd/course/maths/lesson-simple-interest.html",
-   "quote": "(1 + 0.12/12) 1 2 - 1 ≈ 0.1268",
-   "problem": "The formula for EAR is written with spaces and missing exponent notation; it should be (1 + 0.12/12)^12 - 1.",
-   "correction": "(1 + 0.12/12)^12 - 1 ≈ 0.1268",
+   "file": "ssc-gd/course/reasoning/lesson-puzzles.html",
+   "quote": "Compose A b B and B o C → A (b∘o) C = {b}",
+   "problem": "The composition of 'before' (b) and 'overlaps' (o) in Allen's interval algebra is {b, m, o, d, s}, not just {b}.",
+   "correction": "Compose A b B and B o C → A (b∘o) C = {b, m, o, d, s}",
    "confidence": "high",
    "verified": true,
-   "verifierReason": "Original missing exponent notation '^12'; correction adds it correctly.",
+   "verifierReason": "Allen's composition table shows b∘o = {b,m,o,d,s}; original omitted m,o,d,s.",
+   "applied": true
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Ajatashatru also built a fort at the village of Pataligrama on the Ganga River, at the confluence of the Ganga and Son rivers.",
+   "problem": "The confluence of the Ganga and Son rivers is near Doriganj (Bihar), ~60 km west of Pataliputra (Patna). Pataliputra was at the confluence of the Ganga and Gandak (and later the Son shifted), not the Ganga-Son confluence.",
+   "correction": "Ajatashatru also built a fort at the village of Pataligrama on the Ganga River, near the confluence of the Ganga and Gandak rivers.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Pataliputra was at Ganga-Gandak confluence; Son confluence is 60 km west at Doriganj.",
    "applied": false
   },
   {
-   "file": "ssc-gd/course/maths/lesson-simple-interest.html",
-   "quote": "(1.0075) 3 6 ≈ 1.309",
-   "problem": "The exponent is written with spaces '3 6' instead of '36'; the correct notation is (1.0075)^36.",
-   "correction": "(1.0075)^36 ≈ 1.309",
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Later Haryanka rulers (Aniruddha, Nagadasaka) were weak, and the dynasty was overthrown by the Shishunaga dynasty, whose founder was a high official married to a royal Lichchhavi princess.",
+   "problem": "Shishunaga's Lichchhavi marriage is not attested in early Buddhist or Puranic sources; it appears to be a modern conflation with the later Mauryan Lichchhavi connection (Chandragupta/Kumara Devi).",
+   "correction": "Later Haryanka rulers (Aniruddha, Nagadasaka) were weak, and the dynasty was overthrown by the Shishunaga dynasty, whose founder was a high official (amatya).",
    "confidence": "high",
    "verified": true,
-   "verifierReason": "Original '3 6' is ambiguous; correction uses proper exponent '^36'.",
+   "verifierReason": "No early source attests Shishunaga's Lichchhavi marriage; it's a modern conflation with Mauryas.",
    "applied": false
   },
   {
-   "file": "ssc-gd/course/maths/lesson-simple-interest.html",
-   "quote": "for a premium bond YTM coupon rate",
-   "problem": "Missing relational operator between YTM and coupon rate; should state YTM < coupon rate for a premium bond.",
-   "correction": "for a premium bond YTM < coupon rate",
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Shishunaga was originally a high official (amatya/minister) who served the Haryankas and was married to a Lichchhavi royal princess (connecting the new dynasty to the republic that the Haryankas had c",
+   "problem": "Same as above: no early source mentions Shishunaga's marriage to a Lichchhavi princess.",
+   "correction": "Shishunaga was originally a high official (amatya/minister) who served the Haryankas.",
    "confidence": "high",
    "verified": true,
-   "verifierReason": "Premium bond definition requires YTM < coupon rate; original omitted operator.",
+   "verifierReason": "Same as #4; Lichchhavi marriage for Shishunaga lacks early textual evidence.",
+   "applied": true
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "The Mahasanghikas later evolved into the Mahayana tradition, which would become the dominant form of Buddhism in East Asia.",
+   "problem": "Mahasanghikas were an early Nikaya school; Mahayana developed centuries later from multiple strands, not by direct lineal evolution from the Mahasanghikas alone.",
+   "correction": "The Mahasanghikas were an early school whose texts and ideas influenced the later development of the Mahayana tradition.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Mahayana developed centuries later from multiple strands, not direct lineal evolution from Mahasanghikas.",
+   "applied": true
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Kalashoka moved the capital permanently to Pataliputra, which now became the undisputed political centre of northern India.",
+   "problem": "Udayin (paragraph 3) is credited with moving the capital to Pataliputra; Kalashoka may have confirmed it but did not initiate the move.",
+   "correction": "Kalashoka confirmed Pataliputra as the capital, which now became the undisputed political centre of northern India.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Udayin moved capital to Pataliputra; Kalashoka confirmed it, did not initiate the move.",
+   "applied": true
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "He created the first imperial structure that extended from the Brahmaputra River in the east to the Beas River in the west, and from the Himalayas in the north to the Vindhyas in the south.",
+   "problem": "Nanda control of the Brahmaputra valley (Assam) and the Beas (Punjab) is not supported by epigraphic or contemporary evidence; their core was the Gangetic plain.",
+   "correction": "He created an imperial structure extending across the Gangetic plain from Bengal in the east to the Punjab frontier in the west, and from the Himalayan foothills to the Vindhyas.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Nanda control of Brahmaputra valley and Beas lacks epigraphic evidence; core was Gangetic plain.",
+   "applied": true
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "According to the Greek historian Curtius : the Nanda army consisted of 200,000 infantry, 20,000 cavalry, 2,000 chariots, and 3,000 war elephants.",
+   "problem": "Curtius (Curtius Rufus) describes the army of the king of the Gangaridai and Prasii (often identified with the Nandas) as 20,000 cavalry, 200,000 infantry, 2,000 chariots, and 3,000 elephants — but these numbers refer to the combined forces of the eastern kingdoms, not the Nanda standing army alone.",
+   "correction": "According to the Greek historian Curtius, the combined forces of the Gangaridai and Prasii included 200,000 infantry, 20,000 cavalry, 2,000 chariots, and 3,000 war elephants.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Curtius describes combined forces of Gangaridai and Prasii, not Nanda standing army alone.",
    "applied": false
   },
   {
-   "file": "ssc-gd/course/maths/lesson-simple-interest.html",
-   "quote": "When the perpetuity grows at rate g (with g )",
-   "problem": "Incomplete condition; missing relational operator and value (should be g < i).",
-   "correction": "When the perpetuity grows at rate g (with g < i)",
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Diodorus Siculus and Plutarch give similar numbers (adding up to 6,000 elephants in some accounts).",
+   "problem": "Diodorus (17.93) gives 4,000 elephants for the Nanda king; Plutarch (Alexander 62) gives 6,000 elephants for the kings beyond the Beas. The text conflates them.",
+   "correction": "Diodorus Siculus gives 4,000 elephants for the Nanda king; Plutarch mentions 6,000 elephants for the rulers beyond the Beas.",
    "confidence": "high",
    "verified": true,
-   "verifierReason": "Growing perpetuity formula requires g < i for convergence; original incomplete.",
+   "verifierReason": "Diodorus gives 4,000 elephants for Nanda king; Plutarch gives 6,000 for rulers beyond Beas.",
    "applied": false
   },
   {
-   "file": "ssc-gd/course/maths/lesson-simple-interest.html",
-   "quote": "the formula only holds for g , otherwise the present value diverges",
-   "problem": "Incomplete condition; missing relational operator and value (should be g < i).",
-   "correction": "the formula only holds for g < i, otherwise the present value diverges",
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "they were the first Indian dynasty to demand cash payment of taxes rather than a share of the crop",
+   "problem": "Cash taxation (kara, hiranya) is attested in pre-Nanda inscriptions and texts; the Nandas intensified revenue collection but did not invent cash taxes.",
+   "correction": "they intensified cash taxation at oppressive rates, creating a thoroughly monetised economy",
    "confidence": "high",
    "verified": true,
-   "verifierReason": "Present value of growing perpetuity diverges unless g < i; original incomplete.",
+   "verifierReason": "Cash taxation (kara, hiranya) attested pre-Nanda; Nandas intensified but didn't invent it.",
+   "applied": true
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "protected by a wide moat connected to the Ganga River (this is described in detail by the Greek ambassador Megasthenes, writing in the 4th century BCE)",
+   "problem": "Megasthenes was an ambassador to the Mauryan court (c. 302-298 BCE), not the Nanda court; he describes Mauryan Pataliputra.",
+   "correction": "protected by a wide moat connected to the Ganga River (this is described in detail by the Greek ambassador Megasthenes, writing in the early 3rd century BCE about Mauryan Pataliputra)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Megasthenes was Mauryan ambassador (c. 302-298 BCE), describes Mauryan Pataliputra, not Nanda.",
+   "applied": true
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Chanakya (Kautilya, the Brahmin minister of the Nandas who had been publicly insulted by the king and swore revenge)",
+   "problem": "The Buddhist tradition (Mahavamsa) says Chanakya was a Brahmin insulted by Dhana Nanda; the Jain tradition (Parishishtaparvan) says he was a Nanda minister. The text blends them.",
+   "correction": "Chanakya (Kautilya), a Brahmin who was insulted by Dhana Nanda (per Buddhist tradition) or a former Nanda minister (per Jain tradition), swore revenge.",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "Buddhist and Jain traditions differ on Chanakya's role; text blends them without distinction."
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Chandragupta (exiled from the Maurya clan of the Pipphalivana republic)",
+   "problem": "Pipphalivana is the Moriyas' (Mauryas') republic in Buddhist texts, but Chandragupta's exile from it is a later narrative detail not in the earliest sources.",
+   "correction": "Chandragupta (of the Maurya clan, associated with the Pipphalivana republic)",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "Chandragupta's exile from Pipphalivana is later narrative, not in earliest sources."
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "The republic had 7,707 rajas — a number that is not literal but signifies the entire warrior oligarchy (the 7,707 represents all adult Kshatriya males entitled to sit in the assembly).",
+   "problem": "The Mahaparinibbana Sutta (DN 16) gives 7,707 rajas, 7,707 uparajas, 7,707 senapatis, and 7,707 bhandagarikas — four sets of 7,707, not a single assembly of 7,707 rajas.",
+   "correction": "The republic had 7,707 rajas, 7,707 uparajas, 7,707 senapatis, and 7,707 bhandagarikas — signifying a large warrior oligarchy.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Mahaparinibbana Sutta lists four sets of 7,707 officials, not just 7,707 rajas.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "The Achaemenid king Cyrus the Great (558-530 BCE) was the first Persian ruler to campaign in the Indian subcontinent, conquering the region of Gandhara and Kamboja (the Kabul valley, eastern Afghanist",
+   "problem": "Cyrus's Indian campaign is not attested in contemporary Persian or Greek sources; the Behistun Inscription lists Hindush under Darius I (c. 518 BCE), not Cyrus. Gandhara/Kamboja conquest is credited to Darius.",
+   "correction": "The Achaemenid king Darius I (c. 522-486 BCE) conquered the region of Gandhara and incorporated it into the Persian Empire as the satrapy of Hindush (the 20th satrapy, according to the Behistun Inscri",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Cyrus's Indian campaign unattested; Behistun Inscription lists Hindush under Darius I (c. 518 BCE).",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "The Persian historian Herodotus names Gandhara as one of the satrapies of the Achaemenid Empire, paying an annual tribute of 360 talents of gold-dust — one of the richest satrapies in the empire.",
+   "problem": "Herodotus (3.91-94) lists the 20th satrapy as \"Indians\" (Ἰνδοί), not Gandhara by name; the 360 talents of gold-dust is the tribute of that satrapy.",
+   "correction": "The Greek historian Herodotus names the 20th satrapy as 'Indians', paying an annual tribute of 360 talents of gold-dust — one of the richest satrapies in the empire.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Herodotus names 20th satrapy as 'Indians', not Gandhara; 360 talents tribute is for that satrapy.",
+   "applied": true
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "the Sammitiya school became extremely popular during the Gupta period Xuanzang reported they constituted a majority of Indian Buddhists",
+   "problem": "Xuanzang visited India in the 7th century CE (c. 629–645 CE), which is the post-Gupta period (Gupta empire ended mid-6th century). The text conflates the Gupta period with Xuanzang's later testimony.",
+   "correction": "the Sammitiya school became extremely popular during the Gupta period; Xuanzang (7th century CE) later reported they constituted a majority of Indian Buddhists",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Xuanzang's 7th-century visit was post-Gupta; original conflates periods. Correction separates them accurately.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "The Vajjiputta monks (later Mahasanghikas ) refused and held a separate council. This was the first great schism : Sthaviravadins vs Mahasanghikas.",
+   "problem": "The Vajjiputtakas were a distinct group from the Mahasanghikas. The schism at the Second Council was between the Sthaviras and the Mahasanghikas; the Vajjiputtakas emerged later as an offshoot of the Mahasanghikas.",
+   "correction": "The Mahasanghikas refused and held a separate council. This was the first great schism: Sthaviravadins vs Mahasanghikas.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Vajjiputtakas were distinct from Mahasanghikas; first schism was Sthaviras vs Mahasanghikas. Correction fixes the groups.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "The Abhidhamma Pitaka was formally closed.",
+   "problem": "The Abhidhamma Pitaka was recited and accepted at the Third Council, but it was not 'formally closed' there; the canon remained open in various traditions. The phrasing implies a final closure that did not occur.",
+   "correction": "The Abhidhamma Pitaka was formally recited and accepted.",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "Abhidhamma was recited/accepted at Third Council, not 'formally closed'; canon stayed open. Correction removes false finality."
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Theravada : at Aloka Vihara, Sri Lanka (Patron: Vattagamani Abhaya) Pali Canon written on palm leaves for the first time.",
+   "problem": "The Theravada Fourth Council was held at the Aluvihara (Aloka Vihara) in Sri Lanka under King Vattagamani Abhaya (Valagamba), but the Pali Canon was first committed to writing at this council; the phrase 'for the first time' is correct, but the location is often spelled Aluvihara. However, the main ",
+   "correction": "Theravada (c. 29–17 BCE): at Aluvihara, Sri Lanka (Patron: Vattagamani Abhaya) Pali Canon written on palm leaves for the first time.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Theravada council dated 29–17 BCE, not 78–100 CE; location Aluvihara. Correction fixes date and spelling.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Vajrayana (5th cent. CE onward): Tantric Buddhism with mantras, mandalas, mudras, and the 84 Mahasiddhas (Tilopa, Naropa, Marpa, Milarepa).",
+   "problem": "Tilopa (c. 988–1069), Naropa (c. 1016–1100), Marpa (1012–1097), and Milarepa (1052–1135) are 11th–12th century Tibetan masters, not 5th century Indian Mahasiddhas. The list of 84 Mahasiddhas includes earlier Indian figures (e.g., Saraha, Nagarjuna, Luipa).",
+   "correction": "Vajrayana (5th cent. CE onward): Tantric Buddhism with mantras, mandalas, mudras, and the 84 Mahasiddhas (e.g., Saraha, Nagarjuna, Luipa).",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Listed masters are 11th–12th century Tibetan, not 5th-century Indian Mahasiddhas. Correction gives correct early Indian examples.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "The Lion Capital at Sarnath (India s national emblem) has four lions on a circular abacus with dharma chakra.",
+   "problem": "The Lion Capital has four lions standing back-to-back on a circular abacus; the abacus features four animals (lion, elephant, horse, bull) separated by dharma chakras (wheels). The phrase 'with dharma chakra' (singular) is imprecise; there are multiple wheels on the abacus.",
+   "correction": "The Lion Capital at Sarnath (India's national emblem) has four lions on a circular abacus with four dharma chakras.",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "Abacus has four dharma chakras (wheels), not one. Correction specifies plural accurately."
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "The Gupta School (4th-6th cent.) synthesised both the Sarnath Buddha is the epitome: serene, transparent robe, delicate halo, dharma-chakra mudra.",
+   "problem": "The Sarnath Buddha (Gupta period) typically displays the Dharmachakra Pravartana Mudra (turning the wheel of dharma), not the generic 'dharma-chakra mudra'. The term 'dharma-chakra mudra' is not standard; the correct term is Dharmachakra Pravartana Mudra.",
+   "correction": "The Gupta School (4th-6th cent.) synthesised both; the Sarnath Buddha is the epitome: serene, transparent robe, delicate halo, Dharmachakra Pravartana Mudra.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Standard term is Dharmachakra Pravartana Mudra; 'dharma-chakra mudra' is non-standard. Correction uses proper term.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Edicts in Greek and Aramaic in Kandahar show Hellenistic outreach.",
+   "problem": "The Greek and Aramaic edicts are located at Kandahar in present-day Afghanistan, not in India. The paragraph is about Ashokan missions and edicts; mentioning Kandahar without clarifying it is outside India is misleading in an Indian history context.",
+   "correction": "Edicts in Greek and Aramaic at Kandahar (Afghanistan) show Hellenistic outreach.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Kandahar is in Afghanistan; adding '(Afghanistan)' clarifies geography for Indian history context.",
+   "applied": true
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Pali Canon first written at Aloka Vihara.",
+   "problem": "The Pali Canon was first committed to writing at the Aluvihara (Aloka Vihara) in Sri Lanka during the reign of King Vattagamani Abhaya (1st century BCE), not under Devanampiya Tissa (3rd century BCE). The paragraph links it to Devanampiya Tissa, which is chronologically wrong.",
+   "correction": "Pali Canon first written at Aluvihara (1st cent. BCE).",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Pali Canon first written at Aluvihara (Sri Lanka) in 1st century BCE under Vattagamani Abhaya, not Devanampiya Tissa.",
+   "applied": true
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Xuanzang (602-664 CE) travelled to India, studied at Nalanda 5 years, returned with 657 texts his records are an indispensable source.",
+   "problem": "Xuanzang studied at Nalanda for about 2 years (c. 637-639 CE), not 5 years. He spent the rest of his time in India travelling and studying at other monasteries.",
+   "correction": "Xuanzang (602-664 CE) travelled to India, studied at Nalanda 2 years, returned with 657 texts his records are an indispensable source.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Xuanzang studied at Nalanda ~2 years (637-639 CE), not 5; rest of time travelling.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Gupta revival of Brahmanism Puranic Hinduism revived; Buddha incorporated as 9th Vishnu avatar; Shankara (788-820 CE) refuted Buddhist philosophy.",
+   "problem": "Shankara lived in the 8th century CE (788-820 CE), which is post-Gupta (Gupta empire ended mid-6th century). The revival of Brahmanism and Buddha as Vishnu avatar began in the Gupta period, but Shankara's refutation is much later. The paragraph groups them as a single cause, which is chronologically",
+   "correction": "Gupta revival of Brahmanism: Puranic Hinduism revived; Buddha incorporated as 9th Vishnu avatar. Later, Shankara (788-820 CE) refuted Buddhist philosophy.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Shankara (788-820 CE) is post-Gupta; separating Gupta revival from Shankara avoids chronological conflation.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Muslim invasions (1193 CE) Ghurid Turks destroyed Nalanda, Vikramashila, Odantapuri, Somapura.",
+   "problem": "Nalanda was destroyed c. 1193 CE by Bakhtiyar Khalji, a Ghurid general. Vikramashila was destroyed around 1200 CE. Odantapuri and Somapura were also destroyed around the same time. The date 1193 CE is specifically for Nalanda; the others were slightly later. The phrase \"(1193 CE) Ghurid Turks destro",
+   "correction": "Muslim invasions (c. 1193-1200 CE) Ghurid Turks destroyed Nalanda, Vikramashila, Odantapuri, Somapura.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Nalanda destroyed 1193 CE; Vikramashila, Odantapuri, Somapura slightly later (c. 1200 CE). Range corrects implication of single year.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Great Renunciation and 12 Years of Meditation: He distributed his wealth, pulled out his hair in 5 handfuls (kevala-loch), wore no clothes (digambara sky-clad), and wandered as an ascetic for 12 years",
+   "problem": "Mahavira pulled out his hair in five handfuls (pancha-musti) at the time of renunciation. The term \"kevala-loch\" is not standard; it's usually \"kesh-loch\" or \"loch\". \"Kevala-loch\" might be a confusion with \"kevala jnana\". The phrase \"kevala-loch\" is incorrect.",
+   "correction": "pulled out his hair in 5 handfuls (kesh-loch)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "'kevala-loch' is incorrect; standard term is 'kesh-loch' or 'loch' for hair-pulling at renunciation.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "an area larger than the contemporary Mauryan Empire under Ashoka exceeded even the Achaemenid Persian Empire in its heyday",
+   "problem": "Garbled sentence; compares the Mauryan Empire to itself and misstates the Achaemenid comparison.",
+   "correction": "an area larger than the contemporary Achaemenid Persian Empire at its height",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Original sentence is garbled and illogical; correction fixes the comparison to Achaemenid Empire.",
+   "applied": true
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "according to Pliny's Natural History (citing Megasthenes), the Mauryan army numbered 600,000 infantry, 30,000 cavalry, 9,000 elephants, and 8,000 chariots",
+   "problem": "Pliny (Nat. Hist. 6.21.4-5) gives 600,000 infantry, 30,000 cavalry, 9,000 elephants, but only 1,000 chariots, not 8,000.",
+   "correction": "according to Pliny's Natural History (citing Megasthenes), the Mauryan army numbered 600,000 infantry, 30,000 cavalry, 9,000 elephants, and 1,000 chariots",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Pliny NH 6.21.4-5 records 1,000 chariots, not 8,000; correction matches the primary source.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "His coronation ( abhiseka ) was finally performed in 269 BCE, four years after his de facto accession.",
+   "problem": "Standard chronology places Ashoka's accession in 268 BCE and coronation in 269 BCE is inconsistent; most scholars date accession to 268 BCE and coronation four years later to 264 BCE.",
+   "correction": "His coronation (abhiseka) was finally performed in 264 BCE, four years after his de facto accession in 268 BCE.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Standard chronology (e.g., Thapar, Singh) places accession 268 BCE, coronation 264 BCE; correction aligns with consensus.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "In the 8th year of his reign (c. 261 BCE), Ashoka conquered Kalinga",
+   "problem": "If accession was 268 BCE, the 8th regnal year is 261/260 BCE; the edict says the war occurred when he had been anointed eight years, which aligns with 260 BCE, not 261 BCE.",
+   "correction": "In the 8th year of his reign (c. 260 BCE), Ashoka conquered Kalinga",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "8th regnal year from 268 BCE accession is 260 BCE; Rock Edict XIII says 'eight years anointed'."
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "He names the five Hellenistic kings who ruled the successor kingdoms of Alexander's empire — Antiochus II Theos of Syria (the Seleucid king, grandson of Seleucus Nicator), Ptolemy II Philadelphos of E",
+   "problem": "Alexander of Epirus died c. 272 BCE, before Ashoka's 8th year; the king of Epirus at that time was Alexander II (son of Pyrrhus).",
+   "correction": "He names the five Hellenistic kings — Antiochus II Theos of Syria, Ptolemy II Philadelphos of Egypt, Antigonus Gonatas of Macedonia, Magas of Cyrene, and Alexander II of Epirus",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Alexander of Epirus died c. 272 BCE; the contemporary ruler was Alexander II.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "2 Tarai Pillar Edicts",
+   "problem": "The two pillar edicts at Rampurva (in the Tarai) are part of the seven Pillar Edicts, not a separate category; standard counts list 7 Pillar Edicts, not 7 + 2 Tarai.",
+   "correction": "7 Pillar Edicts (including the two at Rampurva in the Tarai)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Rampurva pillars are part of the seven Major Pillar Edicts, not a separate category.",
+   "applied": true
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Greek (in the Kandahar region — the Greek script was used for the Greek version of the edicts found at Kandahar and Shar-i-Kuna)",
+   "problem": "Shar-i-Kuna is the same site as Old Kandahar; it is not a separate find-spot.",
+   "correction": "Greek (in the Kandahar region — the Greek script was used for the Greek version of the edicts found at Kandahar)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Shar-i-Kuna is the Old Kandahar mound; not a distinct find-spot.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Pillar Edicts are located at Delhi-Topra , Delhi-Meerut , Lauriya-Araraj , Lauriya-Nandangarh , Rampurva (all in Bihar), and Allahabad (originally at Kaushambi)",
+   "problem": "Delhi-Topra and Delhi-Meerut are in Delhi, not Bihar; only Lauriya-Araraj, Lauriya-Nandangarh, and Rampurva are in Bihar.",
+   "correction": "Pillar Edicts are located at Delhi-Topra, Delhi-Meerut, Lauriya-Araraj, Lauriya-Nandangarh, Rampurva (the last three in Bihar), and Allahabad (originally at Kaushambi)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Delhi-Topra and Delhi-Meerut are in Delhi; only the last three are in Bihar.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "the earliest use of the title 'Devaputra' (Son of God / Son of Heaven) by a Kushan ruler",
+   "problem": "The title Devaputra was used earlier by Vima Kadphises, Kanishka's predecessor, on his coins.",
+   "correction": "an early use of the title 'Devaputra' by a Kushan ruler",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Vima Kadphises used Devaputra on coins before Kanishka; 'earliest' is incorrect.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "a borrowing from Chinese imperial ideology",
+   "problem": "Devaputra is a Sanskrit/Prakrit rendering of the Iranian 'son of god' concept (e.g., 'putra' = son), not a direct borrowing from Chinese 'Son of Heaven' (Tianzi).",
+   "correction": "reflecting Iranian royal ideology",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Devaputra derives from Iranian 'son of god' tradition, not Chinese Tianzi.",
+   "applied": true
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "the discovery of the monsoon winds by Hippalus (c. 50 CE) allowed Roman ships to sail directly across the Indian Ocean from the Red Sea to the Malabar Coast in 40 days",
+   "problem": "Hippalus is dated to the 1st century BCE (c. 45–47 BCE) in the Periplus and by Pliny; 50 CE is too late.",
+   "correction": "the discovery of the monsoon winds by Hippalus (c. 45 BCE) allowed Roman ships to sail directly across the Indian Ocean from the Red Sea to the Malabar Coast in 40 days",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Periplus and Pliny date Hippalus to c. 45–47 BCE, not 50 CE.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "the famous Coimbatore hoard",
+   "problem": "The well-known Roman coin hoard from Tamil Nadu is the Karur hoard (or Pudukottai); there is no famous 'Coimbatore hoard'.",
+   "correction": "the famous Karur hoard",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Major Tamil Nadu Roman coin hoard is Karur; no famous Coimbatore hoard exists.",
+   "applied": true
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "a theatre/amphitheatre unique for an Indian archaeological site",
+   "problem": "An apsidal theatre-like structure is also reported at the Buddhist site of Sannati (Karnataka); not unique.",
+   "correction": "a theatre/amphitheatre rare for an Indian archaeological site",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "Sannati has a similar apsidal structure; 'unique' is false, 'rare' is accurate."
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "the Third Sangam (c. 300 BCE-300 CE) produced the corpus of poetry that survives today as the Sangam literature",
+   "problem": "The Sangam literature is generally dated c. 100 BCE–250 CE; 300 BCE is too early for the surviving corpus.",
+   "correction": "the Third Sangam (c. 100 BCE-250 CE) produced the corpus of poetry that survives today as the Sangam literature",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Surviving Sangam corpus dated c. 100 BCE–250 CE; 300 BCE is too early.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Strabo (c. 20 CE) records that 120 Roman ships sailed annually from the Red Sea to Muziris",
+   "problem": "Strabo (Geography II.5.12) says 120 ships sailed to India (not specifically Muziris) and he wrote c. 20–25 CE; the figure refers to the Augustan era, not his own time.",
+   "correction": "Strabo (c. 20 CE) records that 120 Roman ships sailed annually from the Red Sea to India",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Strabo says 120 ships to India generally, not specifically Muziris.",
+   "applied": true
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "the oldest irrigation dam in the world still in use",
+   "problem": "The Kallanai (Grand Anicut) is among the oldest functional diversion dams, but not the absolute oldest in the world (e.g., Lake Homs Dam, Syria, c. 1300 BCE).",
+   "correction": "one of the oldest irrigation dams in the world still in use",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Lake Homs Dam (c. 1300 BCE) is older; 'one of the oldest' is correct.",
+   "applied": true
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "the oldest continuously inhabited city in the Indian subcontinent (over 2,500 years)",
+   "problem": "Varanasi, Ujjain, and others also claim continuous habitation for 2,500+ years; 'the oldest' is unverifiable.",
+   "correction": "one of the oldest continuously inhabited cities in the Indian subcontinent (over 2,500 years)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Varanasi, Ujjain also claim 2500+ years continuous habitation; 'the oldest' unverifiable.",
+   "applied": true
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "some Huna clans became Rajput clans (the Gurjaras, the Huna kshatriyas of Gujarat)",
+   "problem": "The Gurjaras (Gurjara-Pratiharas) are not considered Huna clans; they are a separate group, possibly of Central Asian origin but distinct from the Hunas. The Huna kshatriyas of Gujarat are a specific group, but the Gurjaras are not Huna clans.",
+   "correction": "some Huna clans became Rajput clans (the Huna kshatriyas of Gujarat)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Gurjaras are not Huna clans; correction accurately removes them and retains Huna kshatriyas of Gujarat.",
+   "applied": true
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "the earliest is the Gudimallam linga (2nd century BCE) , which show Shiva holding a trident (trishula) and standing with the bull Nandi",
+   "problem": "The Gudimallam linga (2nd century BCE) depicts a standing figure of Shiva (not a linga with a figure carved on it) holding a trident and standing on a dwarf, with Nandi not clearly shown. The description 'standing with the bull Nandi' is inaccurate; Nandi is not depicted on the Gudimallam linga.",
+   "correction": "the earliest is the Gudimallam linga (2nd century BCE), which shows Shiva holding a trident (trishula) and standing on a dwarf figure",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Gudimallam linga shows Shiva standing on a dwarf, not with Nandi; correction fixes iconography.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "The Shiva Linga was worshipped as the central symbol of the god, as seen in the Gudimallam linga (c. 2nd century BCE, Andhra Pradesh) the earliest surviving Shiva linga, carved with a standing figure ",
+   "problem": "The Gudimallam linga is not a linga with a standing figure carved on it; it is a linga-shaped pillar with a full anthropomorphic figure of Shiva carved in high relief on the front. It is not a 'Shiva linga carved with a standing figure' but a linga that is itself an anthropomorphic image. The phrasi",
+   "correction": "the Gudimallam linga (c. 2nd century BCE, Andhra Pradesh), the earliest surviving Shiva linga, which is a linga-shaped pillar with a standing figure of Shiva carved in high relief",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Original phrasing misleading; Gudimallam is a linga-shaped pillar with anthropomorphic Shiva, not a linga carved with a figure. Correction clarifies.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "The Kushan royal dynastic title 'Devaputra' ('Son of God') was borrowed from the Chinese imperial title (Tianzi, 'Son of Heaven') and later adopted by Gupta rulers",
+   "problem": "The title 'Devaputra' was used by Kushan kings (e.g., Kanishka) and is of Iranian origin (from 'son of god'), not borrowed from Chinese 'Tianzi'. The Gupta rulers did not adopt 'Devaputra'; they used 'Paramabhagavata', 'Maharajadhiraja', etc. The claim that Gupta rulers adopted 'Devaputra' is false.",
+   "correction": "The Kushan royal dynastic title 'Devaputra' ('Son of God') was of Iranian origin and was not adopted by Gupta rulers",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Devaputra is of Iranian origin, not borrowed from Chinese Tianzi; Guptas did not adopt it. Correction accurate.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Pliny the Elder ( Natural History , c. 77 CE) complained that Roman trade with India cost the empire 100 million sesterces annually Pliny stated that India, China, and Arabia together took 100 million",
+   "problem": "The text repeats the same statement twice with slight variation. The first sentence says 'Roman trade with India cost the empire 100 million sesterces annually', the second says 'Pliny stated that India, China, and Arabia together took 100 million sesterces annually'. Pliny (NH 12.84) actually says ",
+   "correction": "Pliny the Elder (Natural History, c. 77 CE) stated that India, China, and Arabia together took 100 million sesterces annually from the Roman Empire",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Pliny's 100 million sesterces refers to India, China, and Arabia together, not India alone. Correction fixes misattribution.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "pepper (120 ships annually from Muziris to the Red Sea according to Strabo)",
+   "problem": "Strabo (Geography 2.5.12) says that 120 ships sailed from Myos Hormos to India annually, not from Muziris to the Red Sea. The direction and port are wrong.",
+   "correction": "pepper (120 ships annually from Myos Hormos to India according to Strabo)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Strabo states 120 ships from Myos Hormos to India, not Muziris to Red Sea. Correction corrects port and direction.",
+   "applied": true
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "The Bamiyan Buddhas (two colossal standing Buddhas, 55m and 38m tall, carved into the sandstone cliffs of Bamian, Afghanistan, between the 4th and 6th centuries CE)",
+   "problem": "The Bamiyan Buddhas are dated to 6th–7th century CE (c. 544–644 CE for the larger, 574–650 CE for the smaller), not 4th–6th century CE. The 4th century is too early.",
+   "correction": "The Bamiyan Buddhas (two colossal standing Buddhas, 55m and 38m tall, carved into the sandstone cliffs of Bamiyan, Afghanistan, between the 6th and 7th centuries CE)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Bamiyan Buddhas dated 6th–7th century CE, not 4th–6th; correction fixes dating.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "|--- Kanva (73-28 BCE) | |--- Kanva (73-28 BCE) ended independently; Satavahanas rose in the Deccan.",
+   "problem": "The Kanva dynasty is listed twice in the timeline. This is a duplication error.",
+   "correction": "|--- Kanva (73-28 BCE) ended independently; Satavahanas rose in the Deccan.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Duplicate Kanva entry in timeline; correction removes duplication.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "overseas trade extending from the Red Sea to the Malay Archipelago",
+   "problem": "The Red Sea was not a direct destination of Gupta overseas trade; trade went to the Persian Gulf and Red Sea ports via intermediaries, but the phrasing implies direct extension to the Red Sea which is inaccurate for the Gupta period.",
+   "correction": "overseas trade extending from the Persian Gulf to the Malay Archipelago",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "Gupta trade reached Persian Gulf directly; Red Sea trade was via intermediaries."
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Indian cotton was famous in Rome",
+   "problem": "Roman demand for Indian cotton peaked in the 1st-2nd centuries CE (Satavahana/Kushan period), not the Gupta period (4th-6th centuries CE) when trade with the Roman/Byzantine Empire had declined.",
+   "correction": "Indian cotton had been famous in Rome",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Roman demand for Indian cotton peaked 1st-2nd cent. CE, not Gupta period.",
+   "applied": true
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "after the Kshatrapa conquest gave the Guptas control over the west-coast ports",
+   "problem": "The Western Kshatrapas were conquered by Chandragupta II c. 395 CE, but the text lists Tamralipti (eastern port) as a west-coast port and implies all listed ports came under Gupta control simultaneously. Tamralipti is in Bengal (east coast).",
+   "correction": "after the Kshatrapa conquest gave the Guptas control over the western ports: Bharuch (Barygaza), Kalyan, Cambay, Sopara",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Tamralipti is an eastern port; correction lists only western ports.",
+   "applied": true
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Tamralipti (Bengal described by Faxian as 'a great emporium on the seacoast')",
+   "problem": "Faxian (Faxian) visited India c. 400-411 CE and described Tamralipti as a port, but the quote 'a great emporium on the seacoast' is not a direct Faxian quote; he described it as a port from which merchants sailed to Southeast Asia and Sri Lanka.",
+   "correction": "Tamralipti (Bengal, described by Faxian as a major port)",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "Faxian described Tamralipti as a port, not with the exact quoted phrase."
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "The Dinara (standard gold coin, 7.8-8.4 g, derived from Roman denarius aureus)",
+   "problem": "The Gupta dinara was derived from the Roman aureus (or solidus), not the denarius (which was silver). The denarius was a silver coin; the aureus was gold.",
+   "correction": "The Dinara (standard gold coin, 7.8-8.4 g, derived from Roman aureus)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Dinara derived from Roman aureus (gold), not denarius (silver).",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "issued in 8 major types : (1) Standard Type ... (8) Lyrist Type (Samudragupta playing the veena)",
+   "problem": "The Lyrist type shows Samudragupta playing the veena (vina), but the standard classification lists 7 major types for Samudragupta; the 8th type (Ashvamedha) is Kumaragupta's. The list mixes types from different rulers.",
+   "correction": "issued in several major types including: Standard, Archer, Couch, Lion-slayer, Horseman, Elephant-rider (Samudragupta); Ashvamedha (Kumaragupta); Lyrist (Samudragupta)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Standard classification lists 7 types for Samudragupta; Ashvamedha is Kumaragupta's.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "After Skandagupta's Huna wars, the coinage was debased gold content fell from over 80% to under 60%, weight from 7.8g to ~6.5g.",
+   "problem": "The debasement began under Kumaragupta I and accelerated under Skandagupta; the gold content fell to about 70-75% under Skandagupta, not under 60% (that occurred later under successors).",
+   "correction": "After Skandagupta's Huna wars, the coinage was debased: gold content fell from over 80% to around 70-75%, weight from 7.8g to ~6.5g.",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "Gold content fell to 70-75% under Skandagupta, not under 60%."
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "stated that the earth rotates on its axis ('the sphere of the earth, being round, rotates daily') a heliocentric insight not accepted in Europe until Copernicus",
+   "problem": "Aryabhata's statement on earth's rotation is a geocentric model insight (earth rotates, but sun orbits earth), not heliocentric. Heliocentrism means sun-centered; Aryabhata's model was not heliocentric.",
+   "correction": "stated that the earth rotates on its axis ('the sphere of the earth, being round, rotates daily') a geocentric insight not accepted in Europe until Copernicus",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Aryabhata's model was geocentric with rotating earth, not heliocentric.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "noted that ants and plants have sex and that the moon shines by reflected sunlight",
+   "problem": "Varahamihira noted that the moon shines by reflected sunlight (correct), but the claim about ants and plants having sex is not a documented scientific observation in Brihat Samhita or Pancha Siddhantika; it appears to be a confusion with later medieval or modern biology.",
+   "correction": "noted that the moon shines by reflected sunlight",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Varahamihira noted moon's reflected light; ants/plants sex claim is undocumented.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Sushruta Samhita (compiled c. 1st cent. BCE, revised in Gupta period)",
+   "problem": "The Sushruta Samhita is generally dated to the 6th century BCE (pre-Mauryan) with later redactions; the 1st century BCE date is too late for the original compilation.",
+   "correction": "Sushruta Samhita (compiled c. 6th cent. BCE, revised in Gupta period)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Sushruta Samhita generally dated to 6th century BCE, not 1st century BCE.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "operations for rhinoplasty (nose reconstruction the first recorded plastic surgery in world history , using a cheek/forehead flap, later transmitted to Europe via Arab physicians)",
+   "problem": "The forehead flap (Indian method) was used, not cheek flap; the cheek flap is a different technique. The text says 'cheek/forehead flap' which is imprecise.",
+   "correction": "operations for rhinoplasty (nose reconstruction the first recorded plastic surgery in world history, using a forehead flap, later transmitted to Europe via Arab physicians)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Rhinoplasty used forehead flap (Indian method), not cheek flap.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "The Bakhshali Manuscript (c. 3rd-4th cent. CE) contains the earliest surviving zero symbol.",
+   "problem": "Recent radiocarbon dating (2017) shows the Bakhshali Manuscript dates from 224-383 CE, 680-779 CE, and 885-993 CE; the zero symbol appears in the earliest layer, but the manuscript is not uniformly 3rd-4th century. The earliest *inscribed* zero is at Chaturbhuj Temple (876 CE).",
+   "correction": "The Bakhshali Manuscript (c. 3rd-10th cent. CE, earliest layer 3rd-4th cent.) contains an early zero symbol.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Radiocarbon dating shows multiple layers 3rd-10th cent.; earliest zero not unique to 3rd-4th.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "The frescoes (more accurately, tempera paintings with mineral pigments on a ground of clay, cowdung, lime, and vegetable fibre)",
+   "problem": "Ajanta paintings are tempera (dry fresco), not true fresco (buon fresco on wet plaster). The parenthetical correction is accurate, but the main text calls them 'frescoes' which is a common error.",
+   "correction": "The paintings (tempera with mineral pigments on a ground of clay, cowdung, lime, and vegetable fibre)",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "Ajanta paintings are tempera (dry fresco), not true fresco."
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "the 'Dying Princess' (Cave 16 Siddhartha's sister-in-law Yashodhara mourning his departure",
+   "problem": "The 'Dying Princess' in Cave 16 is generally identified as the princess from the Maitribala Jataka or similar, not Yashodhara (who is the wife of Siddhartha). Yashodhara is not his sister-in-law.",
+   "correction": "the 'Dying Princess' (Cave 16, a princess from a Jataka tale mourning)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Dying Princess is from Jataka tale, not Yashodhara (wife, not sister-in-law).",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "The Sarnath Lion Capital (Ashoka's pillar capital, c. 250 BCE) was part of the Gupta-period monastic complex and was adopted as the National Emblem of India in 1950.",
+   "problem": "The Lion Capital is Mauryan (c. 250 BCE) and was not 'part of the Gupta-period monastic complex' in the sense of being created then; it was an ancient monument existing at the site. The phrasing implies Gupta association.",
+   "correction": "The Sarnath Lion Capital (Ashoka's pillar capital, c. 250 BCE) stood at the site and was adopted as the National Emblem of India in 1950.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Lion Capital is Mauryan, not part of Gupta complex; stood at site.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Three main temple styles crystallised in the post-Gupta centuries, but their foundations were laid in the Gupta period: the Nagara (northern, curvilinear shikhara), the Dravida (southern, pyramidal vi",
+   "problem": "The Vesara style is a later Chalukya development (6th-8th century), not founded in the Gupta period. The Gupta period laid foundations for Nagara and early Dravida (e.g., Tigawa, Deogarh), but Vesara is post-Gupta.",
+   "correction": "Two main temple styles crystallised in the post-Gupta centuries, but their foundations were laid in the Gupta period: the Nagara (northern, curvilinear shikhara) and the Dravida (southern, pyramidal v",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Vesara style is later Chalukya development (6th-8th cent.), not Gupta foundation.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Ratnavali was translated into German by Goethe, who praised it.",
+   "problem": "Goethe never translated Ratnavali into German; he read a French translation of Shakuntala and praised it, but there is no record of him translating or praising Ratnavali.",
+   "correction": "Ratnavali was later translated into European languages, but not by Goethe.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Goethe never translated Ratnavali; he praised Shakuntala via French translation.",
+   "applied": true
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Xuanzang studied at Nalanda for five years",
+   "problem": "Xuanzang (Hiuen Tsang) stayed at Nalanda for about two years (c. 637–639 CE), not five years.",
+   "correction": "Xuanzang studied at Nalanda for about two years",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Xuanzang stayed at Nalanda c. 637-639 CE (~2 years), not five.",
+   "applied": true
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "a nine-storey library (the Ratnasagara , Ratnaranjaka , and Ratnodadhi )",
+   "problem": "The three names Ratnasagara, Ratnaranjaka, Ratnodadhi refer to three separate library buildings, not storeys of a single nine-storey library.",
+   "correction": "three great library buildings named Ratnasagara, Ratnaranjaka, and Ratnodadhi",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Ratnasagara, Ratnaranjaka, Ratnodadhi were three separate library buildings at Nalanda.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "In 646 CE, a Chinese diplomatic mission led by Wang Xuance arrived at Harsha's court",
+   "problem": "Wang Xuance's first mission arrived in 643 CE (not 646 CE); the second mission was in 647–648 CE after Harsha's death.",
+   "correction": "In 643 CE, a Chinese diplomatic mission led by Wang Xuance arrived at Harsha's court",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Wang Xuance's first mission arrived 643 CE; 646 CE is incorrect.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Harsha had been murdered by a usurper named Arjuna (Aluonu)",
+   "problem": "Chinese sources state that Arjuna (Aluonu) usurped the throne after Harsha's death (likely natural), not that he murdered Harsha.",
+   "correction": "Arjuna (Aluonu) usurped the throne after Harsha's death",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Chinese sources state Arjuna usurped after Harsha's death (natural), not murder.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Wang escaped to Tibet and mobilised 7,000 Tibetan cavalry (from King Songtsen Gampo) and 1,200 Nepalese soldiers (from the Licchavi king)",
+   "problem": "Songtsen Gampo died in 649 CE; by the time of Wang's second mission (647–648 CE) the Tibetan king was likely his successor Mangsong Mangtsen. Also the numbers are from later embellished accounts.",
+   "correction": "Wang escaped to Tibet and secured Tibetan and Nepalese troops",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "Songtsen Gampo died 649 CE; successor Mangsong Mangtsen ruled during Wang's 647-648 mission. Numbers are embellished."
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "His royal seals show three figures: Lakshmi (Vaishnava), Nandi (Shiva's bull), and Garuda (Vishnu's bird)",
+   "problem": "Harsha's seals typically show a single emblem (often a bull or a lion) not three figures together; the description conflates different seal types.",
+   "correction": "His royal seals show a bull (Nandi) emblem",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Harsha's seals typically show a single bull (Nandi) emblem, not three figures together.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "The Harshacharita confirms he worshipped Surya on Sunday, Shiva on Monday, and the Buddha on Wednesday",
+   "problem": "The Harshacharita does not contain such a day-wise worship schedule; this is a later scholarly inference, not a direct textual confirmation.",
+   "correction": "The Harshacharita indicates his eclectic worship of Surya, Shiva, and Buddha",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Harshacharita does not contain day-wise worship schedule; it's a later inference.",
+   "applied": true
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Pulakeshin I (c. 540 566 CE)",
+   "problem": "Pulakeshin I's reign is conventionally dated c. 543–566 CE (or 535–566 CE), not 540–566 CE.",
+   "correction": "Pulakeshin I (c. 543–566 CE)",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "Pulakeshin I's reign conventionally dated c. 543-566 CE, not 540-566 CE."
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "He captured the hill fort of Badami (Vatapi) in the Bijapur district of Karnataka",
+   "problem": "Badami is in Bagalkot district (formerly part of Bijapur district), not Bijapur district proper.",
+   "correction": "He captured the hill fort of Badami (Vatapi) in the Bagalkot district of Karnataka",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Badami is in Bagalkot district (formed 1997), not Bijapur district proper.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "The Aihole Inscription (c. 634 CE) ... is the earliest dated Sanskrit inscription in the Deccan",
+   "problem": "The Aihole inscription (634 CE) is not the earliest dated Sanskrit inscription in the Deccan; earlier Sanskrit inscriptions exist (e.g., the 4th-century Kadamba inscriptions).",
+   "correction": "The Aihole Inscription (c. 634 CE) is a famous early Sanskrit prashasti in the Deccan",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Earlier Sanskrit inscriptions exist in Deccan (e.g., 4th-century Kadamba).",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "defeated the Latas, Malavas, and Gurjaras (of Gujarat, Malwa, and Rajasthan)",
+   "problem": "The Gurjaras referred to are the Gurjaras of Lata (southern Gujarat) or the early Gurjara-Pratiharas of Mandor, not the Rajasthan Gurjaras of later period.",
+   "correction": "defeated the Latas, Malavas, and Gurjaras (of Gujarat and Malwa)",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "Gurjaras referred to are of Lata/southern Gujarat or early Pratiharas of Mandor, not later Rajasthan Gurjaras."
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Pulakeshin II also defeated the Pallava king Mahendravarman I and annexed parts of the Pallava kingdom",
+   "problem": "Pulakeshin II defeated Mahendravarman I but did not annex Pallava territory; he only captured the northern frontier. Annexation occurred later under Vikramaditya I.",
+   "correction": "Pulakeshin II defeated the Pallava king Mahendravarman I and captured northern Pallava territory",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Pulakeshin II captured northern Pallava frontier; full annexation occurred later under Vikramaditya I.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "He sent a prestigious diplomatic embassy to the Sassanian Persian king Khusrau II (Parvez, c. 590 628 CE), recorded in the Persian historical chronicle Tarikh-i-Tabari",
+   "problem": "The embassy to Khusrau II is mentioned in the Aihole inscription and Arab/Persian sources like Al-Tabari, but the specific work 'Tarikh-i-Tabari' is anachronistic (Al-Tabari wrote in 9th-10th century).",
+   "correction": "recorded in Persian and Arabic chronicles such as Al-Tabari's history",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "Al-Tabari wrote 9th-10th century; 'Tarikh-i-Tabari' is anachronistic for 7th-century event."
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Vikramaditya I (c. 654 681 CE)",
+   "problem": "Vikramaditya I's reign is usually dated c. 655–680 CE (or 654–681 CE is acceptable).",
+   "correction": "Vikramaditya I (c. 655–680 CE)",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "Vikramaditya I's reign usually dated c. 655-680 CE; 654-681 is less standard."
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Vikramaditya II (c. 733 746 CE) conquered Kanchipuram three times",
+   "problem": "Vikramaditya II captured Kanchipuram once (c. 740 CE); the 'three times' claim is an exaggeration from later inscriptions.",
+   "correction": "Vikramaditya II conquered Kanchipuram",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Vikramaditya II captured Kanchipuram once (c. 740 CE); 'three times' is exaggeration.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "He donated gold and gifts to the Rajasimheshwara (Kailasanatha) Temple at Kanchipuram",
+   "problem": "The Kailasanatha temple at Kanchipuram was built by Rajasimha (Narasimhavarman II) c. 700–728 CE; Vikramaditya II (c. 733–746 CE) could have donated to it, but the name 'Rajasimheshwara' is the temple's original name, not a separate temple. The statement is plausible but the temple was Pallava, not ",
+   "correction": "He donated gold and gifts to the Kailasanatha Temple at Kanchipuram",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "Temple is Kailasanatha; 'Rajasimheshwara' is its original name but correction clarifies it's the same temple."
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Cave 3 (dated 578 CE, the largest, with a colossal Varaha panel and the earliest surviving Indian wall paintings after Ajanta)",
+   "problem": "Cave 3 at Badami is dated 578 CE and has a Varaha panel, but the earliest surviving wall paintings after Ajanta are at Bagh Caves (5th-6th century) and Sittanavasal (7th century), not Badami. Badami paintings are fragmentary and later.",
+   "correction": "Cave 3 (dated 578 CE, the largest, with a colossal Varaha panel)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Earliest post-Ajanta wall paintings are at Bagh/Sittanavasal, not Badami Cave 3.",
+   "applied": true
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "The Lad Khan Temple (c. 450 CE) is the oldest",
+   "problem": "The Lad Khan Temple at Aihole is generally dated to the 5th century (c. 450–500 CE) but recent scholarship places it in the 6th-7th century; 450 CE is too early.",
+   "correction": "The Lad Khan Temple (c. 5th-6th century CE) is among the oldest",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "Lad Khan Temple recent scholarship dates to 6th-7th century; 450 CE is too early."
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "current scholarship sees them as indigenous Tondaiyar chieftains (the 'Tondaimandalam' lords) who rose to power after the decline of the Satavahanas",
+   "problem": "The Pallavas rose to power in the 3rd-4th century CE, while the Satavahanas declined in the early 3rd century CE; the phrasing implies immediate succession but there is a gap.",
+   "correction": "current scholarship sees them as indigenous Tondaiyar chieftains who rose to power in the post-Satavahana period",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "Pallavas rose 3rd-4th century CE; Satavahanas declined early 3rd century - gap exists."
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "He also patronised Dandin , the court poet and author of the Dashakumaracharita ('Tales of the Ten Princes')",
+   "problem": "Dandin (author of Dashakumaracharita and Kavyadarsha) is traditionally associated with the Pallava court but likely lived in the late 7th-early 8th century (c. 680–720 CE), after Mahendravarman I (d. 630 CE). He was patronised by Narasimhavarman II (Rajasimha).",
+   "correction": "He also patronised later poets; Dandin flourished under Narasimhavarman II",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Dandin (c. 680-720 CE) flourished under Narasimhavarman II, not Mahendravarman I (d. 630 CE).",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "The Shore Temple (c. 700 728 CE under Narasimhavarman II) is a structural granite temple on the seashore with three shrines and a pyramidal vimana the earliest important structural temple in South Ind",
+   "problem": "The Shore Temple is dated c. 700–728 CE but is not the earliest important structural temple in South India; the Kailasanatha Temple at Kanchipuram (c. 700 CE) and earlier structural temples like the Talagirisvara Temple at Panamalai (c. 700 CE) are contemporaneous or earlier.",
+   "correction": "The Shore Temple (c. 700–728 CE under Narasimhavarman II) is a structural granite temple on the seashore with three shrines and a pyramidal vimana",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Shore Temple not earliest structural temple; Kailasanatha and Talagirisvara are contemporaneous/earlier.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "The Kailasanatha Temple is notable for: its 58 small shrines lining the inner walls of the courtyard (each containing a linga)",
+   "problem": "The Kailasanatha Temple has 58 subsidiary shrines (not 58 small shrines lining the inner walls of the courtyard); they are arranged around the main shrine, not specifically lining the courtyard walls.",
+   "correction": "its 58 subsidiary shrines around the main shrine (each containing a linga)",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "Kailasanatha has 58 subsidiary shrines around main shrine, not lining courtyard walls."
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "The Pallava period also saw the rise of the Bhakti movement the 12 Alvars (Vaishnava) and 63 Nayanars (Shaiva) composed their devotional hymns (the Divya Prabandham and Tevaram ) during this period",
+   "problem": "The Alvars and Nayanars span from 6th to 9th centuries; the Pallava period (c. 275–897 CE) covers most but the later Alvars (e.g., Andal, Tiruppan) and Nayanars extend into the Chola period. The statement is broadly correct but imprecise.",
+   "correction": "The Pallava period saw the flourishing of the Bhakti movement with the 12 Alvars and 63 Nayanars composing hymns",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "Alvars/Nayanars span 6th-9th centuries; later ones extend into Chola period beyond Pallavas."
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "According to the Indian Feudalism thesis (pioneered by R.S. Sharma and D.D. Kosambi )",
+   "problem": "D.D. Kosambi pioneered a Marxist interpretation of Indian history but the specific 'Indian Feudalism' thesis is primarily associated with R.S. Sharma; Kosambi's work focused on earlier periods and different methodology.",
+   "correction": "According to the Indian Feudalism thesis (pioneered by R.S. Sharma)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Indian Feudalism thesis primarily associated with R.S. Sharma; Kosambi focused on earlier periods.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "The Rajputs emerged from the assimilation of foreign groups (the Hunas, the Gurjaras, the Shakas, and the Kushans) into the Brahmanical caste hierarchy.",
+   "problem": "The foreign-origin theory of Rajputs is one hypothesis; current scholarship emphasizes indigenous clan formation with some foreign admixture. The statement presents it as fact.",
+   "correction": "The Rajputs emerged from a combination of indigenous clans and assimilated foreign groups (such as Hunas, Gurjaras, Shakas, and Kushans) into the Brahmanical hierarchy.",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "Foreign-origin theory is one hypothesis; current scholarship emphasizes indigenous clans with some admixture."
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "By performing Vedic sacrifices (especially the Hiranya-garbha) patronised by Brahmins, these groups were 'purified' and admitted into the Kshatriya varna as Rajputs.",
+   "problem": "Hiranyagarbha is a specific ritual for 'rebirth' as a Kshatriya, but it was not the only or primary method; the process was more complex and varied.",
+   "correction": "By performing Vedic sacrifices (such as the Hiranyagarbha) patronised by Brahmins, these groups were ritually elevated to Kshatriya status.",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "Hiranyagarbha was one ritual; process was more complex and varied."
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "The Agnikula legend (first recorded in the 10th-century text Paramara-charita of Padmagupta)",
+   "problem": "The Agnikula legend appears first in the 10th-century Navasahasankacharita by Padmagupta (not Paramara-charita).",
+   "correction": "The Agnikula legend (first recorded in the 10th-century Navasahasankacharita of Padmagupta)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Agnikula legend first appears in Navasahasankacharita, not Paramara-charita.",
+   "applied": true
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "the Chalukyas (Solankis) of Gujarat",
+   "problem": "The Solankis (Chaulukyas) of Gujarat are a distinct dynasty from the Chalukyas of Badami/Kalyani; they are not the same as 'the Chalukyas (Solankis)'.",
+   "correction": "the Chaulukyas (Solankis) of Gujarat",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Solankis (Chaulukyas) of Gujarat are distinct from Chalukyas of Badami/Kalyani.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "The most significant religious development of the early medieval period was the emergence of the Bhakti movement in Tamil Nadu between the 6th and 9th centuries CE",
+   "problem": "The Bhakti movement emerged in Tamil Nadu from the 6th century but continued beyond the 9th century; the periodization is acceptable but the 'most significant' claim is subjective.",
+   "correction": "A major religious development was the emergence of the Bhakti movement in Tamil Nadu from the 6th century CE",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "Bhakti movement continued beyond 9th century; 'most significant' is subjective."
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Tirumalisai Alvar , a contemporary of Mahendravarman I",
+   "problem": "Tirumalisai Alvar is traditionally dated to the 7th-8th century CE, while Mahendravarman I ruled c. 600-630 CE; they are not considered contemporaries in standard scholarship.",
+   "correction": "Tirumalisai Alvar (7th-8th century CE)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Tirumalisai Alvar (7th-8th c.) postdates Mahendravarman I (c.600-630); not contemporaries.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "the North Indian Bhakti movement of Kabir, Mirabai, Tulsidas, and Surdas",
+   "problem": "These figures belong to the 14th-16th century CE, far later than the Pallava period (4th-9th century CE); the Pallava Bhakti movement did not directly lay the foundation for them.",
+   "correction": "later North Indian Bhakti saints such as Kabir, Mirabai, Tulsidas, and Surdas",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Kabir, Mirabai, Tulsidas, Surdas are 14th-16th c., far later than Pallavas; 'later' qualifier fixes anachronism.",
+   "applied": true
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "decline of Buddhism in South India its emotional appeal",
+   "problem": "Missing preposition; should be \"in South India, its emotional appeal\" or \"in South India; its emotional appeal\".",
+   "correction": "decline of Buddhism in South India; its emotional appeal",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Missing punctuation between clauses; semicolon correctly separates independent clauses.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Palas of Bengal (under Gopala, Dharmapala, and Devapala)",
+   "problem": "Gopala (c. 750-770 CE) was the founder but the Tripartite Struggle's main Pala participants were Dharmapala and Devapala; Gopala's role was minimal.",
+   "correction": "Palas of Bengal (under Dharmapala and Devapala)",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "Gopala founded Palas but Dharmapala and Devapala were main Tripartite Struggle participants."
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Gurjara-Pratiharas of Rajasthan (under Nagabhata I, Vatsaraja, and Bhoja I)",
+   "problem": "Nagabhata I (c. 730-760 CE) predates the main struggle period; the key Pratihara rulers were Vatsaraja, Nagabhata II, and Bhoja I.",
+   "correction": "Gurjara-Pratiharas of Rajasthan (under Vatsaraja, Nagabhata II, and Bhoja I)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Nagabhata I predates main struggle; key Pratiharas were Vatsaraja, Nagabhata II, Bhoja I.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Rashtrakutas of Manyakheta (under Dhruva, Govinda III, and Krishna III)",
+   "problem": "Krishna III (939-967 CE) participated in the struggle's later phase, but the main Rashtrakuta contenders were Dhruva and Govinda III; Krishna III is more associated with southern campaigns.",
+   "correction": "Rashtrakutas of Manyakheta (under Dhruva and Govinda III)",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "Krishna III (939-967) is late for core Tripartite Struggle (c.750-950); Dhruva and Govinda III were main contenders."
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "the Chalukyas of Kalyani (Western Chalukya), the Kakatiyas (Warangal), the Hoysalas (Halebidu/Belur), and the Yadavas of Devagiri",
+   "problem": "These dynasties (Western Chalukyas, Kakatiyas, Hoysalas, Yadavas) rose to prominence mainly after 973 CE, not from 750 CE; the period 750-1300 CE is correct but the listing implies they were all major from 750 CE.",
+   "correction": "the Chalukyas of Kalyani (Western Chalukya, from c. 973 CE), the Kakatiyas (Warangal, from c. 1110 CE), the Hoysalas (Halebidu/Belur, from c. 1026 CE), and the Yadavas of Devagiri (from c. 850 CE)",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "Listed dynasties rose post-973 CE; adding start dates prevents misleading simultaneity from 750 CE."
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "patron of the Jain monk Dandin (author of the Dashakumaracharita or 'Tales of the Ten Princes', a classic Sanskrit prose work)",
+   "problem": "Dandin (7th-8th century CE) was a Sanskrit writer, not a Jain monk; he is not associated with Mahendravarman I's court.",
+   "correction": "patron of the Sanskrit scholar Dandin (author of the Dashakumaracharita)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Dandin was a Sanskrit scholar, not a Jain monk; no link to Mahendravarman I's court.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Dantidurga (c. 753-756 CE), a Rashtrakuta feudatory of the Chalukyas, who performed a ritual (the Hiranya-garbha or 'golden womb' ceremony) to declare his independence and conquered the Chalukya king ",
+   "problem": "Dantidurga performed the Hiranyagarbha ceremony, but he did not conquer Kirtivarman II; he defeated the Chalukyas but Kirtivarman II was the last Chalukya ruler of Badami, defeated later.",
+   "correction": "Dantidurga (c. 753-756 CE), a Rashtrakuta feudatory of the Chalukyas, who performed the Hiranyagarbha ceremony to declare independence and defeated the Chalukyas",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Dantidurga performed Hiranyagarbha and defeated Chalukyas but did not conquer Kirtivarman II.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Krishna I (756-774 CE), the uncle of Dantidurga",
+   "problem": "Krishna I was the son (or nephew) of Dantidurga; sources vary but 'uncle' is incorrect.",
+   "correction": "Krishna I (756-774 CE), the son of Dantidurga",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Krishna I was Dantidurga's son (or nephew), not uncle.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "patronised the great Jain philosopher Jinasena , under whose guidance he built the Jain basadi (temple) complex at Shravanabelagola (though the famous Gommateshwara statue was built later by the Ganga",
+   "problem": "Jinasena was a Jain scholar patronized by Amoghavarsha, but the Shravanabelagola basadi complex was built earlier; the Gommateshwara statue (981 CE) was built by Chamundaraya, correct.",
+   "correction": "patronised the great Jain philosopher Jinasena",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "Jinasena was patronized by Amoghavarsha, but Shravanabelagola basadi complex predates him; removal avoids error."
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "The last Rashtrakuta king, Karka II, was defeated by Tailapa II in 982 CE, ending the dynasty's 230-year rule",
+   "problem": "Karka II (or Karka) was defeated by Tailapa II in 973 CE (not 982 CE); the dynasty ruled from 753 to 973 CE (220 years).",
+   "correction": "The last Rashtrakuta king, Karka II, was defeated by Tailapa II in 973 CE, ending the dynasty's 220-year rule",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Karka II defeated in 973 CE (not 982); dynasty ruled c.753-973 (220 years, not 230).",
+   "applied": true
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "the philosopher Shankara, the mathematician Mahaviracharya who wrote the Ganita Sara Samgraha",
+   "problem": "Adi Shankara (788-820 CE) was a contemporary but not directly a Rashtrakuta court figure; Mahaviracharya (9th century) was a mathematician in the Rashtrakuta court, correct.",
+   "correction": "the mathematician Mahaviracharya who wrote the Ganita Sara Samgraha",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "Shankara was not a Rashtrakuta court figure; Mahaviracharya was the court mathematician."
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Tailapa II also defeated the Paramara king Munja and the Chola king Rajaraja I's initial campaigns",
+   "problem": "Tailapa II defeated Paramara Munja (c. 995 CE), but Rajaraja I's campaigns were later (985-1014 CE); Tailapa II died in 997 CE, so he could not have defeated Rajaraja I's campaigns.",
+   "correction": "Tailapa II also defeated the Paramara king Munja",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Tailapa II died 997 CE; could not defeat Rajaraja I's campaigns (985-1014).",
+   "applied": true
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "He built the Thousand Pillar Temple at Warangal (a magnificent Shiva temple with 1000 intricately carved pillars, though many were destroyed in later invasions)",
+   "problem": "Thousand Pillar Temple at Warangal built by Rudra Deva (1158-1195 CE), not Ganapati Deva; Ganapati Deva built the Ramappa Temple.",
+   "correction": "He built the Ramappa Temple at Palampet",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Thousand Pillar Temple built by Rudra Deva; Ganapati Deva built Ramappa Temple.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "the Sanskrit poet Vidyanatha's Prataparudriya was written in her court",
+   "problem": "Prataparudriya by Vidyanatha was written in Prataparudra II's court, not Rudrama Devi's.",
+   "correction": "the Sanskrit poet Vidyanatha's Prataparudriya was written in Prataparudra II's court",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Prataparudriya was written in Prataparudra II's court, not Rudrama Devi's.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "the famous 'Koh-i-Noor' diamond (discovered in the Kollur mines, part of the Kakatiya dominion) and the 'Great Mughal' diamond were taken to Delhi",
+   "problem": "Koh-i-Noor from Kollur mines (Kakatiya territory) taken by Delhi Sultanate; 'Great Mughal' diamond is a later Mughal-era stone, not Kakatiya.",
+   "correction": "the famous 'Koh-i-Noor' diamond (discovered in the Kollur mines, part of the Kakatiya dominion) was taken to Delhi",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "'Great Mughal' diamond is Mughal-era, not Kakatiya; only Koh-i-Noor from Kollur mines.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "The most important work of Hoysala architecture, the Hoysaleswara Temple at Halebidu, was built during his reign (completed c. 1120 CE)",
+   "problem": "Hoysaleswara Temple construction started c. 1121 CE under Vishnuvardhana, not Veera Ballala II; completed later.",
+   "correction": "The most important work of Hoysala architecture, the Hoysaleswara Temple at Halebidu, was begun under Vishnuvardhana (c. 1121 CE)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Hoysaleswara Temple begun under Vishnuvardhana (c.1121), not Veera Ballala II.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Battle of Madurai (1343 CE)",
+   "problem": "Veera Ballala III was killed at the Battle of Kannanur (or Koppam) near Srirangam, not at Madurai.",
+   "correction": "Battle of Kannanur (1343 CE)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Veera Ballala III died at Kannanur (Koppam) near Srirangam in 1343, not at Madurai.",
+   "applied": true
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "His son Veera Ballala IV was the last nominal Hoysala ruler",
+   "problem": "Veera Ballala IV was not his son; the successor was a relative (possibly a nephew) named Virupaksha Ballala, often called Veera Ballala IV in lists, but not Ballala III's son.",
+   "correction": "A relative, Virupaksha Ballala (Veera Ballala IV), was the last nominal Hoysala ruler",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Veera Ballala IV (Virupaksha Ballala) was a nephew/relative, not a son of Ballala III.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Marathi saint Dnyaneshwar (Gyaneshwar), who wrote the Dnyaneshwari , a commentary on the Bhagavad Gita in Marathi (1290 CE)",
+   "problem": "Dnyaneshwar (1275-1296) wrote the Dnyaneshwari in 1290 CE, but he was not a court poet of Singhana (d. 1247); he lived later under Ramachandra.",
+   "correction": "Marathi saint Dnyaneshwar (Gyaneshwar), who wrote the Dnyaneshwari (1290 CE) under later Yadava patronage",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Dnyaneshwar lived under Ramachandra (r. 1271-1311), not Singhana (d. 1247).",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "When Alauddin became Sultan in 1296 CE, Ramachandra stopped paying tribute.",
+   "problem": "Alauddin became Sultan in 1296 after killing Jalaluddin; the first invasion was also in 1296. Ramachandra stopped paying after Alauddin's accession, but the timeline is compressed; the second invasion was 1307-1308, not 1305-1307.",
+   "correction": "When Alauddin became Sultan in 1296 CE, Ramachandra stopped paying tribute. In 1307-1308 CE, Alauddin sent Malik Kafur again.",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "Second Malik Kafur invasion of Devagiri was 1307-1308, not 1305-1307."
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Harapala Deva (1313-1317 CE), was Ramachandra's son-in-law. He also rebelled and was captured by the Delhi general Qutbuddin Mubarak Shah.",
+   "problem": "Qutbuddin Mubarak Shah was the Sultan (r. 1316-1320), not a general; the general was Khusrau Khan or Malik Qutlugh. Harapala was flayed on Mubarak Shah's orders.",
+   "correction": "captured by Delhi forces under Sultan Qutbuddin Mubarak Shah",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Qutbuddin Mubarak Shah was Sultan, not a general; Harapala was captured by Delhi forces under him.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Madurai , the oldest continuously inhabited city in the Indian subcontinent",
+   "problem": "This claim is debated; Varanasi, Ujjain, and others also claim continuous habitation. It is not an established fact.",
+   "correction": "Madurai, one of the oldest continuously inhabited cities in the Indian subcontinent",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "'Oldest continuously inhabited' is debated; 'one of the oldest' is accurate.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "the core shrine was built by the Pandyas",
+   "problem": "The core shrine of Meenakshi Temple dates to the Pandya period, but the present structure is largely Nayak (16th-17th century). The statement oversimplifies.",
+   "correction": "the core shrine originated under the Pandyas",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "Core shrine originated under Pandyas; present structure is largely Nayak."
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Maravarman Kulasekhara I (1268-1309 CE) was the greatest Pandya ruler.",
+   "problem": "Jatavarman Sundara Pandya I (1251-1268) is usually considered the greatest; Kulasekhara's reign saw the beginning of the decline and the Malik Kafur invasion.",
+   "correction": "Maravarman Kulasekhara I (1268-1309 CE) was a major Pandya ruler",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "Jatavarman Sundara Pandya I is usually considered the greatest Pandya ruler."
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "A short-lived Madurai Sultanate (1335-1378 CE) was established by the Delhi governor Jalaluddin Ahsan Shah after the Tughlaq empire's collapse.",
+   "problem": "Jalaluddin Ahsan Shah declared independence c. 1335, but the Tughlaq empire did not collapse then; it weakened after Muhammad bin Tughlaq's death (1351). The Sultanate was founded during Tughlaq decline, not after collapse.",
+   "correction": "after the Tughlaq empire's decline",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "Madurai Sultanate founded during Tughlaq decline (1335), not after collapse (1351)."
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "the later Sangam works (especially the Silappadikaram and Manimekalai ) were preserved and transmitted during their period",
+   "problem": "Silappadikaram and Manimekalai are post-Sangam (c. 5th-6th century CE), not later Sangam works. The Pandyas preserved them, but the classification is wrong.",
+   "correction": "the post-Sangam epics Silappadikaram and Manimekalai were preserved and transmitted during their period",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Silappadikaram and Manimekalai are post-Sangam (5th-6th century), not later Sangam.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "the Chola frescoes (murals of Shiva and Parvati, the Chola royal family) on the temple walls, which are the oldest surviving Indian frescoes",
+   "problem": "The Chola frescoes in Brihadishwara are the oldest surviving *Chola* frescoes, but not the oldest Indian frescoes (Ajanta, 2nd century BCE - 6th century CE, are older).",
+   "correction": "the oldest surviving Chola frescoes",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Ajanta frescoes (2nd BCE-6th CE) predate Chola frescoes; 'oldest Chola frescoes' is correct.",
+   "applied": true
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "the Uttaramerur Inscriptions (c. 920 CE) of Parantaka I, found on the walls of the Uttara Merur Vaikuntha Perumal Temple (in present-day Kanchipuram district, Tamil Nadu)",
+   "problem": "The temple is the Vaikuntha Perumal Temple at Uttaramerur (Kanchipuram district). The name \"Uttara Merur Vaikuntha Perumal Temple\" is a conflation; it's the Vaikuntha Perumal Temple at Uttaramerur.",
+   "correction": "the Vaikuntha Perumal Temple at Uttaramerur (Kanchipuram district, Tamil Nadu)",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "Temple is Vaikuntha Perumal Temple at Uttaramerur, not 'Uttara Merur Vaikuntha Perumal Temple'."
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "the Grand Anicut or Kallanai on the Kaveri River, built by the Sangam Chola king Karikala c. 150 CE, is still in use and is the oldest functioning water regulation structure in the world",
+   "problem": "Kallanai is ancient, but dating to Karikala (c. 150 CE) is traditional; archaeological evidence suggests later modifications. The claim \"oldest functioning water regulation structure in the world\" is widely repeated but debated (e.g., Lake Homs Dam, Syria, c. 284 CE). It is not definitively establis",
+   "correction": "one of the oldest functioning water regulation structures in the world",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "'Oldest functioning in the world' is debated; 'one of the oldest' is safer."
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "The hymns of the three saints, along with the works of Manikkavasagar (c. 9th century CE, author of the Tiruvasagam ), were compiled into the Tevaram (a collection of 796 hymns in 24 volumes)",
+   "problem": "Tevaram contains hymns of Sambandar, Appar, and Sundarar only (7 volumes each, 21 volumes total). Manikkavasagar's Tiruvasagam is separate, not part of Tevaram. The 24 volumes refer to the Tirumurai (12 volumes), not Tevaram alone.",
+   "correction": "were compiled into the Tevaram (the first seven volumes of the Tirumurai); Manikkavasagar's Tiruvasagam forms the eighth volume",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Tevaram = hymns of Sambandar, Appar, Sundarar (21 vols); Tiruvasagam is separate 8th vol of Tirumurai.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "The 63 Nayanars were canonised later in the Periyapuranam (c. 1130 CE) by Sekkizhar , a court poet of the Chola king Kulottunga II.",
+   "problem": "Sekkizhar was a court poet of Kulottunga II (1133-1150), and Periyapuranam was composed c. 1140-1150, not 1130. Close but slightly off.",
+   "correction": "Periyapuranam (c. 1140-1150 CE) by Sekkizhar, a court poet of the Chola king Kulottunga II",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "Periyapuranam composed c. 1140-1150, not 1130."
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Basavanna (1105-1167 CE) was a philosopher, statesman, and poet who founded the Lingayatism (also called Virashaiva) movement in Karnataka.",
+   "problem": "Basavanna is the founder of Lingayatism; Virashaivism is a related but distinct tradition. The equation is common but not strictly accurate.",
+   "correction": "founded the Lingayatism movement (closely associated with Virashaivism)",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "Lingayatism and Virashaivism are closely associated but distinct; correction clarifies."
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "crowned by a shikhara (a dome-shaped finial) and a stupi / kalasha (the pinnacle pot)",
+   "problem": "In Dravida terminology, the dome-shaped finial crowning the vimana is the stupi (or stupika); the kalasha is the pot placed on top of it. The term shikhara in the Dravida context refers to the entire superstructure (vimana), not the finial.",
+   "correction": "crowned by a stupi (a dome-shaped finial) and a kalasha (the pinnacle pot)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "In Dravida architecture, stupi is the dome-shaped finial; shikhara denotes the whole vimana superstructure. Correction is precise.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Kaveripoompattinam (the ancient Chola port at the mouth of the Kaveri)",
+   "problem": "Kaveripoompattinam (Puhar) was the major port of the early Cholas (Sangam period), but by the medieval Chola period (850-1250 CE) it had declined due to silting; the main Chola port was Nagapattinam. The text presents it as a major port in the 750-1300 CE golden age, which is misleading.",
+   "correction": "Kaveripoompattinam (the ancient early Chola port at the mouth of the Kaveri, declined by the medieval period)",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "Kaveripoompattinam declined by medieval Chola period; main port was Nagapattinam. Correction adds needed context."
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Quilon/Kollam (the Chera port, founded by the Chera Perumal king Maruvan Kotha in 825 CE)",
+   "problem": "Kollam (Quilon) was an ancient port; the date 825 CE is associated with the foundation of the Kollam era (Kollavarsham) and the construction of the Tharisapalli plates, but not with the founding of the port by a king named Maruvan Kotha. The Chera Perumal king at the time was Sthanu Ravi Varma; 'Mar",
+   "correction": "Quilon/Kollam (the Chera port, flourishing from early centuries CE; the Kollam era began in 825 CE)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Maruvan Kotha is not a known historical figure; Kollam era began 825 CE. Correction removes fiction.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "A famous Tamil inscription from 1088 CE at Pagan (Burma, modern Myanmar) records the donation of a temple by the Manigramam guild",
+   "problem": "The inscription at Pagan (Myanmar) dated 1088 CE is in Tamil and records a donation by the 'Nanadesi' merchant guild (Ainoorruvar), not the Manigramam guild. The Manigramam guild is attested in Southeast Asia but not in this specific inscription.",
+   "correction": "A famous Tamil inscription from 1088 CE at Pagan (Burma, modern Myanmar) records the donation of a temple by the Ainoorruvar (Nanadesi) guild",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "1088 CE Pagan inscription records donation by Nanadesi (Ainoorruvar), not Manigramam. Correction fixes guild name.",
+   "applied": true
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "The Chola emperor Rajendra I sent embassies to the Song court in 1015, 1033, and 1077 CE (the last under Kulottunga I)",
+   "problem": "Rajendra I died in 1044 CE; the 1077 CE embassy was sent by Kulottunga I (who claimed Chola lineage), not by Rajendra I. The phrasing implies Rajendra I sent the 1077 embassy, which is false.",
+   "correction": "The Chola emperor Rajendra I sent embassies to the Song court in 1015 and 1033 CE; a later embassy in 1077 CE was sent under Kulottunga I",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Rajendra I died 1044; 1077 embassy was under Kulottunga I. Original implies Rajendra sent it. Correction clarifies.",
+   "applied": true
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "A large Tamil merchant community lived in the Chinese port cities of Quanzhou and Guangzhou",
+   "problem": "Tamil merchant communities are well attested in Quanzhou (Zayton) from inscriptions (13th century), but evidence for a large Tamil community in Guangzhou during the Song period is sparse; the main foreign communities in Guangzhou were Arab and Persian. The claim is overstated.",
+   "correction": "A large Tamil merchant community lived in the Chinese port city of Quanzhou",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "Tamil community well attested in Quanzhou; evidence for Guangzhou in Song period is sparse. Correction removes overstatement."
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "the Tevaram (the 796 hymns of Sambandar, Appar, and Sundarar, compiled into 24 volumes)",
+   "problem": "The Tevaram consists of the hymns of the three Nayanars (Sambandar, Appar, Sundarar) compiled into 12 volumes (Tirumurai 1-7 by Sambandar and Appar, 8-9 by Sundarar), not 24 volumes. The 24 volumes refer to the total Tirumurai canon (including later additions).",
+   "correction": "the Tevaram (the hymns of Sambandar, Appar, and Sundarar, compiled into 12 volumes)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Tevaram comprises 12 volumes (Tirumurai 1-9), not 24. 24 volumes is the full Tirumurai canon. Correction is accurate.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "the Jnaneshwari (a commentary on the Bhagavad Gita in Marathi/Kannada influence)",
+   "problem": "The Jnaneshwari (Bhavartha Deepika) is a 13th-century Marathi commentary on the Bhagavad Gita by Sant Jnaneshwar (Jnanadeva); it has no connection to Kannada literature. Including it in a list of Kannada works is a factual error.",
+   "correction": "",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Jnaneshwari is Marathi, not Kannada; inclusion in Kannada list is factual error. Correction (removal) is warranted."
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "The earliest literary work in Malayalam is the Ramacharitam (c. 12th-13th century CE), attributed to the poet Cheramaan Perumal (or possibly written by a later poet)",
+   "problem": "Ramacharitam (c. 12th-13th century) is the earliest extant Malayalam literary work, but its authorship is traditionally ascribed to Cheeraman (not Cheramaan Perumal, who is a legendary king). The attribution to Cheramaan Perumal is a common confusion.",
+   "correction": "The earliest literary work in Malayalam is the Ramacharitam (c. 12th-13th century CE), attributed to the poet Cheeraman",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Authorship traditionally ascribed to Cheeraman, not Cheramaan Perumal. Correction fixes name.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "the works of the poet Tunchathu Ramanujan Ezhuthachan (though he lived in the 16th century, he is considered the father of modern Malayalam literature)",
+   "problem": "The name is Thunchaththu Ramanujan Ezhuthachan (or Thunchath Ezhuthachan); 'Tunchathu' is a misspelling.",
+   "correction": "the works of the poet Thunchaththu Ramanujan Ezhuthachan (though he lived in the 16th century, he is considered the father of modern Malayalam literature)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Standard spelling is Thunchaththu (or Thunchath); 'Tunchathu' is a misspelling. Correction fixes orthography.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "The Ghurid dynasty rose under Ala-ud-din Husain (r. 1149-1161), known as Jahansoz (the World Burner), who sacked Ghazni and ended Ghaznavid power in the region",
+   "problem": "Ala al-Din Husayn (r. 1149-1161) sacked Ghazni in 1151, but the Ghaznavid power continued in Punjab until 1186; he did not end Ghaznavid power in the region entirely. The statement is exaggerated.",
+   "correction": "who sacked Ghazni in 1151, severely weakening Ghaznavid power in the region",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "Ala al-Din Husayn sacked Ghazni 1151 but Ghaznavid power continued until 1186. 'Ended' is exaggerated. Correction is accurate."
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Ghori was personally captured but was allowed to retreat (some accounts claim Prithviraj spared him out of chivalry; others say Ghori escaped in the confusion)",
+   "problem": "In the First Battle of Tarain (1191), Muhammad Ghori was wounded and carried away from the battlefield by a Khalji horseman; he was not personally captured. The claim of capture is a later legend.",
+   "correction": "Ghori was wounded and carried off the battlefield by his guards (later legends claim he was captured and released)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Ghori was wounded and carried off, not captured; capture is later legend. Correction reflects historical consensus.",
+   "applied": true
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Bakhtiyar Khalji sacked the great Buddhist university of Nalanda (1202)",
+   "problem": "Muhammad bin Bakhtiyar Khalji sacked Nalanda around 1197-1200 CE (commonly 1197 or 1198), not 1202. The date 1202 is incorrect.",
+   "correction": "Bakhtiyar Khalji sacked the great Buddhist university of Nalanda (c. 1197-1198)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Nalanda sacked c. 1197-1198, not 1202. Correction provides accurate date range.",
+   "applied": true
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "he standardised the coinage by introducing the silver tanka (178 grains, the basis of the modern rupee) and the copper jital",
+   "problem": "Iltutmish introduced the silver tanka (175 grains, not 178) and copper jital; the weight standard varied. 178 grains is a common approximation but 175 is more accurate. Minor error.",
+   "correction": "he standardised the coinage by introducing the silver tanka (175 grains, the basis of the modern rupee) and the copper jital",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "Silver tanka weight was 175 grains, not 178. Correction fixes numismatic detail."
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "He posted his son Muhammad (the martyr, killed fighting the Mongols in 1286) at Multan and another son Bughra Khan at Samana",
+   "problem": "Balban's son Muhammad (Khan-i-Shahid) was killed fighting the Mongols in 1285 (not 1286) near Multan; Bughra Khan was posted at Samana. The date 1286 is off by one year.",
+   "correction": "He posted his son Muhammad (the martyr, killed fighting the Mongols in 1285) at Multan and another son Bughra Khan at Samana",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Prince Muhammad killed in 1285, not 1286. Correction fixes date by one year.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "The Khaljis were Afghan Turks, not pure Turks, which broke the Turkish exclusivity of the ruling class",
+   "problem": "The Khaljis were of Turkic origin but had long settled in the Khalj region of Afghanistan and were considered 'Afghanized Turks' or Khalji Turks; they were not 'Afghan Turks' in the ethnic sense. The term 'Afghan Turks' is misleading.",
+   "correction": "The Khaljis were Turkic tribesmen long settled in the Khalj region of Afghanistan (Khalji Turks), not pure Turks, which broke the Turkish exclusivity of the ruling class",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "Khaljis were Turkic tribesmen settled in Khalj region (Afghanistan), not 'Afghan Turks'. Correction clarifies ethnicity."
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "the Ashoka Pillar (brought from Topra, Haryana, 13m tall, dating to 3rd century BCE, erected on the palace roof)",
+   "problem": "The Ashoka Pillar at Firuz Shah Kotla was brought from Topra (Haryana) but was erected on the ground in the courtyard, not on the palace roof.",
+   "correction": "the Ashoka Pillar (brought from Topra, Haryana, 13m tall, dating to 3rd century BCE, erected in the courtyard)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Firuz Shah brought the Topra pillar to Delhi and erected it in the courtyard of Firuz Shah Kotla, not on the palace roof.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Hauz Khas (built by Firuz Shah Tughlaq, 1352) — a large water tank (reservoir) originally 700m by 600m",
+   "problem": "The Hauz Khas tank was originally built by Alauddin Khalji (c. 1300); Firuz Shah Tughlaq repaired and enlarged it c. 1354. The date 1352 and attribution to Firuz Shah as builder are incorrect.",
+   "correction": "Hauz Khas (originally built by Alauddin Khalji c. 1300, repaired by Firuz Shah Tughlaq c. 1354) — a large water tank (reservoir) originally about 600m by 700m",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Hauz Khas reservoir was originally constructed by Alauddin Khalji c. 1300; Firuz Shah Tughlaq repaired and enlarged it c. 1354.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Purana Qila (begun by the Lodis, completed by Sher Shah Suri)",
+   "problem": "Purana Qila was begun by Humayun (1533) and continued by Sher Shah Suri; the Lodis did not begin it.",
+   "correction": "Purana Qila (begun by Humayun, completed by Sher Shah Suri)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Purana Qila was begun by Humayun in 1533; Sher Shah Suri continued and completed it. The Lodis had no role.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "the invention of the sitar (from Persian sehtar ) and the tabla (by splitting the mridangam )",
+   "problem": "Amir Khusrau did not invent the sitar or the tabla; both instruments developed centuries later.",
+   "correction": "the development of the sitar and tabla traditions (later attributed to him in tradition)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Amir Khusrau (d. 1325) did not invent the sitar or tabla; both instruments evolved centuries later.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "the invention of the khayal vocal style",
+   "problem": "Khayal vocal style developed in the 18th century, not by Amir Khusrau.",
+   "correction": "the development of the khayal vocal style (later tradition)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Khayal vocal style developed in the 18th century, long after Khusrau's time.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "the use of Urdu/Hindavi as a literary medium",
+   "problem": "Urdu/Hindavi as a literary medium evolved later; Khusrau wrote in Persian and early Hindavi but did not establish Urdu as a literary medium.",
+   "correction": "the use of early Hindavi as a poetic medium",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "Khusrau wrote in Persian and early Hindavi; Urdu as a formal literary medium emerged much later."
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "GDP that, according to economic historian Angus Maddison, was 24.4% of world GDP in 1700 (larger than all of Europe combined)",
+   "problem": "Maddison's estimate for India (Mughal Empire) in 1700 is ~24.4% of world GDP, but Europe's share was ~25-26%, so it was not larger than all of Europe combined.",
+   "correction": "GDP that, according to economic historian Angus Maddison, was 24.4% of world GDP in 1700 (comparable to Europe's share)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Maddison (2001) gives India 24.4% and Western Europe 25.3% of world GDP in 1700; India was not larger than all Europe combined.",
+   "applied": true
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Babur's army of 12,000 men faced Ibrahim Lodi's massive force of 100,000 soldiers and 1,000 war elephants",
+   "problem": "Contemporary sources give Babur ~12,000 and Ibrahim Lodi ~40,000-50,000 with 100-1,000 elephants; 100,000 soldiers is an exaggeration.",
+   "correction": "Babur's army of 12,000 men faced Ibrahim Lodi's force of about 40,000-50,000 soldiers and 100-1,000 war elephants",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Contemporary accounts (Baburnama) give Ibrahim Lodi's force as 40,000-50,000 with 100-1,000 elephants; 100,000 is an exaggeration.",
+   "applied": true
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "tufangchi — matchlockmen",
+   "problem": "Tufangchi refers to musketeers (matchlock infantry), not cannons; cannons are zarbzan.",
+   "correction": "tufangchi — musketeers (matchlock infantry)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Tufangchi = musketeer / matchlock infantry; cannons are zarbzan or top.",
+   "applied": true
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "the invention of the sitar (from Persian sehtar ) and the tabla (by splitting the mridangam )",
+   "problem": "Repeated error: Amir Khusrau did not invent the sitar or tabla.",
+   "correction": "the development of the sitar and tabla traditions (later attributed to him in tradition)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Duplicate of item 4; same error and correction apply.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "the invention of the khayal vocal style",
+   "problem": "Repeated error: Khayal developed much later.",
+   "correction": "the development of the khayal vocal style (later tradition)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Duplicate of item 5; same error and correction apply.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "the use of Urdu/Hindavi as a literary medium",
+   "problem": "Repeated error: Urdu as a literary medium emerged later.",
+   "correction": "the use of early Hindavi as a poetic medium",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "Duplicate of item 6; same error and correction apply."
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Sher Shah defeated him at the Battle of Chausa (1539) on the Ganges near Buxar — a surprise attack at dawn that routed the Mughal army",
+   "problem": "Battle of Chausa was fought in June 1539 near Chausa (Bihar), not near Buxar; Buxar is a different location.",
+   "correction": "Sher Shah defeated him at the Battle of Chausa (1539) on the Ganges near Chausa (Bihar) — a surprise attack at dawn that routed the Mughal army",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Battle of Chausa (June 1539) was fought near Chausa village in Bihar, not near Buxar.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Sher Mandal , built by Sher Shah at the Purana Qila, Delhi",
+   "problem": "Sher Mandal was built by Humayun (as an observatory/library) inside Purana Qila, not by Sher Shah.",
+   "correction": "Sher Mandal, built by Humayun at the Purana Qila, Delhi",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Sher Mandal (octagonal tower in Purana Qila) was built by Humayun as an observatory/library, not by Sher Shah.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "the Sikandari gaz , about 32 inches",
+   "problem": "The Sikandari gaz introduced by Sher Shah was about 33 inches (or 39 inches in some sources), not 32 inches.",
+   "correction": "the Sikandari gaz, about 33 inches",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "Sher Shah's Sikandari gaz is recorded as 33 inches (81.3 cm) in the Ain-i-Akbari and numismatic studies."
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "the silver rupiya (178 grains, 11.5g of pure silver)",
+   "problem": "Sher Shah's rupiya was 178 grains (~11.5g) but of 91.7% purity (170 grains fine), not 11.5g pure silver.",
+   "correction": "the silver rupiya (178 grains, ~11.5g, 91.7% fine)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Sher Shah's rupiya weighed 178 grains (~11.5 g) at 91.7% fineness (170 grains fine), not 11.5 g pure silver.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "He built the Purana Qila (Old Fort) in Delhi and the Sher Mandal within it",
+   "problem": "Purana Qila was begun by Humayun; Sher Shah continued it. Sher Mandal was built by Humayun.",
+   "correction": "He continued the Purana Qila (Old Fort) in Delhi",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Purana Qila was begun by Humayun; Sher Shah continued it. Sher Mandal was built by Humayun.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "completed the Purana Qila",
+   "problem": "Islam Shah completed the Purana Qila, but it was begun by Humayun and continued by Sher Shah; the statement is acceptable but could be clarified.",
+   "correction": "completed the Purana Qila (begun by Humayun, continued by Sher Shah)",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "Islam Shah completed the fort, but it was begun by Humayun and continued by Sher Shah; clarification is accurate."
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Chittor (1568, after a 6-month siege, all 30,000 defenders massacred)",
+   "problem": "The siege of Chittor lasted about 4 months (Oct 1567–Feb 1568); the number 30,000 defenders massacred is an exaggeration (contemporary sources say 8,000-30,000 including civilians).",
+   "correction": "Chittor (1568, after a 4-month siege, thousands of defenders and civilians massacred)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Siege lasted ~4 months (Oct 1567–Feb 1568); 30,000 massacred is an exaggeration — contemporary sources give 8,000-30,000 including civilians.",
+   "applied": true
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Akbar personally marched to Ahmadabad in 9 days, covering 400 km in 3 days",
+   "problem": "Akbar marched from Agra to Ahmedabad (~900 km) in 9 days; the claim of covering 400 km in 3 days is a subset but the phrasing is confusing. The 400 km in 3 days likely refers to a forced march segment.",
+   "correction": "Akbar personally marched to Ahmadabad in 9 days (covering ~900 km)",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "Akbar covered ~900 km from Agra to Ahmedabad in 9 days; the 400 km in 3 days is a confusing subset."
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "by 1605, annual revenue was 3.6 crore rupees ( 17.5 million)",
+   "problem": "The rupee-to-million conversion is arithmetically wrong: 3.6 crore = 36 million, not 17.5 million.",
+   "correction": "by 1605, annual revenue was 3.6 crore rupees (36 million)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "3.6 crore = 36 million; 17.5 million is arithmetically wrong.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Todar Mal (revenue minister)",
+   "problem": "Todar Mal was a Khatri, not a Rajput; listing him among Rajput nobles is incorrect.",
+   "correction": "Todar Mal (revenue minister, a Khatri)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Todar Mal was a Khatri; calling him a Rajput noble is incorrect.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Mian Tansen (legendary musician, founder of the Gwalior gharana of Hindustani classical music, who died in 1589 — his tomb in Gwalior is visited by musicians)",
+   "problem": "Tansen died in 1586, not 1589.",
+   "correction": "Mian Tansen (legendary musician, founder of the Gwalior gharana of Hindustani classical music, who died in 1586 — his tomb in Gwalior is visited by musicians)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Tansen died in 1586 per contemporary records; 1589 is wrong.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Birbal (Mahesh Das, the court wit and confidant, killed in 1586 during a campaign against the Yusufzais in the Khyber Pass — Akbar was devastated by his death)",
+   "problem": "Birbal was killed in the Karakar Pass (Buner/Swat region), not the Khyber Pass.",
+   "correction": "Birbal (Mahesh Das, the court wit and confidant, killed in 1586 during a campaign against the Yusufzais in the Karakar Pass — Akbar was devastated by his death)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Birbal died at Karakar Pass (Buner), not Khyber Pass.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Humayun's Tomb (completed 1572, supervised by Akbar and his mother)",
+   "problem": "Humayun's Tomb was commissioned by Bega Begum (Haji Begum), not supervised by Akbar's mother (Hamida Banu Begum).",
+   "correction": "Humayun's Tomb (completed 1572, supervised by Akbar and Haji Begum)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Humayun's Tomb commissioned by Bega Begum (Haji Begum), not Hamida Banu Begum.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "he drank 20 cups of wine daily",
+   "problem": "The figure of 20 cups daily is an exaggerated/legendary claim not supported by contemporary evidence.",
+   "correction": "he was addicted to wine and opium",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "20 cups daily is legendary; 'addicted to wine and opium' is historically accurate.",
+   "applied": true
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "the only Mughal empress to do so",
+   "problem": "Nur Jahan was not the only Mughal empress to issue coins; earlier empresses (e.g., Maham Begum) also issued coins.",
+   "correction": "one of the few Mughal empresses to do so",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Nur Jahan not the only empress to issue coins; Maham Begum did earlier.",
+   "applied": true
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "the Mewar Rajputs (Rana Amar Singh) finally submitted in 1615",
+   "problem": "The Mewar submission treaty was signed in 1615, but the personal submission of Rana Amar Singh occurred in 1616.",
+   "correction": "the Mewar Rajputs (Rana Amar Singh) finally submitted in 1616",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Rana Amar Singh's personal submission was in 1616, not 1615.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Ustad Mansur (the greatest natural history painter — his paintings of the dodo, zebra, and Siberian crane are world-famous)",
+   "problem": "Mansur painted a Siberian crane, but there is no authenticated painting of a zebra by him; the zebra attribution is likely confused with another artist or animal.",
+   "correction": "Ustad Mansur (the greatest natural history painter — his paintings of the dodo and Siberian crane are world-famous)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "No authenticated zebra painting by Mansur; dodo and Siberian crane are correct.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "the Italian jeweller Geronimo Veroneo, who may have advised on pietra dura",
+   "problem": "Geronimo Veroneo's involvement in the Taj Mahal is a later European legend with no contemporary evidence; he was not involved.",
+   "correction": "(remove the clause about Geronimo Veroneo)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Veroneo's Taj involvement is a later European legend without contemporary evidence.",
+   "applied": true
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "the Koh-i-Noor diamond (186 carats, then the largest known diamond)",
+   "problem": "The Koh-i-Noor was ~186 carats only after its 1852 recutting; in Shah Jahan's time it was ~793 carats (uncut).",
+   "correction": "the Koh-i-Noor diamond (then the largest known diamond, uncut ~793 carats)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Koh-i-Noor was ~793 carats uncut in Shah Jahan's time; 186 carats is post-1852 recut.",
+   "applied": true
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "the Somnath Temple (again, after its rebuilding following Mahmud of Ghazni's destruction)",
+   "problem": "Aurangzeb did not destroy the Somnath Temple; he ordered the demolition of a mosque built on its site (1706), not the rebuilt Hindu temple.",
+   "correction": "(remove the reference to Somnath Temple destruction)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Aurangzeb demolished a mosque on the site in 1706, not the rebuilt Hindu temple.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "the diamond mines of Golconda (which produced the Koh-i-Noor, the Hope Diamond, and the Orlov)",
+   "problem": "The Orlov diamond originated from the Kollur mine but is not historically linked to Golconda's production in the same way; the Hope Diamond's provenance is also debated. The statement oversimplifies.",
+   "correction": "the diamond mines of Golconda (which produced the Koh-i-Noor and the Hope Diamond)",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "Orlov and Hope diamond provenances are debated; oversimplification to remove them is correct."
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "executed him after 40 days of torture (eyes gouged out, tongue cut off, limbs amputated, then beheaded)",
+   "problem": "The graphic torture details (eyes gouged, tongue cut, limbs amputated) are later embellishments; contemporary accounts mention execution after captivity but not this specific mutilation sequence.",
+   "correction": "executed him after captivity",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Graphic torture details are later embellishments; contemporary accounts mention execution after captivity.",
+   "applied": true
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "He earned his living in his last years by copying the Quran and selling 29 handwritten copies.",
+   "problem": "The specific number 29 copies is a later tradition; contemporary sources mention he copied the Quran for income but do not give a precise count.",
+   "correction": "He earned his living in his last years by copying the Quran and selling handwritten copies.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "29 copies is a later tradition; contemporary sources mention copying for income without precise count.",
+   "applied": true
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "the invasion of Nadir Shah of Persia (1739), who sacked Delhi, massacred 30,000 inhabitants, and looted the Peacock Throne, the Koh-i-Noor diamond, and treasure worth 700 million rupees",
+   "problem": "The 30,000 massacre figure and 700 million rupees loot are exaggerated; contemporary estimates are lower (massacre ~20,000-30,000 over days, loot ~60-70 crore rupees).",
+   "correction": "the invasion of Nadir Shah of Persia (1739), who sacked Delhi, massacred thousands of inhabitants, and looted the Peacock Throne, the Koh-i-Noor diamond, and treasure worth tens of crores of rupees",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "30,000 massacre and 700 million rupees are exaggerated; 'thousands' and 'tens of crores' are accurate.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Ahmad Shah Abdali (Durrani) , Nadir Shah's Afghan general, invaded repeatedly (1748-1767), annexing Punjab and Kashmir and defeating the Marathas at the Third Battle of Panipat (1761)",
+   "problem": "Ahmad Shah Abdali was not Nadir Shah's general; he was a commander in Nadir Shah's army but rose to power independently after Nadir's death.",
+   "correction": "Ahmad Shah Abdali (Durrani), a former commander under Nadir Shah, invaded repeatedly (1748-1767), annexing Punjab and Kashmir and defeating the Marathas at the Third Battle of Panipat (1761)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Abdali was a commander under Nadir Shah, not his general; rose independently after Nadir's death.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "A zat of 1,000 paid 17,000 rupees/month; zat of 5,000 paid 100,000 rupees/month",
+   "problem": "These salary figures are not standard; actual pay varied by sawar rank, deductions, and period. No fixed table matches these exact numbers.",
+   "correction": "A zat of 1,000 paid approximately 8,000-10,000 rupees/month; zat of 5,000 paid approximately 30,000-40,000 rupees/month (varying by sawar and deductions)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Fixed salary figures are incorrect; pay varied by sawar rank and deductions.",
+   "applied": true
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Bengal's textile industry alone was larger than all of Europe's combined in the 17th century",
+   "problem": "This is an exaggerated claim; Bengal was a major exporter, but \"larger than all Europe combined\" lacks quantitative support and is likely hyperbolic.",
+   "correction": "Bengal's textile industry was one of the largest in the world and a major exporter to Europe in the 17th century",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "'Larger than all Europe combined' is hyperbolic; 'one of the largest' is accurate.",
+   "applied": true
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "the Padshahnama of Abdul Hamid Lahori",
+   "problem": "The Padshahnama was written by Abdul Hamid Lahori (first part) and Muhammad Waris (second part); attributing it solely to Lahori is incomplete.",
+   "correction": "the Padshahnama of Abdul Hamid Lahori and Muhammad Waris",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Padshahnama had two authors: Lahori (first part) and Waris (second part).",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "the Upanishads (translated by Dara Shikoh as the Sirr-e-Akbar — the Great Secret)",
+   "problem": "Dara Shikoh translated 50 Upanishads as the Sirr-e-Akbar, but the translation was into Persian, not the original text; the phrase implies the Upanishads themselves are the translation.",
+   "correction": "the Upanishads (translated by Dara Shikoh into Persian as the Sirr-e-Akbar — the Great Secret)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Translation was into Persian; original quote implies Upanishads are the translation.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "the Bhakti poets Surdas and Mirabai and the Sant poet Kabir all flourished",
+   "problem": "Kabir (c.1440-1518) and Mirabai (c.1498-1547) flourished before or early in Akbar's reign; Surdas (c.1478-1583) overlaps. Saying they \"all flourished\" under Mughal rule is misleading for Kabir and Mirabai.",
+   "correction": "the Bhakti poets Surdas (fl. Akbar's reign), Mirabai (early 16th century), and the Sant poet Kabir (15th-early 16th century)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Kabir and Mirabai flourished before/early Akbar; listing all under Mughal rule is misleading.",
+   "applied": true
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Mian Tansen (c. 1500-1589)",
+   "problem": "Tansen died in 1586, not 1589.",
+   "correction": "Mian Tansen (c. 1500-1586)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Tansen died in 1586, not 1589.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Shah Jahan's court musicians included Jagannath and the dhrupad singer Lal Khan",
+   "problem": "Lal Khan was a musician under Aurangzeb, not Shah Jahan.",
+   "correction": "Shah Jahan's court musicians included Jagannath and the dhrupad singer Lal Khan (under Aurangzeb)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Lal Khan was a musician under Aurangzeb, not Shah Jahan.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "the Badshahi Mosque (Lahore, 1673, capacity 60,000, second largest mosque of the Mughal era)",
+   "problem": "The Badshahi Mosque's capacity is often cited as 55,000-60,000; 60,000 is acceptable. It was the largest Mughal mosque, not second largest (Jama Masjid Delhi is larger).",
+   "correction": "the Badshahi Mosque (Lahore, 1673, capacity 55,000-60,000, the largest Mughal mosque)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Badshahi Mosque was the largest Mughal mosque; Jama Masjid Delhi is larger.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Bibi ka Maqbara (Aurangabad, a poor copy of the Taj Mahal built for his wife)",
+   "problem": "Bibi ka Maqbara was built for Aurangzeb's wife Dilras Banu Begum, but by his son Azam Shah, not Aurangzeb himself.",
+   "correction": "Bibi ka Maqbara (Aurangabad, a copy of the Taj Mahal built by his son Azam Shah for his mother Dilras Banu Begum)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Bibi ka Maqbara built by Azam Shah for his mother, not by Aurangzeb.",
+   "applied": true
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "drained the treasury of an estimated 20-30 crore rupees (the empire's annual revenue was about 15 crore rupees)",
+   "problem": "The empire's annual revenue under Aurangzeb was ~100 crore rupees (not 15 crore); 15 crore is far too low.",
+   "correction": "drained the treasury of an estimated 20-30 crore rupees (the empire's annual revenue was about 100 crore rupees)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Aurangzeb's annual revenue was ~100 crore, not 15 crore.",
+   "applied": true
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "the Battle of Plassey (1757) and the Battle of Buxar (1764) gave the British control of Bengal, the richest Mughal province",
+   "problem": "Bengal was a subah (province) of the Mughal Empire, but by 1757 it was effectively independent under the Nawab; calling it a \"Mughal province\" at that time is anachronistic.",
+   "correction": "the Battle of Plassey (1757) and the Battle of Buxar (1764) gave the British control of Bengal, the richest former Mughal province",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Bengal was effectively independent under Nawab by 1757; 'former Mughal province' is accurate.",
+   "applied": true
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Its capital, Vijayanagara (modern Hampi, Karnataka), was one of the largest and most magnificent cities of the medieval world, with a population estimated at 500,000 — the second-largest city in the w",
+   "problem": "The 500,000 population estimate is at the high end; most scholars estimate 200,000-300,000. \"Second-largest after Beijing\" is speculative and not widely accepted.",
+   "correction": "Its capital, Vijayanagara (modern Hampi, Karnataka), was one of the largest and most magnificent cities of the medieval world, with a population estimated at 200,000-300,000",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "500,000 population is high-end; 200,000-300,000 is scholarly consensus. 'Second-largest' is speculative.",
+   "applied": true
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "the brothers Harihara I and Bukka Raya I were captured by Muhammad bin Tughlaq in 1323 during his Kakatiya campaign, forcibly converted to Islam, and later sent back to the Deccan as governors",
+   "problem": "The capture/conversion story is from later traditions (16th century+); contemporary evidence (inscriptions, Ibn Battuta) does not support it. They were likely local chiefs who asserted independence.",
+   "correction": "The traditional account states that the brothers Harihara I and Bukka Raya I were captured by Muhammad bin Tughlaq in 1323 during his Kakatiya campaign, forcibly converted to Islam, and later sent bac",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Capture/conversion story is from later traditions; contemporary evidence does not confirm.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "the revolt of the Deccan amirs — led by Alauddin Bahman Shah (Hasan Gangu) in 1347 — created a power vacuum. The Sangama brothers broke away, reconverted to Hinduism under Vidyaranya's influence, and ",
+   "problem": "Chronological contradiction: the text says the 1347 revolt created the vacuum that allowed the brothers to break away and found the kingdom in 1336, but 1336 is eleven years before 1347.",
+   "correction": "the revolt of the Deccan amirs — led by Alauddin Bahman Shah (Hasan Gangu) in 1347 — created a power vacuum. The Sangama brothers had already broken away, reconverted to Hinduism under Vidyaranya's in",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Original has clear chronological impossibility (1336 before 1347); correction fixes sequence without new error.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Vira Harihara II (Buka Raya II, 1377-1404) — the greatest Sangama ruler before Deva Raya II — extended the empire to the Krishna River and the Malabar Coast. He captured the port of Goa (c. 1378) from",
+   "problem": "Harihara II did not capture Goa from the Bahmanis in 1378; Goa was under Bahmani control only after 1470, and Vijayanagara captured it under Virupaksha Raya II (c. 1472).",
+   "correction": "Vira Harihara II (Buka Raya II, 1377-1404) — the greatest Sangama ruler before Deva Raya II — extended the empire to the Krishna River and the Malabar Coast.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Harihara II could not capture Goa from Bahmanis in 1378; Bahmani control came later. Removal of false claim is accurate.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Deva Raya II (1422-1446) — the most outstanding Sangama king, titled 'Gajabetekara' (Hunter of Elephants). He fought the Gajapati wars against the Gajapati kingdom of Odisha (Prataparudra Deva), captu",
+   "problem": "Prataparudra Deva (Gajapati) ruled 1497–1540; Deva Raya II (1422–1446) fought the earlier Gajapati king Kapilendra Deva (1435–1466).",
+   "correction": "Deva Raya II (1422-1446) — the most outstanding Sangama king, titled 'Gajabetekara' (Hunter of Elephants). He fought the Gajapati wars against the Gajapati kingdom of Odisha (Kapilendra Deva), capturi",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Prataparudra Deva ruled 1497-1540, not during Deva Raya II (1422-1446); Kapilendra Deva is correct opponent.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "The Italian traveller Nicolo de Conti (c. 1420) noted the city's circumference of 60 miles.",
+   "problem": "Niccolò de' Conti visited Vijayanagara around 1420–1421, during the reign of Deva Raya I, not Deva Raya II (1422–1446).",
+   "correction": "The Italian traveller Nicolo de Conti (c. 1420) noted the city's circumference of 60 miles during the reign of Deva Raya I.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Conti visited c.1420-21 under Deva Raya I (1406-1422), not Deva Raya II; correction places visit correctly.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "The Saluva dynasty was founded by Saluva Narasimha Deva Raya (1485-1491), a general who usurped the throne to prevent fragmentation. The Saluvas ruled for only 20 years.",
+   "problem": "Saluva Narasimha Deva Raya ruled 1485–1491 (6 years); the Saluva dynasty lasted until 1505 (about 20 years), but the phrasing attributes the 20-year rule to the founder personally.",
+   "correction": "The Saluva dynasty was founded by Saluva Narasimha Deva Raya (1485-1491), a general who usurped the throne to prevent fragmentation. The Saluvas ruled for only about 20 years.",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "Original implies founder ruled 20 years; he ruled 6. Correction attributes 20 years to dynasty, not individual."
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "At Hampi, he constructed the Vithala Temple (stone chariot, 56-pillared musical mandapa, monolithic gopuram), the Hazarama Temple (1000 sculpted Ramayana panels), the Lotus Mahal (Indo-Islamic pavilio",
+   "problem": "The Hazarama Temple (Hazara Rama Temple) was built by Deva Raya I (early 15th century), not Krishnadeva Raya; Krishnadeva Raya added to it but did not construct it. The Lotus Mahal and Elephant Stables are generally dated to the 15th century (pre-Krishnadeva Raya).",
+   "correction": "At Hampi, he constructed the Vithala Temple (stone chariot, 56-pillared musical mandapa, monolithic gopuram), the Krishna Temple (commemorating his Gajapati victory), and the 9-storey eastern gopuram ",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Hazara Rama Temple built by Deva Raya I; Lotus Mahal & Elephant Stables pre-date Krishnadevaraya. Correction removes misattributions.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "The Portuguese chronicler Fernao Nuniz wrote: \"They razed the city to the ground... nothing remained but the ruins of its greatness.\"",
+   "problem": "Fernão Nunes (Nuniz) wrote his chronicle around 1535–1537, before the 1565 battle; he could not have described the sack. The quote is likely from later Portuguese accounts (e.g., Couto).",
+   "correction": "The Portuguese chronicler Diogo do Couto wrote: \"They razed the city to the ground... nothing remained but the ruins of its greatness.\"",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Fernão Nunes wrote before 1565; Diogo do Couto is correct later source for sack description.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "The Nayaka successor states — Madurai, Tanjore, Gingee, Keladi, and Mysore — continued Vijayanagara's administrative traditions, built magnificent temple complexes (Meenakshi Temple at Madurai, Brihad",
+   "problem": "The Brihadisvara Temple at Thanjavur (Tanjore) was built by Rajaraja Chola I (1010 CE), not by the Nayakas; the Nayakas added to it but did not build it.",
+   "correction": "The Nayaka successor states — Madurai, Tanjore, Gingee, Keladi, and Mysore — continued Vijayanagara's administrative traditions, built magnificent temple complexes (Meenakshi Temple at Madurai, expand",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Brihadisvara Temple built by Rajaraja Chola I (1010); Nayakas expanded it. Correction reflects this accurately.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "The sist (king's share) was generally 1/6th of gross produce.",
+   "problem": "The land tax rates listed for bhatta (1/3 to 1/2), punja (1/4), and bagayat (1/5) are the state's share of produce; a separate 'sist' of 1/6th is contradictory and not the standard term — the king's share was the rates just given.",
+   "correction": "The state's share (sist) varied: 1/3 to 1/2 for bhatta, 1/4 for punja, and 1/5 for bagayat.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Original quote gives a single fixed rate (1/6) while the correction accurately reflects the variable rates by land type (bhatta, punja, bagayat) found in Vijayanagara inscriptions.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "major ports — Bhatkal , Honavar , Mangalore , Goa , Kannur , Calicut , Nagapatam",
+   "problem": "Kannur (Cannanore) and Calicut (Kozhikode) were not under Vijayanagara control; they were Zamorin and Kolathiri territory. Goa was lost to the Portuguese in 1510.",
+   "correction": "major ports — Bhatkal, Honavar, Mangalore, (Goa until 1510), Nagapatam",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Kannur and Calicut were outside Vijayanagara control; Goa was lost in 1510. The correction lists only ports firmly under Vijayanagara rule.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "The Portuguese arrival in 1498 transformed external trade.",
+   "problem": "Vasco da Gama arrived at Calicut in 1498, which was outside Vijayanagara territory; direct Portuguese-Vijayanagara relations began after 1510 (Goa capture).",
+   "correction": "The Portuguese arrival in India (1498) and capture of Goa (1510) transformed external trade.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Vasco da Gama landed at Calicut (Zamorin territory) in 1498; direct Portuguese-Vijayanagara interaction began after Goa's capture in 1510. Correction clarifies the timeline.",
+   "applied": true
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "empire imported horses from Hormuz (Persia) through Goa and Dabhol — 10,000-15,000 horses annually",
+   "problem": "The 10,000–15,000 figure is an exaggerated later estimate; contemporary sources (e.g., Barbosa, Paes) suggest a few thousand per year.",
+   "correction": "empire imported horses from Hormuz (Persia) through Goa and Dabhol — several thousand horses annually",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "Contemporary accounts (Barbosa, Paes, Nuniz) mention a few thousand horses annually; 10,000-15,000 is a later exaggeration. Correction uses 'several thousand'."
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "calico (from Calicut)",
+   "problem": "Calicut gave its name to calico, but by the Vijayanagara period the major calico production was on the Coromandel Coast and in Gujarat, not Calicut itself.",
+   "correction": "calico (named after Calicut, produced on Coromandel Coast)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Calico is named after Calicut, but by the Vijayanagara period major production had shifted to the Coromandel Coast and Gujarat. Correction notes the name origin and actual production centres.",
+   "applied": true
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "The diamond mines of Kollur supplied the world's finest diamonds.",
+   "problem": "Kollur mines are in the Golconda Sultanate (Qutb Shahi) territory, not Vijayanagara; Vijayanagara's diamond sources were in the Raichur Doab and Wajrakarur.",
+   "correction": "The diamond mines of the Raichur Doab and Wajrakarur supplied diamonds.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Kollur mines were in Golconda Sultanate territory; Vijayanagara's diamond sources were Raichur Doab and Wajrakarur. Correction correctly identifies the latter.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Hanamakonda bronze casting",
+   "problem": "Hanamakonda (Warangal region) was under the Bahmani/Golconda sphere, not a Vijayanagara production centre.",
+   "correction": "(remove Hanamakonda bronze casting)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Hanamakonda (Warangal) was under Bahmani/Golconda control, not a Vijayanagara production centre. Removal is appropriate.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "royal women like Reyana (Telugu poetess) and Kempamahadevi (temple patron) wielded influence",
+   "problem": "Reyana is not a known historical figure; likely confusion with Molla (Telugu poetess) or other royal women. Kempamahadevi is not attested as a Vijayanagara queen/patron.",
+   "correction": "royal women like Molla (Telugu poetess) and queens such as Tirumaladevi wielded influence",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Reyana is not a known historical figure; likely confusion with Molla (Telugu poetess). Kempamahadevi is unattested as a Vijayanagara queen. Correction substitutes documented figures.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Vidyaranya's Shankara Vijaya",
+   "problem": "Vidyaranya wrote the Shankara Digvijaya (or Vidyaranya's Shankara Digvijaya), not 'Shankara Vijaya'.",
+   "correction": "Vidyaranya's Shankara Digvijaya",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "The correct title is Shankara Digvijaya (or Vidyaranya's Shankara Digvijaya), not 'Shankara Vijaya'. Correction fixes the title.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Sayana's Veda commentaries",
+   "problem": "Sāyaṇa's Vedic commentaries (Vedartha Prakasha) were composed in the 14th century under early Sangama rulers, before the main Vijayanagara imperial period; they are pre-imperial or early.",
+   "correction": "Sayana's Vedic commentaries (early period)",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "Sāyaṇa's Vedic commentaries were composed in the 14th century under early Sangama rulers, before the main imperial period. 'Early period' accurately qualifies the timeframe."
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Kumaravyasa's Kannada Bharata",
+   "problem": "Kumaravyasa (Naranappa) wrote the Karnata Bharata Kathamanjari (Gadugina Bharata) in the 15th century under the Vijayanagara feudatory at Gadag; it is a Kannada Mahabharata, but the title 'Kannada Bharata' is generic.",
+   "correction": "Kumaravyasa's Karnata Bharata Kathamanjari",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "The specific title is Karnata Bharata Kathamanjari (Gadugina Bharata); 'Kannada Bharata' is generic. Correction gives the proper title."
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "when struck, they produce musical notes (hollow resonators carved into the granite produce the sounds of different ragas)",
+   "problem": "The musical pillars of the Vittala Temple are solid granite columns with varying dimensions that produce different tones when tapped; they do not have hollow resonators carved inside.",
+   "correction": "when struck, they produce musical notes (solid granite pillars of varying dimensions produce different tones)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "The musical pillars are solid granite columns of varying dimensions; they do not have hollow resonators carved inside. Correction accurately describes the mechanism.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "The Stone Chariot — a monolithic shrine carved to resemble a chariot with rotating stone wheels",
+   "problem": "The Stone Chariot's wheels are carved in place and do not rotate; they are fixed stone wheels.",
+   "correction": "The Stone Chariot — a monolithic shrine carved to resemble a chariot with carved stone wheels",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "The Stone Chariot's wheels are carved in place and fixed; they do not rotate. Correction removes the false claim of rotating wheels.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "over 1000 sculpted panels depicting the entire Ramayana (from Rama's birth to his coronation) and scenes from the Mahabharata",
+   "problem": "The Hazara Rama Temple has extensive Ramayana panels on its outer walls; Mahabharata scenes are minimal or on inner panels, not equal coverage.",
+   "correction": "over 1000 sculpted panels depicting the entire Ramayana (from Rama's birth to his coronation)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Hazara Rama Temple's outer walls depict the Ramayana extensively; Mahabharata scenes are minimal/inner. Correction limits to Ramayana panels.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Its 9-storey eastern gopuram (50m high, built by Krishnadeva Raya) is the tallest structure at Hampi.",
+   "problem": "The 9-storey eastern gopuram of the Virupaksha Temple was largely built by the Hoysalas and earlier rulers; Krishnadeva Raya added the 5-storey inner gopuram and the ranga mandapa. The tallest gopuram at Hampi is the 10-storey gopuram of the Vittala Temple (unfinished) or the Virupaksha's outer gopu",
+   "correction": "Its 9-storey eastern gopuram (50m high, largely pre-Vijayanagara; Krishnadeva Raya added the inner gopuram and ranga mandapa)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "The 9-storey eastern gopuram is largely pre-Vijayanagara (Hoysala/Chalukya); Krishnadeva Raya added the inner gopuram and ranga mandapa. Correction attributes correctly.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "the oldest continuously functioning temple in India (over 1300 years)",
+   "problem": "The Virupaksha Temple at Hampi dates from the 7th century (Hoysala/Chalukya origins) but continuous worship is documented from the 14th century; other temples (e.g., Mundeshwari, Bihar) claim older continuous worship.",
+   "correction": "one of the oldest continuously functioning temples in South India (worship documented from 14th century)",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "Continuous worship at Virupaksha is documented from the 14th century; other temples (e.g., Mundeshwari) claim older continuous worship. Correction is more precise."
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "The Kings' Balance (Tulabhara) — where kings were weighed against gold, jewels, or grain for distribution to the poor.",
+   "problem": "The Tulabhara ceremony was performed by the king on special occasions (e.g., coronation, birthdays), not a regular feature; the structure at Hampi is a stone balance, but the description implies routine use.",
+   "correction": "The Kings' Balance (Tulabhara) — where kings were weighed against gold, jewels, or grain on ceremonial occasions for distribution to the poor.",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "Tulabhara was performed on ceremonial occasions (coronation, birthdays), not routinely. Correction adds 'on ceremonial occasions'."
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "The hanging bridge across the Tungabhadra gorge connected the city to the southern bank using sophisticated cantilevered construction.",
+   "problem": "No historical or archaeological evidence exists for a hanging/cantilever bridge at Hampi; the river was crossed by coracles and a stone bridge (now ruined) near the Vittala Temple.",
+   "correction": "A stone bridge (now ruined) near the Vittala Temple connected the city to the southern bank.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "No evidence for a hanging/cantilever bridge; crossing was by coracles and a stone bridge near Vittala Temple (now ruined). Correction reflects archaeological evidence.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "The underwater dam (submerged weir) raised the water level to feed the aqueduct system.",
+   "problem": "There is no evidence of an underwater dam/submerged weir at Hampi; water was diverted by an anicut (check dam) upstream and fed into canals.",
+   "correction": "An anicut (check dam) upstream raised the water level to feed the aqueduct system.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "No underwater dam/submerged weir exists; water was diverted by an anicut (check dam) upstream. Correction uses the correct hydraulic term.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "According to legend, Hasan Gangu was a servant of a Brahmin astrologer named Gangu, hence the title 'Bahman Shah' (Brahmin-king).",
+   "problem": "The legend states Hasan Gangu was a servant of a Brahmin named Gangu (or Gangadhara), and he adopted the name 'Bahman Shah' in his master's honour; 'Bahman' does not mean 'Brahmin-king' — it is a Persianized form of the master's name.",
+   "correction": "According to legend, Hasan Gangu was a servant of a Brahmin named Gangu, and adopted the title 'Bahman Shah' in his honour.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "'Bahman Shah' is a Persianized form of the master's name Gangu, not 'Brahmin-king'. Correction removes the false etymology.",
+   "applied": true
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "four capitals : Gulbarga (1347-1424), Bidar (1424-1527), Daulatabad (secondary capital), and Firozabad (a new city built by Ahmad Shah Wali, now in ruins)",
+   "problem": "Daulatabad was never a Bahmani capital; it was the Tughlaq capital and later a Mughal outpost. The Bahmani capitals were Gulbarga, Bidar, and briefly Firozabad (built by Firuz Shah Bahmani, not Ahmad Shah Wali).",
+   "correction": "three capitals: Gulbarga (1347-1424), Bidar (1424-1527), and Firozabad (built by Firuz Shah Bahmani, now in ruins)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Daulatabad was never a Bahmani capital; Firozabad was built by Firuz Shah Bahmani, not Ahmad Shah Wali. Correction lists three capitals with correct builder.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "campaigns expanded the sultanate to its greatest extent — conquering Belgaum (1473), the Konkan coast (ports of Dabhol and Goa from Vijayanagara)",
+   "problem": "Goa was captured by the Portuguese in 1510; the Bahmanis never held Goa. Dabhol was contested but not permanently held. Belgaum was captured in 1473.",
+   "correction": "campaigns expanded the sultanate to its greatest extent — conquering Belgaum (1473), the Konkan coast (port of Dabhol)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Goa was captured by the Portuguese in 1510; Bahmanis never held Goa. Dabhol was contested. Correction removes Goa.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "He also campaigned against the Chera and Pandya kingdoms, the Gajapatis of Odisha, and Khandesh.",
+   "problem": "The Chera and Pandya kingdoms had ceased to exist as major powers by the 15th century; Mahmud Gawan campaigned in the Tamil country (Madurai Sultanate remnants) and against Gajapatis and Khandesh.",
+   "correction": "He also campaigned in the Tamil country, against the Gajapatis of Odisha, and Khandesh.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Chera and Pandya kingdoms had ceased as major powers by the 15th century; Gawan campaigned in the Tamil country (Madurai Sultanate remnants). Correction uses 'Tamil country'.",
+   "applied": true
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Mahmud Gawan (originally Khwaja Imaduddin Mahmud, a Persian merchant from Gilan, Iran )",
+   "problem": "Mahmud Gawan's full name was Khwaja Mahmud Gawan; 'Imaduddin' is not part of his name. He was from Gilan, Iran.",
+   "correction": "Mahmud Gawan (Khwaja Mahmud Gawan, a Persian merchant from Gilan, Iran)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "His name was Khwaja Mahmud Gawan; 'Imaduddin' is not part of it. Correction gives the correct name.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "divided the sultanate into four provinces (Gulbarga, Bidar, Daulatabad, Berar)",
+   "problem": "Mahmud Gawan's administrative reform divided the kingdom into eight tarafs (provinces), not four; the four listed are only a subset.",
+   "correction": "divided the sultanate into eight provinces (tarafs) including Gulbarga, Bidar, Daulatabad, Berar, Junnar, etc.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Gawan's reform created eight tarafs (provinces), not four. Correction states eight and lists examples.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "a library of 3,000 manuscripts",
+   "problem": "The library of Mahmud Gawan's madrasa is said to have contained 3,000 volumes in some later accounts, but contemporary sources do not give a precise number; 3,000 is a plausible but unverified figure.",
+   "correction": "a library of several thousand manuscripts",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "The 3,000 figure is from later accounts; contemporary sources give no precise number. 'Several thousand' is appropriately cautious."
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "The aged Sultan Muhammad Shah III, in a fit of drunkenness, signed the execution order.",
+   "problem": "Sultan Muhammad Shah III was not particularly aged (born c. 1463, died 1482, aged ~19); he was a young man manipulated by the Deccani faction. The 'drunkenness' detail is a later embellishment.",
+   "correction": "Sultan Muhammad Shah III, manipulated by the Deccani faction, signed the execution order.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Muhammad Shah III was ~19 (born c.1463, died 1482), not aged; he was manipulated by the Deccani faction. 'Drunkenness' is a later embellishment. Correction removes both errors.",
+   "applied": true
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "The sultan, realising his mistake, died within a year of remorse.",
+   "problem": "Muhammad Shah III died in 1482, about a year after Gawan's execution (April 1481), but the cause was illness, not remorse; the 'remorse' narrative is a literary trope.",
+   "correction": "The sultan died in 1482, about a year later.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "He died in 1482 (~1 year after Gawan's execution in April 1481) from illness; 'remorse' is a literary trope. Correction states the date neutrally.",
+   "applied": true
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "The provincial governors — the Deccani nobles who ruled Bijapur, Golconda, Ahmadnagar, Bidar, and Berar — declared independence between 1490 and 1527.",
+   "problem": "The five successor sultanates were founded by: Yusuf Adil Shah (Bijapur, 1490), Quli Qutb Shah (Golconda, 1518), Malik Ahmad Nizam Shah (Ahmadnagar, 1490), Amir Barid (Bidar, 1504), and Fathullah Imad-ul-Mulk (Berar, 1490). Not all were Deccani nobles; Quli Qutb Shah was a Pardesi (Turkish).",
+   "correction": "The provincial governors — Yusuf Adil Shah (Bijapur), Quli Qutb Shah (Golconda), Malik Ahmad Nizam Shah (Ahmadnagar), Amir Barid (Bidar), and Fathullah Imad-ul-Mulk (Berar) — declared independence bet",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Lists the five founders with correct names and sultanates; notes Quli Qutb Shah was Pardesi (Turkish), not Deccani. Correction is precise.",
+   "applied": true
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "the earliest Deccani Urdu work, Kadam Rao Padam Rao , was written in 1435 under Bahmani patronage",
+   "problem": "Kadam Rao Padam Rao (by Fakhruddin Nizami) is dated to the early 15th century (c. 1420-1430), not precisely 1435; it was composed under Bahmani patronage.",
+   "correction": "the earliest Deccani Urdu work, Kadam Rao Padam Rao, was written in the early 15th century under Bahmani patronage",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "Kadam Rao Padam Rao is dated early 15th century (c.1420-1430), not precisely 1435. Correction uses 'early 15th century'."
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "Isami wrote the Futuh-us-Salatin , a history of the Delhi Sultanate and the early Bahmani period, in 1350.",
+   "problem": "Isami's Futuh-us-Salatin was completed in 1350, but it covers the Delhi Sultanate up to Muhammad bin Tughlaq; the Bahmani period is only briefly mentioned at the end.",
+   "correction": "Isami wrote the Futuh-us-Salatin, a history of the Delhi Sultanate (completed 1350), with a brief account of the early Bahmani period.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Futuh-us-Salatin (completed 1350) covers Delhi Sultanate up to Muhammad bin Tughlaq; Bahmani period is only briefly mentioned at the end. Correction accurately describes the scope.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-indian-history.html",
+   "quote": "the exam coalition under Prime Minister Atal Bihari Vajpayee (1999-2004)",
+   "problem": "'the exam' is a typo/placeholder; should be 'National Democratic Alliance (NDA)'",
+   "correction": "National Democratic Alliance (NDA) coalition under Prime Minister Atal Bihari Vajpayee (1999-2004)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Original phrase 'the exam coalition' is incorrect; correct term is National Democratic Alliance (NDA).",
    "applied": false
   }
  ]
