@@ -898,6 +898,21 @@ function digNumbers(text) {
   return (String(text).match(/\b\d[\d,.]*\b/g) || []).map((n) => n.replace(/[.,]$/, ''));
 }
 
+/*
+ * True when a line talks to the viewer or hedges. "US" is the country in these
+ * films, not the pronoun, and an upper-case match is skipped -- otherwise every
+ * sentence about US policy was rejected as "addresses the viewer".
+ */
+function addressesViewer(text) {
+  const re = /\b(we|our|us|you|your|imagine|perhaps|probably)\b/gi;
+  let m;
+  while ((m = re.exec(String(text)))) {
+    if (m[0] === 'US') continue;
+    return m[0];
+  }
+  return null;
+}
+
 function auditLines(lines, rows, scene, usedTexts) {
   const byId = new Map(rows.map((row) => [row.id, row]));
   const problems = [];
@@ -924,7 +939,7 @@ function auditLines(lines, rows, scene, usedTexts) {
       problems.push(`"${text}" is ${count} words (4..22)`);
       continue;
     }
-    if (/\b(we|our|us|you|your|imagine|perhaps|probably)\b/i.test(text)) {
+    if (addressesViewer(text)) {
       problems.push(`"${text}" addresses the viewer or hedges`);
       continue;
     }
