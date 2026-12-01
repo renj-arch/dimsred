@@ -48,7 +48,14 @@ jobs:
     env:
       FILM: ${{ inputs.film }}
       NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
-      NVIDIA_MODEL: nvidia/nemotron-3.5-super-vl-120b-a12b
+      # A text model, not the vision-language one: nemotron-3.5-super-vl spent
+      # its whole token budget on reasoning and returned an empty `content`, so
+      # the author saw "0 chars" for every scene. The 550B text default answers
+      # the JSON storyboard directly.
+      NVIDIA_MODEL: nvidia/nemotron-3-ultra-550b-a55b
+      # Fallbacks when the NVIDIA free tier is rate-limited.
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
 
     steps:
       - name: Checkout (skip the giant question bank)
