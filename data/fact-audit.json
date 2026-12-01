@@ -1,41 +1,80 @@
 {
- "generatedAt": "2026-12-01T23:23:49.466Z",
+ "generatedAt": "2026-12-01T23:26:16.799Z",
  "lessonsAudited": 18,
- "flagged": 3,
- "applied": 0,
- "modelCalls": 10,
- "modelFailures": 54,
+ "flagged": 7,
+ "applied": 2,
+ "modelCalls": 11,
+ "modelFailures": 47,
  "deadlineHit": false,
  "problems": [
   {
-   "file": "agniveer/course/maths/lesson-mensuration.html",
-   "quote": "By angles, a triangle may be acute (all angles 90°).",
-   "problem": "Incorrect definition of acute triangle; acute triangle has all angles less than 90°, not equal to 90°.",
-   "correction": "By angles, a triangle may be acute (all angles < 90°).",
+   "file": "cds/course/maths/lesson-trigonometry.html",
+   "quote": "sinC-sinD=2cos(C+D)/2 sin(C-D)/2",
+   "problem": "Missing parentheses around the half-angle arguments; the formula is ambiguous and could be read as (cos(C+D))/2 * sin(C-D)/2 instead of cos((C+D)/2) sin((C-D)/2).",
+   "correction": "sinC-sinD=2cos((C+D)/2) sin((C-D)/2)",
    "confidence": "high",
    "verified": true,
-   "verifierReason": "Original definition is wrong; correction accurately states acute triangle has all angles < 90°.",
+   "verifierReason": "Original lacks parentheses making half-angle arguments ambiguous; correction adds necessary grouping.",
+   "applied": true
+  },
+  {
+   "file": "cds/course/maths/lesson-trigonometry.html",
+   "quote": "sinC+sinD=2sin(C+D)/2 cos(C-D)/2",
+   "problem": "Missing parentheses around the half-angle arguments; the formula is ambiguous and could be read as (sin(C+D))/2 * cos(C-D)/2 instead of sin((C+D)/2) cos((C-D)/2).",
+   "correction": "sinC+sinD=2sin((C+D)/2) cos((C-D)/2)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Original lacks parentheses making half-angle arguments ambiguous; correction adds necessary grouping.",
+   "applied": true
+  },
+  {
+   "file": "apfc/course/reasoning/lesson-mental-ability.html",
+   "quote": "at solar noon it is due South for locations north of the Tropic of Cancer . Consequently, 23.5° N). In much of India the noon shadow points south or is absent, so the rule is not a geographic constant",
+   "problem": "The text contains garbled characters and a malformed sentence: \"Consequently, 23.5° N). In much of India the noon shadow points south or is absent, so the rule is not a geographic constant for the region.\">a vertical pole casts a shadow pointing West...\" This appears to be a copy-paste error that ma",
+   "correction": "At solar noon the sun is due south for locations north of the Tropic of Cancer (23.5° N). In much of India the noon shadow points north or is absent. A vertical pole casts a shadow pointing west in th",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Original has garbled text and wrong shadow direction for India; correction fixes both.",
    "applied": false
   },
   {
-   "file": "agniveer/course/maths/lesson-simple-interest.html",
-   "quote": "(1 + 0.12/12) 1 2 - 1 ≈ 0.1268",
-   "problem": "The exponent '1 2' is a formatting error; it should be '^12' (or superscript 12) to represent the 12 monthly compounding periods.",
-   "correction": "(1 + 0.12/12)^12 - 1 ≈ 0.1268",
+   "file": "cds/course/english/lesson-grammar.html",
+   "quote": "* every book that you read is acceptable, but * every book which you read is often flagged",
+   "problem": "Both examples are marked with an asterisk, yet the text says the first is acceptable; the asterisk on the first example is wrong.",
+   "correction": "every book that you read is acceptable, but *every book which you read is often flagged",
    "confidence": "high",
    "verified": true,
-   "verifierReason": "Original missing exponent operator; correction adds ^12 correctly.",
+   "verifierReason": "First example is acceptable and should not be asterisked; correction removes erroneous asterisk.",
    "applied": false
   },
   {
-   "file": "agniveer/course/maths/lesson-simple-interest.html",
-   "quote": "(1.0075) 3 6 ≈ 1.309",
-   "problem": "The exponent '3 6' is a formatting error; it should be '^36' (or superscript 36) to represent the 36 monthly periods.",
-   "correction": "(1.0075)^36 ≈ 1.309",
+   "file": "cds/course/english/lesson-grammar.html",
+   "quote": "Mary₁ wants [PRO to wash herself₁] is licit because the anaphor herself finds its antecedent Mary in the matrix clause, which counts as the local domain for the infinitival TP",
+   "problem": "The local domain for an anaphor in a non‑finite clause is the embedded clause itself, not the matrix clause; the sentence is actually a Principle A violation.",
+   "correction": "*Mary₁ wants [PRO to wash herself₁] is illicit because the anaphor herself lacks a local antecedent inside the infinitival clause",
    "confidence": "high",
    "verified": true,
-   "verifierReason": "Original missing exponent operator; correction adds ^36 correctly.",
+   "verifierReason": "Anaphor in non-finite clause must be bound locally; PRO cannot bind 'herself', making sentence a Principle A violation.",
    "applied": false
+  },
+  {
+   "file": "cds/course/english/lesson-grammar.html",
+   "quote": "Every student₁ thinks he₁ is clever (where he is a bound variable pronoun) but cannot bind a reflexive across a clause boundary: *Every student₁ believes that himself₁ is clever",
+   "problem": "The first example uses a pronoun, not a reflexive, so it does not show reflexive binding; the contrast is mis‑represented.",
+   "correction": "Every student₁ thinks he₁ is clever (bound variable pronoun), but a reflexive cannot be bound across a clause boundary: *Every student₁ believes that himself₁ is clever",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Original misleadingly contrasts pronoun binding with reflexive binding; correction clarifies the pronoun is a bound variable, not a reflexive.",
+   "applied": false
+  },
+  {
+   "file": "cds/course/english/lesson-grammar.html",
+   "quote": "John₁ said that Mary₂ likes himself₁ in certain narrative styles",
+   "problem": "The example places the reflexive in a finite complement clause, which is not a logophoric context; standard logophoric uses require non‑finite or picture‑noun environments.",
+   "correction": "John₁ imagined Mary₂ liking himself₁ (logophoric use in a non‑finite complement)",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "Logophoric reflexives require non-finite or picture-noun contexts; finite complement clause is not a standard logophoric environment."
   }
  ]
 }
