@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30T06:50:48.909Z",
+  "updatedAt": "2026-12-01T01:26:04.894Z",
   "note": "Original methods from the Vlymbooq Research Team. Every published method is checked against an independent solve. \"Original\" means original to this lab; no world-first claim is made.",
   "solutions": [
     {
@@ -35462,6 +35462,276 @@
       "note": "The Scientist and Verifier disagreed; this method is kept for review, not published as verified.",
       "model": "qwen3.5:9b",
       "generatedAt": "2026-11-29T06:12:45.284Z"
+    },
+    {
+      "id": "971b236eadebed30",
+      "exam": "agniveer",
+      "paperSlug": "practice-set-29",
+      "paperTitle": "Agniveer Practice Set 29",
+      "paperPath": "agniveer/papers/practice-set-29.html",
+      "paperFile": "practice-set-29.json",
+      "questionNumber": 2,
+      "section": "Mathematics",
+      "question": "A shopkeeper sells rice at 10% profit on cost price but uses a faulty weight of 900 grams instead of 1 kilogram. What is his actual profit percentage?",
+      "options": [
+        {
+          "label": "A",
+          "text": "20%",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "22.22%",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "25%",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "18.18%",
+          "correct": false
+        }
+      ],
+      "key": "B",
+      "answer": "B",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Let cost price per kg = C.",
+        "Marked selling price per kg = 1.1C (10% profit).",
+        "Actual weight given = 900g = 0.9 kg.",
+        "Cost price for 0.9 kg = 0.9C.",
+        "Selling price for 0.9 kg = 1.1C.",
+        "Profit = 1.1C - 0.9C = 0.2C; Profit% = (0.2C/0.9C)*100 = 22.22%."
+      ],
+      "verifierCheck": "Let the true cost price of 1 kg of rice be C. The shopkeeper charges customers the price of 1 kg with a 10% profit, i.e., SP = 1.10 C, but actually gives only 0.9 kg. His cost for the 0.9 kg supplied is 0.9 C. Hence profit = SP − cost = 1.10 C − 0.9 C = 0.20 C. The profit percentage based on his actual cost is (0.20 C)/(0.9 C)×100 = 22.22…%, matching option B.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Cheat Sheet Mnemonic",
+          "idea": "Remember: 10% profit + 10% weight cheat ≈ 22.22%",
+          "kind": "mnemonic",
+          "seconds": 4,
+          "steps": [
+            "Profit% = 10%",
+            "Weight short = 10% (900g vs 1kg)",
+            "Combined % = (1.1/0.9 - 1)×100 = 22.22%"
+          ]
+        },
+        {
+          "name": "Ratio Shortcut",
+          "idea": "Use (1+profit%)/(weight fraction) - 1",
+          "kind": "shortcut",
+          "seconds": 5,
+          "steps": [
+            "Marked profit = 10% → factor 1.10",
+            "Weight fraction = 900/1000 = 0.90",
+            "Effective factor = 1.10 / 0.90 = 1.2222",
+            "Profit% = (1.2222 - 1) × 100 = 22.22%"
+          ]
+        },
+        {
+          "name": "Weight-Adjusted Calculation",
+          "idea": "Directly compute cost of actual weight sold",
+          "kind": "shortcut",
+          "seconds": 8,
+          "steps": [
+            "Assume CP of 1 kg = ₹100",
+            "SP for 1 kg = ₹110 (10% profit)",
+            "Actual weight given = 900 g → CP = ₹90",
+            "Profit = ₹110 - ₹90 = ₹20",
+            "Profit% = (20/90)×100 = 22.22%"
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-01T01:24:19.816Z"
+    },
+    {
+      "id": "15b3d0d1b98a4b40",
+      "exam": "agniveer",
+      "paperSlug": "practice-set-29",
+      "paperTitle": "Agniveer Practice Set 29",
+      "paperPath": "agniveer/papers/practice-set-29.html",
+      "paperFile": "practice-set-29.json",
+      "questionNumber": 3,
+      "section": "Reasoning",
+      "question": "What will come in place of the question mark (?) in the following number series? 2, 6, 12, 20, 30, ?",
+      "options": [
+        {
+          "label": "A",
+          "text": "40",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "42",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "44",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "46",
+          "correct": false
+        }
+      ],
+      "key": "B",
+      "answer": "B",
+      "verified": false,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Compute differences between consecutive terms: 6-2=4, 12-6=6, 20-12=8, 30-20=10",
+        "Observe that differences increase by 2 each time: 4, 6, 8, 10",
+        "Predict next difference: 10+2=12",
+        "Add next difference to last term: 30+12=42",
+        "Verify with formula n(n+1): for n=6, 6*7=42"
+      ],
+      "verifierCheck": "",
+      "roles": {
+        "solver": "Logician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Difference increments",
+          "idea": "Spot constant increase in gaps",
+          "kind": "shortcut",
+          "seconds": 3,
+          "steps": [
+            "Find differences: 4,6,8,10",
+            "Next difference = 12",
+            "Add to last term: 30+12=42"
+          ]
+        },
+        {
+          "name": "Add consecutive evens",
+          "idea": "Each step adds next even number",
+          "kind": "invariant",
+          "seconds": 3,
+          "steps": [
+            "Start with 2",
+            "Add 4,6,8,10,12 sequentially",
+            "Result after 5 additions = 42"
+          ]
+        },
+        {
+          "name": "n(n+1) formula",
+          "idea": "Terms follow n×(n+1) pattern",
+          "kind": "mnemonic",
+          "seconds": 4,
+          "steps": [
+            "Recognize term = n×(n+1)",
+            "For n=6 compute 6×7=42"
+          ]
+        }
+      ],
+      "status": "review",
+      "note": "The Scientist and Verifier disagreed; this method is kept for review, not published as verified.",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-01T01:25:20.127Z"
+    },
+    {
+      "id": "7e849b956751cc1e",
+      "exam": "jee",
+      "paperSlug": "practice-set-23",
+      "paperTitle": "JEE Main Practice Set 23",
+      "paperPath": "jee/papers/practice-set-23.html",
+      "paperFile": "practice-set-23.json",
+      "questionNumber": 4,
+      "section": "Mathematics",
+      "question": "The value of (1+i)^8 + (1-i)^8 is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "0",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "16",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "32",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "64",
+          "correct": false
+        }
+      ],
+      "key": "C",
+      "answer": "C",
+      "verified": false,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Compute (1+i)^2 = 2i",
+        "Compute (1+i)^4 = (2i)^2 = -4",
+        "Compute (1+i)^8 = (-4)^2 = 16",
+        "Note (1-i) is conjugate of (1+i), so (1-i)^8 = 16",
+        "Sum = 16 + 16 = 32"
+      ],
+      "verifierCheck": "",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Square & Power",
+          "idea": "Use (1±i)^2 = ±2i to reduce exponent",
+          "kind": "shortcut",
+          "seconds": 5,
+          "steps": [
+            "Compute (1+i)^2 = 2i and (1-i)^2 = -2i.",
+            "Raise to 4th power: (2i)^4 = 16 i^4 = 16; (-2i)^4 = 16 i^4 = 16.",
+            "Add: 16 + 16 = 32."
+          ]
+        },
+        {
+          "name": "Polar Form",
+          "idea": "Convert to polar: magnitude √2, angle ±π/4",
+          "kind": "shortcut",
+          "seconds": 8,
+          "steps": [
+            "Write 1+i = √2 e^{iπ/4}, 1-i = √2 e^{-iπ/4}.",
+            "Raise to 8th: (√2)^8 e^{i2π} = 16·1 = 16; same for conjugate.",
+            "Sum = 16 + 16 = 32."
+          ]
+        },
+        {
+          "name": "Binomial Cancel",
+          "idea": "Odd powers cancel, sum even terms ×2",
+          "kind": "mnemonic",
+          "seconds": 10,
+          "steps": [
+            "Expand (1+i)^8 + (1-i)^8 = 2∑_{k even} C(8,k) i^k.",
+            "Compute even k: k=0,2,4,6,8 → i^k = 1,-1,1,-1,1.",
+            "Sum = 2[C(8,0)-C(8,2)+C(8,4)-C(8,6)+C(8,8)] = 2[1-28+70-28+1] = 2·16 = 32."
+          ]
+        }
+      ],
+      "status": "review",
+      "note": "The Scientist and Verifier disagreed; this method is kept for review, not published as verified.",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-01T01:26:03.609Z"
     }
   ]
 }
