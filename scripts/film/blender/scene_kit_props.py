@@ -17,8 +17,56 @@ import random
 
 import bpy
 
-from salt_scenes import cone, cube, cylinder, ico, limb, plane, sphere
+from salt_scenes import cone as _cone, cube as _cube, cylinder as _cylinder
+from salt_scenes import ico as _ico, limb, plane as _plane, sphere as _sphere
 from stock_sets import flat_sheet, ruling, scaled, sheet
+
+
+def _loc_and_rest(args):
+    """This file writes props in two styles:
+
+        cube(name, (x, y, z), scale, mat)
+        cylinder(name, x, y, z, radius, depth, mat, ...)
+
+    The salt_scenes primitives take ``(loc, ...)``, so a scalar-style call used
+    to shift every argument by two and Blender failed with "got multiple values
+    for argument 'rot'". Normalise both forms to ``(loc, rest)``.
+    """
+    if args and isinstance(args[0], (tuple, list)):
+        return args[0], args[1:]
+    if len(args) >= 3:
+        return (args[0], args[1], args[2]), args[3:]
+    raise TypeError("expected a location tuple or x, y, z")
+
+
+def cube(name, *args, **kw):
+    loc, rest = _loc_and_rest(args)
+    return _cube(name, loc, *rest, **kw)
+
+
+def cylinder(name, *args, **kw):
+    loc, rest = _loc_and_rest(args)
+    return _cylinder(name, loc, *rest, **kw)
+
+
+def cone(name, *args, **kw):
+    loc, rest = _loc_and_rest(args)
+    return _cone(name, loc, *rest, **kw)
+
+
+def sphere(name, *args, **kw):
+    loc, rest = _loc_and_rest(args)
+    return _sphere(name, loc, *rest, **kw)
+
+
+def ico(name, *args, **kw):
+    loc, rest = _loc_and_rest(args)
+    return _ico(name, loc, *rest, **kw)
+
+
+def plane(name, *args, **kw):
+    loc, rest = _loc_and_rest(args)
+    return _plane(name, loc, *rest, **kw)
 
 
 # ---------------------------------------------------------------------------
