@@ -1,77 +1,61 @@
 {
- "generatedAt": "2026-12-02T15:29:54.942Z",
+ "generatedAt": "2026-12-02T15:33:46.860Z",
  "lessonsAudited": 19,
- "flagged": 7,
- "applied": 0,
+ "flagged": 5,
+ "applied": 2,
  "modelCalls": 9,
- "modelFailures": 109,
+ "modelFailures": 89,
  "deadlineHit": false,
  "problems": [
   {
-   "file": "ibps-po/course/quant/lesson-number-system.html",
-   "quote": "This works for any integer base, including negative bases (e.g., base ‑2) and non‑integer bases (e.g., base φ, the golden ratio), though the latter are rarely examined.",
-   "problem": "The algorithm described (repeated division for integer part, repeated multiplication for fractional part) works for negative bases? For negative bases, the standard algorithm is different: you divide by the base (negative) and ensure remainders are non-negative. The simple repeated division with rem",
-   "correction": "",
-   "confidence": "medium",
-   "verified": true,
-   "verifierReason": "The simple repeated-division algorithm does not directly work for negative bases without remainder adjustment."
-  },
-  {
-   "file": "ibps-po/course/quant/lesson-number-system.html",
-   "quote": "When the source and target bases are both powers of the same prime (e.g., base 4 to base 16), grouping bits avoids decimal entirely: each base‑16 digit corresponds to two base‑4 digits.",
-   "problem": "Base 4 to base 16: 16 = 4^2, so each base-16 digit corresponds to two base-4 digits. Correct. But the text says 'grouping bits' - bits are base-2 digits. Base 4 digits are not bits. It should say 'grouping base-4 digits' or 'grouping digits'. The phrase 'grouping bits' is wrong because bits are bina",
-   "correction": "",
-   "confidence": "medium",
-   "verified": true,
-   "verifierReason": "'Grouping bits' is incorrect terminology; base-4 digits are not bits."
-  },
-  {
-   "file": "ibps-po/course/quant/lesson-number-system.html",
-   "quote": "The prime must divide the base difference (or sum) and must not divide the individual bases. If p divides both a and b the valuation is infinite and the lemma does not apply.",
-   "problem": "If p divides both a and b, then v_p(a^n - b^n) is at least n*v_p(a) (if v_p(a)=v_p(b)), not infinite. The lemma doesn't apply because the condition p∤ab is violated. The phrase 'valuation is infinite' is wrong; it's finite but the lemma's formula doesn't hold. This is a factual error.",
-   "correction": "",
-   "confidence": "medium",
-   "verified": true,
-   "verifierReason": "Valuation is not infinite when p divides both a and b; the lemma's condition is violated but valuation remains finite."
-  },
-  {
-   "file": "ibps-po/course/quant/lesson-number-system.html",
-   "quote": "if f(r) ≡ 0 (mod p²ᵐ) and vₚ(f′(r)) = m vₚ(f′(r))",
-   "problem": "The condition is garbled; it repeats vₚ(f′(r)) on both sides and omits the required inequality on vₚ(f(r)).",
-   "correction": "if f(r) ≡ 0 (mod p²ᵐ) and vₚ(f′(r)) = m with vₚ(f(r)) ≥ 2m",
+   "file": "jee/course/chemistry/lesson-chemical-bonding.html",
+   "quote": "more electronegative substituents (such as fluorine atoms) preferentially occupy the axial positions, which possess higher p-character",
+   "problem": "In trigonal bipyramidal geometry, axial positions have higher s-character (lower p-character) than equatorial positions; electronegative substituents prefer equatorial positions per Bent's Rule.",
+   "correction": "more electronegative substituents (such as fluorine atoms) preferentially occupy the equatorial positions, which possess higher p-character",
    "confidence": "high",
    "verified": true,
-   "verifierReason": "Original condition is garbled (tautology v_p = m v_p); correction states standard Hensel lemma hypothesis correctly.",
+   "verifierReason": "Axial positions in TBP have higher s-character; electronegative substituents prefer equatorial positions per Bent's Rule.",
+   "applied": true
+  },
+  {
+   "file": "jee/course/chemistry/lesson-chemical-bonding.html",
+   "quote": "A filled lone-pair orbital on the ligand donates electron density into an empty σ-symmetry metal d-orbital.",
+   "problem": "In metal carbonyls, the ligand donates into a hybrid metal orbital of σ symmetry (involving s, p, and d), not a pure d-orbital; pure d-orbitals have wrong symmetry for σ donation along the bond axis.",
+   "correction": "A filled lone-pair orbital on the ligand donates electron density into an empty σ-symmetry metal orbital.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "σ-donation uses hybrid metal orbital of σ symmetry (s/p/d mix), not a pure d-orbital; correction is accurate.",
+   "applied": true
+  },
+  {
+   "file": "jee/course/chemistry/lesson-chemical-bonding.html",
+   "quote": "the three Dewar structures contribute 30 structures for a converged description",
+   "problem": "The text says the three Dewar structures contribute 30 structures, which is nonsensical; there are only three Dewar structures for benzene.",
+   "correction": "the three Dewar structures contribute a small weight for a converged description",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Three Dewar structures cannot contribute 30 structures; correction fixes the nonsensical claim.",
    "applied": false
   },
   {
-   "file": "ibps-po/course/quant/lesson-number-system.html",
-   "quote": "Each iteration doubles the precision in the p‑adic sense, so the number of steps equals k − 1.",
-   "problem": "Standard Hensel lifting increases the exponent by 1 each step (linear convergence), not doubles it; doubling occurs in the quadratic (Newton) variant.",
-   "correction": "Each iteration increases the exponent by 1, so the number of steps equals k − 1.",
+   "file": "jee/course/chemistry/lesson-chemical-bonding.html",
+   "quote": "shared‑shell (covalent) interactions exhibit ρ_BCP > 0.2 a.u. and ∇²ρ_BCP 0",
+   "problem": "The inequality for the Laplacian is missing; it should be ∇²ρ_BCP < 0 for shared-shell interactions.",
+   "correction": "shared‑shell (covalent) interactions exhibit ρ_BCP > 0.2 a.u. and ∇²ρ_BCP < 0",
    "confidence": "high",
    "verified": true,
-   "verifierReason": "Standard (linear) Hensel lifting increases exponent by 1 per step; quadratic version doubles. Correction fixes the convergence description.",
+   "verifierReason": "Shared-shell (covalent) interactions require ∇²ρ_BCP < 0; original omitted the inequality sign.",
    "applied": false
   },
   {
-   "file": "ibps-po/course/quant/lesson-number-system.html",
-   "quote": "7 1000 ≡ 7 2 (mod 24)",
-   "problem": "The base 7 is not coprime to 24 (gcd(7,24)=1 is true, but the example in paragraph 4 uses a generic 'a' and states a^2 ≡ 1 (mod 24) for any a coprime to 24. However, 7^2 = 49 ≡ 1 (mod 24), so 7^1000 ≡ 1 (mod 24), not 7^2. The final congruence writes 7^2 on the RHS instead of the correct value 1.",
-   "correction": "7^1000 ≡ 1 (mod 24)",
+   "file": "jee/course/chemistry/lesson-chemical-bonding.html",
+   "quote": "H_BCP 0 points to a purely electrostatic contact",
+   "problem": "The inequality for H_BCP is missing; it should be H_BCP > 0 for purely electrostatic (closed-shell) interactions.",
+   "correction": "H_BCP > 0 points to a purely electrostatic contact",
    "confidence": "high",
    "verified": true,
-   "verifierReason": "7^1000 ≡ (7^2)^500 ≡ 1^500 ≡ 1 (mod 24); RHS 7^2 is wrong.",
+   "verifierReason": "Purely electrostatic (closed-shell) contacts have H_BCP > 0; original omitted the inequality sign.",
    "applied": false
-  },
-  {
-   "file": "ibps-po/course/quant/lesson-number-system.html",
-   "quote": "Answer: 2 Explanation: The cyclicity of 2 mod 7 is 3 (2¹≡2, 2²≡4, 2³≡1). Since 45 = 3×15, we have 2⁴⁵ = (2³)¹⁵ ≡ 1¹⁵ ≡ 1 mod 7. Remainder = 1.",
-   "problem": "The explanation correctly calculates the remainder as 1, but the stated Answer is 2.",
-   "correction": "Answer: 1",
-   "confidence": "high",
-   "verified": true,
-   "verifierReason": "Explanation correctly computes remainder 1; stated answer 2 is a typo."
   }
  ]
 }
