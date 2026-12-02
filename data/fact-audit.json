@@ -1,30 +1,60 @@
 {
- "generatedAt": "2026-12-02T04:47:27.777Z",
+ "generatedAt": "2026-12-02T05:07:59.538Z",
  "lessonsAudited": 18,
- "flagged": 2,
- "applied": 2,
- "modelCalls": 4,
+ "flagged": 5,
+ "applied": 4,
+ "modelCalls": 7,
  "modelFailures": 51,
  "deadlineHit": false,
  "problems": [
   {
-   "file": "rrb-station-master/course/maths/lesson-profit-loss.html",
-   "quote": "unavoidable overheads such as freight, octroi, import duties",
-   "problem": "Octroi was abolished in India with the implementation of GST on 1 July 2017; it is no longer a current overhead.",
-   "correction": "unavoidable overheads such as freight, import duties",
+   "file": "sbi-clerk/course/reasoning/lesson-direction-distance.html",
+   "quote": "M = T − E, C = M − E",
+   "problem": "Sign convention for easterly variation/deviation is reversed. When going from True to Magnetic, easterly variation is added (M = T + E), not subtracted. When going from Magnetic to Compass, easterly deviation is added (C = M + E), not subtracted.",
+   "correction": "M = T + E, C = M + E",
    "confidence": "high",
    "verified": true,
-   "verifierReason": "Octroi abolished 1 July 2017 under GST; no longer a current overhead.",
+   "verifierReason": "Standard navigation uses east variation/deviation as positive; M = T + E and C = M + E are correct.",
+   "applied": false
+  },
+  {
+   "file": "sbi-clerk/course/reasoning/lesson-direction-distance.html",
+   "quote": "Westerly variation/deviation is treated oppositely.",
+   "problem": "The description is correct in principle but the preceding formulas for easterly are wrong, making the 'opposite' statement misleading without corrected base formulas.",
+   "correction": "For westerly variation: M = T − W; for westerly deviation: C = M − W.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "West variation/deviation is negative; formulas M = T − W and C = M − W are correct.",
    "applied": true
   },
   {
-   "file": "rrb-station-master/course/maths/lesson-profit-loss.html",
-   "quote": "profit percentage of the firm overall, which is calculated on the total capital employed over the period",
-   "problem": "Profit percentage is calculated on capital employed, not on capital-time products; the phrase 'over the period' incorrectly suggests the denominator includes time-weighting.",
-   "correction": "profit percentage of the firm overall, which is calculated on the total capital employed",
+   "file": "sbi-clerk/course/reasoning/lesson-direction-distance.html",
+   "quote": "Compass = Magnetic − deviation (easterly deviation subtracts)",
+   "problem": "When converting from Magnetic to Compass, easterly deviation is added, not subtracted. The correct relation is Compass = Magnetic + E (easterly deviation).",
+   "correction": "Compass = Magnetic + deviation (easterly deviation adds)",
    "confidence": "high",
    "verified": true,
-   "verifierReason": "Profit % = (Profit/Capital Employed)×100; 'over the period' wrongly implies time-weighting.",
+   "verifierReason": "Compass heading adds east deviation; Compass = Magnetic + deviation is correct.",
+   "applied": true
+  },
+  {
+   "file": "ssc-gd/course/maths/lesson-mensuration.html",
+   "quote": "≈ 2972.67π cm³ ≈ 9338 cm³ (using π ≈ 3.14)",
+   "problem": "Numerical evaluation is incorrect: (8918/3)π ≈ 2972.6667π; using π≈3.14 gives ≈9334.17 cm³, not 9338 cm³.",
+   "correction": "≈ 2972.67π cm³ ≈ 9334 cm³ (using π ≈ 3.14)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "9338 is wrong; 2972.6667×3.14=9334.17, so 9334 is correct rounding.",
+   "applied": true
+  },
+  {
+   "file": "ssc-gd/course/maths/lesson-mensuration.html",
+   "quote": "Total sheet area = CSA of frustum + CSA of hemisphere = 525π + 98π = 623π cm² ≈ 1956 cm²",
+   "problem": "CSA of frustum is πl(R+r) with l=√((14-7)²+24²)=25, giving 525π; CSA of hemisphere is 2πr² with r=7, giving 98π; sum is 623π. Using π≈3.14, 623π≈1956.22 cm², not 1956 cm².",
+   "correction": "Total sheet area = CSA of frustum + CSA of hemisphere = 525π + 98π = 623π cm² ≈ 1956.2 cm²",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "623×3.14=1956.22; 1956 truncates, 1956.2 is proper one-decimal rounding.",
    "applied": true
   }
  ]
