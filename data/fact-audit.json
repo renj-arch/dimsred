@@ -1,10 +1,61 @@
 {
- "generatedAt": "2026-12-02T17:40:41.569Z",
+ "generatedAt": "2026-12-02T17:43:22.005Z",
  "lessonsAudited": 19,
- "flagged": 0,
+ "flagged": 5,
  "applied": 0,
- "modelCalls": 4,
- "modelFailures": 113,
+ "modelCalls": 8,
+ "modelFailures": 74,
  "deadlineHit": false,
- "problems": []
+ "problems": [
+  {
+   "file": "jee/course/maths/lesson-calculus.html",
+   "quote": "∫₀¹ 1/x^p dx converges iff p",
+   "problem": "Incomplete statement: the convergence condition for the p-integral from 0 to 1 is missing (should be p < 1).",
+   "correction": "∫₀¹ 1/x^p dx converges iff p < 1",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Original quote is incomplete; p-integral ∫₀¹ x⁻ᵖ dx converges exactly when p < 1.",
+   "applied": false
+  },
+  {
+   "file": "ibps-po/course/reasoning/lesson-coding-decoding.html",
+   "quote": "for a block of length L and a shift value s (1 ≤ s L )",
+   "problem": "Missing relational operator between s and L; likely intended as 1 ≤ s < L or 1 ≤ s ≤ L.",
+   "correction": "for a block of length L and a shift value s (1 ≤ s < L)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Original missing relational operator; 1 ≤ s < L is standard for shift values.",
+   "applied": false
+  },
+  {
+   "file": "ibps-po/course/reasoning/lesson-coding-decoding.html",
+   "quote": "If the function is linear (e.g., s = ( L + k) mod L )",
+   "problem": "The example function s = (L + k) mod L simplifies to s = k mod L, which does not depend on L and is not a meaningful linear function of L.",
+   "correction": "If the function is linear (e.g., s = (a·L + k) mod L )",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Original example simplifies to k mod L, not linear in L; corrected form a·L + k is properly linear.",
+   "applied": false
+  },
+  {
+   "file": "ibps-po/course/ga/lesson-static-gk.html",
+   "quote": "The Dadasaheb Phalke Award, India's highest cinema honour, was instituted in 1969 and first awarded to Devika Rani.",
+   "problem": "The Dadasaheb Phalke Award was instituted in 1969 but the first award was given for the year 1969 and presented in 1970 to Devika Rani.",
+   "correction": "The Dadasaheb Phalke Award, India's highest cinema honour, was instituted in 1969 and first awarded (for 1969) to Devika Rani in 1970.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Original omits that award was presented in 1970; correction adds precise year without error.",
+   "applied": false
+  },
+  {
+   "file": "ibps-po/course/ga/lesson-static-gk.html",
+   "quote": "World Water Day (22 March) was designated in 1993 (Resolution 47/193)",
+   "problem": "World Water Day was designated by UNGA Resolution 47/193 on 22 December 1992, to be observed starting 1993. The text says 'designated in 1993 (Resolution 47/193)'. The resolution was adopted in 1992, but the day was first observed in 1993. This is a minor inaccuracy: the resolution was in 1992, not ",
+   "correction": "World Water Day (22 March) was designated in 1992 by UNGA Resolution 47/193, first observed in 1993.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Resolution 47/193 adopted 22 Dec 1992; correction fixes year to 1992.",
+   "applied": false
+  }
+ ]
 }
