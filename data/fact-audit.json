@@ -1,21 +1,97 @@
 {
- "generatedAt": "2026-12-02T22:46:22.632Z",
+ "generatedAt": "2026-12-02T22:52:11.130Z",
  "lessonsAudited": 19,
- "flagged": 1,
- "applied": 0,
+ "flagged": 9,
+ "applied": 3,
  "modelCalls": 9,
- "modelFailures": 87,
+ "modelFailures": 108,
  "deadlineHit": false,
  "problems": [
   {
-   "file": "neet/course/chemistry/lesson-basic-concepts.html",
-   "quote": "ferrioxalate at 254 nm, Φ = 1.25",
-   "problem": "The quantum yield of ferrioxalate actinometer at 254 nm is 1.11, not 1.25. The value 1.25 corresponds to shorter wavelengths (~200-210 nm).",
-   "correction": "ferrioxalate at 254 nm, Φ = 1.11",
+   "file": "cgl/course/ga/lesson-general-science.html",
+   "quote": "pH 7 basic",
+   "problem": "Incorrect pH scale description: pH 7 is neutral, not basic.",
+   "correction": "pH 7 neutral",
    "confidence": "high",
    "verified": true,
-   "verifierReason": "Standard IUPAC/NIST data lists Φ=1.11±0.02 at 254 nm; 1.25 is the value near 200 nm.",
+   "verifierReason": "pH 7 is neutral at 25°C; 'basic' is factually wrong.",
    "applied": false
+  },
+  {
+   "file": "neet/course/chemistry/lesson-organic-basics-hydrocarbons.html",
+   "quote": "benzene boils at 80 °C, higher than cyclohexane (81 °C)",
+   "problem": "Benzene boiling point (80.1 °C) is lower than cyclohexane (80.7 °C), not higher.",
+   "correction": "benzene boils at 80 °C, slightly lower than cyclohexane (81 °C)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Benzene BP 80.1 °C < cyclohexane 80.7 °C; original states opposite.",
+   "applied": false
+  },
+  {
+   "file": "cgl/course/ga/lesson-general-science.html",
+   "quote": "Anti‑Markovnikov addition occurs in the presence of peroxides (radical chain) or via hydroboration‑oxidation (syn addition of H and OH)",
+   "problem": "Hydroboration-oxidation results in Anti-Markovnikov addition of water (OH adds to less substituted carbon), but the mechanism is concerted syn addition of H and B, followed by oxidation. The phrase 'syn addition of H and OH' is incorrect; OH is not added in the first step, and the overall addition o",
+   "correction": "Anti‑Markovnikov addition occurs in the presence of peroxides (radical chain) or via hydroboration‑oxidation (overall syn addition of H and OH)",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "Original says 'syn addition of H and OH' which misstates the hydroboration step; correction 'overall syn addition of H and OH' is accurate."
+  },
+  {
+   "file": "cgl/course/ga/lesson-general-science.html",
+   "quote": "Ether cleavage requires strong acid (HI, HBr) via SN2 at the less hindered carbon",
+   "problem": "Ether cleavage with HI/HBr proceeds via SN2 at the less hindered carbon ONLY for primary/secondary alkyl groups. For tertiary alkyl groups, it proceeds via SN1. The statement is an overgeneralization.",
+   "correction": "Ether cleavage requires strong acid (HI, HBr) via SN2 at the less hindered carbon (for primary/secondary alkyl groups)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Original overgeneralizes SN2 for all ethers; correction correctly limits to primary/secondary alkyl groups.",
+   "applied": true
+  },
+  {
+   "file": "cgl/course/ga/lesson-general-science.html",
+   "quote": "Transcription in eukaryotes involves RNA polymerase II, promoter elements (TATA box), and processing (5′ cap, 3′ poly‑A tail, splicing of introns)",
+   "problem": "RNA polymerase II transcribes mRNA, but the TATA box is a core promoter element for Pol II, not the only one. The statement is generally correct but implies all Pol II promoters have a TATA box, which is false (many are TATA-less).",
+   "correction": "Transcription in eukaryotes involves RNA polymerase II, promoter elements (e.g., TATA box), and processing (5′ cap, 3′ poly‑A tail, splicing of introns)",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "Original implies all Pol II promoters have a TATA box; correction 'e.g., TATA box' removes that false implication."
+  },
+  {
+   "file": "cgl/course/ga/lesson-general-science.html",
+   "quote": "Epigenetic modifications (DNA methylation at CpG islands, histone acetylation/methylation) affect gene expression without altering sequence and can be heritable through mitosis.",
+   "problem": "Epigenetic modifications can be heritable through mitosis (cell division), but the phrase 'heritable through mitosis' is correct for somatic inheritance. However, 'heritable' in genetics often implies meiotic/generational inheritance. The statement is technically correct for mitotic inheritance but ",
+   "correction": "Epigenetic modifications (DNA methylation at CpG islands, histone acetylation/methylation) affect gene expression without altering sequence and can be mitotically heritable.",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "Original 'heritable through mitosis' is ambiguous; correction 'mitotically heritable' is precise and standard."
+  },
+  {
+   "file": "cgl/course/ga/lesson-general-science.html",
+   "quote": "CRISPR‑Cas9 provides targeted genome editing: a guide RNA (gRNA) directs Cas9 nuclease to a complementary DNA sequence adjacent to a PAM (NGG), creating a double‑strand break repaired by NHEJ (knockou",
+   "problem": "The PAM sequence for Streptococcus pyogenes Cas9 (SpCas9) is NGG, but other Cas9 orthologs have different PAMs. The statement generalizes 'a PAM (NGG)' as universal for CRISPR-Cas9, which is incorrect.",
+   "correction": "CRISPR‑Cas9 provides targeted genome editing: a guide RNA (gRNA) directs Cas9 nuclease to a complementary DNA sequence adjacent to a PAM (e.g., NGG for SpCas9), creating a double‑strand break repaired",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Original presents NGG as universal PAM; correction correctly qualifies it as SpCas9 example.",
+   "applied": true
+  },
+  {
+   "file": "cgl/course/ga/lesson-general-science.html",
+   "quote": "ELISA (enzyme‑linked immunosorbent assay) detects antigens or antibodies using enzyme‑conjugated secondary antibodies and colourimetric substrates.",
+   "problem": "ELISA can use direct, indirect, sandwich, or competitive formats. Indirect and sandwich ELISA use enzyme-conjugated secondary antibodies, but direct ELISA uses enzyme-conjugated primary antibody. The statement generalizes the detection method.",
+   "correction": "ELISA (enzyme‑linked immunosorbent assay) detects antigens or antibodies typically using enzyme‑conjugated antibodies and colourimetric substrates.",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "Original generalizes secondary-antibody use to all ELISA formats; correction 'typically using enzyme-conjugated antibodies' is accurate."
+  },
+  {
+   "file": "cgl/course/ga/lesson-general-science.html",
+   "quote": "Impedance Z combines resistance R, inductive reactance X_L = ωL, and capacitive reactance X_C = 1/(ωC) as Z = √[R² + (X_L − X_C)²].",
+   "problem": "This formula is for a series RLC circuit. The paragraph discusses general AC circuits but gives the series impedance formula without specifying series configuration.",
+   "correction": "For a series RLC circuit, impedance Z combines resistance R, inductive reactance X_L = ωL, and capacitive reactance X_C = 1/(ωC) as Z = √[R² + (X_L − X_C)²].",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Original gives series RLC formula without specifying series configuration; correction adds necessary qualifier.",
+   "applied": true
   }
  ]
 }
