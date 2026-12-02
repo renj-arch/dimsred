@@ -1,10 +1,41 @@
 {
- "generatedAt": "2026-12-02T22:13:15.644Z",
+ "generatedAt": "2026-12-02T22:22:44.328Z",
  "lessonsAudited": 19,
- "flagged": 0,
+ "flagged": 3,
  "applied": 0,
- "modelCalls": 11,
- "modelFailures": 234,
+ "modelCalls": 8,
+ "modelFailures": 270,
  "deadlineHit": false,
- "problems": []
+ "problems": [
+  {
+   "file": "cds/course/maths/lesson-number-system.html",
+   "quote": "0 ≤ r b",
+   "problem": "The remainder theorem condition is missing the '<' symbol; it should be '0 ≤ r < b'.",
+   "correction": "0 ≤ r < b",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Standard division algorithm requires 0 ≤ r < b; original missing '< b' is mathematically incorrect.",
+   "applied": false
+  },
+  {
+   "file": "cds/course/maths/lesson-number-system.html",
+   "quote": "These groupings work because 8 = 2 3 and 16 = 2 4 .",
+   "problem": "Exponents are written without superscript notation; should be 2³ and 2⁴.",
+   "correction": "These groupings work because 8 = 2³ and 16 = 2⁴.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Exponents 2 3 and 2 4 are ambiguous without superscripts; 2³ and 2⁴ correctly represent 8 and 16.",
+   "applied": false
+  },
+  {
+   "file": "cds/course/maths/lesson-number-system.html",
+   "quote": "reduce the exponent m modulo φ(n): a m ≡ a m mod φ(n) (mod n)",
+   "problem": "The statement a^m ≡ a^(m mod φ(n)) (mod n) is false when m mod φ(n) = 0 but m > 0, because a^0 ≡ 1 while a^m ≡ 1 only if the order divides m; the correct reduction uses the exponent (m mod φ(n)) + φ(n) when m ≥ φ(n), or one must treat the zero remainder as φ(n).",
+   "correction": "reduce the exponent m modulo φ(n): if m ≥ φ(n), a^m ≡ a^((m mod φ(n)) + φ(n)) (mod n)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Original fails when m mod φ(n)=0; correction uses standard Euler theorem extension for m≥φ(n).",
+   "applied": false
+  }
+ ]
 }
