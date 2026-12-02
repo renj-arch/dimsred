@@ -100,6 +100,45 @@ for (const key of Object.keys(keys)) {
 
 let pages = 0, changed = 0, missing = 0, skipped = 0;
 
+// --- lesson freshness stamp -------------------------------------------------
+// The committed page carries an "Updated <date>" chip and a hidden data-updated
+// attribute written by gen-course.js from scripts/course-versions.json. Addon
+// sections are injected HERE, at deploy, so a page whose addon changed kept the
+// old date: a reader saw "Updated 23 Nov" on content whose version said 2 Dec.
+// Refresh the stamp from the same source gen-course uses, but only forward.
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+let VERSIONS = { lessons: {} };
+try {
+  VERSIONS = JSON.parse(fs.readFileSync(path.join(__dirname, 'course-versions.json'), 'utf8'));
+} catch { /* no versions file: leave stamps alone */ }
+
+function prettyDate(iso) {
+  const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) return '';
+  return Number(m[3]) + ' ' + MONTHS[Number(m[2]) - 1] + ' ' + m[1];
+}
+
+function keyOf(rel) {
+  const m = String(rel).replace(/\\/g, '/').match(/course\/([^/]+)\/lesson-(.+)\.html$/);
+  return m ? m[1] + '/' + m[2] : '';
+}
+
+function refreshStamp(html, rel) {
+  const key = keyOf(rel);
+  const v = key && VERSIONS.lessons && VERSIONS.lessons[key];
+  if (!v || !v.updated) return html;
+  const current = (html.match(/data-updated="(\d{4}-\d{2}-\d{2})"/) || [])[1] || '';
+  if (current && current >= v.updated) return html;
+  const label = prettyDate(v.updated);
+  if (!label) return html;
+  let out = html;
+  if (current) out = out.replace(/data-updated="\d{4}-\d{2}-\d{2}"/, 'data-updated="' + v.updated + '"');
+  out = out.replace(/data-updated-label="[^"]*"/, 'data-updated-label="' + label + '"');
+  if (v.version) out = out.replace(/data-version="[^"]*"/, 'data-version="' + v.version + '"');
+  out = out.replace(/Updated \d{1,2} [A-Z][a-z]{2} \d{4}/, 'Updated ' + label);
+  return out;
+}
+
 for (const [rel, items] of byFile) {
   const fp = path.join(ROOT, rel);
   if (!fs.existsSync(fp)) { missing++; continue; }
@@ -144,6 +183,9 @@ for (const [rel, items] of byFile) {
   }
 
   if (out !== src) {
+    // The stamp follows the injected content: an addon section is a real change
+    // to what the reader sees, even though the committed page did not move.
+    out = refreshStamp(out, rel);
     fs.writeFileSync(fp, out, 'utf-8');
     changed++;
   }
