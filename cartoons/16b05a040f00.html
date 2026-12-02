@@ -20,30 +20,67 @@ h1{font-size:1.5em;margin:0 0 6px}
 </style></head><body><div class="wrap"><p><a href="/cartoons/">← All cartoons</a></p>
 <h1>Direction Sense: Relative Motion and Vector Addition</h1>
 <p class="meta">Logical Reasoning · <a href="/upsc/course/csat/lesson-logical-reasoning">Read the lesson →</a></p>
-<div class="hero"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 320">
+<div class="hero"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
   <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
-  <!-- Rotating platform -->
-  <circle cx="280" cy="160" r="100" stroke="#1f2937" stroke-width="2" fill="none"/>
-  <!-- Person on platform (at 3 o'clock) -->
-  <circle cx="380" cy="140" r="10" stroke="#1f2937" stroke-width="2" fill="none"/>
-  <line x1="380" y1="150" x2="380" y2="180" stroke="#1f2937" stroke-width="2"/>
-  <line x1="360" y1="165" x2="400" y2="165" stroke="#1f2937" stroke-width="2"/>
-  <line x1="380" y1="180" x2="365" y2="200" stroke="#1f2937" stroke-width="2"/>
-  <line x1="380" y1="180" x2="395" y2="200" stroke="#1f2937" stroke-width="2"/>
-  <!-- Relative velocity arrow (radial outward) -->
-  <path d="M380,160 L460,160 L450,155 M460,160 L450,165" stroke="#1f2937" stroke-width="2" fill="none"/>
-  <!-- Platform velocity arrow (tangential, clockwise => down at 3 o'clock) -->
-  <path d="M380,160 L380,240 L375,230 M380,240 L385,230" stroke="#1f2937" stroke-width="2" fill="none"/>
-  <!-- Absolute velocity arrow (vector sum) -->
-  <path d="M380,160 L440,220 L430,210 M440,220 L430,230" stroke="#1f2937" stroke-width="2" fill="none"/>
+  <!-- Central rotating disc -->
+  <circle cx="280" cy="160" r="100" stroke="#1f2937" stroke-width="3" fill="none"/>
+  <circle cx="280" cy="160" r="8" stroke="#1f2937" stroke-width="3" fill="#1f2937"/>
+  <!-- Arrow for platform rotation (clockwise) -->
+  <path d="M 280 60 A 100 100 0 0 1 380 160" stroke="#1f2937" stroke-width="3" fill="none" marker-end="url(#arrowhead)"/>
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#1f2937"/>
+    </marker>
+  </defs>
+  <!-- Person walking radially outward (relative motion) -->
+  <line x1="280" y1="160" x2="280" y2="60" stroke="#1f2937" stroke-width="3" stroke-dasharray="8,4"/>
+  <circle cx="280" cy="60" r="10" stroke="#1f2937" stroke-width="3" fill="#fbf7ec"/>
+  <!-- Absolute path (curved due to Coriolis) -->
+  <path d="M 280 160 Q 320 140 380 100" stroke="#1f2937" stroke-width="3" fill="none" marker-end="url(#arrowhead2)"/>
+  <defs>
+    <marker id="arrowhead2" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#1f2937"/>
+    </marker>
+  </defs>
+  <!-- Vector addition diagram (top-left) -->
+  <line x1="60" y1="60" x2="140" y2="60" stroke="#1f2937" stroke-width="3" marker-end="url(#arrowhead3)"/>
+  <line x1="140" y1="60" x2="140" y2="120" stroke="#1f2937" stroke-width="3" marker-end="url(#arrowhead3)"/>
+  <line x1="60" y1="60" x2="140" y2="120" stroke="#1f2937" stroke-width="3" stroke-dasharray="4,2" marker-end="url(#arrowhead3)"/>
+  <defs>
+    <marker id="arrowhead3" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#1f2937"/>
+    </marker>
+  </defs>
+  <!-- Rotation matrix / angle (top-right) -->
+  <circle cx="500" cy="60" r="30" stroke="#1f2937" stroke-width="2" fill="none"/>
+  <line x1="500" y1="60" x2="530" y2="60" stroke="#1f2937" stroke-width="2" marker-end="url(#arrowhead4)"/>
+  <line x1="500" y1="60" x2="500" y2="30" stroke="#1f2937" stroke-width="2" marker-end="url(#arrowhead4)"/>
+  <path d="M 510 60 A 10 10 0 0 1 500 50" stroke="#1f2937" stroke-width="2" fill="none"/>
+  <defs>
+    <marker id="arrowhead4" markerWidth="6" markerHeight="5" refX="5" refY="2.5" orient="auto">
+      <polygon points="0 0, 6 2.5, 0 5" fill="#1f2937"/>
+    </marker>
+  </defs>
+  <!-- Component cancellation (bottom-left) -->
+  
+  <line x1="60" y1="240" x2="140" y2="240" stroke="#1f2937" stroke-width="2"/>
+  <line x1="60" y1="260" x2="140" y2="260" stroke="#1f2937" stroke-width="2"/>
+  <line x1="100" y1="240" x2="100" y2="260" stroke="#1f2937" stroke-width="2" stroke-dasharray="2,2"/>
+  <!-- Bearing result (bottom-right) -->
+  
+  <line x1="460" y1="240" x2="540" y2="240" stroke="#1f2937" stroke-width="3" marker-end="url(#arrowhead5)"/>
+  <defs>
+    <marker id="arrowhead5" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#1f2937"/>
+    </marker>
+  </defs>
   <!-- Labels -->
-  <text x="420" y="150" font-family="sans-serif" font-size="14" fill="#1f2937">vᵣ (relative)</text>
-  <text x="360" y="207.7" font-family="sans-serif" font-size="14" fill="#1f2937">ω×r (platform)</text>
-  <text x="410" y="190" font-family="sans-serif" font-size="14" fill="#1f2937">vₐ (absolute)</text>
-  <text x="250" y="100" font-family="sans-serif" font-size="14" fill="#1f2937">Vector addition</text>
-  <text x="280" y="40" font-family="sans-serif" font-size="14" fill="#1f2937" text-anchor="middle">Angular velocity</text>
-  <!-- Caption strip -->
-  <line x1="20" y1="290" x2="540" y2="290" stroke="#1f2937" stroke-width="1"/>
-  <text x="280" y="307.5" font-family="sans-serif" font-size="14" fill="#1f2937" text-anchor="middle">Direction Sense: Relative Motion and Vector Addition</text>
+  <text x="280" y="40" font-family="sans-serif" font-size="14" fill="#1f2937" text-anchor="middle">Rotating platform</text>
+  
+  <text x="100" y="40" font-family="sans-serif" font-size="12" fill="#1f2937" text-anchor="middle">Vector addition</text>
+  <text x="500" y="40" font-family="sans-serif" font-size="12" fill="#1f2937" text-anchor="middle">Rotation matrix</text>
+  <!-- Bottom caption strip -->
+  <rect x="14" y="290" width="532" height="26" fill="#1f2937"/>
+  <text x="280" y="283.8" font-family="sans-serif" font-size="13" fill="#fbf7ec" text-anchor="middle">Direction Sense: Relative Motion and Vector Addition</text>
 </svg></div>
 <p class="meta">Direction Sense: Relative Motion and Vector Addition</p></div></body></html>
