@@ -1,30 +1,99 @@
 {
- "generatedAt": "2026-12-02T15:43:40.986Z",
+ "generatedAt": "2026-12-02T15:47:41.379Z",
  "lessonsAudited": 19,
- "flagged": 2,
- "applied": 0,
+ "flagged": 9,
+ "applied": 6,
  "modelCalls": 9,
- "modelFailures": 104,
+ "modelFailures": 114,
  "deadlineHit": false,
  "problems": [
   {
-   "file": "neet/course/biology/lesson-biotech.html",
-   "quote": "Polymerase Chain Reaction was invented by Kary Mullis in 1985 (Nobel Prize, 1993).",
-   "problem": "PCR was invented in 1983, not 1985. The first publication was in 1985, but the invention date is 1983.",
-   "correction": "Polymerase Chain Reaction was invented by Kary Mullis in 1983 (Nobel Prize, 1993).",
+   "file": "neet/course/biology/lesson-biomolecules-enzymes.html",
+   "quote": "In bacteria, DNA polymerase III (leading strand) and DNA polymerase I (lagging strand Okazaki fragment processing); in eukaryotes, Pol ε and Pol δ perform these roles.",
+   "problem": "Sentence fragment / garbled syntax: the clause starts with 'In bacteria' but lacks a main verb and the semicolon separates incomplete clauses.",
+   "correction": "In bacteria, DNA polymerase III synthesizes the leading strand and DNA polymerase I processes lagging-strand Okazaki fragments; in eukaryotes, Pol ε and Pol δ perform these roles.",
    "confidence": "high",
    "verified": true,
-   "verifierReason": "Mullis conceived PCR in April 1983; first paper published 1985. Nobel citation confirms 1983 invention.",
+   "verifierReason": "Original lacks main verbs; correction adds 'synthesizes' and 'processes' making it grammatically complete and factually accurate.",
+   "applied": true
+  },
+  {
+   "file": "neet/course/biology/lesson-biomolecules-enzymes.html",
+   "quote": "Diisopropyl fluorophosphate (DFP) is a classic affinity label for serine proteases and acetylcholinesterase.",
+   "problem": "DFP is a mechanism-based (suicide) inhibitor, not an affinity label. It is a fluorophosphonate that is activated by the catalytic serine to form a covalent adduct, requiring catalytic turnover.",
+   "correction": "Diisopropyl fluorophosphate (DFP) is a classic mechanism-based inhibitor for serine proteases and acetylcholinesterase.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "DFP is a mechanism-based (suicide) inhibitor, not an affinity label; correction is accurate.",
+   "applied": true
+  },
+  {
+   "file": "neet/course/biology/lesson-biomolecules-enzymes.html",
+   "quote": "Clinically important examples include allopurinol (xanthine oxidase), clavulanic acid (β‑lactamases), and monoamine oxidase inhibitors such as tranylcypromine.",
+   "problem": "Allopurinol is not a mechanism-based inhibitor of xanthine oxidase; its active metabolite oxypurinol is a tight-binding reversible inhibitor. Tranylcypromine is an irreversible inhibitor of MAO but acts via a mechanism-based (suicide) mechanism, so it is correctly classified, but allopurinol is wron",
+   "correction": "Clinically important examples include clavulanic acid (β‑lactamases) and monoamine oxidase inhibitors such as tranylcypromine.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Allopurinol is not a mechanism-based inhibitor; its metabolite oxypurinol is a tight-binding reversible inhibitor. Correction removes the error.",
+   "applied": true
+  },
+  {
+   "file": "neet/course/biology/lesson-biomolecules-enzymes.html",
+   "quote": "For example, m⁶A in the 5′ UTR has been shown to promote cap‑independent translation initiation via direct recruitment of eIF3.",
+   "problem": "m⁶A in the 5' UTR promotes cap-independent translation primarily by recruiting the reader protein YTHDF1/3 or by directly binding eIF3 via the m⁶A reader YTHDF1, not by direct recruitment of eIF3 by m⁶A itself. The mechanism involves reader proteins.",
+   "correction": "For example, m⁶A in the 5′ UTR has been shown to promote cap‑independent translation initiation via recruitment of eIF3 by reader proteins.",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "m6A recruits eIF3 via reader proteins (YTHDF1/3), not directly; correction accurately reflects mechanism."
+  },
+  {
+   "file": "neet/course/biology/lesson-biomolecules-enzymes.html",
+   "quote": "The fluid mosaic model describes membranes as a homogeneous lipid bilayer",
+   "problem": "The fluid mosaic model (Singer & Nicolson, 1972) describes the membrane as a fluid lipid bilayer with proteins embedded in a mosaic pattern, not as a homogeneous lipid bilayer. It explicitly includes protein heterogeneity.",
+   "correction": "The fluid mosaic model describes membranes as a fluid lipid bilayer with embedded proteins in a mosaic arrangement",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Fluid mosaic model explicitly includes protein heterogeneity in a mosaic pattern, not a homogeneous bilayer. Correction is accurate.",
+   "applied": true
+  },
+  {
+   "file": "neet/course/biology/lesson-biomolecules-enzymes.html",
+   "quote": "a transaminase for sitagliptin synthesis (replacing a high‑pressure hydrogenation step)",
+   "problem": "The transaminase replaced a rhodium-catalyzed asymmetric hydrogenation step (not high-pressure hydrogenation per se; the enzymatic step operates at ambient pressure). The description 'high-pressure hydrogenation' is misleading; the key improvement was replacing a metal-catalyzed step with a biocatal",
+   "correction": "a transaminase for sitagliptin synthesis (replacing a rhodium-catalyzed asymmetric hydrogenation step)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "The transaminase replaced a rhodium-catalyzed asymmetric hydrogenation step, not simply high-pressure hydrogenation. Correction is precise.",
+   "applied": true
+  },
+  {
+   "file": "neet/course/biology/lesson-biomolecules-enzymes.html",
+   "quote": "Recent single‑molecule tracking confirms that translational diffusion of proteins scales inversely with the volume fraction of crowders, following the relationship D/D₀ ≈ exp(−αϕ) where ϕ is the crowd",
+   "problem": "The relationship D/D₀ ≈ exp(−αϕ) is a model (e.g., from the scaled particle theory or free volume theory), not a direct confirmation from single-molecule tracking. Single-molecule tracking in cells shows anomalous diffusion and complex dependence; the exponential form is a simplification for dilute ",
+   "correction": "Models such as free volume theory predict D/D₀ ≈ exp(−αϕ) where ϕ is the crowding volume fraction and α ≈ 1.5–2 for globular proteins.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Exponential relationship is a theoretical model (free volume/scaled particle theory), not a direct experimental confirmation from single-molecule tracking. Correction is accurate.",
+   "applied": true
+  },
+  {
+   "file": "neet/course/biology/lesson-biomolecules-enzymes.html",
+   "quote": "For instance, QM/MM redesign of a Kemp eliminase introduced a catalytic dyad that lowered the computed barrier by 8 kcal mol⁻¹, yielding a 10⁴‑fold rate enhancement in vitro.",
+   "problem": "The Kemp eliminase design (e.g., from the Baker lab) used computational design (Rosetta) followed by directed evolution, not QM/MM redesign introducing a catalytic dyad that gave 10^4-fold enhancement directly. The 8 kcal/mol barrier reduction and 10^4-fold rate enhancement are not accurately attrib",
+   "correction": "For instance, computational redesign of a Kemp eliminase followed by directed evolution yielded a 10⁴‑fold rate enhancement in vitro.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Kemp eliminase design used computational design (Rosetta) and directed evolution, not a single QM/MM redesign step with claimed barrier reduction. Correction is accurate.",
    "applied": false
   },
   {
-   "file": "nda/course/maths/lesson-vector-statistics.html",
-   "quote": "contributing 3 5 questions per exam",
-   "problem": "Missing hyphen in range; should be '3–5' or '3-5' questions.",
-   "correction": "contributing 3–5 questions per exam",
+   "file": "neet/course/biology/lesson-biomolecules-enzymes.html",
+   "quote": "Combining these predictions with physics‑based energy functions yields semi‑rational libraries of 99 % enantiomeric excess and a polyester hydrolase that degrades PET at 70 °C.",
+   "problem": "The sentence is garbled: 'semi-rational libraries of 99% enantiomeric excess' is nonsensical (libraries don't have enantiomeric excess). It conflates two different examples: an enzyme achieving 99% ee and a PET hydrolase working at 70°C.",
+   "correction": "Combining these predictions with physics‑based energy functions yields semi‑rational libraries that produced variants with 99 % enantiomeric excess and a polyester hydrolase that degrades PET at 70 °C",
    "confidence": "high",
    "verified": true,
-   "verifierReason": "Missing hyphen in numeric range; '3 5' is ambiguous, '3–5' is standard.",
+   "verifierReason": "Original sentence conflates two distinct examples and attributes enantiomeric excess to libraries. Correction separates the achievements correctly.",
    "applied": false
   }
  ]
