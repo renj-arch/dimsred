@@ -1,10 +1,80 @@
 {
- "generatedAt": "2026-12-02T20:38:53.188Z",
+ "generatedAt": "2026-12-02T20:42:37.204Z",
  "lessonsAudited": 19,
- "flagged": 0,
- "applied": 0,
- "modelCalls": 9,
- "modelFailures": 107,
+ "flagged": 7,
+ "applied": 4,
+ "modelCalls": 10,
+ "modelFailures": 105,
  "deadlineHit": false,
- "problems": []
+ "problems": [
+  {
+   "file": "sbi-clerk/course/quant/lesson-data-interpretation.html",
+   "quote": "If X = 250 and Y = 200, the direct percentage is 80 %. The reciprocal is 125 %; the distance from 100 % is 25 %, so the answer is 100 % − 25 % = 75 %?",
+   "problem": "The example incorrectly states that the direct percentage (Y/X) is 80% and then claims the shortcut yields 75%, which is wrong; the correct answer for \"what percentage of X is Y?\" is 80%. The shortcut described (100% - distance of reciprocal from 100%) does not work for this question type.",
+   "correction": "If X = 250 and Y = 200, the direct percentage is 80 %. The reciprocal is 125 %; the distance from 100 % is 25 %, so the answer is 100 % − 25 % = 75 %? Wait — this only works when the question asks \"by",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Original misapplies shortcut; correction correctly identifies it only works for 'X greater than Y' questions.",
+   "applied": false
+  },
+  {
+   "file": "upsc/course/gs/lesson-economy-prelims.html",
+   "quote": "The Finance Bill, which gives effect to tax proposals, must be passed within 75 days of its introduction",
+   "problem": "The 75-day limit applies to Money Bills under Article 110, not specifically to the Finance Bill; the Constitution does not prescribe a 75-day deadline for the Finance Bill.",
+   "correction": "The Finance Bill, which gives effect to tax proposals, is a Money Bill and must be passed under the procedure for Money Bills (Article 110).",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Constitution prescribes 75-day limit for Money Bills (Art 110/111), not specifically Finance Bill; correction accurately states Finance Bill is a Money Bill subject to that procedure.",
+   "applied": true
+  },
+  {
+   "file": "upsc/course/gs/lesson-economy-prelims.html",
+   "quote": "M1 comprises currency with public, demand deposits with commercial banks, and other deposits with RBI",
+   "problem": "M1 does not include \"other deposits with RBI\"; those are part of M0 (reserve money). M1 = currency with public + demand deposits with commercial banks + other deposits with RBI is incorrect.",
+   "correction": "M1 comprises currency with public, demand deposits with commercial banks, and other deposits with commercial banks.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "RBI definition: M1 = currency with public + demand deposits with commercial banks + other deposits with commercial banks; 'other deposits with RBI' belongs to M0.",
+   "applied": true
+  },
+  {
+   "file": "upsc/course/gs/lesson-economy-prelims.html",
+   "quote": "the minimum common equity tier‑1 ratio to 5.5 per cent and the total capital adequacy ratio to 9 per cent",
+   "problem": "Under Basel III as implemented by RBI, the minimum CET1 ratio is 5.5% plus a capital conservation buffer of 2.5% (total 8%), and the minimum total capital ratio is 9% plus the same buffer (total 11.5%). The stated figures omit the buffer.",
+   "correction": "the minimum common equity tier‑1 ratio to 5.5 per cent (plus 2.5 per cent capital conservation buffer) and the total capital adequacy ratio to 9 per cent (plus 2.5 per cent buffer)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Basel III/RBI norms: minimum CET1 5.5% + 2.5% CCB = 8%; minimum total capital 9% + 2.5% CCB = 11.5%. Original omitted mandatory buffers.",
+   "applied": true
+  },
+  {
+   "file": "upsc/course/gs/lesson-economy-prelims.html",
+   "quote": "the repo rate forms the ceiling, the reverse repo rate the floor, and the marginal standing facility rate provides an upper bound for overnight borrowing",
+   "problem": "In the current LAF corridor, the MSF rate is the ceiling (upper bound), the repo rate is the middle (policy rate), and the reverse repo rate is the floor. The description misstates the corridor structure.",
+   "correction": "the marginal standing facility rate forms the ceiling, the repo rate the policy rate, and the reverse repo rate the floor",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Current LAF corridor: MSF rate = ceiling, repo rate = policy rate (middle), reverse repo rate = floor. Original misstated repo as ceiling.",
+   "applied": true
+  },
+  {
+   "file": "upsc/course/gs/lesson-economy-prelims.html",
+   "quote": "it is used mainly for indexing government contracts and wholesale price analysis and for indexing certain government contracts",
+   "problem": "The phrase \"and for indexing certain government contracts\" is duplicated.",
+   "correction": "it is used mainly for indexing government contracts and wholesale price analysis",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Original contains duplicated phrase 'and for indexing certain government contracts'; correction removes redundancy without altering meaning.",
+   "applied": false
+  },
+  {
+   "file": "upsc/course/gs/lesson-economy-prelims.html",
+   "quote": "If inflation breaches the band for three consecutive quarters, the RBI must submit a report to the government explaining the reasons, the remedial actions proposed, and the expected time to return wit",
+   "problem": "The RBI Act requires the report when inflation fails to meet the target for three consecutive quarters, but the report is submitted to the Central Government, not \"the government\" (acceptable), however the trigger is \"failure to meet the inflation target\" (i.e., inflation outside the band for three ",
+   "correction": "If inflation fails to meet the target for three consecutive quarters, the RBI must submit a report to the Central Government explaining the reasons, the remedial actions proposed, and the expected tim",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "RBI Act Section 45ZN uses 'fails to meet the inflation target' and specifies report to 'Central Government'; correction aligns with statutory language."
+  }
+ ]
 }
