@@ -68,17 +68,36 @@ function readMap() {
   return JSON.parse(fs.readFileSync(MAP_FILE, 'utf8'));
 }
 
+// Addon sections are injected into the deployed copy of a page, so coverage is
+// measured on file + addon, never the file alone.
+const addonByFile = {};
+try {
+  const addons = require('./lib/course-addons').load();
+  for (const entry of Object.values(addons.keys || {})) {
+    if (!entry) continue;
+    for (const f of entry.files || []) {
+      const rel = String(f).replace(/\\/g, '/');
+      addonByFile[rel] = (addonByFile[rel] || '') + '\n' + String(entry.html || '');
+    }
+  }
+} catch { /* store missing: audit the pages as committed */ }
+
+function addonHtmlFor(rel) {
+  return addonByFile[String(rel).replace(/\\/g, '/')] || '';
+}
+
 const map = readMap();
 const topics = [];
 const byPaper = {};
 
 for (const [paperId, paper] of Object.entries(map.papers || {})) {
-  byPaper[paperId] = { name: paper.name || paperId, covered: 0, thin: 0, missing: 0, topics: 0 };
+  byPaper[paperId] = { name: paper.name || paperId, covered: 0, thin: 0, shallow: 0, missing: 0, topics: 0 };
   for (const topic of paper.topics || []) {
     const minHits = Math.max(1, parseInt(topic.minHits || '3', 10) || 3);
     const lessons = [];
     let totalHits = 0;
     let anyExists = false;
+    let maxWords = 0;
     for (const rel of topic.lessons || []) {
       const fp = path.join(ROOT, rel);
       if (!fs.existsSync(fp)) {
@@ -86,20 +105,30 @@ for (const [paperId, paper] of Object.entries(map.papers || {})) {
         continue;
       }
       anyExists = true;
-      const html = fs.readFileSync(fp, 'utf8');
+      // Deployed pages are the committed file plus the addon section injected
+      // at deploy time (inject-course-addons.js). Auditing only the committed
+      // file would report a clause as uncovered even after the filler wrote it.
+      const html = fs.readFileSync(fp, 'utf8') + '\n' + (addonHtmlFor(rel) || '');
       const text = prose(html);
       let hits = 0;
       for (const term of topic.terms || []) hits += countTerm(text, term);
-      lessons.push({ file: rel, exists: true, hits: hits, words: words(text) });
+      const w = words(text);
+      maxWords = Math.max(maxWords, w);
+      lessons.push({ file: rel, exists: true, hits: hits, words: w });
       totalHits += hits;
     }
+    const minWords = Math.max(0, parseInt(topic.minWords || '0', 10) || 0);
     let status;
     if (!anyExists) status = 'missing';
     else if (totalHits < minHits) status = 'thin';
+    // A clause can name its keywords in one sentence and still teach nothing.
+    // The depth floor asks that at least one carrying page be long enough to
+    // treat the clause, not that the whole page be devoted to it.
+    else if (minWords && maxWords < minWords) status = 'shallow';
     else status = 'covered';
 
     byPaper[paperId].topics++;
-    byPaper[paperId][status]++;
+    byPaper[paperId][status] = (byPaper[paperId][status] || 0) + 1;
     topics.push({
       paper: paperId,
       id: topic.id,
@@ -107,6 +136,9 @@ for (const [paperId, paper] of Object.entries(map.papers || {})) {
       status: status,
       hits: totalHits,
       minHits: minHits,
+      maxWords: maxWords,
+      minWords: minWords,
+      terms: topic.terms || [],
       lessons: lessons
     });
   }
@@ -117,6 +149,7 @@ const summary = {
   topics: topics.length,
   covered: topics.filter(t => t.status === 'covered').length,
   thin: topics.filter(t => t.status === 'thin').length,
+  shallow: topics.filter(t => t.status === 'shallow').length,
   missing: topics.filter(t => t.status === 'missing').length,
   byPaper: byPaper
 };
@@ -141,13 +174,16 @@ if (asJson) {
   console.log('');
   for (const [paperId, p] of Object.entries(byPaper)) {
     console.log(p.name);
-    console.log('  topics ' + p.topics + '  covered ' + p.covered + '  thin ' + p.thin + '  missing ' + p.missing);
+    console.log('  topics ' + p.topics + '  covered ' + p.covered + '  thin ' + p.thin + '  shallow ' + p.shallow + '  missing ' + p.missing);
     topics.filter(t => t.paper === paperId && t.status !== 'covered').forEach(t => {
-      console.log('  ' + (t.status === 'missing' ? 'MISSING' : 'THIN   ') + ' ' + t.id + ' (' + t.hits + '/' + t.minHits + ' hits): ' + t.topic);
+      const label = t.status === 'missing' ? 'MISSING' : t.status === 'shallow' ? 'SHALLOW' : 'THIN   ';
+      const depth = t.minWords ? '  ' + t.maxWords + '/' + t.minWords + ' words' : '';
+      console.log('  ' + label + ' ' + t.id + ' (' + t.hits + '/' + t.minHits + ' hits' + depth + '): ' + t.topic);
     });
     console.log('');
   }
-  console.log('Overall: ' + summary.covered + '/' + summary.topics + ' covered, ' + summary.thin + ' thin, ' + summary.missing + ' missing');
+  console.log('Overall: ' + summary.covered + '/' + summary.topics + ' covered, ' + summary.thin + ' thin, ' +
+    summary.shallow + ' shallow, ' + summary.missing + ' missing');
   console.log('Report: ' + path.relative(ROOT, OUT_FILE));
   console.log('This is a keyword heuristic, not a certification of accuracy or completeness.');
 }
