@@ -1,31 +1,31 @@
 {
- "generatedAt": "2026-12-02T08:24:57.041Z",
+ "generatedAt": "2026-12-02T08:28:09.969Z",
  "lessonsAudited": 18,
  "flagged": 2,
- "applied": 1,
- "modelCalls": 9,
- "modelFailures": 47,
+ "applied": 2,
+ "modelCalls": 7,
+ "modelFailures": 83,
  "deadlineHit": false,
  "problems": [
   {
-   "file": "ssc-gd/course/maths/lesson-data-interpretation.html",
-   "quote": "divide the total percentage growth by the number of intervals, not the number of years",
-   "problem": "The formula described (total percentage growth / number of intervals) calculates the arithmetic mean of annual growth rates, not the Compound Annual Growth Rate (CAGR) or the geometric average annual growth rate. CAGR requires the geometric formula: (Ending Value / Beginning Value)^(1/n) - 1. The te",
-   "correction": "calculate the Compound Annual Growth Rate using (Ending Value / Beginning Value)^(1/n) - 1, where n is the number of intervals",
+   "file": "sbi-clerk/course/quant/lesson-ratio-proportion.html",
+   "quote": "Indian currency denominations are fixed (1, 2, 5, 10, 20, 50 paise and 1, 2, 5, 10, 20, 50, 100, 200, 500, 2000 rupees)",
+   "problem": "Lists paise denominations that are no longer legal tender (1, 2, 5, 10, 20, 50 paise) and omits current coins (1, 2, 5, 10, 20 rupees).",
+   "correction": "Indian currency denominations are fixed (1, 2, 5, 10, 20 rupees coins and 10, 20, 50, 100, 200, 500, 2000 rupees notes)",
    "confidence": "high",
    "verified": true,
-   "verifierReason": "Arithmetic mean of total growth misstates CAGR; geometric formula is standard for compound growth.",
+   "verifierReason": "Paise coins demonetised 2011; current coins are ₹1,2,5,10,20. Notes listed correctly.",
    "applied": true
   },
   {
-   "file": "ssc-gd/course/maths/lesson-data-interpretation.html",
-   "quote": "For average annual growth rate over the whole period, the candidate uses the endpoints only: ((Value_final - Value_initial) / Value_initial) × 100 / Number of Intervals",
-   "problem": "This formula calculates the arithmetic mean of the total percentage growth, not the average annual growth rate (CAGR). The correct CAGR formula is [(Value_final / Value_initial)^(1/n) - 1] × 100. The given formula is mathematically incorrect for compound growth.",
-   "correction": "calculate CAGR as [(Value_final / Value_initial)^(1/n) - 1] × 100",
+   "file": "upsc/course/csat/lesson-quant-aptitude.html",
+   "quote": "the digital root of powers of 7 cycles every 6: 7, 4, 1, 7, 4, 1 … Since 100 mod 6 = 4, the digital root equals the fourth element of the cycle, which is 7",
+   "problem": "Cycle: 7^1=7 (dr 7), 7^2=49 (dr 4), 7^3=343 (dr 1), 7^4=2401 (dr 7), 7^5=16807 (dr 4), 7^6=117649 (dr 1). So cycle length 3? Actually digital root of 7^k: 7,4,1,7,4,1... period 3. But they say cycles every 6 and list 6 elements: 7,4,1,7,4,1. That's period 3 but they wrote 6 elements. 100 mod 6 = 4, ",
+   "correction": "the digital root of powers of 7 cycles every 3: 7, 4, 1, 7, 4, 1 … Since 100 mod 3 = 1, the digital root equals the first element of the cycle, which is 7",
    "confidence": "high",
    "verified": true,
-   "verifierReason": "Endpoints-only arithmetic division yields simple average, not compound annual growth rate.",
-   "applied": false
+   "verifierReason": "Cycle length is 3, not 6; correction fixes the period and modulus.",
+   "applied": true
   }
  ]
 }
