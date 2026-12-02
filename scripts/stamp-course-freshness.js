@@ -73,10 +73,20 @@ function pretty(date) {
 
 function line(rel, html) {
   const key = lessonKey(rel);
-  const date = fresh[rel] ||
-    (versions[key] && versions[key].updated) ||
-    (depth[key] && depth[key].at) ||
-    '';
+  // Take the LATEST of the three sources, not the first present. An addon
+  // section changes what the reader sees without touching the page file, so
+  // course-freshness (last commit on the file) understates it while
+  // course-versions records the real change. Showing the oldest source made a
+  // page read "Updated 28 Nov" while its content had changed on 2 Dec.
+  const stampDates = [
+    fresh[rel],
+    versions[key] && versions[key].updated,
+    depth[key] && depth[key].at
+  ]
+    .filter(Boolean)
+    .map((d) => String(d).slice(0, 10))
+    .sort((a, b) => Date.parse(a) - Date.parse(b));
+  const date = stampDates.length ? stampDates[stampDates.length - 1] : '';
   const w = words(html);
   const sections = (html.match(/<h2\b/g) || []).length;
   const bits = [];

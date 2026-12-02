@@ -196,6 +196,9 @@ function generateExam(examKey) {
   idx += '            <div class="progress-bar"><div class="fill" id="course-progress" style="width:0%"></div></div>\n';
   idx += '            <div style="display:flex;justify-content:space-between;font-size:.78em;color:var(--text-muted)"><span id="progress-text">0 of ' + totalLessons + ' lessons complete</span></div>\n';
   idx += '        </div>\n';
+  // The one place a learner can check what the syllabus audit actually verified,
+  // and which lessons moved recently.
+  idx += '        <div style="margin:0 0 18px"><a href="../../coverage.html" style="color:#93c5fd;font-size:.85em;text-decoration:none">Syllabus coverage &amp; what changed &rarr;</a></div>\n';
 
   // "Recently updated" strip: the expander enriches lessons over time, and a
   // returning student needs to see which ones moved without opening all of

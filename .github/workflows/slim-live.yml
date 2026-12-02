@@ -227,6 +227,13 @@ jobs:
           # Soon" because the data engine was never included. This guard keeps
           # the include and the STUDY_DATA key honest.
           node scripts/lib/crash-course.test.js
+      - name: Build the coverage page
+        run: |
+          # The page reads the audit output and the version stamps; regenerate it
+          # so the deployed copy cannot be older than the content behind it.
+          node scripts/audit-syllabus-coverage.js || true
+          node scripts/build-coverage-page.js
+
       - name: Rebuild slim live tree (orphan root)
         run: |
           set -euo pipefail
