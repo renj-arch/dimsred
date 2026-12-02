@@ -1,40 +1,119 @@
 {
- "generatedAt": "2026-12-02T02:40:37.056Z",
+ "generatedAt": "2026-12-02T02:44:34.433Z",
  "lessonsAudited": 18,
- "flagged": 3,
- "applied": 2,
- "modelCalls": 9,
- "modelFailures": 63,
+ "flagged": 11,
+ "applied": 10,
+ "modelCalls": 13,
+ "modelFailures": 67,
  "deadlineHit": false,
  "problems": [
   {
-   "file": "agniveer/course/reasoning/lesson-analogy.html",
-   "quote": "ACE positions 1, 3, 5 → doubled → 2, 6, 10 but given 2‑4‑6 suggests a different rule",
-   "problem": "The arithmetic is wrong: doubling 1, 3, 5 gives 2, 6, 10, not 2, 4, 6. The text correctly says the given 2‑4‑6 suggests a different rule, but the phrase \"doubled → 2, 6, 10\" is incorrectly written as \"doubled → 2, 4, 6\" in the original thought flow.",
-   "correction": "ACE positions 1, 3, 5 → doubled → 2, 6, 10",
+   "file": "cds/course/gk/lesson-indian-economy.html",
+   "quote": "Indian embassies, consulates, and military establishments located abroad",
+   "problem": "Military establishments abroad are not part of a country's economic territory under standard national accounting (UN SNA); only diplomatic missions (embassies/consulates) are included.",
+   "correction": "Indian embassies and consulates located abroad",
    "confidence": "high",
    "verified": true,
-   "verifierReason": "Original text erroneously wrote \"doubled → 2, 4, 6\"; correction gives the correct doubling result 2, 6, 10.",
-   "applied": false
-  },
-  {
-   "file": "agniveer/course/maths/lesson-ratio-proportion.html",
-   "quote": "Verify by weighted average: (2×30 + 12×40 + 3×50) / (2+12+3) = (60+480+150)/17 = 690/17 = ₹40.59 — not ₹42.",
-   "problem": "The weighted average of the claimed ratio 2:12:3 is ₹40.59, not ₹42, proving the ratio is incorrect for the target mean. The inverse-difference method does not generally yield the correct mixing ratio for three ingredients unless the mean lies exactly between two adjacent costs.",
-   "correction": "The inverse-difference method gives an incorrect ratio; the correct ratio for ₹42 must be found by successive two-ingredient alligations.",
-   "confidence": "high",
-   "verified": true,
-   "verifierReason": "Weighted avg of 2:12:3 is ₹40.59, not ₹42; inverse-difference method fails for 3 ingredients unless mean lies between two adjacent costs.",
+   "verifierReason": "UN SNA defines economic territory to include diplomatic missions but not military bases abroad.",
    "applied": true
   },
   {
-   "file": "agniveer/course/maths/lesson-ratio-proportion.html",
-   "quote": "Step 2: Alligate the extremes 120 and 180 to get an intermediate mean. Differences: |120−160| = 40, |180−160| = 20. Ratio of 120‑tea to 180‑tea = 20 : 40 = 1 : 2. This intermediate mixture has cost (1",
-   "problem": "The example uses prices 120, 150, 180 and target 160, but the third variety (₹150) is never introduced in the problem statement preceding this step. The step appears without context.",
-   "correction": "Introduce the three tea varieties (₹120, ₹150, ₹180) and target ₹160 before Step 2.",
+   "file": "cds/course/gk/lesson-indian-economy.html",
+   "quote": "remittances from the large diaspora and investment income on foreign assets typically exceed outflows, so GNP has historically been larger than GDP",
+   "problem": "Remittances are current transfers, not factor income; they do not enter GNP. India's net factor income from abroad has been negative, making GNP smaller than GDP.",
+   "correction": "investment income on foreign assets typically falls short of outflows, so GNP has historically been smaller than GDP",
    "confidence": "high",
    "verified": true,
-   "verifierReason": "Step 2 references three tea varieties (120,150,180) and target 160 without prior introduction; context missing.",
+   "verifierReason": "Remittances are current transfers, not factor income; India's net factor income is negative, so GNP < GDP.",
+   "applied": true
+  },
+  {
+   "file": "cds/course/gk/lesson-indian-economy.html",
+   "quote": "0.633 in the 2022 report",
+   "problem": "The 2022 Human Development Report (released 2022, data for 2021) gives India's HDI as 0.633; the 2023/2024 report (data for 2022) gives 0.644. The paragraph cites the 2022 report but the value matches the 2021 data year; however, the phrasing '2022 report' is correct for the report title. The rankin",
+   "correction": "0.633 in the 2021/2022 report, ranking 132 out of 191; 0.644 in the 2023/2024 report, ranking 134 out of 193",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "2022 HDR (2021 data) HDI 0.633 rank 132/191; 2023/24 HDR (2022 data) HDI 0.644 rank 134/193."
+  },
+  {
+   "file": "cds/course/gk/lesson-indian-economy.html",
+   "quote": "by 2023-24 its share had fallen to roughly eighteen percent",
+   "problem": "Agriculture's share of GVA in 2023-24 (First Advance Estimates) is about 15%, not 18%. 18% was the level around 2019-20.",
+   "correction": "by 2023-24 its share had fallen to roughly fifteen percent",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Agriculture GVA share in 2023-24 (FAE) is ~15%, not 18%.",
+   "applied": true
+  },
+  {
+   "file": "cds/course/gk/lesson-indian-economy.html",
+   "quote": "Recent labour codes passed in 2020 aim to extend social security to gig and platform workers",
+   "problem": "The four labour codes were passed in 2019 and 2020 (Code on Wages 2019; Industrial Relations, Social Security, Occupational Safety codes in 2020). The Social Security Code 2020 includes gig/platform workers. Saying 'passed in 2020' for all codes is inaccurate.",
+   "correction": "Recent labour codes passed in 2019 and 2020 aim to extend social security to gig and platform workers",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Code on Wages passed 2019; other three codes passed 2020.",
+   "applied": true
+  },
+  {
+   "file": "cds/course/gk/lesson-indian-economy.html",
+   "quote": "comprising three RBI deputies and three external members appointed by the government",
+   "problem": "The MPC comprises the Governor (Chair), Deputy Governor in charge of monetary policy (ex officio), one officer of the RBI nominated by the Central Board, and three external members appointed by the government. Not 'three RBI deputies'.",
+   "correction": "comprising the Deputy Governor in charge of monetary policy, one RBI officer nominated by the Central Board, and three external members appointed by the government",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "MPC has 6 members: Governor, Deputy Gov (monetary policy), one RBI officer, three external members. Not three deputies.",
+   "applied": true
+  },
+  {
+   "file": "cds/course/gk/lesson-indian-economy.html",
+   "quote": "The FRBM Act 2003, amended in 2018, mandates the central government to reduce the fiscal deficit to three percent of GDP and the revenue deficit to zero, with an escape clause allowing a deviation of ",
+   "problem": "The 2018 amendment set a fiscal deficit target of 3% of GDP by 2020-21 (later relaxed). The escape clause allows deviation of 0.5% of GDP. The revenue deficit target was removed in 2018 amendment; the Act no longer mandates revenue deficit to zero. The statement is outdated.",
+   "correction": "The FRBM Act 2003, amended in 2018, mandates the central government to reduce the fiscal deficit to three percent of GDP, with an escape clause allowing a deviation of up to 0.5 percent of GDP in case",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "2018 amendment removed revenue deficit target; only fiscal deficit target remains.",
+   "applied": true
+  },
+  {
+   "file": "cds/course/gk/lesson-indian-economy.html",
+   "quote": "corporate tax on domestic and foreign companies under the Finance Act",
+   "problem": "Corporate tax is levied under the Income Tax Act, 1961 (not the Finance Act). The Finance Act only specifies the rates for each assessment year.",
+   "correction": "corporate tax on domestic and foreign companies under the Income Tax Act 1961",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Corporate tax levied under Income Tax Act 1961; Finance Act only prescribes rates.",
+   "applied": true
+  },
+  {
+   "file": "cds/course/gk/lesson-indian-economy.html",
+   "quote": "The Chandra Shekhar government pledged gold to the Bank of England and the Union Bank of Switzerland to secure emergency loans",
+   "problem": "Gold was pledged to the Bank of England and the Bank of Japan (not Union Bank of Switzerland). 20 tonnes to BoE, 47 tonnes to BoJ in 1991.",
+   "correction": "The Chandra Shekhar government pledged gold to the Bank of England and the Bank of Japan to secure emergency loans",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Gold pledged to Bank of England and Bank of Japan, not Union Bank of Switzerland.",
+   "applied": true
+  },
+  {
+   "file": "cds/course/gk/lesson-indian-economy.html",
+   "quote": "The 1991 Industrial Policy Statement reduced the number of industries reserved for the public sector from seventeen to eight and later to three: atomic energy, space, and defence equipment.",
+   "problem": "The 1991 Industrial Policy reduced reserved industries from 17 to 8. Later (in subsequent policies/amendments), it was reduced to 3 (atomic energy, space, defence). The phrase 'and later to three' in the same sentence describing the 1991 statement is misleading; the 1991 statement itself did not red",
+   "correction": "The 1991 Industrial Policy Statement reduced the number of industries reserved for the public sector from seventeen to eight; later policy changes reduced it further to three: atomic energy, space, an",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "1991 policy reduced reserved industries to 8; reduction to 3 came later.",
+   "applied": true
+  },
+  {
+   "file": "cds/course/gk/lesson-indian-economy.html",
+   "quote": "the reverse repo rate, set 35 basis points below the repo",
+   "problem": "The reverse repo rate is currently 25 basis points (0.25 percentage points) below the repo rate, not 35 basis points. Paragraph 6 states the correct spread.",
+   "correction": "the reverse repo rate, set 25 basis points below the repo",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Current RBI rates show reverse repo 25 bps below repo, not 35 bps.",
    "applied": true
   }
  ]
