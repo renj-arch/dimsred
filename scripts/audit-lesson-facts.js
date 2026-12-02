@@ -117,6 +117,62 @@ function lessonParagraphs(html) {
   return paras;
 }
 
+// Deployed pages are the committed file plus the addon section injected at
+// deploy time. Those sections were never audited, so a whole class of generated
+// prose sat outside the fact check; read them here and audit them with the page.
+const addonParagraphsByFile = (() => {
+  const byFile = {};
+  try {
+    const addons = require('./lib/course-addons').load();
+    for (const entry of Object.values(addons.keys || {})) {
+      if (!entry) continue;
+      for (const f of entry.files || []) {
+        const rel = String(f).replace(/\\/g, '/');
+        (byFile[rel] = byFile[rel] || []).push(String(entry.html || ''));
+      }
+    }
+  } catch { /* no addon store: audit the page alone */ }
+  return byFile;
+})();
+
+function addonParagraphs(rel) {
+  const blocks = addonParagraphsByFile[String(rel).replace(/\\/g, '/')] || [];
+  const out = [];
+  const re = /<p[^>]*>([\s\S]*?)<\/p>/g;
+  for (const block of blocks) {
+    let m;
+    while ((m = re.exec(block)) !== null) {
+      const text = m[1].replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ').trim();
+      if (text.length >= 120) out.push(text);
+    }
+  }
+  return out;
+}
+
+// The practice block (question, options, answer, explanation) carries claims a
+// reader is graded on, and it was excluded from the audit entirely. The wrong
+// case citation in the Polity lesson lived in exactly this block. Read it, but
+// flag only: the answers are stored as a JS array inside the page, and rewriting
+// a quote there would inject markup into that array.
+function questionParagraphs(html) {
+  const m = String(html).match(/(?:var|const|let)\s+practiceQs\s*=\s*(\[[\s\S]*?\])\s*;/);
+  if (!m) return [];
+  let list;
+  try { list = JSON.parse(m[1]); } catch { return []; }
+  const out = [];
+  for (const q of list) {
+    if (!q || typeof q !== 'object') continue;
+    const opts = Array.isArray(q.options) ? q.options.map((o) => String((o && o.t) || o)).join(' / ') : '';
+    const marked = Array.isArray(q.options) ? q.options.find((o) => o && o.c) : null;
+    const answer = String(q.answer || (marked && marked.t) || '');
+    const explain = String(q.fact || q.explanation || q.sol || '');
+    const text = ['[practice question] ' + String(q.text || q.question || ''), opts, 'Answer: ' + answer, 'Explanation: ' + explain]
+      .filter(Boolean).join(' ').replace(/\s+/g, ' ').trim();
+    if (text.length >= 80) out.push(text);
+  }
+  return out;
+}
+
 function extractJson(text) {
   const first = String(text || '').indexOf('{');
   if (first < 0) return null;
@@ -381,44 +437,53 @@ async function main() {
     const rel = relOf(file);
     let html;
     try { html = fs.readFileSync(file, 'utf8'); } catch (e) { return; }
-    const paras = lessonParagraphs(html);
-    if (!paras.length) return;
+    const paras = lessonParagraphs(html).concat(addonParagraphs(rel));
+    const qParas = questionParagraphs(html);
+    if (!paras.length && !qParas.length) return;
 
     audited++;
-    for (let i = 0; i < paras.length; i += PARAS_PER_CALL) {
-      const chunk = paras.slice(i, i + PARAS_PER_CALL);
-      let problems = [];
-      try {
-        problems = await auditParagraphs(chunk);
-        callsOk++;
-      } catch (e) {
-        callsFail++;
-        console.error('  ' + rel + ': model call failed - ' + e.message);
-        continue;
-      }
-      // Nothing is published or applied on one model's word alone.
-      problems = await verifyProblems(problems, rel);
-      for (const p of problems) {
-        if (!p || !p.quote) continue;
-        flagged++;
-        const record = {
-          file: rel,
-          quote: String(p.quote).slice(0, 200),
-          problem: String(p.problem || '').slice(0, 300),
-          correction: String(p.correction || '').slice(0, 200),
-          confidence: p.confidence === 'high' ? 'high' : 'medium',
-          verified: true,
-          verifierReason: p.verifierReason || ''
-        };
-        if (APPLY && record.confidence === 'high' && record.correction) {
-          record.applied = applyCorrection(file, record.quote, record.correction, record.problem);
-          if (record.applied) applied++;
+
+    async function runChunks(list, allowApply) {
+      for (let i = 0; i < list.length; i += PARAS_PER_CALL) {
+        const chunk = list.slice(i, i + PARAS_PER_CALL);
+        let problems = [];
+        try {
+          problems = await auditParagraphs(chunk);
+          callsOk++;
+        } catch (e) {
+          callsFail++;
+          console.error('  ' + rel + ': model call failed - ' + e.message);
+          continue;
         }
-        results.push(record);
-        console.log('  [' + record.confidence + '] ' + rel + '\n      "' + record.quote +
-          '"\n      -> ' + record.problem + '\n      fix: ' + record.correction + (record.applied ? '  (applied)' : ''));
+        // Nothing is published or applied on one model's word alone.
+        problems = await verifyProblems(problems, rel);
+        for (const p of problems) {
+          if (!p || !p.quote) continue;
+          flagged++;
+          const record = {
+            file: rel,
+            quote: String(p.quote).slice(0, 200),
+            problem: String(p.problem || '').slice(0, 300),
+            correction: String(p.correction || '').slice(0, 200),
+            confidence: p.confidence === 'high' ? 'high' : 'medium',
+            verified: true,
+            verifierReason: p.verifierReason || ''
+          };
+          if (APPLY && allowApply && record.confidence === 'high' && record.correction) {
+            record.applied = applyCorrection(file, record.quote, record.correction, record.problem);
+            if (record.applied) applied++;
+          }
+          results.push(record);
+          console.log('  [' + record.confidence + '] ' + rel + '\n      "' + record.quote +
+            '"\n      -> ' + record.problem + '\n      fix: ' + record.correction + (record.applied ? '  (applied)' : ''));
+        }
       }
     }
+
+    await runChunks(paras, true);
+    // Question text and explanations are graded claims, but they live in a JS
+    // array: flag them for a human/agent fix instead of rewriting into it.
+    if (qParas.length) await runChunks(qParas, false);
     // Mark this lesson done and publish immediately, so a cancellation keeps it.
     state.lessons[rel] = new Date().toISOString();
     // Record the exact prose version that was audited, and whether it is clean,
