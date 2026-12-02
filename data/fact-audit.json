@@ -1,118 +1,30 @@
 {
- "generatedAt": "2026-12-02T20:21:25.167Z",
+ "generatedAt": "2026-12-02T20:24:02.914Z",
  "lessonsAudited": 19,
- "flagged": 11,
- "applied": 4,
+ "flagged": 2,
+ "applied": 0,
  "modelCalls": 10,
- "modelFailures": 129,
+ "modelFailures": 117,
  "deadlineHit": false,
  "problems": [
   {
-   "file": "nda/course/gat/lesson-general-science.html",
-   "quote": "Inelastic (KE not conserved, objects may stick — coefficient of restitution e 1)",
-   "problem": "The coefficient of restitution for inelastic collisions is missing a relational operator; it should be e < 1 (or 0 < e < 1 for partially inelastic, e = 0 for perfectly inelastic).",
-   "correction": "Inelastic (KE not conserved, objects may stick — coefficient of restitution e < 1)",
+   "file": "rbi/course/quant/lesson-data-interpretation.html",
+   "quote": "If X = 250 and Y = 200, the direct percentage is 80 %. The reciprocal is 125 %; the distance from 100 % is 25 %, so the answer is 100 % − 25 % = 75 %?",
+   "problem": "The example incorrectly states that the direct percentage (Y/X) is 80% and then claims the reciprocal-percentage trick yields 75%, which is wrong; the correct answer for \"what percentage of X is Y?\" is 80%. The trick described does not apply to this question type.",
+   "correction": "If X = 250 and Y = 200, the direct percentage (Y/X) is 80%. The reciprocal-percentage trick described does not apply to \"what percentage of X is Y?\" questions; it is only valid for \"by what percent is",
    "confidence": "high",
    "verified": true,
-   "verifierReason": "Original missing relational operator for e; correction e<1 is standard physics definition.",
+   "verifierReason": "Original misapplies reciprocal trick to 'Y as % of X' question; correction correctly identifies proper use case.",
    "applied": false
   },
   {
-   "file": "nda/course/gat/lesson-general-science.html",
-   "quote": "Step-up (N_s N_p) increases voltage, decreases current — used in power transmission (high voltage reduces I²R losses). Step-down (N_s N_p) for domestic use.",
-   "problem": "The inequalities for step-up and step-down transformers are missing relational operators; they should be N_s > N_p and N_s < N_p respectively.",
-   "correction": "Step-up (N_s > N_p) increases voltage, decreases current — used in power transmission (high voltage reduces I²R losses). Step-down (N_s < N_p) for domestic use.",
+   "file": "neet/course/physics/lesson-laws-of-motion.html",
+   "quote": "At an angle θ measured from the lowest point, the radial forces are tension T toward the centre and the radial component of weight mg cosθ (directed outward when the particle is above the horizontal).",
+   "problem": "The radial component of weight is mg cosθ directed inward (toward the centre) when the particle is above the horizontal (θ between 90° and 270°), not outward.",
+   "correction": "At an angle θ measured from the lowest point, the radial forces are tension T toward the centre and the radial component of weight mg cosθ (directed inward when the particle is above the horizontal).",
    "confidence": "high",
    "verified": true,
-   "verifierReason": "Original missing relational operators for turns ratio; correction N_s>N_p and N_s<N_p is standard transformer theory.",
-   "applied": false
-  },
-  {
-   "file": "nda/course/gat/lesson-general-science.html",
-   "quote": "Lens Formula: 1/f = 1/v − 1/u",
-   "problem": "Sign convention error: the standard Cartesian sign convention (used in NCERT and most Indian textbooks) gives 1/f = 1/v + 1/u, not 1/v − 1/u. The formula 1/f = 1/v − 1/u corresponds to the real-is-positive convention, which is not the standard taught for UPSC.",
-   "correction": "Lens Formula: 1/f = 1/v + 1/u",
-   "confidence": "high",
-   "verified": true,
-   "verifierReason": "Cartesian sign convention (NCERT/UPSC standard) uses 1/f = 1/v + 1/u; 1/v - 1/u is real-is-positive convention.",
-   "applied": false
-  },
-  {
-   "file": "nda/course/gat/lesson-general-science.html",
-   "quote": "Indigo 450–485 nm",
-   "problem": "Indigo is not a distinct spectral band in modern physics; Newton added it to make seven colours. The typical visible spectrum is divided into six main bands (V, B, G, Y, O, R). The wavelength range assigned to indigo here is arbitrary and not standard.",
-   "correction": "(remove Indigo line or note: modern spectrum omits indigo; Violet ~380–450 nm, Blue ~450–495 nm)",
-   "confidence": "high",
-   "verified": true,
-   "verifierReason": "Indigo is not a distinct spectral band in modern physics; Newton added it for seven colours. Modern spectrum uses six bands (V,B,G,Y,O,R).",
-   "applied": true
-  },
-  {
-   "file": "nda/course/gat/lesson-general-science.html",
-   "quote": "angle critical angle (θ_c = sin⁻¹(n₂/n₁))",
-   "problem": "Missing phrase 'greater than or equal to the'. TIR occurs when angle of incidence is greater than or equal to the critical angle, not 'at angle critical angle'.",
-   "correction": "angle ≥ critical angle (θ_c = sin⁻¹(n₂/n₁))",
-   "confidence": "high",
-   "verified": true,
-   "verifierReason": "TIR occurs when angle of incidence ≥ critical angle, not 'at angle critical angle'. Correction adds necessary '≥'.",
-   "applied": false
-  },
-  {
-   "file": "nda/course/gat/lesson-general-science.html",
-   "quote": "Fringe width β = λD/d",
-   "problem": "This is the formula for Young's double-slit interference fringe width, not a general 'fringe width' for all interference. It is correct in context but should be qualified.",
-   "correction": "Fringe width (Young's double slit) β = λD/d",
-   "confidence": "medium",
-   "verified": true,
-   "verifierReason": "Formula β=λD/d is specific to Young's double-slit; labelling it general 'fringe width' is misleading. Qualification needed."
-  },
-  {
-   "file": "nda/course/gat/lesson-general-science.html",
-   "quote": "Magnifying power = L/f₀ × D/fₑ",
-   "problem": "The formula for compound microscope magnifying power (image at near point D) is M = (L/f₀) × (1 + D/fₑ) or approximately (L/f₀) × (D/fₑ) only if final image at infinity. The given formula is for final image at infinity (D = least distance of distinct vision, usually 25 cm). It should specify conditi",
-   "correction": "Magnifying power (final image at infinity) = (L/f₀) × (D/fₑ)",
-   "confidence": "medium",
-   "verified": true,
-   "verifierReason": "Given formula M=(L/f₀)×(D/fₑ) applies only when final image at infinity; must specify condition."
-  },
-  {
-   "file": "nda/course/gat/lesson-general-science.html",
-   "quote": "Moore's Law: transistor count doubles ~every 2 years (Gordon Moore, 1965)",
-   "problem": "Moore's original 1965 paper predicted doubling every year; he revised it to every two years in 1975. The statement 'doubles ~every 2 years (Gordon Moore, 1965)' conflates the original and revised versions.",
-   "correction": "Moore's Law: transistor count doubles ~every 2 years (Gordon Moore, revised 1975; originally 1 year in 1965)",
-   "confidence": "high",
-   "verified": true,
-   "verifierReason": "Moore's 1965 paper predicted doubling every year; revised to two years in 1975. Original conflates both.",
-   "applied": true
-  },
-  {
-   "file": "nda/course/gat/lesson-general-science.html",
-   "quote": "Modern chips: ~10-50 billion transistors (Apple M2 Ultra: 134B, NVIDIA H100: 80B)",
-   "problem": "The range '10-50 billion' is inconsistent with the examples given (80B and 134B). The range should be updated.",
-   "correction": "Modern chips: ~50-150 billion transistors (Apple M2 Ultra: 134B, NVIDIA H100: 80B)",
-   "confidence": "high",
-   "verified": true,
-   "verifierReason": "Range '10-50 billion' contradicts examples (80B, 134B). Updated range ~50-150 billion matches examples.",
-   "applied": true
-  },
-  {
-   "file": "nda/course/gat/lesson-general-science.html",
-   "quote": "Binding energy per nucleon vs mass number curve — maximum at Fe-56 (most stable)",
-   "problem": "The maximum binding energy per nucleon is at Ni-62 (~8.79 MeV), not Fe-56 (~8.79 MeV but slightly lower). Fe-56 is often cited as most stable due to lowest mass per nucleon, but Ni-62 has the highest binding energy per nucleon. This is a common simplification but technically incorrect.",
-   "correction": "Binding energy per nucleon vs mass number curve — maximum at Ni-62 (Fe-56 is often cited as most stable due to lowest mass per nucleon)",
-   "confidence": "high",
-   "verified": true,
-   "verifierReason": "Maximum binding energy per nucleon is at Ni-62 (~8.79 MeV), not Fe-56. Fe-56 has lowest mass per nucleon.",
-   "applied": true
-  },
-  {
-   "file": "nda/course/gat/lesson-general-science.html",
-   "quote": "Robert Boyle ( The Sceptical Chymist , 1661 — defined element)",
-   "problem": "Boyle's 'The Sceptical Chymist' (1661) argued against the four elements and proposed corpuscular theory, but did not give a modern definition of element. Lavoisier defined element as a substance that cannot be broken down by chemical means (1789). Boyle's work was a step but not the definition.",
-   "correction": "Robert Boyle (The Sceptical Chymist, 1661 — argued against classical elements, corpuscular theory)",
-   "confidence": "high",
-   "verified": true,
-   "verifierReason": "Boyle's 1661 work argued against classical elements but did not define 'element' in modern sense; Lavoisier (1789) did.",
+   "verifierReason": "Radial component of weight is mg cosθ toward centre when θ∈(90°,270°); original says outward, which is wrong.",
    "applied": false
   }
  ]
