@@ -1,21 +1,60 @@
 {
- "generatedAt": "2026-12-02T11:03:49.501Z",
+ "generatedAt": "2026-12-02T11:07:29.623Z",
  "lessonsAudited": 19,
- "flagged": 1,
+ "flagged": 5,
  "applied": 1,
- "modelCalls": 10,
- "modelFailures": 108,
+ "modelCalls": 12,
+ "modelFailures": 137,
  "deadlineHit": false,
  "problems": [
   {
-   "file": "ssc-gd/course/reasoning/lesson-series.html",
-   "quote": "Oₖ₊₁ = Oₖ + 3 (since Oₖ₊₁ = T₂ₖ₊₁ = T₂ₖ + 3 = 2·Oₖ + 3)",
-   "problem": "The derivation incorrectly states Oₖ₊₁ = Oₖ + 3. From the example series 1, 2, 5, 10, 13, 26, 29, 58, the odd-indexed terms are O₁=1, O₂=5, O₃=13, O₃=29. The recurrence is Oₖ₊₁ = 2·Oₖ + 3, not Oₖ + 3.",
-   "correction": "Oₖ₊₁ = 2·Oₖ + 3",
+   "file": "ssc-gd/course/reasoning/lesson-puzzles.html",
+   "quote": "faces the person who sits faces the centre of the circle",
+   "problem": "The bridge clue example is garbled: it repeats \"faces\" and lacks a clear subject for the second \"faces\", making the logical relation incoherent.",
+   "correction": "faces the person who sits at the centre of the circle",
    "confidence": "high",
    "verified": true,
-   "verifierReason": "Original states Oₖ₊₁ = Oₖ + 3 but correctly derives 2·Oₖ + 3; correction fixes the typo.",
+   "verifierReason": "Original repeats 'faces' and lacks subject for second 'faces', making logic incoherent. Correction fixes grammar and meaning.",
+   "applied": false
+  },
+  {
+   "file": "upsc/course/csat/lesson-quant-aptitude.html",
+   "quote": "7 1 00 divided by 5",
+   "problem": "The exponent is written with spaces as '1 00' instead of '100'; same issue appears in '2 1', '2 2', '2 3', '2 4', '2 1 00', '2 4 ) 2 5', '1 2 5'.",
+   "correction": "7^100 divided by 5",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Original uses spaced digits '1 00' for exponent 100; correction 7^100 is standard notation.",
+   "applied": false
+  },
+  {
+   "file": "upsc/course/csat/lesson-quant-aptitude.html",
+   "quote": "unit digit of 7 5 3",
+   "problem": "The exponent is written with spaces as '5 3' instead of '53'.",
+   "correction": "unit digit of 7^53",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Original uses spaced digits '5 3' for exponent 53; correction 7^53 is standard notation.",
+   "applied": false
+  },
+  {
+   "file": "upsc/course/csat/lesson-quant-aptitude.html",
+   "quote": "the time when all meet at the starting point is the LCM of their individual lap times",
+   "problem": "This is only true if all runners start at the same time from the starting point. The paragraph later correctly addresses staggered starts, but this sentence as a standalone statement is incomplete/misleading without the condition 'if they start together'.",
+   "correction": "the time when all meet at the starting point (if they start together) is the LCM of their individual lap times",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Standalone statement omits the necessary condition that runners start together.",
    "applied": true
+  },
+  {
+   "file": "upsc/course/csat/lesson-quant-aptitude.html",
+   "quote": "the number of distinct meeting points on the track equals the relative speed divided by the GCD of their speeds (when expressed in integer units per lap)",
+   "problem": "For two runners moving in the same direction on a circular track, the number of distinct meeting points is |v1 - v2| / GCD(v1, v2) when speeds are in integer units per lap. The text says 'relative speed divided by the GCD of their speeds'. Relative speed is |v1 - v2| for same direction, v1+v2 for op",
+   "correction": "the number of distinct meeting points on the track equals the relative speed divided by the GCD of their speeds (when expressed in integer units per lap, for same direction; for opposite directions, u",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "Formula for distinct meeting points differs for opposite directions; original is ambiguous."
   }
  ]
 }
