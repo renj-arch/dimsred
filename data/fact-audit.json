@@ -1,10 +1,70 @@
 {
- "generatedAt": "2026-12-02T21:04:21.210Z",
+ "generatedAt": "2026-12-02T21:08:52.601Z",
  "lessonsAudited": 19,
- "flagged": 0,
- "applied": 0,
- "modelCalls": 6,
- "modelFailures": 93,
+ "flagged": 6,
+ "applied": 3,
+ "modelCalls": 10,
+ "modelFailures": 87,
  "deadlineHit": false,
- "problems": []
+ "problems": [
+  {
+   "file": "upsc/course/opt-physics/lesson-paper1.html",
+   "quote": "V(x) = 0 for 0 ¼ e -mωx²/2ℏ",
+   "problem": "The description of the infinite square well potential is garbled and contains the harmonic oscillator ground state wavefunction instead of the correct potential definition.",
+   "correction": "V(x) = 0 for 0 < x < a and infinite elsewhere",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Original shows harmonic oscillator Gaussian, not infinite square well potential. Correction gives correct piecewise definition.",
+   "applied": false
+  },
+  {
+   "file": "upsc/course/opt-physics/lesson-paper1.html",
+   "quote": "excited states are standing waves with nodes at the boundaries",
+   "problem": "The infinite square well eigenfunctions are standing waves with nodes at the boundaries, but the preceding text does not correctly state the potential or the ground state wavefunction.",
+   "correction": "eigenfunctions are standing waves sin(nπx/a) with nodes at x=0 and x=a",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Original statement is vague; correction supplies the exact eigenfunctions sin(nπx/a) with correct boundary nodes.",
+   "applied": true
+  },
+  {
+   "file": "upsc/course/opt-physics/lesson-paper1.html",
+   "quote": "The free particle V = 0 has continuous spectrum E = p²/2m with plane wave eigenfunctions e ikx , which are not normalizable in the usual sense but can be normalized in a box or as delta functions.",
+   "problem": "The phrase \"normalized in a box or as delta functions\" is misleading; plane waves are normalized to a Dirac delta function in the continuum, not \"in a box\" (which implies periodic boundary conditions giving discrete k).",
+   "correction": "plane wave eigenfunctions e^{ikx}, normalized to a Dirac delta function in the continuum",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "Plane waves are normalized to Dirac delta in continuum; 'in a box' implies discrete k and is a different regularization."
+  },
+  {
+   "file": "upsc/course/opt-physics/lesson-paper1.html",
+   "quote": "For a rectangular barrier V(x) = V₀ for 0 -2κa for κa ≫ 1, where κ = √(2m(V₀ − E))/ℏ.",
+   "problem": "The transmission coefficient formula is missing the leading factor and the barrier region definition is garbled (\"for 0 -2κa\"). The correct approximate transmission is T ≈ (16E(V₀−E)/V₀²) e^{-2κa}.",
+   "correction": "T ≈ (16E(V₀−E)/V₀²) e^{-2κa} for κa ≫ 1",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Original barrier definition and transmission formula are garbled; correction gives standard WKB result for thick barrier.",
+   "applied": false
+  },
+  {
+   "file": "upsc/course/opt-physics/lesson-paper1.html",
+   "quote": "integrating the Schrödinger equation across x = 0 gives the discontinuity condition φ'(0+) − φ'(0−) = −2mα/ℏ² φ(0)",
+   "problem": "The sign in the discontinuity condition for an attractive delta potential V(x) = -αδ(x) is wrong; it should be +2mα/ℏ² φ(0).",
+   "correction": "φ'(0+) − φ'(0−) = +2mα/ℏ² φ(0)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "For V=-αδ(x) (α>0), integrating gives φ'(0+)-φ'(0-)=+2mα/ℏ² φ(0). Original sign is wrong.",
+   "applied": true
+  },
+  {
+   "file": "upsc/course/opt-physics/lesson-paper1.html",
+   "quote": "The scattering states show a transmission coefficient T = 1/(1 + m²α²/ℏ⁴k²) that approaches zero at low energies",
+   "problem": "For an attractive delta potential, the transmission coefficient at low energy (k→0) approaches 1, not 0. The formula given is for a repulsive delta potential.",
+   "correction": "For attractive delta, T → 1 as k → 0; the given formula applies to repulsive delta",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "For attractive delta, T→1 as k→0; given formula T=1/(1+m²α²/ℏ⁴k²) describes repulsive delta.",
+   "applied": true
+  }
+ ]
 }
