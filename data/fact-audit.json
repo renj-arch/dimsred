@@ -1,20 +1,51 @@
 {
- "generatedAt": "2026-12-02T23:03:49.609Z",
+ "generatedAt": "2026-12-02T23:06:46.233Z",
  "lessonsAudited": 19,
- "flagged": 1,
- "applied": 0,
- "modelCalls": 8,
- "modelFailures": 74,
+ "flagged": 4,
+ "applied": 1,
+ "modelCalls": 9,
+ "modelFailures": 96,
  "deadlineHit": false,
  "problems": [
   {
-   "file": "ibps-po/course/quant/lesson-number-system.html",
-   "quote": "Answer: 2 Explanation: The cyclicity of 2 mod 7 is 3 (2¹≡2, 2²≡4, 2³≡1). Since 45 = 3×15, we have 2⁴⁵ = (2³)¹⁵ ≡ 1¹⁵ ≡ 1 mod 7. Remainder = 1.",
-   "problem": "The explanation correctly calculates the remainder as 1, but the stated Answer is 2.",
-   "correction": "Answer: 1",
+   "file": "jee/course/chemistry/lesson-physical-chemistry.html",
+   "quote": "spin (mₛ) arises from relativistic quantum mechanics",
+   "problem": "Electron spin is an intrinsic quantum property, not a consequence of relativistic quantum mechanics; the Dirac equation (relativistic) predicts spin but spin itself is not 'from' relativity.",
+   "correction": "spin (mₛ) is an intrinsic quantum property",
    "confidence": "high",
    "verified": true,
-   "verifierReason": "Explanation correctly computes remainder 1, but stated answer is 2; correction fixes the mismatch."
+   "verifierReason": "Spin is intrinsic; Dirac equation predicts it but does not originate it.",
+   "applied": true
+  },
+  {
+   "file": "jee/course/chemistry/lesson-physical-chemistry.html",
+   "quote": "a process is spontaneous if ΔG 0",
+   "problem": "Missing inequality sign; should be ΔG < 0 for spontaneity.",
+   "correction": "a process is spontaneous if ΔG < 0",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Spontaneity requires ΔG < 0; original omitted inequality sign.",
+   "applied": false
+  },
+  {
+   "file": "jee/course/chemistry/lesson-solutions-electrochemistry.html",
+   "quote": "The Debye–Hückel limiting law, log₁₀ γ = −A z² √I",
+   "problem": "Missing factor of 1/2 in the Debye-Hückel limiting law formula for mean ionic activity coefficient.",
+   "correction": "The Debye–Hückel limiting law, log₁₀ γ± = −A |z+z-| √I",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Original uses single-ion z²; limiting law for mean activity coefficient requires |z+z-|.",
+   "applied": false
+  },
+  {
+   "file": "jee/course/chemistry/lesson-solutions-electrochemistry.html",
+   "quote": "log₁₀γ = ‑A z²√I / (1 + Ba√I) + bI",
+   "problem": "Extended Debye-Hückel equation uses z² instead of |z+z-| for mean activity coefficient of electrolyte.",
+   "correction": "log₁₀γ± = ‑A |z+z-|√I / (1 + Ba√I) + bI",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Extended equation for mean activity coefficient must use |z+z-|, not z².",
+   "applied": false
   }
  ]
 }
