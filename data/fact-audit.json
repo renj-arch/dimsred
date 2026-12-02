@@ -1,30 +1,30 @@
 {
- "generatedAt": "2026-12-02T08:22:04.184Z",
+ "generatedAt": "2026-12-02T08:24:57.041Z",
  "lessonsAudited": 18,
  "flagged": 2,
- "applied": 0,
- "modelCalls": 10,
- "modelFailures": 38,
+ "applied": 1,
+ "modelCalls": 9,
+ "modelFailures": 47,
  "deadlineHit": false,
  "problems": [
   {
-   "file": "rrb-station-master/course/maths/lesson-simple-compound-interest.html",
-   "quote": "A = 1,00,000 (1 + 12 ÷ 400) 12",
-   "problem": "Missing exponent notation; the quarterly compounding formula requires the exponent 12 (4 quarters × 3 years) to be shown as a superscript.",
-   "correction": "A = 1,00,000 (1 + 12 ÷ 400)¹²",
+   "file": "ssc-gd/course/maths/lesson-data-interpretation.html",
+   "quote": "divide the total percentage growth by the number of intervals, not the number of years",
+   "problem": "The formula described (total percentage growth / number of intervals) calculates the arithmetic mean of annual growth rates, not the Compound Annual Growth Rate (CAGR) or the geometric average annual growth rate. CAGR requires the geometric formula: (Ending Value / Beginning Value)^(1/n) - 1. The te",
+   "correction": "calculate the Compound Annual Growth Rate using (Ending Value / Beginning Value)^(1/n) - 1, where n is the number of intervals",
    "confidence": "high",
    "verified": true,
-   "verifierReason": "Missing exponent notation; quarterly compounding over 3 years requires exponent 12.",
-   "applied": false
+   "verifierReason": "Arithmetic mean of total growth misstates CAGR; geometric formula is standard for compound growth.",
+   "applied": true
   },
   {
-   "file": "rrb-station-master/course/maths/lesson-simple-compound-interest.html",
-   "quote": "A = 1,00,000 (1 + 12 ÷ 1200) 36",
-   "problem": "Missing exponent notation; the monthly compounding formula requires the exponent 36 (12 months × 3 years) to be shown as a superscript.",
-   "correction": "A = 1,00,000 (1 + 12 ÷ 1200)³⁶",
+   "file": "ssc-gd/course/maths/lesson-data-interpretation.html",
+   "quote": "For average annual growth rate over the whole period, the candidate uses the endpoints only: ((Value_final - Value_initial) / Value_initial) × 100 / Number of Intervals",
+   "problem": "This formula calculates the arithmetic mean of the total percentage growth, not the average annual growth rate (CAGR). The correct CAGR formula is [(Value_final / Value_initial)^(1/n) - 1] × 100. The given formula is mathematically incorrect for compound growth.",
+   "correction": "calculate CAGR as [(Value_final / Value_initial)^(1/n) - 1] × 100",
    "confidence": "high",
    "verified": true,
-   "verifierReason": "Missing exponent notation; monthly compounding over 3 years requires exponent 36.",
+   "verifierReason": "Endpoints-only arithmetic division yields simple average, not compound annual growth rate.",
    "applied": false
   }
  ]
