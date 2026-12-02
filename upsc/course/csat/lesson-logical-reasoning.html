@@ -3244,6 +3244,59 @@ Question: Is it sufficient to conclude that Maya’s project has a recipe?</div>
 <p>Classical logic is monotonic: adding premises never retracts conclusions. Many puzzle scenarios, however, involve <strong>default assumptions</strong> that hold unless contradicted — e.g., “normally a person tells the truth” or “by default a vehicle follows the shortest route”. Reiter’s <strong>default logic</strong> formalises this with rules of the form <em>α : β / γ</em> meaning “if α is believed and β is consistent, then conclude γ”. An <strong>extension</strong> is a fixed point of the operator that adds conclusions of applicable defaults. A default theory may have zero, one, or multiple extensions, reflecting ambiguity. In data‑sufficiency questions, a statement like “Unless otherwise stated, all participants are honest” introduces a default: <em>Honest(x) : ¬Dishonest(x) / Honest(x)</em>. If another statement asserts “Participant A lied”, the default for A is blocked, but defaults for others remain. The candidate must compute the set of extensions: each extension corresponds to a possible world consistent with the defaults and the explicit facts. Sufficiency of a statement is then evaluated across all extensions — if the target proposition holds in every extension, the statement is sufficient; if it fails in at least one, it is not. A practical algorithm for small theories: enumerate all subsets of defaults, test consistency with facts, and collect maximal consistent sets. Because the number of defaults in exam items is usually ≤ 4, exhaustive enumeration is trivial. Recognising the non‑monotonic layer prevents the common error of treating a default as a hard rule and over‑constraining the model.</p>
 
 <h3>Metric Temporal Constraints and Difference Bounds Matrices</h3>
+<!-- passage-cartoon:c311583667af -->
+<figure class="passage-cartoon" data-cartoon="c311583667af">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
+  <g stroke="#1f2937" stroke-width="3" fill="none">
+    <!-- Central DBM Grid (6x6) -->
+    <rect x="180" y="50" width="200" height="200" stroke-width="2"/>
+    <line x1="213" y1="50" x2="213" y2="250" stroke-width="1.5"/>
+    <line x1="246" y1="50" x2="246" y2="250" stroke-width="1.5"/>
+    <line x1="279" y1="50" x2="279" y2="250" stroke-width="1.5"/>
+    <line x1="312" y1="50" x2="312" y2="250" stroke-width="1.5"/>
+    <line x1="345" y1="50" x2="345" y2="250" stroke-width="1.5"/>
+    <line x1="180" y1="83" x2="380" y2="83" stroke-width="1.5"/>
+    <line x1="180" y1="116" x2="380" y2="116" stroke-width="1.5"/>
+    <line x1="180" y1="149" x2="380" y2="149" stroke-width="1.5"/>
+    <line x1="180" y1="182" x2="380" y2="182" stroke-width="1.5"/>
+    <line x1="180" y1="215" x2="380" y2="215" stroke-width="1.5"/>
+    <!-- Diagonal highlight (negative check) -->
+    <line x1="180" y1="50" x2="380" y2="250" stroke="#b91c1c" stroke-width="2.5" stroke-dasharray="6,4"/>
+    <!-- Top-left: Constraint Graph -->
+    <circle cx="80" cy="100" r="22" stroke-width="2.5"/>
+    <text x="80" y="135" font-size="12" text-anchor="middle" fill="#1f2937">Event A</text>
+    <circle cx="80" cy="180" r="22" stroke-width="2.5"/>
+    <text x="80" y="215" font-size="12" text-anchor="middle" fill="#1f2937">Event B</text>
+    <line x1="102" y1="100" x2="158" y2="180" stroke-width="2.5" marker-end="url(#arrow)"/>
+    <text x="125" y="130" font-size="11" fill="#1f2937">+30 min</text>
+    <!-- Top-right: Floyd-Warshall loops -->
+    <rect x="420" y="50" width="120" height="80" rx="6" stroke-width="2.5"/>
+    <text x="480" y="72" font-size="13" text-anchor="middle" fill="#1f2937">3 Nested Loops</text>
+    <text x="480" y="92" font-size="11" text-anchor="middle" fill="#1f2937">Propagate Minima</text>
+    <text x="480" y="112" font-size="11" text-anchor="middle" fill="#1f2937">O(n³)</text>
+    <!-- Bottom-left: Incremental Update -->
+    <rect x="40" y="240" width="160" height="50" rx="6" stroke-width="2.5"/>
+    <text x="120" y="262" font-size="12" text-anchor="middle" fill="#1f2937">New Constraint</text>
+    
+    <!-- Bottom-right: Query Answer -->
+    <rect x="360" y="240" width="160" height="50" rx="6" stroke-width="2.5"/>
+    <text x="440" y="262" font-size="12" text-anchor="middle" fill="#1f2937">Query: xj - xi</text>
+    
+    <!-- Arrow marker -->
+    <defs>
+      <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto" markerUnits="strokeWidth">
+        <path d="M0,0 L0,6 L6,3 Z" fill="#1f2937"/>
+      </marker>
+    </defs>
+  </g>
+  <!-- Bottom caption strip -->
+  <rect x="14" y="290" width="532" height="24" fill="#1f2937" rx="3"/>
+  <text x="280" y="283.8" font-size="13" text-anchor="middle" fill="#fbf7ec" font-weight="bold">Metric Temporal Constraints and Difference Bounds Matrices</text>
+</svg></div>
+  <figcaption>Metric Temporal Constraints and Difference Bounds Matrices</figcaption>
+</figure>
+
 <p>Scheduling puzzles often include precise temporal offsets: “Event B starts exactly 30 minutes after Event A ends”, “The gap between C and D is at most 15 minutes”. These are <strong>difference constraints</strong> of the form <em>x<sub>j</sub> − x<sub>i</sub> ≤ c</em> where <em>x</em> variables denote start times. The system can be represented as a weighted directed graph with an edge <em>i → j</em> of weight <em>c</em>. Consistency of the whole set is equivalent to the absence of a negative‑weight cycle. The <strong>Difference Bounds Matrix (DBM)</strong> stores the tightest known upper bound for each pair (i,j). The Floyd‑Warshall algorithm (or incremental Bellman‑Ford) computes the all‑pairs shortest paths, yielding the canonical DBM. If any diagonal entry becomes negative, the constraints are inconsistent. When a new constraint arrives (e.g., from an additional statement), the DBM can be updated in O(n²) by relaxing the affected rows and columns. For exam puzzles with ≤ 6 events, a hand‑executed DBM is feasible: initialise a 6×6 matrix with ∞, set diagonal 0, insert each constraint as an edge, run three nested loops to propagate minima, then read off the earliest/latest feasible times. The DBM also supports <strong>query answering</strong>: the minimum possible value of <em>x<sub>j</sub> − x<sub>i</sub></em> is the negative of the entry (j,i) after closure. This technique turns a seemingly combinatorial scheduling problem into a deterministic matrix computation, eliminating case‑by‑case timeline drawing.</p>
 
 <h3>Game‑Theoretic Equilibrium Analysis in Multi‑Agent Logical Games</h3>
