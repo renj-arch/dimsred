@@ -21,53 +21,37 @@ h1{font-size:1.5em;margin:0 0 6px}
 <h1>Resolution Refutation and Clause Learning for Propositional Puzzle Solving</h1>
 <p class="meta">Logical Reasoning · <a href="/upsc/course/csat/lesson-logical-reasoning">Read the lesson →</a></p>
 <div class="hero"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
-  <!-- Background -->
   <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
-
-  <!-- Boxes -->
-  <rect x="30" y="20" width="200" height="50" fill="none" stroke="#1f2937" stroke-width="2"/>
-  <rect x="30" y="90" width="200" height="50" fill="none" stroke="#1f2937" stroke-width="2"/>
-  <rect x="30" y="170" width="120" height="40" fill="none" stroke="#1f2937" stroke-width="2"/>
-  <rect x="250" y="170" width="120" height="40" fill="none" stroke="#1f2937" stroke-width="2"/>
-  <rect x="140" y="170" width="120" height="40" fill="none" stroke="#1f2937" stroke-width="2"/>
-  <rect x="140" y="240" width="120" height="40" fill="none" stroke="#1f2937" stroke-width="2"/>
-  <rect x="300" y="240" width="120" height="40" fill="none" stroke="#1f2937" stroke-width="2"/>
-  <rect x="430" y="240" width="120" height="40" fill="none" stroke="#1f2937" stroke-width="2"/>
-
-  <!-- Arrows (lines) -->
-  <line x1="130" y1="70" x2="130" y2="90" stroke="#1f2937" stroke-width="2"/>
-  <line x1="130" y1="140" x2="90" y2="170" stroke="#1f2937" stroke-width="2"/>
-  <line x1="230" y1="140" x2="250" y2="170" stroke="#1f2937" stroke-width="2"/>
-  <line x1="150" y1="190" x2="140" y2="190" stroke="#1f2937" stroke-width="2"/>
-  <line x1="250" y1="190" x2="260" y2="190" stroke="#1f2937" stroke-width="2"/>
-  <line x1="200" y1="210" x2="200" y2="240" stroke="#1f2937" stroke-width="2"/>
-  <line x1="260" y1="210" x2="300" y2="240" stroke="#1f2937" stroke-width="2"/>
-  <line x1="420" y1="260" x2="430" y2="260" stroke="#1f2937" stroke-width="2"/>
-  <line x1="430" y1="240" x2="230" y2="140" stroke="#1f2937" stroke-width="2"/>
-
-  <!-- Arrowheads -->
-  <polygon points="127,84 130,90 133,84" fill="#1f2937"/>
-  <polygon points="84,164 90,170 96,164" fill="#1f2937"/>
-  <polygon points="256,164 250,170 244,164" fill="#1f2937"/>
-  <polygon points="146,187 140,190 146,193" fill="#1f2937"/>
-  <polygon points="254,187 260,190 254,193" fill="#1f2937"/>
-  <polygon points="197,234 200,240 203,234" fill="#1f2937"/>
-  <polygon points="294,234 300,240 306,234" fill="#1f2937"/>
-  <polygon points="424,257 430,260 424,263" fill="#1f2937"/>
-  <polygon points="236,146 230,140 224,146" fill="#1f2937"/>
-
-  <!-- Labels -->
-  <text x="130" y="50" font-size="16" fill="#1f2937" text-anchor="middle" font-family="sans-serif">Puzzle</text>
-  <text x="130" y="120" font-size="16" fill="#1f2937" text-anchor="middle" font-family="sans-serif">CNF</text>
-  <text x="90" y="195" font-size="14" fill="#1f2937" text-anchor="middle" font-family="sans-serif">Clause p</text>
-  <text x="310" y="195" font-size="14" fill="#1f2937" text-anchor="middle" font-family="sans-serif">Clause ¬p</text>
-  <text x="200" y="195" font-size="14" fill="#1f2937" text-anchor="middle" font-family="sans-serif">Resolution</text>
-  <text x="200" y="265" font-size="14" fill="#1f2937" text-anchor="middle" font-family="sans-serif">Empty Clause</text>
-  <text x="360" y="265" font-size="14" fill="#1f2937" text-anchor="middle" font-family="sans-serif">Conflict</text>
-  <text x="490" y="265" font-size="14" fill="#1f2937" text-anchor="middle" font-family="sans-serif">Learned Clause</text>
-
-  <!-- Caption strip -->
-  <rect x="0" y="290" width="560" height="30" fill="#fbf7ec" stroke="#1f2937" stroke-width="1"/>
-  <text x="280" y="310" font-size="12" fill="#1f2937" text-anchor="middle" font-family="sans-serif">Resolution Refutation and Clause Learning for Propositional Puzzle Solving</text>
+  <!-- Central: SAT solver machine -->
+  <rect x="180" y="80" width="200" height="120" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <text x="280" y="70" font-size="14" fill="#1f2937" text-anchor="middle">SAT Solver</text>
+  <!-- Input: CNF clauses -->
+  <path d="M 180 140 L 100 140" stroke="#1f2937" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <rect x="40" y="120" width="60" height="60" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+  <text x="70" y="110" font-size="12" fill="#1f2937" text-anchor="middle">CNF Clauses</text>
+  <!-- Unit Propagation arrow inside -->
+  <path d="M 220 100 L 280 100 L 280 160 L 320 160" stroke="#1f2937" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="280" y="90" font-size="12" fill="#1f2937" text-anchor="middle">Unit Propagation</text>
+  <!-- Conflict -->
+  <circle cx="300" cy="160" r="15" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <text x="300" y="165" font-size="12" fill="#1f2937" text-anchor="middle">Conflict</text>
+  <!-- Learned Clause output -->
+  <path d="M 380 140 L 460 140" stroke="#1f2937" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <rect x="460" y="120" width="60" height="60" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+  <text x="490" y="110" font-size="12" fill="#1f2937" text-anchor="middle">Learned Clause</text>
+  <!-- Backtrack arrow -->
+  <path d="M 300 200 L 300 240 L 200 240 L 200 180" stroke="#1f2937" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="250" y="250" font-size="12" fill="#1f2937" text-anchor="middle">Non-chronological Backtrack</text>
+  <!-- Top: Puzzle encoding -->
+  <rect x="220" y="14" width="120" height="50" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+  <text x="280" y="40" font-size="14" fill="#1f2937" text-anchor="middle">Puzzle → CNF</text>
+  <!-- Bottom caption strip -->
+  <rect x="14" y="290" width="532" height="16" fill="#1f2937"/>
+  <text x="280" y="284" font-size="12" fill="#fbf7ec" text-anchor="middle">Resolution Refutation and Clause Learning for Propositional Puzzle Solving</text>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#1f2937"/>
+    </marker>
+  </defs>
 </svg></div>
 <p class="meta">Resolution Refutation and Clause Learning for Propositional Puzzle Solving</p></div></body></html>
