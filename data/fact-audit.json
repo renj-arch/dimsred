@@ -1,40 +1,29 @@
 {
- "generatedAt": "2026-12-02T15:58:12.090Z",
+ "generatedAt": "2026-12-02T16:04:34.860Z",
  "lessonsAudited": 19,
- "flagged": 3,
+ "flagged": 2,
  "applied": 1,
- "modelCalls": 11,
- "modelFailures": 99,
+ "modelCalls": 8,
+ "modelFailures": 141,
  "deadlineHit": false,
  "problems": [
   {
-   "file": "rrb-station-master/course/general-awareness/lesson-general-science.html",
-   "quote": "for a constant‑pressure process the enthalpy change ΔH = q p",
-   "problem": "Incorrect formula: ΔH = q_p (heat at constant pressure), not \"q p\". The subscript p is missing and the spacing suggests multiplication.",
-   "correction": "for a constant‑pressure process the enthalpy change ΔH = q_p",
-   "confidence": "high",
+   "file": "rrb-station-master/course/maths/lesson-speed-distance.html",
+   "quote": "the total distance covered by both together between the start and the nth meeting is (2n-1) times the initial separation",
+   "problem": "The formula (2n-1) × initial separation applies only when both objects reverse direction at the endpoints (reflecting boundaries). The paragraph states they 'turn around immediately', which implies reflection, but this condition is not explicitly stated as a general rule for all 'subsequent meetings",
+   "correction": "If they continue to their destinations, turn around immediately, and move back, the total distance covered by both together from the start until the nth meeting is (2n-1) times the initial separation,",
+   "confidence": "medium",
    "verified": true,
-   "verifierReason": "Missing subscript 'p' changes meaning; q_p denotes heat at constant pressure, 'q p' implies multiplication.",
-   "applied": false
+   "verifierReason": "Correction accurately adds missing boundary conditions (simultaneous start from opposite ends, reflection at both endpoints) required for the (2n-1) formula."
   },
   {
-   "file": "rrb-station-master/course/general-awareness/lesson-general-science.html",
-   "quote": "Temperature dependence of ΔG° follows the Gibbs‑Helmholtz equation: (∂(ΔG°/T)/∂T) P = –ΔH°/T²",
-   "problem": "Wrong partial derivative notation: the subscript P should be outside the derivative, not inside. Correct form: (∂(ΔG°/T)/∂T)_P = –ΔH°/T².",
-   "correction": "Temperature dependence of ΔG° follows the Gibbs‑Helmholtz equation: (∂(ΔG°/T)/∂T)_P = –ΔH°/T²",
+   "file": "rrb-station-master/course/maths/lesson-speed-distance.html",
+   "quote": "mapping that distance onto the back-and-forth path using the modulo operation with twice the track length",
+   "problem": "The modulo operation with twice the track length (2L) works for finding position on a linear track with reflecting boundaries only if the object starts at one endpoint (x=0). If the object starts from an arbitrary point, the mapping requires an offset. The paragraph says 'two objects start simultane",
+   "correction": "The position of the nth meeting can be found by tracking the distance covered by one object and mapping that distance onto the back-and-forth path using the modulo operation with twice the track lengt",
    "confidence": "high",
    "verified": true,
-   "verifierReason": "Subscript P must be outside the derivative to indicate constant pressure; the correction fixes the notation.",
-   "applied": false
-  },
-  {
-   "file": "rrb-station-master/course/general-awareness/lesson-general-science.html",
-   "quote": "Haber‑Bosch ammonia synthesis ΔG° becomes negative only at high pressure and moderate temperature",
-   "problem": "ΔG° is defined at standard pressure (1 bar); pressure does not change ΔG°. Pressure affects ΔG (via Q) or the equilibrium constant K, not ΔG°.",
-   "correction": "Haber‑Bosch ammonia synthesis ΔG becomes negative only at high pressure and moderate temperature",
-   "confidence": "high",
-   "verified": true,
-   "verifierReason": "ΔG° is defined at standard pressure (1 bar); pressure affects ΔG, not ΔG°. Correction is accurate.",
+   "verifierReason": "Correction correctly identifies that modulo 2L mapping requires an offset when objects don't start at endpoints.",
    "applied": true
   }
  ]

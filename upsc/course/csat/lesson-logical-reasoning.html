@@ -3099,6 +3099,44 @@ Question: Is it sufficient to conclude that Maya’s project has a recipe?</div>
 <p>Resolution is a complete inference rule for propositional logic in conjunctive normal form (CNF). A clause is a disjunction of literals; a CNF formula is a conjunction of clauses. The resolution rule derives a new clause (the resolvent) from two parent clauses that contain complementary literals <em>p</em> and <em>¬p</em>. Repeated application either produces the empty clause, signalling unsatisfiability, or saturates the clause set without contradiction, proving satisfiability. In competitive puzzles — Sudoku, seating grids, floor‑allocation — each cell or position can be encoded as a Boolean variable (e.g., <em>x<sub>i,j,k</sub></em> meaning “cell (i,j) contains digit k”). The puzzle constraints (row, column, block, adjacency) become clauses. A modern SAT solver augments plain resolution with <strong>unit propagation</strong> (assign forced literals immediately), <strong>pure literal elimination</strong> (remove literals that appear with only one polarity), and <strong>conflict‑driven clause learning (CDCL)</strong>. When a conflict is reached, the solver analyses the implication graph, learns a new clause that prevents the same conflict, and backtracks non‑chronologically. This learned clause is a logical consequence of the original formula, so the search space shrinks dramatically. For exam‑level puzzles, a manual simulation of CDCL on a small clause set (≤ 30 variables) is feasible: write the initial clauses, perform unit propagation until a decision literal is needed, choose a branching variable, continue until either a model is found or a conflict yields a learned clause. The learned clause can be added to the working set and the process repeats. Mastery of this mechanism lets a candidate recognise when a puzzle statement “either A or B but not both” translates to the pair of clauses (A ∨ B) ∧ (¬A ∨ ¬B) and how a single additional fact can trigger a cascade of unit propagations that solves the entire grid.</p>
 
 <h3>Binary Decision Diagrams for Compact Representation of Logical Conditions</h3>
+<!-- passage-cartoon:b987790f94a9 -->
+<figure class="passage-cartoon" data-cartoon="b987790f94a9">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
+  <!-- Central ROBDD -->
+  <circle cx="280" cy="80" r="18" stroke="#1f2937" stroke-width="3" fill="none"/>
+  <text x="280" y="55" text-anchor="middle" font-size="13" fill="#1f2937" font-family="sans-serif">P</text>
+  <circle cx="210" cy="150" r="18" stroke="#1f2937" stroke-width="3" fill="none"/>
+  <text x="210" y="125" text-anchor="middle" font-size="13" fill="#1f2937" font-family="sans-serif">Q</text>
+  <circle cx="350" cy="150" r="18" stroke="#1f2937" stroke-width="3" fill="none"/>
+  <text x="350" y="125" text-anchor="middle" font-size="13" fill="#1f2937" font-family="sans-serif">R</text>
+  <circle cx="210" cy="220" r="18" stroke="#1f2937" stroke-width="3" fill="none"/>
+  <text x="210" y="195" text-anchor="middle" font-size="13" fill="#1f2937" font-family="sans-serif">0</text>
+  <circle cx="350" cy="220" r="18" stroke="#1f2937" stroke-width="3" fill="none"/>
+  <text x="350" y="195" text-anchor="middle" font-size="13" fill="#1f2937" font-family="sans-serif">1</text>
+  <!-- Edges -->
+  <path d="M280 98 L210 132" stroke="#1f2937" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M280 98 L350 132" stroke="#1f2937" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M210 168 L210 202" stroke="#1f2937" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M350 168 L350 202" stroke="#1f2937" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M210 168 L350 168" stroke="#1f2937" stroke-width="2.5" stroke-dasharray="4,3" fill="none"/>
+  <!-- Labels -->
+  <text x="140" y="150" text-anchor="middle" font-size="12" fill="#1f2937" font-family="sans-serif">Low (0)</text>
+  <text x="420" y="150" text-anchor="middle" font-size="12" fill="#1f2937" font-family="sans-serif">High (1)</text>
+  <text x="280" y="255" text-anchor="middle" font-size="12" fill="#1f2937" font-family="sans-serif">Merged sub-graph</text>
+  
+  <!-- Caption strip -->
+  <rect x="14" y="290" width="532" height="26" fill="#1f2937"/>
+  <text x="280" y="283.8" text-anchor="middle" font-size="13" fill="#fbf7ec" font-family="sans-serif">Binary Decision Diagrams for Compact Representation</text>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,8 L8,4 Z" fill="#1f2937"/>
+    </marker>
+  </defs>
+</svg></div>
+  <figcaption>Binary Decision Diagrams for Compact Representation of Logical Conditions</figcaption>
+</figure>
+
 <p>A Binary Decision Diagram (BDD) is a directed acyclic graph that represents a Boolean function. Nodes are labelled with variables; each node has two outgoing edges — <strong>high</strong> (variable = 1) and <strong>low</strong> (variable = 0). Terminal nodes are 0 (false) and 1 (true). A <strong>Reduced Ordered BDD (ROBDD)</strong> imposes a fixed variable ordering and merges isomorphic sub‑graphs while eliminating redundant tests (nodes whose high and low edges point to the same child). The ROBDD of a function is canonical for a given ordering, making equivalence checking trivial: two formulas are equivalent iff their ROBDDs are identical. In data‑sufficiency questions, a condition such as “(P ∧ Q) ∨ (¬P ∧ R) ∨ (Q ∧ ¬R)” can be compiled into an ROBDD. The size of the diagram often stays small even when the formula has many clauses, because shared sub‑structures are merged. Variable ordering critically affects size; a good heuristic places variables that appear together in constraints early. For puzzle grids, each cell’s possible values can be encoded as a set of Boolean variables; the global constraint “all rows contain each digit exactly once” becomes a conjunction of cardinality constraints, each of which compiles to a compact BDD using adder circuits. During solving, the BDD can be conjoined with new information (e.g., “cell (2,3) = 5”) by a single apply operation, yielding an updated diagram that instantly reveals forced assignments (variables whose both co‑factors are identical). Candidates who understand BDD construction can avoid exhaustive case analysis: instead of enumerating 2ⁿ assignments, they traverse the diagram once, reading off the satisfying assignments or detecting unsatisfiability when the diagram reduces to the 0‑terminal.</p>
 
 <div class="example-box">
