@@ -3057,6 +3057,45 @@ Question: Is it sufficient to conclude that Maya’s project has a recipe?</div>
 <li>Skipping memoisation in recursive constraint networks, which leads to redundant recomputation and time‑out in multi‑stage seating puzzles.</li>
 </ul>
 <h3>Resolution Refutation and Clause Learning for Propositional Puzzle Solving</h3>
+<!-- passage-cartoon:c892c33056cd -->
+<figure class="passage-cartoon" data-cartoon="c892c33056cd">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
+  <!-- Central: SAT solver machine -->
+  <rect x="180" y="80" width="200" height="120" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <text x="280" y="70" font-size="14" fill="#1f2937" text-anchor="middle">SAT Solver</text>
+  <!-- Input: CNF clauses -->
+  <path d="M 180 140 L 100 140" stroke="#1f2937" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <rect x="40" y="120" width="60" height="60" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+  <text x="70" y="110" font-size="12" fill="#1f2937" text-anchor="middle">CNF Clauses</text>
+  <!-- Unit Propagation arrow inside -->
+  <path d="M 220 100 L 280 100 L 280 160 L 320 160" stroke="#1f2937" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="280" y="90" font-size="12" fill="#1f2937" text-anchor="middle">Unit Propagation</text>
+  <!-- Conflict -->
+  <circle cx="300" cy="160" r="15" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <text x="300" y="165" font-size="12" fill="#1f2937" text-anchor="middle">Conflict</text>
+  <!-- Learned Clause output -->
+  <path d="M 380 140 L 460 140" stroke="#1f2937" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <rect x="460" y="120" width="60" height="60" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+  <text x="490" y="110" font-size="12" fill="#1f2937" text-anchor="middle">Learned Clause</text>
+  <!-- Backtrack arrow -->
+  <path d="M 300 200 L 300 240 L 200 240 L 200 180" stroke="#1f2937" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="250" y="250" font-size="12" fill="#1f2937" text-anchor="middle">Non-chronological Backtrack</text>
+  <!-- Top: Puzzle encoding -->
+  <rect x="220" y="14" width="120" height="50" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+  <text x="280" y="40" font-size="14" fill="#1f2937" text-anchor="middle">Puzzle → CNF</text>
+  <!-- Bottom caption strip -->
+  <rect x="14" y="290" width="532" height="16" fill="#1f2937"/>
+  <text x="280" y="284" font-size="12" fill="#fbf7ec" text-anchor="middle">Resolution Refutation and Clause Learning for Propositional Puzzle Solving</text>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#1f2937"/>
+    </marker>
+  </defs>
+</svg></div>
+  <figcaption>Resolution Refutation and Clause Learning for Propositional Puzzle Solving</figcaption>
+</figure>
+
 <p>Resolution is a complete inference rule for propositional logic in conjunctive normal form (CNF). A clause is a disjunction of literals; a CNF formula is a conjunction of clauses. The resolution rule derives a new clause (the resolvent) from two parent clauses that contain complementary literals <em>p</em> and <em>¬p</em>. Repeated application either produces the empty clause, signalling unsatisfiability, or saturates the clause set without contradiction, proving satisfiability. In competitive puzzles — Sudoku, seating grids, floor‑allocation — each cell or position can be encoded as a Boolean variable (e.g., <em>x<sub>i,j,k</sub></em> meaning “cell (i,j) contains digit k”). The puzzle constraints (row, column, block, adjacency) become clauses. A modern SAT solver augments plain resolution with <strong>unit propagation</strong> (assign forced literals immediately), <strong>pure literal elimination</strong> (remove literals that appear with only one polarity), and <strong>conflict‑driven clause learning (CDCL)</strong>. When a conflict is reached, the solver analyses the implication graph, learns a new clause that prevents the same conflict, and backtracks non‑chronologically. This learned clause is a logical consequence of the original formula, so the search space shrinks dramatically. For exam‑level puzzles, a manual simulation of CDCL on a small clause set (≤ 30 variables) is feasible: write the initial clauses, perform unit propagation until a decision literal is needed, choose a branching variable, continue until either a model is found or a conflict yields a learned clause. The learned clause can be added to the working set and the process repeats. Mastery of this mechanism lets a candidate recognise when a puzzle statement “either A or B but not both” translates to the pair of clauses (A ∨ B) ∧ (¬A ∨ ¬B) and how a single additional fact can trigger a cascade of unit propagations that solves the entire grid.</p>
 
 <h3>Binary Decision Diagrams for Compact Representation of Logical Conditions</h3>
@@ -3074,12 +3113,97 @@ Question: Is it sufficient to conclude that Maya’s project has a recipe?</div>
 </div>
 
 <h3>Non‑Monotonic Reasoning with Default Logic in Data Sufficiency</h3>
+<!-- passage-cartoon:ae4a184af624 -->
+<figure class="passage-cartoon" data-cartoon="ae4a184af624">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect width="560" height="320" fill="#fbf7ec"/>
+  <g stroke="#1f2937" stroke-width="3" fill="none">
+    <!-- Central scale -->
+    <line x1="280" y1="60" x2="280" y2="220" stroke-width="4"/>
+    <polygon points="280,60 270,75 290,75" fill="#1f2937"/>
+    <line x1="200" y1="140" x2="360" y2="140" stroke-width="4"/>
+    <!-- Left pan: default world -->
+    <rect x="150" y="80" width="50" height="50" rx="5"/>
+    <text x="175" y="70" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#1f2937">Default World</text>
+    <circle cx="175" cy="105" r="12" fill="#1f2937"/>
+    <circle cx="175" cy="105" r="6" fill="#fbf7ec"/>
+    <!-- Right pan: counterexample -->
+    <rect x="360" y="80" width="50" height="50" rx="5"/>
+    <text x="385" y="70" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#1f2937">Counter World</text>
+    <circle cx="385" cy="105" r="12" stroke="#1f2937" stroke-width="3" fill="none"/>
+    <line x1="373" y1="93" x2="397" y2="117" stroke-width="3"/>
+    <line x1="397" y1="93" x2="373" y2="117" stroke-width="3"/>
+    <!-- Arrow from left to right labeled "New Fact" -->
+    <path d="M230 140 Q280 110 330 140" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+    <defs>
+      <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+        <path d="M0,0 L0,6 L9,3 z" fill="#1f2937"/>
+      </marker>
+    </defs>
+    <text x="280" y="100" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#1f2937">New Fact</text>
+    <!-- Bottom left: Extension 1 -->
+    <rect x="80" y="180" width="160" height="60" rx="8" stroke-width="2"/>
+    <text x="160" y="198" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#1f2937">Extension 1</text>
+    <text x="160" y="220" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1f2937">Honest(A) holds</text>
+    <!-- Bottom right: Extension 2 -->
+    <rect x="320" y="180" width="160" height="60" rx="8" stroke-width="2"/>
+    <text x="400" y="198" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#1f2937">Extension 2</text>
+    <text x="400" y="220" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1f2937">Honest(A) fails</text>
+    <!-- Top label: Non-Monotonic -->
+    <text x="280" y="40" text-anchor="middle" font-size="16" font-family="sans-serif" fill="#1f2937" font-weight="bold">Non‑Monotonic Reasoning</text>
+  </g>
+  <!-- Caption strip -->
+  <rect x="14" y="286" width="532" height="30" fill="#1f2937" rx="4"/>
+  <text x="280" y="279.8" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#fbf7ec">Data Sufficiency — Default Logic</text>
+</svg></div>
+  <figcaption>Non‑Monotonic Reasoning with Default Logic in Data Sufficiency</figcaption>
+</figure>
+
 <p>Classical logic is monotonic: adding premises never retracts conclusions. Many puzzle scenarios, however, involve <strong>default assumptions</strong> that hold unless contradicted — e.g., “normally a person tells the truth” or “by default a vehicle follows the shortest route”. Reiter’s <strong>default logic</strong> formalises this with rules of the form <em>α : β / γ</em> meaning “if α is believed and β is consistent, then conclude γ”. An <strong>extension</strong> is a fixed point of the operator that adds conclusions of applicable defaults. A default theory may have zero, one, or multiple extensions, reflecting ambiguity. In data‑sufficiency questions, a statement like “Unless otherwise stated, all participants are honest” introduces a default: <em>Honest(x) : ¬Dishonest(x) / Honest(x)</em>. If another statement asserts “Participant A lied”, the default for A is blocked, but defaults for others remain. The candidate must compute the set of extensions: each extension corresponds to a possible world consistent with the defaults and the explicit facts. Sufficiency of a statement is then evaluated across all extensions — if the target proposition holds in every extension, the statement is sufficient; if it fails in at least one, it is not. A practical algorithm for small theories: enumerate all subsets of defaults, test consistency with facts, and collect maximal consistent sets. Because the number of defaults in exam items is usually ≤ 4, exhaustive enumeration is trivial. Recognising the non‑monotonic layer prevents the common error of treating a default as a hard rule and over‑constraining the model.</p>
 
 <h3>Metric Temporal Constraints and Difference Bounds Matrices</h3>
 <p>Scheduling puzzles often include precise temporal offsets: “Event B starts exactly 30 minutes after Event A ends”, “The gap between C and D is at most 15 minutes”. These are <strong>difference constraints</strong> of the form <em>x<sub>j</sub> − x<sub>i</sub> ≤ c</em> where <em>x</em> variables denote start times. The system can be represented as a weighted directed graph with an edge <em>i → j</em> of weight <em>c</em>. Consistency of the whole set is equivalent to the absence of a negative‑weight cycle. The <strong>Difference Bounds Matrix (DBM)</strong> stores the tightest known upper bound for each pair (i,j). The Floyd‑Warshall algorithm (or incremental Bellman‑Ford) computes the all‑pairs shortest paths, yielding the canonical DBM. If any diagonal entry becomes negative, the constraints are inconsistent. When a new constraint arrives (e.g., from an additional statement), the DBM can be updated in O(n²) by relaxing the affected rows and columns. For exam puzzles with ≤ 6 events, a hand‑executed DBM is feasible: initialise a 6×6 matrix with ∞, set diagonal 0, insert each constraint as an edge, run three nested loops to propagate minima, then read off the earliest/latest feasible times. The DBM also supports <strong>query answering</strong>: the minimum possible value of <em>x<sub>j</sub> − x<sub>i</sub></em> is the negative of the entry (j,i) after closure. This technique turns a seemingly combinatorial scheduling problem into a deterministic matrix computation, eliminating case‑by‑case timeline drawing.</p>
 
 <h3>Game‑Theoretic Equilibrium Analysis in Multi‑Agent Logical Games</h3>
+<!-- passage-cartoon:2a74b81ee92a -->
+<figure class="passage-cartoon" data-cartoon="2a74b81ee92a">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect width="560" height="320" fill="#fbf7ec"/>
+  <!-- Central tree: root, two levels, leaves -->
+  <circle cx="280" cy="60" r="18" stroke="#1f2937" stroke-width="3" fill="none"/>
+  <line x1="280" y1="78" x2="180" y2="140" stroke="#1f2937" stroke-width="3"/>
+  <line x1="280" y1="78" x2="380" y2="140" stroke="#1f2937" stroke-width="3"/>
+  <line x1="180" y1="140" x2="130" y2="200" stroke="#1f2937" stroke-width="3"/>
+  <line x1="180" y1="140" x2="230" y2="200" stroke="#1f2937" stroke-width="3"/>
+  <line x1="380" y1="140" x2="330" y2="200" stroke="#1f2937" stroke-width="3"/>
+  <line x1="380" y1="140" x2="430" y2="200" stroke="#1f2937" stroke-width="3"/>
+  <!-- Nodes: root prior, utterances, leaves -->
+  <rect x="162" y="122" width="36" height="36" stroke="#1f2937" stroke-width="3" fill="none"/>
+  <rect x="362" y="122" width="36" height="36" stroke="#1f2937" stroke-width="3" fill="none"/>
+  <circle cx="130" cy="200" r="14" stroke="#1f2937" stroke-width="3" fill="none"/>
+  <circle cx="230" cy="200" r="14" stroke="#1f2937" stroke-width="3" fill="none"/>
+  <circle cx="330" cy="200" r="14" stroke="#1f2937" stroke-width="3" fill="none"/>
+  <circle cx="430" cy="200" r="14" stroke="#1f2937" stroke-width="3" fill="none"/>
+  <!-- Highlight equilibrium path -->
+  <line x1="280" y1="78" x2="180" y2="140" stroke="#1f2937" stroke-width="4" stroke-dasharray="6,4"/>
+  <line x1="180" y1="140" x2="130" y2="200" stroke="#1f2937" stroke-width="4" stroke-dasharray="6,4"/>
+  <!-- Agents at leaves: Knight, Knave, Spy -->
+  <text x="130" y="228" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1f2937">Knight</text>
+  <text x="230" y="228" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1f2937">Knave</text>
+  <text x="330" y="228" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1f2937">Spy</text>
+  <text x="430" y="228" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1f2937">Listener</text>
+  <!-- Labels -->
+  <text x="280" y="32" text-anchor="middle" font-size="14" font-family="sans-serif" fill="#1f2937">Prior Types</text>
+  <text x="180" y="114" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#1f2937">Utterance</text>
+  <text x="380" y="114" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#1f2937">Utterance</text>
+  <text x="280" y="260" text-anchor="middle" font-size="14" font-family="sans-serif" fill="#1f2937">Equilibrium Path</text>
+  <!-- Bottom caption strip -->
+  <rect x="14" y="286" width="532" height="20" fill="#1f2937"/>
+  <text x="280" y="279.8" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#fbf7ec">Game‑Theoretic Equilibrium Analysis in Multi‑Agent Logical Games</text>
+</svg></div>
+  <figcaption>Game‑Theoretic Equilibrium Analysis in Multi‑Agent Logical Games</figcaption>
+</figure>
+
 <p>Puzzles such as “Knights always tell the truth, Knaves always lie, Spies may do either” become <strong>games of incomplete information</strong> when agents reason about each other’s knowledge. The standard solution concept is <strong>common knowledge of rationality</strong> leading to a <strong>Nash equilibrium</strong> in the induced epistemic game. Each agent’s type (Knight, Knave, Spy) determines a strategy: a Knight’s strategy set contains only truthful statements; a Knave’s contains only false statements; a Spy’s contains both. A public announcement (e.g., “I am a Knight”) updates the common prior via Bayesian conditioning. The equilibrium is a profile of statements, one per agent, such that no agent can deviate to another allowed statement and improve the satisfaction of his objective (typically “make the listener believe I am a Knight”). Backward induction on the announcement tree yields the set of <strong>perfect Bayesian equilibria</strong>. In exam items, the tree depth is usually ≤ 3. The candidate can construct the tree: root = prior distribution over types; each node = an agent’s possible utterance; edges = listener’s updated beliefs. A leaf is reached when all agents have spoken. The equilibrium path is the one where each utterance is optimal given the continuation beliefs. If multiple equilibria exist, the puzzle often asks “What can be deduced for sure?” — the intersection of all equilibrium outcomes. Recognising the game‑theoretic layer prevents the trap of evaluating each statement in isolation; the strategic interdependence means a statement’s truth value may depend on what the speaker expects the listener to infer.</p>
 
 <ul>

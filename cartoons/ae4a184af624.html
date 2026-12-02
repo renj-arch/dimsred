@@ -22,35 +22,43 @@ h1{font-size:1.5em;margin:0 0 6px}
 <p class="meta">Logical Reasoning · <a href="/upsc/course/csat/lesson-logical-reasoning">Read the lesson →</a></p>
 <div class="hero"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
   <rect width="560" height="320" fill="#fbf7ec"/>
-  <!-- Tree trunk -->
-  <line x1="300" y1="250" x2="300" y2="150" stroke="#1f2937" stroke-width="4"/>
-  <!-- Left branch -->
-  <line x1="300" y1="150" x2="200" y2="80" stroke="#1f2937" stroke-width="3"/>
-  <!-- Right branch -->
-  <line x1="300" y1="150" x2="400" y2="80" stroke="#1f2937" stroke-width="3"/>
-  <!-- Left world circle -->
-  <circle cx="200" cy="80" r="30" stroke="#1f2937" stroke-width="3" fill="none"/>
-  <!-- Right world circle -->
-  <circle cx="400" cy="80" r="30" stroke="#1f2937" stroke-width="3" fill="none"/>
-  <!-- Cross on left world (fact blocks) -->
-  <line x1="180" y1="60" x2="220" y2="100" stroke="#1f2937" stroke-width="2"/>
-  <line x1="180" y1="100" x2="220" y2="60" stroke="#1f2937" stroke-width="2"/>
-  <!-- Candidate stick figure -->
-  <circle cx="80" cy="230" r="15" stroke="#1f2937" stroke-width="3" fill="none"/>
-  <line x1="80" y1="245" x2="80" y2="280" stroke="#1f2937" stroke-width="3"/>
-  <line x1="80" y1="255" x2="50" y2="265" stroke="#1f2937" stroke-width="3"/>
-  <line x1="80" y1="255" x2="110" y2="265" stroke="#1f2937" stroke-width="3"/>
-  <line x1="80" y1="280" x2="50" y2="310" stroke="#1f2937" stroke-width="3"/>
-  <line x1="80" y1="280" x2="110" y2="310" stroke="#1f2937" stroke-width="3"/>
-  <!-- Labels -->
-  <text x="310" y="180" font-size="14" fill="#1f2937" text-anchor="middle" font-family="sans-serif">Default</text>
-  <text x="200" y="50" font-size="14" fill="#1f2937" text-anchor="middle" font-family="sans-serif">Fact</text>
-  <text x="230" y="100" font-size="14" fill="#1f2937" text-anchor="middle" font-family="sans-serif">Extension</text>
-  <text x="400" y="50" font-size="14" fill="#1f2937" text-anchor="middle" font-family="sans-serif">World</text>
-  <text x="80" y="291.9" font-size="14" fill="#1f2937" text-anchor="middle" font-family="sans-serif">Sufficient?</text>
-  <text x="280" y="30" font-size="14" fill="#1f2937" text-anchor="middle" font-family="sans-serif">Non‑Monotonic</text>
+  <g stroke="#1f2937" stroke-width="3" fill="none">
+    <!-- Central scale -->
+    <line x1="280" y1="60" x2="280" y2="220" stroke-width="4"/>
+    <polygon points="280,60 270,75 290,75" fill="#1f2937"/>
+    <line x1="200" y1="140" x2="360" y2="140" stroke-width="4"/>
+    <!-- Left pan: default world -->
+    <rect x="150" y="80" width="50" height="50" rx="5"/>
+    <text x="175" y="70" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#1f2937">Default World</text>
+    <circle cx="175" cy="105" r="12" fill="#1f2937"/>
+    <circle cx="175" cy="105" r="6" fill="#fbf7ec"/>
+    <!-- Right pan: counterexample -->
+    <rect x="360" y="80" width="50" height="50" rx="5"/>
+    <text x="385" y="70" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#1f2937">Counter World</text>
+    <circle cx="385" cy="105" r="12" stroke="#1f2937" stroke-width="3" fill="none"/>
+    <line x1="373" y1="93" x2="397" y2="117" stroke-width="3"/>
+    <line x1="397" y1="93" x2="373" y2="117" stroke-width="3"/>
+    <!-- Arrow from left to right labeled "New Fact" -->
+    <path d="M230 140 Q280 110 330 140" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+    <defs>
+      <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+        <path d="M0,0 L0,6 L9,3 z" fill="#1f2937"/>
+      </marker>
+    </defs>
+    <text x="280" y="100" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#1f2937">New Fact</text>
+    <!-- Bottom left: Extension 1 -->
+    <rect x="80" y="180" width="160" height="60" rx="8" stroke-width="2"/>
+    <text x="160" y="198" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#1f2937">Extension 1</text>
+    <text x="160" y="220" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1f2937">Honest(A) holds</text>
+    <!-- Bottom right: Extension 2 -->
+    <rect x="320" y="180" width="160" height="60" rx="8" stroke-width="2"/>
+    <text x="400" y="198" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#1f2937">Extension 2</text>
+    <text x="400" y="220" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1f2937">Honest(A) fails</text>
+    <!-- Top label: Non-Monotonic -->
+    <text x="280" y="40" text-anchor="middle" font-size="16" font-family="sans-serif" fill="#1f2937" font-weight="bold">Non‑Monotonic Reasoning</text>
+  </g>
   <!-- Caption strip -->
-  <line x1="0" y1="290" x2="560" y2="290" stroke="#1f2937" stroke-width="1"/>
-  <text x="280" y="308" font-size="12" fill="#1f2937" text-anchor="middle" font-family="sans-serif">Non‑Monotonic Reasoning with Default Logic in Data Sufficiency</text>
+  <rect x="14" y="286" width="532" height="30" fill="#1f2937" rx="4"/>
+  <text x="280" y="279.8" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#fbf7ec">Data Sufficiency — Default Logic</text>
 </svg></div>
 <p class="meta">Non‑Monotonic Reasoning with Default Logic in Data Sufficiency</p></div></body></html>
