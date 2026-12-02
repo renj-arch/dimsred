@@ -21,67 +21,63 @@ h1{font-size:1.5em;margin:0 0 6px}
 <h1>Direction Sense with Variable Speed and Non‑Orthogonal Turns</h1>
 <p class="meta">Logical Reasoning · <a href="/upsc/course/csat/lesson-logical-reasoning">Read the lesson →</a></p>
 <div class="hero"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
-  <rect width="560" height="320" fill="#fbf7ec"/>
-  <!-- Background grid hints -->
-  <g stroke="#e8e0cc" stroke-width="1">
-    <line x1="40" y1="240" x2="180" y2="240"/>
-    <line x1="110" y1="170" x2="110" y2="310"/>
-    <line x1="200" y1="240" x2="340" y2="240"/>
-    <line x1="270" y1="170" x2="270" y2="310"/>
-    <line x1="380" y1="240" x2="520" y2="240"/>
-    <line x1="450" y1="170" x2="450" y2="310"/>
+  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
+  <!-- Central compass rose -->
+  <circle cx="280" cy="130" r="55" stroke="#1f2937" stroke-width="3" fill="none"/>
+  <line x1="280" y1="75" x2="280" y2="185" stroke="#1f2937" stroke-width="3" stroke-dasharray="6,4"/>
+  <line x1="225" y1="130" x2="335" y2="130" stroke="#1f2937" stroke-width="3" stroke-dasharray="6,4"/>
+  <line x1="241" y1="86" x2="319" y2="174" stroke="#1f2937" stroke-width="2.5" stroke-dasharray="4,3"/>
+  <line x1="319" y1="86" x2="241" y2="174" stroke="#1f2937" stroke-width="2.5" stroke-dasharray="4,3"/>
+  <text x="280" y="60" text-anchor="middle" font-size="14" fill="#1f2937" font-family="sans-serif">FIXED NORTH FRAME</text>
+
+  <!-- Top-left: orthogonal grid path -->
+  <g transform="translate(50, 30)">
+    <rect x="0" y="0" width="120" height="120" stroke="#1f2937" stroke-width="2" fill="none"/>
+    <line x1="10" y1="60" x2="110" y2="60" stroke="#1f2937" stroke-width="2.5"/>
+    <line x1="60" y1="10" x2="60" y2="110" stroke="#1f2937" stroke-width="2.5"/>
+    <polyline points="60,60 90,60 90,30" stroke="#1f2937" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="90" cy="30" r="4" fill="#1f2937"/>
+    <text x="60" y="176.8" text-anchor="middle" font-size="12" fill="#1f2937" font-family="sans-serif">ORTHOGONAL STEPS</text>
   </g>
-  <!-- Orthogonal grid path -->
-  <g stroke="#1f2937" stroke-width="3" fill="none">
-    <path d="M80 240 L80 200 L120 200 L120 160" stroke-dasharray="8,4"/>
-    <text x="100" y="150" font-size="14" text-anchor="middle" font-family="sans-serif">Orthogonal</text>
+
+  <!-- Top-right: 45° rotated path -->
+  <g transform="translate(390, 30)">
+    <rect x="0" y="0" width="120" height="120" stroke="#1f2937" stroke-width="2" fill="none"/>
+    <line x1="10" y1="110" x2="110" y2="10" stroke="#1f2937" stroke-width="2" stroke-dasharray="4,4"/>
+    <line x1="10" y1="10" x2="110" y2="110" stroke="#1f2937" stroke-width="2" stroke-dasharray="4,4"/>
+    <polyline points="60,60 95,25" stroke="#1f2937" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <circle cx="95" cy="25" r="4" fill="#1f2937"/>
+    <text x="72" y="161.2" text-anchor="middle" font-size="12" fill="#1f2937" font-family="sans-serif">45° TURN = √2 VECTOR</text>
   </g>
-  <!-- 45° path with √2 -->
-  <g stroke="#1f2937" stroke-width="3" fill="none">
-    <path d="M210 240 L210 200 L250 160 L290 200" stroke-dasharray="8,4"/>
-    <text x="250" y="162.2" font-size="14" text-anchor="middle" font-family="sans-serif">45° Turn</text>
-    <text x="250" y="180" font-size="12" text-anchor="middle" font-family="sans-serif">√2 factor</text>
+
+  <!-- Bottom-left: hexagonal lattice basis -->
+  <g transform="translate(50, 185)">
+    <polygon points="60,10 100,35 100,85 60,110 20,85 20,35" stroke="#1f2937" stroke-width="2.5" fill="none"/>
+    <line x1="60" y1="10" x2="60" y2="110" stroke="#1f2937" stroke-width="2" stroke-dasharray="3,3"/>
+    <line x1="20" y1="35" x2="100" y2="35" stroke="#1f2937" stroke-width="2" stroke-dasharray="3,3"/>
+    <line x1="20" y1="85" x2="100" y2="85" stroke="#1f2937" stroke-width="2" stroke-dasharray="3,3"/>
+    <text x="60" y="145.6" text-anchor="middle" font-size="12" fill="#1f2937" font-family="sans-serif">HEX BASIS b₁,b₂</text>
   </g>
-  <!-- Hexagonal grid path -->
-  <g stroke="#1f2937" stroke-width="3" fill="none">
-    <path d="M400 240 L400 205 L430 180 L460 205 L460 240" stroke-dasharray="8,4"/>
-    <text x="430" y="150" font-size="14" text-anchor="middle" font-family="sans-serif">Hexagonal</text>
-    <text x="430" y="170" font-size="12" text-anchor="middle" font-family="sans-serif">b₁,b₂ basis</text>
+
+  <!-- Bottom-right: perspective flip figure -->
+  <g transform="translate(390, 185)">
+    <circle cx="60" cy="40" r="18" stroke="#1f2937" stroke-width="2.5" fill="none"/>
+    <line x1="60" y1="58" x2="60" y2="95" stroke="#1f2937" stroke-width="2.5"/>
+    <line x1="30" y1="75" x2="90" y2="75" stroke="#1f2937" stroke-width="2.5"/>
+    <path d="M60,95 L40,115 M60,95 L80,115" stroke="#1f2937" stroke-width="2.5" fill="none"/>
+    <path d="M42,35 L52,35 M68,35 L78,35" stroke="#1f2937" stroke-width="2" fill="none"/>
+    <text x="68.7" y="130" text-anchor="middle" font-size="12" fill="#1f2937" font-family="sans-serif">RE-ORIENT NARRATIVE</text>
+    <line x1="60" y1="25" x2="60" y2="15" stroke="#1f2937" stroke-width="2" marker-end="url(#arrow)"/>
   </g>
-  <!-- Central aspirant figure -->
-  <g stroke="#1f2937" stroke-width="3" fill="none">
-    <circle cx="280" cy="260" r="22"/>
-    <line x1="280" y1="282" x2="280" y2="305"/>
-    <line x1="260" y1="295" x2="300" y2="295"/>
-    <line x1="265" y1="305" x2="280" y2="320"/>
-    <line x1="295" y1="305" x2="280" y2="320"/>
-  </g>
-  <!-- Compass spinning -->
-  <g stroke="#1f2937" stroke-width="2" fill="none">
-    <circle cx="280" cy="100" r="30"/>
-    <line x1="280" y1="70" x2="280" y2="85" stroke="#c00" stroke-width="3"/>
-    <line x1="280" y1="115" x2="280" y2="130" stroke="#c00" stroke-width="3"/>
-    <line x1="250" y1="100" x2="265" y2="100" stroke="#c00" stroke-width="3"/>
-    <line x1="295" y1="100" x2="310" y2="100" stroke="#c00" stroke-width="3"/>
-    <text x="280" y="60" font-size="12" text-anchor="middle" font-family="sans-serif" fill="#1f2937">N</text>
-    <text x="280" y="145" font-size="12" text-anchor="middle" font-family="sans-serif" fill="#1f2937">S</text>
-    <circle cx="280" cy="100" r="30" stroke="#1f2937" stroke-width="1" fill="none" stroke-dasharray="4,4"/>
-    <path d="M280 100 L305 85" stroke="#1f2937" stroke-width="1.5" stroke-dasharray="3,3"/>
-    <path d="M280 100 L255 85" stroke="#1f2937" stroke-width="1.5" stroke-dasharray="3,3"/>
-  </g>
-  <!-- Vector arrow cutting through -->
-  <g stroke="#1f2937" stroke-width="4" fill="#1f2937">
-    <path d="M280 130 L280 180"/>
-    <polygon points="280,180 270,165 290,165"/>
-    <text x="280" y="195" font-size="14" text-anchor="middle" font-family="sans-serif" font-weight="bold">Vector Addition</text>
-  </g>
-  <!-- Labels -->
-  <text x="80" y="230" font-size="13" text-anchor="middle" font-family="sans-serif" fill="#1f2937">Unit Steps</text>
-  <text x="210" y="230" font-size="13" text-anchor="middle" font-family="sans-serif" fill="#1f2937">Variable dᵢ</text>
-  <text x="400" y="230" font-size="13" text-anchor="middle" font-family="sans-serif" fill="#1f2937">Lattice Basis</text>
-  <text x="280" y="308" font-size="12" text-anchor="middle" font-family="sans-serif" fill="#1f2937">Re-orient to Fixed Reference</text>
-  <!-- Caption strip -->
-  
-  
+
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L8,3 Z" fill="#1f2937"/>
+    </marker>
+  </defs>
+
+  <!-- Bottom caption strip -->
+  <rect x="14" y="285" width="532" height="28" fill="#1f2937" opacity="0.08"/>
+  <text x="280" y="278.5" text-anchor="middle" font-size="14" fill="#1f2937" font-family="sans-serif" font-weight="bold">Direction Sense — Variable Speed & Non‑Orthogonal Turns</text>
 </svg></div>
 <p class="meta">Direction Sense with Variable Speed and Non‑Orthogonal Turns</p></div></body></html>
