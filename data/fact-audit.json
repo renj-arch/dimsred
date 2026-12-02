@@ -1,21 +1,49 @@
 {
- "generatedAt": "2026-12-02T07:27:05.604Z",
+ "generatedAt": "2026-12-02T07:30:14.017Z",
  "lessonsAudited": 18,
- "flagged": 1,
+ "flagged": 4,
  "applied": 0,
- "modelCalls": 9,
- "modelFailures": 45,
+ "modelCalls": 11,
+ "modelFailures": 53,
  "deadlineHit": false,
  "problems": [
   {
-   "file": "cgl/course/quant/lesson-speed-distance.html",
-   "quote": "Every year, 4 6 questions appear from this chapter in Tier 1 and Tier 2.",
-   "problem": "The number range '4 6' is missing a hyphen or 'to', making it ambiguous and typographically incorrect.",
-   "correction": "Every year, 4-6 questions appear from this chapter in Tier 1 and Tier 2.",
+   "file": "clat/course/quant/lesson-basic-maths.html",
+   "quote": "at most 1/4 of bases a (1 −k",
+   "problem": "Incomplete and garbled sentence; the standard Miller–Rabin bound is “at most 1/4 of bases a are strong liars”. The text cuts off and includes an unexplained “(1 −k”.",
+   "correction": "at most 1/4 of bases a are strong liars",
    "confidence": "high",
    "verified": true,
-   "verifierReason": "Original '4 6' is a clear typo; '4-6' fixes it without changing meaning.",
+   "verifierReason": "Original quote is incomplete and garbled; correction states the standard Miller-Rabin bound accurately.",
    "applied": false
+  },
+  {
+   "file": "clat/course/quant/lesson-basic-maths.html",
+   "quote": "a^b ≡ a b mod (p−1) (mod p)",
+   "problem": "Missing exponentiation notation; should be a^{b mod (p-1)}. The printed “a b mod (p−1)” reads like multiplication, not exponent reduction.",
+   "correction": "a^b ≡ a^{b mod (p−1)} (mod p)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Original notation ambiguous (looks like multiplication); correction uses proper exponentiation notation for Fermat's little theorem reduction.",
+   "applied": false
+  },
+  {
+   "file": "clat/course/quant/lesson-basic-maths.html",
+   "quote": "numerator = x 2 y −3/2",
+   "problem": "Incorrect exponent after applying power-of-power: (x^{-2/3})^{-3} = x^2 (correct), but (y^{1/2})^{-3} = y^{-3/2} (correct). However the next line says denominator = x^{2/3} y^{-1/2} which is correct. The final division step writes x^{2−2/3} y^{−3/2+1/2} = x^{4/3} y^{−1}. The arithmetic is correct, b",
+   "correction": "numerator = x^2 y^{-3/2}",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "Original missing '^' before exponent 2 on x; correction adds proper formatting without changing mathematical meaning."
+  },
+  {
+   "file": "clat/course/quant/lesson-basic-maths.html",
+   "quote": "denominator = x 2/3 y −1/2",
+   "problem": "Same formatting issue: missing ^ for exponent on x. Should be x^{2/3}.",
+   "correction": "denominator = x^{2/3} y^{-1/2}",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "Original missing '^' before exponent 2/3 on x; correction adds proper formatting without changing mathematical meaning."
   }
  ]
 }
