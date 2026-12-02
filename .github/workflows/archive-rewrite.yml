@@ -117,7 +117,29 @@ jobs:
           ')
           echo "done=${DONE:-0} next=${NEXT:-none}"
           if [ -z "$NEXT" ]; then echo "::notice::archive rewrite complete - every category processed."; exit 0; fi
-          if [ "${DONE:-0}" -le 0 ]; then echo "::warning::no progress this run (model/quota); not chaining - the cron retries."; exit 0; fi
+          if [ "${DONE:-0}" -le 0 ]; then
+            # Quota exhausted, not a dead end. GitHub throttles scheduled
+            # workflows on busy repos (this lane sat 17 hours with no cron tick),
+            # so a zero-progress run used to stop the chain and wait for a cron
+            # that never came. Re-arm the same file ourselves, but no more than
+            # once every three hours: a quota-blocked probe exits in about a
+            # minute, so a hot loop would burn a lot of runner time.
+            LAST=$(gh run list --workflow archive-rewrite.yml --status completed --limit 1 --json createdAt -q '.[0].createdAt' 2>/dev/null || echo '')
+            if [ -n "$LAST" ]; then
+              AGE=$(( ( $(date -u +%s) - $(date -u -d "$LAST" +%s) ) / 60 ))
+            else
+              AGE=999
+            fi
+            if [ "$AGE" -lt 180 ]; then
+              echo "::warning::no progress this run (model/quota); last run was ${AGE}m ago, waiting before re-arming."
+              exit 0
+            fi
+            if gh workflow run archive-rewrite.yml --ref main -f file="$NEXT" -f limit="$LIMIT" -f workers="$WORKERS"; then
+              echo "::notice::no progress (model/quota); re-armed $NEXT after ${AGE}m."
+              exit 0
+            fi
+            echo "::warning::no progress and could not re-arm the next run"; exit 0
+          fi
           for i in 1 2 3; do
             if gh workflow run archive-rewrite.yml --ref main -f file="$NEXT" -f limit="$LIMIT" -f workers="$WORKERS"; then
               echo "Queued the next archive-rewrite run: $NEXT"; exit 0
