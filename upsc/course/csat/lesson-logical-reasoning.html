@@ -1724,6 +1724,72 @@
 <li>Overlooking that a gender‑neutral node yields a set of possible relations; answering with a single gendered term is incorrect.</li>
 <li>Failing to compose multiple transformations into a single net operation results in an incorrect final direction.</li></ul>
 <h3>Arc Consistency and Constraint Propagation in Multi‑Variable Puzzles</h3>
+<!-- passage-cartoon:145d2d0ca53e -->
+<figure class="passage-cartoon" data-cartoon="145d2d0ca53e">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
+  <!-- Central metaphor: large funnel filtering domain columns -->
+  <path d="M140 60 L420 60 L380 200 L180 200 Z" stroke="#1f2937" stroke-width="3" fill="none"/>
+  <!-- Domain columns entering funnel top -->
+  <g stroke="#1f2937" stroke-width="2.5">
+    <rect x="160" y="30" width="30" height="25" fill="none"/>
+    <rect x="200" y="30" width="30" height="25" fill="none"/>
+    <rect x="240" y="30" width="30" height="25" fill="none"/>
+    <rect x="280" y="30" width="30" height="25" fill="none"/>
+    <rect x="320" y="30" width="30" height="25" fill="none"/>
+    <rect x="360" y="30" width="30" height="25" fill="none"/>
+    <!-- Values inside columns (dots) -->
+    <circle cx="175" cy="42" r="2" fill="#1f2937"/>
+    <circle cx="175" cy="50" r="2" fill="#1f2937"/>
+    <circle cx="215" cy="42" r="2" fill="#1f2937"/>
+    <circle cx="215" cy="50" r="2" fill="#1f2937"/>
+    <circle cx="255" cy="42" r="2" fill="#1f2937"/>
+    <circle cx="295" cy="42" r="2" fill="#1f2937"/>
+    <circle cx="295" cy="50" r="2" fill="#1f2937"/>
+    <circle cx="335" cy="42" r="2" fill="#1f2937"/>
+    <circle cx="375" cy="42" r="2" fill="#1f2937"/>
+    <circle cx="375" cy="50" r="2" fill="#1f2937"/>
+  </g>
+  <!-- Crossed-out values (pruned) -->
+  <g stroke="#1f2937" stroke-width="2" stroke-linecap="round">
+    <line x1="255" y1="42" x2="265" y2="52"/>
+    <line x1="265" y1="42" x2="255" y2="52"/>
+    <line x1="335" y1="42" x2="345" y2="52"/>
+    <line x1="345" y1="42" x2="335" y2="52"/>
+  </g>
+  <!-- Single solution emerging at funnel bottom -->
+  <rect x="260" y="210" width="40" height="30" stroke="#1f2937" stroke-width="3" fill="none"/>
+  <circle cx="280" cy="225" r="4" fill="#1f2937"/>
+  <!-- Iteration loop arrow on right -->
+  <path d="M430 80 Q470 80 470 140 Q470 200 430 200 Q390 200 390 140 Q390 80 430 80" stroke="#1f2937" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L6,3 Z" fill="#1f2937"/>
+    </marker>
+  </defs>
+  <!-- Conditional constraint gadget left -->
+  <rect x="30" y="100" width="90" height="50" stroke="#1f2937" stroke-width="2.5" fill="none" rx="4"/>
+  <text x="75" y="118" text-anchor="middle" font-size="11" fill="#1f2937" font-family="sans-serif">If C=3</text>
+  <text x="75" y="136" text-anchor="middle" font-size="11" fill="#1f2937" font-family="sans-serif">then D≠5</text>
+  <line x1="120" y1="125" x2="150" y2="125" stroke="#1f2937" stroke-width="2" marker-end="url(#arrow)"/>
+  <!-- Watch list icon -->
+  <rect x="30" y="170" width="90" height="35" stroke="#1f2937" stroke-width="2" fill="none" rx="3"/>
+  <text x="75" y="192" text-anchor="middle" font-size="11" fill="#1f2937" font-family="sans-serif">Watch list</text>
+  <!-- Symmetry breaking note bottom left -->
+  <text x="75" y="250" text-anchor="middle" font-size="12" fill="#1f2937" font-family="sans-serif">Symmetry break</text>
+  <line x1="30" y1="255" x2="120" y2="255" stroke="#1f2937" stroke-width="2" stroke-dasharray="4 2"/>
+  <text x="75" y="272" text-anchor="middle" font-size="11" fill="#1f2937" font-family="sans-serif">A &lt; B</text>
+  <!-- Labels for central metaphor -->
+  <text x="280" y="23.2" text-anchor="middle" font-size="14" fill="#1f2937" font-family="sans-serif">Domain columns</text>
+  <text x="280" y="260" text-anchor="middle" font-size="14" fill="#1f2937" font-family="sans-serif">Singleton solution</text>
+  <text x="470" y="140" text-anchor="middle" font-size="13" fill="#1f2937" font-family="sans-serif">AC-3 loop</text>
+  <!-- Bottom caption strip -->
+  <rect x="14" y="290" width="532" height="16" fill="#1f2937"/>
+  <text x="280" y="284" text-anchor="middle" font-size="12" fill="#fbf7ec" font-family="sans-serif">Arc Consistency &amp; Constraint Propagation</text>
+</svg></div>
+  <figcaption>Arc Consistency and Constraint Propagation in Multi‑Variable Puzzles</figcaption>
+</figure>
+
 <p>Multi‑variable puzzles (floor‑based, scheduling, or attribute‑matching) can be modelled as a Constraint Satisfaction Problem (CSP) where each variable has a finite domain and each clue is a binary or n‑ary constraint. Arc consistency (AC‑3) is the standard polynomial‑time preprocessing that prunes domain values which cannot participate in any solution. For every directed arc (X → Y) the algorithm checks each value a in domain(X); if no value b in domain(Y) satisfies the constraint between X and Y, a is removed. The process repeats until a fixed point is reached. In practice, a puzzle with 8 persons, 8 floors, and 3 attributes per person yields 24 variables; applying AC‑3 before search reduces the search tree dramatically, often to a single branch.</p>
 <p>Implementation on paper uses a table of domains. Write each variable’s possible values in a column. For each clue, cross out values that violate it. Then iterate: whenever a domain shrinks, re‑examine all constraints that involve that variable. A common pattern is “A lives two floors above B” — this creates a functional constraint floor(A) = floor(B) + 2. After initial domain reduction (floors 1‑8), if B cannot be 7 or 8, those values are removed from B’s domain, which in turn removes 9 and 10 (non‑existent) from A’s domain, and so on. The iteration stops when a full pass makes no further deletions. If any domain becomes empty, the puzzle data is inconsistent; if all domains are singletons, the solution is found without backtracking.</p>
 <p>Advanced puzzles add conditional constraints: “If C is on floor 3 then D is not on floor 5”. These are encoded as a binary constraint between a Boolean indicator (C_on<sub>3</sub>) and D’s floor domain. During propagation, when C_on<sub>3</sub> becomes true, the constraint activates and prunes D’s domain. When it becomes false, the constraint is inert. This conditional activation is handled by maintaining a watch list for each literal. The technique mirrors the watched‑literal scheme in modern SAT solvers and keeps the propagation linear in the number of active constraints.</p>
@@ -1964,6 +2030,55 @@
 <p>A reliable workflow: (1) rewrite each premise in prenex form, (2) rename bound variables to avoid capture, (3) apply Skolemization left‑to‑right, (4) check for functional clashes — two Skolem terms that must be equal but have different dependency sets. If a clash appears, the premise set is unsatisfiable; otherwise, the Skolemized universal formula can be tested with a finite domain search or a SAT solver. This method scales to four‑ or five‑term syllogistic networks where Venn diagrams become unwieldy.</p>
 
 <h3>Dynamic Epistemic Logic for Public Announcement Puzzles</h3>
+<!-- passage-cartoon:de0b73e0f2d5 -->
+<figure class="passage-cartoon" data-cartoon="de0b73e0f2d5">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
+  <!-- Central: Tableau as shrinking funnel of worlds -->
+  <path d="M140 60 L420 60 L380 140 L180 140 Z" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <path d="M170 90 L390 90 L360 120 L200 120 Z" fill="none" stroke="#1f2937" stroke-width="2.5" stroke-dasharray="6,4"/>
+  <path d="M200 110 L360 110 L340 130 L220 130 Z" fill="#e8e0d0" stroke="#1f2937" stroke-width="2.5"/>
+  <!-- Worlds as dots -->
+  <g stroke="#1f2937" stroke-width="2.5" fill="#1f2937">
+    <circle cx="160" cy="75" r="4"/><circle cx="200" cy="75" r="4"/><circle cx="240" cy="75" r="4"/>
+    <circle cx="280" cy="75" r="4"/><circle cx="320" cy="75" r="4"/><circle cx="360" cy="75" r="4"/>
+    <circle cx="185" cy="100" r="3.5"/><circle cx="225" cy="100" r="3.5"/><circle cx="265" cy="100" r="3.5"/>
+    <circle cx="305" cy="100" r="3.5"/><circle cx="345" cy="100" r="3.5"/>
+    <circle cx="230" cy="120" r="3"/><circle cx="270" cy="120" r="3"/><circle cx="310" cy="120" r="3"/>
+    <circle cx="250" cy="125" r="4" fill="#c0392b"/>
+  </g>
+  <!-- Agents left -->
+  <g font-size="13" fill="#1f2937" text-anchor="end">
+    <text x="120" y="70">Priya</text>
+    <text x="120" y="95">Ravi</text>
+    <text x="120" y="120">Sita</text>
+  </g>
+  <!-- Arrows for announcements -->
+  <path d="M430 75 L480 75" fill="none" stroke="#1f2937" stroke-width="3" marker-end="url(#arr)"/>
+  <path d="M430 100 L480 100" fill="none" stroke="#1f2937" stroke-width="3" marker-end="url(#arr)"/>
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3.5" orient="auto">
+      <path d="M0 0 L7 3.5 L0 7 Z" fill="#1f2937"/>
+    </marker>
+  </defs>
+  <!-- Announcement labels right -->
+  <g font-size="13" fill="#1f2937" text-anchor="start">
+    <text x="446.2" y="78">Announcement 1</text>
+    <text x="446.2" y="103">Announcement 2</text>
+  </g>
+  <!-- Top: Initial model -->
+  <rect x="60" y="18" width="160" height="30" fill="none" stroke="#1f2937" stroke-width="2.5" rx="4"/>
+  <text x="140" y="38" font-size="13" fill="#1f2937" text-anchor="middle">Initial Model (6 worlds)</text>
+  <!-- Bottom: Unique world -->
+  <rect x="200" y="170" width="160" height="30" fill="#e8e0d0" stroke="#1f2937" stroke-width="2.5" rx="4"/>
+  <text x="280" y="190" font-size="13" fill="#1f2937" text-anchor="middle">Unique World</text>
+  <!-- Bottom caption strip -->
+  <rect x="14" y="286" width="532" height="30" fill="#1f2937"/>
+  <text x="280" y="279.5" font-size="14" fill="#fbf7ec" text-anchor="middle">Dynamic Epistemic Logic for Public Announcement Puzzles</text>
+</svg></div>
+  <figcaption>Dynamic Epistemic Logic for Public Announcement Puzzles</figcaption>
+</figure>
+
 <p>Public announcement puzzles describe a sequence of statements that change the knowledge of agents. The underlying formalism is Dynamic Epistemic Logic (DEL), where each announcement is modeled as a model‑restriction operator [!φ] that deletes worlds where φ is false. After an announcement, the accessibility relations for each agent are updated by intersecting with the new model. A typical puzzle: “Alice says ‘I do not know whether Bob knows the colour of my card’. Bob then says ‘Now I know the colour’.” The initial epistemic model contains all possible card distributions; Alice’s announcement eliminates worlds where she would know Bob’s knowledge status. Bob’s subsequent announcement further restricts the model to worlds where his knowledge predicate becomes true.</p>
 <p>Solving such puzzles manually requires a systematic tableau. Start with the set of all possible assignments (the “initial model”). For each public announcement, compute the set of worlds satisfying the announced formula and discard the rest. Then recompute each agent’s epistemic equivalence classes: two worlds are equivalent for agent a iff a cannot distinguish them given the remaining worlds. The next announcement is evaluated in this updated model. The process repeats until a unique world remains or the required answer (e.g., “What is the colour of Alice’s card?”) is determined in all surviving worlds.</p>
 <p>Key shortcuts: (i) Represent each world as a tuple of propositional atoms; (ii) Use a bitset for each agent’s indistinguishability relation; (iii) When an announcement is a simple factual statement, the model restriction is a single filter pass; (iv) When the announcement is a higher‑order knowledge claim (“Agent a knows that φ”), evaluate φ in each world, then keep only worlds where all a‑equivalent worlds satisfy φ. Practising this algorithm on a 3‑agent, 4‑card scenario fits comfortably within the two‑minute limit per item.</p>
