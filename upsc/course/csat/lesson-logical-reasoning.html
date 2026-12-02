@@ -2444,6 +2444,55 @@
 <p>A concrete illustration: six seats in a row, persons P1‑P6. Hard: P1 left of P2; P3 not at ends. Soft: P4 wants seat 3 (weight 4); P5 wants adjacency to P6 (weight 3); P2 dislikes seat 6 (weight 2). Start with P1 (domain seats 1‑5 because left of P2). Try P1=1 → P2∈{2..6}. Propagate P3∈{2..5}. Compute upper bound: remaining soft max = 4+3+2 = 9. If current weight 0 + 9 < best (initially -∞), continue. Depth‑first search quickly yields the optimal arrangement P1=1, P2=2, P3=4, P4=3, P5=5, P6=6 with total weight 4+3 = 7 (P2 at seat 6 avoided). Practising this pattern on paper builds the intuition to spot the optimal arrangement without exhaustive enumeration.</p>
 
 <h3>Probabilistic Reasoning and Bayesian Updating for Data Sufficiency</h3>
+<!-- passage-cartoon:4dce6285cab8 -->
+<figure class="passage-cartoon" data-cartoon="4dce6285cab8">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect width="560" height="320" fill="#fbf7ec"/>
+  <g stroke="#1f2937" stroke-width="3" fill="none">
+    <!-- Central Bayesian network: B -> A with missing CPT -->
+    <circle cx="280" cy="100" r="30"/> <!-- B node -->
+    <circle cx="280" cy="180" r="30"/> <!-- A node -->
+    <path d="M280 130 L280 150" marker-end="url(#arrow)"/>
+    <defs>
+      <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+        <path d="M0,0 L0,6 L9,3 z" fill="#1f2937"/>
+      </marker>
+    </defs>
+    <!-- CPT table for B (complete) -->
+    <rect x="120" y="70" width="100" height="60" stroke-width="2"/>
+    <line x1="120" y1="100" x2="220" y2="100" stroke-width="2"/>
+    <line x1="170" y1="70" x2="170" y2="130" stroke-width="2"/>
+    <!-- CPT table for A|B (incomplete - missing row) -->
+    <rect x="340" y="150" width="140" height="80" stroke-width="2" stroke-dasharray="5,5"/>
+    <line x1="340" y1="180" x2="480" y2="180" stroke-width="2" stroke-dasharray="5,5"/>
+    <line x1="340" y1="210" x2="480" y2="210" stroke-width="2" stroke-dasharray="5,5"/>
+    <line x1="340" y1="240" x2="480" y2="240" stroke-width="2" stroke-dasharray="5,5"/>
+    <line x1="410" y1="150" x2="410" y2="230" stroke-width="2" stroke-dasharray="5,5"/>
+    <!-- Red X over missing CPT entry -->
+    <line x1="420" y1="215" x2="470" y2="235" stroke-width="3" stroke="#1f2937"/>
+    <line x1="470" y1="215" x2="420" y2="235" stroke-width="3" stroke="#1f2937"/>
+    <!-- Question mark for P(A) -->
+    <text x="280" y="240" font-size="28" text-anchor="middle" font-family="serif" fill="#1f2937">P(A) = ?</text>
+    <!-- Left: Statement 1 -->
+    <rect x="20" y="40" width="180" height="50" rx="5" stroke-width="2"/>
+    <text x="110" y="68" font-size="13" text-anchor="middle" font-family="sans-serif" fill="#1f2937">Stmt 1: P(A|B)=0.6</text>
+    <!-- Right: Statement 2 -->
+    <rect x="360" y="40" width="180" height="50" rx="5" stroke-width="2"/>
+    <text x="450" y="68" font-size="13" text-anchor="middle" font-family="sans-serif" fill="#1f2937">Stmt 2: P(B)=0.5</text>
+    <!-- Bottom left: Missing P(A|¬B) -->
+    <rect x="20" y="250" width="200" height="40" rx="5" stroke-width="2" stroke-dasharray="5,5"/>
+    
+    <!-- Bottom right: Insufficient -->
+    <rect x="340" y="250" width="200" height="40" rx="5" stroke-width="2"/>
+    
+  </g>
+  <!-- Caption strip -->
+  <rect x="14" y="290" width="532" height="22" fill="#1f2937"/>
+  <text x="280" y="284" font-size="12" text-anchor="middle" font-family="sans-serif" fill="#fbf7ec">Probabilistic Reasoning &amp; Bayesian Updating for Data Sufficiency</text>
+</svg></div>
+  <figcaption>Probabilistic Reasoning and Bayesian Updating for Data Sufficiency</figcaption>
+</figure>
+
 <p>Data‑sufficiency questions occasionally embed probabilistic statements: “The probability that event X occurs given Y is 0.7” and “The probability of Y is 0.4”. The examinee must decide whether the statements together suffice to compute a target probability such as P(X). Bayesian networks provide a compact representation: nodes are events, directed edges encode conditional dependencies, and each node stores a conditional probability table (CPT). Sufficiency reduces to checking whether the target node is d‑separated from the evidence nodes given the provided CPTs. If the graph is fully specified (all required CPTs given), the answer is “sufficient”; missing CPTs or cycles without enough parameters make it “insufficient”.</p>
 <p>Consider a typical item: Statement 1: P(A|B)=0.6. Statement 2: P(B)=0.5. Question: Is P(A) determinable? The network has B → A. Statement 1 gives the CPT for A given B; Statement 2 gives the prior for B. Together they yield P(A)=P(A|B)P(B)+P(A|¬B)P(¬B). Since P(A|¬B) is unknown, P(A) cannot be computed — insufficient. If a third statement supplied P(A|¬B)=0.2, the set would become sufficient. The examiner often hides the missing conditional in a seemingly unrelated statement, testing whether the candidate tracks the full CPT requirement.</p>
 <p>Rapid checklist: (1) Draw the directed graph implied by the statements. (2) List all CPT entries explicitly mentioned. (3) For each node, count the number of independent parameters needed (2^k for k parents). (4) If any node’s CPT is incomplete, the target probability is not uniquely determined. (5) If the graph contains a directed cycle, treat it as a Markov chain and check whether the stationary distribution can be solved from the given equations. This systematic approach converts a probabilistic data‑sufficiency item into a deterministic graph‑completeness test.</p>
