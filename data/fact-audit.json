@@ -1,20 +1,71 @@
 {
- "generatedAt": "2026-12-02T23:35:32.115Z",
+ "generatedAt": "2026-12-02T23:38:36.830Z",
  "lessonsAudited": 19,
- "flagged": 1,
- "applied": 0,
- "modelCalls": 11,
- "modelFailures": 120,
+ "flagged": 6,
+ "applied": 3,
+ "modelCalls": 9,
+ "modelFailures": 116,
  "deadlineHit": false,
  "problems": [
   {
-   "file": "upsc/course/csat/lesson-comprehension.html",
-   "quote": "Pacific Ocean (165 million km_)",
-   "problem": "The area figure is missing the square symbol and exponent; it should be km² (square kilometers).",
-   "correction": "Pacific Ocean (165 million km²)",
+   "file": "ssc-gd/course/gk/lesson-general-science.html",
+   "quote": "Inelastic (KE not conserved, objects may stick — coefficient of restitution e 1)",
+   "problem": "The coefficient of restitution for inelastic collisions is missing the inequality sign; it should be e < 1 (or 0 < e < 1 for partially inelastic, e = 0 for perfectly inelastic).",
+   "correction": "Inelastic (KE not conserved, objects may stick — coefficient of restitution e < 1)",
    "confidence": "high",
    "verified": true,
-   "verifierReason": "Original lacks square symbol and exponent; correction adds proper km² notation."
+   "verifierReason": "Original missing inequality sign for coefficient of restitution; correction adds e < 1 which is standard definition.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/gk/lesson-general-science.html",
+   "quote": "Step-up (N_s N_p) increases voltage, decreases current — used in power transmission (high voltage reduces I²R losses). Step-down (N_s N_p) for domestic use.",
+   "problem": "The inequalities for step-up and step-down transformers are missing the greater-than/less-than signs; they should be N_s > N_p and N_s < N_p respectively.",
+   "correction": "Step-up (N_s > N_p) increases voltage, decreases current — used in power transmission (high voltage reduces I²R losses). Step-down (N_s < N_p) for domestic use.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Original missing inequality signs for transformer turns ratios; correction adds N_s > N_p and N_s < N_p which are standard definitions.",
+   "applied": false
+  },
+  {
+   "file": "ssc-gd/course/reasoning/lesson-direction-distance.html",
+   "quote": "At noon, the sun is directly overhead, so there is no shadow.",
+   "problem": "The Sun is directly overhead at solar noon only within the tropics (between the Tropic of Cancer and Tropic of Capricorn). For most of India (north of the Tropic of Cancer), the Sun is never directly overhead; at solar noon it is due South, casting shadows to the North.",
+   "correction": "At solar noon in the tropics the Sun is directly overhead, so there is no shadow; elsewhere shadows point North.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Original is false for most of India; correction accurately limits overhead sun to tropics and notes shadow direction elsewhere.",
+   "applied": true
+  },
+  {
+   "file": "ssc-gd/course/reasoning/lesson-direction-distance.html",
+   "quote": "At solar noon in the northern hemisphere the Sun is due South, so shadows point North.",
+   "problem": "This is true only for locations north of the Tropic of Cancer. In the northern hemisphere but south of the Tropic of Cancer (e.g., parts of southern India), the Sun is due North at solar noon during part of the year, so shadows point South.",
+   "correction": "At solar noon north of the Tropic of Cancer the Sun is due South, so shadows point North.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Original overgeneralizes for entire northern hemisphere; correction correctly restricts to north of Tropic of Cancer.",
+   "applied": true
+  },
+  {
+   "file": "ssc-gd/course/reasoning/lesson-direction-distance.html",
+   "quote": "each hour before/after noon shifts the azimuth by 15°",
+   "problem": "The Sun's azimuth changes by 15° per hour only at the equator. At higher latitudes the rate of azimuth change varies with latitude and season; 15° per hour is the rate of hour-angle change, not azimuth change.",
+   "correction": "each hour before/after noon shifts the hour angle by 15°; azimuth change depends on latitude and declination.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Original confuses hour-angle rate with azimuth rate; correction correctly distinguishes them and notes azimuth depends on latitude/declination.",
+   "applied": true
+  },
+  {
+   "file": "ssc-gd/course/reasoning/lesson-direction-distance.html",
+   "quote": "At 10:00 am the Sun's azimuth ≈ 060° (East‑North‑East).",
+   "problem": "The azimuth of the Sun at 10:00 AM depends on latitude, date, and the equation of time; it is not universally 060°. The 15°/hour rule applied to azimuth is incorrect (see paragraph 13).",
+   "correction": "At 10:00 am the Sun's azimuth varies by location and date; it cannot be assumed to be 060°.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Original gives a fixed azimuth for 10 AM which is false; correction correctly states azimuth varies by location and date.",
+   "applied": false
   }
  ]
 }
