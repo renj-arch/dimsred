@@ -2156,6 +2156,43 @@
 <p>Rapid checklist: (1) Draw the directed graph implied by the statements. (2) List all CPT entries explicitly mentioned. (3) For each node, count the number of independent parameters needed (2^k for k parents). (4) If any node’s CPT is incomplete, the target probability is not uniquely determined. (5) If the graph contains a directed cycle, treat it as a Markov chain and check whether the stationary distribution can be solved from the given equations. This systematic approach converts a probabilistic data‑sufficiency item into a deterministic graph‑completeness test.</p>
 
 <h3>Algorithmic Complexity and Lower Bounds for Logical Puzzle Classes</h3>
+<!-- passage-cartoon:6b2f20ad3972 -->
+<figure class="passage-cartoon" data-cartoon="6b2f20ad3972">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
+  <g stroke="#1f2937" stroke-width="3" fill="none">
+    <path d="M280 30 L100 110 L280 110 L460 110 L280 30" stroke-width="4"/>
+    <path d="M280 110 L100 190 L280 190 L460 190 L280 110" stroke-width="4"/>
+    <path d="M280 190 L100 270 L280 270 L460 270 L280 190" stroke-width="4"/>
+    <path d="M100 110 L100 190 L100 270" stroke-width="3"/>
+    <path d="M280 110 L280 190 L280 270" stroke-width="3"/>
+    <path d="M460 110 L460 190 L460 270" stroke-width="3"/>
+    <circle cx="280" cy="70" r="18" stroke-width="3"/>
+    <path d="M270 65 L290 85 M290 65 L270 85" stroke-width="3"/>
+    <circle cx="280" cy="150" r="18" stroke-width="3"/>
+    <path d="M270 145 L290 165 M290 145 L270 165" stroke-width="3"/>
+    <circle cx="280" cy="230" r="18" stroke-width="3"/>
+    <path d="M270 225 L290 245 M290 225 L270 245" stroke-width="3"/>
+    <path d="M100 110 Q140 110 140 150" stroke-width="2.5" stroke-dasharray="6,4"/>
+    <path d="M460 110 Q420 110 420 150" stroke-width="2.5" stroke-dasharray="6,4"/>
+    <path d="M100 190 Q140 190 140 230" stroke-width="2.5" stroke-dasharray="6,4"/>
+    <path d="M460 190 Q420 190 420 230" stroke-width="2.5" stroke-dasharray="6,4"/>
+    <rect x="380" y="50" width="60" height="40" rx="4" stroke-width="2.5"/>
+    <path d="M390 70 L430 70 M410 55 L410 85" stroke-width="2.5"/>
+    <rect x="120" y="250" width="60" height="40" rx="4" stroke-width="2.5"/>
+    <path d="M130 270 L170 270 M150 255 L150 285" stroke-width="2.5"/>
+  </g>
+  <text x="280" y="23.2" font-family="Georgia, serif" font-size="14" text-anchor="middle" fill="#1f2937">Polynomial</text>
+  <text x="280" y="100" font-family="Georgia, serif" font-size="14" text-anchor="middle" fill="#1f2937">Difference Constraints</text>
+  <text x="280" y="180" font-family="Georgia, serif" font-size="14" text-anchor="middle" fill="#1f2937">NP‑Complete</text>
+  <text x="410" y="45" font-family="Georgia, serif" font-size="12" text-anchor="middle" fill="#1f2937">Brute Force</text>
+  <text x="150" y="245" font-family="Georgia, serif" font-size="12" text-anchor="middle" fill="#1f2937">Hidden Structure</text>
+  <rect x="14" y="290" width="532" height="16" fill="#1f2937"/>
+  <text x="280" y="284" font-family="Georgia, serif" font-size="12" text-anchor="middle" fill="#fbf7ec">Algorithmic Complexity &amp; Lower Bounds</text>
+</svg></div>
+  <figcaption>Algorithmic Complexity and Lower Bounds for Logical Puzzle Classes</figcaption>
+</figure>
+
 <p>Understanding the theoretical difficulty of puzzle families helps allocate time during the test. Seating arrangement with only binary “left/right” constraints is equivalent to finding a Hamiltonian path in a comparability graph, solvable in polynomial time (O(n<sup>2</sup>) via topological sort). Adding “exactly k seats between A and B” introduces difference constraints, still solvable by Bellman‑Ford in O(n·m). However, once constraints include “A sits opposite B in a circular table with unknown orientation” combined with “C sits two seats clockwise from D”, the problem becomes NP‑complete (reduction from Betweenness). The examiner rarely asks for a proof, but knowing the boundary tells you when a brute‑force search is unavoidable and when a clever deduction must exist.</p>
 <p>Blood‑relation puzzles with recursive definitions (e.g., “X is the maternal uncle of Y’s paternal grandfather”) map to evaluating a first‑order formula over a family tree. The decision problem for a fixed depth is in AC⁰ (constant‑depth circuits), but allowing unbounded generations pushes it to PSPACE‑complete. In practice, the exam limits generations to three or four, so a manual tree expansion works in linear time. Direction‑sense puzzles with variable speed and non‑orthogonal turns reduce to vector addition in ℚ²; solving a system of linear equations is polynomial. However, if the puzzle asks whether a path can return to the origin after a sequence of turns with unknown angles, the problem becomes the subset‑sum problem over reals, which is NP‑hard.</p>
 <p>Practical takeaway: (i) Identify the constraint language — pure ordering → polynomial; difference constraints → polynomial; arbitrary Boolean combinations → NP‑complete. (ii) If the puzzle feels “too free”, look for hidden structure (symmetry, parity, modular arithmetic) that the setter expects you to exploit. (iii) When a puzzle is NP‑complete, the instance size is deliberately tiny (≤6 entities) so exhaustive search with pruning finishes within the time limit. Recognising the class prevents wasted effort on elegant but unnecessary reductions.</p>
