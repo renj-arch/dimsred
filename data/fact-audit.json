@@ -1,10 +1,61 @@
 {
- "generatedAt": "2026-12-03T03:27:51.038Z",
+ "generatedAt": "2026-12-03T04:03:16.619Z",
  "lessonsAudited": 19,
- "flagged": 0,
- "applied": 0,
+ "flagged": 5,
+ "applied": 2,
  "modelCalls": 10,
- "modelFailures": 72,
+ "modelFailures": 143,
  "deadlineHit": false,
- "problems": []
+ "problems": [
+  {
+   "file": "ssc-gd/course/english/lesson-grammar.html",
+   "quote": "shall → should (for offers) or would (for future reference)",
+   "problem": "In reported speech, 'shall' for future reference backshifts to 'should' (first person) or 'would' (second/third person), not 'would' as a general 'future reference' category; the distinction is by person, not function.",
+   "correction": "shall → should (first person) or would (second/third person)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Shall backshifts by person: first person → should; second/third person → would. The original conflates function with person.",
+   "applied": false
+  },
+  {
+   "file": "sbi-clerk/course/reasoning/lesson-puzzles-seating.html",
+   "quote": "the system becomes a set of linear Diophantine equations",
+   "problem": "The equations are linear equations over the reals (or rationals), not Diophantine equations, because positions and velocities need not be integers; integer velocities are only a practical search heuristic.",
+   "correction": "the system becomes a set of linear equations",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Diophantine equations require integer solutions; positions/velocities are real-valued.",
+   "applied": true
+  },
+  {
+   "file": "sbi-clerk/course/reasoning/lesson-puzzles-seating.html",
+   "quote": "For odd N, “opposite” is usually defined as the seat farthest away, i.e., floor(N/2) steps clockwise.",
+   "problem": "On a circle with an odd number of seats there is no single seat farthest away; the two seats at distance floor(N/2) and ceil(N/2) are equally far, so “opposite” is not standardly defined as floor(N/2) steps clockwise.",
+   "correction": "For odd N, “opposite” is not uniquely defined; the two seats at distances floor(N/2) and ceil(N/2) are equally far.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Odd N has two equally distant seats; no unique opposite exists.",
+   "applied": true
+  },
+  {
+   "file": "sbi-clerk/course/reasoning/lesson-puzzles-seating.html",
+   "quote": "Step 2: Day 2: Q = seat of P on Day 1 = 3. R = Q + 2 = 5 (since seats numbered left to right). Seats used Day 2 so far: Q=3, R=5. Remaining seats {1,2,4} for P,S,T on Day 2.",
+   "problem": "The step refers to persons and seat numbers (P, Q, R, S, T, seat 3, seat 5) that have not been introduced in the preceding text; it appears to be a fragment from a worked example that is missing its setup.",
+   "correction": "Remove the paragraph or preface it with the missing initial conditions (e.g., “Example: 5 persons, seats 1–5. Day 1: P=3…”).",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Fragment references undefined persons/seats; cannot stand alone.",
+   "applied": false
+  },
+  {
+   "file": "sbi-clerk/course/reasoning/lesson-puzzles-seating.html",
+   "quote": "Step 3: Day 3: S = seat of R on Day 2 = 5. T ≠ seat of T on Day 2. We need Day 2 seats for P,S,T to apply T’s constraint. Since Day 2 seats left {1,2,4}, assign them arbitrarily but respecting all‑dif",
+   "problem": "Continuation of the missing worked example; it references the same undefined persons, seats, and Day‑1 arrangement as paragraph 17.",
+   "correction": "Remove the paragraph or include it only after providing the complete example setup.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Continuation of same missing example; lacks setup.",
+   "applied": false
+  }
+ ]
 }
