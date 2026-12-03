@@ -779,6 +779,70 @@
   <figcaption>Functions of Several Variables and Vector Analysis (3)</figcaption>
 </figure>
 <h3>Ordinary Differential Equations: Linear Systems and Stability</h3>
+<!-- passage-cartoon:822d12e2ce65 -->
+<figure class="passage-cartoon" data-cartoon="822d12e2ce65">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
+  <!-- Central phase-plane portrait -->
+  <g stroke="#1f2937" stroke-width="3" fill="none">
+    <!-- Axes -->
+    <line x1="280" y1="50" x2="280" y2="250" stroke-width="2.5"/>
+    <line x1="160" y1="150" x2="400" y2="150" stroke-width="2.5"/>
+    <!-- Stable node trajectories (left) -->
+    <path d="M170 60 C200 100 240 130 270 145" stroke-width="2.5"/>
+    <path d="M180 240 C210 200 240 170 270 155" stroke-width="2.5"/>
+    <path d="M160 150 C200 140 240 145 270 150" stroke-width="2.5"/>
+    <path d="M160 150 C200 160 240 155 270 150" stroke-width="2.5"/>
+    <!-- Saddle trajectories (right) -->
+    <path d="M390 150 C360 140 330 130 300 120" stroke-width="2.5"/>
+    <path d="M390 150 C360 160 330 170 300 180" stroke-width="2.5"/>
+    <path d="M290 160 C320 155 350 150 390 150" stroke-width="2.5"/>
+    <path d="M290 140 C320 145 350 150 390 150" stroke-width="2.5"/>
+    <!-- Eigenvalue markers -->
+    <circle cx="220" cy="150" r="6" fill="#1f2937"/>
+    <circle cx="340" cy="150" r="6" fill="#1f2937"/>
+    <!-- τ/Δ classification box -->
+    <rect x="160" y="260" width="240" height="40" stroke-width="2" fill="none"/>
+  </g>
+  <!-- Supporting images: matrix exponential, Floquet, Lyapunov, Variation of parameters -->
+  <g stroke="#1f2937" stroke-width="2.5" fill="none">
+    <!-- Top-left: matrix exponential series -->
+    <text x="80" y="40" font-size="13" text-anchor="middle" fill="#1f2937">e<tspan baseline-shift="sub" font-size="10">At</tspan> = Σ (At)<tspan baseline-shift="super" font-size="10">k</tspan>/k!</text>
+    <rect x="40" y="50" width="80" height="60" stroke-width="2"/>
+    <path d="M50 80 L110 80" stroke-width="2"/>
+    <path d="M80 55 L80 105" stroke-width="2"/>
+    <!-- Top-right: Floquet multipliers -->
+    <text x="480" y="40" font-size="13" text-anchor="middle" fill="#1f2937">Floquet multipliers</text>
+    <circle cx="500" cy="80" r="25" stroke-width="2"/>
+    <path d="M490 80 L510 80" stroke-width="2"/>
+    <path d="M500 70 L500 90" stroke-width="2"/>
+    <!-- Bottom-left: Lyapunov function -->
+    
+    <ellipse cx="80" cy="230" rx="35" ry="20" stroke-width="2"/>
+    <path d="M80 230 L80 200" stroke-width="2" marker-end="url(#arrow)"/>
+    <defs>
+      <marker id="arrow" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+        <path d="M0 0 L8 4 L0 8 Z" fill="#1f2937"/>
+      </marker>
+    </defs>
+    <!-- Bottom-right: Variation of parameters -->
+    
+    <rect x="440" y="210" width="100" height="50" stroke-width="2"/>
+    <path d="M490 210 L490 260" stroke-width="2"/>
+    <path d="M440 235 L540 235" stroke-width="2"/>
+  </g>
+  <!-- Labels on central image -->
+  <text x="280" y="35" font-size="14" text-anchor="middle" fill="#1f2937">Phase portrait: τ, Δ</text>
+  <text x="210" y="140" font-size="12" text-anchor="middle" fill="#1f2937">Stable node</text>
+  <text x="350" y="140" font-size="12" text-anchor="middle" fill="#1f2937">Saddle</text>
+  
+  <!-- Bottom caption strip -->
+  <rect x="14" y="300" width="532" height="16" fill="#1f2937"/>
+  <text x="280" y="294" font-size="12" text-anchor="middle" fill="#fbf7ec">Ordinary Differential Equations: Linear Systems and Stability</text>
+</svg></div>
+  <figcaption>Ordinary Differential Equations: Linear Systems and Stability</figcaption>
+</figure>
+
 <p>A first‑order linear system in ℝⁿ is written as x' = A(t) x + g(t), where A(t) is an n×n matrix and g(t) a vector function. For constant coefficients A, the homogeneous system x' = A x has fundamental matrix Φ(t) = e<sup>At</sup>, where the matrix exponential is defined by the convergent series e<sup>At</sup> = ∑<sub>k=0</sub>^∞ (A t)^k/k!. The general solution is x(t) = e<sup>At</sup> c + ∫<sub>0</sub>^t e<sup>A(t−s)</sup> g(s) ds. Eigenvalues λ of A determine the qualitative behaviour: if all Re(λ) < 0, the origin is asymptotically stable; if any Re(λ) > 0, it is unstable; if some Re(λ) = 0 and the rest are negative, stability depends on the Jordan blocks (non‑trivial Jordan blocks for zero real part lead to polynomial growth).</p>
 <p>For a 2×2 system, the phase portrait is classified by the trace τ = tr A and determinant Δ = det A. The characteristic polynomial λ² − τ λ + Δ = 0 gives eigenvalues λ = (τ ± √(τ²−4Δ))/2. Cases: Δ < 0 → saddle (unstable); Δ > 0, τ²−4Δ > 0 → node (stable if τ < 0, unstable if τ > 0); Δ > 0, τ²−4Δ < 0 → spiral (stable if τ < 0, unstable if τ > 0); Δ > 0, τ = 0 → centre (stable but not asymptotically). The borderline τ² = 4Δ gives degenerate nodes or improper nodes depending on eigenvectors.</p>
 <p>Non‑homogeneous systems are solved by variation of parameters: x_p(t) = Φ(t) ∫ Φ(s)<sup>-1</sup> g(s) ds. For periodic coefficients, Floquet theory states that the fundamental matrix can be written Φ(t) = P(t) e<sup>Bt</sup> with P(t) periodic and B constant; the eigenvalues of e<sup>BT</sup> (Floquet multipliers) determine stability. The method of undetermined coefficients applies when g(t) is a combination of exponentials, polynomials, sines, and cosines. Lyapunov’s direct method provides stability criteria without solving the system: if a positive definite function V(x) has negative definite derivative V̇(x) = ∇V·(Ax) along trajectories, the origin is asymptotically stable. These tools are essential for analysing mechanical vibrations, electrical circuits, and population models.</p>
@@ -1206,6 +1270,43 @@
   <figcaption>Functions of Several Variables and Vector Analysis (6)</figcaption>
 </figure>
 <h3>Structure Theorem for Finitely Generated Modules over a Principal Ideal Domain</h3>
+<!-- passage-cartoon:4006668b82d7 -->
+<figure class="passage-cartoon" data-cartoon="4006668b82d7">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect width="560" height="320" fill="#fbf7ec"/>
+  <!-- Central: PID machine -->
+  <rect x="200" y="80" width="160" height="100" fill="none" stroke="#1f2937" stroke-width="3" rx="8"/>
+  <text x="280" y="70" font-size="14" fill="#1f2937" text-anchor="middle" font-family="Georgia,serif">PID Engine</text>
+  <line x1="280" y1="180" x2="280" y2="200" stroke="#1f2937" stroke-width="3"/>
+  <!-- Output: Free + Torsion -->
+  <rect x="120" y="210" width="120" height="50" fill="none" stroke="#1f2937" stroke-width="3" rx="6"/>
+  <text x="180" y="235" font-size="13" fill="#1f2937" text-anchor="middle" font-family="Georgia,serif">Free Rank r</text>
+  <rect x="320" y="210" width="120" height="50" fill="none" stroke="#1f2937" stroke-width="3" rx="6"/>
+  <text x="380" y="235" font-size="13" fill="#1f2937" text-anchor="middle" font-family="Georgia,serif">Torsion ⊕ R/⟨pᵏ⟩</text>
+  <!-- Left: Smith Normal Form -->
+  <rect x="30" y="80" width="140" height="60" fill="none" stroke="#1f2937" stroke-width="2.5" rx="6"/>
+  <line x1="50" y1="100" x2="150" y2="120" stroke="#1f2937" stroke-width="2.5"/>
+  <line x1="50" y1="120" x2="150" y2="100" stroke="#1f2937" stroke-width="2.5"/>
+  <text x="100" y="70" font-size="12" fill="#1f2937" text-anchor="middle" font-family="Georgia,serif">Smith Normal Form</text>
+  <line x1="170" y1="110" x2="200" y2="130" stroke="#1f2937" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <!-- Right: Applications -->
+  <rect x="390" y="80" width="140" height="60" fill="none" stroke="#1f2937" stroke-width="2.5" rx="6"/>
+  <text x="460" y="110" font-size="12" fill="#1f2937" text-anchor="middle" font-family="Georgia,serif">ℤ, F[x] → Groups, Matrices</text>
+  <line x1="360" y1="130" x2="390" y2="110" stroke="#1f2937" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <!-- Top: Uniqueness -->
+  <text x="280" y="40" font-size="15" fill="#1f2937" text-anchor="middle" font-family="Georgia,serif">Unique Decomposition</text>
+  <!-- Bottom caption strip -->
+  <rect x="14" y="286" width="532" height="20" fill="none" stroke="#1f2937" stroke-width="1.5" rx="3"/>
+  <text x="280" y="280" font-size="12" fill="#1f2937" text-anchor="middle" font-family="Georgia,serif">Structure Theorem for Finitely Generated Modules over a PID</text>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,8 L8,4 Z" fill="#1f2937"/>
+    </marker>
+  </defs>
+</svg></div>
+  <figcaption>Structure Theorem for Finitely Generated Modules over a Principal Ideal Domain</figcaption>
+</figure>
+
 <p>Let <em>R</em> be a principal ideal domain and <em>M</em> a finitely generated <em>R</em>-module. The structure theorem states that <em>M</em> is isomorphic to a direct sum of a free module of finite rank and a finite number of cyclic torsion modules of the form <em>R</em>/⟨<em>p</em><sup><em>k</em></sup>⟩ where <em>p</em> is a prime element of <em>R</em> and <em>k</em> ≥ 1. The invariant factor decomposition writes <em>M</em> ≅ <em>R</em><sup><em>r</em></sup> ⊕ ⊕<sub><em>i</em>=1</sub><sup><em>t</em></sup> <em>R</em>/⟨<em>d</em><sub><em>i</em></sub>⟩ with <em>d</em><sub>1</sub> ∣ <em>d</em><sub>2</sub> ∣ … ∣ <em>d</em><sub><em>t</em></sub>. The elementary divisor decomposition splits each <em>d</em><sub><em>i</em></sub> into prime powers. Both decompositions are unique up to order of the summands. The proof proceeds by applying the Smith normal form to a presentation matrix of <em>M</em>. Over a PID every submodule of a free module is free, which guarantees the existence of a basis that diagonalises the relation matrix. The rank <em>r</em> equals the dimension of <em>M</em> ⊗<sub><em>R</em></sub> Frac(<em>R</em>) as a vector space over the field of fractions. Torsion submodule <em>Tor</em>(<em>M</em>) consists precisely of elements annihilated by some non‑zero element of <em>R</em>. In the special case <em>R</em> = ℤ the theorem classifies finitely generated abelian groups: each is a direct sum of a free abelian group ℤ<sup><em>r</em></sup> and finite cyclic groups ℤ/<em>n</em><sub><em>i</em></sub>ℤ with <em>n</em><sub>1</sub> ∣ <em>n</em><sub>2</sub> ∣ … . For <em>R</em> = <em>F</em>[<em>x</em>] (polynomials over a field) the theorem yields the rational canonical form of a linear operator: the invariant factors are the non‑constant invariant factors of the characteristic matrix <em>xI</em> − <em>A</em>. The elementary divisors correspond to the Jordan blocks when the field is algebraically closed. Applications include computing the structure of homology groups of topological spaces, solving systems of linear Diophantine equations, and determining the similarity class of matrices over a PID. A common pitfall is to assume the decomposition holds over arbitrary rings; the PID hypothesis is essential because it guarantees that every submodule of a free module is free and that the Smith normal form algorithm terminates.</p>
 
 <h3>Lebesgue Integration and L<sup>p</sup> Spaces</h3>
@@ -1306,6 +1407,49 @@
 <p>Let <em>X</em>, <em>Y</em> be Banach spaces and <em>F</em> : <em>U</em> ⊂ <em>X</em> → <em>Y</em> a continuously Fréchet differentiable map on an open set <em>U</em>. If at <em>x</em><sub>0</sub> ∈ <em>U</em> the derivative <em>DF</em>(<em>x</em><sub>0</sub>) : <em>X</em> → <em>Y</em> is a bounded linear isomorphism, then there exist neighbourhoods <em>V</em> of <em>x</em><sub>0</sub> and <em>W</em> of <em>y</em><sub>0</sub> = <em>F</em>(<em>x</em><sub>0</sub>) such that <em>F</em> : <em>V</em> → <em>W</em> is a C<sup>1</sup> diffeomorphism. The proof uses the contraction mapping principle on the Newton iteration <em>x</em><sub><em>n</em>+1</sub> = <em>x</em><sub><em>n</em></sub> − <em>DF</em>(<em>x</em><sub>0</sub>)<sup>−1</sup>(<em>F</em>(<em>x</em><sub><em>n</em></sub>) − <em>y</em>). The implicit function theorem follows by applying the inverse function theorem to the map Φ(<em>x</em>, <em>y</em>) = (<em>x</em>, <em>F</em>(<em>x</em>, <em>y</em>)). If <em>F</em> : <em>X</em> × <em>Y</em> → <em>Z</em> is C<sup>1</sup> and ∂<em>F</em>/∂<em>y(<em>x</em><sub>0</sub>, <em>y</em><sub>0</sub>) is an isomorphism, then there exists a unique C<sup>1</sup> function <em>g</em> defined near <em>x</em><sub>0</sub> with <em>g</em>(<em>x</em><sub>0</sub>) = <em>y</em><sub>0</sub> and <em>F</em>(<em>x</em>, <em>g</em>(<em>x</em>)) = 0. These theorems are the backbone of nonlinear functional analysis: they guarantee local solvability of nonlinear equations, provide the manifold structure of level sets, and justify the Lyapunov‑Schmidt reduction. In PDE, they are used to prove existence of solutions to semilinear elliptic equations via the implicit function theorem on appropriate Sobolev spaces. The derivative being an isomorphism is equivalent to the linearised operator being bijective with bounded inverse (by the open mapping theorem). A typical exam question asks to verify the hypotheses for a concrete nonlinear operator, e.g. <em>F</em>(<em>u</em>) = −Δ<em>u</em> + <em>u</em><sup>3</sup> on H<sup>1</sup><sub>0</sub>(Ω), and to compute the derivative. The inverse function theorem also yields the local uniqueness of solutions to ODEs in Banach spaces, extending the classical Picard‑Lindelöf theorem.</em></p>
 
 <h3>Spectral Theorem for Compact Self‑Adjoint Operators</h3>
+<!-- passage-cartoon:838d2d6f9ebc -->
+<figure class="passage-cartoon" data-cartoon="838d2d6f9ebc">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
+  <!-- Central: Compact operator as a funnel compressing infinite basis into discrete eigenvalues -->
+  <path d="M280 40 L200 120 L360 120 Z" stroke="#1f2937" stroke-width="3" fill="none"/>
+  <circle cx="280" cy="120" r="50" stroke="#1f2937" stroke-width="3" fill="none"/>
+  <line x1="280" y1="170" x2="280" y2="220" stroke="#1f2937" stroke-width="3"/>
+  <!-- Discrete eigenvalues as dots on a line -->
+  <line x1="100" y1="220" x2="460" y2="220" stroke="#1f2937" stroke-width="2" stroke-dasharray="5,5"/>
+  <circle cx="140" cy="220" r="6" fill="#1f2937"/>
+  <circle cx="200" cy="220" r="5" fill="#1f2937"/>
+  <circle cx="260" cy="220" r="4" fill="#1f2937"/>
+  <circle cx="320" cy="220" r="3" fill="#1f2937"/>
+  <circle cx="380" cy="220" r="2" fill="#1f2937"/>
+  <circle cx="440" cy="220" r="1.5" fill="#1f2937"/>
+  <!-- Arrow from funnel to spectrum -->
+  <path d="M280 170 L280 220" stroke="#1f2937" stroke-width="3" marker-end="url(#arrow)"/>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#1f2937"/>
+    </marker>
+  </defs>
+  <!-- Left: Hilbert space basis -->
+  <line x1="60" y1="80" x2="120" y2="80" stroke="#1f2937" stroke-width="2"/>
+  <line x1="60" y1="100" x2="120" y2="100" stroke="#1f2937" stroke-width="2"/>
+  <line x1="60" y1="120" x2="120" y2="120" stroke="#1f2937" stroke-width="2"/>
+  <text x="90" y="60" font-size="13" fill="#1f2937" text-anchor="middle">Hilbert basis</text>
+  <!-- Right: Compact operator symbol -->
+  <rect x="420" y="70" width="60" height="60" stroke="#1f2937" stroke-width="3" fill="none"/>
+  <text x="450" y="60" font-size="13" fill="#1f2937" text-anchor="middle">Compact T</text>
+  <!-- Top: Self-adjoint label -->
+  <text x="280" y="25" font-size="14" fill="#1f2937" text-anchor="middle">Self-adjoint</text>
+  <!-- Bottom labels on spectrum -->
+  <text x="140" y="250" font-size="12" fill="#1f2937" text-anchor="middle">λ₁</text>
+  <text x="380" y="250" font-size="12" fill="#1f2937" text-anchor="middle">λₙ→0</text>
+  <!-- Caption strip -->
+  <rect x="14" y="286" width="532" height="20" fill="#1f2937"/>
+  <text x="280" y="279.8" font-size="13" fill="#fbf7ec" text-anchor="middle">Spectral Theorem for Compact Self-Adjoint Operators</text>
+</svg></div>
+  <figcaption>Spectral Theorem for Compact Self‑Adjoint Operators</figcaption>
+</figure>
+
 <p>Let <em>H</em> be a separable Hilbert space and <em>T</em> : <em>H</em> → <em>H</em> a compact self‑adjoint operator. The spectral theorem states that there exists an orthonormal basis {<em>e</em><sub><em>n</em></sub>} of <em>H</em> consisting of eigenvectors of <em>T</em> with real eigenvalues {λ<sub><em>n</em></sub>} such that λ<sub><em>n</em></sub> → 0 and <em>T</em> = ∑ λ<sub><em>n</em></sub> ⟨·, <em>e</em><sub><em>n</em></sub>⟩ <em>e</em><sub><em>n</em></sub> (convergence in operator norm). The proof begins with the variational characterisation of the largest eigenvalue: λ<sub>1</sub> = sup{⟨<em>Tx</em>, <em>x</em>⟩ : ‖<em>x</em>‖ = 1}. Compactness ensures the supremum is attained. The orthogonal complement of the eigenspace is invariant under <em>T</em>, allowing an inductive construction. For a general compact operator (not necessarily self‑adjoint) the singular value decomposition gives <em>T</em> = ∑ σ<sub><em>n</em></sub> ⟨·, <em>u</em><sub><em>n</em></sub>⟩ <em>v</em><sub><em>n</em></sub> with orthonormal {<em>u</em><sub><em>n</em></sub>}, {<em>v</em><sub><em>n</em></sub>} and σ<sub><em>n</em></sub> ≥ 0, σ<sub><em>n</em></sub> → 0. The Fredholm alternative follows: for λ ≠ 0, either (λI − <em>T</em>) is invertible or λ is an eigenvalue of finite multiplicity. This underpins the theory of integral equations of the second kind. In applications, the eigenvalues of the Laplacian on a bounded domain with Dirichlet boundary conditions form a discrete sequence tending to infinity; the inverse Laplacian is a compact self‑adjoint operator on L<sup>2</sup>. The spectral theorem also yields the Hilbert‑Schmidt theorem for integral operators with square‑integrable kernels. A common mistake is to assume that every bounded self‑adjoint operator has a pure point spectrum; the spectral theorem for bounded operators involves a projection‑valued measure and continuous spectrum. The compactness hypothesis is precisely what forces the spectrum to be discrete except possibly for 0.</p>
 
 <ul>
@@ -1471,6 +1615,42 @@
 </div>
 
 <h3>Radon‑Nikodym Theorem and Duality of L^p Spaces</h3>
+<!-- passage-cartoon:0bc142ccb0c5 -->
+<figure class="passage-cartoon" data-cartoon="0bc142ccb0c5">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
+  <!-- Central: Absolute continuity as a sieve -->
+  <rect x="200" y="60" width="160" height="120" fill="none" stroke="#1f2937" stroke-width="3" rx="8"/>
+  <path d="M210 80 L350 80 M210 100 L350 100 M210 120 L350 120 M210 140 L350 140" stroke="#1f2937" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <path d="M280 60 L280 180" stroke="#1f2937" stroke-width="3"/>
+  <circle cx="280" cy="120" r="28" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <text x="280" y="50" font-size="14" fill="#1f2937" text-anchor="middle" font-family="Georgia,serif">ν ≪ μ</text>
+  <text x="280" y="190" font-size="13" fill="#1f2937" text-anchor="middle" font-family="Georgia,serif">dν/dμ</text>
+  <!-- Left: Lebesgue decomposition -->
+  <path d="M60 180 L160 180 M60 210 L160 210" stroke="#1f2937" stroke-width="3"/>
+  <circle cx="110" cy="195" r="18" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+  <path d="M110 177 L110 213 M92 195 L128 195" stroke="#1f2937" stroke-width="2.5"/>
+  <text x="110" y="165" font-size="12" fill="#1f2937" text-anchor="middle" font-family="Georgia,serif">ν = ν_ac + ν_s</text>
+  <!-- Right: Duality pairing -->
+  <path d="M400 180 L500 180" stroke="#1f2937" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M400 210 L500 210" stroke="#1f2937" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="450" y="170" font-size="12" fill="#1f2937" text-anchor="middle" font-family="Georgia,serif">L^p ↔ L^q</text>
+  <text x="450" y="230" font-size="12" fill="#1f2937" text-anchor="middle" font-family="Georgia,serif">1/p+1/q=1</text>
+  <!-- Top: Hahn-Banach / Riesz -->
+  <path d="M280 20 Q280 40 280 50" stroke="#1f2937" stroke-width="2.5" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+  <text x="280" y="21.6" font-size="12" fill="#1f2937" text-anchor="middle" font-family="Georgia,serif">Hahn-Banach / Riesz</text>
+  <!-- Bottom caption strip -->
+  <rect x="14" y="286" width="532" height="20" fill="#1f2937"/>
+  <text x="280" y="279.8" font-size="13" fill="#fbf7ec" text-anchor="middle" font-family="Georgia,serif">Radon–Nikodym Theorem &amp; Duality of L^p Spaces</text>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,8 L8,4 Z" fill="#1f2937"/>
+    </marker>
+  </defs>
+</svg></div>
+  <figcaption>Radon‑Nikodym Theorem and Duality of L^p Spaces</figcaption>
+</figure>
+
 <p>The Radon‑Nikodym theorem provides a density for absolutely continuous measures. Let (Ω, Σ, μ) be a σ‑finite measure space and ν a σ‑finite measure on Σ such that ν ≪ μ (ν is absolutely continuous with respect to μ). Then there exists a Σ‑measurable function f ≥ 0, unique μ‑a.e., such that ν(E) = ∫_E f dμ for all E∈Σ. The function f is denoted dν/dμ and called the Radon‑Nikodym derivative. The proof uses the Hahn‑Banach theorem on the space of signed measures or the Riesz representation theorem for L<sup>2</sup>. A crucial corollary is the Lebesgue decomposition: any σ‑finite measure ν can be uniquely written as ν = ν_ac + ν_s where ν_ac ≪ μ and ν_s ⟂ μ (singular). In L^p theory, the dual of L^p(μ) for 1 ≤ p < ∞ is isometrically isomorphic to L^q(μ) where 1/p + 1/q = 1, via the pairing ⟨g, f⟩ = ∫ f g dμ. The isomorphism uses the Radon‑Nikodym theorem to represent a bounded linear functional φ on L^p by a function g∈L^q: the measure ν(E) = φ(χ_E) is absolutely continuous with respect to μ, so dν/dμ = g exists and belongs to L^q. For p = ∞, the dual is larger than L<sup>1</sup>; it is the space of finitely additive measures absolutely continuous with respect to μ (the ba space). The reflexivity of L^p for 1 < p < ∞ follows from the duality and the fact that the canonical embedding into the bidual is surjective. These results are fundamental for the study of weak convergence, interpolation, and the theory of Sobolev spaces.</p>
 <p>Typical exam questions: prove that if f_n → f in L^p and g_n → g in L^q (1/p+1/q=1), then ∫ f_n g_n → ∫ f g. This uses Hölder’s inequality and the duality pairing. Another: show that a bounded linear functional on L^p(ℝ) can be represented by an L^q function if and only if it is σ‑order continuous. The Radon‑Nikodym derivative also appears in the change‑of‑variables formula for integrals and in the definition of conditional expectation in probability theory.</p>
 
@@ -1518,6 +1698,37 @@
   <figcaption>Functions of Several Variables and Vector Analysis (9)</figcaption>
 </figure>
 <h3>Calculus of Variations and Euler‑Lagrange Equations</h3>
+<!-- passage-cartoon:f6fd7a93865c -->
+<figure class="passage-cartoon" data-cartoon="f6fd7a93865c">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
+  <g stroke="#1f2937" stroke-width="3" fill="none">
+    <path d="M80 100 C140 60 220 60 280 100 C340 140 420 140 480 100" stroke-width="4"/>
+    <path d="M80 100 C140 140 220 140 280 100 C340 60 420 60 480 100" stroke-dasharray="8,4" stroke-width="2.5"/>
+    <circle cx="280" cy="100" r="8" fill="#1f2937"/>
+    <rect x="260" y="130" width="40" height="40" stroke-width="3"/>
+    <line x1="280" y1="170" x2="280" y2="210" stroke-width="3"/>
+    <line x1="280" y1="210" x2="240" y2="250" stroke-width="3"/>
+    <line x1="280" y1="210" x2="320" y2="250" stroke-width="3"/>
+    <path d="M100 200 L280 100 L460 200" stroke-width="2.5" stroke-dasharray="6,3"/>
+    <ellipse cx="280" cy="200" rx="120" ry="30" stroke-width="2"/>
+    <line x1="160" y1="200" x2="400" y2="200" stroke-width="2" stroke-dasharray="4,2"/>
+    <path d="M280 100 L280 170" stroke-width="3" stroke-dasharray="4,2"/>
+    <circle cx="160" cy="200" r="5" fill="#1f2937"/>
+    <circle cx="400" cy="200" r="5" fill="#1f2937"/>
+  </g>
+  <text x="280" y="35" text-anchor="middle" font-size="14" font-family="sans-serif" fill="#1f2937">Functional J[y]</text>
+  <text x="280" y="115" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1f2937">Extremal y(x)</text>
+  <text x="420" y="150" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1f2937">Euler-Lagrange</text>
+  
+  <text x="100" y="215" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1f2937">Boundary a</text>
+  <text x="460" y="215" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1f2937">Boundary b</text>
+  <rect x="14" y="286" width="532" height="30" fill="#1f2937"/>
+  <text x="280" y="279.5" text-anchor="middle" font-size="14" font-family="sans-serif" fill="#fbf7ec">Calculus of Variations &amp; Euler-Lagrange</text>
+</svg></div>
+  <figcaption>Calculus of Variations and Euler‑Lagrange Equations</figcaption>
+</figure>
+
 <p>The calculus of variations seeks functions that extremize functionals of the form J[y] = ∫_a^b L(x, y(x), y'(x)) dx, where L is a given Lagrangian. The fundamental necessary condition for a C<sup>2</sup> extremal y is the Euler‑Lagrange equation ∂L/∂y − d/dx (∂L/∂y') = 0. If L does not depend explicitly on x, a first integral exists: L − y' ∂L/∂y' = constant (Beltrami identity). For functionals depending on higher derivatives, the Euler‑Poisson equation generalizes this. When the admissible functions satisfy constraints (isoperimetric problems), Lagrange multipliers lead to a modified Euler‑Lagrange equation. The second variation δ<sup>2</sup> J determines whether an extremal is a local minimum, maximum, or saddle; Legendre’s condition (∂<sup>2</sup> L/∂y'<sup>2</sup> ≥ 0) and Jacobi’s condition (absence of conjugate points) are the classical sufficient conditions for a weak minimum. In the direct method, one works in a Sobolev space W<sup>1,p</sup> and uses lower semicontinuity of convex functionals (Tonelli’s theorem) together with coercivity to guarantee existence of minimizers. The mountain pass theorem and the Palais‑Smale condition provide critical point theory for non‑convex functionals. Applications include geodesics on Riemannian manifolds (L = √(g<sub>ij</sub> ẋ^i ẋ^j)), minimal surfaces (area functional), and the principle of least action in classical mechanics (L = T − V). In PDE, many elliptic boundary value problems are Euler‑Lagrange equations of associated energy functionals; for example, the Dirichlet problem for −Δu = f corresponds to minimizing ½∫|∇u|<sup>2</sup> − ∫ f u over H<sup>1</sup><sub>0</sub>(Ω).</p>
 <p>Typical exam questions: derive the Euler‑Lagrange equation for the functional J[y] = ∫<sub>0</sub><sup>1</sup> (y'<sup>2</sup> − y<sup>2</sup>) dx with y(0)=0, y(1)=1 and solve the resulting ODE; show that the functional J[y] = ∫<sub>0</sub><sup>1</sup> (y'<sup>2</sup> + y<sup>2</sup>) dx is coercive and weakly lower semicontinuous on H<sup>1</sup><sub>0</sub>(0,1) and therefore attains its minimum; prove that the geodesic equations on a surface with metric ds<sup>2</sup> = E du<sup>2</sup> + 2F du dv + G dv<sup>2</sup> are the Euler‑Lagrange equations for the energy functional ∫ (E u'<sup>2</sup> + 2F u' v' + G v'<sup>2</sup>) dt.</p>
 
@@ -1532,6 +1743,39 @@
 </ul>
 <p>These advanced topics form the analytical backbone for many modern applications in PDE, optimization, and mathematical physics.</p>
 <h3>Sturm‑Liouville Theory and Eigenfunction Expansions</h3>
+<!-- passage-cartoon:a507854bbe76 -->
+<figure class="passage-cartoon" data-cartoon="a507854bbe76">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
+  <g stroke="#1f2937" stroke-width="3" fill="none">
+    <rect x="14" y="14" width="532" height="262" stroke-width="1.5"/>
+    <path d="M280 200 Q200 120 100 200 Q180 200 280 280 Q380 200 460 200 Q400 200 280 120" stroke-width="3.5"/>
+    <circle cx="280" cy="200" r="50" stroke-width="3"/>
+    <line x1="280" y1="150" x2="280" y2="250" stroke-dasharray="6,4"/>
+    <line x1="230" y1="200" x2="330" y2="200" stroke-dasharray="6,4"/>
+    <path d="M100 200 Q140 170 180 200 Q220 230 280 200" stroke-width="2.5" stroke="#1f2937" opacity="0.7"/>
+    <path d="M280 200 Q340 170 380 200 Q420 230 460 200" stroke-width="2.5" stroke="#1f2937" opacity="0.7"/>
+    <ellipse cx="100" cy="200" rx="8" ry="25" stroke-width="2.5"/>
+    <ellipse cx="460" cy="200" rx="8" ry="25" stroke-width="2.5"/>
+    <path d="M280 100 L280 60" stroke-width="3"/>
+    <path d="M280 300 L280 260" stroke-width="3"/>
+    <circle cx="280" cy="50" r="12" stroke-width="2.5"/>
+    <circle cx="280" cy="310" r="12" stroke-width="2.5"/>
+    <path d="M100 200 L60 200" stroke-width="2.5"/>
+    <path d="M460 200 L500 200" stroke-width="2.5"/>
+    <text x="280" y="40" font-size="14" text-anchor="middle" fill="#1f2937">Eigenvalue λ</text>
+    <text x="280" y="252.9" font-size="14" text-anchor="middle" fill="#1f2937">Weight w(x)</text>
+    <text x="50" y="205" font-size="12" text-anchor="end" fill="#1f2937">x = a</text>
+    <text x="510" y="205" font-size="12" text-anchor="start" fill="#1f2937">x = b</text>
+    <text x="280" y="135" font-size="13" text-anchor="middle" fill="#1f2937">Rayleigh Quotient</text>
+    
+  </g>
+  <rect x="14" y="276" width="532" height="30" fill="#1f2937"/>
+  <text x="280" y="269.5" font-size="14" text-anchor="middle" fill="#fbf7ec">Sturm‑Liouville Theory and Eigenfunction Expansions</text>
+</svg></div>
+  <figcaption>Sturm‑Liouville Theory and Eigenfunction Expansions</figcaption>
+</figure>
+
 <p>Sturm‑Liouville theory provides a systematic framework for solving second‑order linear differential equations of the form</p>
 <p><strong>−(p(x) y')' + q(x) y = λ w(x) y</strong>,</p>
 <p>on an interval [a, b] with separated boundary conditions α₁ y(a) + α₂ y'(a) = 0, β₁ y(b) + β₂ y'(b) = 0. Here p, q, w are real‑valued, piecewise continuous functions with p(x) > 0 and w(x) > 0 on (a, b). The parameter λ is the eigenvalue. The theory guarantees that the eigenvalues λ₁ < λ₂ < … form an infinite increasing sequence tending to +∞, and the corresponding eigenfunctions {φₙ} are orthogonal with respect to the weight w: ∫ₐᵇ φₘ(x) φₙ(x) w(x) dx = 0 for m ≠ n. Moreover, the eigenfunctions form a complete set in the Hilbert space L²_w([a, b]), so any function f ∈ L²_w can be expanded as a generalized Fourier series f(x) ∼ ∑ cₙ φₙ(x) with coefficients cₙ = ⟨f, φₙ⟩ / ‖φₙ‖².</p>
