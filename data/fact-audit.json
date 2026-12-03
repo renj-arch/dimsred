@@ -1,30 +1,60 @@
 {
- "generatedAt": "2026-12-03T01:17:19.848Z",
+ "generatedAt": "2026-12-03T01:21:59.376Z",
  "lessonsAudited": 19,
- "flagged": 2,
- "applied": 1,
+ "flagged": 5,
+ "applied": 0,
  "modelCalls": 10,
- "modelFailures": 85,
+ "modelFailures": 96,
  "deadlineHit": false,
  "problems": [
   {
-   "file": "ibps-po/course/reasoning/lesson-syllogism.html",
-   "quote": "“All doctors are engineers” and “No teacher is a lawyer” give “No doctor is a lawyer” (since doctors ⊆ engineers, but engineers may include teachers; however “No teacher is a lawyer” does not directly",
-   "problem": "The text first states that the two premises give “No doctor is a lawyer”, then immediately explains why that conclusion does not follow. This is a direct contradiction: it asserts a definite conclusion and then denies it. The correct logical outcome is that “No doctor is a lawyer” does NOT follow.",
-   "correction": "“All doctors are engineers” and “No teacher is a lawyer” do not yield “No doctor is a lawyer”; the latter does not follow because doctors are only known to be a subset of engineers, and engineers may ",
+   "file": "jee/course/physics/lesson-mechanics.html",
+   "quote": "characterised by a coefficient of restitution e (0 e e times the relative speed",
+   "problem": "Missing inequality symbols and incomplete formula for coefficient of restitution definition",
+   "correction": "characterised by a coefficient of restitution e (0 ≤ e ≤ 1), where the relative speed after collision is e times the relative speed",
    "confidence": "high",
    "verified": true,
-   "verifierReason": "Original contradicts itself by asserting then denying the conclusion; correction removes the false assertion and states the correct logical outcome.",
-   "applied": true
+   "verifierReason": "Original missing inequality symbols and incomplete formula; correction adds proper bounds and complete definition",
+   "applied": false
   },
   {
-   "file": "ibps-po/course/reasoning/lesson-series-analogy.html",
-   "quote": "In a double‑factorial series the numeric values grow as 1, 2, 3, 8, 15, 48, 105 … (1!! = 1, 2!! = 2, 3!! = 3, 4!! = 8, 5!! = 15, 6!! = 48)",
-   "problem": "The double factorial values are incorrect. For even n: n!! = product of even numbers ≤ n. For odd n: n!! = product of odd numbers ≤ n. Correct values: 1!! = 1, 2!! = 2, 3!! = 3, 4!! = 8, 5!! = 15, 6!! = 48, 7!! = 105. The listed sequence '1, 2, 3, 8, 15, 48, 105' is actually correct for 1!! through ",
-   "correction": "In a double‑factorial series the numeric values grow as 1, 2, 3, 8, 15, 48, 105 … (1!! = 1, 2!! = 2, 3!! = 3, 4!! = 8, 5!! = 15, 6!! = 48, 7!! = 105)",
+   "file": "jee/course/physics/lesson-modern-physics.html",
+   "quote": "Semiconductor lasers exhibit broader linewidths (tens of MHz)",
+   "problem": "Semiconductor lasers typically have linewidths in the tens to hundreds of MHz range, not tens of MHz; the statement understates typical values.",
+   "correction": "Semiconductor lasers exhibit broader linewidths (tens to hundreds of MHz)",
    "confidence": "high",
    "verified": true,
-   "verifierReason": "Original parenthetical omits 7!!=105 while sequence includes 105. Correction completes the explanation accurately.",
+   "verifierReason": "Typical semiconductor laser linewidths are tens to hundreds of MHz; 'tens of MHz' understates the range.",
+   "applied": false
+  },
+  {
+   "file": "jee/course/physics/lesson-modern-physics.html",
+   "quote": "The Schawlow‑Townes limit gives the fundamental quantum linewidth Δν_ST = (2π h ν (Δν_c)²) / P_out",
+   "problem": "The formula is missing a factor of 2 in the denominator; the correct Schawlow-Townes linewidth is Δν_ST = (2π h ν (Δν_c)²) / (2 P_out) or equivalently Δν_ST = (π h ν (Δν_c)²) / P_out.",
+   "correction": "The Schawlow‑Townes limit gives the fundamental quantum linewidth Δν_ST = (π h ν (Δν_c)²) / P_out",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Standard Schawlow-Townes formula is Δν_ST = π h ν (Δν_c)² / P_out; original misses factor 2 in denominator.",
+   "applied": false
+  },
+  {
+   "file": "jee/course/physics/lesson-modern-physics.html",
+   "quote": "The thermodynamic critical field is related to the condensation energy density U₀ = H_c²/8π",
+   "problem": "In SI units, the condensation energy density is U₀ = μ₀H_c²/2; the given formula H_c²/8π is in Gaussian units. The text uses SI elsewhere (e.g., Wb for flux quantum).",
+   "correction": "The thermodynamic critical field is related to the condensation energy density U₀ = μ₀H_c²/2",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Text uses SI (Wb); condensation energy in SI is μ₀H_c²/2, not Gaussian H_c²/8π.",
+   "applied": false
+  },
+  {
+   "file": "jee/course/physics/lesson-modern-physics.html",
+   "quote": "κ → Type I, κ > 1/√2 → Type II",
+   "problem": "The condition for Type I is κ < 1/√2, not κ → Type I. The arrow is ambiguous and incorrect.",
+   "correction": "κ < 1/√2 → Type I, κ > 1/√2 → Type II",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Type I condition is κ < 1/√2; arrow notation is ambiguous and incorrect.",
    "applied": false
   }
  ]
