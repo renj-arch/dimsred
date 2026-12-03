@@ -1,30 +1,573 @@
 {
- "generatedAt": "2026-12-03T05:42:51.808Z",
+ "generatedAt": "2026-12-03T05:54:58.563Z",
  "lessonsAudited": 19,
- "flagged": 2,
- "applied": 0,
- "modelCalls": 11,
- "modelFailures": 138,
+ "flagged": 57,
+ "applied": 15,
+ "modelCalls": 44,
+ "modelFailures": 74,
  "deadlineHit": false,
  "problems": [
   {
-   "file": "rrb-station-master/course/general-awareness/lesson-general-science.html",
-   "quote": "The first law (ΔU = q + w) states that the internal energy change of a system equals heat added plus work done on the system",
-   "problem": "Sign convention inconsistency: paragraph 6 defines first law as ΔU = Q – W (work done by system), while paragraph 16 uses ΔU = q + w (work done on system) without clarifying the convention change.",
-   "correction": "The first law (ΔU = q + w) states that the internal energy change equals heat added plus work done on the system (using the IUPAC sign convention where work done on the system is positive)",
+   "file": "neet/course/physics/lesson-laws-of-motion.html",
+   "quote": "first systematically studied by Guillaume Amontons and later by Charles-Augustin de Coulomb and later by Guillaume Amontons and Charles‑Augustin de Coulomb",
+   "problem": "The sentence repeats the names Guillaume Amontons and Charles-Augustin de Coulomb twice in a redundant and garbled sequence.",
+   "correction": "first systematically studied by Guillaume Amontons and later by Charles-Augustin de Coulomb",
    "confidence": "high",
    "verified": true,
-   "verifierReason": "Original quote uses ΔU = q + w without specifying sign convention; correction adds IUPAC convention clarification, resolving inconsistency.",
+   "verifierReason": "Original repeats names redundantly; correction removes duplication accurately.",
    "applied": false
   },
   {
-   "file": "rrb-station-master/course/general-awareness/lesson-general-science.html",
-   "quote": "for a constant‑pressure process the enthalpy change ΔH = q p",
-   "problem": "Missing subscript formatting: 'q p' should be 'q_p' (heat at constant pressure).",
-   "correction": "for a constant‑pressure process the enthalpy change ΔH = q_p",
+   "file": "rrb-station-master/course/maths/lesson-time-work.html",
+   "quote": "the intended method is to For a leak proportional to current volume, the rate is kV; solve using dV/dt = net inlet – kV or geometric progression. , because the capacity is fixed and the leak rate is p",
+   "problem": "The sentence is garbled and contains a duplicated, incomplete instruction; it does not state a coherent method.",
+   "correction": "the intended method is to solve using dV/dt = net inlet – kV or geometric progression, because the leak rate is proportional to the current water volume, not the full tank capacity.",
    "confidence": "high",
    "verified": true,
-   "verifierReason": "Original 'q p' lacks subscript; correction 'q_p' correctly denotes heat at constant pressure per standard notation.",
+   "verifierReason": "Original is garbled with duplicated/incomplete phrasing; correction removes redundancy and states the method coherently.",
+   "applied": false
+  },
+  {
+   "file": "neet/course/physics/lesson-laws-of-motion.html",
+   "quote": "At an angle θ measured from the lowest point, the radial forces are tension T toward the centre and the radial component of weight mg cosθ (directed outward when the particle is above the horizontal).",
+   "problem": "The radial component of weight is mg cosθ directed inward (toward the centre) when the particle is above the horizontal (θ > 90°), not outward. The sign in the centripetal equation T - mg cosθ = m v²/L already assumes mg cosθ is positive inward; the parenthetical description contradicts this.",
+   "correction": "At an angle θ measured from the lowest point, the radial forces are tension T toward the centre and the radial component of weight mg cosθ (directed inward when the particle is above the horizontal).",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Correction fixes sign error: mg cosθ is inward for θ>90° (cosθ<0), matching T - mg cosθ = mv²/L.",
+   "applied": false
+  },
+  {
+   "file": "neet/course/physics/lesson-laws-of-motion.html",
+   "quote": "v x ′ = v x − μ (1+e) v y",
+   "problem": "The formula for final horizontal speed during slipping impact is missing the mass and moment of inertia dependence; the correct expression for a solid sphere is v_x' = v_x - (7/2) μ (1+e) v_y.",
+   "correction": "v x ′ = v x − (7/2) μ (1+e) v y",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Original formula omits mass and moment of inertia terms; for a solid sphere I=2/5 mR^2, the factor 7/2 is correct.",
+   "applied": false
+  },
+  {
+   "file": "rrb-station-master/course/maths/lesson-speed-distance.html",
+   "quote": "If they start from opposite ends and move towards each other, If they start from opposite ends and move towards each other, the total distance covered by both together between the start and the nth me",
+   "problem": "Paragraph 19 contains duplicated phrases and an incomplete sentence with a typo ('lengt'). The text repeats 'If they start from opposite ends and move towards each other,' and 'The position of the nth meeting can be found by tracking the distance covered by one object' twice, and ends mid-sentence.",
+   "correction": "If they start from opposite ends and move towards each other, the total distance covered by both together between the start and the nth meeting is (2n-1) times the initial separation. The position of ",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Original has duplicated phrases and incomplete sentence with typo 'lengt'; correction removes duplication, completes sentence, and fixes typo.",
+   "applied": false
+  },
+  {
+   "file": "rrb-station-master/course/maths/lesson-ratio-proportion.html",
+   "quote": "Step 2: Alligate the extremes 120 and 180 to get an intermediate mean. Differences: |120−160| = 40, |180−160| = 20. Ratio of 120‑tea to 180‑tea = 20 : 40 = 1 : 2. This intermediate mixture has cost (1",
+   "problem": "The example uses prices 120, 150, 180 and target 160, but the text does not state the three ingredient prices before Step 2. The prices appear only in Step 2 (120 and 180) and Step 3 (₹150). The problem statement is missing.",
+   "correction": "(Insert before Step 2) Example: Three teas cost ₹120, ₹150, ₹180 per kg. Target mixture price ₹160/kg.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Problem statement missing before Step 2; proposed insertion supplies the three prices and target.",
+   "applied": true
+  },
+  {
+   "file": "rrb-station-master/course/maths/lesson-ratio-proportion.html",
+   "quote": "The number of distinct meeting points on the track equals the numerator of the reduced fraction (a − b) / (a + b) or (a + b) / (a − b) depending on direction.",
+   "problem": "The number of distinct meeting points on a circular track is given by the numerator of the reduced fraction of the speed ratio a/b, not by (a−b)/(a+b) or (a+b)/(a−b). For same direction, distinct meeting points = numerator of (a−b)/b in lowest terms; for opposite direction, numerator of (a+b)/b in l",
+   "correction": "The number of distinct meeting points on the track equals the numerator of the reduced fraction (a − b)/b when running in the same direction, and (a + b)/b when running in opposite directions.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Original formula uses wrong denominator (a+b)/(a-b); correct formula uses speed ratio denominator b.",
+   "applied": false
+  },
+  {
+   "file": "neet/course/physics/lesson-laws-of-motion.html",
+   "quote": "ω² = (g/l₁) [ (1 + m₂/m₁) ± √( (1 + m₂/m₁)² - (4 m₂/m₁) sin²((θ₁-θ₂)/2) ) ]",
+   "problem": "The formula for normal-mode frequencies of a linearized double pendulum incorrectly contains sin²((θ₁-θ₂)/2), which is not constant; for small oscillations the angles are small and the characteristic equation should not depend on the instantaneous angles.",
+   "correction": "ω² = (g/l₁) [ (1 + m₂/m₁) ± √( (1 + m₂/m₁)² - 4(m₂/m₁) ) ] for equal lengths, or the correct characteristic equation (l₁ l₂) ω⁴ - g(l₁+l₂) ω² + g² = 0 for equal masses and lengths.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Original formula incorrectly includes angle-dependent term sin²((θ₁-θ₂)/2) in linearized normal-mode frequencies; correction provides correct angle-independent characteristic equations.",
+   "applied": true
+  },
+  {
+   "file": "neet/course/physics/lesson-laws-of-motion.html",
+   "quote": "The bottom equilibrium (θ=0) is stable for Ω² g/R, where two new stable equi .",
+   "problem": "The inequality is garbled and incomplete; it should state the condition for stability of the bottom equilibrium and the condition for new equilibria.",
+   "correction": "The bottom equilibrium (θ=0) is stable for Ω² < g/R; above this critical speed it becomes unstable and two new symmetric stable equilibria appear at cosθ = g/(Ω² R).",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Original quote is garbled and incomplete; correction correctly states stability condition Ω² < g/R for bottom equilibrium and new equilibria at cosθ = g/(Ω²R) for rotating hoop/pendulum.",
+   "applied": false
+  },
+  {
+   "file": "rrb-station-master/course/maths/lesson-ratio-proportion.html",
+   "quote": "DOR = (a/b) / (c/d) = ad/bc = OR. Thus the odds ratio equals the diagnostic odds ratio.",
+   "problem": "The text states DOR = (a/b)/(c/d) = ad/bc = OR, but earlier it incorrectly wrote DOR = (ad/bc) / (bc/ad) = (ad/bc)^2 with a question mark. The correct definition of Diagnostic Odds Ratio is LR+/LR- = (sensitivity/(1-specificity)) / ((1-sensitivity)/specificity) = (a/(a+b))/(c/(c+d)) * (d/(c+d))/(b/(",
+   "correction": "DOR = LR+/LR− = (a/(a+b))/(c/(c+d)) ÷ (b/(a+b))/(d/(c+d)) = ad/bc = OR.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Original had erroneous squared expression; correction gives correct DOR=LR+/LR- derivation.",
+   "applied": true
+  },
+  {
+   "file": "rrb-station-master/course/maths/lesson-ratio-proportion.html",
+   "quote": "Another trap: using the same test twice does not square the LR unless the two applications are conditionally independent given disease status, which is rarely true for repeated measurements on the sam",
+   "problem": "The paragraph states that using the same test twice does not square the LR unless conditionally independent, which is rarely true for repeated measurements on the same specimen. This is misleading: if the same test is applied twice on the same specimen, the results are typically highly correlated (n",
+   "correction": "Another trap: using the same test twice does not square the LR because repeated measurements on the same specimen are typically not conditionally independent given disease status.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Original 'rarely true' understates; correction accurately states repeated measures are typically not conditionally independent.",
+   "applied": true
+  },
+  {
+   "file": "rrb-station-master/course/maths/lesson-ratio-proportion.html",
+   "quote": "log 5 3 3 5 / log 5 3 = (log 3 5) 2 > 1",
+   "problem": "The text contains a garbled phrase: 'log 5 3 3 5 / log 5 3'. It appears to be a corrupted version of 'log_3 5 / log_5 3 = (log_3 5)^2 > 1'. The extra '3 5' is a typographical error.",
+   "correction": "log_3 5 / log_5 3 = (log_3 5)^2 > 1",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Original contains garbled notation; proposed correction fixes the typo accurately.",
+   "applied": false
+  },
+  {
+   "file": "rrb-station-master/course/maths/lesson-speed-distance.html",
+   "quote": "If a person takes n 0 steps on a stationary escalator and n 1 steps while walking with the moving escalator, then n 1 ÷ n 0 = t 1 ÷ t 0 = v_p ÷ (v_p + v_b).",
+   "problem": "The ratio of steps taken is inversely proportional to the ratio of times (more speed → fewer steps), so n1/n0 = t0/t1, not t1/t0.",
+   "correction": "If a person takes n 0 steps on a stationary escalator and n 1 steps while walking with the moving escalator, then n 1 ÷ n 0 = t 0 ÷ t 1 = (v_p + v_b) ÷ v_p.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Step ratio is inversely proportional to time ratio; n1/n0 = t0/t1 = (v_p+v_b)/v_p. Original had t1/t0 inverted.",
+   "applied": false
+  },
+  {
+   "file": "rrb-station-master/course/maths/lesson-speed-distance.html",
+   "quote": "This yields v_b = v_p (n 0 /n 1 − 1).",
+   "problem": "Derived from the incorrect step–time ratio; the correct formula is v_b = v_p (n_0/n_1 - 1) only if the ratio were correct, but with the correct ratio v_b = v_p (n_0/n_1 - 1) becomes v_b = v_p (n_0/n_1 - 1)? Wait: from n1/n0 = (v_p+v_b)/v_p → v_b = v_p (n1/n0 - 1). The given formula uses n0/n1, which",
+   "correction": "This yields v_b = v_p (n_1 / n_0 − 1).",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "From corrected ratio n1/n0 = (v_p+v_b)/v_p, solving gives v_b = v_p(n1/n0 - 1). Original used n0/n1.",
+   "applied": false
+  },
+  {
+   "file": "rrb-station-master/course/maths/lesson-speed-distance.html",
+   "quote": "The meeting condition then solves (u ± v) × t = C − lead (for same direction) or (u + v) × t = lead (for opposite direction), where the sign depends on whether the faster runner is ahead or behind.",
+   "problem": "For opposite directions with a delayed start, the first meeting occurs when the sum of distances equals the initial separation (lead), not when it equals lead; the equation (u+v)t = lead is correct only if lead is the initial separation along the direction of motion. However, the text says 'lead' is",
+   "correction": "The meeting condition then solves (u ± v) × t = C − lead (for same direction) or (u + v) × t = lead (for opposite direction), where lead is taken modulo C and the sign depends on whether the faster ru",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "Meeting condition for staggered starts requires lead modulo C; original omitted modulo making it incomplete."
+  },
+  {
+   "file": "rrb-station-master/course/maths/lesson-speed-distance.html",
+   "quote": "The number of laps completed by the slower runner before the first meeting is ⌊(v × Δt) ÷ C⌋.",
+   "problem": "This assumes the faster runner starts later (Δt is the delay of the faster runner). The text says 'If the faster runner starts later', so the slower runner has been running for Δt before the faster starts. The number of laps completed by the slower runner in that time is indeed floor(v*Δt / C). This",
+   "correction": "The phase difference at the moment the second runner starts is φ = (v × Δt) ÷ C (mod 1) for same direction, or φ = (v × Δt) ÷ C (mod 1) for opposite direction.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Phase difference for same direction when faster starts later is based on slower runner's lead v*Δt, not u*Δt.",
+   "applied": true
+  },
+  {
+   "file": "rrb-station-master/course/maths/lesson-speed-distance.html",
+   "quote": "Because t_n = Δt + n × C ÷ (u ± v) (with appropriate sign), the position simplifies to (u × Δt + n × u × C ÷ (u ± v)) mod C.",
+   "problem": "The formula for t_n is incorrect when the faster runner starts later. The first meeting after the later start is not simply Δt + n*C/(u±v). The time of nth meeting from global start depends on the initial lead and relative speed. The given expression assumes meetings occur at regular intervals of C/",
+   "correction": "The time of the nth meeting from the global start is not simply Δt + n × C ÷ (u ± v); it must account for the initial lead. The position of the nth meeting is (u × t_n) mod C where t_n is the actual m",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Meeting times are not simply Δt + n*C/(u±v) with staggered starts; initial lead must be accounted for.",
+   "applied": true
+  },
+  {
+   "file": "rrb-station-master/course/maths/lesson-speed-distance.html",
+   "quote": "The time for the front to cross the uphill section is U/v_up. During that time, the rear is still approaching the bridge. A systematic way is to track the position of the front and rear as functions o",
+   "problem": "The statement says the effective length method is false, which is correct. But then it says 'The correct method: compute the time when the front enters a segment and when the rear leaves it. The interval between these two events is the duration that segment’s speed applies to some part of the train.",
+   "correction": "The correct method: compute the time when the front enters the bridge and when the rear leaves the bridge. The total crossing time is the difference between these two times. Alternatively, track the f",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Summing segment occupation intervals overcounts; total crossing time is front-entry to rear-exit difference.",
+   "applied": true
+  },
+  {
+   "file": "rrb-station-master/course/maths/lesson-speed-distance.html",
+   "quote": "When a train must cross a platform while accelerating from rest at the platform start, the crossing time solves (L + P) = ½ a t² + v_max (t − t_acc) where t_acc = v_max/a.",
+   "problem": "This equation assumes the train accelerates uniformly to v_max over distance d_acc, then continues at constant v_max. But the equation uses t_acc = v_max/a, and the distance during acceleration is ½ a t_acc² = ½ v_max²/a. The equation (L+P) = ½ a t² + v_max (t - t_acc) is dimensionally inconsistent:",
+   "correction": "When a train must cross a platform while accelerating from rest at the platform start, the crossing time solves (L + P) = ½ a t_acc² + v_max (t − t_acc) for t > t_acc, where t_acc = v_max/a.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Equation ½ a t² applies only during acceleration phase; using it for whole time t is dimensionally wrong.",
+   "applied": true
+  },
+  {
+   "file": "rrb-station-master/course/maths/lesson-speed-distance.html",
+   "quote": "If both accelerate uniformly from rest with accelerations a₁ and a₂, their relative acceleration is a₁ + a₂ (opposite directions) or |a₁ − a₂| (same direction). The distance to be covered for crossing",
+   "problem": "This assumes both trains start from rest at the same time and at the same position? For crossing, they start at opposite ends and move toward each other. If both accelerate from rest at the same time, the relative acceleration is a1 + a2, and the relative displacement is ½ (a1+a2) t². Setting that e",
+   "correction": "The equation ½ (a₁ + a₂) t² = L₁ + L₂ gives the crossing time only if both trains start accelerating from rest at the exact moment their fronts meet.",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "Equation assumes crossing phase starts with fronts meeting and zero relative speed; original presented as general."
+  },
+  {
+   "file": "rrb-station-master/course/maths/lesson-speed-distance.html",
+   "quote": "The average stream speed over that stretch is (2+6)/2 = 4 km/h only if the boat’s speed is much larger than the stream speed; otherwise the harmonic mean of (B+S) must be used.",
+   "problem": "The average stream speed is the arithmetic mean of the stream speed if it varies linearly with distance? Actually, if S(x) = kx, the average of S over distance is (1/D) ∫ S dx = (S_start + S_end)/2. That is the arithmetic mean. The boat's speed doesn't affect the average stream speed. The harmonic m",
+   "correction": "The average stream speed over that stretch is (2+6)/2 = 4 km/h (arithmetic mean). The boat's average speed is not simply B + 4; the harmonic mean of (B+S) must be used for the boat's average speed.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Average stream speed is arithmetic mean; harmonic mean of (B+S) gives boat's average speed, not stream's.",
+   "applied": false
+  },
+  {
+   "file": "rrb-station-master/course/maths/lesson-speed-distance.html",
+   "quote": "Solving gives x = (B₁ + S)x₂ + (B₂ + S)x₁ ÷ (B₁ + B₂ + 2S).",
+   "problem": "Missing parentheses: should be x = [(B₁ + S)x₂ + (B₂ + S)x₁] ÷ (B₁ + B₂ + 2S). The current expression is ambiguous and incorrectly parsed.",
+   "correction": "Solving gives x = [(B₁ + S)x₂ + (B₂ + S)x₁] ÷ (B₁ + B₂ + 2S).",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Missing parentheses make expression ambiguous; correction adds necessary brackets.",
+   "applied": true
+  },
+  {
+   "file": "rrb-station-master/course/maths/lesson-speed-distance.html",
+   "quote": "The correct weight for each segment’s speed in the harmonic‑mean sense is its moving time, not its distance.",
+   "problem": "The harmonic mean of speeds weighted by time gives the average speed? Actually, average speed = total distance / total time. If you have segments with speeds v_i and times t_i, total distance = Σ v_i t_i, total time = Σ t_i. The average speed is the arithmetic mean of speeds weighted by time: Σ (v_i",
+   "correction": "The correct weight for each segment’s speed in the harmonic‑mean sense is its distance, not its time. Average speed is the harmonic mean of segment speeds weighted by distances, or the arithmetic mean",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Harmonic mean for average speed uses distance weights; time weights give arithmetic mean. Original reversed.",
+   "applied": true
+  },
+  {
+   "file": "neet/course/physics/lesson-laws-of-motion.html",
+   "quote": "for a force law F ∝ –rⁿ with n < –3 the effective potential has a maximum and circular orbits are unstable",
+   "problem": "The condition for instability of circular orbits in a central force F ∝ rⁿ is n < -3, not n < -3 with a minus sign in the force law as written. The text writes F ∝ –rⁿ, which for n < -3 would mean a repulsive force (positive radial direction) for positive r, changing the physics. The standard result",
+   "correction": "for an attractive force law F ∝ –rⁿ with n < –3 the effective potential has a maximum and circular orbits are unstable",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Original F ∝ –rⁿ with n < –3 implies repulsive force for positive r; correction adds 'attractive' to match standard instability condition.",
+   "applied": true
+  },
+  {
+   "file": "neet/course/physics/lesson-laws-of-motion.html",
+   "quote": "T = m (r̈ – r θ̇²) = –m L²/(m² r³) because r̈ = 0. Thus T = L²/(m r³)",
+   "problem": "The expression –m L²/(m² r³) simplifies to –L²/(m r³), but the text then states T = L²/(m r³) (positive). Tension magnitude is positive, but the radial equation gives T = -m r θ̇² (inward force), so the tension force is -L²/(m r³) r̂. The scalar tension (magnitude) is L²/(m r³). The step writes T = ",
+   "correction": "T = m (r̈ – r θ̇²) = –m r θ̇² = –L²/(m r³); the tension magnitude is L²/(m r³)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Intermediate step drops minus sign without comment; correction keeps sign in vector equation and states magnitude separately.",
+   "applied": false
+  },
+  {
+   "file": "neet/course/physics/lesson-laws-of-motion.html",
+   "quote": "whose solution is a linear combination of e Ω t and e –Ω t for constant Ω",
+   "problem": "The solution of r̈ – Ω² r = 0 is a linear combination of e^{Ωt} and e^{-Ωt}, not e Ω t (which reads as e times Ω times t). Missing exponent notation.",
+   "correction": "whose solution is a linear combination of e^{Ωt} and e^{-Ωt} for constant Ω",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Missing exponent braces; e Ω t reads as product, not exponential. Correction restores standard notation.",
+   "applied": false
+  },
+  {
+   "file": "neet/course/physics/lesson-laws-of-motion.html",
+   "quote": "The geometry gives dr/dθ = –a (pole radius), leading to r = r₀ – a θ",
+   "problem": "For a string winding around a pole of radius a, the length of string unwound is aθ, so the free length decreases as r = r₀ - aθ only if r is the free length. However, the standard involute problem has the string wrapping, so the distance from the pole center to the particle is not r₀ - aθ; the geome",
+   "correction": "The geometry gives the free string length s = r₀ – a θ; the radial distance r satisfies r² = a² + s² (involute of a circle)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "dr/dθ = –a describes free length, not radial distance; correction gives correct involute geometry.",
+   "applied": true
+  },
+  {
+   "file": "neet/course/physics/lesson-laws-of-motion.html",
+   "quote": "Substituting f_w = N_f and eliminating N_w yields a condition on θ for equilibrium: tanθ ≥ (1 – μ_f μ_w) / (2 μ_f)",
+   "problem": "The equilibrium equations are: f_f = N_w, N_f + f_w = mg, and N_w L sinθ + f_w L cosθ = mg (L/2) cosθ. The friction limits are f_f ≤ μ_f N_f, f_w ≤ μ_w N_w. The text substitutes f_w = N_f, which is not a given relation (it would be f_f = N_w). The correct elimination using f_f = N_w and f_w = μ_w N_",
+   "correction": "Using f_f = N_w, f_w = μ_w N_w, f_f = μ_f N_f at impending slip gives tanθ = (1 – μ_f μ_w) / (2 μ_f)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Text uses f_w = N_f (incorrect); correction uses f_f = N_w from horizontal equilibrium.",
+   "applied": true
+  },
+  {
+   "file": "neet/course/physics/lesson-laws-of-motion.html",
+   "quote": "Using γ ≈ 1.0206 the error is about 2 %",
+   "problem": "For v = 0.2c, γ = 1/√(1-0.04) = 1/√0.96 ≈ 1.02062. The classical centripetal force is m₀ v²/r, relativistic is γ m₀ v²/r. The percentage error is (γ - 1)×100% ≈ 2.06%, which rounds to 2.1% (two significant figures) or 2% (one significant figure). The text says \"about 2%\" and \"must be quoted to two s",
+   "correction": "Using γ ≈ 1.0206 the error is about 2.1%",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "γ ≈ 1.0206 gives 2.06% error; 'about 2%' has one significant figure, correction gives two."
+  },
+  {
+   "file": "ssc-gd/course/english/lesson-comprehension.html",
+   "quote": "The Amazon rainforest produces about 20% of the world's oxygen",
+   "problem": "The Amazon does not produce a net 20% of the world's oxygen; its net contribution to atmospheric oxygen is near zero because respiration and decomposition consume almost all oxygen produced. The 20% figure refers to gross photosynthesis, not net production.",
+   "correction": "The Amazon rainforest contributes significantly to global photosynthesis but its net oxygen production is near zero",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Amazon net O2 contribution is near zero; 20% is gross photosynthesis, not net."
+  },
+  {
+   "file": "ssc-gd/course/english/lesson-comprehension.html",
+   "quote": "While 70% of Earth is covered with water",
+   "problem": "The figure 70% refers to the Earth's surface area, not the planet as a whole. The phrasing '70% of Earth' is ambiguous and technically incorrect.",
+   "correction": "While about 71% of Earth's surface is covered with water",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "70% refers to surface area, not whole Earth; 71% is more precise."
+  },
+  {
+   "file": "neet/course/physics/lesson-laws-of-motion.html",
+   "quote": "dr/dt = – (2 b / m) r for linear drag, giving an exponential decay r(t) = r₀ exp(–2 b t / m)",
+   "problem": "The radial decay rate for linear drag is incorrect; the correct factor is b/m, not 2b/m.",
+   "correction": "dr/dt = – (b / m) r, giving r(t) = r₀ exp(–b t / m)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "For linear drag F_d = -bv, radial decay rate is dr/dt = -(b/m)r, not -(2b/m)r. Factor of 2 error.",
+   "applied": true
+  },
+  {
+   "file": "neet/course/physics/lesson-laws-of-motion.html",
+   "quote": "For quadratic drag the decay follows a power law r(t) ∝ (1 + t/τ)⁻¹",
+   "problem": "The power-law decay for quadratic drag is incorrect; the correct exponent is -1/2, not -1.",
+   "correction": "r(t) ∝ (1 + t/τ)⁻¹ᐟ²",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "For quadratic drag, orbital radius decays as r ∝ (1+t/τ)^{-1/2}, not -1. Exponent error confirmed.",
+   "applied": true
+  },
+  {
+   "file": "neet/course/physics/lesson-laws-of-motion.html",
+   "quote": "atmospheric density ρ ≈ 3 × 10⁻¹² kg m⁻³",
+   "problem": "The atmospheric density at 400 km altitude is overestimated by about two orders of magnitude.",
+   "correction": "ρ ≈ 3 × 10⁻¹⁴ kg m⁻³ (order of magnitude)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "At 400 km, atmospheric density ~3×10^{-14} kg/m³, not 10^{-12}. Two orders magnitude overestimate.",
+   "applied": false
+  },
+  {
+   "file": "neet/course/physics/lesson-laws-of-motion.html",
+   "quote": "drag is about 0.02 N",
+   "problem": "The drag force calculation uses the incorrect density; with correct density the drag is ~0.0002 N.",
+   "correction": "drag is about 2 × 10⁻⁴ N",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Drag force proportional to density; correcting density from 10^{-12} to 10^{-14} reduces drag from 0.02 N to ~2×10^{-4} N.",
+   "applied": false
+  },
+  {
+   "file": "neet/course/physics/lesson-laws-of-motion.html",
+   "quote": "semi‑major axis decay of roughly 100 m per day",
+   "problem": "The decay rate is overestimated by about two orders of magnitude due to the density error.",
+   "correction": "semi‑major axis decay of roughly 1 m per day",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Orbital decay rate scales with density; two orders magnitude density correction gives ~1 m/day not 100 m/day.",
+   "applied": false
+  },
+  {
+   "file": "sbi-clerk/course/reasoning/lesson-blood-relation.html",
+   "quote": "Typical symbols include “+” for father, “–” for mother, “×” for brother, “÷” for sister, and a new symbol “^” for spouse.",
+   "problem": "In standard coded blood relation questions (IBPS, SBI, etc.), '+' is commonly used for 'father of' or 'husband of', '-' for 'mother of' or 'wife of', '×' for 'brother of', '÷' for 'sister of'. The symbol '^' for spouse is not a standard symbol in these exams; it is invented for this lesson.",
+   "correction": "Typical symbols include “+” for father, “–” for mother, “×” for brother, “÷” for sister; spouse is often denoted by “=” or “#” or a separate notation.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "'^' for spouse is not a standard symbol in IBPS/SBI exams; '=' or '#' are commonly used. Correction accurately reflects standard practice.",
+   "applied": false
+  },
+  {
+   "file": "sbi-clerk/course/reasoning/lesson-blood-relation.html",
+   "quote": "The rule set often states that “^” binds tighter than “+” or “–”, which in turn bind tighter than “×” and “÷”.",
+   "problem": "Since '^' is not a standard symbol, the precedence rule for it is also invented. In actual exams, precedence is usually defined for the given symbols in the question; there is no universal precedence hierarchy.",
+   "correction": "Precedence rules are defined per question; there is no universal hierarchy.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "No universal precedence hierarchy exists; each question defines its own. Correction correctly removes the invented rule.",
+   "applied": false
+  },
+  {
+   "file": "sbi-clerk/course/reasoning/lesson-blood-relation.html",
+   "quote": "For instance, after solving B ^ C we know B is male, C is female, and they share the same generation index.",
+   "problem": "The symbol '^' is defined as spouse, but spouse does not imply gender (could be same-sex). The text assumes heterosexual marriage. Also, the example uses '^' which is non-standard.",
+   "correction": "After solving the spouse pair we know they share the same generation index; genders depend on other clues.",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "Spouse symbol '^' is non-standard and does not imply gender; correction removes gender assumption and non-standard symbol."
+  },
+  {
+   "file": "sbi-clerk/course/reasoning/lesson-blood-relation.html",
+   "quote": "Assign each person a generation vector G = (g₁, g₂, …) where each component corresponds to a distinct lineage root (e.g., paternal biological, maternal biological, adoptive paternal, adoptive maternal",
+   "problem": "This generation vector concept is not a standard method in competitive exams; it is an invented complex framework. Exams use simple generation gap counting.",
+   "correction": "Standard exams use a single generation index; multiple lineages are handled by separate trees, not vectors.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Generation vectors are not a standard exam method; single generation index is used. Correction accurately describes standard practice.",
+   "applied": false
+  },
+  {
+   "file": "sbi-clerk/course/reasoning/lesson-blood-relation.html",
+   "quote": "A step‑father relation adds a step component only if the marriage is explicitly dated after the child’s birth; otherwise the step link is treated as a social edge with zero generation weight.",
+   "problem": "This rule about dating of marriage is not a standard exam convention; step relationships are typically treated as same generation as biological parents regardless of timing.",
+   "correction": "Step-parents are assigned the same generation index as biological parents.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Step-parents are assigned same generation index as biological parents; marriage dating rule is invented. Correction matches standard convention.",
+   "applied": false
+  },
+  {
+   "file": "sbi-clerk/course/reasoning/lesson-blood-relation.html",
+   "quote": "Define the basis: gender = 0 for male, 1 for female; generation = integer offset from the reference person. The elementary matrices are: Father = [[1,0],[1,0]] (adds +1 generation, forces male), Mothe",
+   "problem": "The matrix representations are mathematically incorrect for the described transformations. 2x2 matrices acting on a 2-element state vector (gender, generation) cannot work as described: gender is discrete (0/1), generation is integer. The matrices shown do not perform the claimed operations (e.g., F",
+   "correction": "No standard matrix method exists for blood relation coding; solve by stepwise parsing.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Matrix model is mathematically incorrect and not used in exams. Correction correctly states no standard matrix method exists.",
+   "applied": false
+  },
+  {
+   "file": "sbi-clerk/course/reasoning/lesson-blood-relation.html",
+   "quote": "Concatenating symbols corresponds to matrix multiplication in reverse order (rightmost symbol applied first).",
+   "problem": "Follows from the incorrect matrix model.",
+   "correction": "Parse expressions using precedence rules given in the question.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Matrix multiplication claim derives from incorrect model; correction gives proper parsing approach.",
+   "applied": false
+  },
+  {
+   "file": "sbi-clerk/course/reasoning/lesson-blood-relation.html",
+   "quote": "Apply the Bellman‑Ford algorithm (or a simple topological relaxation because the graph is acyclic in the generation dimension) to find the minimal feasible birth years.",
+   "problem": "Bellman-Ford is an algorithm for shortest paths in graphs with negative weights; it is not a standard or expected technique for civil services exam puzzles. Age puzzles are solved by simple arithmetic and logic, not graph algorithms.",
+   "correction": "Solve age constraints by direct logical deduction and simple arithmetic.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Bellman-Ford is not an exam technique; age puzzles use simple arithmetic. Correction is accurate.",
+   "applied": false
+  },
+  {
+   "file": "sbi-clerk/course/reasoning/lesson-blood-relation.html",
+   "quote": "Model the family tree as a constraint satisfaction problem with binary gender variables. Each gendered term (father, mother, son, daughter, brother, sister) adds a hard constraint fixing a variable. N",
+   "problem": "The probability calculation (1/2, 1/4, 3/4) based on counting free binary variables assumes each assignment equally likely, which is not a standard exam concept. Exams do not ask for probabilities of gender; they ask for definite relationships. The CSP/SAT framing is overcomplicated and not part of ",
+   "correction": "Gender is deduced deterministically from clues; probability is not asked.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Probability of gender is not asked in exams; gender is deduced deterministically. Correction matches syllabus.",
+   "applied": false
+  },
+  {
+   "file": "sbi-clerk/course/reasoning/lesson-blood-relation.html",
+   "quote": "Represent the problem as a two‑layer logic grid: the upper layer encodes all possible family‑tree configurations (each configuration is a complete assignment of relations and genders), the lower layer",
+   "problem": "This SAT/grid hybrid method is an invented advanced technique, not a standard exam solving method. Exams expect direct logical deduction, not SAT modeling.",
+   "correction": "Solve hybrid puzzles by combining family tree and seating diagram with direct logic.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "SAT/grid hybrid is an invented technique; exams use direct logical deduction. Correction is appropriate.",
+   "applied": false
+  },
+  {
+   "file": "sbi-clerk/course/reasoning/lesson-blood-relation.html",
+   "quote": "A practical tip: encode the upper layer as a SAT problem with variables for each possible parent‑child edge; use a simple backtracking search limited to the number of generations (typically ≤ 4).",
+   "problem": "SAT encoding and backtracking search are computer science techniques, not manual exam techniques.",
+   "correction": "Use manual case analysis for ambiguous marriage/parentage.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "SAT encoding and backtracking are CS techniques, not manual exam methods. Correction correctly suggests case analysis.",
+   "applied": false
+  },
+  {
+   "file": "sbi-clerk/course/reasoning/lesson-blood-relation.html",
+   "quote": "The generation index of a vertex equals the length of the longest directed path from any root ancestor (a vertex with no incoming parent edges) to that vertex.",
+   "problem": "This graph-theoretic definition of generation index (longest path) is not the standard definition used in exams. Exams use simple counting: child = parent generation + 1. Longest path would give different results in case of multiple ancestry (e.g., half-siblings).",
+   "correction": "Generation index is assigned relative to a reference person: reference = 0, parents = +1, grandparents = +2, children = -1, etc.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Longest-path definition is not standard; exams use relative generation index from reference person. Correction gives standard definition.",
+   "applied": false
+  },
+  {
+   "file": "sbi-clerk/course/reasoning/lesson-blood-relation.html",
+   "quote": "The adjacency matrix of the directed parent‑child subgraph can be raised to powers; the (i, j) entry of the k‑th power counts the number of distinct directed paths of length k from i to j, providing a",
+   "problem": "Matrix powers for path counting is a graph theory technique, not an exam method. Exams do not require linear algebra.",
+   "correction": "Verify relationships by tracing the family tree.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Matrix powers for path counting is graph theory, not an exam method. Correction states standard verification approach.",
+   "applied": false
+  },
+  {
+   "file": "sbi-clerk/course/reasoning/lesson-blood-relation.html",
+   "quote": "In a monogamous setting each adult can have at most one spouse, which translates to a matching problem on the bipartite graph of eligible males and females.",
+   "problem": "Matching problem / bipartite graph formulation is an algorithmic concept, not a standard exam technique. Spouse deduction is done by logical clues, not graph matching algorithms.",
+   "correction": "Deduce spouse pairs from given clues using logic.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Bipartite matching formulation is algorithmic, not an exam technique. Correction gives standard logical deduction method.",
+   "applied": false
+  },
+  {
+   "file": "sbi-clerk/course/reasoning/lesson-blood-relation.html",
+   "quote": "A practical technique is to treat each marriage as a Boolean variable M(x, y) and add constraints: (i) if gender(x)=male and gender(y)=female then M(x, y) ⇒ spouse(x)=y and spouse(y)=x; (ii) ∑_y M(x, ",
+   "problem": "Boolean variable constraint formulation is a CSP/SAT modeling technique, not a manual solving method for exams.",
+   "correction": "Use logical deduction from clues to fix marriages.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Boolean CSP formulation is not a manual solving technique. Correction correctly describes clue-based deduction.",
+   "applied": false
+  },
+  {
+   "file": "sbi-clerk/course/reasoning/lesson-blood-relation.html",
+   "quote": "The propagation rules are: for each parent‑child edge (p → c), minYear(c) ≥ minYear(p) + minReproductiveAge and maxYear(c) ≤ maxYear(p) + maxReproductiveAge (the latter is rarely bounded, so often omi",
+   "problem": "The rule maxYear(c) ≤ maxYear(p) + maxReproductiveAge is wrong: a child's maximum birth year is not bounded by parent's maximum birth year plus max reproductive age; it's bounded by parent's minimum birth year plus max reproductive age? Actually, if parent is born later, child can be born later. The",
+   "correction": "Use minimum reproductive age (e.g., 15) to set lower bounds; upper bounds come from death dates or other clues.",
+   "confidence": "medium",
+   "verified": true,
+   "verifierReason": "Interval propagation with maxReproductiveAge is over-specified; exams typically use only minimum age. Correction simplifies to standard practice."
+  },
+  {
+   "file": "sbi-clerk/course/reasoning/lesson-blood-relation.html",
+   "quote": "Because the roleCondition itself depends on the gender assignment (uncle/aunt distinction), the system becomes a SAT problem with gender variables as primary literals.",
+   "problem": "SAT problem formulation is not an exam technique.",
+   "correction": "Evaluate conditionals by testing each possible gender assignment that fits hard clues.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "SAT formulation is not an exam technique. Correction describes standard conditional evaluation method.",
+   "applied": false
+  },
+  {
+   "file": "sbi-clerk/course/reasoning/lesson-blood-relation.html",
+   "quote": "Two trees are considered distinct if there exists at least one pair of individuals whose relationship differs (e.g., in one tree A is the paternal grandfather of B, in another A is the maternal grandf",
+   "problem": "Counting non-isomorphic family trees is not a standard exam question type. Exams ask for a specific relationship, not the number of possible trees.",
+   "correction": "Exam questions ask for a definite relationship or 'cannot be determined'.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Counting non-isomorphic trees is not an exam question type. Correction states actual exam expectation.",
+   "applied": false
+  },
+  {
+   "file": "sbi-clerk/course/reasoning/lesson-blood-relation.html",
+   "quote": "To avoid counting isomorphic duplicates, impose a canonical ordering: label individuals by the order they appear in the clue list, and only add edges where the parent label is smaller than the child l",
+   "problem": "Canonical ordering for isomorphism avoidance is a graph enumeration algorithm, not an exam technique.",
+   "correction": "Not applicable.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Canonical ordering for isomorphism avoidance is a graph algorithm, not an exam technique. Correction correctly marks as not applicable.",
+   "applied": false
+  },
+  {
+   "file": "sbi-clerk/course/reasoning/lesson-blood-relation.html",
+   "quote": "A direct clue “X is at least 20 years older than Y” yields L (X) ≤ U (Y) – 20 and U (X) ≤ U (Y) – 20.",
+   "problem": "The inequalities are wrong. If X is at least 20 years older than Y, then birthYear(X) ≤ birthYear(Y) - 20. So lower bound of X (earliest birth) can be very early; upper bound of X (latest birth) ≤ upper bound of Y - 20. The given L(X) ≤ U(Y) - 20 is correct for upper bound of X? Actually L is lower ",
+   "correction": "U(X) ≤ L(Y) - 20; L(X) has no direct bound from this clue.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Inequalities are incorrect: U(X) ≤ L(Y) - 20 is the proper bound, not U(X) ≤ U(Y) - 20. Correction fixes the error.",
+   "applied": false
+  },
+  {
+   "file": "sbi-clerk/course/english/lesson-reading-comprehension.html",
+   "quote": "one can infer that City X is unlikely to achieve the higher ridership levels reported elsewhere. The inference is not logically valid; it commits the fallacy of denying the antecedent.",
+   "problem": "The example claims the inference is invalid and commits the fallacy of denying the antecedent, but the passage only states that all cities with integrated feeder services report higher ridership (If P then Q). From 'City X has no integrated feeder services' (not P), one cannot validly infer 'City X ",
+   "correction": "one cannot infer that City X is unlikely to achieve the higher ridership levels reported elsewhere; doing so would commit the fallacy of denying the antecedent.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Original presents invalid inference as correct; correction accurately identifies fallacy of denying the antecedent.",
    "applied": false
   }
  ]
