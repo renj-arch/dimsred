@@ -45,6 +45,7 @@ function lessonHref(file) {
 }
 
 const coverage = readJson(COVERAGE, { topics: [], summary: {} });
+const syllabusMap = readJson(path.join(ROOT, 'data', 'syllabus-map.json'), { papers: {} });
 const versions = readJson(VERSIONS, { lessons: {} });
 const topics = Array.isArray(coverage.topics) ? coverage.topics : [];
 
@@ -109,7 +110,7 @@ for (const [id, rec] of papers) {
 
   sections.push(
     '<section style="margin:28px 0">' +
-    '<h2 style="font-size:1.05em;color:#c4b5fd;margin:0 0 8px">' + esc(PAPER_NAMES[id] || id) + '</h2>' +
+    '<h2 style="font-size:1.05em;color:#c4b5fd;margin:0 0 8px">' + esc((syllabusMap.papers[id] && syllabusMap.papers[id].name) || PAPER_NAMES[id] || id) + '</h2>' +
     '<table style="width:100%;border-collapse:collapse;font-size:.86em">' +
     '<thead><tr><th style="text-align:left;padding:6px 10px;border-bottom:1px solid #374151;color:#9ca3af;font-weight:600">Syllabus clause</th>' +
     '<th style="text-align:left;padding:6px 10px;border-bottom:1px solid #374151;color:#9ca3af;font-weight:600">Status</th>' +

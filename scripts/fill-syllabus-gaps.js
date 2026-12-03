@@ -224,7 +224,19 @@ async function main() {
   }
 
   if (done) {
-    store.save(addons);
+    // Merge onto a FRESH read of the store: a scheduled run can land at the same
+    // time, and writing back the whole object from this run's snapshot would
+    // drop the other run's sections. Only the keys touched here are applied.
+    const disk = store.load();
+    disk.keys = disk.keys || {};
+    for (const key of touchedKeys) {
+      if (!disk.keys[key]) disk.keys[key] = { html: '', files: [] };
+      disk.keys[key].html = addons.keys[key].html;
+      disk.keys[key].files = Array.from(new Set([].concat(disk.keys[key].files || [], addons.keys[key].files || [])));
+      disk.keys[key].passes = addons.keys[key].passes;
+      disk.keys[key].updated = addons.keys[key].updated;
+    }
+    store.save(disk);
     const prev = readJson(TOUCHED, {}) || {};
     const uniq = (a, b) => Array.from(new Set([].concat(a || [], b || [])));
     fs.writeFileSync(TOUCHED, JSON.stringify({
