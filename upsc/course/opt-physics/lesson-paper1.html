@@ -727,6 +727,40 @@
 
 <p>The orientation of a rigid body in space requires three independent parameters. Euler angles (φ, θ, ψ) provide a standard parametrization: a rotation by φ about the space-fixed z-axis, then by θ about the line of nodes (the intersection of the original and new xy-planes), then by ψ about the body-fixed z'-axis. The angular velocity vector ω expressed in the body frame is ω₁ = φ̇ sin θ sin ψ + θ̇ cos ψ, ω₂ = φ̇ sin θ cos ψ − θ̇ sin ψ, ω₃ = φ̇ cos θ + ψ̇. The kinetic energy T = ½(I₁ω₁² + I₂ω₂² + I₃ω₃²) becomes a function of the Euler angles and their time derivatives. For a symmetric top with I₁ = I₂ ≠ I₃, the Lagrangian is independent of φ and ψ, yielding two conserved momenta: p_φ = I₁φ̇ sin²θ + I₃(ψ̇ + φ̇ cos θ) cos θ = L_z (space-fixed vertical component) and p_ψ = I₃(ψ̇ + φ̇ cos θ) = L₃ (body-fixed symmetry axis component). The effective potential for the θ motion is V_eff(θ) = (p_φ − p_ψ cos θ)²/(2I₁ sin²θ) + Mgl cos θ, where Mgl cos θ is the gravitational potential energy of the heavy top. The motion in θ is bounded between two roots of E = V_eff(θ), producing nutation — a periodic oscillation of the symmetry axis about a mean angle — superimposed on steady precession at rate φ̇ = (p_φ − p_ψ cos θ)/(I₁ sin²θ).</p>
 <h3>3.4 Stability of Rotational Motion</h3>
+<!-- passage-cartoon:d7217064dc29 -->
+<figure class="passage-cartoon" data-cartoon="d7217064dc29">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
+  <!-- Central: Book tumbling on intermediate axis -->
+  <rect x="200" y="80" width="160" height="24" rx="2" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <line x1="280" y1="80" x2="280" y2="104" stroke="#1f2937" stroke-width="3" stroke-dasharray="6,4"/>
+  <line x1="200" y1="92" x2="360" y2="92" stroke="#1f2937" stroke-width="2" stroke-dasharray="4,4"/>
+  <text x="280" y="70" text-anchor="middle" font-size="13" font-family="Georgia,serif" fill="#1f2937">Intermediate Axis</text>
+  <text x="280" y="120" text-anchor="middle" font-size="12" font-family="Georgia,serif" fill="#1f2937">Unstable Tumble</text>
+  <!-- Left: Stable rotation about major/minor axes -->
+  <ellipse cx="100" cy="120" rx="50" ry="18" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <line x1="50" y1="120" x2="150" y2="120" stroke="#1f2937" stroke-width="3" stroke-linecap="round"/>
+  <line x1="100" y1="70" x2="100" y2="170" stroke="#1f2937" stroke-width="2" stroke-dasharray="4,4"/>
+  <text x="100" y="55" text-anchor="middle" font-size="12" font-family="Georgia,serif" fill="#1f2937">Stable Axes</text>
+  <!-- Right: Sleeping top stability threshold -->
+  <path d="M460 180 L460 100 Q460 80 480 80 L500 80" fill="none" stroke="#1f2937" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="480" cy="180" rx="20" ry="8" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <line x1="460" y1="180" x2="460" y2="220" stroke="#1f2937" stroke-width="2" stroke-dasharray="4,4"/>
+  <text x="480" y="70" text-anchor="middle" font-size="12" font-family="Georgia,serif" fill="#1f2937">Sleeping Top</text>
+  <text x="480" y="235" text-anchor="middle" font-size="11" font-family="Georgia,serif" fill="#1f2937">L₃² > 4I₁Mgl</text>
+  <!-- Bottom: Gyrocompass precession -->
+  <circle cx="280" cy="260" r="30" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <line x1="280" y1="230" x2="280" y2="200" stroke="#1f2937" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 Z" fill="#1f2937"/></marker></defs>
+  <text x="280" y="190" text-anchor="middle" font-size="12" font-family="Georgia,serif" fill="#1f2937">Gyrocompass</text>
+  <text x="280" y="300" text-anchor="middle" font-size="12" font-family="Georgia,serif" fill="#1f2937">Precession → Meridian</text>
+  <!-- Caption strip -->
+  
+  
+</svg></div>
+  <figcaption>3.4 Stability of Rotational Motion</figcaption>
+</figure>
+
 <p>The stability of rigid body rotation about principal axes can be analyzed by linearizing Euler's equations about a steady rotation. For a free asymmetric top rotating primarily about the 1-axis with ω = (Ω, 0, 0) + (0, η₂, η₃), the linearized equations are I₂η̇₂ = (I₃ − I₁)Ωη₃ and I₃η̇₃ = (I₁ − I₂)Ωη₂. Combining these gives η̈₂ = −[(I₁ − I₂)(I₁ − I₃)Ω²/(I₂I₃)]η₂. The coefficient is positive (stable oscillation) if I₁ is either the largest or smallest principal moment, but negative (exponential instability) if I₁ is the intermediate moment. This explains why a book spun about its intermediate axis tumbles unpredictably, while rotation about the other two axes is stable. For a heavy symmetric top sleeping vertically (θ = 0), stability requires the spin angular momentum L₃ to exceed a critical value: L₃² > 4I₁Mgl. Below this threshold, the vertical position becomes unstable and the top falls over, executing nutation. The precession rate of a rapidly spinning top (L₃² ≫ 4I₁Mgl) is φ̇ ≈ Mgl/L₃, independent of the nutation angle. Gyroscopic instruments exploit this stability: a gyrocompass aligns with the Earth's rotation axis because the torque due to Earth's rotation causes precession toward the meridian, while a rate gyro measures angular velocity by the precession induced by an applied torque.</p>
 
 <table>
@@ -848,6 +882,56 @@
 </div>
 
 <h3>Interference, Diffraction, and Fourier Optics</h3>
+<!-- passage-cartoon:f160c74a6898 -->
+<figure class="passage-cartoon" data-cartoon="f160c74a6898">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
+  <!-- Central lens performing Fourier transform -->
+  <ellipse cx="280" cy="150" rx="80" ry="30" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <ellipse cx="280" cy="150" rx="70" ry="25" fill="none" stroke="#1f2937" stroke-width="2"/>
+  <path d="M200 150 Q280 100 360 150" fill="none" stroke="#1f2937" stroke-width="3" stroke-dasharray="8,4"/>
+  <path d="M200 150 Q280 200 360 150" fill="none" stroke="#1f2937" stroke-width="3" stroke-dasharray="8,4"/>
+  <!-- Aperture/object at front focal plane -->
+  <rect x="100" y="130" width="20" height="40" fill="#1f2937" opacity="0.3"/>
+  <rect x="105" y="135" width="10" height="30" fill="none" stroke="#1f2937" stroke-width="2"/>
+  <!-- Fourier plane mask at back focal plane -->
+  <circle cx="460" cy="150" r="25" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <circle cx="460" cy="150" r="15" fill="#1f2937" opacity="0.2"/>
+  <line x1="445" y1="150" x2="475" y2="150" stroke="#1f2937" stroke-width="3"/>
+  <line x1="460" y1="135" x2="460" y2="165" stroke="#1f2937" stroke-width="3"/>
+  <!-- Diffraction patterns: sinc² and Airy -->
+  <g transform="translate(280,260)">
+    <path d="M-60,0 Q-50,-15 -40,0 Q-30,15 -20,0 Q-10,-10 0,0 Q10,10 20,0 Q30,-15 40,0 Q50,15 60,0" fill="none" stroke="#1f2937" stroke-width="2"/>
+    <circle cx="0" cy="0" r="8" fill="none" stroke="#1f2937" stroke-width="2"/>
+    <circle cx="0" cy="0" r="16" fill="none" stroke="#1f2937" stroke-width="1" stroke-dasharray="3,3"/>
+    <circle cx="0" cy="0" r="24" fill="none" stroke="#1f2937" stroke-width="1" stroke-dasharray="3,3"/>
+  </g>
+  <!-- Young's double slit fringes -->
+  <g transform="translate(100,50)">
+    <line x1="0" y1="0" x2="0" y2="60" stroke="#1f2937" stroke-width="2"/>
+    <line x1="15" y1="0" x2="15" y2="60" stroke="#1f2937" stroke-width="2"/>
+    <line x1="30" y1="10" x2="30" y2="50" stroke="#1f2937" stroke-width="2"/>
+    <line x1="45" y1="10" x2="45" y2="50" stroke="#1f2937" stroke-width="2"/>
+    <line x1="60" y1="0" x2="60" y2="60" stroke="#1f2937" stroke-width="2"/>
+    <line x1="75" y1="0" x2="75" y2="60" stroke="#1f2937" stroke-width="2"/>
+  </g>
+  <!-- Grating equation -->
+  <path d="M420 50 Q450 30 480 50 Q510 70 480 90 Q450 110 420 90" fill="none" stroke="#1f2937" stroke-width="2"/>
+  <line x1="420" y1="70" x2="480" y2="70" stroke="#1f2937" stroke-width="1" stroke-dasharray="4,4"/>
+  <!-- Labels -->
+  <text x="280" y="55" text-anchor="middle" font-size="14" fill="#1f2937" font-family="sans-serif">Thin Lens FT</text>
+  <text x="100" y="120" text-anchor="middle" font-size="12" fill="#1f2937" font-family="sans-serif">Aperture</text>
+  <text x="460" y="115" text-anchor="middle" font-size="12" fill="#1f2937" font-family="sans-serif">Spatial Filter</text>
+  <text x="280" y="300" text-anchor="middle" font-size="12" fill="#1f2937" font-family="sans-serif">sinc² / Airy</text>
+  <text x="130" y="45" text-anchor="middle" font-size="12" fill="#1f2937" font-family="sans-serif">Young Fringes</text>
+  <text x="450" y="100" text-anchor="middle" font-size="12" fill="#1f2937" font-family="sans-serif">d sinθ = mλ</text>
+  <!-- Bottom caption strip -->
+  
+  
+</svg></div>
+  <figcaption>Interference, Diffraction, and Fourier Optics</figcaption>
+</figure>
+
 <p>Wave optics treats light as a scalar field obeying the Helmholtz equation (∇² + k²)U = 0. The principle of superposition leads to interference: for two mutually coherent beams with complex amplitudes U₁ and U₂ the intensity is I = |U₁+U₂|² = I₁+I₂+2√(I₁I₂) cosδ, where δ is the phase difference. Young's double‑slit experiment produces fringes of spacing Δy = λD/d on a screen distance D from slits separated by d. For N equally spaced slits (grating) the principal maxima satisfy d sinθ = mλ, with angular width Δθ ≈ λ/(Nd cosθ). Diffraction arises when a wave encounters an aperture or obstacle. In the Fraunhofer (far‑field) limit the field at the observation plane is the Fourier transform of the aperture function: U(x,y) ∝ ∫∫ A(ξ,η) e<sup>-i2π(xξ+yη)/λz</sup> dξ dη. A rectangular aperture of width a and height b yields the sinc² pattern I ∝ sinc²(π a x/λz) sinc²(π b y/λz). A circular aperture of radius R produces the Airy pattern I(θ) = I₀ [2J₁(kR sinθ)/(kR sinθ)]², where J₁ is the Bessel function of the first kind. The Rayleigh criterion for resolution of two point sources is θ_R = 1.22 λ/D for a circular pupil of diameter D. In the Fresnel (near‑field) regime the quadratic phase factor cannot be neglected; the Fresnel integrals C(u) and S(u) describe the Cornu spiral and the intensity near a straight edge. Fourier optics provides a unified framework: a thin lens of focal length f performs an optical Fourier transform, mapping the field at its front focal plane to the spatial frequency spectrum at its back focal plane. Spatial filtering by placing masks in the Fourier plane enables operations such as low‑pass filtering (removing high‑frequency noise) and phase contrast microscopy. The convolution theorem explains image formation: the image intensity is the convolution of the object intensity with the point‑spread function (PSF), which is the squared modulus of the pupil function's Fourier transform. Aberrations modify the pupil phase, and Zernike polynomials provide an orthogonal basis for describing wavefront errors.</p>
 
 
@@ -887,6 +971,38 @@
   <figcaption>4. Quantum Mechanics: Foundations and One-Dimensional Problems (3)</figcaption>
 </figure>
 <h3>Polarization Algebra: Jones Vectors, Mueller Matrices, and Coherence</h3>
+<!-- passage-cartoon:e814b8b92126 -->
+<figure class="passage-cartoon" data-cartoon="e814b8b92126">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
+  <!-- Central: Light wave entering polarizer, splitting into Jones/Mueller paths -->
+  <path d="M280 30 Q280 80 200 120 Q120 160 120 220" stroke="#1f2937" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M280 30 Q280 80 360 120 Q440 160 440 220" stroke="#1f2937" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <ellipse cx="280" cy="60" rx="40" ry="15" stroke="#1f2937" stroke-width="2.5" fill="none"/>
+  <text x="280" y="50" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#1f2937">Light Wave</text>
+  <!-- Left: Jones Vector/Matrix -->
+  <rect x="60" y="140" width="120" height="80" stroke="#1f2937" stroke-width="2.5" fill="none" rx="5"/>
+  <text x="120" y="130" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#1f2937">Jones Vector</text>
+  <text x="120" y="165" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1f2937">J = (Ex, Ey)</text>
+  <text x="120" y="190" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1f2937">2x2 Matrices</text>
+  <!-- Right: Mueller Matrix/Stokes -->
+  <rect x="380" y="140" width="120" height="80" stroke="#1f2937" stroke-width="2.5" fill="none" rx="5"/>
+  <text x="440" y="130" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#1f2937">Mueller Matrix</text>
+  <text x="440" y="165" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1f2937">Stokes Vector</text>
+  <text x="440" y="190" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1f2937">S = (I,Q,U,V)</text>
+  <!-- Bottom: Coherence/Interferometer -->
+  <line x1="180" y1="250" x2="380" y2="250" stroke="#1f2937" stroke-width="2.5" stroke-dasharray="5,3"/>
+  <circle cx="280" cy="250" r="25" stroke="#1f2937" stroke-width="2.5" fill="none"/>
+  <line x1="255" y1="250" x2="305" y2="250" stroke="#1f2937" stroke-width="2"/>
+  <line x1="280" y1="225" x2="280" y2="275" stroke="#1f2937" stroke-width="2"/>
+  
+  <!-- Section title strip -->
+  <rect x="14" y="294" width="532" height="22" fill="#1f2937"/>
+  <text x="280" y="287.8" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#fbf7ec">Physics Paper I: Polarization Algebra — Jones, Mueller, Coherence</text>
+</svg></div>
+  <figcaption>Polarization Algebra: Jones Vectors, Mueller Matrices, and Coherence</figcaption>
+</figure>
+
 <p>Polarization describes the orientation and time evolution of the electric field vector. For a monochromatic plane wave propagating along z the transverse field can be written as E = Re[(Eₓ ẑ + E_y ŷ) e<sup>i(kz−ωt)</sup>]. The Jones vector J = (Eₓ, E_y)^T encodes amplitude and relative phase. Linear polarisation at angle θ corresponds to J = (cosθ, sinθ)^T; right‑circular polarisation is (1, −i)^T/√2. Optical elements are represented by 2×2 Jones matrices: a linear polariser with transmission axis at θ has matrix P(θ) = (cos²θ, cosθ sinθ; cosθ sinθ, sin²θ); a quarter‑wave plate with fast axis horizontal is Q = diag(1, i). Cascaded elements multiply their Jones matrices. Partially polarised or unpolarised light cannot be described by a single Jones vector; the 4×4 Mueller matrix formalism operates on the Stokes vector S = (I, Q, U, V)^T, where I is total intensity, Q = Iₓ − I_y, U = I<sub>+45</sub> − I<sub>−45</sub>, V = I_R − I_L. A perfect linear polariser at 0° has Mueller matrix M = ½ [[1,1,0,0],[1,1,0,0],[0,0,0,0],[0,0,0,0]]. The degree of polarisation is P = √(Q²+U²+V²)/I. Coherence theory extends the description to statistical ensembles. The mutual coherence function Γ(r₁,r₂,τ) = ⟨E*(r₁,t)E(r₂,t+τ)⟩ quantifies correlation between fields at two points and times. The complex degree of coherence γ = Γ/√(I₁I₂) satisfies |γ| ≤ 1. For a quasi‑monochromatic source the van Cittert–Zernike theorem states that the spatial coherence function in the far field is the Fourier transform of the source intensity distribution. Temporal coherence is characterised by the coherence time τ_c ≈ 1/Δν, where Δν is the spectral width; the coherence length is ℓ_c = c τ_c. Michelson interferometer visibility V = (I_max−I_min)/(I_max+I_min) equals |γ(τ)| for equal intensities. These concepts underlie interferometry, holography, and the design of polarimetric instruments.</p>
 
 <h3>Thermodynamic Potentials, Statistical Ensembles, and Phase Transitions</h3>
@@ -957,6 +1073,43 @@ The advanced sections above complete the core coverage required for a thorough c
   <figcaption>4. Quantum Mechanics: Foundations and One-Dimensional Problems (4)</figcaption>
 </figure>
 <h3>Electromagnetic Waveguides and Resonant Cavities</h3>
+<!-- passage-cartoon:536baf11da60 -->
+<figure class="passage-cartoon" data-cartoon="536baf11da60">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
+  <!-- Central waveguide -->
+  <rect x="150" y="80" width="260" height="80" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <!-- TE10 field lines -->
+  <path d="M160 120 Q280 80 400 120" fill="none" stroke="#1f2937" stroke-width="2.5" stroke-dasharray="8,4"/>
+  <path d="M160 140 Q280 180 400 140" fill="none" stroke="#1f2937" stroke-width="2.5" stroke-dasharray="8,4"/>
+  <!-- Arrow for propagation -->
+  <path d="M200 160 L360 160" fill="none" stroke="#1f2937" stroke-width="3" marker-end="url(#arrow)"/>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#1f2937"/>
+    </marker>
+  </defs>
+  <!-- Cavity box -->
+  <rect x="380" y="60" width="100" height="120" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <line x1="380" y1="120" x2="480" y2="120" stroke="#1f2937" stroke-width="2" stroke-dasharray="4,4"/>
+  <line x1="430" y1="60" x2="430" y2="180" stroke="#1f2937" stroke-width="2" stroke-dasharray="4,4"/>
+  <!-- Cutoff formula label -->
+  <text x="140" y="60" font-size="13" fill="#1f2937" text-anchor="end">Cutoff k_c</text>
+  <!-- Dominant mode label -->
+  <text x="280" y="55" font-size="14" fill="#1f2937" text-anchor="middle">TE₁₀ dominant</text>
+  <!-- Group velocity label -->
+  <text x="420" y="155" font-size="13" fill="#1f2937" text-anchor="middle">v_g &lt; c</text>
+  <!-- Cavity resonance label -->
+  <text x="468.2" y="50" font-size="13" fill="#1f2937" text-anchor="start">Cavity f_mnp</text>
+  <!-- Quality factor label -->
+  <text x="490" y="195" font-size="13" fill="#1f2937" text-anchor="start">Q factor</text>
+  <!-- Bottom caption strip -->
+  <rect x="14" y="290" width="532" height="26" fill="none" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="280" y="283.5" font-size="14" fill="#1f2937" text-anchor="middle">Electromagnetic Waveguides and Resonant Cavities</text>
+</svg></div>
+  <figcaption>Electromagnetic Waveguides and Resonant Cavities</figcaption>
+</figure>
+
 <p>Metallic waveguides support transverse electric (TE) and transverse magnetic (TM) modes. For a rectangular guide of dimensions a × b (a > b) the wave equation yields cutoff wavenumber k<sub>c</sub> = √[(mπ/a)² + (nπ/b)²] with integers m, n ≥ 0, not both zero for TE, and m, n ≥ 1 for TM. The propagation constant β = √(k² − k<sub>c</sub>²) where k = ω/c. Phase velocity v<sub>p</sub> = ω/β exceeds c, while group velocity v<sub>g</sub> = dω/dβ = c²/v<sub>p</sub> is less than c. The dominant mode is TE<sub>10</sub> with cutoff frequency f<sub>c</sub> = c/(2a). Power flow is given by the time‑averaged Poynting vector integrated over the cross‑section; attenuation due to finite conductivity is calculated from surface resistance R<sub>s</sub> = √(ωμ/2σ). Resonant cavities are closed metallic volumes; resonant frequencies are f<sub>mnp</sub> = (c/2)√[(m/a)² + (n/b)² + (p/d)²] for a rectangular cavity of dimensions a, b, d. The quality factor Q = ωU/P<sub>loss</sub> where U is stored energy and P<sub>loss</sub> is power dissipated in walls. For TE<sub>101</sub> mode in a rectangular cavity Q ≈ (μω/2R<sub>s</sub>) (abd)/(2b(a+d)+ad). These results are used in microwave engineering and particle accelerator design.</p>
 
 <div class="example-box">
