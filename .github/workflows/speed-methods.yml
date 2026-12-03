@@ -1,0 +1,78 @@
+name: Speed methods
+
+# Keeps adding a genuine 10-second (estimate-then-eliminate) method to every
+# quantitative Research Team question that only has the conventional solve.
+# The page sorts methods by seconds, so this is what a candidate actually sees
+# first under time pressure.
+#
+# Chained while progress is made; stops on zero progress (model quota) and the
+# schedule restarts it.
+
+on:
+  schedule:
+    - cron: '35 */6 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: speed-methods
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  fill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      NVAPI: '1'
+      NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+      NVIDIA_MODEL: ${{ vars.NVIDIA_MODEL || 'nvidia/nemotron-3-ultra-550b-a55b' }}
+      GROQ: '1'
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      OPENROUTER: '1'
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      GEMINI: '1'
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-2.5-flash' }}
+      SPEED_TIP_DEADLINE_MIN: '40'
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Add speed methods
+        run: node scripts/build-speed-methods.js --max 12 2>&1 | tee /tmp/speed.log
+
+      - name: Rebuild the Research Team page
+        run: |
+          DONE=$(grep -o 'LANE_DONE=[0-9]*' /tmp/speed.log | tail -1 | cut -d= -f2)
+          if [ "${DONE:-0}" -le 0 ]; then echo "nothing added"; exit 0; fi
+          node scripts/build-research-page.js
+
+      - name: Publish
+        run: |
+          set -euo pipefail
+          DONE=$(grep -o 'LANE_DONE=[0-9]*' /tmp/speed.log | tail -1 | cut -d= -f2)
+          [ "${DONE:-0}" -gt 0 ] || exit 0
+          git config user.name "dimsred-bot"
+          git config user.email "bot@vlymbooq.qzz.io"
+          git add data/research-solutions.json research-team.html
+          bash scripts/ci-push.sh "research: $DONE estimate-then-eliminate method(s) (run #${{ github.run_number }})"
+
+      - name: Chain the next batch
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          DONE=$(grep -o 'LANE_DONE=[0-9]*' /tmp/speed.log | tail -1 | cut -d= -f2)
+          REMAIN=$(grep -o 'LANE_REMAINING=[0-9]*' /tmp/speed.log | tail -1 | cut -d= -f2)
+          echo "done=${DONE:-0} remaining=${REMAIN:-unknown}"
+          [ "${REMAIN:-0}" = "0" ] && exit 0
+          [ "${DONE:-0}" -gt 0 ] || { echo "::warning::no progress (quota); the schedule retries"; exit 0; }
+          gh workflow run speed-methods.yml --ref main || true

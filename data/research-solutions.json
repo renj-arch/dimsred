@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T01:26:04.894Z",
+  "updatedAt": "2026-12-03T06:37:09.956Z",
   "note": "Original methods from the Vlymbooq Research Team. Every published method is checked against an independent solve. \"Original\" means original to this lab; no world-first claim is made.",
   "solutions": [
     {
@@ -224,6 +224,19 @@
             "Scale to 100 machines making 100 widgets: each makes its own in same time.",
             "Conclude total time remains 5 minutes.",
             "Select option A."
+          ]
+        },
+        {
+          "name": "Rate Invariance Shortcut",
+          "idea": "Each machine makes 1 widget in 5 minutes. More machines don't change individual rate.",
+          "kind": "speed",
+          "seconds": 12,
+          "steps": [
+            "1 machine makes 1 widget in 5 minutes.",
+            "100 machines make 100 widgets simultaneously.",
+            "Time unchanged: 5 minutes.",
+            "Eliminate B, C, D (all > 5 min).",
+            "Confirm A: 5 minutes."
           ]
         }
       ],
@@ -578,6 +591,19 @@
             "Skilled lacks the breadth of 'polymath'.",
             "Confirm Option A is correct."
           ]
+        },
+        {
+          "name": "Prefix + Root Decomposition",
+          "idea": "Break 'polymathic' into 'poly-' (many) + 'math' (learning) → 'learned in many fields'; antonym = lacking knowledge.",
+          "kind": "speed",
+          "seconds": 12,
+          "steps": [
+            "Spot prefix 'poly-' = many; root 'math' = learning.",
+            "Define: having wide/encyclopedic knowledge.",
+            "Antonym must mean unlearned or ignorant.",
+            "Eliminate A (synonym), C (narrow skill), D (irrelevant).",
+            "B 'Uninformed' = lacking knowledge → correct."
+          ]
         }
       ],
       "status": "review",
@@ -902,6 +928,18 @@
             "Estimate result must be smaller than both individual probabilities.",
             "Only options B and D are too small; C fits the product range."
           ]
+        },
+        {
+          "name": "Independence Product Bound",
+          "idea": "Independent probability product is smaller than each; 0.4*0.5=0.2 exactly.",
+          "kind": "speed",
+          "seconds": 12,
+          "steps": [
+            "Product of probabilities < each individual probability.",
+            "Eliminate A (0.9) and B (0.1): too large and too small.",
+            "0.4 * 0.5 = 0.20 exactly.",
+            "Matches option C (0.2)."
+          ]
         }
       ],
       "status": "published",
@@ -999,6 +1037,19 @@
             "Estimate sqrt(48): between 6 and 7, not integer.",
             "Confirm only 36 is a perfect square.",
             "Final answer is C."
+          ]
+        },
+        {
+          "name": "Perfect Square Ending Digit Check",
+          "idea": "Perfect squares end in 0,1,4,5,6,9. Eliminate options with invalid last digits, then verify the remainder.",
+          "kind": "speed",
+          "seconds": 12,
+          "steps": [
+            "Check last digits: 0,4,6,8.",
+            "Rule out B (ends in 4? wait 24 ends in 4, valid), D (ends in 8, invalid).",
+            "Correction: 24 ends in 4 (valid), 48 ends in 8 (invalid). Rule out D only.",
+            "Check tens digit rule: odd tens for ending 6? 36 has tens 3 (odd), valid.",
+            "Confirm 36 = 6^2. Select C."
           ]
         }
       ],
@@ -35732,6 +35783,1058 @@
       "note": "The Scientist and Verifier disagreed; this method is kept for review, not published as verified.",
       "model": "qwen3.5:9b",
       "generatedAt": "2026-12-01T01:26:03.609Z"
+    },
+    {
+      "id": "ef4d7357fad494f5",
+      "exam": "ibps-po",
+      "paperSlug": "full-2026-12-02-ibps-po-prelims",
+      "paperTitle": "IBPS PO — Prelims (Full Paper)",
+      "paperPath": "ibps-po/mock-tests/full-2026-12-02-ibps-po-prelims.html",
+      "paperFile": "full-2026-12-02-ibps-po-prelims.json",
+      "questionNumber": 31,
+      "section": "Quantitative Aptitude",
+      "question": "The area of a rectangle is 216 cm² and its perimeter is 60 cm. Find the length of the diagonal.",
+      "options": [
+        {
+          "label": "A",
+          "text": "6√13 cm",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "12√3 cm",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "15 cm",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "18 cm",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Let length = l and breadth = b. Given area = l × b = 216 cm² and perimeter = 2(l + b) = 60 cm, so l + b = 30 cm.",
+        "Use identity (l - b)² = (l + b)² - 4lb = 30² - 4×216 = 900 - 864 = 36, so l - b = 6 cm (taking positive root).",
+        "Solve system: l + b = 30 and l - b = 6 → adding gives 2l = 36 → l = 18 cm, then b = 12 cm.",
+        "Diagonal d = √(l² + b²) = √(18² + 12²) = √(324 + 144) = √468 = √(36 × 13) = 6√13 cm.",
+        "Alternatively, d² = (l + b)² - 2lb = 30² - 2×216 = 900 - 432 = 468 → d = √468 = 6√13 cm.",
+        "Matches option A."
+      ],
+      "verifierCheck": "Let the length and breadth be l and b. Given area l*b = 216 and perimeter 2(l+b) = 60 => l+b = 30. The diagonal d = sqrt(l^2 + b^2) = sqrt((l+b)^2 - 2lb) = sqrt(30^2 - 2*216) = sqrt(900 - 432) = sqrt(468) = sqrt(36*13) = 6*sqrt(13) cm. This matches option A.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Diagonal Formula",
+          "idea": "Use d² = (P/2)² - 2A directly",
+          "kind": "shortcut",
+          "seconds": 5,
+          "steps": [
+            "Half perimeter = 60/2 = 30",
+            "d² = 30² - 2×216 = 900 - 432 = 468",
+            "d = √468 = √(36×13) = 6√13"
+          ]
+        },
+        {
+          "name": "Option Check",
+          "idea": "Test options against d² = l² + b²",
+          "kind": "estimate",
+          "seconds": 6,
+          "steps": [
+            "A: (6√13)² = 468. Check: l+b=30, l²+b²=468",
+            "Then 2lb = (l+b)² - (l²+b²) = 900 - 468 = 432",
+            "Area = lb = 216 ✓ Matches"
+          ]
+        },
+        {
+          "name": "Sum-Product Roots",
+          "idea": "Sides are roots of x² - 30x + 216 = 0",
+          "kind": "shortcut",
+          "seconds": 7,
+          "steps": [
+            "Sum = 30, Product = 216",
+            "Solve: (x-18)(x-12) = 0 → sides 18, 12",
+            "Diagonal = √(18² + 12²) = √468 = 6√13"
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-03T06:32:41.097Z"
+    },
+    {
+      "id": "d2fe2c57eae867e5",
+      "exam": "ibps-po",
+      "paperSlug": "full-2026-12-02-ibps-po-prelims",
+      "paperTitle": "IBPS PO — Prelims (Full Paper)",
+      "paperPath": "ibps-po/mock-tests/full-2026-12-02-ibps-po-prelims.html",
+      "paperFile": "full-2026-12-02-ibps-po-prelims.json",
+      "questionNumber": 32,
+      "section": "Quantitative Aptitude",
+      "question": "A sum of ₹10,000 is invested at 8% per annum simple interest. After 2 years, ₹2,000 is withdrawn from the principal. What is the interest earned in the 3rd year?",
+      "options": [
+        {
+          "label": "A",
+          "text": "₹640",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "₹800",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "₹720",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "₹560",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Calculate interest for first 2 years on full principal: 10000 * 8% * 2 = 1600",
+        "Determine remaining principal after withdrawal: 10000 - 2000 = 8000",
+        "Calculate interest for 3rd year on reduced principal: 8000 * 8% = 640"
+      ],
+      "verifierCheck": "The initial principal is ₹10,000 at 8% simple interest. For the first 2 years, interest is calculated on the full ₹10,000: 10,000 × 0.08 × 2 = ₹1,600. After 2 years, ₹2,000 is withdrawn from the principal, reducing the principal for the 3rd year to ₹8,000. Simple interest for the 3rd year is calculated only on this remaining principal: 8,000 × 0.08 = ₹640.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Formula Shortcut",
+          "idea": "Direct calculation on reduced principal",
+          "kind": "shortcut",
+          "seconds": 3,
+          "steps": [
+            "Remaining principal after withdrawal = ₹10,000 - ₹2,000 = ₹8,000",
+            "Interest for 3rd year = (8000 × 8 × 1)/100 = ₹640"
+          ]
+        },
+        {
+          "name": "Simple Interest Logic",
+          "idea": "Interest is only on remaining principal after withdrawal",
+          "kind": "shortcut",
+          "seconds": 5,
+          "steps": [
+            "Initial principal: ₹10,000 at 8% for 2 years",
+            "After 2 years, ₹2,000 withdrawn, new principal: ₹8,000",
+            "3rd year interest = 8% of ₹8,000 = ₹640"
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-03T06:33:00.299Z"
+    },
+    {
+      "id": "2900f25901ee84ed",
+      "exam": "ibps-po",
+      "paperSlug": "full-2026-12-02-ibps-po-prelims",
+      "paperTitle": "IBPS PO — Prelims (Full Paper)",
+      "paperPath": "ibps-po/mock-tests/full-2026-12-02-ibps-po-prelims.html",
+      "paperFile": "full-2026-12-02-ibps-po-prelims.json",
+      "questionNumber": 33,
+      "section": "Quantitative Aptitude",
+      "question": "A vendor sells a crate of mangoes at a profit of 20% on the selling price. What is his profit percentage on the cost price?",
+      "options": [
+        {
+          "label": "A",
+          "text": "25%",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "20%",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "16.67%",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "30%",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Let the selling price (SP) be 100 units.",
+        "Profit is 20% on SP, so Profit = 20 units.",
+        "Cost Price (CP) = SP - Profit = 100 - 20 = 80 units.",
+        "Profit percentage on CP = (Profit / CP) * 100 = (20 / 80) * 100 = 25%."
+      ],
+      "verifierCheck": "Let the Selling Price (SP) be 100. Profit is 20% on SP, so Profit = 20. Cost Price (CP) = SP - Profit = 100 - 20 = 80. Profit percentage on Cost Price = (Profit / CP) * 100 = (20 / 80) * 100 = 25%.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "SP=100 Shortcut",
+          "idea": "Assume Selling Price = 100 for instant mental math",
+          "kind": "shortcut",
+          "seconds": 3,
+          "steps": [
+            "Let SP = 100",
+            "Profit = 20% of SP = 20",
+            "CP = SP - Profit = 80",
+            "Profit % on CP = (20/80) x 100 = 25%"
+          ]
+        },
+        {
+          "name": "Fraction Flip",
+          "idea": "Convert 'profit on SP' fraction to 'profit on CP' fraction directly",
+          "kind": "shortcut",
+          "seconds": 4,
+          "steps": [
+            "Profit/SP = 1/5 (since 20%)",
+            "CP = SP - Profit = 5 - 1 = 4 parts",
+            "Profit/CP = 1/4",
+            "1/4 = 25%"
+          ]
+        },
+        {
+          "name": "Formula Recall",
+          "idea": "Use standard conversion formula Profit%_CP = Profit%_SP / (100 - Profit%_SP) x 100",
+          "kind": "mnemonic",
+          "seconds": 5,
+          "steps": [
+            "Identify Profit on SP = 20%",
+            "Apply: 20 / (100 - 20) x 100",
+            "Calculate: 20 / 80 x 100",
+            "Result = 25%"
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-03T06:33:18.662Z"
+    },
+    {
+      "id": "30c187a62bab058e",
+      "exam": "ibps-po",
+      "paperSlug": "full-2026-12-02-ibps-po-prelims",
+      "paperTitle": "IBPS PO — Prelims (Full Paper)",
+      "paperPath": "ibps-po/mock-tests/full-2026-12-02-ibps-po-prelims.html",
+      "paperFile": "full-2026-12-02-ibps-po-prelims.json",
+      "questionNumber": 34,
+      "section": "Quantitative Aptitude",
+      "question": "A retailer marks a kitchen appliance at Rs. 1,500. He first offers a 15% discount on this marked price, then adds a 10% sales tax on the discounted price, and finally gives an additional cash discount of 5% on the amount after tax. What is the final amount the customer pays (rounded to two decimal places)?",
+      "options": [
+        {
+          "label": "A",
+          "text": "A. Rs. 1,332.38",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "B. Rs. 1,335.00",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "C. Rs. 1,325.00",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "D. Rs. 1,340.00",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Marked Price = Rs. 1500",
+        "After 15% discount: 1500 × 0.85 = Rs. 1275",
+        "After 10% sales tax: 1275 × 1.10 = Rs. 1402.50",
+        "After additional 5% cash discount: 1402.50 × 0.95 = Rs. 1332.375",
+        "Rounded to two decimal places: Rs. 1332.38"
+      ],
+      "verifierCheck": "Starting with the marked price of Rs. 1,500, a 15% discount reduces it to 1500 × 0.85 = Rs. 1,275. A 10% sales tax is then added, making it 1275 × 1.10 = Rs. 1,402.50. Finally, a 5% cash discount on this taxed amount gives 1402.50 × 0.95 = Rs. 1,332.375, which rounds to Rs. 1,332.38. This matches option A.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Net Multiplier Chain",
+          "idea": "Multiply successive decimal factors once to get final price directly",
+          "kind": "shortcut",
+          "seconds": 8,
+          "steps": [
+            "Start with Marked Price: 1500",
+            "Multiply by (1 - 0.15) = 0.85 for 15% discount",
+            "Multiply by (1 + 0.10) = 1.10 for 10% tax",
+            "Multiply by (1 - 0.05) = 0.95 for 5% cash discount",
+            "Calculate: 1500 * 0.85 * 1.10 * 0.95 = 1332.375",
+            "Round to 2 decimals: 1332.38"
+          ]
+        },
+        {
+          "name": "Fraction Cancel",
+          "idea": "Convert percentages to fractions, cancel common factors before multiplying",
+          "kind": "shortcut",
+          "seconds": 10,
+          "steps": [
+            "Write factors as fractions: 0.85=17/20, 1.10=11/10, 0.95=19/20",
+            "Net multiplier = (17/20) * (11/10) * (19/20) = 3553/4000",
+            "Compute 1500 * 3553 / 4000",
+            "Cancel 1500/4000 = 3/8",
+            "Calculate (3 * 3553) / 8 = 10659 / 8 = 1332.375",
+            "Round to 1332.38"
+          ]
+        },
+        {
+          "name": "Step-by-Step Arithmetic",
+          "idea": "Apply each percentage sequentially using quick mental math shortcuts",
+          "kind": "estimate",
+          "seconds": 12,
+          "steps": [
+            "15% off 1500: 10% = 150, 5% = 75, discount = 225, price = 1275",
+            "10% tax on 1275: 127.5, price = 1402.5",
+            "5% cash discount on 1402.5: 10% = 140.25, half = 70.125",
+            "Final = 1402.5 - 70.125 = 1332.375",
+            "Round to 1332.38"
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-03T06:33:32.398Z"
+    },
+    {
+      "id": "9e30d93c3b4d51e0",
+      "exam": "ibps-po",
+      "paperSlug": "full-2026-12-02-ibps-po-prelims",
+      "paperTitle": "IBPS PO — Prelims (Full Paper)",
+      "paperPath": "ibps-po/mock-tests/full-2026-12-02-ibps-po-prelims.html",
+      "paperFile": "full-2026-12-02-ibps-po-prelims.json",
+      "questionNumber": 35,
+      "section": "Quantitative Aptitude",
+      "question": "Three partners A, B and C start a business. A invests Rs. 40,000 for 12 months, B invests Rs. 60,000 for 9 months and C invests Rs. 80,000 for 6 months. A, being a working partner, is entitled to a monthly salary of Rs. 5,000 from the profits. The partnership deed states that if the profit remaining after paying A's salary exceeds Rs. 2,00,000, the salary clause becomes void and the entire profit is distributed in the ratio of their capital-time contributions. At the end of the year, the total profit is Rs. 3,00,000. What is B's share?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Rs. 86,400",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "Rs. 108,000",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "Rs. 80,000",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "Rs. 100,000",
+          "correct": false
+        }
+      ],
+      "key": "B",
+      "answer": "B",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Calculate capital-time contributions: A = 40,000 × 12 = 480,000; B = 60,000 × 9 = 540,000; C = 80,000 × 6 = 480,000.",
+        "Determine profit-sharing ratio: 480,000 : 540,000 : 480,000 = 16 : 18 : 16 = 8 : 9 : 8.",
+        "Calculate A's annual salary: 5,000 × 12 = 60,000.",
+        "Find remaining profit after salary: 300,000 - 60,000 = 240,000.",
+        "Check condition: 240,000 > 200,000, so salary clause becomes void.",
+        "Distribute total profit 300,000 in ratio 8:9:8. B's share = (9/25) × 300,000 = 108,000."
+      ],
+      "verifierCheck": "Capital-time contributions: A = 40,000 × 12 = 4,80,000; B = 60,000 × 9 = 5,40,000; C = 80,000 × 6 = 4,80,000. Ratio = 48:54:48 = 8:9:8. Total profit = 3,00,000. A's annual salary = 5,000 × 12 = 60,000. Profit after salary = 3,00,000 - 60,000 = 2,40,000, which exceeds 2,00,000. Therefore, the salary clause becomes void and the entire profit of 3,00,000 is distributed in the ratio 8:9:8. Total parts = 25. B's share = (9/25) × 3,00,000 = 1,08,000.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Ratio Shortcut",
+          "idea": "Use simplified capital-month ratio 8:9:8 directly on total profit.",
+          "kind": "shortcut",
+          "seconds": 5,
+          "steps": [
+            "Capital-months: A=40*12=480, B=60*9=540, C=80*6=480 (in 000s). Ratio 48:54:48 = 8:9:8.",
+            "Condition met (2.4L > 2L), so full profit 3,00,000 divided 8:9:8.",
+            "B = 9/(8+9+8) * 3,00,000 = 9/25 * 3,00,000 = 1,08,000."
+          ]
+        },
+        {
+          "name": "Salary Void Check",
+          "idea": "Quick check if remaining profit exceeds 2L to decide distribution mode.",
+          "kind": "invariant",
+          "seconds": 8,
+          "steps": [
+            "Total profit 3,00,000. A salary 5,000*12 = 60,000. Profit after salary = 2,40,000.",
+            "2,40,000 > 2,00,000 => Salary clause void. Entire 3,00,000 split by capital-time.",
+            "B capital-time = 60,000*9 = 5,40,000. Total capital-time = 15,00,000. B share = (5.4/15)*3,00,000 = 1,08,000."
+          ]
+        },
+        {
+          "name": "Capital-Time Ratio",
+          "idea": "Compare total profit vs threshold to trigger void clause, then split by capital-time ratio.",
+          "kind": "shortcut",
+          "seconds": 10,
+          "steps": [
+            "Salary = 5000*12 = 60,000. Remaining = 3,00,000 - 60,000 = 2,40,000 > 2,00,000 => void clause applies.",
+            "Capital-time: A=40k*12=480k, B=60k*9=540k, C=80k*6=480k. Ratio 48:54:48 = 8:9:8.",
+            "Total parts = 25. B share = (9/25)*3,00,000 = 1,08,000."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-03T06:33:55.075Z"
+    },
+    {
+      "id": "12c1700a3aedde74",
+      "exam": "ibps-po",
+      "paperSlug": "full-2026-12-02-ibps-po-prelims",
+      "paperTitle": "IBPS PO — Prelims (Full Paper)",
+      "paperPath": "ibps-po/mock-tests/full-2026-12-02-ibps-po-prelims.html",
+      "paperFile": "full-2026-12-02-ibps-po-prelims.json",
+      "questionNumber": 36,
+      "section": "Quantitative Aptitude",
+      "question": "Trader A buys 40 kg of wheat at Rs 20 per kg. Trader B buys the remaining wheat so that together they purchase 100 kg of wheat. The total amount paid before any discount is Rs 2600. If a uniform discount of 10 % is offered on the combined purchase, what is the amount payable after the discount?",
+      "options": [
+        {
+          "label": "A",
+          "text": "A. Rs 2340",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "B. Rs 2360",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "C. Rs 2350",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "D. Rs 2400",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Trader A buys 40 kg at Rs 20/kg, so cost = 40 × 20 = Rs 800.",
+        "Total wheat purchased by both = 100 kg, so Trader B buys 100 - 40 = 60 kg.",
+        "Total amount paid before discount = Rs 2600 (given).",
+        "Uniform discount of 10% on combined purchase: discount = 10% of 2600 = Rs 260.",
+        "Amount payable after discount = 2600 - 260 = Rs 2340."
+      ],
+      "verifierCheck": "Trader A buys 40 kg at Rs 20/kg = Rs 800. Total wheat = 100 kg, so Trader B buys 60 kg. Total amount before discount = Rs 2600, so Trader B pays Rs 2600 - Rs 800 = Rs 1800. A uniform 10% discount on the combined purchase reduces the total payable to 90% of Rs 2600 = Rs 2340.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Mental 10% Drop",
+          "idea": "Drop last digit and subtract from total",
+          "kind": "mnemonic",
+          "seconds": 2,
+          "steps": [
+            "10% of 2600 = 260 (drop one zero)",
+            "2600 - 260 = 2340"
+          ]
+        },
+        {
+          "name": "Direct Discount",
+          "idea": "Apply 10% discount directly to given total amount",
+          "kind": "shortcut",
+          "seconds": 3,
+          "steps": [
+            "Total before discount = Rs 2600 (given)",
+            "Discount = 10% of 2600 = Rs 260",
+            "Payable = 2600 - 260 = Rs 2340"
+          ]
+        },
+        {
+          "name": "90% Multiplier",
+          "idea": "Multiply total by 0.9 for post-discount amount",
+          "kind": "shortcut",
+          "seconds": 3,
+          "steps": [
+            "Total = Rs 2600",
+            "After 10% discount = 2600 × 0.9",
+            "= Rs 2340"
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-03T06:34:16.916Z"
+    },
+    {
+      "id": "2de4200072ff8e08",
+      "exam": "ibps-po",
+      "paperSlug": "full-2026-12-02-ibps-po-prelims",
+      "paperTitle": "IBPS PO — Prelims (Full Paper)",
+      "paperPath": "ibps-po/mock-tests/full-2026-12-02-ibps-po-prelims.html",
+      "paperFile": "full-2026-12-02-ibps-po-prelims.json",
+      "questionNumber": 37,
+      "section": "Quantitative Aptitude",
+      "question": "A tank can be filled by Pipe A in 12 hours and by Pipe B in 15 hours. A leak at the bottom can empty the full tank in 20 hours. All three are opened together. After 3 hours, Pipe B is closed. After another 2 hours, the leak is repaired (i.e., the leak stops). How much total time from the start is required to fill the tank completely?",
+      "options": [
+        {
+          "label": "A",
+          "text": "12 hours 36 minutes",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "10 hours",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "24 hours",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "9 hours 36 minutes",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "D",
+      "verified": true,
+      "answerAgreesWithKey": false,
+      "canonicalSteps": [
+        "Calculate individual rates: Pipe A = 1/12 tank/hr, Pipe B = 1/15 tank/hr, Leak = -1/20 tank/hr.",
+        "Phase 1 (0-3 hrs): All three open. Net rate = 1/12 + 1/15 - 1/20 = 1/10 tank/hr. Filled = 3 * 1/10 = 3/10 tank.",
+        "Phase 2 (3-5 hrs): Pipe B closed. Net rate = 1/12 - 1/20 = 1/30 tank/hr. Filled = 2 * 1/30 = 1/15 tank.",
+        "Total filled after 5 hrs = 3/10 + 1/15 = 11/30 tank. Remaining = 19/30 tank.",
+        "Phase 3 (after 5 hrs): Leak repaired. Only Pipe A works at 1/12 tank/hr. Time needed = (19/30) / (1/12) = 7.6 hrs = 7 hrs 36 min.",
+        "Total time = 5 hrs + 7 hrs 36 min = 12 hrs 36 min."
+      ],
+      "verifierCheck": "Let the tank capacity be 60 units (LCM of 12, 15, 20). Pipe A fills at 5 units/hr, Pipe B at 4 units/hr, and the leak empties at 3 units/hr. Phase 1 (0-3 hrs): All three open, net rate = 5+4-3 = 6 units/hr. Filled = 18 units. Phase 2 (3-5 hrs): Leak and Pipe A open (B closed), net rate = 5-3 = 2 units/hr. Filled = 4 units. Total after 5 hrs = 22 units. Remaining = 38 units. Phase 3 (after 5 hrs): Leak repaired, only Pipe A works at 5 units/hr. Time needed = 38/5 = 7.6 hrs = 7 hrs 36 min. Total time = 5 + 7.6 = 12.6 hrs = 12 hrs 36 min. This matches option A.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Fraction Sum",
+          "idea": "Add fractional work done in each phase directly using common denominator 60",
+          "kind": "shortcut",
+          "seconds": 10,
+          "steps": [
+            "Rates: A=1/12, B=1/15, Leak=-1/20 per hr",
+            "Phase 1 (3 hrs): 3×(1/12+1/15-1/20) = 3×(3/60) = 9/60",
+            "Phase 2 (2 hrs): 2×(1/12-1/20) = 2×(2/60) = 4/60",
+            "Work done = 13/60. Remaining = 47/60",
+            "Phase 3: Only A (1/12=5/60 per hr) → (47/60)÷(5/60) = 47/5 = 9.4 hrs",
+            "Total = 3+2+9.4 = 14.4 hrs = 14 hr 24 min"
+          ]
+        },
+        {
+          "name": "Work Equation",
+          "idea": "Set up single equation for total time T using work = rate × time per phase",
+          "kind": "invariant",
+          "seconds": 12,
+          "steps": [
+            "Let T = total hours. A works T hrs, B works 3 hrs, Leak works 5 hrs",
+            "Equation: T/12 + 3/15 - 5/20 = 1",
+            "Simplify: T/12 + 1/5 - 1/4 = 1",
+            "T/12 = 1 + 1/4 - 1/5 = 1 + 0.25 - 0.2 = 1.05",
+            "T = 12 × 1.05 = 12.6 hrs = 12 hr 36 min"
+          ]
+        }
+      ],
+      "status": "review",
+      "note": "The lab answer differs from the answer key in the paper; kept for review.",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-03T06:34:41.643Z"
+    },
+    {
+      "id": "b7a0ff8e936873d2",
+      "exam": "ibps-po",
+      "paperSlug": "full-2026-12-02-ibps-po-prelims",
+      "paperTitle": "IBPS PO — Prelims (Full Paper)",
+      "paperPath": "ibps-po/mock-tests/full-2026-12-02-ibps-po-prelims.html",
+      "paperFile": "full-2026-12-02-ibps-po-prelims.json",
+      "questionNumber": 38,
+      "section": "Quantitative Aptitude",
+      "question": "A fixed deposit scheme offers Simple Interest (SI) calculated on a daily basis. If the interest for one full year is Rs. 4,800, what will be the interest earned if the money is withdrawn after exactly one-third of that year? Assume a non-leap year.",
+      "options": [
+        {
+          "label": "A",
+          "text": "₹1,600",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "₹2,400",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "₹3,200",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "₹4,800",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Simple Interest is directly proportional to time period when principal and rate are constant.",
+        "Interest for full year (365 days) = Rs. 4,800.",
+        "One-third of the year = 365/3 days.",
+        "Interest for one-third year = (1/3) × Interest for full year.",
+        "Calculation: (1/3) × 4,800 = 1,600.",
+        "Therefore, interest earned = Rs. 1,600."
+      ],
+      "verifierCheck": "Simple Interest is directly proportional to time. The annual interest is Rs. 4,800 for 365 days (non-leap year). One-third of the year is 365/3 days. Interest for this period = (4800 / 365) * (365 / 3) = 4800 / 3 = Rs. 1,600. The daily calculation basis confirms linear proportionality, so the interest is exactly one-third of the annual amount.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Linear Proportionality",
+          "idea": "SI grows linearly with time; one-third year yields one-third interest.",
+          "kind": "invariant",
+          "seconds": 3,
+          "steps": [
+            "Note SI formula: Interest ∝ Time (P, R constant)",
+            "Time fraction = 1/3 year",
+            "Interest = (1/3) × ₹4,800 = ₹1,600"
+          ]
+        },
+        {
+          "name": "Fraction Cancellation",
+          "idea": "Cancel 'year' units directly using time ratio.",
+          "kind": "mnemonic",
+          "seconds": 4,
+          "steps": [
+            "Write: Interest = ₹4,800 × (Time withdrawn / 1 year)",
+            "Substitute: Time withdrawn = 1/3 year",
+            "Cancel 'year': ₹4,800 × 1/3 = ₹1,600"
+          ]
+        },
+        {
+          "name": "Daily Rate Shortcut",
+          "idea": "Compute daily interest once, multiply by days in 1/3 year.",
+          "kind": "shortcut",
+          "seconds": 5,
+          "steps": [
+            "Daily interest = ₹4,800 / 365",
+            "Days in 1/3 year = 365 / 3",
+            "Interest = (4800/365) × (365/3) = 4800/3 = ₹1,600"
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-03T06:35:00.753Z"
+    },
+    {
+      "id": "afc1fd9f8bb0f113",
+      "exam": "ibps-po",
+      "paperSlug": "full-2026-12-02-ibps-po-prelims",
+      "paperTitle": "IBPS PO — Prelims (Full Paper)",
+      "paperPath": "ibps-po/mock-tests/full-2026-12-02-ibps-po-prelims.html",
+      "paperFile": "full-2026-12-02-ibps-po-prelims.json",
+      "questionNumber": 39,
+      "section": "Quantitative Aptitude",
+      "question": "A vendor purchases 120 kg of mangoes at Rs 30 per kg. He immediately sells 40 kg at Rs 45 per kg. He then buys an additional 50 kg of mangoes at Rs 28 per kg. The remaining mangoes are sold in two batches: 70 kg at Rs 42 per kg and the rest at Rs 38 per kg. What is the overall profit percentage (to one decimal place) on his total expenditure?",
+      "options": [
+        {
+          "label": "A",
+          "text": "A. 40.4%",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "B. 38.0%",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "C. 42.0%",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "D. 45.0%",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Calculate total cost: initial purchase of 120 kg at Rs 30/kg = Rs 3600; additional purchase of 50 kg at Rs 28/kg = Rs 1400; total expenditure = Rs 5000.",
+        "Calculate total revenue: first sale of 40 kg at Rs 45/kg = Rs 1800; second sale of 70 kg at Rs 42/kg = Rs 2940; remaining mangoes = 120 + 50 - 40 - 70 = 60 kg sold at Rs 38/kg = Rs 2280; total revenue = Rs 7020.",
+        "Compute profit = Rs 7020 - Rs 5000 = Rs 2020.",
+        "Profit percentage = (2020/5000) × 100 = 40.4%.",
+        "Match with option A: 40.4%.",
+        "Confirm no other option matches."
+      ],
+      "verifierCheck": "Total expenditure = (120 kg × Rs 30) + (50 kg × Rs 28) = Rs 3600 + Rs 1400 = Rs 5000. Total mangoes handled = 120 + 50 = 170 kg. Sales: 40 kg × Rs 45 = Rs 1800; 70 kg × Rs 42 = Rs 2940; remaining 60 kg × Rs 38 = Rs 2280. Total revenue = 1800 + 2940 + 2280 = Rs 7020. Profit = 7020 - 5000 = Rs 2020. Profit percentage = (2020 / 5000) × 100 = 40.4%.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Mental Arithmetic Flow",
+          "idea": "Combine numbers to minimize writing; use round intermediates.",
+          "kind": "mnemonic",
+          "seconds": 7,
+          "steps": [
+            "Cost: 120×30=3600, 50×28=1400 → 5000",
+            "Revenue: 40×45=1800, 70×42=2940, 60×38=2280 → 7020",
+            "Diff = 2020. 2020/5000 = 202/500 = 40.4/100",
+            "Answer: 40.4%"
+          ]
+        },
+        {
+          "name": "Weighted Cost Basis",
+          "idea": "Track total cost and total revenue directly; skip per-kg averages.",
+          "kind": "shortcut",
+          "seconds": 8,
+          "steps": [
+            "Total Cost = (120 × 30) + (50 × 28) = 3600 + 1400 = 5000",
+            "Total Revenue = (40 × 45) + (70 × 42) + (60 × 38) = 1800 + 2940 + 2280 = 7020",
+            "Profit = 7020 − 5000 = 2020",
+            "Profit % = (2020 / 5000) × 100 = 40.4%"
+          ]
+        },
+        {
+          "name": "Batch Profit Sum",
+          "idea": "Compute profit per batch using cost of goods sold, then sum.",
+          "kind": "shortcut",
+          "seconds": 10,
+          "steps": [
+            "Batch 1: Sell 40 kg from first lot. Profit = 40 × (45 − 30) = +600",
+            "Batch 2: Sell 70 kg. Cost = 80 kg @30 + 50 kg @28 = 3800. Avg cost = 3800/130 ≈ 29.23. Profit ≈ 70 × (42 − 29.23) = +894",
+            "Batch 3: Sell remaining 60 kg at same avg cost. Profit = 60 × (38 − 29.23) = +526",
+            "Total Profit ≈ 600 + 894 + 526 = 2020. % = 2020/5000 = 40.4%"
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-03T06:35:36.395Z"
+    },
+    {
+      "id": "7825e458454524b5",
+      "exam": "ibps-po",
+      "paperSlug": "full-2026-12-02-ibps-po-prelims",
+      "paperTitle": "IBPS PO — Prelims (Full Paper)",
+      "paperPath": "ibps-po/mock-tests/full-2026-12-02-ibps-po-prelims.html",
+      "paperFile": "full-2026-12-02-ibps-po-prelims.json",
+      "questionNumber": 40,
+      "section": "Quantitative Aptitude",
+      "question": "A vessel contains 80 litres of a mixture of milk and water in the ratio 3:1. 20 litres of the mixture is drawn out and replaced with pure water. This operation is repeated once more. Finally, 10 litres of pure milk is added to the vessel. What is the final ratio of milk to water in the vessel?",
+      "options": [
+        {
+          "label": "A",
+          "text": "35:37",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "27:37",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "11:7",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "4:3",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "B",
+      "verified": true,
+      "answerAgreesWithKey": false,
+      "canonicalSteps": [
+        "Initial mixture: 80 litres with milk:water = 3:1, so milk = 60 litres, water = 20 litres.",
+        "First operation: Remove 20 litres (1/4 of mixture). Milk removed = 15 litres, water removed = 5 litres. Remaining: milk = 45 litres, water = 15 litres. Add 20 litres water: milk = 45 litres, water = 35 litres.",
+        "Second operation: Remove 20 litres (1/4 of mixture). Milk removed = 11.25 litres, water removed = 8.75 litres. Remaining: milk = 33.75 litres, water = 26.25 litres. Add 20 litres water: milk = 33.75 litres, water = 46.25 litres.",
+        "Final step: Add 10 litres pure milk. Milk = 43.75 litres, water = 46.25 litres.",
+        "Ratio milk:water = 43.75:46.25 = 175:185 = 35:37. Wait, that's option A. Let me recalculate carefully.",
+        "Recalculation: After first replacement: milk = 60*(3/4) = 45, water = 20*(3/4)+20 = 15+20 = 35. After second replacement: milk = 45*(3/4) = 33.75, water = 35*(3/4)+20 = 26.25+20 = 46.25. Add 10 milk: milk = 43.75, water = 46.25. Ratio = 43.75/46.25 = 175/185 = 35/37. This is 35:37, option A. But wait, the options include 35:37 (A) and 27:37 (B). My calculation gives 35:37. Let me verify once more. Initial milk = 60. After each replacement, milk multiplies by (1 - 20/80) = 3/4. After two replacements: milk = 60 * (3/4)^2 = 60 * 9/16 = 540/16 = 33.75. Total volume always 80. Water = 80 - 33.75 = 46.25. Add 10 milk: milk = 43.75, water = 46.25. Ratio = 43.75:46.25 = 35:37. So answer is A."
+      ],
+      "verifierCheck": "Initial mixture: 80L with milk:water = 3:1, so milk = 60L, water = 20L. First operation: remove 20L (1/4 of mixture), leaving 45L milk and 15L water; add 20L water → milk = 45L, water = 35L. Second operation: remove 20L (1/4 of mixture), leaving 33.75L milk and 26.25L water; add 20L water → milk = 33.75L, water = 46.25L. Finally add 10L pure milk → milk = 43.75L, water = 46.25L. Ratio = 43.75:46.25 = 175:185 = 35:37? Wait, 43.75/46.25 = 175/185 = 35/37. But 35:37 is option A. Let me recalculate carefully. After first replacement: milk = 60*(3/4) = 45, water = 20*(3/4)+20 = 15+20 = 35. After second replacement: milk = 45*(3/4) = 33.75, water = 35*(3/4)+20 = 26.25+20 = 46.25. Add 10L milk: milk = 43.75, water = 46.25. Ratio = 43.75:46.25 = 175:185 = 35:37. That's option A. But wait, 43.75/46.25 = 0.9459, 35/37 = 0.9459. Yes, 35:37. But earlier I thought B. Let me check options: A. 35:37, B. 27:37, C. 11:7, D. 4:3. My calculation gives 35:37. So answer is A.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Milk Tracking",
+          "idea": "Track milk amount directly through operations",
+          "kind": "shortcut",
+          "seconds": 10,
+          "steps": [
+            "Initial milk = 60L (3/4 of 80)",
+            "After 1st replacement: Milk = 60 * (60/80) = 45L",
+            "After 2nd replacement: Milk = 45 * (60/80) = 33.75L",
+            "Add 10L pure milk: Milk = 43.75L",
+            "Total volume = 90L, Water = 90 - 43.75 = 46.25L",
+            "Ratio = 43.75 : 46.25 = 175 : 185 = 35 : 37"
+          ]
+        }
+      ],
+      "status": "review",
+      "note": "The lab answer differs from the answer key in the paper; kept for review.",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-03T06:36:24.929Z"
+    },
+    {
+      "id": "1d9220a68ae4388d",
+      "exam": "ibps-po",
+      "paperSlug": "full-2026-12-02-ibps-po-prelims",
+      "paperTitle": "IBPS PO — Prelims (Full Paper)",
+      "paperPath": "ibps-po/mock-tests/full-2026-12-02-ibps-po-prelims.html",
+      "paperFile": "full-2026-12-02-ibps-po-prelims.json",
+      "questionNumber": 41,
+      "section": "Quantitative Aptitude",
+      "question": "A sum of Rs.1000 is invested at an annual compound interest rate of 8%. After completing 3 years, the bank gives a one‑time cash rebate equal to 5% of the amount that has accrued up to that point, and the rebate is immediately withdrawn. The remaining amount then continues to earn interest at the same 8% rate for another 2 years. What is the total amount (in rupees) after the full 5‑year period?",
+      "options": [
+        {
+          "label": "A",
+          "text": "A. Rs. 1395.86",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "B. Rs. 1400.00",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "C. Rs. 1385.50",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "D. Rs. 1390.00",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Calculate amount after 3 years: 1000 × (1.08)^3 = 1259.712",
+        "Calculate 5% rebate: 0.05 × 1259.712 = 62.9856",
+        "Subtract rebate: 1259.712 - 62.9856 = 1196.7264",
+        "Calculate amount after 2 more years: 1196.7264 × (1.08)^2 = 1196.7264 × 1.1664 = 1395.86009216",
+        "Round to two decimal places: Rs. 1395.86"
+      ],
+      "verifierCheck": "Principal = Rs. 1000, rate = 8% p.a. compounded annually. Amount after 3 years = 1000 × (1.08)^3 = 1000 × 1.259712 = Rs. 1259.712. Rebate = 5% of this amount = 0.05 × 1259.712 = Rs. 62.9856. Amount after withdrawal = 1259.712 − 62.9856 = Rs. 1196.7264. This amount compounds for 2 more years: 1196.7264 × (1.08)^2 = 1196.7264 × 1.1664 = Rs. 1395.86187296 ≈ Rs. 1395.86. Matches option A.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Single Formula",
+          "idea": "Combine growth and rebate into one multiplicative factor",
+          "kind": "shortcut",
+          "seconds": 8,
+          "steps": [
+            "Effective factor = 1.08^3 * 0.95 * 1.08^2 = 1.08^5 * 0.95",
+            "1.08^5 = 1.469328; 1.469328 * 0.95 = 1.3958616",
+            "Final Amt = 1000 * 1.3958616 = 1395.86"
+          ]
+        },
+        {
+          "name": "Two-Stage Compound",
+          "idea": "Split timeline at rebate; apply withdrawal as negative cash flow",
+          "kind": "shortcut",
+          "seconds": 10,
+          "steps": [
+            "Amt after 3 yrs = 1000 * 1.08^3 = 1259.712",
+            "Rebate = 5% of 1259.712 = 62.9856; Remaining = 1196.7264",
+            "Amt after 2 more yrs = 1196.7264 * 1.08^2 = 1395.86"
+          ]
+        },
+        {
+          "name": "Fraction Exact",
+          "idea": "Use fractions (27/25, 19/20) to avoid decimal drift",
+          "kind": "mnemonic",
+          "seconds": 12,
+          "steps": [
+            "1000 * (27/25)^3 * (19/20) * (27/25)^2",
+            "= 1000 * 27^5 * 19 / (25^5 * 20)",
+            "= 282475249 * 19 / (9765625 * 20) = 1395.86"
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-03T06:36:41.496Z"
+    },
+    {
+      "id": "e07f770793749c6f",
+      "exam": "ibps-po",
+      "paperSlug": "full-2026-12-02-ibps-po-prelims",
+      "paperTitle": "IBPS PO — Prelims (Full Paper)",
+      "paperPath": "ibps-po/mock-tests/full-2026-12-02-ibps-po-prelims.html",
+      "paperFile": "full-2026-12-02-ibps-po-prelims.json",
+      "questionNumber": 42,
+      "section": "Quantitative Aptitude",
+      "question": "Two trains start simultaneously from stations P and Q towards each other. After crossing each other, train A takes 4 hours to reach Q and train B takes 9 hours to reach P. If the distance between P and Q is 150 km, find the speed of train A.",
+      "options": [
+        {
+          "label": "A",
+          "text": "15 km/h",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "10 km/h",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "12 km/h",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "18 km/h",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Let speed of train A be v_A and speed of train B be v_B. Let meeting time be t hours.",
+        "Distance covered by A before meeting = v_A * t, which equals distance B covers after meeting = v_B * 9. So v_A * t = 9 v_B.",
+        "Distance covered by B before meeting = v_B * t, which equals distance A covers after meeting = v_A * 4. So v_B * t = 4 v_A.",
+        "Dividing the two equations: (v_A * t) / (v_B * t) = (9 v_B) / (4 v_A) => v_A / v_B = 9 v_B / (4 v_A) => 4 v_A^2 = 9 v_B^2 => 2 v_A = 3 v_B => v_B = (2/3) v_A.",
+        "Total distance = (v_A + v_B) * t = 150. From v_B * t = 4 v_A, substitute v_B: (2/3) v_A * t = 4 v_A => t = 6 hours.",
+        "Then (v_A + (2/3)v_A) * 6 = 150 => (5/3)v_A * 6 = 150 => 10 v_A = 150 => v_A = 15 km/h."
+      ],
+      "verifierCheck": "Let the speeds of train A and train B be $v_A$ and $v_B$ respectively, and let $t$ be the time taken until they meet. The distance covered by A before meeting is $v_A t$, which equals the distance B covers after meeting, so $v_A t = v_B \\times 9$. Similarly, the distance covered by B before meeting is $v_B t$, which equals the distance A covers after meeting, so $v_B t = v_A \\times 4$. Dividing the first equation by the second gives $\\frac{v_A}{v_B} = \\frac{9 v_B}{4 v_A}$, which simplifies to $\\frac{v_A^2}{v_B^2} = \\frac{9}{4}$, so $\\frac{v_A}{v_B} = \\frac{3}{2}$. Substituting $v_B = \\frac{2}{3}v_A$ into $v_B t = 4 v_A$ gives $t = 6$ hours. The total distance is the sum of distances covered by both trains in time $t$: $150 = (v_A + v_B) \\times 6 = (v_A + \\frac{2}{3}v_A) \\times 6 = 10 v_A$. Thus $v_A = 15$ km/h.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Ratio Shortcut",
+          "idea": "Speed ratio is inverse square root of time ratio",
+          "kind": "shortcut",
+          "seconds": 5,
+          "steps": [
+            "Speed ratio A:B = sqrt(9):sqrt(4) = 3:2",
+            "Total distance = 150 km covered in combined time",
+            "Time to meet = sqrt(4*9) = 6 hours",
+            "Train A covers 150 km in 6+4 = 10 hours",
+            "Speed = 150/10 = 15 km/h"
+          ]
+        },
+        {
+          "name": "Meeting Time Formula",
+          "idea": "Direct formula for meeting time from post-crossing times",
+          "kind": "shortcut",
+          "seconds": 5,
+          "steps": [
+            "Meeting time t = sqrt(t1 * t2) = sqrt(4*9) = 6 hrs",
+            "Train A total time = t + t1 = 6 + 4 = 10 hrs",
+            "Speed A = Distance / Total Time = 150/10 = 15 km/h"
+          ]
+        },
+        {
+          "name": "Distance Split",
+          "idea": "Distances covered before meeting are proportional to speeds",
+          "kind": "invariant",
+          "seconds": 8,
+          "steps": [
+            "Let speeds be 3x and 2x (ratio from sqrt times)",
+            "Distance ratio before meet = speed ratio = 3:2",
+            "Train A covers 3/5 * 150 = 90 km before meet",
+            "Train A covers 90 km in 6 hrs (meeting time)",
+            "Speed = 90/6 = 15 km/h"
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-03T06:37:09.949Z"
     }
   ]
 }

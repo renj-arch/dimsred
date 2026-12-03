@@ -45,6 +45,7 @@ function lessonHref(file) {
 }
 
 const coverage = readJson(COVERAGE, { topics: [], summary: {} });
+const syllabusMap = readJson(path.join(ROOT, 'data', 'syllabus-map.json'), { papers: {} });
 const versions = readJson(VERSIONS, { lessons: {} });
 const topics = Array.isArray(coverage.topics) ? coverage.topics : [];
 
@@ -109,7 +110,7 @@ for (const [id, rec] of papers) {
 
   sections.push(
     '<section style="margin:28px 0">' +
-    '<h2 style="font-size:1.05em;color:#c4b5fd;margin:0 0 8px">' + esc(PAPER_NAMES[id] || id) + '</h2>' +
+    '<h2 style="font-size:1.05em;color:#c4b5fd;margin:0 0 8px">' + esc((syllabusMap.papers[id] && syllabusMap.papers[id].name) || PAPER_NAMES[id] || id) + '</h2>' +
     '<table style="width:100%;border-collapse:collapse;font-size:.86em">' +
     '<thead><tr><th style="text-align:left;padding:6px 10px;border-bottom:1px solid #374151;color:#9ca3af;font-weight:600">Syllabus clause</th>' +
     '<th style="text-align:left;padding:6px 10px;border-bottom:1px solid #374151;color:#9ca3af;font-weight:600">Status</th>' +
@@ -150,7 +151,7 @@ const html = '<!doctype html><html lang="en"><head><meta charset="utf-8">' +
   sections.join('') +
   '<section style="margin:34px 0 0;padding:16px;border:1px dashed #374151;border-radius:12px;color:#9ca3af;font-size:.84em">' +
   '<strong style="color:#e5e7eb">Scope of this page.</strong> It maps the General Studies papers (Prelims I and II, Mains GS I-IV), Essay, the compulsory language papers, the interview and answer writing. ' +
-  'Optional subjects are not in the map yet, so they are not counted here; their pages exist but are summaries, not unit-by-unit coverage. ' +
+  'Optional subjects are mapped too: the science, engineering, management, commerce, medical and social-science optionals clause by clause, and the literature optionals at paper-unit level (their Paper II prescribes individual authors, which are covered inside the lesson rather than as separate keyword clauses). ' +
   'Coverage is keyword-verified presence, not a guarantee of accuracy — that is the fact audit\u2019s job, and it is imperfect too.</p>' +
   '</section>' +
   '</main></body></html>\n';

@@ -126,6 +126,14 @@ jobs:
       # "data/timeline.json not found" because its shard merger referenced an
       # undefined accumulator; these suites execute the real loaders, so the
       # deploy stops here instead of publishing a blank page.
+      - name: Prune stale news before the snapshot contract
+        run: |
+          # The contract test refuses an item older than 30 days, and the news
+          # lane can leave one behind when a desk goes quiet (state:lakshadweep
+          # held a 31-day-old item and blocked the whole deploy). Prune here as
+          # well; it is idempotent and only drops stale items.
+          node scripts/prune-news.js
+
       - name: Page data and UI regression suites
         run: |
           set -euo pipefail
@@ -229,9 +237,11 @@ jobs:
           node scripts/lib/crash-course.test.js
       - name: Build the coverage page
         run: |
-          # The page reads the audit output and the version stamps; regenerate it
-          # so the deployed copy cannot be older than the content behind it.
-          node scripts/audit-syllabus-coverage.js || true
+          # Render from the committed audit report, not a re-run here: the slim
+          # checkout fetches trees without blobs, so an audit in this workspace
+          # can miss a page or an addon shard and report a covered clause as
+          # thin. The report is produced where the full tree exists (the
+          # syllabus-fill lane).
           node scripts/build-coverage-page.js
 
       - name: Rebuild slim live tree (orphan root)

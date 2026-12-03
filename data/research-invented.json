@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-01T01:51:05.382Z",
+ "updatedAt": "2026-12-03T06:40:43.159Z",
  "note": "Original alternative methods for invented questions. Each is checked against the key by an independent call.",
  "methods": {
   "choose the most appropriate sentence that improves the one given below original the stock market crash was a real eye waterer for the traders a the stock market": {
@@ -1497,6 +1497,176 @@
    "answer": "North-West",
    "verified": true,
    "generatedAt": "2026-12-01T01:35:12.343Z",
+   "model": "hosted"
+  },
+  "in a specific cipher code words are mapped to their directional shadow codes the rule is derived from the first letter of the word if the first letter is in the": {
+   "name": "Modulo-3 Direction Cycle",
+   "seconds": 10,
+   "shortcut": "G=7th letter -> 7%3=1 -> SE; 2 vowels -> Swift",
+   "steps": [
+    "Map first letter to alphabet position (A=1..Z=26); compute position mod 3: 1->NE, 2->SW, 0->SE.",
+    "G is 7th letter; 7 mod 3 = 1 -> South-East (SE).",
+    "Count vowels in GARDEN (A,E): exactly 2 (not 3 or 4) -> suffix 'Swift'."
+   ],
+   "answer": "SE-Swift",
+   "verified": true,
+   "generatedAt": "2026-12-03T06:37:37.395Z",
+   "model": "hosted"
+  },
+  "a train covers a distance of 480 km at a uniform speed if the train had traveled 12 km hr faster it would have taken 4 hours less for the same journey however i": {
+   "name": "Effective Speed Ratio",
+   "seconds": 10,
+   "shortcut": "25% speed drop => 4/3 time ratio => 480/(480/8*3/4)=8h",
+   "steps": [
+    "Let original speed = S, scheduled time = T. Distance = 480 = S*T.",
+    "Stops: 1 min per 30 km => total stop time = 480/30 = 16 min = 4/15 hr. Actual time = T + 4/15.",
+    "Effective speed = 480/(T+4/15) = 0.75S = 0.75*(480/T). Solve: 1/(T+4/15) = 0.75/T => T = 8 hrs."
+   ],
+   "answer": "8.0",
+   "verified": true,
+   "generatedAt": "2026-12-03T06:38:47.465Z",
+   "model": "hosted"
+  },
+  "in the village of panchavati a peculiar inheritance rule dictates that property passes not to the son but to the maternal aunt of the heir consider the family a": {
+   "name": "Inheritance Rule Reverse Mapping",
+   "seconds": 10,
+   "shortcut": "Inheritance rule: heir→maternal aunt. M inherits from H ⇒ M = H's maternal aunt.",
+   "steps": [
+    "Identify the core inheritance rule: property passes from the heir to the heir's maternal aunt.",
+    "Apply rule to given scenario: M inherits from H, therefore M must be H's maternal aunt.",
+    "Verify no other data contradicts this direct logical deduction; all other family details are distractors."
+   ],
+   "answer": "M is H's maternal aunt.",
+   "verified": true,
+   "generatedAt": "2026-12-03T06:38:53.498Z",
+   "model": "hosted"
+  },
+  "a transparent sheet has a 3x3 grid of cells the pattern inside is cell 1 1 has a circle cell 2 2 has a square cell 3 3 has a triangle if you fold this flat shee": {
+   "name": "Coordinate Reflection Mapping",
+   "seconds": 10,
+   "shortcut": "Fold line y=x fixes (2,2); Square stays center.",
+   "steps": [
+    "Assign coordinates: Circle(1,1), Square(2,2), Triangle(3,3) on 3x3 grid.",
+    "Fold along diagonal y=x maps (r,c) to (c,r); diagonal cells (1,1),(2,2),(3,3) are invariant.",
+    "Front face center corresponds to grid center (2,2) which holds the Square."
+   ],
+   "answer": "Square",
+   "verified": true,
+   "generatedAt": "2026-12-03T06:39:40.538Z",
+   "model": "hosted"
+  },
+  "in a digital display system numbers are read from bottom to top for any digit n in this inverted sequence the system applies a transformation if n is even add 1": {
+   "name": "Modulo 5 Cycle Analysis",
+   "seconds": 10,
+   "shortcut": "8→20→02→14→25→52→43→34→46→64→55→55 cycle; 3rd=14",
+   "steps": [
+    "Compute f(n) mod 5: even n→n+12≡n+2; odd n→n-9≡n+1 (mod 5).",
+    "Track residues from start 8≡3: 3→0→2→0→0→0... Shadow triggers at residues 0.",
+    "Simulate only 3 steps: 8→20(rev 02)→14→25(rev 52); 3rd displayed=14."
+   ],
+   "answer": "C",
+   "verified": true,
+   "generatedAt": "2026-12-03T06:39:50.807Z",
+   "model": "hosted"
+  },
+  "in a bid to meet the quarterly targets the construction firm decided to use sub standard materials and skip safety inspections the board was furious stating tha": {
+   "name": "Idiom Semantic Mapping",
+   "seconds": 8,
+   "shortcut": "'Cut corners' = save money/time by skipping steps; only I matches quality/safety compromise.",
+   "steps": [
+    "Identify the core meaning of the idiom 'cut corners': doing something in the easiest, cheapest, or fastest way by omitting necessary steps or standards.",
+    "Map each option to this definition: I directly describes compromising quality/safety standards to meet targets (save time/cost).",
+    "Eliminate II (literal driving action), III (project termination cause), and IV (design feature) as they do not align with the idiom's figurative meaning of reducing effort/standard."
+   ],
+   "answer": "A",
+   "verified": true,
+   "generatedAt": "2026-12-03T06:39:54.917Z",
+   "model": "hosted"
+  },
+  "in a bid to reduce costs before the audit the factory manager decided to cut corners on the safety protocols which of the following statements best explains the": {
+   "name": "Idiom Decomposition",
+   "seconds": 10,
+   "shortcut": "'Cut corners' = skip steps to save cost/time; only C mentions skipping safety steps.",
+   "steps": [
+    "Break idiom: 'cut corners' literally means taking a shorter path by skipping the corner, metaphorically omitting necessary steps.",
+    "Apply context: Factory manager reduces costs on 'safety protocols' specifically.",
+    "Match option: Only option C describes skipping necessary safety inspections/procedures to save money."
+   ],
+   "answer": "The manager skipped necessary safety inspections and procedures to save money, risking accidents.",
+   "verified": true,
+   "generatedAt": "2026-12-03T06:40:01.300Z",
+   "model": "hosted"
+  },
+  "starting from a village office vikram travels 4 km north then turns right and walks 3 km to reach a petrol pump he immediately turns left now facing south west ": {
+   "name": "Vector Summation Method",
+   "seconds": 10,
+   "shortcut": "Sum displacement vectors: N4 + E3 + S5 = Net 1km South; Temple is North of Pump.",
+   "steps": [
+    "Assign standard axes: North=+y, East=+x. Start at origin (0,0).",
+    "Calculate Petrol Pump coords: Move 4 North (0,4), turn Right (face East), move 3 East -> Pump at (3,4).",
+    "Calculate Temple coords from Pump: Turn Left from East (face North), move 5 North -> Temple at (3,9). Temple is 5km North of Pump."
+   ],
+   "answer": "North",
+   "verified": true,
+   "generatedAt": "2026-12-03T06:40:14.062Z",
+   "model": "hosted"
+  },
+  "in a round table meeting of 8 officials they sit facing the center initially their positions are fixed such that moving clockwise from north gives p1 p2 p3 p4 p": {
+   "name": "Net Displacement Method",
+   "seconds": 10,
+   "shortcut": "Even persons move net +2 seats CW; P4 at pos 4 -> pos 6 (P5).",
+   "steps": [
+    "Rotation: Even persons move 1 step CW (Right), Odd persons move 1 step CCW (Left).",
+    "Inversion (180 deg flip) moves every person 4 steps CW (N=8, half circle).",
+    "Net displacement for P4 (Even): +1 (Rotation) + 4 (Inversion) = +5 steps CW from original seat 4.",
+    "Seat 4 + 5 = Seat 9 ≡ Seat 1 (mod 8). Seat 1 originally held P1.",
+    "P4 sits at Seat 1. Immediate Right (CW) neighbor is Seat 2 (originally P2, now empty). Immediate Left (CCW) neighbor is Seat 8 (originally P8). Wait, track occupants: P4 at Seat 1. Who is at Seat 2? P3 (Odd, Rot -1->Seat 2, Inv +4->Seat 6). Who is at Seat 8? P5 (Odd, Rot -1->Seat 4, Inv +4->Seat 8). P4 neighbors: Seat 8 (P5) and Seat 2 (P3). P5 is neighbor."
+   ],
+   "answer": "P5",
+   "verified": true,
+   "generatedAt": "2026-12-03T06:40:20.244Z",
+   "model": "hosted"
+  },
+  "in a fiscal report analyzing the impact of a new digital tax the minister noted that while revenue had increased by 15 in the first quarter the term yield was u": {
+   "name": "Profit Margin Logic",
+   "seconds": 10,
+   "shortcut": "Yield = Net Profit when revenue up but margins down (tax effect)",
+   "steps": [
+    "Revenue increased 15% but profit margins decreased with constant price per unit.",
+    "Higher revenue with lower margins implies costs/taxes rose faster than revenue.",
+    "Yield describes the negative outcome on farmer income, so it must mean net profit after all costs and taxes."
+   ],
+   "answer": "The net profit remaining after deducting all production and tax costs",
+   "verified": true,
+   "generatedAt": "2026-12-03T06:40:25.192Z",
+   "model": "hosted"
+  },
+  "in a frantic attempt to reduce costs for the upcoming diwali festival decorations the committee decided to cut corners however this decision resulted in the fab": {
+   "name": "Idiom Literalization Test",
+   "seconds": 10,
+   "shortcut": "'Cut corners' = shortcuts → failure negates savings → B",
+   "steps": [
+    "Identify the idiom 'cut corners' means taking shortcuts to save money/time, usually sacrificing quality.",
+    "Apply the literal consequence described: fabric tore and lights burned out within hours, indicating total failure.",
+    "Match the outcome: the shortcuts caused a disaster that wiped out the intended savings, which is exactly option B."
+   ],
+   "answer": "B) Their strategy of taking shortcuts led to a catastrophic failure that negated any savings.",
+   "verified": true,
+   "generatedAt": "2026-12-03T06:40:28.518Z",
+   "model": "hosted"
+  },
+  "read the sentence below and select the option that best captures the meaning of the phrase beat around the bush since the manager kept about the budget cuts the": {
+   "name": "Context Clue Substitution",
+   "seconds": 10,
+   "shortcut": "Substitute options; only B makes 'hiding surprise' logical.",
+   "steps": [
+    "Note the consequence clause: 'team assumed he was hiding a surprise announcement'.",
+    "Test each option in the blank: A (direct discussion) contradicts hiding; C (cutting expenses) is unrelated to speaking; D (waiting) doesn't involve speech.",
+    "Only B (avoiding main subject) explains why the team suspected concealment."
+   ],
+   "answer": "B] Avoiding the main subject by speaking on irrelevant matters.",
+   "verified": true,
+   "generatedAt": "2026-12-03T06:40:43.158Z",
    "model": "hosted"
   }
  }
