@@ -245,7 +245,7 @@
 <div class="ex-soln">
 <p>Option A (monthly): period rate = 9 ÷ 1200 = 0.0075; periods = 24. Amount<sub>A</sub> = 50,000 × (1.0075)<sup>24</sup>. Using (1.0075)<sup>24</sup> ≈ 1.19668, Amount<sub>A</sub> ≈ 50,000 × 1.19668 = ₹59,834.</p>
 <p>Option B (continuous): Amount<sub>B</sub> = 50,000 × e<sup>0.09 × 2</sup> = 50,000 × e<sup>0.18</sup>. e<sup>0.18</sup> ≈ 1.19722. Amount<sub>B</sub> ≈ 50,000 × 1.19722 = ₹59,861.</p>
-<p>Difference = 59,861 − 59,834 = ₹27 (approximately). The continuous compounding yields a marginally higher amount because interest is credited at every instant.</p>
+<p><span class="model-fix" style="color:#34d399;border-bottom:1px dotted #34d399" title="The difference is based on the incorrect amounts from paragraphs 2 and 3. The correct difference using accurate values is approximately ₹40.">Difference ≈ 59,861 − 59,821 = ₹40 (approximately)</span>. The continuous compounding yields a marginally higher amount because interest is credited at every instant.</p>
 </div>
 </div>
 
@@ -407,7 +407,7 @@
 <h3>Day Count Conventions and Their Impact on Accrued Interest</h3>
 <p>Interest accrual on fixed‑income instruments and short‑term loans depends on the day‑count convention adopted by the market or the contract. The three most common conventions are Actual/Actual, Actual/360, and 30/360. Each defines how the numerator (days elapsed) and denominator (days in the year) are computed, directly changing the accrued interest for a given principal, rate, and period.</p>
 <h4>Actual/Actual (ISMA)</h4>
-<p>Under Actual/Actual the numerator is the actual calendar days between start and end dates; the denominator is the actual days in the coupon period (365 or 366 for annual periods). This convention is commonly used for government bonds in India and for many Eurobonds. Because the denominator follows the calendar, the daily interest factor varies slightly between leap and non‑leap years, but total interest over a full year equals the stated annual rate.</p>
+<p>Under Actual/Actual the numerator is the actual calendar days between start and end dates; <span class="model-fix" style="color:#34d399;border-bottom:1px dotted #34d399" title="Under Actual/Actual (ICMA), the denominator is the actual number of days in the coupon period multiplied by the coupon frequency, not simply 365 or 366 for annual periods. For semi-annual coupons, the denominator is (days in period) × 2.">the denominator is the actual days in the coupon period multiplied by the coupon frequency</span>. This convention is commonly used for government bonds in India and for many Eurobonds. Because the denominator follows the calendar, the daily interest factor varies slightly between leap and non‑leap years, but total interest over a full year equals the stated annual rate.</p>
 <h4>Actual/360 (Money‑Market)</h4>
 <p>Money‑market instruments such as Treasury bills, commercial paper, and interbank deposits often use Actual/360. The numerator remains actual days elapsed, but the denominator is fixed at 360. This yields a slightly higher effective annual yield because the year is treated as shorter. For a 90‑day instrument at 6 % nominal, interest = Principal × 0.06 × 90 ÷ 360 = 1.5 % of principal, whereas Actual/365 would give about 1.48 %.</p>
 <h4>30/360 (Bond‑Market)</h4>
@@ -485,7 +485,7 @@
 </ol>
 <p>If F > S × (1 + i_d)/(1 + i_f), the forward is overpriced. The arbitrageur does the reverse: <span class="model-fix" style="color:#34d399;border-bottom:1px dotted #34d399" title="The arbitrage strategy for an overpriced forward is reversed; this strategy would lose money.">borrow domestic, convert to foreign, invest foreign, and sell foreign forward</span>. The profit is risk‑free and disappears as market participants exploit it.</p>
 <h4>Example with Numbers</h4>
-<p>Spot USD/INR = 83.00. One‑year USD rate = 4 %, INR rate = 7 %. The IRP forward = 83 × (1.07)/(1.04) ≈ 85.39. If the market quotes a one‑year forward of 86.00, the forward is expensive. An arbitrageur borrows USD at 4 %, converts to INR at 83, invests at 7 %, and sells INR forward at 86. The locked‑in USD return exceeds 4 %, yielding a risk‑free profit.</p>
+<p>Spot USD/INR = 83.00. One‑year USD rate = 4 %, INR rate = 7 %. <span class="model-fix" style="color:#34d399;border-bottom:1px dotted #34d399" title="The formula uses domestic rate (INR 7%) in numerator and foreign rate (USD 4%) in denominator, but with spot quoted as USD/INR = 83 (INR per USD), the domestic currency is INR and foreign is USD. The correct IRP formula is F = S × (1 + i_f) / (1 + i_d) = 83 × (1.04)/(1.07) ≈ 80.67.">The IRP forward = 83 × (1.04)/(1.07) ≈ 80.67</span>. If the market quotes a one‑year forward of 86.00, the forward is expensive. An arbitrageur borrows USD at 4 %, converts to INR at 83, invests at 7 %, and sells INR forward at 86. The locked‑in USD return exceeds 4 %, yielding a risk‑free profit.</p>
 <h4>Uncovered Interest Parity</h4>
 <p>Uncovered interest parity replaces the forward rate with the expected future spot rate E[S₁]. It states E[S₁] = S × (1 + i_d)/(1 + i_f). Unlike covered parity, it involves exchange‑rate risk and is an expectation, not an arbitrage condition. Examinations may ask to distinguish the two and to identify which one holds by arbitrage.</p>
 <h4>Application in Exam Questions</h4>
