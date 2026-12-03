@@ -126,6 +126,14 @@ jobs:
       # "data/timeline.json not found" because its shard merger referenced an
       # undefined accumulator; these suites execute the real loaders, so the
       # deploy stops here instead of publishing a blank page.
+      - name: Prune stale news before the snapshot contract
+        run: |
+          # The contract test refuses an item older than 30 days, and the news
+          # lane can leave one behind when a desk goes quiet (state:lakshadweep
+          # held a 31-day-old item and blocked the whole deploy). Prune here as
+          # well; it is idempotent and only drops stale items.
+          node scripts/prune-news.js
+
       - name: Page data and UI regression suites
         run: |
           set -euo pipefail
