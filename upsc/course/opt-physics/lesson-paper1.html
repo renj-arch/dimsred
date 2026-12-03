@@ -681,6 +681,56 @@
 <h3>3.1 Kepler's Problem and Orbital Mechanics</h3>
 <p>The motion of two bodies interacting through a central force that varies as the inverse square of their separation — the Kepler problem — admits exact analytic solutions that form the foundation of celestial mechanics. The relative motion reduces to a single particle of reduced mass μ = m₁m₂/(m₁ + m₂) moving in a fixed central potential V(r) = −k/r. The conserved energy E and angular momentum L determine the orbit's shape through the orbit equation d²u/dθ² + u = μk/L², where u = 1/r. The solution u = (μk/L²)(1 + e cos θ) describes a conic section with eccentricity e = √(1 + 2EL²/μk²). For E < 0 the orbit is an ellipse (e < 1), for E = 0 a parabola (e = 1), and for E > 0 a hyperbola (e > 1). The semi-major axis a = −k/(2E) and semi-latus rectum l = L²/μk relate the orbital geometry to the dynamical constants. Kepler's third law, T² = 4π²a³/k, follows from the area law dA/dt = L/2μ and the ellipse area πab. The period depends only on the semi-major axis, not on eccentricity. In the solar system, k = GMm where M is the solar mass, and the law becomes T² = 4π²a³/GM. Perturbations from other planets cause the orbital elements to vary slowly; the precession of Mercury's perihelion by 43 arcseconds per century, unexplained by Newtonian gravity, provided the first observational confirmation of Einstein's general relativity.</p>
 <h3>3.2 Scattering Theory and Cross Sections</h3>
+<!-- passage-cartoon:623612d1f8da -->
+<figure class="passage-cartoon" data-cartoon="623612d1f8da">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
+  <g stroke="#1f2937" stroke-width="3" fill="none">
+    <!-- Central metaphor: Particle scattering off a potential center -->
+    <circle cx="280" cy="140" r="50" stroke-width="4"/>
+    <text x="280" y="80" text-anchor="middle" font-size="14" fill="#1f2937">Potential Center V(r)</text>
+    
+    <!-- Incident particle path -->
+    <path d="M60,140 Q180,140 230,140" stroke-dasharray="8,4"/>
+    <circle cx="60" cy="140" r="8" fill="#1f2937"/>
+    <text x="62.1" y="45" text-anchor="middle" font-size="12" fill="#1f2937">Incident Particle</text>
+    <text x="60.5" y="25" text-anchor="middle" font-size="11" fill="#1f2937">Impact Parameter b</text>
+    
+    <!-- Deflected paths (classical) -->
+    <path d="M230,140 Q330,90 450,60" stroke-width="2.5"/>
+    <path d="M230,140 Q330,190 450,220" stroke-width="2.5"/>
+    <text x="480" y="55" text-anchor="end" font-size="12" fill="#1f2937">Scattered Θ</text>
+    
+    <!-- Quantum wave representation -->
+    <path d="M60,260 Q150,240 230,260" stroke-width="2" stroke-dasharray="4,3"/>
+    <path d="M60,20 Q150,40 230,20" stroke-width="2" stroke-dasharray="4,3"/>
+    <text x="39.3" y="265" text-anchor="middle" font-size="11" fill="#1f2937">Wave Packet</text>
+    
+    <!-- Rutherford formula label -->
+    <text x="480" y="140" text-anchor="end" font-size="12" fill="#1f2937">dσ/dΩ ∝ csc⁴(Θ/2)</text>
+    
+    <!-- Phase shift representation -->
+    <circle cx="280" cy="140" r="80" stroke-width="1.5" stroke-dasharray="6,6"/>
+    <circle cx="280" cy="140" r="110" stroke-width="1.5" stroke-dasharray="6,6"/>
+    <text x="400" y="70" text-anchor="start" font-size="11" fill="#1f2937">Partial Waves l</text>
+    
+    <!-- Optical theorem link -->
+    <line x1="280" y1="90" x2="280" y2="50" stroke-width="2" marker-end="url(#arrow)"/>
+    <defs>
+      <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+        <path d="M0,0 L6,3 L0,6 Z" fill="#1f2937"/>
+      </marker>
+    </defs>
+    <text x="295" y="55" text-anchor="start" font-size="11" fill="#1f2937">Optical Theorem</text>
+  </g>
+  
+  <!-- Bottom caption strip -->
+  <rect x="14" y="286" width="532" height="20" fill="#1f2937"/>
+  <text x="280" y="279.8" text-anchor="middle" font-size="13" fill="#fbf7ec" font-weight="bold">3.2 Scattering Theory and Cross Sections</text>
+</svg></div>
+  <figcaption>3.2 Scattering Theory and Cross Sections</figcaption>
+</figure>
+
 <p>Scattering experiments probe the interaction potential by observing how incident particles are deflected. In the center-of-mass frame, the scattering problem is equivalent to a single particle of reduced mass μ approaching a fixed center with impact parameter b and initial kinetic energy E. The scattering angle Θ is related to the impact parameter by Θ = π − 2∫<sub>r_min</sub><sup>∞</sup> (b/r²) [1 − b²/r² − V(r)/E]<sup>-½</sup> dr, where r_min is the distance of closest approach determined by the effective potential. The differential cross section dσ/dΩ = (b/sin Θ)|db/dΘ| gives the probability of scattering into a solid angle dΩ. For the Rutherford potential V(r) = k/r, the integral yields the famous formula dσ/dΩ = (k/4E)² csc⁴(Θ/2), which diverges at Θ = 0 due to the infinite range of the Coulomb force. In quantum mechanics, the Born approximation gives the scattering amplitude f(Θ) = −(2μ/ℏ²)∫ V(r) e<sup>iq·r/ℏ</sup> d³r, where q = 2p sin(Θ/2) is the momentum transfer. The partial wave expansion expresses the scattering amplitude as a sum over angular momentum states: f(Θ) = (1/k) Σ<sub>l=0</sub><sup>∞</sup> (2l+1) e<sup>iδ_l</sup> sin δ_l P_l(cos Θ), where δ_l are the phase shifts. The total cross section σ = (4π/k²) Σ (2l+1) sin²δ_l satisfies the optical theorem σ = (4π/k) Im f(0), linking forward scattering to total absorption.</p>
 <h3>3.3 Rigid Body Kinematics and Euler Angles</h3>
 <!-- passage-cartoon:579b15201454 -->
@@ -818,6 +868,51 @@
   <figcaption>4. Quantum Mechanics: Foundations and One-Dimensional Problems</figcaption>
 </figure>
 <h3>4.1 Wave-Particle Duality and the Schrödinger Equation</h3>
+<!-- passage-cartoon:90a2fcce05fa -->
+<figure class="passage-cartoon" data-cartoon="90a2fcce05fa">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
+  <g stroke="#1f2937" stroke-width="3" fill="none">
+    <!-- Central: Wave-Particle Duality -->
+    <ellipse cx="280" cy="130" rx="80" ry="30" stroke-dasharray="8,4"/>
+    <circle cx="280" cy="130" r="18" fill="#1f2937"/>
+    <path d="M200,130 Q240,90 280,130 Q320,170 360,130" stroke-width="2.5"/>
+    <line x1="280" y1="130" x2="280" y2="210" stroke-width="3"/>
+    <!-- Schrödinger Equation -->
+    <rect x="220" y="210" width="120" height="50" rx="5"/>
+    <text x="280" y="235" text-anchor="middle" font-size="10" fill="#1f2937">iℏ ∂ψ/∂t = Hψ</text>
+    <!-- Born Probability -->
+    <circle cx="140" cy="130" r="35" stroke-dasharray="4,4"/>
+    <circle cx="140" cy="130" r="15" fill="#1f2937" opacity="0.3"/>
+    <circle cx="140" cy="130" r="8" fill="#1f2937"/>
+    <!-- Uncertainty Principle -->
+    <line x1="420" y1="100" x2="420" y2="160" stroke-width="3" stroke-linecap="round"/>
+    <line x1="390" y1="130" x2="450" y2="130" stroke-width="3" stroke-linecap="round"/>
+    <path d="M390,100 L420,130 L450,100" fill="none" stroke-width="2.5"/>
+    <path d="M390,160 L420,130 L450,160" fill="none" stroke-width="2.5"/>
+    <!-- Operators/Hermitian -->
+    <rect x="400" y="200" width="80" height="40" rx="3"/>
+    <line x1="405" y1="215" x2="475" y2="215" stroke-width="2"/>
+    <line x1="405" y1="225" x2="475" y2="225" stroke-width="2"/>
+    <line x1="440" y1="205" x2="440" y2="235" stroke-width="2"/>
+    <!-- Normalization -->
+    <path d="M100,200 Q140,180 180,200 Q140,220 100,200" stroke-width="2.5"/>
+    <text x="140" y="205" text-anchor="middle" font-size="10" fill="#1f2937">∫|ψ|²=1</text>
+  </g>
+  <g font-family="Georgia, serif" fill="#1f2937">
+    <text x="280" y="40" text-anchor="middle" font-size="14">Wave-Particle Duality</text>
+    <text x="140" y="80" text-anchor="middle" font-size="12">Born Probability</text>
+    <text x="420" y="80" text-anchor="middle" font-size="12">Uncertainty Principle</text>
+    
+    <text x="440" y="255" text-anchor="middle" font-size="12">Hermitian Operators</text>
+    <text x="140" y="255" text-anchor="middle" font-size="12">Normalization</text>
+  </g>
+  <rect x="14" y="290" width="532" height="16" fill="#1f2937"/>
+  <text x="280" y="284" text-anchor="middle" font-size="12" fill="#fbf7ec" font-family="Georgia, serif">Physics Paper I: 4.1 Wave-Particle Duality and the Schrödinger Equation</text>
+</svg></div>
+  <figcaption>4.1 Wave-Particle Duality and the Schrödinger Equation</figcaption>
+</figure>
+
 <p>Quantum mechanics emerged from the recognition that particles exhibit wave-like properties and waves exhibit particle-like properties. Louis de Broglie's 1924 hypothesis assigned a wavelength λ = h/p to a particle of momentum p, where h is Planck's constant. This wave-particle duality is encapsulated in the Schrödinger equation, formulated by Erwin Schrödinger in 1926. The time-dependent Schrödinger equation iℏ ∂ψ/∂t = Hψ governs the evolution of the wave function ψ(r, t), where H = −(ℏ²/2m)∇² + V(r) is the Hamiltonian operator. For time-independent potentials, separation of variables ψ(r, t) = φ(r)e<sup>-iEt/ℏ</sup> yields the time-independent Schrödinger equation Hφ = Eφ, an eigenvalue problem for the energy eigenvalues E and eigenfunctions φ. The wave function's physical interpretation, due to Max Born, is that |ψ(r, t)|² d³r gives the probability of finding the particle in the volume element d³r at time t. This probabilistic interpretation requires the wave function to be normalized: ∫|ψ|² d³r = 1. The expectation value of an observable represented by operator Â is ⟨A⟩ = ∫ ψ*Âψ d³r. Operators corresponding to physical observables must be Hermitian, ensuring real eigenvalues and orthogonal eigenfunctions. The Heisenberg uncertainty principle, Δx Δp ≥ ℏ/2, follows from the non-commutativity of position and momentum operators [x̂, p̂] = iℏ, and represents a fundamental limit on simultaneous precision, not a measurement imperfection.</p>
 <h3>4.2 Exactly Solvable One-Dimensional Potentials</h3>
 <p>One-dimensional quantum systems provide exactly solvable models that illustrate fundamental quantum phenomena. The infinite square well V(x) = 0 for 0 < x < a and V = ∞ elsewhere yields energy eigenvalues Eₙ = n²π²ℏ²/2ma² and eigenfunctions φₙ(x) = √(2/a) sin(nπx/a), n = 1, 2, 3, ... The energy levels scale as n², and the ground state energy E₁ = π²ℏ²/2ma² is non-zero, a manifestation of the zero-point energy required by the uncertainty principle. The finite square well V(x) = −V₀ for |x| < a and V = 0 elsewhere supports a finite number of bound states determined by the dimensionless parameter ξ = a√(2mV₀)/ℏ; the transcendental equations for even and odd parity states must be solved graphically or numerically. The harmonic oscillator V(x) = ½mω²x² is solved elegantly using the operator method: defining annihilation and creation operators a = √(mω/2ℏ)(x + ip/mω) and a† = √(mω/2ℏ)(x − ip/mω) satisfying [a, a†] = 1, the Hamiltonian becomes H = ℏω(a†a + ½). The number operator N = a†a has eigenvalues n = 0, 1, 2, ..., giving the equally spaced spectrum Eₙ = (n + ½)ℏω. The ground state wave function is a Gaussian φ₀(x) = (mω/πℏ)<sup>¼</sup> e<sup>-mωx²/2ℏ</sup>, and <span class="model-fix" style="color:#34d399;border-bottom:1px dotted #34d399" title="The ladder operator a† belongs to the harmonic oscillator, not the infinite square well."><span class="model-fix" style="color:#34d399;border-bottom:1px dotted #34d399" title="The infinite square well eigenfunctions are standing waves with nodes at the boundaries, but the preceding text does not correctly state the potential or the ground state wavefunction.">eigenfunctions are standing waves sin(nπx/a) with nodes at x=0 and x=a</span></span>. The free particle V = 0 has continuous spectrum E = p²/2m with plane wave eigenfunctions e<sup>ikx</sup>, which are not normalizable in the usual sense but can be normalized in a box or as delta functions. The potential step V(x) = 0 for x < 0 and V = V₀ for x > 0 demonstrates reflection and transmission: for E > V₀ the reflection coefficient is R = |(k₁ − k₂)/(k₁ + k₂)|² and transmission T = 4k₁k₂/(k₁ + k₂)², where k₁ = √(2mE)/ℏ and k₂ = √(2m(E − V₀))/ℏ.</p>
@@ -826,6 +921,43 @@
 <h3>4.4 Symmetry, Degeneracy, and the Variational Principle</h3>
 <p>Symmetry plays a central role in quantum mechanics. When the Hamiltonian commutes with an operator representing a symmetry transformation, [H, Ô] = 0, the symmetry operator's eigenstates can be chosen as energy eigenstates, and the symmetry leads to degeneracy. Parity symmetry, x → −x, gives the parity operator P with eigenvalues ±1; for potentials symmetric under x → −x, eigenstates have definite parity, alternating between even and odd.</p>
 <h3>Maxwell's Equations, Boundary Conditions, and Wave Propagation in Linear Media</h3>
+<!-- passage-cartoon:02dd42e9a049 -->
+<figure class="passage-cartoon" data-cartoon="02dd42e9a049">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
+  <!-- Central prism metaphor -->
+  <polygon points="280,80 180,200 380,200" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <!-- Incident ray -->
+  <line x1="280" y1="40" x2="280" y2="80" stroke="#1f2937" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <!-- Refracted ray -->
+  <line x1="280" y1="200" x2="340" y2="260" stroke="#1f2937" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <!-- Reflected ray -->
+  <line x1="280" y1="80" x2="220" y2="40" stroke="#1f2937" stroke-width="2.5" marker-end="url(#arrow)" stroke-dasharray="5,3"/>
+  <!-- Evanescent wave decay -->
+  <path d="M 340 260 Q 370 270 390 280" stroke="#1f2937" stroke-width="2" fill="none" stroke-dasharray="2,2"/>
+  <!-- Medium labels -->
+  <text x="140" y="130" font-size="13" fill="#1f2937" text-anchor="middle">Medium 1 (n₁)</text>
+  <text x="420" y="230" font-size="13" fill="#1f2937" text-anchor="middle">Medium 2 (n₂)</text>
+  <!-- Angle labels -->
+  <text x="250" y="70" font-size="12" fill="#1f2937">θᵢ</text>
+  <text x="320" y="220" font-size="12" fill="#1f2937">θₜ</text>
+  <!-- Brewster angle annotation -->
+  <text x="280" y="30" font-size="13" fill="#1f2937" text-anchor="middle">Brewster Angle θ_B</text>
+  <!-- Critical angle annotation -->
+  <text x="280" y="290" font-size="13" fill="#1f2937" text-anchor="middle">Critical Angle θ_c</text>
+  <!-- Arrow marker -->
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L8,3 Z" fill="#1f2937"/>
+    </marker>
+  </defs>
+  <!-- Bottom caption strip -->
+  
+  
+</svg></div>
+  <figcaption>Maxwell's Equations, Boundary Conditions, and Wave Propagation in Linear Media</figcaption>
+</figure>
+
 <p>The four Maxwell equations in differential form constitute the complete local description of classical electromagnetism. In SI units they read: ∇·E = ρ/ε₀, ∇·B = 0, ∇×E = −∂B/∂t, ∇×B = μ₀J + μ₀ε₀∂E/∂t. The integral forms follow from Gauss's and Stokes's theorems and are indispensable for problems with high symmetry. In linear, isotropic, homogeneous media the constitutive relations D = εE and B = μH replace ε₀ and μ₀ by the permittivity ε = εᵣε₀ and permeability μ = μᵣμ₀. The wave equation for the electric field in a source‑free region becomes ∇²E − με ∂²E/∂t² = 0, yielding a phase velocity v = 1/√(με) and refractive index n = √(εᵣμᵣ). At an interface between two media the tangential components of E and H are continuous (provided no surface current), while <span class="model-fix" style="color:#34d399;border-bottom:1px dotted #34d399" title="The boundary condition for the normal component of B is incorrectly stated as a difference; it should be continuity B₁ₙ = B₂ₙ.">B₁ₙ = B₂ₙ</span>. These boundary conditions lead directly to the Fresnel equations for reflection and transmission coefficients for s‑ and p‑polarised waves. For a plane wave incident from medium 1 (n₁) onto medium 2 (n₂) at angle θᵢ, Snell's law n₁ sinθᵢ = n₂ sinθₜ follows from phase matching. The reflectance for s‑polarisation is Rₛ = |(n₁ cosθᵢ − n₂ cosθₜ)/(n₁ cosθᵢ + n₂ cosθₜ)|² and for p‑polarisation Rₚ = |(n₂ cosθᵢ − n₁ cosθₜ)/(n₂ cosθᵢ + n₁ cosθₜ)|². At Brewster's angle θ_B = arctan(n₂/n₁) the p‑polarised reflectance vanishes. Total internal reflection occurs when n₁ > n₂ and θᵢ exceeds the critical angle θ_c = arcsin(n₂/n₁); the transmitted wave becomes evanescent with decay constant κ = (ω/c)√(n₁² sin²θᵢ − n₂²). In dispersive media ε(ω) and μ(ω) are frequency dependent, giving rise to group velocity v_g = dω/dk and phenomena such as anomalous dispersion near resonances. The complex permittivity ε(ω) = ε′(ω) + iε″(ω) encodes absorption through ε″; the Kramers–Kronig relations link the real and imaginary parts, ensuring causality.</p>
 
 
@@ -868,6 +1000,37 @@
   <figcaption>4. Quantum Mechanics: Foundations and One-Dimensional Problems (2)</figcaption>
 </figure>
 <h3>Retarded Potentials, Larmor Radiation, and Multipole Expansion</h3>
+<!-- passage-cartoon:77db919d20ca -->
+<figure class="passage-cartoon" data-cartoon="77db919d20ca">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
+  <g stroke="#1f2937" stroke-width="3" fill="none">
+    <circle cx="280" cy="130" r="50"/>
+    <path d="M280 80 L280 30 M280 180 L280 230 M230 130 L180 130 M330 130 L380 130 M255 105 L210 60 M305 105 L350 60 M255 155 L210 200 M305 155 L350 200" stroke-width="2.5"/>
+    <path d="M280 130 L280 20 L200 20 M280 130 L280 20 L360 20" stroke-width="2" stroke-dasharray="6,4"/>
+    <ellipse cx="280" cy="130" rx="90" ry="40" stroke-width="2"/>
+    <ellipse cx="280" cy="130" rx="120" ry="60" stroke-width="1.5" stroke-dasharray="4,4"/>
+    <path d="M180 130 Q230 90 280 130 Q330 170 380 130" stroke-width="2" fill="none"/>
+    <path d="M180 130 Q230 170 280 130 Q330 90 380 130" stroke-width="2" fill="none"/>
+    <circle cx="160" cy="260" r="25"/>
+    <path d="M160 235 L160 215 M135 260 L115 260 M185 260 L205 260" stroke-width="2"/>
+    <circle cx="400" cy="260" r="25"/>
+    <path d="M400 235 L400 215 M375 260 L355 260 M425 260 L445 260" stroke-width="2"/>
+    <rect x="380" y="20" width="60" height="30" rx="3"/>
+    <path d="M410 50 L410 70 M395 55 L425 55" stroke-width="2"/>
+  </g>
+  <g font-family="sans-serif" font-size="13" fill="#1f2937" text-anchor="middle">
+    <text x="280" y="25">Retarded Time</text>
+    <text x="160" y="295">Dipole</text>
+    <text x="400" y="295">Quadrupole</text>
+    <text x="410" y="23.2">Larmor</text>
+  </g>
+  
+  
+</svg></div>
+  <figcaption>Retarded Potentials, Larmor Radiation, and Multipole Expansion</figcaption>
+</figure>
+
 <p>Time‑dependent sources produce electromagnetic fields that propagate at the speed of light. The scalar and vector potentials in the Lorenz gauge satisfy the inhomogeneous wave equations ∇²φ − (1/c²)∂²φ/∂t² = −ρ/ε₀ and ∇²A − (1/c²)∂²A/∂t² = −μ₀J. Their causal solutions are the retarded potentials φ(r,t) = (1/4πε₀)∫ ρ(r′,t_r)/|r−r′| d³r′ and A(r,t) = (μ₀/4π)∫ J(r′,t_r)/|r−r′| d³r′, where the retarded time t_r = t − |r−r′|/c. For a localized source the far‑field (radiation zone) is obtained by expanding 1/|r−r′| ≈ 1/r and t_r ≈ t − r/c + (r̂·r′)/c. The leading term yields the electric dipole radiation fields E_rad = (k²/4πε₀) (r̂ × (r̂ × p̈)) e<sup>i(kr−ωt)</sup>/r and B_rad = (μ₀k²/4π) (r̂ × p̈) e<sup>i(kr−ωt)</sup>/r, where p(t) = ∫ r′ ρ(r′,t) d³r′ is the electric dipole moment and k = ω/c. The instantaneous radiated power is given by the Larmor formula P = (μ₀/6πc) |p̈|² for a non‑relativistic accelerating charge, and its relativistic generalisation is the Liénard formula P = (μ₀q²γ⁶/6πc)(a² − (v×a)²/c²). Higher multipoles arise from the expansion of the retarded potentials: the magnetic dipole moment m = (1/2)∫ r′×J d³r′ and the electric quadrupole tensor Q<sub>ij</sub> = ∫ (3x_i′x_j′ − r′²δ<sub>ij</sub>) ρ d³r′. The radiation fields from these moments scale as (kr)⁻¹ with angular distributions determined by vector spherical harmonics. The total power radiated by an electric quadrupole is P_E2 = (μ₀/1440πc⁵) |Q̈̈|², typically much smaller than the dipole term. Interference between multipoles produces characteristic angular patterns; for example, the radiation from a half‑wave antenna is dominated by the electric dipole term with a sin²θ pattern, while a small loop antenna radiates as a magnetic dipole with the same angular dependence. The multipole expansion is essential for analysing radiation from arbitrary current distributions, antenna design, and the transition rates in atomic physics via the Einstein coefficients.</p>
 
 <div class="example-box">
@@ -1006,6 +1169,48 @@
 <p>Polarization describes the orientation and time evolution of the electric field vector. For a monochromatic plane wave propagating along z the transverse field can be written as E = Re[(Eₓ ẑ + E_y ŷ) e<sup>i(kz−ωt)</sup>]. The Jones vector J = (Eₓ, E_y)^T encodes amplitude and relative phase. Linear polarisation at angle θ corresponds to J = (cosθ, sinθ)^T; right‑circular polarisation is (1, −i)^T/√2. Optical elements are represented by 2×2 Jones matrices: a linear polariser with transmission axis at θ has matrix P(θ) = (cos²θ, cosθ sinθ; cosθ sinθ, sin²θ); a quarter‑wave plate with fast axis horizontal is Q = diag(1, i). Cascaded elements multiply their Jones matrices. Partially polarised or unpolarised light cannot be described by a single Jones vector; the 4×4 Mueller matrix formalism operates on the Stokes vector S = (I, Q, U, V)^T, where I is total intensity, Q = Iₓ − I_y, U = I<sub>+45</sub> − I<sub>−45</sub>, V = I_R − I_L. A perfect linear polariser at 0° has Mueller matrix M = ½ [[1,1,0,0],[1,1,0,0],[0,0,0,0],[0,0,0,0]]. The degree of polarisation is P = √(Q²+U²+V²)/I. Coherence theory extends the description to statistical ensembles. The mutual coherence function Γ(r₁,r₂,τ) = ⟨E*(r₁,t)E(r₂,t+τ)⟩ quantifies correlation between fields at two points and times. The complex degree of coherence γ = Γ/√(I₁I₂) satisfies |γ| ≤ 1. For a quasi‑monochromatic source the van Cittert–Zernike theorem states that the spatial coherence function in the far field is the Fourier transform of the source intensity distribution. Temporal coherence is characterised by the coherence time τ_c ≈ 1/Δν, where Δν is the spectral width; the coherence length is ℓ_c = c τ_c. Michelson interferometer visibility V = (I_max−I_min)/(I_max+I_min) equals |γ(τ)| for equal intensities. These concepts underlie interferometry, holography, and the design of polarimetric instruments.</p>
 
 <h3>Thermodynamic Potentials, Statistical Ensembles, and Phase Transitions</h3>
+<!-- passage-cartoon:ecac3bcf5f92 -->
+<figure class="passage-cartoon" data-cartoon="ecac3bcf5f92">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect width="560" height="320" fill="#fbf7ec"/>
+  <!-- Central tree trunk: Gibbs Free Energy -->
+  <path d="M280 260 Q270 200 280 80 Q290 200 280 260" stroke="#1f2937" stroke-width="3.5" fill="none"/>
+  <text x="280" y="60" text-anchor="middle" font-size="14" font-family="Georgia, serif" fill="#1f2937">G(T,p)</text>
+
+  <!-- Four branches: Legendre transforms -->
+  <!-- U(S,V) top-left -->
+  <path d="M280 100 Q200 60 110 40" stroke="#1f2937" stroke-width="2.5" fill="none" stroke-dasharray="4,3"/>
+  <circle cx="110" cy="40" r="28" stroke="#1f2937" stroke-width="2.5" fill="none"/>
+  <text x="110" cy="18" text-anchor="middle" font-size="12" font-family="Georgia, serif" fill="#1f2937">U(S,V)</text>
+
+  <!-- H(S,p) top-right -->
+  <path d="M280 100 Q360 60 450 40" stroke="#1f2937" stroke-width="2.5" fill="none" stroke-dasharray="4,3"/>
+  <circle cx="450" cy="40" r="28" stroke="#1f2937" stroke-width="2.5" fill="none"/>
+  <text x="450" cy="18" text-anchor="middle" font-size="12" font-family="Georgia, serif" fill="#1f2937">H(S,p)</text>
+
+  <!-- F(T,V) bottom-left -->
+  <path d="M280 200 Q200 240 110 280" stroke="#1f2937" stroke-width="2.5" fill="none" stroke-dasharray="4,3"/>
+  <circle cx="110" cy="280" r="28" stroke="#1f2937" stroke-width="2.5" fill="none"/>
+  <text x="110" cy="298" text-anchor="middle" font-size="12" font-family="Georgia, serif" fill="#1f2937">F(T,V)</text>
+
+  <!-- Φ(T,V,μ) bottom-right -->
+  <path d="M280 200 Q360 240 450 280" stroke="#1f2937" stroke-width="2.5" fill="none" stroke-dasharray="4,3"/>
+  <circle cx="450" cy="280" r="28" stroke="#1f2937" stroke-width="2.5" fill="none"/>
+  <text x="450" cy="298" text-anchor="middle" font-size="12" font-family="Georgia, serif" fill="#1f2937">Φ(T,V,μ)</text>
+
+  <!-- Phase transition cliff at base -->
+  <path d="M180 260 L380 260" stroke="#1f2937" stroke-width="3" fill="none"/>
+  <path d="M180 260 L160 290" stroke="#1f2937" stroke-width="3" fill="none"/>
+  <path d="M380 260 L400 290" stroke="#1f2937" stroke-width="3" fill="none"/>
+  <text x="280" y="305" text-anchor="middle" font-size="12" font-family="Georgia, serif" fill="#1f2937">1st / 2nd order</text>
+
+  <!-- Caption strip -->
+  
+  
+</svg></div>
+  <figcaption>Thermodynamic Potentials, Statistical Ensembles, and Phase Transitions</figcaption>
+</figure>
+
 <p>The four fundamental thermodynamic potentials — internal energy U(S,V), enthalpy H(S,p) = U + pV, Helmholtz free energy F(T,V) = U − TS, and Gibbs free energy G(T,p) = U − TS + pV — are Legendre transforms of each other. Their natural variables determine the appropriate Maxwell relations, e.g. (∂T/∂V)_S = −(∂p/∂S)_V from dU = TdS − pdV. In statistical mechanics the microscopic state of a system is specified by a point in phase space. The microcanonical ensemble (fixed E, V, N) assigns equal probability to all accessible microstates; entropy is S = k_B ln Ω(E), where Ω is the density of states. The canonical ensemble (fixed T, V, N) has probability ∝ e<sup>−βE</sup> with β = 1/k_BT; the partition function Z = Σ e<sup>−βE_i</sup> yields F = −k_BT ln Z. The grand canonical ensemble (fixed T, V, μ) uses the grand partition function Ξ = Σ e<sup>−β(E_i−μN_i)</sup> giving the grand potential Φ = −k_BT ln Ξ = −pV. Fluctuations are related to second derivatives of the potentials: ⟨(ΔE)²⟩ = k_BT² C_V, ⟨(ΔN)²⟩ = k_BT (∂⟨N⟩/∂μ)<sub>T,V</sub>. Phase transitions are classified by the Ehrenfest scheme: first‑order transitions exhibit discontinuities in first derivatives of the Gibbs free energy (entropy, volume) and latent heat L = TΔS; second‑order transitions have continuous first derivatives but divergent second derivatives (heat capacity, compressibility). The Ising model in two dimensions shows a continuous transition at T_c with critical exponents α=0, β=1/8, γ=7/4, δ=15. Mean‑field theory approximates the interaction by an average field, yielding the van der Waals equation (p + a/V²)(V−b) = RT and a critical point with exponents α=0, β=1/2, γ=1, δ=3. The Ginzburg–Landau free energy functional F[ψ] = ∫ [a|ψ|² + b|ψ|⁴ + c|∇ψ|²] d³r describes the order parameter ψ near T_c; renormalisation group analysis explains universality classes. Real gases deviate from ideal behaviour; the virial expansion pV = RT[1 + B(T)/V + C(T)/V² + …] encodes intermolecular forces. The Joule–Thomson coefficient μ_JT = (∂T/∂p)_H determines cooling or heating on throttling; inversion curve separates regions of positive and negative μ_JT.</p>
 
 <ul>
@@ -1130,6 +1335,47 @@ The advanced sections above complete the core coverage required for a thorough c
 <p>In a non‑centrosymmetric medium the polarisation expands as P = ε₀(χ⁽¹⁾E + χ⁽²⁾EE + χ⁽³⁾EEE + …). The second‑order susceptibility χ⁽²⁾ enables sum‑frequency generation (SFG), difference‑frequency generation (DFG), and second‑harmonic generation (SHG). For SHG, two photons at ω combine to produce one at 2ω. The coupled‑wave equations for plane waves in the slowly‑varying envelope approximation are dE<sub>2ω</sub>/dz = i(2ω²/ε₀c²k<sub>2ω</sub>)χ⁽²⁾E<sub>ω</sub>²e<sup>iΔkz</sup>, dE<sub>ω</sub>/dz = i(ω²/ε₀c²k<sub>ω</sub>)χ⁽²⁾E<sub>ω</sub>*E<sub>2ω</sub>e<sup>−iΔkz</sup>, with phase mismatch Δk = 2k<sub>ω</sub> − k<sub>2ω</sub>. Perfect phase matching (Δk = 0) yields intensity I<sub>2ω</sub> ∝ (χ⁽²⁾)²I<sub>ω</sub>²L². In birefringent crystals angle tuning or temperature tuning achieves Δk = 0. Third‑order processes (χ⁽³⁾) include third‑harmonic generation, four‑wave mixing, self‑phase modulation, and the Kerr effect. The nonlinear refractive index n₂ = 3χ⁽³⁾/(4ε₀c n₀²) leads to intensity‑dependent phase shift φ = (2π/λ)n₂IL. These phenomena underlie frequency conversion, optical parametric oscillators, and ultrafast pulse shaping.</p>
 
 <h3>Advanced Thermodynamics: Fluctuation‑Dissipation Theorem and Linear Response Theory</h3>
+<!-- passage-cartoon:cc6b97c20352 -->
+<figure class="passage-cartoon" data-cartoon="cc6b97c20352">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
+  <!-- Central: Balance scale -->
+  <line x1="280" y1="50" x2="280" y2="120" stroke="#1f2937" stroke-width="3"/>
+  <polygon points="280,50 270,65 290,65" fill="#1f2937"/>
+  <line x1="180" y1="120" x2="380" y2="120" stroke="#1f2937" stroke-width="3"/>
+  <!-- Left pan: Fluctuations -->
+  <line x1="180" y1="120" x2="180" y2="150" stroke="#1f2937" stroke-width="3"/>
+  <ellipse cx="180" cy="170" rx="40" ry="18" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+  <path d="M160,170 Q170,155 180,170 Q190,185 200,170" fill="none" stroke="#1f2937" stroke-width="2" stroke-dasharray="4,2"/>
+  <!-- Right pan: Dissipation -->
+  <line x1="380" y1="120" x2="380" y2="150" stroke="#1f2937" stroke-width="3"/>
+  <rect x="340" y="150" width="80" height="40" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+  <path d="M350,170 L360,160 M370,170 L380,160 M390,170 L400,160" stroke="#1f2937" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Top: External field arrow -->
+  <path d="M280,14 Q280,30 280,40" fill="none" stroke="#1f2937" stroke-width="3" marker-end="url(#arrow)"/>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 Z" fill="#1f2937"/></marker></defs>
+  <!-- Bottom left: Langevin -->
+  <line x1="100" y1="200" x2="100" y2="230" stroke="#1f2937" stroke-width="2.5"/>
+  <circle cx="100" cy="245" r="12" fill="none" stroke="#1f2937" stroke-width="2"/>
+  <path d="M90,245 Q95,235 100,245 Q105,255 110,245" fill="none" stroke="#1f2937" stroke-width="2" stroke-dasharray="3,2"/>
+  <!-- Bottom right: Kubo formula -->
+  <rect x="420" y="200" width="100" height="50" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+  <line x1="430" y1="225" x2="500" y2="225" stroke="#1f2937" stroke-width="2" stroke-dasharray="4,2"/>
+  <circle cx="470" cy="225" r="4" fill="#1f2937"/>
+  <!-- Labels -->
+  <text x="280" y="30" text-anchor="middle" font-size="14" font-family="Georgia, serif" fill="#1f2937">External Field</text>
+  <text x="180" y="200" text-anchor="middle" font-size="13" font-family="Georgia, serif" fill="#1f2937">Fluctuations</text>
+  <text x="380" y="200" text-anchor="middle" font-size="13" font-family="Georgia, serif" fill="#1f2937">Dissipation</text>
+  <text x="100" y="270" text-anchor="middle" font-size="12" font-family="Georgia, serif" fill="#1f2937">Langevin</text>
+  <text x="470" y="270" text-anchor="middle" font-size="12" font-family="Georgia, serif" fill="#1f2937">Kubo Formula</text>
+  <text x="280" y="300" text-anchor="middle" font-size="13" font-family="Georgia, serif" fill="#1f2937">FDT Balance</text>
+  <!-- Caption strip -->
+  
+  
+</svg></div>
+  <figcaption>Advanced Thermodynamics: Fluctuation‑Dissipation Theorem and Linear Response Theory</figcaption>
+</figure>
+
 <p>The fluctuation‑dissipation theorem (FDT) connects spontaneous equilibrium fluctuations to the response of a system to a weak external perturbation. For an observable A coupled to a field h via −hA in the Hamiltonian, the static susceptibility χ = β⟨(ΔA)²⟩ where β = 1/k<sub>B</sub>T. The dynamic susceptibility χ(ω) = ∫₀^∞ dt e<sup>iωt</sup> ⟨[A(t), A(0)]⟩/iħ (quantum) or χ(ω) = β∫₀^∞ dt e<sup>iωt</sup> d⟨A(t)A(0)⟩/dt (classical). The imaginary part χ″(ω) quantifies dissipation; the power spectrum of fluctuations S(ω) = ∫ dt e<sup>iωt</sup> ⟨A(t)A(0)⟩ satisfies S(ω) = 2ħχ″(ω)/[1 − e<sup>−βħω</sup>] (quantum) or S(ω) = 2k<sub>B</sub>T χ″(ω)/ω (classical). The Kubo formula for electrical conductivity σ(ω) = (1/Vk<sub>B</sub>T)∫₀^∞ dt e<sup>iωt</sup> ⟨J(t)J(0)⟩ is a direct application. In the context of Brownian motion, the Langevin equation mẋ = −γx + ξ(t) with ⟨ξ(t)ξ(0)⟩ = 2γk<sub>B</sub>T δ(t) yields the velocity autocorrelation and the Einstein relation D = k<sub>B</sub>T/γ. These relations are central to modern statistical physics and appear in problems on noise, transport, and critical dynamics.</p>
 
 <ul>
@@ -1171,6 +1417,45 @@ The advanced sections above complete the core coverage required for a thorough c
 <p>In practical calculations the radiated power is given by the covariant Larmor formula P = (μ<sub>0</sub>q<sup>2</sup>/6πc) a<sub>μ</sub>a<sup>μ</sup>, where a<sup>μ</sup> = du<sup>μ</sup>/dτ is the four‑acceleration. For a relativistic electron in a magnetic field this reproduces the synchrotron radiation spectrum. The covariant approach also clarifies the transformation properties of the radiation field: the far‑zone field tensor falls off as 1/R and its angular distribution is obtained by projecting F<sup>μν</sup> onto the observer’s four‑velocity. Mastery of the tensor formalism, the derivation of the LAD equation, and the Landau‑Lifshitz reduction is essential for problems on radiation damping, beam dynamics, and high‑field QED.</p>
 
 <h3>Path Integral Methods in Quantum Mechanics</h3>
+<!-- passage-cartoon:216a9d1cb1c1 -->
+<figure class="passage-cartoon" data-cartoon="216a9d1cb1c1">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect width="560" height="320" fill="#fbf7ec"/>
+  <g stroke="#1f2937" stroke-width="3" fill="none">
+    <!-- Central: Feynman summing paths -->
+    <circle cx="280" cy="130" r="50" stroke-width="3"/>
+    <text x="280" y="70" text-anchor="middle" font-size="14" fill="#1f2937">Feynman Sum</text>
+    <!-- Multiple paths from left to right -->
+    <path d="M 80 130 Q 180 50 280 130" stroke-dasharray="6,4"/>
+    <path d="M 80 130 Q 180 130 280 130" stroke-dasharray="6,4"/>
+    <path d="M 80 130 Q 180 210 280 130" stroke-dasharray="6,4"/>
+    <text x="180" y="40" text-anchor="middle" font-size="12" fill="#1f2937">All Paths</text>
+    <!-- Classical path highlighted solid -->
+    <path d="M 280 130 Q 380 130 480 130" stroke-width="4"/>
+    <text x="380" y="115" text-anchor="middle" font-size="12" fill="#1f2937">Classical Path</text>
+    <!-- Action formula -->
+    <text x="280" y="200" text-anchor="middle" font-size="13" fill="#1f2937">exp(iS/ħ)</text>
+    <!-- Euclidean bridge -->
+    <line x1="280" y1="210" x2="280" y2="260" stroke-dasharray="4,4"/>
+    <rect x="230" y="260" width="100" height="40" rx="5"/>
+    <text x="280" y="285" text-anchor="middle" font-size="12" fill="#1f2937">Euclidean</text>
+    <!-- Instanton double-well -->
+    <path d="M 420 260 Q 470 260 470 290 Q 470 320 420 320" stroke-width="3"/>
+    <path d="M 420 260 Q 370 260 370 290 Q 370 320 420 320" stroke-width="3"/>
+    <path d="M 370 290 Q 395 270 420 290 Q 445 310 470 290" stroke-width="3" stroke-dasharray="6,4"/>
+    <text x="445" y="250" text-anchor="middle" font-size="11" fill="#1f2937">Instanton</text>
+    <!-- Generating functional -->
+    <circle cx="140" cy="260" r="35" stroke-width="2"/>
+    <text x="140" cy="260" y="265" text-anchor="middle" font-size="11" fill="#1f2937">Z[J]</text>
+    <text x="140" y="305" text-anchor="middle" font-size="11" fill="#1f2937">Source J</text>
+  </g>
+  <!-- Bottom caption strip -->
+  
+  
+</svg></div>
+  <figcaption>Path Integral Methods in Quantum Mechanics</figcaption>
+</figure>
+
 <p>The path integral formulation, introduced by Feynman, expresses the quantum amplitude for a particle to propagate from (x<sub>a</sub>, t<sub>a</sub>) to (x<sub>b</sub>, t<sub>b</sub>) as a sum over all possible trajectories x(t) weighted by exp(iS[x]/ħ), where S[x] = ∫ L dt is the classical action. For a particle of mass m in a potential V(x) the discretised amplitude reads ⟨x<sub>b</sub>,t<sub>b</sub>|x<sub>a</sub>,t<sub>a</sub>⟩ = lim<sub>N→∞</sub> (m/2πiħΔt)<sup>N/2</sup> ∏<sub>k=1</sub><sup>N−1</sup> ∫ dx<sub>k</sub> exp{i/ħ Σ<sub>j=0</sub><sup>N−1</sup> [½m(x<sub>j+1</sub>−x<sub>j</sub>)<sup>2</sup>/Δt − V(x<sub>j</sub>)Δt]}. This representation makes the classical limit ħ→0 transparent: the stationary phase condition δS = 0 selects the classical path.</p>
 <p>Gaussian path integrals can be evaluated exactly. For the harmonic oscillator the propagator is K(x<sub>b</sub>,t<sub>b</sub>;x<sub>a</sub>,t<sub>a</sub>) = √(mω/2πiħ sin ωT) exp{i mω/2ħ sin ωT [(x<sub>a</sub><sup>2</sup>+x<sub>b</sub><sup>2</sup>) cos ωT − 2x<sub>a</sub>x<sub>b</sub>]}, with T = t<sub>b</sub>−t<sub>a</sub>. The same technique yields the free‑particle kernel and, by analytic continuation to imaginary time (τ = it), the Euclidean partition function Z = Tr e<sup>−βH</sup> = ∫ Dx e<sup>−S<sub>E</sub>/ħ</sup>, where S<sub>E</sub> = ∫ dτ [½mẋ<sup>2</sup>+V(x)]. This Euclidean path integral is the bridge to statistical mechanics and quantum field theory.</p>
 <p>Functional methods extend the formalism to field theories. The generating functional Z[J] = ∫ Dφ exp{i/ħ ∫ d<sup>4</sup>x [ℒ(φ) + Jφ]} produces correlation functions by functional differentiation with respect to the source J. Perturbation theory emerges from expanding the interaction part of the action and evaluating Gaussian integrals using Wick’s theorem. In non‑relativistic many‑body physics the coherent‑state path integral over Grassmann variables yields the fermionic partition function and leads naturally to the diagrammatic expansion of the Green’s functions. For the UPSC optional, typical questions ask for the derivation of the free‑particle propagator, the stationary‑phase justification of the classical limit, or the Euclidean action for a particle in a double‑well potential and the instanton contribution to tunnelling splitting.</p>
@@ -1221,11 +1506,91 @@ The advanced sections above complete the core coverage required for a thorough c
   <figcaption>4. Quantum Mechanics: Foundations and One-Dimensional Problems (6)</figcaption>
 </figure>
 <h3>Non‑equilibrium Statistical Mechanics: Boltzmann Equation and Transport Coefficients</h3>
+<!-- passage-cartoon:a579be62a1c0 -->
+<figure class="passage-cartoon" data-cartoon="a579be62a1c0">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect width="560" height="320" fill="#fbf7ec"/>
+  <!-- Central: Boltzmann equation balance -->
+  <line x1="280" y1="60" x2="280" y2="220" stroke="#1f2937" stroke-width="3" stroke-dasharray="8,4"/>
+  <text x="280" y="50" font-size="14" fill="#1f2937" text-anchor="middle" font-family="sans-serif">Boltzmann Equation</text>
+  <!-- Left: Collision integral -->
+  <circle cx="140" cy="140" r="35" stroke="#1f2937" stroke-width="3" fill="none"/>
+  <circle cx="120" cy="130" r="6" fill="#1f2937"/>
+  <circle cx="160" cy="150" r="6" fill="#1f2937"/>
+  <path d="M120 130 L160 150" stroke="#1f2937" stroke-width="2"/>
+  <text x="140" y="95" font-size="13" fill="#1f2937" text-anchor="middle" font-family="sans-serif">Collision Integral</text>
+  <!-- Right: H-theorem arrow -->
+  <path d="M420 120 L480 120 L480 160" stroke="#1f2937" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#1f2937"/></marker></defs>
+  <text x="450" y="110" font-size="13" fill="#1f2937" text-anchor="middle" font-family="sans-serif">H-Theorem</text>
+  <!-- Bottom center: Transport coefficients -->
+  <rect x="220" y="230" width="240" height="60" stroke="#1f2937" stroke-width="2" fill="none" rx="6"/>
+  <text x="340" y="250" font-size="13" fill="#1f2937" text-anchor="middle" font-family="sans-serif">Transport Coefficients</text>
+  
+  <!-- Top left: Linearised operator -->
+  <rect x="60" y="30" width="160" height="40" stroke="#1f2937" stroke-width="2" fill="none" rx="4"/>
+  <text x="140" y="66.1" font-size="12" fill="#1f2937" text-anchor="middle" font-family="sans-serif">Linearised Operator L[φ]</text>
+  <!-- Top right: Chapman-Enskog -->
+  <rect x="340" y="30" width="160" height="40" stroke="#1f2937" stroke-width="2" fill="none" rx="4"/>
+  <text x="420" y="55" font-size="12" fill="#1f2937" text-anchor="middle" font-family="sans-serif">Chapman-Enskog</text>
+  <!-- Bottom strip -->
+  <rect x="14" y="286" width="532" height="30" fill="#1f2937"/>
+  <text x="280" y="279.5" font-size="14" fill="#fbf7ec" text-anchor="middle" font-family="sans-serif">Non‑equilibrium Statistical Mechanics</text>
+</svg></div>
+  <figcaption>Non‑equilibrium Statistical Mechanics: Boltzmann Equation and Transport Coefficients</figcaption>
+</figure>
+
 <p>The Boltzmann equation governs the time evolution of the single‑particle distribution function f(r, p, t) in a dilute gas: ∂f/∂t + (p/m)·∇<sub>r</sub>f + F·∇<sub>p</sub>f = C[f], where C[f] is the collision integral. For binary elastic collisions C[f] = ∫ d<sup>3</sup>p<sub>1</sub> dΩ |v−v<sub>1</sub>| (dσ/dΩ) [f′f<sub>1</sub>′ − f f<sub>1</sub>], with primed quantities denoting post‑collision momenta. The H‑theorem follows from the identity dH/dt = ∫ d<sup>3</sup>p C[f] ln f ≤ 0, where H = ∫ f ln f d<sup>3</sup>p, establishing the approach to the Maxwell‑Boltzmann equilibrium distribution f<sub>eq</sub> ∝ exp(−β(p<sup>2</sup>/2m + U(r))).</p>
 <p>Transport coefficients are obtained by solving the linearised Boltzmann equation near equilibrium. Writing f = f<sub>eq</sub>(1 + φ) with φ ≪ 1, the linearised collision operator L[φ] = −C[f<sub>eq</sub>φ] is self‑adjoint with respect to the inner product ⟨g|h⟩ = ∫ f<sub>eq</sub> g h d<sup>3</sup>p. The Chapman‑Enskog expansion expresses φ as a linear combination of the thermodynamic forces (∇T, ∇μ, velocity gradients). For a monatomic gas the shear viscosity η = (5/16) (m k<sub>B</sub>T/π)<sup>1/2</sup> / σ, thermal conductivity κ = (15/4) (k<sub>B</sub>/m) η, and diffusion coefficient D = (3/8) (k<sub>B</sub>T/πm)<sup>1/2</sup> / (nσ), where σ is the total cross section. The Prandtl number Pr = c<sub>p</sub>η/κ = 2/3 for a hard‑sphere gas, a classic result that appears in both theoretical and experimental questions.</p>
 <p>Beyond the dilute limit, the Boltzmann equation is generalised to the Boltzmann‑Enskog equation for dense gases and to the Boltzmann‑Uehling‑Uhlenbeck equation for quantum gases, where the collision term acquires Bose enhancement or Pauli blocking factors (1 ± f). In the relaxation‑time approximation C[f] ≈ −(f−f<sub>eq</sub>)/τ, the Navier‑Stokes equations emerge with η = n m τ ⟨v<sup>2</sup>⟩/3. This approximation is widely used in semiconductor transport (drift‑diffusion models) and in the kinetic theory of the quark‑gluon plasma. For the optional paper, be prepared to derive the linearised collision operator for a given cross section, to compute η and κ for hard spheres, and to discuss the limitations of the molecular‑chaos assumption (Stosszahlansatz).</p>
 
 <h3>Quantum Optics: Coherent States, Squeezing, and Photon Statistics</h3>
+<!-- passage-cartoon:3064a5857e8a -->
+<figure class="passage-cartoon" data-cartoon="3064a5857e8a">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect width="560" height="320" fill="#fbf7ec"/>
+  <!-- Central: Balanced scale for coherent state -->
+  <line x1="280" y1="50" x2="280" y2="120" stroke="#1f2937" stroke-width="3"/>
+  <line x1="220" y1="120" x2="340" y2="120" stroke="#1f2937" stroke-width="3"/>
+  <circle cx="220" cy="130" r="20" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <circle cx="340" cy="130" r="20" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <text x="220" y="160" text-anchor="middle" font-size="13" fill="#1f2937">Coherent State</text>
+  <text x="340" y="160" text-anchor="middle" font-size="13" fill="#1f2937">Poissonian</text>
+  <text x="280" y="40" text-anchor="middle" font-size="13" fill="#1f2937">ΔX ΔP = ħ/2</text>
+
+  <!-- Left: Thermal bunching -->
+  <circle cx="100" cy="100" r="15" fill="#1f2937"/>
+  <circle cx="130" cy="100" r="15" fill="#1f2937"/>
+  <circle cx="115" cy="75" r="15" fill="#1f2937"/>
+  <text x="115" y="130" text-anchor="middle" font-size="13" fill="#1f2937">Thermal g²=2</text>
+
+  <!-- Right: Fock antibunching -->
+  <circle cx="460" cy="100" r="15" fill="#1f2937"/>
+  <text x="460" y="130" text-anchor="middle" font-size="13" fill="#1f2937">Fock g²=0</text>
+
+  <!-- Top: Squeezed ellipse -->
+  <ellipse cx="280" cy="230" rx="60" ry="20" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <ellipse cx="280" cy="230" rx="20" ry="60" fill="none" stroke="#1f2937" stroke-width="3" stroke-dasharray="5,5"/>
+  <text x="280" y="210" text-anchor="middle" font-size="13" fill="#1f2937">Squeezed Vacuum</text>
+  <text x="280" y="300" text-anchor="middle" font-size="13" fill="#1f2937">ΔX²↓ ΔP²↑</text>
+
+  <!-- Bottom: Jaynes-Cummings ladder -->
+  <line x1="180" y1="260" x2="180" y2="290" stroke="#1f2937" stroke-width="3"/>
+  <line x1="380" y1="260" x2="380" y2="290" stroke="#1f2937" stroke-width="3"/>
+  <line x1="180" y1="275" x2="380" y2="275" stroke="#1f2937" stroke-width="2" stroke-dasharray="4,4"/>
+  <circle cx="180" cy="260" r="8" fill="#1f2937"/>
+  <circle cx="380" cy="260" r="8" fill="#1f2937"/>
+  <circle cx="180" cy="290" r="8" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <circle cx="380" cy="290" r="8" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <text x="280" y="255" text-anchor="middle" font-size="13" fill="#1f2937">Rabi Splitting 2g√(n+1)</text>
+
+  <!-- Caption strip -->
+  
+  
+</svg></div>
+  <figcaption>Quantum Optics: Coherent States, Squeezing, and Photon Statistics</figcaption>
+</figure>
+
 <p>Coherent states |α⟩ are eigenstates of the annihilation operator a|α⟩ = α|α⟩, with α ∈ ℂ. They form an overcomplete basis and minimise the Heisenberg uncertainty product ΔX ΔP = ħ/2, where X = (a + a†)/√2 and P = (a − a†)/(i√2). The photon‑number distribution is Poissonian: P(n) = e<sup>−|α|<sup>2</sup></sup> |α|<sup>2n</sup>/n!. The second‑order correlation function g<sup>(2)</sup>(0) = ⟨a†a†aa⟩/⟨a†a⟩<sup>2</sup> equals 1 for a coherent state, indicating no photon bunching or antibunching. In contrast, a thermal state yields g<sup>(2)</sup>(0) = 2 (bunching), while a single‑photon Fock state gives g<sup>(2)</sup>(0) = 0 (antibunching).</p>
 <p>Squeezed states are generated by the unitary operator S(ξ) = exp[½(ξ* a<sup>2</sup> − ξ a†<sup>2</sup>)] acting on the vacuum, with ξ = r e<sup>iθ</sup>. They reduce the variance of one quadrature below the vacuum level at the expense of increased variance in the conjugate quadrature: ΔX<sub>θ</sub><sup>2</sup> = (ħ/2) e<sup>−2r</sup>, ΔP<sub>θ</sub><sup>2</sup> = (ħ/2) e<sup>+2r</sup>. The photon‑number distribution of a squeezed vacuum contains only even photon numbers and exhibits oscillations. Squeezing is a key resource in gravitational‑wave interferometers (LIGO) where the phase quadrature is squeezed to improve shot‑noise limited sensitivity.</p>
 <p>The Jaynes‑Cummings model describes a two‑level atom coupled to a single cavity mode: H = ħω a†a + ½ħω<sub>0</sub>σ<sub>z</sub> + ħg (a†σ<sub>−</sub> + aσ<sub>+</sub>). In the resonant case ω = ω<sub>0</sub> the eigenstates are dressed states |±, n⟩ = (|e, n⟩ ± |g, n+1⟩)/√2 with energies E<sub>±,n</sub> = ħω(n+½) ± ħg√(n+1). The vacuum Rabi splitting 2g√(n+1) is observable in cavity QED experiments. For an initial coherent field the atomic inversion exhibits collapses and revivals, a hallmark of the quantised field. Mastery of the coherent‑state algebra, the squeezing transformation, and the Jaynes‑Cummings ladder is required for problems on photon statistics, quantum non‑demolition measurements, and quantum information protocols.</p>
