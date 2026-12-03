@@ -1,81 +1,10 @@
 {
- "generatedAt": "2026-12-03T03:49:49.933Z",
+ "generatedAt": "2026-12-03T03:52:20.257Z",
  "lessonsAudited": 19,
- "flagged": 7,
+ "flagged": 0,
  "applied": 0,
- "modelCalls": 9,
- "modelFailures": 134,
+ "modelCalls": 12,
+ "modelFailures": 109,
  "deadlineHit": false,
- "problems": [
-  {
-   "file": "rrb-station-master/course/reasoning/lesson-blood-relation.html",
-   "quote": "A = +2, B = +1, C = +1, D = 0. The gap between A and D is 2 generations, correctly identifying A as D’s grandfather",
-   "problem": "In the described family structure, A is the step-grandfather of D, not the biological grandfather. The biological line passes through B only, and C (D's biological parent) is not A's child.",
-   "correction": "A = +2, B = +1, C = +1, D = 0. The gap between A and D is 2 generations, correctly identifying A as D’s step-grandfather",
-   "confidence": "high",
-   "verified": true,
-   "verifierReason": "Original mislabels step-grandfather as biological grandfather; correction accurately fixes relationship term.",
-   "applied": false
-  },
-  {
-   "file": "rrb-station-master/course/reasoning/lesson-blood-relation.html",
-   "quote": "Define the basis: gender = 0 for male, 1 for female; generation = integer offset from the reference person. The elementary matrices are: Father = [[1,0],[1,0]] (adds +1 generation, forces male), Mothe",
-   "problem": "The matrix definitions are mathematically incorrect for the described operations. 2x2 matrices cannot represent affine transformations (generation increment) on a 2D state vector (gender, generation) as described; they would require 3x3 matrices in homogeneous coordinates or a different algebraic st",
-   "correction": "Represent transformations using affine maps or 3x3 matrices in homogeneous coordinates. For example, Father: gender→0, generation→generation+1.",
-   "confidence": "high",
-   "verified": true,
-   "verifierReason": "2×2 matrices cannot add constants to generation; affine/homogeneous representation is mathematically necessary.",
-   "applied": false
-  },
-  {
-   "file": "rrb-station-master/course/reasoning/lesson-blood-relation.html",
-   "quote": "Apply the Bellman‑Ford algorithm (or a simple topological relaxation because the graph is acyclic in the generation dimension) to find the minimal feasible birth years.",
-   "problem": "The constraint graph for birth years is not necessarily acyclic; marriage edges (spouses ≈ same age) create undirected cycles (A ≈ B, B ≈ C), and adoption/step links can create cycles across generations, making Bellman-Ford necessary for general difference constraints, not just topological relaxatio",
-   "correction": "Apply the Bellman‑Ford algorithm to find the minimal feasible birth years, as the constraint graph may contain cycles from marriage and adoption links.",
-   "confidence": "high",
-   "verified": true,
-   "verifierReason": "Marriage edges create undirected cycles; topological sort insufficient, Bellman-Ford required for general difference constraints.",
-   "applied": false
-  },
-  {
-   "file": "rrb-station-master/course/reasoning/lesson-blood-relation.html",
-   "quote": "Neutral terms (spouse, sibling, parent, child) add a parity constraint: spouses must have opposite genders unless a same‑sex marriage flag is present; siblings share no gender constraint.",
-   "problem": "The term 'parity constraint' is misused; spouse gender opposition is a binary inequality constraint (X ≠ Y), not a parity (modulo 2) constraint. Parity constraints typically refer to sums modulo 2.",
-   "correction": "Neutral terms (spouse, sibling, parent, child) add constraints: spouses must have opposite genders unless a same‑sex marriage flag is present; siblings share no gender constraint.",
-   "confidence": "high",
-   "verified": true,
-   "verifierReason": "'Parity constraint' misused for binary inequality; correction removes the inaccurate term.",
-   "applied": false
-  },
-  {
-   "file": "rrb-station-master/course/reasoning/lesson-blood-relation.html",
-   "quote": "The generation index of a vertex equals the length of the longest directed path from any root ancestor (a vertex with no incoming parent edges) to that vertex.",
-   "problem": "This definition fails for disconnected graphs or multiple root ancestors from different lineages (e.g., paternal vs maternal). A person has two biological parents (two roots); the longest path from *any* root would incorrectly use the deeper lineage only. Standard genealogical generation depth is de",
-   "correction": "The generation index of a vertex equals the maximum length of a directed path from any root ancestor (a vertex with no incoming parent edges) to that vertex, computed separately for each lineage or ta",
-   "confidence": "high",
-   "verified": true,
-   "verifierReason": "Longest path from any single root ignores multiple lineages; max over all ancestral paths is correct definition.",
-   "applied": false
-  },
-  {
-   "file": "rrb-station-master/course/reasoning/lesson-blood-relation.html",
-   "quote": "In a monogamous setting each adult can have at most one spouse, which translates to a matching problem on the bipartite graph of eligible males and females.",
-   "problem": "Marriage matching is not bipartite if same-sex marriage is allowed (explicitly mentioned as possible in para 9 and 15). The graph is a general graph, not necessarily bipartite.",
-   "correction": "In a monogamous setting each adult can have at most one spouse, which translates to a matching problem on the graph of eligible individuals (bipartite if only opposite-sex marriage, general graph if s",
-   "confidence": "high",
-   "verified": true,
-   "verifierReason": "Same-sex marriage makes graph non-bipartite; correction properly conditions bipartiteness on marriage rules.",
-   "applied": false
-  },
-  {
-   "file": "rrb-station-master/course/reasoning/lesson-blood-relation.html",
-   "quote": "if A = 1950, B = 1975, then C’s birth year must be after B’s birth year plus the minimum reproductive age (usually taken as 15 years in puzzle conventions). Thus C ≥ 1990.",
-   "problem": "B is described as '25 years younger than A' (a sibling/spouse), not the parent of C. C is the grandson of A, so C's parent is a child of A (not necessarily B). The minimum reproductive age applies to C's parent, not B. The calculation incorrectly assumes B is the parent.",
-   "correction": "if A = 1950, then C’s parent (child of A) ≥ 1965, so C ≥ 1980. B’s birth year (1975) is irrelevant to C’s minimum birth year unless B is identified as C’s parent.",
-   "confidence": "high",
-   "verified": true,
-   "verifierReason": "B is sibling/spouse, not parent of C; reproductive age applies to C's actual parent (child of A).",
-   "applied": false
-  }
- ]
+ "problems": []
 }
