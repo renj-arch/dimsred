@@ -198,6 +198,24 @@ const gaps = [];
   }
 }
 
+/* 8. Previous-year papers: the site must not claim papers it does not have. */
+{
+  const pyq = readJson('data/pyq-coverage.json', null);
+  const s = (pyq && pyq.summary) || {};
+  gaps.push({
+    id: 'real-pyq',
+    area: 'Real previous-year papers',
+    open: s.realPastPapers === 0 ? 1 : 0,
+    total: 1,
+    fixer: 'scripts/ingest-pyq.js (to build)',
+    lane: 'none yet',
+    sample: [
+      s.realPastPapers === 0 ? 'no real past paper is committed (0 of 0)' : (s.realPastPapers + ' real paper(s)'),
+      'coverage of our own papers: ' + (s.generatedCoverage === null ? 'n/a' : s.generatedCoverage + '%'),
+    ],
+  });
+}
+
 const totalOpen = gaps.reduce((n, g) => n + g.open, 0);
 const out = { generatedAt: new Date().toISOString(), totalOpen, gaps };
 fs.writeFileSync(path.join(ROOT, 'data', 'site-gaps.json'), JSON.stringify(out, null, 2) + '\n');
