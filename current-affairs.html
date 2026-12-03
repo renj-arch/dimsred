@@ -6095,9 +6095,63 @@ var _staticGen_polity = GK_GENERATORS.polity;
         var _quizJsonData = null;
 
         function loadQuizJson() {
-            fetch('data/quiz.json')
-                .then(function(r) { return r.json(); })
-                .then(function(data) { _quizJsonData = data; })
+            function merge(list) {
+                if (!_quizJsonData) _quizJsonData = { questions: [] };
+                if (!_quizJsonData.questions) _quizJsonData.questions = [];
+                var have = {};
+                _quizJsonData.questions.forEach(function(q) { have[String(q.question||'').toLowerCase().slice(0,120)] = 1; });
+                (list || []).forEach(function(q) {
+                    if (!q || !q.question || !q.answer) return;
+                    var k = String(q.question).toLowerCase().slice(0,120);
+                    if (have[k]) return;
+                    have[k] = 1;
+                    _quizJsonData.questions.push(q);
+                });
+            }
+            // The dated bank the deploy ships. data/quiz.json is a sharded
+            // pointer ({"questions":[],"shardCount":N}) and its .part.N shards
+            // are neither committed nor deployed, so on the live site it is
+            // always empty -- which is why "Today" showed nothing. Read the
+            // dated bank first, then quiz.json (+ shards if they ever ship),
+            // then undated general GK so the deck is never empty.
+            fetch('data/current-affairs-quiz.json')
+                .then(function(r) { return r.ok ? r.json() : null; })
+                .then(function(d) { if (d && d.questions) merge(d.questions); })
+                .catch(function() {})
+                .then(function() {
+                    return fetch('data/quiz.json').then(function(r) { return r.ok ? r.json() : null; }).catch(function() { return null; });
+                })
+                .then(function(d) {
+                    if (!d) return null;
+                    if (d.shardCount) {
+                        var jobs = [];
+                        for (var i = 0; i < d.shardCount; i++) {
+                            jobs.push(fetch('data/quiz.json.part.' + i)
+                                .then(function(r) { return r.ok ? r.json() : null; })
+                                .catch(function() { return null; }));
+                        }
+                        return Promise.all(jobs).then(function(parts) {
+                            var all = [];
+                            parts.forEach(function(p) { if (p && p.questions) all = all.concat(p.questions); });
+                            return { questions: all };
+                        });
+                    }
+                    return d;
+                })
+                .then(function(d) { if (d && d.questions) merge(d.questions); })
+                .catch(function() {})
+                .then(function() {
+                    if (_quizJsonData && _quizJsonData.questions && _quizJsonData.questions.length) return null;
+                    return fetch('data/mega-quiz.json').then(function(r) { return r.ok ? r.json() : null; }).catch(function() { return null; });
+                })
+                .then(function(d) {
+                    if (!d) return;
+                    var list = Array.isArray(d) ? d : (d.questions || []);
+                    merge(list.map(function(q) {
+                        return { question: q.q || q.question, answer: q.a || q.answer, options: q.options || null,
+                                 category: q.subject || q.sub || q.category || 'General', fact: q.fact || '', pubDate: '' };
+                    }));
+                })
                 .catch(function() {});
         }
 
@@ -6113,6 +6167,27 @@ var _staticGen_polity = GK_GENERATORS.polity;
                         if (isValidAnswer(q.a) && !isTrash(q)) results.push(q);
                     }
                 });
+            }
+            // A fresh day can legitimately hold fewer than a handful of stories.
+            // Rather than hand the reader an empty deck, fall back to the most
+            // recent questions that DO exist, and label them with the date they
+            // are from, so the window stays honest instead of silently widening.
+            if (results.length < 5) {
+                var all = [];
+                ((_quizJsonData && _quizJsonData.questions) || []).forEach(function(qa) {
+                    if (!qa.pubDate) return;
+                    var q2 = { q: qa.question, a: qa.answer, hint: qa.category || '', fact: qa.fact || qa.explanation || '', _pubDate: qa.pubDate };
+                    q2.opts = qa.options && qa.options.length >= 2 ? qa.options.slice() : null;
+                    if (!q2.opts) q2.opts = buildOptions(q2.a);
+                    if (isValidAnswer(q2.a) && !isTrash(q2)) all.push(q2);
+                });
+                all.sort(function(a, b) { return String(b._pubDate).localeCompare(String(a._pubDate)); });
+                if (all.length) {
+                    var latest = String(all[0]._pubDate).slice(0, 10);
+                    var picked = all.slice(0, 20);
+                    picked.forEach(function(q3) { q3.hint = (q3.hint ? q3.hint + ' - ' : '') + 'latest available (' + latest + ')'; });
+                    if (!results.length) results = picked;
+                }
             }
             return results;
         }
