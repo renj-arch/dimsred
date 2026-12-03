@@ -1,10 +1,51 @@
 {
- "generatedAt": "2026-12-03T05:29:13.543Z",
+ "generatedAt": "2026-12-03T05:31:53.986Z",
  "lessonsAudited": 19,
- "flagged": 0,
+ "flagged": 4,
  "applied": 0,
- "modelCalls": 1,
- "modelFailures": 111,
+ "modelCalls": 11,
+ "modelFailures": 104,
  "deadlineHit": false,
- "problems": []
+ "problems": [
+  {
+   "file": "jee/course/maths/lesson-limits-continuity.html",
+   "quote": "| f ( x ) − f ( x₀ )| x − x₀ |",
+   "problem": "Missing '<' between absolute value expressions in the definition of pointwise continuity.",
+   "correction": "| f ( x ) − f ( x₀ )| < | x − x₀ |",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Standard ε-δ definition requires '<' between absolute values; correction is accurate.",
+   "applied": false
+  },
+  {
+   "file": "jee/course/maths/lesson-limits-continuity.html",
+   "quote": "the series converge only for | x | x = 1 under certain conditions on α)",
+   "problem": "Garbled text: missing comparison operator and upper bound for radius of convergence of ln(1+x) and (1+x)^α series.",
+   "correction": "the series converge only for | x | < 1 (and at x = 1 under certain conditions on α)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Radius of convergence for ln(1+x) and (1+x)^α is |x|<1; correction restores proper inequality and endpoint condition.",
+   "applied": false
+  },
+  {
+   "file": "jee/course/maths/lesson-limits-continuity.html",
+   "quote": "C( n , k ) = n !/( k !( n − k !))",
+   "problem": "Missing closing parenthesis in binomial coefficient denominator.",
+   "correction": "C( n , k ) = n !/( k !( n − k )!)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Denominator should be k!(n-k)!; correction adds missing parenthesis correctly.",
+   "applied": false
+  },
+  {
+   "file": "jee/course/maths/lesson-limits-continuity.html",
+   "quote": "| f n ( x ) − f ( x )| ε",
+   "problem": "Missing '<' in definition of uniform convergence.",
+   "correction": "| f n ( x ) − f ( x )| < ε",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Uniform convergence definition requires |f_n(x)-f(x)|<ε; correction adds missing '<'.",
+   "applied": false
+  }
+ ]
 }
