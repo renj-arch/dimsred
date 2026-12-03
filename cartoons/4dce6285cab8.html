@@ -20,36 +20,48 @@ h1{font-size:1.5em;margin:0 0 6px}
 </style></head><body><div class="wrap"><p><a href="/cartoons/">← All cartoons</a></p>
 <h1>Probabilistic Reasoning and Bayesian Updating for Data Sufficiency</h1>
 <p class="meta">Logical Reasoning · <a href="/upsc/course/csat/lesson-logical-reasoning">Read the lesson →</a></p>
-<div class="hero"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 320" width="560" height="320">
-  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
-  <!-- Node B -->
-  <circle cx="150" cy="150" r="40" stroke="#1f2937" stroke-width="3" fill="white"/>
-  <text x="150" y="155" text-anchor="middle" dominant-baseline="middle" font-size="24" fill="#1f2937">B</text>
-  <!-- Node A -->
-  <circle cx="400" cy="150" r="40" stroke="#1f2937" stroke-width="3" fill="white"/>
-  <text x="400" y="155" text-anchor="middle" dominant-baseline="middle" font-size="24" fill="#1f2937">A</text>
-  <!-- Arrow B -> A -->
-  <line x1="190" y1="150" x2="360" y2="150" stroke="#1f2937" stroke-width="3"/>
-  <polygon points="360,150 345,140 345,160" fill="#1f2937"/>
-  <!-- CPT for B -->
-  <rect x="80" y="210" width="140" height="50" stroke="#1f2937" stroke-width="2" fill="white"/>
-  <text x="150" y="235" text-anchor="middle" dominant-baseline="middle" font-size="16" fill="#1f2937">P(B)=0.5</text>
-  <!-- CPT for A -->
-  <rect x="340" y="210" width="180" height="80" stroke="#1f2937" stroke-width="2" fill="white"/>
-  <text x="430" y="235" text-anchor="middle" dominant-baseline="middle" font-size="16" fill="#1f2937">P(A|B)=0.6</text>
-  <text x="430" y="265" text-anchor="middle" dominant-baseline="middle" font-size="16" fill="#1f2937">P(A|¬B)= ?</text>
-  <!-- Magnifying glass on missing entry -->
-  <circle cx="430" cy="265" r="15" stroke="#1f2937" stroke-width="2" fill="none"/>
-  <line x1="445" y1="280" x2="460" y2="295" stroke="#1f2937" stroke-width="2"/>
-  <!-- Labels -->
-  <text x="100" y="50" font-size="16" fill="#1f2937">Bayesian net</text>
-  <text x="100" y="80" font-size="16" fill="#1f2937">CPT incomplete</text>
-  <text x="400" y="50" text-anchor="end" font-size="16" fill="#1f2937">d‑separation</text>
-  <text x="400" y="80" text-anchor="end" font-size="16" fill="#1f2937">Missing P(A|¬B)</text>
-  <text x="280" y="120" text-anchor="middle" font-size="16" fill="#1f2937">Insufficient</text>
-  <text x="280" y="190" text-anchor="middle" font-size="16" fill="#1f2937">Checklist</text>
+<div class="hero"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect width="560" height="320" fill="#fbf7ec"/>
+  <g stroke="#1f2937" stroke-width="3" fill="none">
+    <!-- Central Bayesian network: B -> A with missing CPT -->
+    <circle cx="280" cy="100" r="30"/> <!-- B node -->
+    <circle cx="280" cy="180" r="30"/> <!-- A node -->
+    <path d="M280 130 L280 150" marker-end="url(#arrow)"/>
+    <defs>
+      <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+        <path d="M0,0 L0,6 L9,3 z" fill="#1f2937"/>
+      </marker>
+    </defs>
+    <!-- CPT table for B (complete) -->
+    <rect x="120" y="70" width="100" height="60" stroke-width="2"/>
+    <line x1="120" y1="100" x2="220" y2="100" stroke-width="2"/>
+    <line x1="170" y1="70" x2="170" y2="130" stroke-width="2"/>
+    <!-- CPT table for A|B (incomplete - missing row) -->
+    <rect x="340" y="150" width="140" height="80" stroke-width="2" stroke-dasharray="5,5"/>
+    <line x1="340" y1="180" x2="480" y2="180" stroke-width="2" stroke-dasharray="5,5"/>
+    <line x1="340" y1="210" x2="480" y2="210" stroke-width="2" stroke-dasharray="5,5"/>
+    <line x1="340" y1="240" x2="480" y2="240" stroke-width="2" stroke-dasharray="5,5"/>
+    <line x1="410" y1="150" x2="410" y2="230" stroke-width="2" stroke-dasharray="5,5"/>
+    <!-- Red X over missing CPT entry -->
+    <line x1="420" y1="215" x2="470" y2="235" stroke-width="3" stroke="#1f2937"/>
+    <line x1="470" y1="215" x2="420" y2="235" stroke-width="3" stroke="#1f2937"/>
+    <!-- Question mark for P(A) -->
+    <text x="280" y="240" font-size="28" text-anchor="middle" font-family="serif" fill="#1f2937">P(A) = ?</text>
+    <!-- Left: Statement 1 -->
+    <rect x="20" y="40" width="180" height="50" rx="5" stroke-width="2"/>
+    <text x="110" y="68" font-size="13" text-anchor="middle" font-family="sans-serif" fill="#1f2937">Stmt 1: P(A|B)=0.6</text>
+    <!-- Right: Statement 2 -->
+    <rect x="360" y="40" width="180" height="50" rx="5" stroke-width="2"/>
+    <text x="450" y="68" font-size="13" text-anchor="middle" font-family="sans-serif" fill="#1f2937">Stmt 2: P(B)=0.5</text>
+    <!-- Bottom left: Missing P(A|¬B) -->
+    <rect x="20" y="250" width="200" height="40" rx="5" stroke-width="2" stroke-dasharray="5,5"/>
+    
+    <!-- Bottom right: Insufficient -->
+    <rect x="340" y="250" width="200" height="40" rx="5" stroke-width="2"/>
+    
+  </g>
   <!-- Caption strip -->
-  <line x1="0" y1="280" x2="560" y2="280" stroke="#1f2937" stroke-width="1"/>
-  <text x="280" y="305" text-anchor="middle" dominant-baseline="middle" font-size="14" fill="#1f2937">Probabilistic Reasoning and Bayesian Updating for Data Sufficiency</text>
+  <rect x="14" y="290" width="532" height="22" fill="#1f2937"/>
+  <text x="280" y="284" font-size="12" text-anchor="middle" font-family="sans-serif" fill="#fbf7ec">Probabilistic Reasoning &amp; Bayesian Updating for Data Sufficiency</text>
 </svg></div>
 <p class="meta">Probabilistic Reasoning and Bayesian Updating for Data Sufficiency</p></div></body></html>
