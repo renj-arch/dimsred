@@ -217,6 +217,65 @@
 <h3>1.3 Bending Theory and Beam Behaviour</h3>
 <p>The theory of simple bending assumes that plane sections remain plane after bending, that the material is homogeneous and isotropic, and that the beam is initially straight with a constant cross‑section. The flexure formula M/I = σ/y = E/R links bending moment M, second moment of area I, bending stress σ at a distance y from the neutral axis, Young’s modulus E, and radius of curvature R. Section modulus Z = I/y_max is used to determine the maximum stress for a given moment. Economic sections are those that provide the required section modulus with minimum weight, often achieved by shaping the cross‑section to place material far from the neutral axis. Shear stress distribution varies across the depth; for rectangular sections it is parabolic with a maximum of 1.5 times the average shear stress, while for I‑sections the web carries most of the shear. The relationship between load, shear force, and bending moment (dV/dx = -w, dM/dx = V) enables the construction of shear force and bending moment diagrams for cantilever, simply supported, and overhanging beams under point loads, uniformly distributed loads, uniformly varying loads, and applied couples.</p>
 <h3>1.4 Column Buckling and Stability</h3>
+<!-- passage-cartoon:64ebf2f88af4 -->
+<figure class="passage-cartoon" data-cartoon="64ebf2f88af4">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
+  <!-- Central column with buckling arrow -->
+  <rect x="260" y="60" width="40" height="180" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <path d="M260 150 Q220 150 220 120" fill="none" stroke="#1f2937" stroke-width="3" stroke-dasharray="6,4"/>
+  <path d="M300 150 Q340 150 340 120" fill="none" stroke="#1f2937" stroke-width="3" stroke-dasharray="6,4"/>
+  <line x1="280" y1="60" x2="280" y2="240" stroke="#1f2937" stroke-width="2" stroke-dasharray="4,4"/>
+  <!-- End condition icons -->
+  <g transform="translate(80, 80)">
+    <line x1="0" y1="0" x2="40" y2="0" stroke="#1f2937" stroke-width="3"/>
+    <circle cx="0" cy="0" r="5" fill="#1f2937"/>
+    <circle cx="40" cy="0" r="5" fill="#1f2937"/>
+  </g>
+  <g transform="translate(80, 140)">
+    <line x1="0" y1="0" x2="40" y2="0" stroke="#1f2937" stroke-width="3"/>
+    <rect x="-3" y="-8" width="6" height="16" fill="#1f2937"/>
+    <rect x="37" y="-8" width="6" height="16" fill="#1f2937"/>
+  </g>
+  <g transform="translate(80, 200)">
+    <line x1="0" y1="0" x2="40" y2="0" stroke="#1f2937" stroke-width="3"/>
+    <rect x="-3" y="-8" width="6" height="16" fill="#1f2937"/>
+    <circle cx="40" cy="0" r="5" fill="#1f2937"/>
+  </g>
+  <g transform="translate(80, 260)">
+    <line x1="0" y1="0" x2="40" y2="0" stroke="#1f2937" stroke-width="3"/>
+    <circle cx="0" cy="0" r="5" fill="#1f2937"/>
+    <rect x="37" y="-8" width="6" height="16" fill="#1f2937"/>
+  </g>
+  <!-- Kern shapes -->
+  <g transform="translate(420, 80)">
+    <polygon points="30,0 60,15 30,30 0,15" fill="none" stroke="#1f2937" stroke-width="2"/>
+    <rect x="0" y="0" width="60" height="30" fill="none" stroke="#1f2937" stroke-width="1" stroke-dasharray="3,3"/>
+  </g>
+  <g transform="translate(440, 150)">
+    <circle cx="15" cy="15" r="15" fill="none" stroke="#1f2937" stroke-width="2"/>
+    <circle cx="15" cy="15" r="7.5" fill="none" stroke="#1f2937" stroke-width="1" stroke-dasharray="3,3"/>
+  </g>
+  <g transform="translate(440, 220)">
+    <circle cx="15" cy="15" r="15" fill="none" stroke="#1f2937" stroke-width="2"/>
+    <circle cx="15" cy="15" r="10" fill="none" stroke="#1f2937" stroke-width="1" stroke-dasharray="3,3"/>
+  </g>
+  <!-- Labels -->
+  <text x="280" y="40" text-anchor="middle" font-size="14" fill="#1f2937">Slenderness λ = lₑ/k</text>
+  <text x="91.8" y="70" text-anchor="end" font-size="12" fill="#1f2937">Hinged-Hinged</text>
+  <text x="78.6" y="130" text-anchor="end" font-size="12" fill="#1f2937">Fixed-Fixed</text>
+  <text x="72" y="190" text-anchor="end" font-size="12" fill="#1f2937">Fixed-Free</text>
+  <text x="85.2" y="250" text-anchor="end" font-size="12" fill="#1f2937">Fixed-Pinned</text>
+  <text x="448.4" y="70" text-anchor="start" font-size="12" fill="#1f2937">Rectangular Kern</text>
+  <text x="468.2" y="155" text-anchor="start" font-size="12" fill="#1f2937">Circular Kern</text>
+  <text x="480" y="225" text-anchor="start" font-size="12" fill="#1f2937">Hollow Kern</text>
+  <!-- Caption strip -->
+  <rect x="14" y="290" width="532" height="20" fill="#1f2937"/>
+  <text x="280" y="283.8" text-anchor="middle" font-size="13" fill="#fbf7ec">1.4 Column Buckling and Stability</text>
+</svg></div>
+  <figcaption>1.4 Column Buckling and Stability</figcaption>
+</figure>
+
 <p>Columns are classified as short or long based on their slenderness ratio λ = l_e/k, where l_e is the effective length and k is the radius of gyration. Euler’s critical load P_cr = π²EI / l_e² applies to long columns with ideal end conditions: both ends hinged (l_e = L), both ends fixed (l_e = 0.5L), one end fixed and the other free (l_e = 2L), and one end fixed and the other pinned (l_e = 0.7L). Rankine’s formula combines material crushing strength σ_c and Euler buckling to give a unified expression P = σ_c A / [1 + a (l_e/k)²], where a is Rankine’s constant dependent on material. Johnson’s empirical formula and the Perry‑Robertson formula provide alternative approaches for intermediate slenderness. For eccentrically loaded columns, the kern of the section defines the region within which the load may be applied without causing tension; <span class="model-fix" style="color:#34d399;border-bottom:1px dotted #34d399" title="The kern of a rectangular section is a rhombus with diagonals of length d/3 and b/3 (or bounded by the middle-third lines). The values d/6 and b/6 are the distances from the centroid to the kern boundaries along the principal axes, not the dimensions of the rhombus.">for a rectangular section the kern is a rhombus with diagonals d/3 and b/3</span>, for a solid circular section it is a circle of diameter d/4, and for a hollow circular section the kern diameter is (d_o² + d_i²) / (2 d_o). The middle‑third rule for rectangular sections and the middle‑quarter rule for circular sections are practical design checks to ensure no tensile stress develops.</p>
 
 <h2>2. Structural Analysis and Design</h2>
@@ -403,6 +462,67 @@
 <h3>3.3 Shear Strength of Soils</h3>
 <p>The shear strength of soil is expressed by the Mohr‑Coulomb failure criterion τ = c′ + σ′ tan φ′, where c′ is the effective cohesion and φ′ the effective angle of internal friction. For coarse‑grained soils c′ ≈ 0 and strength is frictional; for saturated clays under undrained conditions the total stress parameters c_u and φ_u = 0 are used. Laboratory tests include the direct shear test, triaxial compression test (UU, CU, CD), and unconfined compression test for cohesive soils. The triaxial test provides the stress‑strain behaviour, the effective stress path, and the determination of c′ and φ′ from the Mohr circles at failure. The critical state concept defines a unique line in the e‑ln p′ space where soil deforms at constant volume and constant stress ratio; the critical state friction angle φ_cs is a fundamental property. Dilatancy, the tendency of dense sands to expand during shearing, influences the peak strength and post‑peak softening.</p>
 <h3>3.4 Earth Pressure Theories</h3>
+<!-- passage-cartoon:644d7524b605 -->
+<figure class="passage-cartoon" data-cartoon="644d7524b605">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect width="560" height="320" fill="#fbf7ec"/>
+  
+  <!-- Central visual metaphor: Two walls side by side showing Rankine vs Coulomb -->
+  <!-- Rankine Wall (left) - smooth, vertical, horizontal backfill -->
+  <rect x="60" y="80" width="20" height="120" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <polygon points="80,80 200,80 200,200 80,200" fill="none" stroke="#1f2937" stroke-width="2" stroke-dasharray="4,4"/>
+  <line x1="80" y1="80" x2="140" y2="200" stroke="#1f2937" stroke-width="2" stroke-dasharray="2,2"/>
+  <line x1="140" y1="200" x2="200" y2="80" stroke="#1f2937" stroke-width="1" stroke-dasharray="2,2"/>
+  
+  <!-- Coulomb Wall (right) - battered, rough, sloping backfill -->
+  <polygon points="380,80 400,80 410,200 390,200" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <polygon points="400,80 500,60 500,200 410,200" fill="none" stroke="#1f2937" stroke-width="2" stroke-dasharray="4,4"/>
+  <line x1="400" y1="80" x2="460" y2="200" stroke="#1f2937" stroke-width="2" stroke-dasharray="2,2"/>
+  <line x1="460" y1="200" x2="500" y2="60" stroke="#1f2937" stroke-width="1" stroke-dasharray="2,2"/>
+  
+  <!-- Failure planes -->
+  <line x1="80" y1="80" x2="160" y2="200" stroke="#1f2937" stroke-width="2.5"/>
+  <line x1="400" y1="80" x2="470" y2="200" stroke="#1f2937" stroke-width="2.5"/>
+  
+  <!-- Pressure triangles -->
+  <polygon points="80,80 80,200 120,200" fill="#1f2937" fill-opacity="0.15" stroke="#1f2937" stroke-width="1.5"/>
+  <polygon points="400,80 400,200 440,200" fill="#1f2937" fill-opacity="0.15" stroke="#1f2937" stroke-width="1.5"/>
+  
+  <!-- H/3 markers -->
+  <line x1="55" y1="160" x2="65" y2="160" stroke="#1f2937" stroke-width="2"/>
+  <line x1="55" y1="160" x2="60" y2="155" stroke="#1f2937" stroke-width="1.5"/>
+  <line x1="55" y1="160" x2="60" y2="165" stroke="#1f2937" stroke-width="1.5"/>
+  <line x1="425" y1="160" x2="435" y2="160" stroke="#1f2937" stroke-width="2"/>
+  <line x1="425" y1="160" x2="430" y2="155" stroke="#1f2937" stroke-width="1.5"/>
+  <line x1="425" y1="160" x2="430" y2="165" stroke="#1f2937" stroke-width="1.5"/>
+  
+  <!-- Tension crack on Rankine side -->
+  <line x1="80" y1="100" x2="100" y2="100" stroke="#1f2937" stroke-width="2" stroke-dasharray="3,3"/>
+  <line x1="80" y1="105" x2="100" y2="105" stroke="#1f2937" stroke-width="2" stroke-dasharray="3,3"/>
+  
+  <!-- Surcharge arrow on Coulomb side -->
+  <line x1="500" y1="50" x2="500" y2="60" stroke="#1f2937" stroke-width="2" marker-end="url(#arrow)"/>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#1f2937"/>
+    </marker>
+  </defs>
+  
+  <!-- Labels -->
+  <text x="140" y="65" font-family="Georgia, serif" font-size="13" fill="#1f2937" text-anchor="middle">Rankine Theory</text>
+  <text x="450" y="65" font-family="Georgia, serif" font-size="13" fill="#1f2937" text-anchor="middle">Coulomb Theory</text>
+  <text x="140" y="225" font-family="Georgia, serif" font-size="12" fill="#1f2937" text-anchor="middle">Kₐ = tan²(45°–φ/2)</text>
+  <text x="450" y="225" font-family="Georgia, serif" font-size="12" fill="#1f2937" text-anchor="middle">δ, β, α included</text>
+  <text x="140" y="245" font-family="Georgia, serif" font-size="12" fill="#1f2937" text-anchor="middle">Smooth wall</text>
+  <text x="450" y="245" font-family="Georgia, serif" font-size="12" fill="#1f2937" text-anchor="middle">Rough wall</text>
+  
+  <!-- Bottom caption strip -->
+  <rect x="14" y="286" width="532" height="20" fill="#1f2937" fill-opacity="0.08" stroke="#1f2937" stroke-width="0.5"/>
+  <text x="280" y="280" font-family="Georgia, serif" font-size="12" fill="#1f2937" text-anchor="middle">3.4 Earth Pressure Theories</text>
+</svg></div>
+  <figcaption>3.4 Earth Pressure Theories</figcaption>
+</figure>
+
 <p>Lateral earth pressure on retaining structures is estimated using Rankine’s and Coulomb’s theories. Rankine’s theory assumes a smooth, vertical wall and a horizontal backfill, giving active pressure coefficient K_a = tan²(45° – φ′/2) and passive coefficient K_p = tan²(45° + φ′/2). Coulomb’s theory accounts for wall friction δ, backfill slope β, and wall batter α, yielding a more general expression for K_a that reduces to Rankine’s when δ = 0, β = 0, α = 0. The active thrust acts at a height H/3 from the base for a triangular distribution, while the passive resistance acts at H/3 for a triangular distribution. For cohesive backfills, the tension crack depth z_c = 2c′/γ √K_a reduces the active thrust. The effect of surcharge loads is incorporated by adding a uniform pressure q K_a. The choice between Rankine and Coulomb depends on the wall roughness and backfill geometry; Coulomb’s method is preferred for rough walls and sloping backfills.</p>
 
 <table>
@@ -647,6 +767,43 @@
 <p>In practice, CSSM parameters (λ, κ, M, Γ) are obtained from isotropic compression and triaxial tests. The undrained shear strength s_u for normally consolidated clay is related to the effective consolidation stress by s_u/σ_vc′ = 0.22–0.25 (empirical). For over‑consolidated clays, s_u/σ_vc′ increases with OCR^(0.8). These correlations feed into bearing capacity calculations (e.g., N_c = 5.14 for φ = 0) and settlement predictions using the elastic‑plastic stiffness derived from the current stress state. The state parameter also informs the selection of appropriate modulus degradation curves for nonlinear finite‑element analysis of deep excavations and pile groups.</p>
 
 <h3>Sediment Transport and River Engineering</h3>
+<!-- passage-cartoon:1b34833ca750 -->
+<figure class="passage-cartoon" data-cartoon="1b34833ca750">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
+  <!-- Central river profile: delta → channel → reservoir -->
+  <path d="M70,250 Q150,200 280,160 Q410,120 490,100" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <path d="M70,250 Q150,260 280,270 Q410,280 490,290" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <!-- Delta foreset (coarse sediment) -->
+  <polygon points="70,250 110,230 130,250 110,270" fill="none" stroke="#1f2937" stroke-width="2.5" stroke-dasharray="4,3"/>
+  <!-- Meander wavelength -->
+  <path d="M200,180 Q240,150 280,180 Q320,210 360,180" fill="none" stroke="#1f2937" stroke-width="2.5" stroke-dasharray="6,4"/>
+  <!-- Reservoir dam -->
+  <rect x="470" y="60" width="12" height="240" fill="#1f2937"/>
+  <!-- Sediment layers in reservoir (fine) -->
+  <line x1="380" y1="250" x2="460" y2="250" stroke="#1f2937" stroke-width="2" stroke-dasharray="2,2"/>
+  <line x1="380" y1="230" x2="460" y2="230" stroke="#1f2937" stroke-width="1.5" stroke-dasharray="2,2"/>
+  <line x1="380" y1="210" x2="460" y2="210" stroke="#1f2937" stroke-width="1" stroke-dasharray="2,2"/>
+  <!-- Shields parameter arrow -->
+  <line x1="140" y1="140" x2="140" y2="180" stroke="#1f2937" stroke-width="3" marker-end="url(#arrow)"/>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 Z" fill="#1f2937"/></marker></defs>
+  <!-- Rouse number label region -->
+  <circle cx="320" cy="140" r="8" fill="none" stroke="#1f2937" stroke-width="2"/>
+  <!-- Lacey regime formula box -->
+  <rect x="400" y="20" width="130" height="50" fill="none" stroke="#1f2937" stroke-width="2" rx="4"/>
+  <!-- Supporting images: formulas -->
+  <text x="410" y="45" font-family="sans-serif" font-size="11" fill="#1f2937">M-P-M</text>
+  <text x="410" y="60" font-family="sans-serif" font-size="11" fill="#1f2937">Engelund-Hansen</text>
+  <!-- Labels -->
+  <text x="90" y="130" font-family="sans-serif" font-size="13" fill="#1f2937" text-anchor="middle">Shields θ</text>
+  <text x="320" y="125" font-family="sans-serif" font-size="13" fill="#1f2937" text-anchor="middle">Rouse P</text>
+  <text x="120" y="290" font-family="sans-serif" font-size="13" fill="#1f2937" text-anchor="middle">Foreset (coarse)</text>
+  <text x="420" y="290" font-family="sans-serif" font-size="13" fill="#1f2937" text-anchor="middle">Live storage loss</text>
+  <text x="280" y="307.5" font-family="sans-serif" font-size="14" fill="#1f2937" text-anchor="middle">Sediment Transport & River Engineering</text>
+</svg></div>
+  <figcaption>Sediment Transport and River Engineering</figcaption>
+</figure>
+
 <h4>Incipient Motion and Transport Formulas</h4>
 <p>Sediment movement begins when the bed shear stress τ_b exceeds the critical shear stress τ_c. The Shields parameter θ = τ_b/[(γ_s – γ)·d] characterises incipient motion; for uniform sand, θ_c ≈ 0.045–0.06. Bed‑load transport is commonly estimated by the Meyer‑Peter‑Müller formula: q_b = 8·[(τ_b – τ_c)/((γ_s – γ)·d)]<sup>1</sup>.5·√[(γ_s/γ – 1)·g·d³] (kg/s/m). Suspended load uses the Rouse profile with the Rouse number P = w_s/(κ·u_*), where w_s is the settling velocity, κ = 0.41, and u_* = √(τ_b/ρ). Total load formulas such as Engelund‑Hansen (q_t = 0.05·U<sup>5</sup>/(g·S·d<sub>5</sub>0)) combine bed and suspended components for sand‑bed rivers.</p>
 <h4>River Morphology and Channel Patterns</h4>
@@ -703,6 +860,45 @@
 <li>Forgetting that the design life of a reservoir includes sedimentation loss; the live storage at the end of the design period must still meet demand.</li>
 </ul>
 <h3>Advanced Structural Dynamics and Modal Analysis</h3>
+<!-- passage-cartoon:534e0e6863de -->
+<figure class="passage-cartoon" data-cartoon="534e0e6863de">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
+  <!-- Central Building -->
+  <rect x="240" y="100" width="80" height="180" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <line x1="240" y1="140" x2="320" y2="140" stroke="#1f2937" stroke-width="2"/>
+  <line x1="240" y1="180" x2="320" y2="180" stroke="#1f2937" stroke-width="2"/>
+  <line x1="240" y1="220" x2="320" y2="220" stroke="#1f2937" stroke-width="2"/>
+  <line x1="240" y1="260" x2="320" y2="260" stroke="#1f2937" stroke-width="2"/>
+  <!-- Mode Shapes (Left) -->
+  <path d="M180 280 Q160 240 180 200 Q160 160 180 120" fill="none" stroke="#1f2937" stroke-width="2.5" stroke-dasharray="5,3"/>
+  <path d="M180 280 Q200 240 180 200 Q200 160 180 120" fill="none" stroke="#1f2937" stroke-width="2.5" stroke-dasharray="5,3"/>
+  <text x="100" y="200" font-size="13" fill="#1f2937" text-anchor="middle">Mode Shapes φᵢ</text>
+  <!-- Equation (Top) -->
+  <text x="280" y="60" font-size="14" fill="#1f2937" text-anchor="middle">M ü + C u̇ + K u = p(t)</text>
+  <!-- Response Spectrum (Right) -->
+  <polyline points="400,280 420,240 440,180 460,160 480,180 500,220 520,260" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+  <text x="480" y="130" font-size="13" fill="#1f2937" text-anchor="middle">Sₐ(T, ζ)</text>
+  <!-- SRSS vs CQC (Bottom) -->
+  <circle cx="200" cy="300" r="10" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <text x="200" y="295" font-size="10" fill="#1f2937" text-anchor="middle">SRSS</text>
+  <circle cx="360" cy="300" r="10" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <text x="360" y="295" font-size="10" fill="#1f2937" text-anchor="middle">CQC</text>
+  <line x1="210" y1="300" x2="350" y2="300" stroke="#1f2937" stroke-width="2" stroke-dasharray="4,2"/>
+  <text x="280" y="308" font-size="12" fill="#1f2937" text-anchor="middle">Closely Spaced Modes</text>
+  <!-- Base Isolator -->
+  <ellipse cx="280" cy="285" rx="40" ry="8" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <ellipse cx="280" cy="295" rx="40" ry="8" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <line x1="240" y1="285" x2="240" y2="295" stroke="#1f2937" stroke-width="2"/>
+  <line x1="320" y1="285" x2="320" y2="295" stroke="#1f2937" stroke-width="2"/>
+  <text x="280" y="275" font-size="12" fill="#1f2937" text-anchor="middle">Base Isolation</text>
+  <!-- Caption Strip -->
+  
+  
+</svg></div>
+  <figcaption>Advanced Structural Dynamics and Modal Analysis</figcaption>
+</figure>
+
 <p>Structural dynamics extends static analysis by incorporating inertia and damping forces that arise from time‑varying loads such as wind gusts, machinery vibration, and earthquake ground motion. The equation of motion for a linear multi‑degree‑of‑freedom (MDOF) system is <strong>M ü + C u̇ + K u = p(t)</strong>, where <strong>M</strong>, <strong>C</strong>, <strong>K</strong> are the mass, damping, and stiffness matrices, <strong>u</strong> the displacement vector, and <strong>p(t)</strong> the external load vector. Classical modal analysis diagonalises the undamped eigenproblem <strong>(K − ω²M) φ = 0</strong> to obtain natural frequencies ωᵢ and mode shapes φᵢ. For proportional (Rayleigh) damping <strong>C = αM + βK</strong>, the modal equations decouple into independent single‑degree‑of‑freedom oscillators: <strong>q̈ᵢ + 2ζᵢωᵢ q̇ᵢ + ωᵢ² qᵢ = Γᵢ p(t)</strong>, where ζᵢ = (α/2ωᵢ + βωᵢ/2) and Γᵢ = φᵢᵀ p / (φᵢᵀ M φᵢ) is the modal participation factor.</p>
 <p>Response spectrum analysis (RSA) replaces the time history p(t) by a design spectrum Sₐ(T, ζ) that gives the maximum pseudo‑acceleration for each period T = 2π/ω and damping ζ. The peak modal displacement is <strong>uᵢ,max = Γᵢ Sₐ(Tᵢ, ζᵢ) / ωᵢ²</strong>. Because modal maxima do not occur simultaneously, combination rules are required. The Square‑Root‑of‑Sum‑of‑Squares (SRSS) rule <strong>u_max = √(Σ uᵢ,max²)</strong> is adequate for well‑separated frequencies; the Complete Quadratic Combination (CQC) rule adds cross‑modal correlation coefficients ρᵢⱼ = (8ζ²(1+r)r^(3/2)) / ((1−r²)² + 4ζ²r(1+r)²) with r = ωⱼ/ωᵢ, giving <strong>u_max = √(Σ Σ ρᵢⱼ uᵢ,max uⱼ,max)</strong>. For structures with closely spaced modes (e.g., symmetric towers), CQC is recommended by codes.</p>
 <p>Non‑proportional damping, common in base‑isolated buildings and structures with supplemental dampers, prevents diagonalisation of C. State‑space formulation <strong>ẋ = A x + B p(t)</strong> with <strong>x = [u; u̇]</strong> and <strong>A = [[0, I]; [−M⁻¹K, −M⁻¹C]]</strong> permits direct integration (Newmark‑β, Hilber‑Hughes‑Taylor) or complex modal analysis where eigenvalues become complex conjugates λ = −ζω ± iω√(1−ζ²). The complex mode shapes are not orthogonal in the classical sense; bi‑orthogonality with left eigenvectors is used to compute modal participation.</p>
