@@ -1,0 +1,78 @@
+name: Gap audit
+
+# Answers "what is still missing?" without the owner having to spot it.
+# Reads every lane's state, writes data/site-gaps.json, publishes the list, and
+# dispatches the fixer for any area whose own lane has gone quiet. This is the
+# machine that finds gaps; the owner should never have to point at one again.
+
+on:
+  schedule:
+    - cron: '15 3 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: gap-audit
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            /*
+            !/data/questions/*.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Audit
+        run: node scripts/audit-site-gaps.js | tee /tmp/gaps.log
+
+      - name: Publish the gap report
+        run: |
+          set -euo pipefail
+          git config user.name "dimsred-bot"
+          git config user.email "bot@vlymbooq.qzz.io"
+          git add -f data/site-gaps.json
+          if git diff --cached --quiet; then exit 0; fi
+          bash scripts/ci-push.sh "gaps: audit $(date -u +%F)"
+
+      - name: Restart any fixer that has gone quiet
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          # Only restart a lane when its area still has open items AND it has not
+          # run in the last six hours, so this cannot stampede the queue.
+          restart() {
+            local wf="$1" age="$2"
+            if [ "$age" -ge 6 ]; then
+              gh workflow run "$wf" --ref main || true
+              echo "dispatched $wf (quiet ${age}h)"
+            else
+              echo "skip $wf (ran ${age}h ago)"
+            fi
+          }
+          age_of() {
+            local wf="$1"
+            local ts
+            ts=$(gh run list --workflow "$wf" --limit 1 --json createdAt -q '.[0].createdAt' 2>/dev/null || echo '')
+            if [ -z "$ts" ]; then echo 999; return; fi
+            echo $(( ( $(date -u +%s) - $(date -u -d "$ts" +%s) ) / 3600 ))
+          }
+          grep -q '^OPEN' /tmp/gaps.log || exit 0
+          grep -q 'Quiz speed tips' /tmp/gaps.log && grep -A1 'Quiz speed tips' /tmp/gaps.log | grep -q 'OPEN' && restart speed-tips-quiz.yml "$(age_of speed-tips-quiz.yml)" || true
+          grep -A1 'Research Team speed methods' /tmp/gaps.log | grep -q '^OPEN' && restart speed-methods.yml "$(age_of speed-methods.yml)" || true
+          grep -A1 'Syllabus coverage' /tmp/gaps.log | grep -q '^OPEN' && restart syllabus-fill.yml "$(age_of syllabus-fill.yml)" || true
+          grep -A1 'Paper A language courses' /tmp/gaps.log | grep -q '^OPEN' && restart language-course.yml "$(age_of language-course.yml)" || true
+          grep -A1 'News freshness' /tmp/gaps.log | grep -q '^OPEN' && restart news-agent.yml "$(age_of news-agent.yml)" || true
+          exit 0
