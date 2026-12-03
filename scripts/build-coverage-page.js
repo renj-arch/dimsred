@@ -150,7 +150,7 @@ const html = '<!doctype html><html lang="en"><head><meta charset="utf-8">' +
   sections.join('') +
   '<section style="margin:34px 0 0;padding:16px;border:1px dashed #374151;border-radius:12px;color:#9ca3af;font-size:.84em">' +
   '<strong style="color:#e5e7eb">Scope of this page.</strong> It maps the General Studies papers (Prelims I and II, Mains GS I-IV), Essay, the compulsory language papers, the interview and answer writing. ' +
-  'Optional subjects are not in the map yet, so they are not counted here; their pages exist but are summaries, not unit-by-unit coverage. ' +
+  'Optional subjects are mapped too: the science, engineering, management, commerce, medical and social-science optionals clause by clause, and the literature optionals at paper-unit level (their Paper II prescribes individual authors, which are covered inside the lesson rather than as separate keyword clauses). ' +
   'Coverage is keyword-verified presence, not a guarantee of accuracy — that is the fact audit\u2019s job, and it is imperfect too.</p>' +
   '</section>' +
   '</main></body></html>\n';
