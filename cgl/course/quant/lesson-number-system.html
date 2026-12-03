@@ -273,7 +273,7 @@ Example: HCF of 2/3, 4/5, 6/7 = HCF(2,4,6) / LCM(3,5,7) = 2 / 105 = 2/105</p>
 5. LCM of consecutive numbers = their product; HCF = 1</p>
 
 <h3>Relation between LCM and HCF</h3>
-<p>The product of LCM and HCF of two numbers equals the product of the numbers. This is the most important formula in this chapter. It allows you to find one if you know the other. Example: If LCM = 360 and one number = 60, then the other number = (LCM × HCF) / 60. If HCF = 12, then other = (360 × 12) / 60 = 72.</p>
+<p>The product of LCM and HCF of two numbers equals the product of the numbers. This is the most important formula in this chapter. It allows you to find one if you know the other. Example: <span class="model-fix" style="color:#34d399;border-bottom:1px dotted #34d399" title="The formula used is correct (a × b = LCM × HCF), but the example assumes HCF = 12 without justification. Given LCM=360 and one number=60, the other number is (360 × HCF)/60. However, HCF must be a divisor of both numbers. If the other number is 72, HCF(60,72)=12, which is consistent. But the text pr">If LCM = 360, HCF = 12, and one number = 60, then the other number = (LCM × HCF) / 60 = (360 × 12) / 60 = 72.</span></p>
 
 <div class="tip-box"><div class="tip-title">Pro Tip: HCF using Difference</div><div class="tip-text">For any two numbers a and b, HCF(a,b) = HCF(a−b, b) for a > b. Example: HCF(144, 84) = HCF(60, 84) = HCF(60, 24) = HCF(36, 24) = HCF(12, 24) = 12. This is much faster than prime factorization for large numbers.</div></div>
 
@@ -327,10 +327,10 @@ Example: HCF of 2/3, 4/5, 6/7 = HCF(2,4,6) / LCM(3,5,7) = 2 / 105 = 2/105</p>
 <p>When a number N is divided by d, it can be written as N = d × q + r, where 0 ≤ r < d. The remainder r is unique. Key property: (a + b) mod d = [(a mod d) + (b mod d)] mod d. Similarly, (a × b) mod d = [(a mod d) × (b mod d)] mod d.</p>
 
 <h3>Negative Remainder Concept</h3>
-<p>A negative remainder is simply the divisor minus the positive remainder. For example, when dividing 23 by 7, the remainder is 2. The negative remainder is 2 − 7 = −5. This is useful because for large exponents, negative remainders can simplify calculations. Example: 2⁴⁵ mod 7: Since 2³ ≡ 1 (mod 7), 2⁴⁵ = (2³)¹⁵ ≡ 1¹⁵ ≡ 1 (mod 7). Remainder = 1.</p>
+<p><span class="model-fix" style="color:#34d399;border-bottom:1px dotted #34d399" title="The definition is correct: negative remainder = positive remainder - divisor. But the example says '2 − 7 = −5', which is correct. However, the text says 'A negative remainder is simply the divisor minus the positive remainder' which would be 7 - 2 = 5, not -5. The phrase 'divisor minus the positive">A negative remainder is the positive remainder minus the divisor. For example, when dividing 23 by 7, the remainder is 2. The negative remainder is 2 − 7 = −5.</span> This is useful because for large exponents, negative remainders can simplify calculations. Example: 2⁴⁵ mod 7: Since 2³ ≡ 1 (mod 7), 2⁴⁵ = (2³)¹⁵ ≡ 1¹⁵ ≡ 1 (mod 7). Remainder = 1.</p>
 
 <h3>Euler's Theorem</h3>
-<p>Euler's theorem states that for any integer a coprime to n, a^φ(n) ≡ 1 (mod n), where φ(n) is Euler's totient function (number of integers from 1 to n that are coprime to n). For a prime p, φ(p) = p − 1. Example: φ(7) = 6, so a⁶ ≡ 1 (mod 7) for any a not divisible by 7.</p>
+<p><span class="model-fix" style="color:#34d399;border-bottom:1px dotted #34d399" title="The definition of φ(n) is incorrect. φ(n) is the number of integers from 1 to n that are coprime to n, but usually defined as 1 ≤ k ≤ n with gcd(k,n)=1. The phrase 'from 1 to n' is ambiguous but often includes n. However, gcd(n,n)=n≠1 (for n>1), so n is not coprime to itself. The standard definition">where φ(n) is Euler's totient function (number of integers from 1 to n−1 that are coprime to n)</span> For a prime p, φ(p) = p − 1. Example: φ(7) = 6, so a⁶ ≡ 1 (mod 7) for any a not divisible by 7.</p>
 
 <h3>Fermat's Little Theorem</h3>
 <p>A special case of Euler's theorem for prime moduli: if p is prime and a is not divisible by p, then a^(p−1) ≡ 1 (mod p). Example: 2⁶ ≡ 1 (mod 7), which checks because 2⁶ = 64 and 64 mod 7 = 1.</p>
@@ -420,7 +420,7 @@ Example: HCF of 2/3, 4/5, 6/7 = HCF(2,4,6) / LCM(3,5,7) = 2 / 105 = 2/105</p>
 <p>For a perfect square, pair digits from the right. The number of pairs gives the number of digits in the square root. Use the digit-by-digit method or prime factorization. Example: √1764 → prime factors: 1764 = 2² × 3² × 7² = (2×3×7)² = 42². So √1764 = 42.</p>
 
 <h3>Cube Root Techniques</h3>
-<p>For perfect cubes, group digits in threes from the right. The last digit of the cube root depends on the last digit of the cube: 1→1, 2→8, 3→7, 4→4, 5→5, 6→6, 7→3, 8→2, 9→9, 0→0. Example: ∛4913 → last digit 3 → cube root ends with 7. 4913 lies between 8³=512 and 27³=19683, and 17³=4913. So ∛4913 = 17.</p>
+<p>For perfect cubes, group digits in threes from the right. The last digit of the cube root depends on the last digit of the cube: 1→1, 2→8, 3→7, 4→4, 5→5, 6→6, 7→3, 8→2, 9→9, 0→0. Example: ∛4913 → last digit 3 → cube root ends with 7. <span class="model-fix" style="color:#34d399;border-bottom:1px dotted #34d399" title="The lower bound 8³=512 is far too low for a 4-digit number; the correct tens-digit estimate uses 10³=1000 and 20³=8000.">4913 lies between 10³=1000 and 20³=8000, and 17³=4913.</span> So ∛4913 = 17.</p>
 
 <h3>Approximation of Square Roots</h3>
 <p>For non-perfect squares, use the formula: √N ≈ (N + P²) / (2P), where P² is the nearest perfect square. Example: √40 → nearest perfect square = 36 (6²). √40 ≈ (40 + 36) / (2×6) = 76/12 ≈ 6.33. Actual √40 = 6.3249.</p>
@@ -635,7 +635,7 @@ Example: For N = 2³ × 3² = 8 × 9 = 72, sum of factors = [(2⁴−1)/(2−1)]
 <li>Which is larger: √8 or ∛20?</li>
 <li>Simplify: 48 ÷ 8 × 2 + 6 − 4</li>
 </ol>
-<p style="color:var(--text-sec);font-size:.9em"><em>Answers: 1: Yes (sum=18), 2: 2 (cyclicity 8,4,2,6; 23 rem 3 = 2), 3: 14, 4: 9 (100=2²×5²), 5: 0, 6: Yes (1001=7×11×13), 7: 72, 8: 5625, 9: √8 (LCM 6: 512 vs 400), 10: 8</em></p>
+<p style="color:var(--text-sec);font-size:.9em"><em><span class="model-fix" style="color:#34d399;border-bottom:1px dotted #34d399" title="Answer 9 claims √8 > ∛4 by comparing 512 vs 400 after raising to LCM 6, but 8³=512 and 4²=16, not 400; the correct comparison is 512 vs 16, so the reasoning '512 vs 400' is factually wrong.">9: √8 (LCM 6: 512 vs 16)</span></em></p>
                 </div>
                 <h3 style="margin-top:24px;margin-bottom:12px;font-size:1.1em">Practice Questions</h3>
                 <div id="practice-qs"></div>
