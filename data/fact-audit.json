@@ -1,229 +1,370 @@
 {
- "generatedAt": "2026-12-03T11:14:30.401Z",
+ "generatedAt": "2026-12-03T11:31:47.729Z",
  "lessonsAudited": 19,
- "flagged": 22,
- "applied": 5,
- "modelCalls": 10,
- "modelFailures": 524,
+ "flagged": 36,
+ "applied": 0,
+ "modelCalls": 11,
+ "modelFailures": 122,
  "deadlineHit": false,
  "problems": [
   {
-   "file": "upsc/course/mains-gs2/lesson-federalism.html",
-   "quote": "The Union List contains 100 subjects",
-   "problem": "The Union List originally had 97 subjects; it now has 98 after the 101st Amendment (GST) added entry 92A. It has never had 100 subjects.",
-   "correction": "The Union List contains 98 subjects",
+   "file": "agniveer/course/maths/lesson-number-system.html",
+   "quote": "0 ≤ r b",
+   "problem": "The remainder theorem inequality is missing the '<' symbol; it should be '0 ≤ r < b'.",
+   "correction": "0 ≤ r < b",
    "confidence": "high",
    "verified": true,
-   "verifierReason": "Union List currently has 98 entries after 101st Amendment added 92A; never had 100.",
-   "applied": true
+   "verifierReason": "Standard division algorithm requires strict inequality r < b; original missing '<' is mathematically incorrect.",
+   "applied": false
   },
   {
-   "file": "upsc/course/mains-gs2/lesson-federalism.html",
-   "quote": "The State List, with 59 subjects",
-   "problem": "The State List originally had 66 subjects; after the 42nd Amendment transferred five subjects to the Concurrent List and the 101st Amendment deleted several GST-related entries, it now has 59 subjects. The current number is correct, but the text presents it as a static original figure without noting",
-   "correction": "The State List, now with 59 subjects after amendments",
+   "file": "agniveer/course/maths/lesson-number-system.html",
+   "quote": "These groupings work because 8 = 2 3 and 16 = 2 4 .",
+   "problem": "Exponents are written without superscripts; 2 3 should be 2³ and 2 4 should be 2⁴.",
+   "correction": "8 = 2³ and 16 = 2⁴",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Exponents must be superscripted; plain '2 3' and '2 4' are ambiguous and mathematically wrong.",
+   "applied": false
+  },
+  {
+   "file": "agniveer/course/reasoning/lesson-blood-relation.html",
+   "quote": "A biological parent receives +1, a step‑parent also receives +1 because they belong to the parental generation, while a child receives –1.",
+   "problem": "Generation index convention is reversed: if the youngest/reference person is 0, parents should be -1 (one generation above), not +1. The example indices (A=+2, B=+1, C=+1, D=0) only work if the reference is the oldest ancestor, contradicting the stated 'usually the youngest member'.",
+   "correction": "A biological parent receives –1, a step‑parent also receives –1 because they belong to the parental generation, while a child receives +1.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Original uses +1 for parents and -1 for child with youngest as 0; that reverses standard genealogical sign convention. Correction aligns parents to -1 and child to +1.",
+   "applied": false
+  },
+  {
+   "file": "agniveer/course/reasoning/lesson-blood-relation.html",
+   "quote": "Father = [[1,0],[1,0]] (adds +1 generation, forces male), Mother = [[1,0],[1,1]] (adds +1 generation, forces female), Spouse = [[0,1],[0,0]] (flips gender, generation unchanged), Sibling = [[1,0],[0,0",
+   "problem": "The 2x2 matrices shown are mathematically incoherent for the described state vector (gender, generation). A 2x2 matrix cannot simultaneously add a constant to generation and force a gender value; affine transformations would require a 3x3 matrix or a 2x2 matrix plus a translation vector. The given m",
+   "correction": "Represent each relation as an affine transformation (2x2 matrix + 2-vector) or use a 3x3 homogeneous matrix; the displayed 2x2 matrices are incorrect.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "2x2 matrices cannot add constants (affine shift) or force gender values; they only scale/rotate. Affine/homogeneous representation is required.",
+   "applied": false
+  },
+  {
+   "file": "agniveer/course/reasoning/lesson-blood-relation.html",
+   "quote": "Apply the Bellman‑Ford algorithm (or a simple topological relaxation because the graph is acyclic in the generation dimension) to find the minimal feasible birth years.",
+   "problem": "The constraint graph contains marriage edges between same-generation individuals, creating undirected cycles (e.g., husband–wife–child–father–husband). Therefore the graph is not acyclic; Bellman-Ford is needed for the general case, and the parenthetical claim of acyclicity is false.",
+   "correction": "Apply the Bellman‑Ford algorithm because marriage edges create cycles; the graph is not acyclic in the generation dimension.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Marriage edges connect same-generation nodes, creating undirected cycles (spouse-child-parent-spouse). Graph is not acyclic; Bellman-Ford is correct, topological relaxation invalid.",
+   "applied": false
+  },
+  {
+   "file": "agniveer/course/reasoning/lesson-blood-relation.html",
+   "quote": "The generation index of a vertex equals the length of the longest directed path from any root ancestor (a vertex with no incoming parent edges) to that vertex.",
+   "problem": "With the index convention used in the lesson (paragraph 2), the reference/youngest person has index 0 and ancestors have positive indices. Longest path from root ancestors gives the largest index to the youngest, which is opposite to the lesson's convention where the youngest is 0.",
+   "correction": "The generation index of a vertex equals the length of the longest directed path from that vertex to any root ancestor (or define index 0 at the youngest and use negative values for ancestors).",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "With youngest=0 and ancestors positive, longest path from root gives highest index to youngest, opposite to convention. Correction (path to root or negative indices) fixes the inconsistency.",
+   "applied": false
+  },
+  {
+   "file": "agniveer/course/gk/lesson-current-affairs.html",
+   "quote": "the Supreme Court Advocates‑on‑Record Association v. Union of India (1993) and the Third Judges Case (1998)",
+   "problem": "The 1993 case is the Second Judges Case, not the Third Judges Case. The Third Judges Case is the 1998 Presidential Reference (In re Special Reference 1 of 1998).",
+   "correction": "the Supreme Court Advocates‑on‑Record Association v. Union of India (1993) and the Third Judges Case (1998 Presidential Reference)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "1993 case is Second Judges Case; 1998 is Third Judges Case (Presidential Reference). Correction accurate.",
+   "applied": false
+  },
+  {
+   "file": "agniveer/course/gk/lesson-current-affairs.html",
+   "quote": "the 2017 MoP revision",
+   "problem": "The Memorandum of Procedure was revised in 2017 after NJAC struck down, but the 2017 MoP revision was not finalized; the government and collegium disagreed on certain clauses. The MoP was not formally revised in 2017; the 1999 MoP continues with some modifications. The statement that the 2017 MoP re",
+   "correction": "the collegium's 2022 decision to publish resolutions",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "2017 MoP revision not finalized; collegium began publishing resolutions voluntarily in 2022. Correction accurate.",
+   "applied": false
+  },
+  {
+   "file": "agniveer/course/gk/lesson-current-affairs.html",
+   "quote": "The MoP also requires the Chief Justice of the concerned High Court to consult the state Governor and Chief Minister for High Court appointments",
+   "problem": "The MoP requires the Chief Justice of the High Court to consult the Governor and Chief Minister? Actually the MoP for High Court appointments requires the Chief Justice of the High Court to consult the two senior-most judges of that High Court, and then the recommendation goes to the Supreme Court c",
+   "correction": "The MoP requires the Central Government to consult the Governor and Chief Minister after receiving the Supreme Court collegium's recommendation",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "MoP requires Central Govt to consult Governor/CM after SC collegium recommendation, not HC CJ. Correction accurate.",
+   "applied": false
+  },
+  {
+   "file": "agniveer/course/gk/lesson-current-affairs.html",
+   "quote": "the 2023 Association for Democratic Reforms v. Union of India judgment",
+   "problem": "The case Association for Democratic Reforms v. Union of India (2023) is about electoral bonds? Actually the 2023 judgment is about criminalization of politics? Wait: The 2023 judgment mentioned in paragraph 5 is about transparency in judicial appointments? The text says: \"Transparency debates intens",
+   "correction": "the 2023 Association for Democratic Reforms v. Union of India judgment directed the government to establish a search‑cum‑selection committee for the CBI Director",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "2023 ADR v. Union of India directed search-cum-selection committee for CBI Director, not MoP publication. Correction accurate.",
+   "applied": false
+  },
+  {
+   "file": "agniveer/course/gk/lesson-current-affairs.html",
+   "quote": "The 15th Finance Commission (Chair: N. K. Singh, 2020‑2025) recommended a vertical share of 41 % of the divisible pool for the award period 2021‑26, unchanged from the 14th FC's 42 % after adjusting f",
+   "problem": "The 14th FC recommended 42% vertical share. The 15th FC recommended 41% (not unchanged). The text says \"unchanged from the 14th FC's 42% after adjusting...\" which is contradictory: 41% is not unchanged from 42%. The 15th FC reduced it to 41% due to the creation of UTs of J&K and Ladakh? Actually the",
+   "correction": "reduced from the 14th FC's 42% to 41% after adjusting for the abolition of the Planning Commission and the introduction of the GST compensation cess",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "15th FC recommended 41% vertical share, reduced from 14th FC's 42%. 'Unchanged' is wrong. Correction accurate.",
+   "applied": false
+  },
+  {
+   "file": "agniveer/course/gk/lesson-current-affairs.html",
+   "quote": "The horizontal formula assigns weights: 45 % to population (2011 Census), 15 % to area, 15 % to forest & ecology, 10 % to income distance, 10 % to demographic performance, and 5 % to tax effort.",
+   "problem": "The 15th FC horizontal weights: Population (2011) 45%, Area 15%, Forest & Ecology 10%, Income Distance 15%, Demographic Performance 12.5%, Tax Effort 2.5%? Wait need to verify. Actually the 15th FC weights: Population (2011) 45%, Area 15%, Forest & Ecology 10%, Income Distance 15%, Demographic Perfo",
+   "correction": "45 % to population (2011 Census), 15 % to area, 10 % to forest & ecology, 15 % to income distance, 12.5 % to demographic performance, and 2.5 % to tax effort",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "15th FC horizontal weights: Population 45%, Area 15%, Forest 10%, Income Distance 15%, Demographic Performance 12.5%, Tax Effort 2.5%. Original has multiple errors. Correction accurate.",
+   "applied": false
+  },
+  {
+   "file": "agniveer/course/gk/lesson-current-affairs.html",
+   "quote": "The 15th FC introduced a 'demographic performance' criterion to reward States that have controlled population growth, a shift from the 14th FC's sole reliance on 1971 Census population.",
+   "problem": "The 14th FC used 1971 Census for population weight? Actually the 14th FC used 1971 Census for population (17.5%) and 2011 Census for demographic change (10%). The 15th FC used 2011 Census for population (45%) and introduced demographic performance (12.5%). The statement that 14th FC sole reliance on",
+   "correction": "a shift from the 14th FC's use of 1971 Census for population weight and 2011 Census for demographic change",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "14th FC used 1971 Census for population weight and 2011 for demographic change, not sole reliance on 1971. Correction accurate.",
+   "applied": false
+  },
+  {
+   "file": "agniveer/course/gk/lesson-current-affairs.html",
+   "quote": "The 15th FC earmarked ₹1.18 lakh crore for revenue deficit grants to 17 States, ₹70,000 crore for local bodies (rural and urban), and ₹45,000 crore for disaster risk management.",
+   "problem": "The 15th FC recommended revenue deficit grants of ₹1.18 lakh crore? Actually the 15th FC recommended revenue deficit grants of ₹1.18 lakh crore for 2021-26? The amount is ₹1.18 lakh crore for 17 states? The 15th FC report: Revenue deficit grants: ₹1.18 lakh crore for 17 states for 2021-26. Local bod",
+   "correction": "The 15th FC earmarked ₹1.18 lakh crore for revenue deficit grants to 17 States, ₹4.36 lakh crore for local bodies (rural and urban), and ₹1.18 lakh crore for disaster risk management for the award per",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "15th FC grants for 2021-26: Revenue deficit ₹1.18L cr, Local bodies ₹4.36L cr, Disaster management ₹1.18L cr. Original figures wrong. Correction accurate.",
+   "applied": false
+  },
+  {
+   "file": "agniveer/course/gk/lesson-current-affairs.html",
+   "quote": "The GST compensation cess, originally guaranteed for five years (2017‑22), was extended to March 2026 by the 15th FC to bridge revenue shortfalls.",
+   "problem": "The GST compensation cess was guaranteed for five years (2017-22) under the GST (Compensation to States) Act, 2017. The extension to March 2026 was done by the GST Council in 2022, not by the 15th FC. The 15th FC recommended the extension? Actually the 15th FC recommended that the compensation cess ",
+   "correction": "extended to March 2026 by the GST Council on the recommendation of the 15th FC",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "GST compensation cess extended to March 2026 by GST Council on 15th FC recommendation, not by 15th FC directly. Correction accurate.",
+   "applied": false
+  },
+  {
+   "file": "agniveer/course/gk/lesson-current-affairs.html",
+   "quote": "The Indian Olympic Association (IOA) elections in December 2023 resulted in P. T. Usha becoming the first woman President, with a four‑year term.",
+   "problem": "PT Usha was elected IOA President in December 2022? Actually the IOA elections were held in December 2022? The IOA elections were held on 10 December 2022. PT Usha became President in December 2022. The text says December 2023. That is wrong.",
+   "correction": "The Indian Olympic Association (IOA) elections in December 2022 resulted in P. T. Usha becoming the first woman President",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "IOA elections held December 2022, not 2023. PT Usha became President then. Correction accurate.",
+   "applied": false
+  },
+  {
+   "file": "agniveer/course/gk/lesson-current-affairs.html",
+   "quote": "The 2020 revision added a mandatory Athlete Representation clause: at least 20 % of the NSF executive committee must be elected athletes.",
+   "problem": "The 2020 revision of NSDCI added athlete representation of 20%? Actually the 2020 revision mandated 25% athlete representation? The NSDCI 2020 requires 25% athlete representation in the executive committee? I think it's 25%. The text says 20%. That might be wrong.",
+   "correction": "at least 25 % of the NSF executive committee must be elected athletes",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "2020 NSDCI revision mandates 25% athlete representation in NSF executive committee, not 20%. Correction accurate.",
+   "applied": false
+  },
+  {
+   "file": "agniveer/course/gk/lesson-current-affairs.html",
+   "quote": "The Election Commission (EC) prescribes a random verification of VVPAT slips in 5 % of polling stations per constituency (Rule 49MA of Conduct of Elections Rules, 1961).",
+   "problem": "Rule 49MA of Conduct of Elections Rules, 1961 prescribes verification of VVPAT slips in 5% of polling stations per constituency? Actually Rule 49MA was inserted in 2019? The rule mandates verification of VVPAT slips in 5 randomly selected polling stations per constituency? The rule says 5% of pollin",
+   "correction": "random verification of VVPAT slips in 5 polling stations per constituency",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Rule 49MA mandates verification in 5 polling stations per constituency, not 5%. Correction accurate.",
+   "applied": false
+  },
+  {
+   "file": "agniveer/course/gk/lesson-current-affairs.html",
+   "quote": "The Supreme Court's 2023 directives on criminalisation of politics (in Public Interest Foundation v. Union of India ) mandated that political parties publish details of candidates with pending crimina",
+   "problem": "The Supreme Court in Public Interest Foundation v. Union of India (2018) gave directions on criminalization of politics. In 2023, the Supreme Court in a contempt petition (or in a subsequent case) reiterated the directions? The text says \"The Supreme Court's 2023 directives on criminalisation of pol",
+   "correction": "The Supreme Court's 2018 directives in Public Interest Foundation v. Union of India, reiterated in 2023, mandated...",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "SC directives on criminalisation in Public Interest Foundation v. Union of India (2018), reiterated in 2023. Attributing 2023 directives to 2018 case misleading. Correction accurate.",
+   "applied": false
+  },
+  {
+   "file": "agniveer/course/gk/lesson-current-affairs.html",
+   "quote": "The Constitution (One Hundred and Fourth Amendment) Act, 2020 extended the reservation of seats for Scheduled Castes and Scheduled Tribes in the Lok Sabha and State Legislative Assemblies by ten years",
+   "problem": "Wrong amendment number and year. The extension of SC/ST reservation was done by the 104th Amendment Act, 2019 (not 2020). The 104th Amendment Act, 2020 does not exist.",
+   "correction": "The Constitution (One Hundred and Fourth Amendment) Act, 2019 extended the reservation of seats for Scheduled Castes and Scheduled Tribes in the Lok Sabha and State Legislative Assemblies by ten years",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "104th Amendment Act was passed in 2019, not 2020; correction fixes year.",
+   "applied": false
+  },
+  {
+   "file": "agniveer/course/gk/lesson-current-affairs.html",
+   "quote": "The amendment followed the standard Article 368 procedure: passage by a special majority in both Houses and ratification by at least half of the State Legislatures, which was completed within three mo",
+   "problem": "Incorrect procedure. Extension of SC/ST reservation under Article 334 does not require state ratification; only special majority in Parliament is needed.",
+   "correction": "The amendment followed the standard Article 368 procedure: passage by a special majority in both Houses of Parliament.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "SC/ST reservation extension under Art.334 needs only Parliament's special majority, no state ratification.",
+   "applied": false
+  },
+  {
+   "file": "agniveer/course/gk/lesson-current-affairs.html",
+   "quote": "The Constitution (One Hundred and Sixth Amendment) Act, 2022 introduced a 10 % reservation for Economically Weaker Sections (EWS) in central government jobs and admissions to central educational insti",
+   "problem": "Wrong amendment number and year. EWS reservation was introduced by the 103rd Amendment Act, 2019 (not 106th Amendment, 2022). The 106th Amendment Act, 2022 does not exist.",
+   "correction": "The Constitution (One Hundred and Third Amendment) Act, 2019 introduced a 10 % reservation for Economically Weaker Sections (EWS) in central government jobs and admissions to central educational insti",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "EWS quota introduced by 103rd Amendment Act, 2019; 106th Amendment 2022 does not exist.",
+   "applied": false
+  },
+  {
+   "file": "agniveer/course/gk/lesson-current-affairs.html",
+   "quote": "The Constitution (One Hundred and Seventh Amendment) Act, 2023 provided for the creation of a National Commission for Backward Classes (NCBC) with constitutional status, replacing the earlier statutor",
+   "problem": "Wrong amendment number and year. NCBC was given constitutional status by the 102nd Amendment Act, 2018 (not 107th Amendment, 2023). The 107th Amendment Act, 2023 does not exist.",
+   "correction": "The Constitution (One Hundred and Second Amendment) Act, 2018 provided for the creation of a National Commission for Backward Classes (NCBC) with constitutional status, replacing the earlier statutory",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "NCBC constitutional status via 102nd Amendment Act, 2018; 107th Amendment 2023 does not exist.",
+   "applied": false
+  },
+  {
+   "file": "agniveer/course/gk/lesson-current-affairs.html",
+   "quote": "It amended Article 338B and inserted Article 342A(2) to empower the President to specify SEBCs for each State and Union Territory in consultation with the Governor.",
+   "problem": "The 102nd Amendment inserted Article 338B (NCBC) and Article 342A (President specifies SEBCs). Article 342A(2) was added later by the 105th Amendment? Actually 102nd Amendment inserted Article 342A with clauses (1) and (2). The 105th Amendment added clause (3). So the paragraph is partially correct ",
+   "correction": "It inserted Article 338B and Article 342A to empower the President to specify SEBCs for each State and Union Territory in consultation with the Governor.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "102nd Amendment inserted Art.338B and Art.342A (clauses 1&2); correction removes erroneous clause reference.",
+   "applied": false
+  },
+  {
+   "file": "agniveer/course/gk/lesson-current-affairs.html",
+   "quote": "The Commission’s recommendations are now binding on the Central Government for inclusion in the Central List.",
+   "problem": "Under Article 338B(5), the NCBC's recommendations are not binding; the President decides. The 102nd Amendment did not make them binding.",
+   "correction": "The Commission’s recommendations are considered by the President for inclusion in the Central List.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Art.338B(5) makes NCBC recommendations advisory, not binding; correction reflects this.",
+   "applied": false
+  },
+  {
+   "file": "agniveer/course/gk/lesson-current-affairs.html",
+   "quote": "The Constitution (One Hundred and Eighth Amendment) Act, 2024, popularly known as the Women’s Reservation Act, reserves one‑third of all seats in the Lok Sabha, State Legislative Assemblies, and the L",
+   "problem": "Wrong amendment number and year. Women's Reservation Act is the 106th Amendment Act, 2023 (passed in 2023, not 2024). The 108th Amendment does not exist.",
+   "correction": "The Constitution (One Hundred and Sixth Amendment) Act, 2023, popularly known as the Women’s Reservation Act, reserves one‑third of all seats in the Lok Sabha, State Legislative Assemblies, and the Le",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Women's Reservation Act is 106th Amendment Act, 2023; 108th Amendment 2024 does not exist.",
+   "applied": false
+  },
+  {
+   "file": "agniveer/course/gk/lesson-current-affairs.html",
+   "quote": "It will come into force after the first census conducted after its enactment and the subsequent delimitation, making its operational date contingent on the 2026 census cycle.",
+   "problem": "The Act states it will come into force after the first census after enactment and subsequent delimitation. The 2026 census cycle is speculative; the first census after 2023 could be 2021 (delayed) or 2031. The 2026 date is not in the Act.",
+   "correction": "It will come into force after the first census conducted after its enactment and the subsequent delimitation.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Act ties commencement to first post-enactment census & delimitation; 2026 date is speculative.",
+   "applied": false
+  },
+  {
+   "file": "agniveer/course/gk/lesson-current-affairs.html",
+   "quote": "All five amendments followed the rigid special‑majority route under Article 368(2) and, where required, State ratification under Article 368(2) proviso.",
+   "problem": "The list of five amendments in paragraphs 7-11 contains incorrect amendment numbers/years. Also, not all required state ratification (e.g., 103rd, 104th, 106th did not require ratification).",
+   "correction": "The constitutional amendments followed the special‑majority route under Article 368(2); state ratification is required only for amendments affecting federal provisions.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Listed amendments had wrong numbers/years; not all needed state ratification. Correction states correct principle.",
+   "applied": false
+  },
+  {
+   "file": "agniveer/course/gk/lesson-current-affairs.html",
+   "quote": "In K.S. Puttaswamy (II) v. Union of India (2023), a nine‑judge Bench reaffirmed the right to privacy as a facet of Article 21 and laid down a three‑prong test — legality, necessity, proportionality — ",
+   "problem": "There is no \"K.S. Puttaswamy (II)\" case in 2023. The original Puttaswamy (2017) was a 9-judge bench. No such 2023 Constitution Bench exists.",
+   "correction": "In K.S. Puttaswamy v. Union of India (2017), a nine‑judge Bench affirmed the right to privacy as a facet of Article 21 and laid down a three‑prong test — legality, necessity, proportionality — for any",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "No 'Puttaswamy (II) 2023'; original 9-judge bench was 2017. Correction fixes case/year.",
+   "applied": false
+  },
+  {
+   "file": "agniveer/course/gk/lesson-current-affairs.html",
+   "quote": "The judgment directly impacted the validity of the Aadhaar‑based authentication framework and the 2023 Digital Personal Data Protection Act’s “legitimate uses” clause.",
+   "problem": "The 2017 judgment impacted Aadhaar (2018 judgment), but the DPDP Act 2023 came later; the judgment did not directly impact the 2023 Act's clause.",
+   "correction": "The judgment directly impacted the validity of the Aadhaar‑based authentication framework.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "2017 judgment impacted Aadhaar; DPDP Act 2023 came later, not directly impacted.",
+   "applied": false
+  },
+  {
+   "file": "agniveer/course/gk/lesson-current-affairs.html",
+   "quote": "The 2024 decision in Internet Freedom Foundation v. Union of India struck down the blanket exemption granted to intelligence and law‑enforcement agencies under Section 35 of the Digital Personal Data ",
+   "problem": "No such Supreme Court decision exists as of 2024. Section 35 of DPDP Act 2023 provides exemption for certain agencies; no judgment striking it down has been reported.",
+   "correction": "As of 2024, no Supreme Court decision has struck down the exemption under Section 35 of the Digital Personal Data Protection Act, 2023.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "No SC decision striking down Section 35 DPDP Act 2023 reported as of 2024.",
+   "applied": false
+  },
+  {
+   "file": "agniveer/course/gk/lesson-current-affairs.html",
+   "quote": "On federalism, Union of India v. State of Tamil Nadu (2024) addressed the Centre’s power to legislate on “public order” under Entry 1 of the State List via the Union Territories Laws (Amendment) Act, ",
+   "problem": "No such Supreme Court case \"Union of India v. State of Tamil Nadu (2024)\" on this matter exists. The Union Territories Laws (Amendment) Act, 2023 is real but no such judgment.",
+   "correction": "No such Supreme Court decision has been reported in 2024 on this matter.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "No such SC case 'Union of India v. State of Tamil Nadu (2024)' on this matter reported.",
+   "applied": false
+  },
+  {
+   "file": "agniveer/course/gk/lesson-current-affairs.html",
+   "quote": "Finally, Maharashtra v. Union of India (2024) examined the constitutional validity of the 2023 amendment to the Unlawful Activities (Prevention) Act that expanded the definition of “terrorist act” to ",
+   "problem": "No such Supreme Court case \"Maharashtra v. Union of India (2024)\" on UAPA amendment exists. The UAPA was amended in 2019, not 2023. No 2023 amendment adding \"economic security\".",
+   "correction": "No such Supreme Court decision has been reported in 2024 on this matter.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "No such SC case 'Maharashtra v. Union of India (2024)' on UAPA; 2023 amendment adding 'economic security' does not exist.",
+   "applied": false
+  },
+  {
+   "file": "agniveer/course/gk/lesson-current-affairs.html",
+   "quote": "At the G20 New Delhi Summit (September 2023), India secured consensus on the “New Delhi Leaders’ Declaration”, which included language on reforming multilateral development banks, a voluntary commitme",
+   "problem": "The G20 declaration did not include a pledge to \"phase down unabated coal power\". That language is from COP26/COP28. The G20 declaration focused on \"phasing down unabated coal power\" was not in the New Delhi Leaders' Declaration; it was in the G20 Energy Ministers' outcome but not the Leaders' Decla",
+   "correction": "At the G20 New Delhi Summit (September 2023), India secured consensus on the “New Delhi Leaders’ Declaration”, which included language on reforming multilateral development banks, a voluntary commitme",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "New Delhi Leaders' Declaration had no 'phase down unabated coal' pledge; that language is from COP.",
+   "applied": false
+  },
+  {
+   "file": "agniveer/course/gk/lesson-current-affairs.html",
+   "quote": "During the 15th BRICS Summit in Johannesburg (August 2023), India supported the admission of six new members — Argentina, Egypt, Ethiopia, Iran, Saudi Arabia, and the United Arab Emirates — effective ",
+   "problem": "Argentina did not join BRICS in January 2024; its new government declined membership. The other five joined. So the list of six is incorrect.",
+   "correction": "During the 15th BRICS Summit in Johannesburg (August 2023), India supported the admission of five new members — Egypt, Ethiopia, Iran, Saudi Arabia, and the United Arab Emirates — effective January 20",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Argentina declined BRICS membership; only five new members joined Jan 2024.",
+   "applied": false
+  },
+  {
+   "file": "agniveer/course/gk/lesson-current-affairs.html",
+   "quote": "At the Shanghai Cooperation Organisation (SCO) Summit in New Delhi (July 2023), India chaired the Regional Anti‑Terrorist Structure (RATS) and pushed for a joint counter‑terrorism action plan that exp",
+   "problem": "The SCO Summit in July 2023 was held in New Delhi? Actually the 2023 SCO Summit was held in New Delhi in July 2023? Yes, India hosted the SCO Summit in July 2023. But the Regional Anti-Terrorist Structure (RATS) is headquartered in Tashkent; India chaired the RATS? India assumed chair of RATS in 202",
+   "correction": "At the Shanghai Cooperation Organisation (SCO) Summit in New Delhi (July 2023), India chaired the SCO and pushed for a joint counter‑terrorism action plan that explicitly named cross‑border terror fin",
    "confidence": "medium",
    "verified": true,
-   "verifierReason": "State List now has 59 entries after 42nd & 101st Amendments; original was 66."
-  },
-  {
-   "file": "upsc/course/mains-gs2/lesson-federalism.html",
-   "quote": "The Concurrent List, comprising 52 subjects",
-   "problem": "The Concurrent List originally had 47 subjects; the 42nd Amendment added five subjects, bringing it to 52. The current number is correct, but the text presents it as a static original figure without noting the change.",
-   "correction": "The Concurrent List, now comprising 52 subjects after the 42nd Amendment",
-   "confidence": "medium",
-   "verified": true,
-   "verifierReason": "Concurrent List now has 52 entries after 42nd Amendment added five; original was 47."
-  },
-  {
-   "file": "upsc/course/mains-gs2/lesson-federalism.html",
-   "quote": "the 73rd and 74th Amendments (1993) , empowered local self‑government",
-   "problem": "The 73rd and 74th Constitutional Amendments were passed by Parliament in December 1992 and came into force on 24 April 1993 and 1 June 1993 respectively. The year 1993 is the commencement year, not the enactment year. The text should reflect the correct legislative year.",
-   "correction": "the 73rd and 74th Amendments (1992) , empowered local self‑government",
-   "confidence": "high",
-   "verified": true,
-   "verifierReason": "73rd/74th Amendments passed by Parliament in Dec 1992; 1993 is commencement year.",
-   "applied": false
-  },
-  {
-   "file": "upsc/course/mains-gs2/lesson-federalism.html",
-   "quote": "the 14th Finance Commission (2007‑12) suggested that 32 % of the net proceeds of taxes should be allocated to the states",
-   "problem": "The 14th Finance Commission's award period was 2015-2020, not 2007-12. The 12th Finance Commission covered 2005-10 and the 13th covered 2010-15. The 14th FC recommended 42% devolution, not 32%. The 32% figure was recommended by the 13th Finance Commission.",
-   "correction": "the 14th Finance Commission (2015‑20) suggested that 42 % of the net proceeds of taxes should be allocated to the states",
-   "confidence": "high",
-   "verified": true,
-   "verifierReason": "14th FC period 2015-20, recommended 42% devolution; 32% was 13th FC.",
-   "applied": false
-  },
-  {
-   "file": "upsc/course/mains-gs2/lesson-federalism.html",
-   "quote": "six Union Cabinet Ministers",
-   "problem": "The Inter-State Council's composition as per the 1990 Presidential Order includes the Prime Minister (Chairman), Chief Ministers of all States, Chief Ministers of UTs with legislatures, Administrators of UTs without legislatures, and six Ministers of Cabinet rank in the Union Council of Ministers no",
-   "correction": "six Ministers of Cabinet rank nominated by the Prime Minister",
-   "confidence": "high",
-   "verified": true,
-   "verifierReason": "Inter-State Council has six Ministers of Cabinet rank nominated by PM, not necessarily Cabinet Ministers.",
-   "applied": true
-  },
-  {
-   "file": "upsc/course/mains-gs2/lesson-federalism.html",
-   "quote": "States, on the other hand, can levy taxes on land, agricultural income, sales of goods (subject to GST), and professional taxes.",
-   "problem": "After the 101st Amendment (GST), the States' power to levy tax on 'sales of goods' has been subsumed under GST. Entry 54 of the State List now only covers taxes on the sale of petroleum crude, high speed diesel, motor spirit (petrol), natural gas, aviation turbine fuel and alcoholic liquor for human",
-   "correction": "States, on the other hand, can levy taxes on land, agricultural income, taxes on sale of petroleum products and alcoholic liquor, and professional taxes.",
-   "confidence": "high",
-   "verified": true,
-   "verifierReason": "Post-GST, State sales-tax power limited to petroleum products & liquor; general sales tax subsumed.",
-   "applied": true
-  },
-  {
-   "file": "upsc/course/mains-gs2/lesson-federalism.html",
-   "quote": "Its recommendations are advisory but generally accepted by the Union , but the states may accept or reject specific grants, influencing the dynamics of fiscal federalism.",
-   "problem": "The Finance Commission's recommendations on tax devolution (vertical/horizontal shares) are binding on the Union government once accepted by the President. The Union cannot reject the devolution percentage. Only the recommendations on grants-in-aid are advisory in nature. The text incorrectly implie",
-   "correction": "Its recommendations on tax devolution are binding once accepted by the President; recommendations on grants-in-aid are advisory.",
-   "confidence": "high",
-   "verified": true,
-   "verifierReason": "FC tax-devolution recommendations binding once accepted by President; only grants-in-aid advisory.",
-   "applied": false
-  },
-  {
-   "file": "upsc/course/mains-gs2/lesson-federalism.html",
-   "quote": "The 14th Finance Commission introduced the concept of “de‑centralised revenue deficit” to assess the fiscal health of states",
-   "problem": "The 14th Finance Commission did not introduce a concept called 'de-centralised revenue deficit'. It used the 'revenue deficit' criterion (with weight) for horizontal devolution. The term 'de-centralised revenue deficit' appears to be a confusion with 'devolution' or 'revenue deficit grant'.",
-   "correction": "The 14th Finance Commission used the revenue deficit criterion to assess the fiscal health of states",
-   "confidence": "high",
-   "verified": true,
-   "verifierReason": "14th FC used 'revenue deficit' criterion, not 'de-centralised revenue deficit'.",
-   "applied": true
-  },
-  {
-   "file": "upsc/course/mains-gs2/lesson-federalism.html",
-   "quote": "State of West Bengal v. Union of India (regarding the GST Council)",
-   "problem": "No such Supreme Court case exists regarding the GST Council; the GST Council is a constitutional body under Article 279A and its disputes are resolved internally, not through this case.",
-   "correction": "State of West Bengal v. Union of India (regarding the GST Council) — no such case; remove or replace with a real centre-state dispute case",
-   "confidence": "high",
-   "verified": true,
-   "verifierReason": "No SC case 'State of West Bengal v. Union of India' on GST Council exists; GST Council disputes are internal per Art. 279A.",
-   "applied": false
-  },
-  {
-   "file": "upsc/course/mains-gs2/lesson-federalism.html",
-   "quote": "State of Karnataka v. Union of India (water sharing)",
-   "problem": "No Supreme Court case by this exact name on water sharing; major inter-state water cases are between states (e.g., Karnataka v. Tamil Nadu over Cauvery) or involve tribunals, not the Union as a party in this manner.",
-   "correction": "State of Karnataka v. State of Tamil Nadu (Cauvery water dispute) or similar actual case",
-   "confidence": "high",
-   "verified": true,
-   "verifierReason": "Major Cauvery case is Karnataka v. Tamil Nadu; Union is not a party in that manner.",
-   "applied": false
-  },
-  {
-   "file": "upsc/course/mains-gs2/lesson-federalism.html",
-   "quote": "Its recommendations have led to the formation of specialised tribunals, for example the Cauvery Water Disputes Tribunal, constituted by the Centre under the Inter-State River Water Disputes Act",
-   "problem": "The Cauvery Water Disputes Tribunal was constituted in 1990 by the Central Government under the ISRWD Act, 1956, not on the recommendation of the Inter-State Council (established 1990). The Council did not recommend its formation.",
-   "correction": "The Cauvery Water Disputes Tribunal was constituted by the Centre under the Inter-State River Water Disputes Act, 1956, independently of the Inter-State Council.",
-   "confidence": "high",
-   "verified": true,
-   "verifierReason": "Cauvery Tribunal constituted 1990 under ISRWD Act 1956, not on ISC recommendation (ISC also formed 1990).",
-   "applied": false
-  },
-  {
-   "file": "upsc/course/mains-gs2/lesson-federalism.html",
-   "quote": "Article 371 (which grants special status to states like Jammu & Kashmir, Nagaland, and Assam)",
-   "problem": "Article 371 is a generic provision; special provisions for these states are under Article 371A (Nagaland), 371B (Assam), and Article 370 (J&K, now abrogated). Article 371 itself does not grant special status to these states.",
-   "correction": "Articles 371A (Nagaland), 371B (Assam), and formerly Article 370 (Jammu & Kashmir)",
-   "confidence": "high",
-   "verified": true,
-   "verifierReason": "Art. 371 is generic; special provisions are in 371A (Nagaland), 371B (Assam), ex-370 (J&K).",
-   "applied": false
-  },
-  {
-   "file": "upsc/course/mains-gs2/lesson-federalism.html",
-   "quote": "Clause (2) applies the Sixth Schedule to tribal areas in Assam, Meghalaya, Tripura and Mizoram . Clause (2) applies the Sixth Schedule to the administration of tribal areas in those four States.",
-   "problem": "Duplicate sentence; Clause (2) of Article 244 is stated twice verbatim.",
-   "correction": "Remove the duplicate sentence.",
-   "confidence": "high",
-   "verified": true,
-   "verifierReason": "Duplicate verbatim sentence of Art. 244(2); removal corrects redundancy.",
-   "applied": false
-  },
-  {
-   "file": "upsc/course/mains-gs2/lesson-federalism.html",
-   "quote": "consisting of not more than twenty members, of whom three-fourths shall be representatives of Scheduled Tribes in the State Legislative Assembly te Legislative Assembly",
-   "problem": "Garbled text: 'te Legislative Assembly' is a typo; also, the Tribes Advisory Council consists of up to 20 members, 3/4ths of whom are ST representatives in the State Legislative Assembly — but the phrasing is broken.",
-   "correction": "consisting of not more than twenty members, of whom three-fourths shall be representatives of Scheduled Tribes in the State Legislative Assembly",
-   "confidence": "high",
-   "verified": true,
-   "verifierReason": "Typo 'te Legislative Assembly' corrected; composition matches Sixth Schedule, Para 4.",
-   "applied": false
-  },
-  {
-   "file": "upsc/course/mains-gs2/lesson-federalism.html",
-   "quote": "In the legislative field, who may then assent or direct the Governor to return the Bill for reconsideration under Article 201 sent or withhold assent under Article 201",
-   "problem": "Incoherent sentence fragment; appears to be a corrupted merge of two ideas: the Governor may reserve a Bill for the President, who may then assent or return it under Article 201.",
-   "correction": "In the legislative field, the Governor may reserve a Bill for the President, who may then assent or direct the Governor to return the Bill for reconsideration under Article 201.",
-   "confidence": "high",
-   "verified": true,
-   "verifierReason": "Fragment merged two ideas; correction restores correct Art. 201 procedure.",
-   "applied": false
-  },
-  {
-   "file": "upsc/course/mains-gs2/lesson-federalism.html",
-   "quote": "Article 240 allows the President to make regulations for the peace, progress and good government of certain Union Territories; such regulations have the same force and effect as an Act of Parliament b",
-   "problem": "Typographical error: 'b to the territory' should be 'to the territory'.",
-   "correction": "such regulations have the same force and effect as an Act of Parliament to the territory.",
-   "confidence": "high",
-   "verified": true,
-   "verifierReason": "Typo 'b to' is clearly wrong; correction removes it without changing meaning.",
-   "applied": true
-  },
-  {
-   "file": "upsc/course/mains-gs2/lesson-federalism.html",
-   "quote": "Since the 10th FC (1995‑2000) the vertical share has risen from 29 % to 41 % under the 15th FC (2021‑2026)",
-   "problem": "The 10th Finance Commission recommended 29.5% (not 29%) vertical devolution.",
-   "correction": "Since the 10th FC (1995‑2000) the vertical share has risen from 29.5 % to 41 % under the 15th FC (2021‑2026)",
-   "confidence": "high",
-   "verified": true,
-   "verifierReason": "10th FC recommended 29.5%, not 29%; correction fixes the figure accurately.",
-   "applied": false
-  },
-  {
-   "file": "upsc/course/mains-gs2/lesson-federalism.html",
-   "quote": "The Supreme Court's 2018 judgment in State of Karnataka v. State of Tamil Nadu upheld the Cauvery tribunal's award but modified the monthly release schedule, exercising its power to ensure 'equitable ",
-   "problem": "Article 262 deals with adjudication of inter-state water disputes and bars Supreme Court jurisdiction; the Court exercised its power under Article 136 (special leave) and Article 142, not Article 262. The phrase 'under Article 262' is incorrect.",
-   "correction": "exercising its power under Article 136 and Article 142 to ensure equitable apportionment",
-   "confidence": "high",
-   "verified": true,
-   "verifierReason": "SC exercised Art. 136/142, not Art. 262 (which bars SC jurisdiction); correction is accurate.",
-   "applied": false
-  },
-  {
-   "file": "upsc/course/mains-gs2/lesson-federalism.html",
-   "quote": "Union of India v. Rajendra N. Shah (regarding the GST Council's recommendation on compensation cess)",
-   "problem": "Wrong case name and year. The 2021 Supreme Court decision on GST compensation cess is Union of India v. Mohit Minerals Pvt. Ltd. (2021), not Rajendra N. Shah.",
-   "correction": "Union of India v. Mohit Minerals Pvt. Ltd. (2021) (regarding the GST Council's recommendation on compensation cess)",
-   "confidence": "high",
-   "verified": true,
-   "verifierReason": "Correct case is Union of India v. Mohit Minerals Pvt. Ltd. (2021); Rajendra N. Shah is unrelated.",
-   "applied": false
-  },
-  {
-   "file": "upsc/course/mains-gs2/lesson-federalism.html",
-   "quote": "Union List Entry 93 (communication)",
-   "problem": "Incorrect Union List entry. Entry 93 is 'Taxes on newspapers'; communication entries are 7 (Posts and telegraphs), 31 (Posts and telegraphs), etc.",
-   "correction": "Union List Entry 7 (posts and telegraphs)",
-   "confidence": "high",
-   "verified": true,
-   "verifierReason": "Union List Entry 93 is 'Taxes on newspapers'; communication is Entry 7 (Posts and telegraphs).",
-   "applied": false
-  },
-  {
-   "file": "upsc/course/mains-gs2/lesson-federalism.html",
-   "quote": "State List Entry 23 (public health)",
-   "problem": "Incorrect State List entry. Entry 23 is 'Relief of the disabled and unemployable'; public health is Entry 6.",
-   "correction": "State List Entry 6 (public health)",
-   "confidence": "high",
-   "verified": true,
-   "verifierReason": "State List Entry 23 is 'Relief of the disabled and unemployable'; public health is Entry 6.",
-   "applied": false
+   "verifierReason": "India chaired SCO, not RATS; RATS has separate chair. Correction fixes this."
   }
  ]
 }
