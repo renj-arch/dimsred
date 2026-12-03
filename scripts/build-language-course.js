@@ -118,7 +118,7 @@ function scriptLesson() {
 
 function page(spec, bodyHtml, prev, next) {
   const title = meta.name + ' for UPSC — ' + spec.title;
-  const nav = (p, label) => p ? '<a class="btn" href="' + p.id + '-' + p.slug + '.html">' + label + '</a>' : '';
+  const nav = (p, label) => p ? '<a class="btn" href="lesson-' + p.id + '-' + p.slug + '.html">' + label + '</a>' : '';
   return '<!doctype html><html lang="en"><head><meta charset="utf-8">' +
     '<meta name="viewport" content="width=device-width,initial-scale=1">' +
     '<title>' + title + ' | vlymbooq</title>' +
@@ -152,7 +152,7 @@ function indexPage(done) {
     const exists = done.includes(s.id);
     return '<li style="padding:6px 0">' +
       (exists
-        ? '<a href="' + s.id + '-' + s.slug + '.html">' + s.id + ' · ' + s.title + '</a>'
+        ? '<a href="lesson-' + s.id + '-' + s.slug + '.html">' + s.id + ' · ' + s.title + '</a>'
         : '<span style="color:#6b7280">' + s.id + ' · ' + s.title + ' <em>(in progress)</em></span>') +
       '</li>';
   }).join('');
@@ -220,9 +220,39 @@ async function generate(spec) {
   throw lastErr || new Error('generation failed');
 }
 
+function repairNav() {
+  // A lesson's "Next" pointed at a lesson the course had not written yet. Rebuild
+  // the nav block from the spec each run, so a link appears the moment its page
+  // exists and is a disabled label until then.
+  for (const f of fs.existsSync(DIR) ? fs.readdirSync(DIR) : []) {
+    const m = /^lesson-(\d\d)-/.exec(f);
+    if (!m) continue;
+    const id = m[1];
+    const i = SPEC.findIndex((s) => s.id === id);
+    if (i < 0) continue;
+    const prev = i > 0 ? SPEC[i - 1] : null;
+    const next = i < SPEC.length - 1 ? SPEC[i + 1] : null;
+    const link = (s, label, arrow) => {
+      if (!s) return '';
+      const file = 'lesson-' + s.id + '-' + s.slug + '.html';
+      if (s.id !== id && !fs.existsSync(path.join(DIR, file))) {
+        return '<span class="btn" style="opacity:.45;cursor:default">' + label + '</span>';
+      }
+      return '<a class="btn" href="' + file + '">' + label + '</a>';
+    };
+    const nav = '<div class="nav">' + link(prev, '&larr; Previous') +
+      '<a class="btn" href="index.html">All lessons</a>' + link(next, 'Next &rarr;') + '</div>';
+    const p = path.join(DIR, f);
+    const html = fs.readFileSync(p, 'utf8');
+    const out = html.replace(/<div class="nav">[\s\S]*?<\/div>/, nav);
+    if (out !== html) fs.writeFileSync(p, out);
+  }
+}
+
 async function main() {
   fs.mkdirSync(DIR, { recursive: true });
   if (INDEX_ONLY) {
+    repairNav();
     fs.writeFileSync(path.join(DIR, 'index.html'), indexPage(existing()));
     console.log('wrote ' + path.join('upsc', 'course', LANG, 'index.html'));
     return 0;
@@ -251,6 +281,7 @@ async function main() {
   }
 
   const after = existing();
+  repairNav();
   fs.writeFileSync(path.join(DIR, 'index.html'), indexPage(after));
   const remaining = SPEC.length - after.length;
   console.log('LANE_DONE=' + made + ' LANE_REMAINING=' + remaining);
