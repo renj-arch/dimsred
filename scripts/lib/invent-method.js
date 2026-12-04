@@ -59,13 +59,28 @@ function score(m) {
   return s;
 }
 
+function normalise(m) {
+  if (!m || typeof m !== 'object') return null;
+  const out = {
+    name: String(m.name || m.title || 'Shortcut').slice(0, 60),
+    idea: String(m.idea || m.insight || m.look || '').slice(0, 160),
+    kills: Array.isArray(m.kills) ? m.kills.join(', ') : String(m.kills || m.eliminates || ''),
+    trap: Array.isArray(m.trap) ? m.trap.join(', ') : String(m.trap || ''),
+    needs: String(m.needs || m.arithmetic || 'none'),
+    seconds: Number(m.seconds || m.time || 10) || 10,
+  };
+  return out;
+}
+
 function valid(m) {
   if (!m || typeof m !== 'object') return false;
   const blob = [m.name, m.idea, m.kills, m.trap].join(' ');
   if (PROCEDURE.test(blob)) return false;
   if (words(m.idea) > 60) return false;
-  if (!m.kills || !String(m.kills).trim()) return false;
-  if (!KILL.test(String(m.kills))) return false;
+  if (!String(m.kills || '').trim()) return false;
+  // Either the elimination is stated, or it names at least two option letters.
+  const letters = String(m.kills).toUpperCase().match(/\b[A-D]\b/g) || [];
+  if (!KILL.test(String(m.kills)) && letters.length < 2) return false;
   return true;
 }
 
@@ -79,11 +94,11 @@ async function invent({ router, question, tokens }) {
   const b = text.lastIndexOf('}');
   if (a < 0 || b <= a) throw new Error('no JSON');
   const doc = JSON.parse(text.slice(a, b + 1));
-  const list = (doc.methods || []).filter(valid);
+  const list = (doc.methods || []).map(normalise).filter(valid);
   if (!list.length) throw new Error('no admissible method');
   list.sort((x, y) => score(y) - score(x));
   const best = list[0];
   return Object.assign({}, best, { others: list.slice(1) });
 }
 
-module.exports = { invent, prompt, valid, score };
+module.exports = { invent, prompt, valid, score, normalise };
