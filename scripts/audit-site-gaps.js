@@ -216,6 +216,40 @@ const gaps = [];
   });
 }
 
+/* 9. Paper shortcuts that are really the long method. */
+{
+  const fs2 = require('fs');
+  const dir = path.join(ROOT, 'papers-data');
+  let files = [];
+  try { files = fs2.readdirSync(dir).filter((f) => f.endsWith('.json')); } catch { /* none */ }
+  const QUANT = /quant|numer|math|arithmetic|csat|reasoning|data interpret|percentage|ratio|profit|interest|time|work|speed|boat|train|average|partnership|aptitude/i;
+  const SIGNAL = /estimat|approx|round|eliminat|rule out|rules out|bound|magnitude|weighted|symmetr|ratio|reverse|plug|trap|nearest|closer|check|option/i;
+  const ALGEBRA = /^\s*(let|assume)\b|\bmultiply\b.*\bby\b|\bsubtract\b|\bequation\b/i;
+  let bad = 0, total = 0;
+  for (const f of files) {
+    const doc = readJson('papers-data/' + f, null);
+    const list = Array.isArray(doc) ? doc : ((doc && doc.questions) || []);
+    for (const q of list) {
+      const section = String(q.section || '') + ' ' + String(q.topic || '');
+      if (!QUANT.test(section)) continue;
+      const m = String(q.solution || '').match(/^\s*shortcut\s*:\s*([\s\S]*?)(?:\s*step[-\s]?by[-\s]?step\s*:|$)/i);
+      if (!m) continue;
+      total++;
+      const sc = m[1].trim();
+      const w = sc.split(/\s+/).filter(Boolean).length;
+      if (w > 45 || ALGEBRA.test(sc) || !SIGNAL.test(sc)) bad++;
+    }
+  }
+  gaps.push({
+    id: 'paper-shortcuts',
+    area: 'Paper shortcuts (real ones)',
+    open: bad,
+    total: total,
+    fixer: 'scripts/rewrite-quick-methods.js',
+    lane: 'quick-methods.yml',
+  });
+}
+
 const totalOpen = gaps.reduce((n, g) => n + g.open, 0);
 const out = { generatedAt: new Date().toISOString(), totalOpen, gaps };
 fs.writeFileSync(path.join(ROOT, 'data', 'site-gaps.json'), JSON.stringify(out, null, 2) + '\n');

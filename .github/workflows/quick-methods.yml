@@ -1,0 +1,75 @@
+name: Quick methods
+
+# Rewrites the "Shortcut:" line of every paper question that is really the
+# conventional method with a faster-sounding label. Runs several times a day and
+# chains while it makes progress; stops on quota.
+
+on:
+  schedule:
+    - cron: '25 1,5,9,13,17,21 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: quick-methods
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  rewrite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      NVAPI: '1'
+      NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+      NVIDIA_MODEL: ${{ vars.NVIDIA_MODEL || 'nvidia/nemotron-3-ultra-550b-a55b' }}
+      GROQ: '1'
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      OPENROUTER: '1'
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      GEMINI: '1'
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-2.5-flash' }}
+      QUICK_METHOD_DEADLINE_MIN: '40'
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Rewrite shortcuts
+        run: node scripts/rewrite-quick-methods.js --max 12 2>&1 | tee /tmp/qm.log
+
+      - name: Rebuild the paper pages
+        run: |
+          DONE=$(grep -o 'LANE_DONE=[0-9]*' /tmp/qm.log | tail -1 | cut -d= -f2)
+          [ "${DONE:-0}" -gt 0 ] || exit 0
+          node scripts/build-papers.js || true
+
+      - name: Publish
+        run: |
+          set -euo pipefail
+          DONE=$(grep -o 'LANE_DONE=[0-9]*' /tmp/qm.log | tail -1 | cut -d= -f2)
+          [ "${DONE:-0}" -gt 0 ] || exit 0
+          git config user.name "dimsred-bot"
+          git config user.email "bot@vlymbooq.qzz.io"
+          git add papers-data 2>/dev/null || true
+          git add papers.html '*'/paper*.html 2>/dev/null || true
+          bash scripts/ci-push.sh "papers: $DONE real shortcut(s) (run #${{ github.run_number }})"
+
+      - name: Chain the next batch
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          DONE=$(grep -o 'LANE_DONE=[0-9]*' /tmp/qm.log | tail -1 | cut -d= -f2)
+          REMAIN=$(grep -o 'LANE_REMAINING=[0-9]*' /tmp/qm.log | tail -1 | cut -d= -f2)
+          echo "done=${DONE:-0} remaining=${REMAIN:-unknown}"
+          [ "${REMAIN:-0}" = "0" ] && exit 0
+          [ "${DONE:-0}" -gt 0 ] || { echo "::warning::no progress (quota); the schedule retries"; exit 0; }
+          gh workflow run quick-methods.yml --ref main || true
