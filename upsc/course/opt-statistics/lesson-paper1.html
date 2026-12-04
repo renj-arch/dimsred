@@ -196,6 +196,42 @@
 
 <p>The Bernoulli distribution with parameter p models a single trial with two outcomes, success (1) and failure (0). The binomial distribution Bin(n, p) arises as the sum of n independent Bernoulli(p) variables, counting the number of successes in n trials. Its probability mass function is P(X = k) = C(n, k) pᵏ (1−p)<sup>n−k</sup> for k = 0, 1, …, n, with mean np and variance np(1−p). The Poisson distribution Pois(λ) models the number of rare events occurring in a fixed interval, with pmf P(X = k) = e<sup>−λ</sup> λᵏ / k! and equal mean and variance λ. It emerges as the limiting distribution of Bin(n, p) when n → ∞, p → 0 with np = λ fixed, providing a practical approximation when n is large and p is small. The geometric distribution Geo(p) counts the number of trials until the first success, with pmf P(X = k) = (1−p)<sup>k−1</sup> p for k = 1, 2, … and mean 1/p. The negative binomial NB(r, p) generalizes this to the number of trials until the r-th success, with mean r/p. The hypergeometric distribution Hyp(N, K, n) describes sampling without replacement from a finite population of size N containing K successes, with pmf P(X = k) = C(K, k) C(N−K, n−k) / C(N, n). When N is large relative to n, the hypergeometric is well approximated by the binomial, reflecting the diminishing effect of sampling without replacement.</p>
 <h3>3.2 Continuous Distributions and Their Properties</h3>
+<!-- passage-cartoon:9c952fddbfa7 -->
+<figure class="passage-cartoon" data-cartoon="9c952fddbfa7">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
+  <!-- Central tree trunk -->
+  <path d="M280 260 Q270 200 280 120 Q290 200 280 260" fill="none" stroke="#1f2937" stroke-width="4"/>
+  <!-- Branches -->
+  <path d="M280 120 Q200 100 140 80" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <path d="M280 140 Q360 110 420 90" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <path d="M280 160 Q200 180 140 200" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <path d="M280 180 Q360 190 420 210" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <path d="M280 200 Q220 240 180 250" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <path d="M280 220 Q340 250 380 260" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <!-- Leaves / distributions -->
+  <ellipse cx="140" cy="80" rx="45" ry="25" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+  <ellipse cx="420" cy="90" rx="45" ry="25" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+  <ellipse cx="140" cy="200" rx="45" ry="25" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+  <ellipse cx="420" cy="210" rx="45" ry="25" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+  <ellipse cx="180" cy="250" rx="45" ry="25" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+  <ellipse cx="380" cy="260" rx="45" ry="25" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+  <!-- Root label -->
+  
+  <!-- Leaf labels -->
+  <text x="140" y="50" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1f2937">Exponential</text>
+  <text x="420" y="60" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1f2937">Gamma</text>
+  <text x="140" y="170" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1f2937">Beta</text>
+  <text x="420" y="180" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1f2937">Normal</text>
+  <text x="180" y="220" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1f2937">Chi-square</text>
+  <text x="380" y="230" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1f2937">t &amp; F</text>
+  <!-- Caption strip -->
+  <rect x="14" y="290" width="532" height="24" fill="#1f2937"/>
+  <text x="280" y="283.8" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#fbf7ec">3.2 Continuous Distributions and Their Properties</text>
+</svg></div>
+  <figcaption>3.2 Continuous Distributions and Their Properties</figcaption>
+</figure>
+
 <p>The uniform distribution U(a, b) assigns constant density 1/(b−a) on the interval [a, b], serving as the baseline for generating other distributions via transformation methods. The exponential distribution Exp(λ) with density λe<sup>−λx</sup> for x ≥ 0 is the only continuous distribution possessing the memoryless property P(X > s+t | X > s) = P(X > t), making it the natural model for waiting times in a Poisson process. The gamma distribution Gamma(α, β) with density (β^α/Γ(α)) x<sup>α−1</sup> e<sup>−βx</sup> for x > 0 generalizes the exponential (α = 1) and the chi-square (α = k/2, β = 1/2). Its mean is α/β and variance α/β². The beta distribution Beta(α, β) with density x<sup>α−1</sup>(1−x)<sup>β−1</sup>/B(α, β) on (0, 1) is the conjugate prior for the binomial proportion and models random probabilities. The normal distribution N(μ, σ²) with density (1/√(2πσ²)) e<sup>−(x−μ)²/(2σ²)</sup> occupies a central role due to the central limit theorem; its symmetry, bell shape, and the 68–95–99.7 rule make it the default approximation for sums of independent random variables. The chi-square distribution with k degrees of freedom is the distribution of the sum of k independent standard normal squares; it underlies goodness-of-fit tests and variance inference. The t-distribution with ν degrees of freedom arises as the ratio of a standard normal to the square root of an independent chi-square divided by its degrees of freedom; its heavier tails account for the uncertainty in estimating σ. The F-distribution with (d₁, d₂) degrees of freedom is the ratio of two independent chi-squares divided by their respective degrees of freedom; it is the reference distribution for analysis of variance and regression F-tests.</p>
 <h3>3.3 Approximations and Transformations Between Distributions</h3>
 <p>Relationships among distributions are not merely theoretical curiosities; they provide computational shortcuts and justify asymptotic procedures. The normal approximation to the binomial, with continuity correction, is accurate when np(1−p) > 5. The Poisson approximation to the binomial works when n is large and p is small. The gamma distribution with integer shape parameter α = r is the distribution of the sum of r independent exponential(β) variables, linking waiting times for the r-th event in a Poisson process to the gamma. The beta distribution with parameters (α, β) is the distribution of the α-th order statistic from a uniform sample of size α+β−1. The square of a standard normal is chi-square with one degree of freedom; the sum of independent chi-squares is chi-square with degrees of freedom added. The ratio of two independent chi-squares divided by their degrees of freedom follows the F-distribution. The t-statistic t = (X̄ − μ)/(S/√n) follows a t-distribution with n−1 degrees of freedom when sampling from a normal population, providing the basis for small-sample inference on the mean. These connections form a web that allows the statistician to move between exact and approximate distributions depending on sample size and modeling assumptions.</p>
@@ -325,6 +361,49 @@
 
 <h2>6. Statistical Inference and Sampling Theory</h2>
 <h3>6.1 Point Estimation: Principles and Criteria</h3>
+<!-- passage-cartoon:40204e19ff06 -->
+<figure class="passage-cartoon" data-cartoon="40204e19ff06">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
+  <!-- Central: MVUE target -->
+  <circle cx="280" cy="120" r="50" stroke="#1f2937" stroke-width="3" fill="none"/>
+  <circle cx="280" cy="120" r="10" stroke="#1f2937" stroke-width="3" fill="#1f2937"/>
+  <text x="280" y="55" text-anchor="middle" font-size="14" font-family="sans-serif" fill="#1f2937">MVUE Target</text>
+
+  <!-- Top: CRLB bound -->
+  <line x1="280" y1="70" x2="280" y2="10" stroke="#1f2937" stroke-width="2.5"/>
+  <rect x="180" y="10" width="200" height="30" stroke="#1f2937" stroke-width="2.5" fill="none" rx="5"/>
+  <text x="280" y="32" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#1f2937">Cramér–Rao Bound</text>
+
+  <!-- Left: Sufficient Statistic T -->
+  <rect x="40" y="100" width="120" height="60" stroke="#1f2937" stroke-width="3" fill="none" rx="5"/>
+  <text x="100" y="135" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#1f2937">Sufficient T</text>
+  <path d="M 160 130 L 230 130" stroke="#1f2937" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- Right: Complete & Unbiased -->
+  <rect x="400" y="100" width="120" height="60" stroke="#1f2937" stroke-width="3" fill="none" rx="5"/>
+  <text x="460" y="135" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#1f2937">Complete &amp; Unbiased</text>
+  <path d="M 330 130 L 400 130" stroke="#1f2937" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- Bottom: Rao-Blackwell improvement -->
+  <path d="M 280 170 Q 280 200 280 230" stroke="#1f2937" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <circle cx="280" cy="250" r="25" stroke="#1f2937" stroke-width="3" fill="#e8f5e9"/>
+  <text x="280" y="255" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#1f2937">E[U|T]</text>
+  
+
+  <!-- Caption strip -->
+  <rect x="14" y="290" width="532" height="20" fill="#1f2937"/>
+  <text x="280" y="284" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#fbf7ec">6.1 Point Estimation: Principles and Criteria</text>
+
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#1f2937"/>
+    </marker>
+  </defs>
+</svg></div>
+  <figcaption>6.1 Point Estimation: Principles and Criteria</figcaption>
+</figure>
+
 <p>Point estimation seeks a single value, derived from the sample, that approximates an unknown population parameter. An estimator is a statistic, a function of the sample, used to estimate the parameter. Unbiasedness requires E[θ̂] = θ for all θ in the parameter space; it ensures that the estimator is correct on average over repeated sampling. The mean squared error MSE(θ̂) = E[(θ̂ − θ)²] = Var(θ̂) + Bias(θ̂)² decomposes estimation error into variance and squared bias. Among unbiased estimators, the one with minimum variance is the minimum variance unbiased estimator (MVUE). The Cramér–Rao lower bound states that for any unbiased estimator of a differentiable parameter, Var(θ̂) ≥ 1/I(θ), where I(θ) = E[(∂/∂θ log f(X;θ))²] is the Fisher information. An unbiased estimator achieving this bound is efficient. The Rao–Blackwell theorem improves an unbiased estimator by conditioning on a sufficient statistic: if T is sufficient and U is unbiased, then E[U|T] is unbiased with variance no larger than U. The Lehmann–Scheffé theorem completes the picture: if T is complete and sufficient, then any unbiased function of T is the unique MVUE. These results provide a systematic pathway to optimal estimation: find a sufficient statistic, check completeness, and construct an unbiased function of it.</p>
 <h3>6.2 Maximum Likelihood Estimation and Its Properties</h3>
 <p>The method of maximum likelihood chooses the parameter value that maximizes the likelihood function L(θ) = f(x₁, …, xₙ; θ), or equivalently the log-likelihood ℓ(θ) = log L(θ). The MLE θ̂ satisfies the likelihood equation ∂ℓ/∂θ = 0, provided regularity conditions hold. Under standard regularity, the MLE is consistent, asymptotically normal with variance equal to the inverse Fisher information, and asymptotically efficient, achieving the Cramér–Rao bound in the limit. The invariance property states that if θ̂ is the MLE of θ, then g(θ̂) is the MLE of g(θ) for any function g. This simplifies estimation of transformed parameters. The observed Fisher information −∂²ℓ/∂θ² evaluated at θ̂ provides an estimate of the asymptotic variance, used to construct Wald confidence intervals. The likelihood ratio statistic λ = 2[ℓ(θ̂) − ℓ(θ₀)] converges in distribution to chi-square with degrees of freedom equal to the number of restrictions, providing the basis for likelihood ratio tests. When the likelihood is intractable, numerical optimization such as Newton–Raphson or EM algorithms is employed.</p>
@@ -373,6 +452,55 @@
 <p>Interpretation is frequentist: in repeated sampling, a proportion 1−α of such intervals will contain the true parameter. The interval itself is random; the parameter is fixed. A common mistake is to state “there is a 95 % probability that μ lies in this interval”. The correct phrasing is “we are 95 % confident that the procedure that generated this interval produces intervals covering μ in 95 % of repeated samples”. Coverage probability can differ from nominal level for small samples or discrete parameters; checking actual coverage via simulation is good practice.</p>
 
 <h3>Hypothesis Testing: Neyman–Pearson Lemma, Likelihood Ratio Tests, and Power</h3>
+<!-- passage-cartoon:43864c1e5259 -->
+<figure class="passage-cartoon" data-cartoon="43864c1e5259">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
+  <g stroke="#1f2937" stroke-width="3" fill="none">
+    <!-- Central scale metaphor -->
+    <line x1="280" y1="50" x2="280" y2="120" stroke-width="4"/>
+    <polygon points="280,50 270,65 290,65" fill="#1f2937"/>
+    <line x1="200" y1="120" x2="360" y2="120" stroke-width="3"/>
+    <line x1="200" y1="115" x2="200" y2="160" stroke-width="3"/>
+    <line x1="360" y1="115" x2="360" y2="160" stroke-width="3"/>
+    <!-- Left pan: H0 -->
+    <rect x="170" y="160" width="60" height="40" rx="3"/>
+    <text x="200" y="190" font-size="12" text-anchor="middle" fill="#1f2937" font-family="sans-serif">H₀</text>
+    <!-- Right pan: H1 -->
+    <rect x="330" y="160" width="60" height="40" rx="3"/>
+    <text x="360" y="190" font-size="12" text-anchor="middle" fill="#1f2937" font-family="sans-serif">H₁</text>
+    <!-- Weights on pans -->
+    <circle cx="200" cy="145" r="10" fill="#1f2937"/>
+    <text x="200" y="148" font-size="9" text-anchor="middle" fill="#fbf7ec" font-family="sans-serif">α</text>
+    <circle cx="360" cy="145" r="10" fill="none" stroke-width="2"/>
+    <text x="360" y="148" font-size="9" text-anchor="middle" fill="#1f2937" font-family="sans-serif">β</text>
+    <!-- Likelihood ratio arrow -->
+    <path d="M 280 210 Q 340 200 400 220" stroke-width="2.5" marker-end="url(#arrow)"/>
+    <defs>
+      <marker id="arrow" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+        <polygon points="0 0, 10 3.5, 0 7" fill="#1f2937"/>
+      </marker>
+    </defs>
+    <!-- Chi-square curve (right side) -->
+    <path d="M 420 250 Q 460 180 500 250" stroke-width="2.5" stroke-dasharray="5,3"/>
+    <!-- Sample size n -->
+    <rect x="80" y="220" width="80" height="35" rx="3"/>
+    <text x="120" y="242" font-size="12" text-anchor="middle" fill="#1f2937" font-family="sans-serif">Sample n</text>
+    <!-- Power curve (left side) -->
+    <path d="M 140 250 Q 100 180 60 250" stroke-width="2.5"/>
+  </g>
+  <!-- Labels in empty regions -->
+  <text x="280" y="35" font-size="14" text-anchor="middle" fill="#1f2937" font-family="sans-serif">Neyman–Pearson Lemma</text>
+  <text x="440" y="150" font-size="12" text-anchor="middle" fill="#1f2937" font-family="sans-serif">Likelihood Ratio</text>
+  
+  
+  <!-- Bottom caption strip -->
+  <rect x="14" y="290" width="532" height="26" fill="#1f2937"/>
+  <text x="280" y="283.8" font-size="13" text-anchor="middle" fill="#fbf7ec" font-family="sans-serif">Hypothesis Testing: Neyman–Pearson Lemma, Likelihood Ratio Tests, and Power</text>
+</svg></div>
+  <figcaption>Hypothesis Testing: Neyman–Pearson Lemma, Likelihood Ratio Tests, and Power</figcaption>
+</figure>
+
 <p>Hypothesis testing formalises the decision between a null hypothesis H₀ and an alternative H₁. A test is a function φ(x) ∈ [0,1] giving the probability of rejecting H₀ when the data are x. The size (significance level) is supθ∈Θ₀ Eθ[φ(X)] ≤ α. The power function β(θ) = Eθ[φ(X)] for θ ∈ Θ₁ measures the probability of correctly rejecting H₀. The Neyman–Pearson lemma states that for simple hypotheses H₀: θ = θ₀ versus H₁: θ = θ₁, the most powerful test of size α rejects when the likelihood ratio L(θ₁)/L(θ₀) exceeds a constant k, with k chosen to achieve size α. <span class="model-fix" style="color:#34d399;border-bottom:1px dotted #34d399" title="The Neyman–Pearson lemma gives a most powerful (MP) test for simple vs. simple hypotheses; &quot;uniformly most powerful&quot; (UMP) applies to composite alternatives.">This likelihood‑ratio test (LRT) is most powerful (MP) among all tests of size α.</span></p>
 <p>For composite hypotheses, a UMP test rarely exists. The generalised likelihood‑ratio test (GLRT) rejects for large values of λ = 2[ℓ(θ̂) − ℓ(θ̂₀)], where θ̂ is the unrestricted MLE and θ̂₀ is the MLE under H₀. Under regularity conditions, λ converges in distribution to χ² with degrees of freedom equal to the difference in parameter dimensions (Wilks’ theorem). This provides an asymptotic χ² test for nested models. The Wald test uses (θ̂ − θ₀)ᵀ I(θ̂)(θ̂ − θ₀) and the score test uses U(θ₀)ᵀ I(θ₀)⁻¹ U(θ₀); all three are asymptotically equivalent.</p>
 <p>Power analysis guides sample‑size determination. For a one‑sided normal mean test with known variance, power = 1 − Φ(zα − δ√n/σ) where δ = μ₁ − μ₀. The non‑centrality parameter δ√n/σ quantifies the distance between hypotheses. In practice, one specifies α, desired power (often 0.8 or 0.9), and a minimally important effect size to solve for n. Multiple testing adjustments (Bonferroni, Holm, Benjamini–Hochberg) control family‑wise error rate or false discovery rate when many hypotheses are examined simultaneously.</p>
@@ -389,6 +517,49 @@
 </div>
 
 <h3>Sufficiency, Completeness, and Ancillarity: Factorization Theorem and Basu’s Theorem</h3>
+<!-- passage-cartoon:d9d68f54ab4b -->
+<figure class="passage-cartoon" data-cartoon="d9d68f54ab4b">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
+  <!-- Central: Complete Sufficient Statistic (Scale) -->
+  <rect x="200" y="60" width="160" height="100" fill="none" stroke="#1f2937" stroke-width="3" rx="8"/>
+  <line x1="280" y1="80" x2="280" y2="140" stroke="#1f2937" stroke-width="3" stroke-linecap="round"/>
+  <line x1="240" y1="110" x2="320" y2="110" stroke="#1f2937" stroke-width="3" stroke-linecap="round"/>
+  <text x="280" y="50" font-size="14" fill="#1f2937" text-anchor="middle" font-family="sans-serif">Complete Sufficient</text>
+  <!-- Left: Factorization (Gears) -->
+  <circle cx="80" cy="110" r="28" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <circle cx="80" cy="110" r="12" fill="none" stroke="#1f2937" stroke-width="2"/>
+  <circle cx="52" cy="82" r="6" fill="#1f2937"/>
+  <circle cx="108" cy="82" r="6" fill="#1f2937"/>
+  <circle cx="52" cy="138" r="6" fill="#1f2937"/>
+  <circle cx="108" cy="138" r="6" fill="#1f2937"/>
+  <text x="80" y="155" font-size="13" fill="#1f2937" text-anchor="middle" font-family="sans-serif">Factorization</text>
+  <!-- Right: Ancillary Statistic (Dice) -->
+  <rect x="440" y="80" width="50" height="50" fill="none" stroke="#1f2937" stroke-width="3" rx="4"/>
+  <circle cx="455" cy="95" r="4" fill="#1f2937"/>
+  <circle cx="475" cy="115" r="4" fill="#1f2937"/>
+  <circle cx="455" cy="115" r="4" fill="#1f2937"/>
+  <circle cx="475" cy="95" r="4" fill="#1f2937"/>
+  <circle cx="465" cy="105" r="4" fill="#1f2937"/>
+  <text x="465" y="145" font-size="13" fill="#1f2937" text-anchor="middle" font-family="sans-serif">Ancillary</text>
+  <!-- Top: MVUE (Laurel) -->
+  <path d="M280 20 Q250 10 220 20 Q230 40 280 50 Q330 40 340 20 Q310 10 280 20" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <path d="M280 20 Q310 10 340 20 Q330 40 280 50 Q230 40 220 20 Q250 10 280 20" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <text x="280" y="66.9" font-size="13" fill="#1f2937" text-anchor="middle" font-family="sans-serif">MVUE</text>
+  <!-- Bottom: Basu's Theorem (Broken Chain) -->
+  <g transform="translate(280,200)">
+    <rect x="-50" y="-10" width="30" height="20" fill="none" stroke="#1f2937" stroke-width="3"/>
+    <rect x="-15" y="-10" width="30" height="20" fill="none" stroke="#1f2937" stroke-width="3" stroke-dasharray="6 4"/>
+    <rect x="20" y="-10" width="30" height="20" fill="none" stroke="#1f2937" stroke-width="3"/>
+  </g>
+  <text x="280" y="240" font-size="13" fill="#1f2937" text-anchor="middle" font-family="sans-serif">Basu's Theorem</text>
+  <!-- Caption strip -->
+  <rect x="14" y="286" width="532" height="20" fill="#1f2937" rx="2"/>
+  <text x="280" y="280" font-size="12" fill="#fbf7ec" text-anchor="middle" font-family="sans-serif">Sufficiency, Completeness, and Ancillarity</text>
+</svg></div>
+  <figcaption>Sufficiency, Completeness, and Ancillarity: Factorization Theorem and Basu’s Theorem</figcaption>
+</figure>
+
 <p>A statistic T(X) is sufficient for θ if the conditional distribution of X given T does not depend on θ. The Fisher–Neyman factorisation theorem gives a practical criterion: f(x;θ) = g(T(x);θ) h(x) for some functions g and h. Minimal sufficiency means T is a function of every other sufficient statistic; it can be found by examining the ratio f(x;θ)/f(y;θ) and identifying the equivalence classes where the ratio is constant in θ. For exponential families in canonical form, the natural statistic is minimal sufficient.</p>
 <p>Completeness strengthens sufficiency: a statistic T is complete if Eθ[g(T)] = 0 for all θ implies g(T) = 0 almost surely. In a full‑rank exponential family, the natural statistic is complete. The Lehmann–Scheffé theorem then guarantees that any unbiased function of a complete sufficient statistic is the unique MVUE. Ancillarity is the opposite notion: a statistic A is ancillary if its distribution does not depend on θ. Basu’s theorem states that any boundedly complete sufficient statistic is independent of every ancillary statistic. This independence underpins the separation of inference about θ from inference about nuisance parameters and justifies conditioning on ancillary statistics to obtain exact tests (e.g., Fisher’s exact test for 2×2 tables conditions on the marginal totals, which are ancillary for the odds ratio).</p>
 <p>Practical identification: for a normal sample with unknown mean μ and known variance, X̄ is complete sufficient; the sample variance S² is ancillary for μ. <span class="model-fix" style="color:#34d399;border-bottom:1px dotted #34d399" title="For Uniform(0,θ), the maximum is complete sufficient, and the range is not ancillary (its distribution depends on θ).">For a uniform distribution on (0,θ), the maximum X_(n) is complete sufficient; the range is not ancillary.</span> Recognising these structures allows rapid construction of MVUEs via Rao–Blackwellisation and Lehmann–Scheffé, and guides the choice of conditioning statistics for exact inference.</p>
@@ -414,11 +585,100 @@
 </ul>
 <p>These advanced topics complete the core inferential toolkit required for rigorous statistical analysis and examination success.</p>
 <h3>Asymptotic Theory and Large Sample Inference</h3>
+<!-- passage-cartoon:e6cfdd273ca9 -->
+<figure class="passage-cartoon" data-cartoon="e6cfdd273ca9">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
+  <!-- Central: Mathematician on bridge -->
+  <path d="M280 100 Q280 60 240 60 Q200 60 200 100" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <path d="M280 100 Q280 60 320 60 Q360 60 360 100" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <line x1="200" y1="100" x2="360" y2="100" stroke="#1f2937" stroke-width="3"/>
+  <circle cx="280" cy="140" r="20" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <line x1="280" y1="160" x2="280" y2="210" stroke="#1f2937" stroke-width="3"/>
+  <line x1="280" y1="180" x2="240" y2="220" stroke="#1f2937" stroke-width="3"/>
+  <line x1="280" y1="180" x2="320" y2="220" stroke="#1f2937" stroke-width="3"/>
+  <line x1="280" y1="210" x2="250" y2="260" stroke="#1f2937" stroke-width="3"/>
+  <line x1="280" y1="210" x2="310" y2="260" stroke="#1f2937" stroke-width="3"/>
+  <text x="280" y="45" text-anchor="middle" font-size="14" font-family="sans-serif" fill="#1f2937">Delta Method Bridge</text>
+  
+
+  <!-- Top-Left: CLT M-estimator -->
+  <rect x="30" y="30" width="160" height="80" fill="none" stroke="#1f2937" stroke-width="2.5" rx="8"/>
+  <path d="M50 90 Q90 50 130 90" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+  <line x1="50" y1="90" x2="130" y2="90" stroke="#1f2937" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <circle cx="90" cy="70" r="4" fill="#1f2937"/>
+  <text x="110" y="22.4" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#1f2937">CLT for M-estimators</text>
+
+  <!-- Top-Right: MLE Asymptotic Normality -->
+  <rect x="370" y="30" width="160" height="80" fill="none" stroke="#1f2937" stroke-width="2.5" rx="8"/>
+  <path d="M390 90 Q450 50 510 90" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+  <line x1="390" y1="90" x2="510" y2="90" stroke="#1f2937" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <circle cx="450" cy="70" r="4" fill="#1f2937"/>
+  <text x="450" y="22.4" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#1f2937">MLE Asymptotic Normality</text>
+
+  <!-- Bottom-Left: Wilks Theorem -->
+  <rect x="30" y="210" width="160" height="80" fill="none" stroke="#1f2937" stroke-width="2.5" rx="8"/>
+  <path d="M50 270 Q90 230 130 270" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+  <text x="110" y="200" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#1f2937">Wilks' Theorem χ²</text>
+
+  <!-- Bottom-Right: Regularity Warning -->
+  <rect x="370" y="210" width="160" height="80" fill="none" stroke="#1f2937" stroke-width="2.5" rx="8"/>
+  <line x1="390" y1="230" x2="510" y2="270" stroke="#1f2937" stroke-width="3"/>
+  <line x1="390" y1="270" x2="510" y2="230" stroke="#1f2937" stroke-width="3"/>
+  <text x="450" y="200" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#1f2937">Regularity Conditions</text>
+
+  <!-- Bottom caption strip -->
+  <rect x="14" y="294" width="532" height="22" fill="#1f2937"/>
+  <text x="280" y="287.8" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#fbf7ec">Asymptotic Theory and Large Sample Inference</text>
+</svg></div>
+  <figcaption>Asymptotic Theory and Large Sample Inference</figcaption>
+</figure>
+
 <p>Asymptotic theory provides the backbone for approximating the sampling distributions of estimators and test statistics when exact finite‑sample results are unavailable. The central tools are the <strong>delta method</strong>, the <strong>central limit theorem for M‑estimators</strong>, and the <strong>asymptotic normality of maximum likelihood estimators (MLEs)</strong> under standard regularity conditions. For a sequence of estimators <em>T<sub>n</sub></em> satisfying √<em>n</em>(<em>T<sub>n</sub></em>−<em>θ</em>) →<sub>d</sub> N(0, <em>σ</em>²), the delta method states that for a differentiable function <em>g</em> with <em>g′</em>(<em>θ</em>) ≠ 0, √<em>n</em>(<em>g</em>(<em>T<sub>n</sub></em>)−<em>g</em>(<em>θ</em>)) →<sub>d</sub> N(0, <em>g′</em>(<em>θ</em>)²<em>σ</em>²). This result extends to vector‑valued parameters via the multivariate delta method, where the asymptotic covariance matrix is <em>∇g</em>(<em>θ</em>) Σ <em>∇g</em>(<em>θ</em>)ᵀ.</p>
 <p>The asymptotic distribution of the MLE follows from a Taylor expansion of the score function. Under identifiability, interior true parameter, twice continuous differentiability of the log‑likelihood, and non‑singular Fisher information <em>I</em>(<em>θ</em>), the MLE <em>θ̂</em> satisfies √<em>n</em>(<em>θ̂</em>−<em>θ</em>) →<sub>d</sub> N(0, <em>I</em>(<em>θ</em>)⁻¹). The observed information <em>J<sub>n</sub></em>(<em>θ̂</em>) = −∂²ℓ/∂<em>θ</em>²|<sub><em>θ̂</em></sub> provides a consistent estimator of <em>I</em>(<em>θ</em>), enabling Wald, score, and likelihood‑ratio tests that share the same χ² limiting distribution under the null. Wilks’ theorem formalises the likelihood‑ratio statistic: 2[ℓ(<em>θ̂</em>)−ℓ(<em>θ̃</em>)] →<sub>d</sub> χ²<sub><em>r</em></sub>, where <em>r</em> is the number of restrictions.</p>
 <p>Higher‑order asymptotics refine these approximations. Edgeworth expansions incorporate skewness and kurtosis to improve coverage of confidence intervals, while saddlepoint approximations yield extremely accurate tail probabilities for statistics such as the sample mean of exponential families. Bootstrap methods (see later section) implement these ideas computationally. A practical caution: the regularity conditions must be verified — support of the distribution must not depend on the parameter, and the information matrix must be finite and invertible. Violations, as in the uniform distribution on [0, <em>θ</em>], lead to non‑standard limiting distributions (e.g., <em>n</em>(<em>θ̂</em>−<em>θ</em>) converges to an exponential law).</p>
 
 <h3>Nonparametric Inference and Rank‑Based Methods</h3>
+<!-- passage-cartoon:062af4b3f70a -->
+<figure class="passage-cartoon" data-cartoon="062af4b3f70a">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
+  <!-- Central: Ruler (order/rank) with median tick -->
+  <rect x="200" y="70" width="160" height="60" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <line x1="280" y1="70" x2="280" y2="130" stroke="#1f2937" stroke-width="3"/>
+  <line x1="200" y1="100" x2="360" y2="100" stroke="#1f2937" stroke-width="2.5"/>
+  <text x="280" y="60" font-size="14" fill="#1f2937" text-anchor="middle">Order &amp; Rank</text>
+  <text x="280" y="145" font-size="12" fill="#1f2937" text-anchor="middle">Median θ</text>
+  <!-- Left: KS / EDF -->
+  <path d="M60 70 Q100 110 140 90 T180 70" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+  <line x1="60" y1="110" x2="180" y2="110" stroke="#1f2937" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="120" y="55" font-size="12" fill="#1f2937" text-anchor="middle">EDF F̂ₙ</text>
+  <text x="120" y="125" font-size="12" fill="#1f2937" text-anchor="middle">KS Band</text>
+  <!-- Right: Wilcoxon / Mann-Whitney U -->
+  <circle cx="420" cy="100" r="18" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+  <line x1="402" y1="100" x2="438" y2="100" stroke="#1f2937" stroke-width="2.5"/>
+  <line x1="420" y1="82" x2="420" y2="118" stroke="#1f2937" stroke-width="2.5"/>
+  <text x="420" y="70" font-size="12" fill="#1f2937" text-anchor="middle">Signed Rank</text>
+  <text x="420" y="130" font-size="12" fill="#1f2937" text-anchor="middle">U / W</text>
+  <!-- Top: Kruskal-Wallis H -->
+  <rect x="200" y="14" width="160" height="40" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+  <line x1="220" y1="24" x2="340" y2="24" stroke="#1f2937" stroke-width="2"/>
+  <line x1="220" y1="34" x2="340" y2="34" stroke="#1f2937" stroke-width="2"/>
+  <line x1="220" y1="44" x2="340" y2="44" stroke="#1f2937" stroke-width="2"/>
+  <text x="280" y="21.6" font-size="12" fill="#1f2937" text-anchor="middle">H Statistic</text>
+  <!-- Bottom: Rank Correlation -->
+  <line x1="200" y1="210" x2="360" y2="210" stroke="#1f2937" stroke-width="2.5"/>
+  <line x1="280" y1="190" x2="280" y2="230" stroke="#1f2937" stroke-width="2.5"/>
+  <circle cx="240" cy="190" r="4" fill="#1f2937"/>
+  <circle cx="320" cy="230" r="4" fill="#1f2937"/>
+  <text x="280" y="182" font-size="12" fill="#1f2937" text-anchor="middle">ρₛ , τ</text>
+  <!-- Bottom caption strip -->
+  <rect x="14" y="290" width="532" height="16" fill="#1f2937"/>
+  <text x="280" y="283.8" font-size="13" fill="#fbf7ec" text-anchor="middle">Nonparametric Inference and Rank‑Based Methods</text>
+</svg></div>
+  <figcaption>Nonparametric Inference and Rank‑Based Methods</figcaption>
+</figure>
+
 <p>Nonparametric inference avoids strong distributional assumptions by relying on the order structure of the data. The <strong>empirical distribution function</strong> <em>F̂<sub>n</sub></em>(<em>x</em>) = <em>n</em>⁻¹∑<sub>i=1</sub><sup>n</sup> I(<em>X<sub>i</sub></em> ≤ <em>x</em>) is the cornerstone; the Glivenko–Cantelli theorem guarantees uniform convergence, and Donsker’s theorem gives the weak convergence of √<em>n</em>(<em>F̂<sub>n</sub></em>−<em>F</em>) to a Brownian bridge. This underpins the Kolmogorov–Smirnov test for goodness‑of‑fit and the construction of confidence bands for <em>F</em>.</p>
 <p>Rank‑based procedures replace observations by their ranks, yielding statistics invariant under monotone transformations. The <strong>Wilcoxon signed‑rank test</strong> for a symmetric location parameter uses the sum of signed ranks; its null distribution is known exactly for small <em>n and asymptotically normal with mean 0 and variance <em>n</em>(<em>n</em>+1)(2<em>n</em>+1)/24. The <strong>Mann–Whitney U test</strong> (equivalently, the Wilcoxon rank‑sum test) compares two independent samples; under the null of identical continuous distributions, U has mean <em>n<sub>1</sub>n<sub>2</sub></em>/2 and variance <em>n<sub>1</sub>n<sub>2</sub></em>(<em>n<sub>1</sub>+<em>n<sub>2</sub></em>+1)/12. Both tests are consistent against a broad class of alternatives and achieve the Pitman asymptotic relative efficiency of 3/π ≈ 0.955 relative to the t‑test under normality, while outperforming it for heavy‑tailed distributions.</em></em></p>
 <p>For more than two groups, the <strong>Kruskal–Wallis test</strong> extends the rank‑sum idea; its statistic H = 12/(<em>N</em>(<em>N</em>+1)) ∑<sub>j=1</sub><sup>k</sup> <em>R<sub>j</sub></em>²/<em>n<sub>j</sub></em> − 3(<em>N</em>+1) follows χ²<sub><em>k</em>−1</sub> asymptotically. Rank correlation coefficients — Spearman’s ρ<sub>S</sub> and Kendall’s τ — measure monotone association without assuming linearity or normality. Their asymptotic distributions are normal with variances that depend on the underlying copula; under independence, τ has variance 2(2<em>n</em>+5)/[9<em>n</em>(<em>n</em>−1)]. Nonparametric regression via kernel smoothing or splines estimates the conditional mean function <em>m</em>(<em>x</em>) = E[<em>Y</em>|<em>X</em>=<em>x</em>] with bandwidth selection governed by the bias‑variance trade‑off; the Nadaraya–Watson estimator achieves pointwise convergence rate <em>n</em>⁻²ᐟ⁵ under twice differentiability of <em>m</em>.</p>
@@ -445,6 +705,67 @@
 <p>Model selection balances fit and parsimony. <strong>Mallows’ C<sub>p</sub></strong> = RSS<sub>p</sub>/<em>s</em>² − <em>n</em> + 2<p> estimates prediction error; models with C<sub>p</sub> ≈ <em>p</em> are preferred. <strong>AIC</strong> = <em>n</em> log(RSS/<em>n</em>) + 2<p> and <strong>BIC</strong> = <em>n</em> log(RSS/<em>n</em>) + <em>p</em> log <em>n</em> penalise complexity differently; BIC is consistent for true model selection, AIC is asymptotically efficient for prediction. <strong>Cross‑validation</strong> (leave‑one‑out or k‑fold) directly estimates out‑of‑sample MSE. Stepwise procedures (forward, backward, bidirectional) automate search but can overfit; modern practice favours regularisation (ridge, lasso) which shrinks coefficients and performs variable selection via the L1 penalty.</p>
 
 <h3>Bootstrap and Resampling Methods</h3>
+<!-- passage-cartoon:f44edb4aa0bb -->
+<figure class="passage-cartoon" data-cartoon="f44edb4aa0bb">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect width="560" height="320" fill="#fbf7ec"/>
+  <!-- Central: The Bootstrap Machine -->
+  <rect x="180" y="80" width="200" height="160" fill="none" stroke="#1f2937" stroke-width="3" rx="8"/>
+  <text x="280" y="70" font-size="14" fill="#1f2937" text-anchor="middle" font-family="sans-serif">Bootstrap Machine</text>
+  <!-- Input: Original Sample -->
+  <circle cx="80" cy="160" r="25" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <text x="80" y="45" font-size="12" fill="#1f2937" text-anchor="middle" font-family="sans-serif">Original Sample</text>
+  <path d="M105 160 L180 160" stroke="#1f2937" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <!-- Resampling Arrow (loop) -->
+  <path d="M380 160 Q430 160 430 100 Q430 40 380 40 L280 40" stroke="#1f2937" stroke-width="2.5" fill="none" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+  <text x="410" y="30" font-size="12" fill="#1f2937" text-anchor="middle" font-family="sans-serif">Resample with Replacement</text>
+  <!-- Output: T* Distribution -->
+  <rect x="380" y="200" width="120" height="60" fill="none" stroke="#1f2937" stroke-width="2.5" rx="4"/>
+  <line x1="390" y1="245" x2="490" y2="245" stroke="#1f2937" stroke-width="1.5" stroke-dasharray="2 2"/>
+  <line x1="390" y1="225" x2="490" y2="225" stroke="#1f2937" stroke-width="1.5" stroke-dasharray="2 2"/>
+  <line x1="390" y1="235" x2="490" y2="235" stroke="#1f2937" stroke-width="2.5"/>
+  <text x="440" y="195" font-size="12" fill="#1f2937" text-anchor="middle" font-family="sans-serif">T* Distribution</text>
+  <!-- BCa Adjustment -->
+  <path d="M280 240 L280 280" stroke="#1f2937" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="220" y="280" width="120" height="30" fill="none" stroke="#1f2937" stroke-width="2" rx="4"/>
+  <text x="280" y="302" font-size="12" fill="#1f2937" text-anchor="middle" font-family="sans-serif">BCa Adjustment</text>
+  <!-- Left: Jackknife (Leave-one-out) -->
+  <g transform="translate(40, 80)">
+    <rect x="0" y="0" width="100" height="20" fill="none" stroke="#1f2937" stroke-width="2"/>
+    <rect x="0" y="0" width="20" height="20" fill="#1f2937"/>
+    <rect x="20" y="0" width="20" height="20" fill="none" stroke="#1f2937" stroke-width="2"/>
+    <rect x="40" y="0" width="20" height="20" fill="none" stroke="#1f2937" stroke-width="2"/>
+    <rect x="60" y="0" width="20" height="20" fill="none" stroke="#1f2937" stroke-width="2"/>
+    <rect x="80" y="0" width="20" height="20" fill="none" stroke="#1f2937" stroke-width="2"/>
+    <text x="50" y="35.4" font-size="11" fill="#1f2937" text-anchor="middle" font-family="sans-serif">Jackknife</text>
+  </g>
+  <!-- Right: m-out-of-n (Broken Median) -->
+  <g transform="translate(480, 80)">
+    <line x1="0" y1="20" x2="60" y2="20" stroke="#1f2937" stroke-width="2"/>
+    <circle cx="30" cy="20" r="5" fill="#1f2937"/>
+    <path d="M30 20 L30 0" stroke="#1f2937" stroke-width="2" stroke-dasharray="4 2"/>
+    <circle cx="30" cy="0" r="5" fill="none" stroke="#1f2937" stroke-width="2"/>
+    <text x="36.3" y="20.8" font-size="11" fill="#1f2937" text-anchor="middle" font-family="sans-serif">m-out-of-n</text>
+  </g>
+  <!-- Bottom: Subsampling (Blocks) -->
+  <g transform="translate(180, 260)">
+    <rect x="0" y="0" width="40" height="20" fill="none" stroke="#1f2937" stroke-width="2"/>
+    <rect x="45" y="0" width="40" height="20" fill="none" stroke="#1f2937" stroke-width="2"/>
+    <rect x="90" y="0" width="40" height="20" fill="none" stroke="#1f2937" stroke-width="2"/>
+    <text x="105" y="20.8" font-size="11" fill="#1f2937" text-anchor="start" font-family="sans-serif">Block Bootstrap</text>
+  </g>
+  <!-- Caption Strip -->
+  
+  
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#1f2937"/>
+    </marker>
+  </defs>
+</svg></div>
+  <figcaption>Bootstrap and Resampling Methods</figcaption>
+</figure>
+
 <p>The <strong>bootstrap</strong> approximates the sampling distribution of a statistic by resampling from the empirical distribution. For an i.i.d. sample <em>X</em><sub>1</sub>,…,<em>X<sub>n</sub></em>, the <em>nonparametric bootstrap</em> draws <em>B</em> bootstrap samples of size <em>n</em> with replacement, computes the statistic <em>T</em><sup>*</sup> on each, and uses the empirical distribution of <em>T</em><sup>*</sup> to estimate standard errors, bias, and confidence intervals. The <strong>percentile interval</strong> takes the <em>α</em>/2 and 1−<em>α</em>/2 quantiles of <em>T</em><sup>*</sup>; the <strong>bias‑corrected and accelerated (BCa)</strong> interval adjusts for bias and skewness using the acceleration parameter <em>a</em> estimated via jackknife.</p>
 <p>The <strong>parametric bootstrap</strong> assumes a parametric model, estimates parameters, and generates bootstrap samples from the fitted model. This is more efficient when the model is correct but can be misleading under misspecification. The <strong>wild bootstrap</strong> handles heteroscedasticity in regression by multiplying residuals by random weights with mean 0 and variance 1 (e.g., Rademacher or Mammen’s two‑point distribution). The <strong>block bootstrap</strong> preserves dependence in time series by resampling blocks of consecutive observations; the optimal block length grows as <em>n</em>¹ᐟ³.</p>
 <p>Bootstrap consistency requires that the statistic be a smooth function of the empirical distribution (Hadamard differentiability). The sample median, for instance, is not Hadamard differentiable, so the naive bootstrap fails; the <strong>m‑out‑of‑n bootstrap</strong> (resampling <em>m</em> < <em>n</em> observations) restores consistency. The <strong>jackknife</strong> (leave‑one‑out) estimates bias and variance via pseudo‑values <em>θ̂</em><sub>(−<em>i</em></sub>) = <em>nθ̂</em> − (<em>n</em>−1)<em>θ̂</em><sub>(−<em>i</em></sub>); it is less computationally intensive but can be unstable for non‑smooth statistics. The <strong>subsampling</strong> method draws without replacement smaller samples of size <em>b</em> = o(<em>n</em>) and works under minimal assumptions, providing valid confidence sets even when the bootstrap fails.</p>
@@ -468,6 +789,39 @@
 <p>In finite samples, the distribution of the sample median (or any quantile) can be inverted to obtain exact distribution‑free confidence intervals for the population quantile. For a sample of size <em>n, the interval [<em>X</em><sub>(k)</sub>, <em>X</em><sub>(n−k+1)</sub>] covers the median with probability 1 − 2 ∑<sub>i=0</sub><sup>k−1</sup> C(<em>n</em>, <em>i</em>) 2<sup>−<em>n</em></sup>. This exact property is a hallmark of non‑parametric inference.</em></p>
 
 <h3>Exponential Families: Structure, Sufficiency, and Completeness</h3>
+<!-- passage-cartoon:83c6885c1cb5 -->
+<figure class="passage-cartoon" data-cartoon="83c6885c1cb5">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
+  <!-- Central: Open book with formula -->
+  <path d="M200 80 L360 80 L360 240 L200 240 Z" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <path d="M280 80 L280 240" stroke="#1f2937" stroke-width="2"/>
+  <text x="280" y="110" text-anchor="middle" font-size="14" fill="#1f2937" font-family="sans-serif">f(x;θ)=h(x)exp{ηT−A}</text>
+  <text x="280" y="135" text-anchor="middle" font-size="12" fill="#1f2937" font-family="sans-serif">Exponential Family</text>
+  <!-- Left: Sufficient Statistic T(X) as a funnel collecting data -->
+  <path d="M70 180 L130 120 L130 240 Z" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <circle cx="100" cy="160" r="8" fill="#1f2937"/>
+  <circle cx="100" cy="180" r="8" fill="#1f2937"/>
+  <circle cx="100" cy="200" r="8" fill="#1f2937"/>
+  <text x="100" y="100" text-anchor="middle" font-size="13" fill="#1f2937" font-family="sans-serif">Sufficient Statistic T(X)</text>
+  <!-- Right: UMVUE medal -->
+  <circle cx="480" cy="160" r="40" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <text x="480" y="165" text-anchor="middle" font-size="18" fill="#1f2937" font-family="sans-serif">UMVUE</text>
+  <text x="480" y="215" text-anchor="middle" font-size="12" fill="#1f2937" font-family="sans-serif">Lehmann–Scheffé</text>
+  <!-- Top: Natural parameter η(θ) dial -->
+  <circle cx="280" cy="50" r="30" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <line x1="280" y1="50" x2="280" y2="25" stroke="#1f2937" stroke-width="3" stroke-linecap="round"/>
+  <text x="280" y="21.6" text-anchor="middle" font-size="12" fill="#1f2937" font-family="sans-serif">Natural Parameter η(θ)</text>
+  <!-- Bottom: Curved family warning sign -->
+  <path d="M230 270 L330 270 L280 305 Z" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <text x="280" y="295" text-anchor="middle" font-size="13" fill="#1f2937" font-family="sans-serif">Curved Family</text>
+  <!-- Caption strip -->
+  
+  
+</svg></div>
+  <figcaption>Exponential Families: Structure, Sufficiency, and Completeness</figcaption>
+</figure>
+
 <p>An exponential family is a set of probability densities (or mass functions) that can be written in the canonical form</p>
 <p><em>f</em>(<em>x</em>; <em>θ</em>) = <em>h</em>(<em>x</em>) exp{ <em>η</em>(<em>θ</em>)<sup>T</sup> <em>T</em>(<em>x</em>) − <em>A</em>(<em>θ</em>) }</p>
 <p>where <em>θ</em> ∈ Θ ⊆ ℝ<sup>p</sup> is the parameter, <em>η</em>(<em>θ</em>) is the natural parameter, <em>T</em>(<em>x</em>) is the sufficient statistic, <em>A</em>(<em>θ</em>) is the log‑partition function, and <em>h</em>(<em>x</em>) is the base measure. The family is called full rank if the natural parameter space contains an open rectangle; otherwise it is curved.</p>
