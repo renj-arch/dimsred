@@ -1,51 +1,239 @@
 {
- "generatedAt": "2026-12-04T07:11:15.785Z",
+ "generatedAt": "2026-12-04T07:19:17.443Z",
  "lessonsAudited": 39,
- "flagged": 4,
- "applied": 1,
- "modelCalls": 12,
- "modelFailures": 191,
+ "flagged": 23,
+ "applied": 3,
+ "modelCalls": 17,
+ "modelFailures": 257,
  "deadlineHit": false,
  "problems": [
   {
-   "file": "clat/course/reasoning/lesson-puzzles.html",
-   "quote": "a circular arrangement has a dihedral symmetry group D n",
-   "problem": "The dihedral group of order 2n is standardly denoted D_n (or D_{2n}); the text writes \"D n\" with a space, which is a typographical error in the group notation.",
-   "correction": "a circular arrangement has a dihedral symmetry group D_n",
+   "file": "ctet/course/maths/lesson-data-handling.html",
+   "quote": "Sturges' formula k = 1 + 3.322 log 10 n",
+   "problem": "The formula is missing the logarithm base; it should be log10(n) or log10 n, not 'log 10 n' which reads as log(10n).",
+   "correction": "Sturges' formula k = 1 + 3.322 log10 n",
    "confidence": "high",
    "verified": true,
-   "verifierReason": "Space in 'D n' is a typographical error; standard notation is D_n or D_{2n}.",
+   "verifierReason": "Original 'log 10 n' is ambiguous (could mean log(10n)). Correction 'log10 n' correctly specifies base-10 logarithm.",
    "applied": false
   },
   {
-   "file": "clat/course/reasoning/lesson-puzzles.html",
-   "quote": "{identity}), its orbit size is |G|/|Stab| every solution orbit under G has size dividing |G|",
-   "problem": "The text contains a garbled fragment \"{identity}),\" likely a copy-paste artifact, breaking the sentence structure.",
-   "correction": "its orbit size is |G|/|Stab|; every solution orbit under G has size dividing |G|",
+   "file": "neet/course/biology/lesson-genetics-evolution.html",
+   "quote": "Modern understanding shows limited inheritance of acquired epigenetic changes",
+   "problem": "The phrase \"inheritance of acquired epigenetic changes\" is misleading. Epigenetic changes can be inherited, but they are not \"acquired characteristics\" in the Lamarckian sense (use/disuse). The modern synthesis does not support inheritance of acquired traits.",
+   "correction": "Modern understanding shows limited transgenerational epigenetic inheritance, but not inheritance of acquired characteristics",
    "confidence": "high",
    "verified": true,
-   "verifierReason": "'{identity}),' is a copy-paste artifact; removing it restores correct sentence structure.",
-   "applied": false
-  },
-  {
-   "file": "clat/course/gk/lesson-current-affairs.html",
-   "quote": "the 106th Amendment (2023) providing 33 % reservation for women in Lok Sabha and State Assemblies awaited ratification at the time of writing",
-   "problem": "The 106th Constitutional Amendment Act, 2023 (Nari Shakti Vandan Adhiniyam) received Presidential assent on 28 September 2023 after being passed by both Houses with the required special majority. It did not require ratification by State Legislatures because it does not alter any federal provision li",
-   "correction": "the 106th Amendment (2023) providing 33 % reservation for women in Lok Sabha and State Assemblies was enacted after Presidential assent on 28 September 2023",
-   "confidence": "high",
-   "verified": true,
-   "verifierReason": "106th Amendment received Presidential assent on 28 Sep 2023; no state ratification required as it doesn't alter federal provisions under Art 368(2).",
-   "applied": false
-  },
-  {
-   "file": "cgl/course/quant/lesson-number-system.html",
-   "quote": "∛4 by comparing 512 vs 400 after raising to LCM 6, but 8³=512 and 4²=16, not 400; the correct comparison is 512 vs 16, so the reasoning '512 vs 400' is factually wrong.",
-   "problem": "Paragraph 18 is a garbled meta-comment that incorrectly states 4² = 400 and misrepresents the comparison for ∛4 vs √8. The actual values are 4² = 16 and 8³ = 512.",
-   "correction": "To compare ∛4 and √8, raise to LCM 6: (∛4)⁶ = 4² = 16; (√8)⁶ = 8³ = 512. Since 512 > 16, √8 > ∛4.",
-   "confidence": "high",
-   "verified": true,
-   "verifierReason": "Original quote contains arithmetic error (4²=400); correction fixes it with correct values 16 and 512.",
+   "verifierReason": "Original phrasing conflates epigenetic inheritance with Lamarckian acquired traits; correction accurately distinguishes transgenerational epigenetic inheritance from inheritance of acquired characteri",
    "applied": true
+  },
+  {
+   "file": "ctet/course/maths/lesson-data-handling.html",
+   "quote": "the critical value of the smaller of W⁺ and W⁻ at α = 0.05 (two‑tailed) is 8",
+   "problem": "The critical value for n=9 at α=0.05 two-tailed is 6, not 8. Value 8 corresponds to α=0.10 two-tailed.",
+   "correction": "the critical value of the smaller of W⁺ and W⁻ at α = 0.05 (two‑tailed) is 6",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Wilcoxon signed-rank critical value for n=9, α=0.05 two-tailed is 6; 8 is for α=0.10.",
+   "applied": true
+  },
+  {
+   "file": "ctet/course/evs/lesson-family-friends.html",
+   "quote": "The 2017 amendment to the Juvenile Justice (Care and Protection of Children) Act, 2015, further defines “family enterprise”",
+   "problem": "There was no amendment to the Juvenile Justice Act in 2017; the definition of “family enterprise” was inserted by the Child Labour (Prohibition and Regulation) Amendment Act, 2016 (effective 2017).",
+   "correction": "The 2016 amendment to the Child Labour (Prohibition and Regulation) Act, 1986, further defines “family enterprise”",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "JJ Act 2015 had no 2017 amendment; 'family enterprise' defined in Child Labour Amendment Act 2016 (effective 2017).",
+   "applied": false
+  },
+  {
+   "file": "ctet/course/evs/lesson-family-friends.html",
+   "quote": "The 2021 amendment to the Juvenile Justice Act introduced a mandatory “child‑labour‑free” certification for establishments employing adolescents",
+   "problem": "The Juvenile Justice (Care and Protection of Children) Amendment Act, 2021 contains no such certification requirement; this appears to be an invented provision.",
+   "correction": "",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "JJ Amendment Act 2021 contains no 'child-labour-free' certification; provision is fabricated."
+  },
+  {
+   "file": "ctet/course/evs/lesson-family-friends.html",
+   "quote": "The 2011 Census recorded 450 million internal migrants",
+   "problem": "Census 2011 recorded 453.6 million internal migrants (place of birth) or 309 million (place of last residence); 450 million is an inaccurate round figure.",
+   "correction": "The 2011 Census recorded 453.6 million internal migrants",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Census 2011 recorded 453.6 million internal migrants (place of birth); 450 million is inaccurate rounding.",
+   "applied": false
+  },
+  {
+   "file": "ctet/course/evs/lesson-family-friends.html",
+   "quote": "The 2023 National Education Policy (NEP) recommendation",
+   "problem": "The National Education Policy was released in 2020, not 2023.",
+   "correction": "The 2020 National Education Policy (NEP) recommendation",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "National Education Policy was released in 2020, not 2023.",
+   "applied": false
+  },
+  {
+   "file": "neet/course/biology/lesson-plant-physiology.html",
+   "quote": "Root pressure alone cannot explain water movement in tall trees exceeding 20 30 metres.",
+   "problem": "Missing hyphen in height range; should be '20–30 metres'.",
+   "correction": "Root pressure alone cannot explain water movement in tall trees exceeding 20–30 metres.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Missing en-dash in height range; correction adds proper punctuation.",
+   "applied": false
+  },
+  {
+   "file": "neet/course/biology/lesson-plant-physiology.html",
+   "quote": "The Cohesion-Tension Theory (Dixon Joly, 1894)",
+   "problem": "Missing hyphen in the authors' names; the theory was proposed by Dixon and Joly.",
+   "correction": "The Cohesion-Tension Theory (Dixon and Joly, 1894)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Authors are two distinct scientists; 'and' is required, not a hyphen.",
+   "applied": false
+  },
+  {
+   "file": "neet/course/biology/lesson-plant-physiology.html",
+   "quote": "stomatal (80 90%, through stomata), cuticular (5 10%, through the cuticle), and lenticular (1 2%, through lenticels)",
+   "problem": "Missing hyphens in percentage ranges.",
+   "correction": "stomatal (80–90%, through stomata), cuticular (5–10%, through the cuticle), and lenticular (1–2%, through lenticels)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Percentage ranges need en-dashes; correction supplies them.",
+   "applied": false
+  },
+  {
+   "file": "neet/course/biology/lesson-plant-physiology.html",
+   "quote": "Phloem sap typically contains 10 25% sucrose and can flow at 1 2 m h 1 .",
+   "problem": "Missing hyphens in ranges and missing superscript for per hour.",
+   "correction": "Phloem sap typically contains 10–25% sucrose and can flow at 1–2 m h⁻¹.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Ranges need en-dashes and 'per hour' requires superscript −1.",
+   "applied": false
+  },
+  {
+   "file": "neet/course/biology/lesson-plant-physiology.html",
+   "quote": "Each photosystem comprises a light-harvesting complex (200 300 pigment molecules)",
+   "problem": "Missing hyphen in the range of pigment molecules.",
+   "correction": "Each photosystem comprises a light-harvesting complex (200–300 pigment molecules)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Pigment-molecule range lacks en-dash; correction adds it.",
+   "applied": false
+  },
+  {
+   "file": "neet/course/biology/lesson-plant-physiology.html",
+   "quote": "higher optimal temperature (30 45 C)",
+   "problem": "Missing hyphen in temperature range and missing degree symbol.",
+   "correction": "higher optimal temperature (30–45 °C)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Temperature range missing en-dash and degree symbol; correction fixes both.",
+   "applied": false
+  },
+  {
+   "file": "ctet/course/maths/lesson-data-handling.html",
+   "quote": "Identification requires unconfoundedness (Y(1), Y(0) ⟂ T | X) and overlap (0",
+   "problem": "The overlap condition is truncated mid-sentence; it should state the positivity/overlap assumption 0 < P(T=1|X) < 1.",
+   "correction": "Identification requires unconfoundedness (Y(1), Y(0) ⟂ T | X) and overlap (0 < P(T=1|X) < 1).",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Original quote cuts off overlap condition; correction completes it accurately.",
+   "applied": false
+  },
+  {
+   "file": "ctet/course/evs/lesson-family-friends.html",
+   "quote": "Neither the teacher nor the students ___ present. was / were / is / has been Answer: were Explanation: Verb agrees with nearer subject (students-plural). Were.",
+   "problem": "Duplicate of paragraph 6; identical question and explanation appear twice.",
+   "correction": "Remove duplicate entry.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Duplicate content removal is a valid editorial correction, not a factual error."
+  },
+  {
+   "file": "ctet/course/evs/lesson-natural-resources.html",
+   "quote": "carbon dioxide (≈0.04 %)",
+   "problem": "The CO₂ concentration is given as ≈0.04% (400 ppm), but current levels are ~420 ppm (0.042%). The paragraph 2 uses 0.042%, paragraph 4 uses 0.04%. Inconsistency and outdated value in paragraph 4.",
+   "correction": "carbon dioxide (≈0.042 %)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Quote uses ≈0.04% (400 ppm) while current CO₂ is ~420 ppm (0.042%). Correction updates to accurate current value.",
+   "applied": false
+  },
+  {
+   "file": "neet/course/biology/lesson-genetics-evolution.html",
+   "quote": "Homo habilis (2.8-1.5 mya, ~600 cc, Oldowan tools).",
+   "problem": "The start date of 2.8 mya is not the consensus for Homo habilis; the earliest widely accepted H. habilis fossils date to ~2.3-2.4 mya. The 2.8 mya date refers to a mandibular fragment (LD 350-1) often classified as early Homo, not specifically H. habilis.",
+   "correction": "Homo habilis (2.3-1.5 mya, ~600 cc, Oldowan tools).",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "LD 350-1 (2.8 Ma) is early Homo, not H. habilis; consensus first appearance of H. habilis is ~2.3-2.4 Ma.",
+   "applied": false
+  },
+  {
+   "file": "neet/course/biology/lesson-genetics-evolution.html",
+   "quote": "Out of Africa: modern humans originated in Africa ~200,000-300,000 ya and migrated globally, completely replacing existing hominins.",
+   "problem": "The description of the Out of Africa model as 'completely replacing' is contradicted by the very next paragraph which states the current consensus includes interbreeding (1-4% Neanderthal DNA). The 'complete replacement' model is outdated.",
+   "correction": "Out of Africa: modern humans originated in Africa ~200,000-300,000 ya and migrated globally, largely replacing existing hominins but with some interbreeding.",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "'Completely replacing' is outdated; current consensus is 'mostly replace with admixture' (1-4% Neanderthal DNA).",
+   "applied": true
+  },
+  {
+   "file": "neet/course/biology/lesson-plant-physiology.html",
+   "quote": "consists of four protein complexes (I IV) plus ATP synthase (Complex V)",
+   "problem": "Roman numerals missing; should be Complexes I–IV",
+   "correction": "consists of four protein complexes (I–IV) plus ATP synthase (Complex V)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Original missing dash between I and IV; correction adds standard I–IV notation.",
+   "applied": false
+  },
+  {
+   "file": "neet/course/biology/lesson-plant-physiology.html",
+   "quote": "Micronutrients (trace amounts, 10 mmol kg 1 )",
+   "problem": "Unit should be ≤ 10 mmol kg⁻¹ (or 10 µmol g⁻¹); 10 mmol kg⁻¹ equals the macronutrient threshold",
+   "correction": "Micronutrients (trace amounts, ≤ 10 mmol kg⁻¹)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "10 mmol kg⁻¹ is the macronutrient/micronutrient boundary; ≤ 10 mmol kg⁻¹ correctly defines trace amounts.",
+   "applied": false
+  },
+  {
+   "file": "neet/course/biology/lesson-plant-physiology.html",
+   "quote": "Mobile elements (N, P, K, Mg, Zn, Mo)",
+   "problem": "Zn and Mo are generally immobile or poorly mobile; they belong in the immobile list",
+   "correction": "Mobile elements (N, P, K, Mg)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Zn and Mo are phloem-immobile; standard mobile list is N, P, K, Mg only.",
+   "applied": false
+  },
+  {
+   "file": "neet/course/biology/lesson-plant-physiology.html",
+   "quote": "Immobile elements (Ca, B, Fe, S, Cu)",
+   "problem": "S is mobile (translocated via phloem); Zn and Mo should be here instead of S",
+   "correction": "Immobile elements (Ca, B, Fe, Zn, Cu, Mo)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "S is phloem-mobile; Zn and Mo are correctly immobile. Correction matches standard classification.",
+   "applied": false
+  },
+  {
+   "file": "cds/course/gk/lesson-indian-polity.html",
+   "quote": "Reserve Bank of India — established under this act",
+   "problem": "The Reserve Bank of India was established on 1 April 1935 under the Reserve Bank of India Act, 1934, not under the Government of India Act 1935. The Government of India Act 1935 did not establish RBI.",
+   "correction": "Reserve Bank of India — established under RBI Act 1934 (commenced 1935)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Original quote wrongly attributes RBI establishment to Government of India Act 1935; RBI was created by RBI Act 1934. Correction is accurate.",
+   "applied": false
   }
  ]
 }
