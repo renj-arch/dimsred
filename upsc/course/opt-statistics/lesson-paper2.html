@@ -691,6 +691,51 @@
 <p>Small area estimation borrows strength across areas to produce reliable estimates for domains with small sample sizes. The Fay–Herriot area‑level model specifies the direct survey estimate <em>y</em><sub>i</sub> = <em>x</em><sub>i</sub>′β + <em>v</em><sub>i</sub> + <em>e</em><sub>i</sub>, where <em>v</em><sub>i</sub> ∼ N(0, σ<sub>v</sub><sup>2</sup>) is the random area effect and <em>e</em><sub>i</sub> ∼ N(0, σ<sub>e,i</sub><sup>2</sup>) is the known sampling error variance. The empirical best linear unbiased predictor (EBLUP) of the small area mean θ<sub>i</sub> = <em>x</em><sub>i</sub>′β + <em>v</em><sub>i</sub> is θ̂<sub>i</sub> = γ̂<sub>i</sub><em>y</em><sub>i</sub> + (1−γ̂<sub>i</sub>)<em>x</em><sub>i</sub>′β̂, with shrinkage factor γ̂<sub>i</sub> = σ̂<sub>v</sub><sup>2</sup> / (σ̂<sub>v</sub><sup>2</sup> + σ<sub>e,i</sub><sup>2</sup>). Variance components σ<sub>v</sub><sup>2</sup> are estimated by restricted maximum likelihood (REML), method of moments (Prasad–Rao), or Henderson’s method III. Mean squared error (MSE) of the EBLUP is approximated by the Prasad–Rao second‑order unbiased estimator: MSE(θ̂<sub>i</sub>) ≈ g<sub>1i</sub>(σ̂<sub>v</sub>) + g<sub>2i</sub>(σ̂<sub>v</sub>) + 2g<sub>3i</sub>(σ̂<sub>v</sub>), where g<sub>1i</sub> captures sampling error, g<sub>2i</sub> estimation of β, and g<sub>3i</sub> estimation of σ<sub>v</sub><sup>2</sup>. Bootstrap MSE (parametric or wild) resamples the random effects and sampling errors to capture higher‑order terms. Extensions include spatial Fay–Herriot models with a conditional autoregressive (CAR) prior on <em>v</em><sub>i</sub>, unit‑level nested error regression models (Battese–Harter–Fuller), and benchmarking to known population totals via constrained EBLUP. In the Indian context, NSSO uses Fay–Herriot for district‑level poverty and employment estimates, with MSE reported via parametric bootstrap. Candidates must derive the EBLUP weight γ<sub>i</sub>, write the REML log‑likelihood for the area‑level model, and explain why the Prasad–Rao estimator includes a term for the variability of σ̂<sub>v</sub><sup>2</sup>.</p>
 
 <h3>Multiple Imputation and Missing Data Mechanisms in Complex Surveys</h3>
+<!-- passage-cartoon:324255e694a3 -->
+<figure class="passage-cartoon" data-cartoon="324255e694a3">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
+  <!-- Central: Survey form with holes (missing data) -->
+  <rect x="180" y="60" width="200" height="180" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <line x1="200" y1="90" x2="360" y2="90" stroke="#1f2937" stroke-width="2.5"/>
+  <circle cx="250" cy="90" r="12" fill="none" stroke="#1f2937" stroke-width="3" stroke-dasharray="6,4"/>
+  <line x1="200" y1="130" x2="360" y2="130" stroke="#1f2937" stroke-width="2.5"/>
+  <circle cx="300" cy="130" r="12" fill="none" stroke="#1f2937" stroke-width="3" stroke-dasharray="6,4"/>
+  <line x1="200" y1="170" x2="360" y2="170" stroke="#1f2937" stroke-width="2.5"/>
+  <circle cx="280" cy="170" r="12" fill="none" stroke="#1f2937" stroke-width="3" stroke-dasharray="6,4"/>
+  <text x="280" y="50" text-anchor="middle" font-size="14" fill="#1f2937">Survey Form</text>
+  <text x="280" y="250" text-anchor="middle" font-size="13" fill="#1f2937">Missing Items</text>
+
+  <!-- Left: MAR mechanism arrow -->
+  <path d="M80 130 Q130 100 170 130" fill="none" stroke="#1f2937" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="100" y="90" text-anchor="middle" font-size="13" fill="#1f2937">MAR Mechanism</text>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#1f2937"/>
+    </marker>
+  </defs>
+
+  <!-- Right: MI stack of imputed datasets -->
+  <rect x="400" y="70" width="120" height="30" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+  <rect x="400" y="110" width="120" height="30" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+  <rect x="400" y="150" width="120" height="30" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+  <rect x="400" y="190" width="120" height="30" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+  <text x="460" y="60" text-anchor="middle" font-size="13" fill="#1f2937">m Imputations</text>
+
+  <!-- Top: Rubin's Rules formula -->
+  <text x="280" y="30" text-anchor="middle" font-size="13" fill="#1f2937">θ̄ = Σθ̂/m, T = W + (1+1/m)B</text>
+
+  <!-- Bottom: Design-weighted imputation -->
+  <rect x="200" y="270" width="160" height="30" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <text x="280" y="295" text-anchor="middle" font-size="13" fill="#1f2937">Weights + Strata + Clusters</text>
+
+  <!-- Caption strip -->
+  
+  
+</svg></div>
+  <figcaption>Multiple Imputation and Missing Data Mechanisms in Complex Surveys</figcaption>
+</figure>
+
 <p>Missing data in surveys are classified as missing completely at random (MCAR), missing at random (MAR), or missing not at random (MNAR). Under MAR, the probability of missingness depends only on observed data, justifying multiple imputation (MI). Rubin’s rules combine <em>m</em> imputed datasets: the overall estimate θ̄ = (1/m) Σ θ̂<sub>(k)</sub>, total variance T = W + (1+1/m)B, where W = (1/m) Σ U<sub>(k)</sub> is the within‑imputation variance and B = (1/(m−1)) Σ (θ̂<sub>(k)</sub>−θ̄)<sup>2</sup> is the between‑imputation variance. For complex surveys, the imputation model must incorporate survey weights, stratification, and clustering. Fully conditional specification (FCS), also known as chained equations, iteratively imputes each incomplete variable conditional on all others using appropriate models (logistic for binary, predictive mean matching for continuous). Survey‑weighted imputation uses the weights as frequency weights in the imputation regressions or adopts a two‑phase approach: first impute ignoring design, then adjust via propensity score weighting. Variance estimation combines the MI variance with the design‑based variance using the bootstrap or jackknife replicate weights within each imputed dataset, then applying Rubin’s rules to the replicate estimates. Diagnostics include comparing observed and imputed distributions, checking convergence of FCS chains, and assessing the fraction of missing information (FMI = (1+1/m)B/T). When MNAR is suspected, sensitivity analysis via pattern‑mixture or selection models is required. Candidates should be able to write the FCS algorithm steps, derive the total variance formula for a scalar estimand, and explain why ignoring the survey design in imputation leads to biased variance estimates.</p>
 
 <ul>
@@ -931,9 +976,87 @@
 <li>Treating the posterior mean from a Bayesian hierarchical model as a design‑consistent estimator without verifying prior sensitivity.</li>
 </ul>
 <h3>Generalized Linear Models: Link Functions, Estimation, and Diagnostics</h3>
+<!-- passage-cartoon:51a20ff037c6 -->
+<figure class="passage-cartoon" data-cartoon="51a20ff037c6">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
+  <!-- Central: GLM funnel linking random component to linear predictor -->
+  <path d="M280 30 L140 130 L420 130 Z" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <text x="280" y="23.2" font-size="14" fill="#1f2937" text-anchor="middle" font-family="sans-serif">Link g(μ)=η</text>
+  <!-- Random component left -->
+  <circle cx="100" cy="180" r="35" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+  <text x="100" cy="140" y="140" font-size="12" fill="#1f2937" text-anchor="middle" font-family="sans-serif">Random Y</text>
+  <text x="100" cy="180" y="180" font-size="11" fill="#1f2937" text-anchor="middle" font-family="sans-serif">Exp. Family</text>
+  <!-- Systematic component right -->
+  <rect x="380" y="150" width="120" height="60" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+  <text x="440" y="140" font-size="12" fill="#1f2937" text-anchor="middle" font-family="sans-serif">Systematic η=Xβ</text>
+  <!-- IRLS gears bottom center -->
+  <circle cx="220" cy="250" r="22" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+  <circle cx="340" cy="250" r="22" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+  <line x1="242" y1="250" x2="318" y2="250" stroke="#1f2937" stroke-width="2.5"/>
+  <text x="280" y="230" font-size="12" fill="#1f2937" text-anchor="middle" font-family="sans-serif">IRLS Update</text>
+  <!-- Diagnostics right bottom -->
+  <path d="M460 230 L500 230 L500 270 L460 270 Z" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+  <line x1="460" y1="230" x2="500" y2="270" stroke="#1f2937" stroke-width="2"/>
+  <line x1="460" y1="270" x2="500" y2="230" stroke="#1f2937" stroke-width="2"/>
+  <text x="480" y="220" font-size="11" fill="#1f2937" text-anchor="middle" font-family="sans-serif">Diagnostics</text>
+  <text x="480" y="285" font-size="11" fill="#1f2937" text-anchor="middle" font-family="sans-serif">r_D, r_P, h_ii</text>
+  <!-- Overdispersion left bottom -->
+  <ellipse cx="100" cy="260" rx="40" ry="20" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+  <text x="100" y="295" font-size="11" fill="#1f2937" text-anchor="middle" font-family="sans-serif">Overdispersion φ̂</text>
+  <!-- Bottom caption strip -->
+  
+  
+</svg></div>
+  <figcaption>Generalized Linear Models: Link Functions, Estimation, and Diagnostics</figcaption>
+</figure>
+
 <p>Generalized linear models (GLMs) extend the classical linear model by allowing the response distribution to belong to the exponential family and by linking the mean to a linear predictor through a monotone differentiable link function <em>g</em>. The three components are: (1) a random component specifying the distribution of <em>Y</em> (normal, binomial, Poisson, gamma, inverse Gaussian, etc.), (2) a systematic component <em>η = Xβ</em>, and (3) a link <em>g(μ) = η</em> where <em>μ = E(Y)</em>. Canonical links (identity for normal, logit for binomial, log for Poisson) simplify the score equations because the sufficient statistic equals the linear predictor. Maximum likelihood estimation proceeds via iteratively reweighted least squares (IRLS): at each step a working response <em>z = η + (y−μ) g′(μ)</em> and weights <em>w = 1 / [Var(Y) (g′(μ))²]</em> are formed, then a weighted least‑squares update <em>β⁽ᵏ⁺¹⁾ = (X′WX)⁻¹ X′Wz</em> is computed. Convergence is monitored by the change in deviance <em>D = 2 Σ [ℓ(y; y) − ℓ(y; μ̂)]</em>. Model diagnostics rely on deviance residuals <em>r_D = sign(y−μ̂) √d_i</em> where <em>d_i</em> are the components of the deviance, and on Pearson residuals <em>r_P = (y−μ̂) / √Var(μ̂)</em>. Leverage values <em>h_ii</em> from the hat matrix <em>H = W<sup>1/2</sup> X (X′WX)⁻¹ X′ W<sup>1/2</sup></em> identify influential observations; Cook’s distance <em>D_i = (r<sub>P,i</sub>² h_ii) / [p (1−h_ii)²]</em> combines residual and leverage information. Overdispersion in binomial or Poisson models is detected by comparing the residual deviance to its degrees of freedom; a quasi‑likelihood approach inflates the covariance matrix by the dispersion estimate <em>φ̂ = D / (n−p)</em>. For non‑canonical links, the observed information matrix must be used for standard errors because the expected information no longer equals the observed. Candidates should be able to write the score vector <em>U(β) = X′ D V⁻¹ (y−μ)</em> where <em>D = ∂μ/∂η</em> and <em>V = diag(Var(Y))</em>, derive the IRLS update, and explain how to test nested models using the deviance difference <em>ΔD ∼ χ²<sub>df</sub></em> under the null.</p>
 
 <h3>Survival Analysis: Kaplan–Meier Estimator, Cox Proportional Hazards, and Competing Risks</h3>
+<!-- passage-cartoon:1fa1486f4d09 -->
+<figure class="passage-cartoon" data-cartoon="1fa1486f4d09">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
+  <!-- Central: Survival curve steps -->
+  <polyline points="70,220 70,180 110,180 110,150 150,150 150,130 190,130 190,110 230,110 230,100 270,100 270,95 310,95 310,92 350,92 350,90 390,90 390,88 430,88 430,87 470,87" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <!-- Censored ticks -->
+  <line x1="90" y1="175" x2="90" y2="185" stroke="#1f2937" stroke-width="2.5"/>
+  <line x1="130" y1="145" x2="130" y2="155" stroke="#1f2937" stroke-width="2.5"/>
+  <line x1="170" y1="125" x2="170" y2="135" stroke="#1f2937" stroke-width="2.5"/>
+  <line x1="210" y1="105" x2="210" y2="115" stroke="#1f2937" stroke-width="2.5"/>
+  <line x1="250" y1="97" x2="250" y2="107" stroke="#1f2937" stroke-width="2.5"/>
+  <line x1="290" y1="93" x2="290" y2="103" stroke="#1f2937" stroke-width="2.5"/>
+  <line x1="330" y1="91" x2="330" y2="101" stroke="#1f2937" stroke-width="2.5"/>
+  <line x1="370" y1="89" x2="370" y2="99" stroke="#1f2937" stroke-width="2.5"/>
+  <line x1="410" y1="88" x2="410" y2="98" stroke="#1f2937" stroke-width="2.5"/>
+  <line x1="450" y1="87" x2="450" y2="97" stroke="#1f2937" stroke-width="2.5"/>
+  <!-- Axes -->
+  <line x1="70" y1="60" x2="70" y2="220" stroke="#1f2937" stroke-width="2.5"/>
+  <line x1="70" y1="220" x2="490" y2="220" stroke="#1f2937" stroke-width="2.5"/>
+  <!-- Top-left: Cox HR -->
+  <circle cx="120" cy="90" r="28" stroke="#1f2937" stroke-width="3" fill="none"/>
+  <text x="120" y="65" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1f2937">HR = exp(β)</text>
+  <line x1="120" y1="118" x2="120" y2="140" stroke="#1f2937" stroke-width="2.5" stroke-dasharray="4,3"/>
+  <!-- Top-right: Schoenfeld check -->
+  <rect x="380" y="60" width="100" height="50" stroke="#1f2937" stroke-width="2.5" fill="none"/>
+  <line x1="390" y1="75" x2="470" y2="95" stroke="#1f2937" stroke-width="2"/>
+  <line x1="390" y1="95" x2="470" y2="75" stroke="#1f2937" stroke-width="2"/>
+  <text x="430" y="55" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1f2937">Schoenfeld</text>
+  <!-- Bottom-left: Competing risks split -->
+  <path d="M 90 250 Q 130 230 170 250 Q 210 270 250 250" stroke="#1f2937" stroke-width="3" fill="none" stroke-dasharray="6,4"/>
+  <path d="M 90 250 Q 130 270 170 250 Q 210 230 250 250" stroke="#1f2937" stroke-width="3" fill="none" stroke-dasharray="6,4"/>
+  
+  <!-- Bottom-right: Fine-Gray CIF -->
+  <path d="M 350 250 Q 390 230 430 250 Q 470 270 510 250" stroke="#1f2937" stroke-width="3" fill="none"/>
+  
+  <!-- Caption strip -->
+  <rect x="14" y="290" width="532" height="26" fill="#1f2937"/>
+  <text x="280" y="283.5" text-anchor="middle" font-size="14" font-family="sans-serif" fill="#fbf7ec">Survival Analysis: Kaplan–Meier, Cox PH, Competing Risks</text>
+</svg></div>
+  <figcaption>Survival Analysis: Kaplan–Meier Estimator, Cox Proportional Hazards, and Competing Risks</figcaption>
+</figure>
+
 <p>Survival data consist of a time‑to‑event variable <em>T</em> and a censoring indicator <em>δ</em> (1 = event observed, 0 = right‑censored). The Kaplan–Meier (product‑limit) estimator of the survivor function <em>S(t) = P(T > t)</em> is <em>Ŝ(t) = ∏<sub>t_i ≤ t</sub> (1 − d_i / n_i)</em> where <em>d_i</em> is the number of events at ordered time <em>t_i</em> and <em>n_i</em> the number at risk just before <em>t_i</em>. Its variance is estimated by Greenwood’s formula <em>Var(Ŝ(t)) = Ŝ(t)² Σ<sub>t_i ≤ t</sub> d_i / [n_i (n_i − d_i)]</em>. The Cox proportional hazards model specifies the hazard as <em>λ(t|X) = λ₀(t) exp(X′β)</em> with an unspecified baseline <em>λ₀(t)</em>. The partial likelihood <em>L(β) = ∏<sub>i:δ_i=1</sub> exp(X_i′β) / Σ<sub>j∈R(t_i)</sub> exp(X_j′β)</em> eliminates <em>λ₀(t)</em>; maximization yields <em>β̂</em> with asymptotic normality and covariance <em>I(β̂)⁻¹</em> where <em>I</em> is the observed information from the partial likelihood. The proportional hazards assumption is checked via Schoenfeld residuals <em>r<sub>S,i</sub> = X_i − X(t_i)</em> plotted against time or tested with a correlation test. Time‑dependent covariates enter as <em>X(t)</em> in the linear predictor; the partial likelihood adapts by using the covariate value at each event time. For competing risks, the cause‑specific hazard <em>λ_k(t) = lim<sub>Δt→0</sub> P(t ≤ T < t+Δt, cause=k | T ≥ t) / Δt</em> is modeled separately, while the cumulative incidence function <em>F_k(t) = ∫<sub>0</sub>^t S(u−) λ_k(u) du</em> gives the absolute risk. The Fine–Gray subdistribution hazard model directly regresses <em>F_k(t)</em> via a proportional hazards structure on the subdistribution hazard. Candidates must derive the partial likelihood score equations, explain the difference between cause‑specific and subdistribution hazards, and compute the Breslow estimator of the cumulative baseline hazard <em>Λ̂₀(t) = Σ<sub>t_i ≤ t</sub> d_i / Σ<sub>j∈R(t_i)</sub> exp(X_j′β̂)</em>.</p>
 
 <div class="example-box">
@@ -1107,6 +1230,44 @@
 <p>Functional data analysis (FDA) treats each observation as a smooth curve or surface defined over a continuum such as time, wavelength, or spatial coordinate. The natural mathematical setting is the Hilbert space <em>L</em><sup>2</sup>(<em>T</em>) of square‑integrable functions on a compact domain <em>T</em>. A random function <em>X</em>(<em>t</em>) has mean function <em>μ</em>(<em>t</em>) = E[<em>X</em>(<em>t</em>)] and covariance operator <em>C</em>(<em>s</em>,<em>t</em>) = Cov(<em>X</em>(<em>s</em>), <em>X</em>(<em>t</em>)). The Karhunen–Loève expansion represents <em>X</em>(<em>t</em>) = <em>μ</em>(<em>t</em>) + Σ<sub>k=1</sub><sup>∞</sup> <em>ξ</em><sub>k</sub> <em>φ</em><sub>k</sub>(<em>t</em>) where <em>φ</em><sub>k</sub> are eigenfunctions of <em>C</em> satisfying ∫<em>C</em>(<em>s</em>,<em>t</em>)<em>φ</em><sub>k</sub>(<em>s</em>)d<em>s</em> = <em>λ</em><sub>k</sub><em>φ</em><sub>k</sub>(<em>t</em>) with eigenvalues <em>λ</em><sub>1</sub> ≥ <em>λ</em><sub>2</sub> ≥ … ≥ 0, and scores <em>ξ</em><sub>k</sub> = ∫(<em>X</em>(<em>t</em>)−<em>μ</em>(<em>t</em>))<em>φ</em><sub>k</sub>(<em>t</em>)d<em>t</em> are uncorrelated with variance <em>λ</em><sub>k</sub>. In practice curves are observed discretely and often with noise. The first step is smoothing: each raw trajectory is projected onto a finite basis {<em>ψ</em><sub>j</sub>} (B‑splines, Fourier, wavelets) yielding coefficient vectors <em>c</em><sub>i</sub>. The smoothed mean and covariance are then computed from these coefficients. Functional principal component analysis (FPCA) obtains empirical eigenfunctions by solving the discretized eigenproblem <em>Ĉ</em><em>φ</em> = <em>λ</em><em>φ</em>. The number of components <em>K</em> is chosen by proportion of variance explained (e.g., 95 %) or by cross‑validation. Scores for new curves are estimated by projecting onto the estimated eigenfunctions. FDA extends naturally to functional regression (scalar‑on‑function, function‑on‑scalar, function‑on‑function), functional ANOVA, and functional clustering. Key references: Ramsay & Silverman (2005), Horváth & Kokoszka (2012).</p>
 
 <h3>Causal Inference with Time‑Varying Treatments: Marginal Structural Models and G‑Computation</h3>
+<!-- passage-cartoon:4019e2daf13f -->
+<figure class="passage-cartoon" data-cartoon="4019e2daf13f">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect width="560" height="320" fill="#fbf7ec"/>
+  <g stroke="#1f2937" stroke-width="3" fill="none">
+    <!-- Central scale -->
+    <line x1="280" y1="50" x2="280" y2="220" stroke-width="4"/>
+    <line x1="230" y1="220" x2="330" y2="220" stroke-width="4"/>
+    <polygon points="280,50 270,65 290,65" fill="#1f2937"/>
+    <!-- Left pan: Standard Regression (biased) -->
+    <line x1="180" y1="120" x2="230" y2="220" stroke-width="3"/>
+    <rect x="150" y="80" width="60" height="40" rx="4"/>
+    <text x="180" y="70" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1f2937">Standard Reg</text>
+    <text x="180" y="135" text-anchor="middle" font-size="11" font-family="sans-serif" fill="#1f2937">Collider Bias</text>
+    <!-- Right pan: MSM (balanced) -->
+    <line x1="380" y1="120" x2="330" y2="220" stroke-width="3"/>
+    <rect x="350" y="80" width="60" height="40" rx="4"/>
+    <text x="380" y="70" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1f2937">MSM</text>
+    <text x="380" y="135" text-anchor="middle" font-size="11" font-family="sans-serif" fill="#1f2937">IPTW Balance</text>
+    <!-- Top: Time-varying confounder arrow -->
+    <path d="M180 80 Q280 30 380 80" stroke-dasharray="6,4" stroke-width="2"/>
+    <text x="280" y="25" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1f2937">L_t affected by A_{t-1}</text>
+    <!-- Bottom left: G-computation -->
+    <rect x="100" y="240" width="160" height="40" rx="4"/>
+    <text x="180" y="262" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1f2937">G-Computation</text>
+    
+    <!-- Bottom right: Doubly Robust -->
+    <rect x="300" y="240" width="160" height="40" rx="4"/>
+    <text x="380" y="262" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1f2937">Doubly Robust</text>
+    
+    <!-- Caption strip -->
+    <rect x="14" y="290" width="532" height="20" fill="#1f2937"/>
+    <text x="280" y="284" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#fbf7ec">Causal Inference: MSM &amp; G-Computation</text>
+  </g>
+</svg></div>
+  <figcaption>Causal Inference with Time‑Varying Treatments: Marginal Structural Models and G‑Computation</figcaption>
+</figure>
+
 <p>When treatment varies over time and time‑varying confounders are themselves affected by prior treatment, standard regression conditioning on the confounders induces collider bias. Marginal structural models (MSMs) circumvent this by modelling the marginal mean of the counterfactual outcome under a static treatment regime. Let <em>A</em><sub>t</sub> be treatment at time <em>t</em>, <em>L</em><sub>t</sub> time‑varying covariates, and <em>Y</em> the final outcome. The MSM posits E[<em>Y</em><sup><em>ā</em></sup>] = <em>g</em>(<em>ā</em>; <em>β</em>) for a regime <em>ā</em> = (<em>a</em><sub>0</sub>,…,<em>a</em><sub>T</sub>). Parameters <em>β</em> are estimated by inverse probability of treatment weighting (IPTW). The stabilized weight for subject <em>i is <em>SW</em><sub>i</sub> = Π<sub>t=0</sub><sup>T</sup> Pr(<em>A</em><sub>t</sub>=<em>a</em><sub>it</sub> | <em>Ā</em><sub>t−1</sub>=<em>ā</em><sub>i,t−1</sub>) / Pr(<em>A</em><sub>t</sub>=<em>a</em><sub>it</sub> | <em>Ā</em><sub>t−1</sub>=<em>ā</em><sub>i,t−1</sub>, <em>L̄</em><sub>t</sub>=<em>l̄</em><sub>it</sub>). The numerator models treatment given past treatment only; the denominator conditions on past treatment and covariates. A weighted pooled logistic regression (or linear model) of <em>Y</em> on treatment history yields consistent estimates of <em>β</em> under consistency, positivity, and sequential exchangeability. G‑computation (the parametric g‑formula) provides an alternative: fit sequential regression models for <em>L</em><sub>t</sub> given past, and for <em>Y given full history, then simulate outcomes under each regime by Monte Carlo integration. Both approaches require correct specification of the treatment and outcome models; doubly robust estimators combine IPTW with outcome regression to protect against misspecification of one component. Practical issues include weight truncation to reduce variance, assessment of covariate balance after weighting, and sensitivity analysis for unmeasured confounding.</em></em></p>
 
 <div class="example-box">
