@@ -144,7 +144,7 @@ function page(spec, bodyHtml, prev, next) {
     '<div class="meta">Lesson ' + spec.id + ' of ' + SPEC.length + ' · <a href="index.html">course index</a></div>' +
     '<div class="lesson-body">' + bodyHtml + '</div>' +
     '<div class="nav">' + nav(prev, '&larr; Previous') + '<a class="btn" href="index.html">All lessons</a>' + nav(next, 'Next &rarr;') + '</div>' +
-    '</div></body></html>\n';
+    '</div><script src="/js/ml-gloss.js" defer></script></body></html>\n';
 }
 
 function indexPage(done) {
