@@ -1,10 +1,31 @@
 {
- "generatedAt": "2026-12-04T22:17:43.738Z",
+ "generatedAt": "2026-12-04T22:20:36.615Z",
  "lessonsAudited": 39,
- "flagged": 0,
- "applied": 0,
- "modelCalls": 10,
- "modelFailures": 409,
+ "flagged": 2,
+ "applied": 1,
+ "modelCalls": 11,
+ "modelFailures": 207,
  "deadlineHit": false,
- "problems": []
+ "problems": [
+  {
+   "file": "rrb-station-master/course/maths/lesson-average.html",
+   "quote": "Vₙ = (V₀ – a/f)(1 – f)ⁿ + a/f (provided f ≠ 0)",
+   "problem": "The formula for Vₙ is incorrect when a fixed volume a is added each step after removing a fraction f of the current volume. The correct recurrence is Vₙ₊₁ = Vₙ(1 – f) + a, whose solution is Vₙ = (V₀ + a/f)(1 – f)ⁿ – a/f, not (V₀ – a/f)(1 – f)ⁿ + a/f.",
+   "correction": "Vₙ = (V₀ + a/f)(1 – f)ⁿ – a/f (provided f ≠ 0)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Original formula sign error; proposed correction matches standard solution of V_{n+1}=V_n(1-f)+a.",
+   "applied": true
+  },
+  {
+   "file": "rrb-station-master/course/maths/lesson-average.html",
+   "quote": "which yields the same formulas as the discrete case with (1 – f)ⁿ replaced by e –f n",
+   "problem": "The notation \"e –f n\" is ambiguous and likely a typo; it should be the exponential function e^{-fn} (or exp(-fn)). The plain text \"e –f n\" could be misread as e minus f times n.",
+   "correction": "which yields the same formulas as the discrete case with (1 – f)ⁿ replaced by e^{-fn}",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Original 'e –f n' is ambiguous plain text; proposed e^{-fn} is standard unambiguous notation for exponential.",
+   "applied": false
+  }
+ ]
 }
