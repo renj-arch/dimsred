@@ -244,6 +244,14 @@ jobs:
           # syllabus-fill lane).
           node scripts/build-coverage-page.js
 
+      - name: Rebuild the proper-question archive
+        run: |
+          # archive-proper.json is built from the curated bank + the rewritten
+          # merged MCQs. Nothing rebuilt it after the rewrite lane wrote new
+          # questions, so the archive count sat frozen at 3,962 while the
+          # rewritten bank grew to 28. Rebuild it on every deploy.
+          node scripts/build-archive-proper.js
+
       - name: Rebuild slim live tree (orphan root)
         run: |
           set -euo pipefail
