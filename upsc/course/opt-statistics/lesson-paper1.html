@@ -155,6 +155,45 @@
 
 <h2>3. Standard Probability Distributions</h2>
 <h3>3.1 Discrete Distributions and Their Interrelationships</h3>
+<!-- passage-cartoon:2520976c2925 -->
+<figure class="passage-cartoon" data-cartoon="2520976c2925">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
+  <!-- Central tree trunk -->
+  <line x1="280" y1="80" x2="280" y2="240" stroke="#1f2937" stroke-width="4"/>
+  <!-- Bernoulli leaf (root) -->
+  <ellipse cx="280" cy="70" rx="50" ry="25" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <text x="280" y="55" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#1f2937">Bernoulli(p)</text>
+  <!-- Binomial branch left -->
+  <line x1="280" y1="110" x2="120" y2="160" stroke="#1f2937" stroke-width="3"/>
+  <ellipse cx="120" cy="150" rx="60" ry="25" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <text x="120" y="135" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#1f2937">Binomial(n,p)</text>
+  <!-- Poisson branch right (limit) -->
+  <line x1="280" y1="110" x2="440" y2="160" stroke="#1f2937" stroke-width="3" stroke-dasharray="6,4"/>
+  <ellipse cx="440" cy="150" rx="60" ry="25" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <text x="440" y="135" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#1f2937">Poisson(λ)</text>
+  <text x="360" y="140" text-anchor="middle" font-size="11" font-family="sans-serif" fill="#1f2937">n→∞, p→0</text>
+  <!-- Geometric branch left lower -->
+  <line x1="280" y1="170" x2="120" y2="230" stroke="#1f2937" stroke-width="3"/>
+  <ellipse cx="120" cy="220" rx="55" ry="25" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <text x="120" y="205" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#1f2937">Geometric(p)</text>
+  <!-- Negative Binomial branch right lower -->
+  <line x1="280" y1="170" x2="440" y2="230" stroke="#1f2937" stroke-width="3"/>
+  <ellipse cx="440" cy="220" rx="65" ry="25" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <text x="440" y="205" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#1f2937">NegBin(r,p)</text>
+  <!-- Hypergeometric box bottom center -->
+  <rect x="210" y="250" width="140" height="40" fill="none" stroke="#1f2937" stroke-width="3" rx="5"/>
+  
+  <!-- Arrow from Binomial to Hypergeometric (approx) -->
+  <line x1="180" y1="175" x2="210" y2="270" stroke="#1f2937" stroke-width="2" stroke-dasharray="4,3"/>
+  <text x="170" y="220" text-anchor="middle" font-size="11" font-family="sans-serif" fill="#1f2937">N large</text>
+  <!-- Caption strip -->
+  <rect x="14" y="290" width="532" height="20" fill="#1f2937"/>
+  <text x="280" y="284" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#fbf7ec">3.1 Discrete Distributions and Their Interrelationships</text>
+</svg></div>
+  <figcaption>3.1 Discrete Distributions and Their Interrelationships</figcaption>
+</figure>
+
 <p>The Bernoulli distribution with parameter p models a single trial with two outcomes, success (1) and failure (0). The binomial distribution Bin(n, p) arises as the sum of n independent Bernoulli(p) variables, counting the number of successes in n trials. Its probability mass function is P(X = k) = C(n, k) pᵏ (1−p)<sup>n−k</sup> for k = 0, 1, …, n, with mean np and variance np(1−p). The Poisson distribution Pois(λ) models the number of rare events occurring in a fixed interval, with pmf P(X = k) = e<sup>−λ</sup> λᵏ / k! and equal mean and variance λ. It emerges as the limiting distribution of Bin(n, p) when n → ∞, p → 0 with np = λ fixed, providing a practical approximation when n is large and p is small. The geometric distribution Geo(p) counts the number of trials until the first success, with pmf P(X = k) = (1−p)<sup>k−1</sup> p for k = 1, 2, … and mean 1/p. The negative binomial NB(r, p) generalizes this to the number of trials until the r-th success, with mean r/p. The hypergeometric distribution Hyp(N, K, n) describes sampling without replacement from a finite population of size N containing K successes, with pmf P(X = k) = C(K, k) C(N−K, n−k) / C(N, n). When N is large relative to n, the hypergeometric is well approximated by the binomial, reflecting the diminishing effect of sampling without replacement.</p>
 <h3>3.2 Continuous Distributions and Their Properties</h3>
 <p>The uniform distribution U(a, b) assigns constant density 1/(b−a) on the interval [a, b], serving as the baseline for generating other distributions via transformation methods. The exponential distribution Exp(λ) with density λe<sup>−λx</sup> for x ≥ 0 is the only continuous distribution possessing the memoryless property P(X > s+t | X > s) = P(X > t), making it the natural model for waiting times in a Poisson process. The gamma distribution Gamma(α, β) with density (β^α/Γ(α)) x<sup>α−1</sup> e<sup>−βx</sup> for x > 0 generalizes the exponential (α = 1) and the chi-square (α = k/2, β = 1/2). Its mean is α/β and variance α/β². The beta distribution Beta(α, β) with density x<sup>α−1</sup>(1−x)<sup>β−1</sup>/B(α, β) on (0, 1) is the conjugate prior for the binomial proportion and models random probabilities. The normal distribution N(μ, σ²) with density (1/√(2πσ²)) e<sup>−(x−μ)²/(2σ²)</sup> occupies a central role due to the central limit theorem; its symmetry, bell shape, and the 68–95–99.7 rule make it the default approximation for sums of independent random variables. The chi-square distribution with k degrees of freedom is the distribution of the sum of k independent standard normal squares; it underlies goodness-of-fit tests and variance inference. The t-distribution with ν degrees of freedom arises as the ratio of a standard normal to the square root of an independent chi-square divided by its degrees of freedom; its heavier tails account for the uncertainty in estimating σ. The F-distribution with (d₁, d₂) degrees of freedom is the ratio of two independent chi-squares divided by their respective degrees of freedom; it is the reference distribution for analysis of variance and regression F-tests.</p>
@@ -182,6 +221,36 @@
 <h3>4.2 Covariance, Correlation, and Linear Relationships</h3>
 <p>The covariance Cov(X, Y) = E[(X − μ_X)(Y − μ_Y)] = E[XY] − μ_Xμ_Y measures the average product of deviations from the means. Positive covariance indicates that large values of X tend to occur with large values of Y; negative covariance indicates the opposite. The correlation coefficient ρ = Cov(X, Y)/(σ_X σ_Y) standardizes covariance to the interval [−1, 1], removing the effect of scale. A correlation of ±1 implies a perfect linear relationship Y = a + bX almost surely, with b having the same sign as ρ. Zero correlation (uncorrelatedness) does not imply independence except in the special case of jointly normal variables. For bivariate normal (X, Y), zero correlation is equivalent to independence because the joint density factorizes when ρ = 0. The Cauchy–Schwarz inequality guarantees |ρ| ≤ 1, with equality only when Y is a linear function of X. The coefficient of determination ρ² represents the proportion of variance in Y explained by the linear regression on X. In multivariate settings, the covariance matrix Σ = E[(X − μ)(X − μ)ᵀ] and the correlation matrix R with entries ρ<sub>ij</sub> summarize all pairwise linear associations.</p>
 <h3>4.3 Bivariate Normal Distribution and Its Properties</h3>
+<!-- passage-cartoon:8f1d0ec11e87 -->
+<figure class="passage-cartoon" data-cartoon="8f1d0ec11e87">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
+  <!-- Central: Bivariate Normal Bell -->
+  <ellipse cx="280" cy="130" rx="110" ry="70" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <ellipse cx="280" cy="130" rx="70" ry="45" fill="none" stroke="#1f2937" stroke-width="2.5" stroke-dasharray="6,4"/>
+  <ellipse cx="280" cy="130" rx="35" ry="22" fill="none" stroke="#1f2937" stroke-width="2" stroke-dasharray="4,4"/>
+  <text x="280" y="40" text-anchor="middle" font-size="14" font-family="Georgia, serif" fill="#1f2937">Bivariate Normal</text>
+  <!-- Left: Linear Regression Lines -->
+  <line x1="60" y1="200" x2="180" y2="100" stroke="#1f2937" stroke-width="3"/>
+  <line x1="60" y1="100" x2="180" y2="200" stroke="#1f2937" stroke-width="3" stroke-dasharray="5,3"/>
+  <circle cx="120" cy="150" r="4" fill="#1f2937"/>
+  <text x="120" y="220" text-anchor="middle" font-size="12" font-family="Georgia, serif" fill="#1f2937">Linear Regression</text>
+  <!-- Right: Conditional Normal -->
+  <ellipse cx="440" cy="150" rx="50" ry="30" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+  <line x1="390" y1="150" x2="490" y2="150" stroke="#1f2937" stroke-width="2" stroke-dasharray="4,4"/>
+  <text x="440" y="200" text-anchor="middle" font-size="12" font-family="Georgia, serif" fill="#1f2937">Conditional Normal</text>
+  <!-- Top: Correlation Rho -->
+  <text x="280" y="140" text-anchor="middle" font-size="18" font-family="Georgia, serif" fill="#1f2937">ρ</text>
+  <text x="280" y="160" text-anchor="middle" font-size="11" font-family="Georgia, serif" fill="#1f2937">Correlation</text>
+  <!-- Bottom: Product of Slopes = ρ² -->
+  <text x="280" y="260" text-anchor="middle" font-size="12" font-family="Georgia, serif" fill="#1f2937">β₁·β₂ = ρ²</text>
+  <!-- Caption strip -->
+  <rect x="14" y="286" width="532" height="20" fill="#1f2937"/>
+  <text x="280" y="280" text-anchor="middle" font-size="12" font-family="Georgia, serif" fill="#fbf7ec">Statistics Paper I: 4.3 Bivariate Normal Distribution</text>
+</svg></div>
+  <figcaption>4.3 Bivariate Normal Distribution and Its Properties</figcaption>
+</figure>
+
 <p>The bivariate normal distribution is the most important joint distribution in statistical practice. Its density is f(x, y) = 1/(2πσ_Xσ_Y√(1−ρ²)) exp{−1/(2(1−ρ²)) [ (x−μ_X)²/σ_X² − 2ρ(x−μ_X)(y−μ_Y)/(σ_Xσ_Y) + (y−μ_Y)²/σ_Y² ] }. Every linear combination aX + bY is normally distributed, and any subset of components is multivariate normal. The conditional distribution of Y given X = x is normal with mean μ_Y + ρ(σ_Y/σ_X)(x − μ_X) and variance σ_Y²(1 − ρ²). This linearity of conditional expectation and constancy of conditional variance are characteristic properties of the bivariate normal. The regression of Y on X is exactly linear, and the regression of X on Y is also linear, with slopes β<sub>Y|X</sub> = ρσ_Y/σ_X and β<sub>X|Y</sub> = ρσ_X/σ_Y. The product of the two slopes equals ρ². <span class="model-fix" style="color:#34d399;border-bottom:1px dotted #34d399" title="The joint distribution of the sample mean and sample variance in normal sampling is not bivariate normal; the sample variance follows a scaled chi-square distribution and is independent of the normal sample mean.">The bivariate normal arises naturally as the limiting distribution of sample moments under mild conditions</span>, and as the limiting distribution of sample moments under mild conditions.</p>
 
 <table>
@@ -203,6 +272,51 @@
 
 <h2>5. Convergence Concepts and Limit Theorems</h2>
 <h3>5.1 Modes of Convergence for Random Variables</h3>
+<!-- passage-cartoon:624747f025dd -->
+<figure class="passage-cartoon" data-cartoon="624747f025dd">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
+  <!-- Central ladder metaphor -->
+  <line x1="280" y1="250" x2="280" y2="50" stroke="#1f2937" stroke-width="3"/>
+  <line x1="260" y1="240" x2="300" y2="240" stroke="#1f2937" stroke-width="3"/>
+  <line x1="260" y1="185" x2="300" y2="185" stroke="#1f2937" stroke-width="3"/>
+  <line x1="260" y1="130" x2="300" y2="130" stroke="#1f2937" stroke-width="3"/>
+  <line x1="260" y1="75" x2="300" y2="75" stroke="#1f2937" stroke-width="3"/>
+  <!-- Rungs labels -->
+  <text x="310" y="251.4" font-size="13" fill="#1f2937" font-family="sans-serif">L^p convergence</text>
+  <text x="310" y="190" font-size="13" fill="#1f2937" font-family="sans-serif">Almost sure</text>
+  <text x="310" y="135" font-size="13" fill="#1f2937" font-family="sans-serif">In probability</text>
+  <text x="310" y="80" font-size="13" fill="#1f2937" font-family="sans-serif">In distribution</text>
+  <!-- Arrows between rungs -->
+  <path d="M280 235 V 190" stroke="#1f2937" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M280 180 V 135" stroke="#1f2937" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M280 125 V 80" stroke="#1f2937" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <!-- Broken arrow for non-implication -->
+  <path d="M280 80 V 50" stroke="#1f2937" stroke-width="2.5" stroke-dasharray="6,4" fill="none" marker-end="url(#arrow)"/>
+  <!-- Typewriter sequence visual (left) -->
+  <rect x="60" y="140" width="160" height="80" stroke="#1f2937" stroke-width="2" fill="none"/>
+  <line x1="80" y1="200" x2="200" y2="200" stroke="#1f2937" stroke-width="1.5"/>
+  <line x1="90" y1="190" x2="190" y2="190" stroke="#1f2937" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <line x1="100" y1="180" x2="180" y2="180" stroke="#1f2937" stroke-width="1.5" stroke-dasharray="8,2"/>
+  <text x="70" y="130" font-size="12" fill="#1f2937" font-family="sans-serif">Typewriter seq.</text>
+  <!-- CDF curves (right) -->
+  <polyline points="400,220 420,200 440,160 460,120 480,90 500,70" stroke="#1f2937" stroke-width="2" fill="none"/>
+  <polyline points="400,220 420,190 440,140 460,100 480,80 500,65" stroke="#1f2937" stroke-width="2" stroke-dasharray="4,3" fill="none"/>
+  <text x="400" y="235" font-size="12" fill="#1f2937" font-family="sans-serif">F_Xn → F_X</text>
+  <!-- Markov inequality note (bottom left) -->
+  <text x="60" y="260" font-size="12" fill="#1f2937" font-family="sans-serif">Markov: L^p ⇒ prob.</text>
+  <!-- Caption strip -->
+  <rect x="14" y="290" width="532" height="26" fill="#1f2937"/>
+  <text x="280" y="283.5" font-size="14" fill="#fbf7ec" font-family="sans-serif" text-anchor="middle">5.1 Modes of Convergence for Random Variables</text>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L7,3.5 Z" fill="#1f2937"/>
+    </marker>
+  </defs>
+</svg></div>
+  <figcaption>5.1 Modes of Convergence for Random Variables</figcaption>
+</figure>
+
 <p>Convergence of sequences of random variables is more nuanced than convergence of real numbers because random variables are functions on a probability space. Convergence in probability, denoted Xₙ →ₚ X, means that for every ε > 0, P(|Xₙ − X| > ε) → 0 as n → ∞. This mode captures the idea that the probability of a large deviation vanishes. Almost sure convergence, Xₙ → X a.s., requires P(lim<sub>n→∞</sub> Xₙ = X) = 1, meaning the set of sample paths where convergence fails has probability zero. Almost sure convergence implies convergence in probability, but the converse is false; a sequence can converge in probability without converging almost surely, as illustrated by the "typewriter" sequence of indicators on shrinking intervals. Convergence in distribution, Xₙ →_d X, means the cumulative distribution functions converge at all continuity points of the limit distribution: F<sub>Xₙ</sub>(x) → F_X(x). This is the weakest mode, concerned only with the limiting distribution, not with the joint behavior of the sequence. Convergence in probability implies convergence in distribution, but not vice versa. Convergence in L^p (mean of order p) means E[|Xₙ − X|^p] → 0; L^p convergence implies convergence in probability by Markov's inequality. These hierarchies are essential for understanding the strength of various limit theorems and for justifying asymptotic approximations in statistical inference.</p>
 <h3>5.2 Laws of Large Numbers</h3>
 <p>The weak law of large numbers (WLLN) states that for a sequence of independent and identically distributed random variables with finite mean μ, the sample mean X̄ₙ converges in probability to μ. Chebyshev's inequality provides a simple proof when the variance is finite: P(|X̄ₙ − μ| ≥ ε) ≤ Var(X)/(nε²) → 0. The strong law of large numbers (SLLN) asserts almost sure convergence of X̄ₙ to μ under the same i.i.d. assumption with finite mean. The SLLN is a deeper result, requiring measure-theoretic tools such as the Borel–Cantelli lemmas or martingale convergence. Both laws justify the frequentist interpretation of probability as long-run relative frequency. The WLLN suffices for most statistical applications because <span class="model-fix" style="color:#34d399;border-bottom:1px dotted #34d399" title="Slutsky's theorem concerns convergence in distribution, not convergence in probability. The property that convergence in probability is preserved under continuous transformations is the continuous mapping theorem for convergence in probability.">convergence in probability is preserved under continuous transformations (continuous mapping theorem)</span>, allowing the construction of consistent estimators. The SLLN guarantees that the sample mean eventually stays arbitrarily close to the population mean for almost every realization, a stronger assurance for simulation and ergodic theory.</p>
@@ -215,6 +329,45 @@
 <h3>6.2 Maximum Likelihood Estimation and Its Properties</h3>
 <p>The method of maximum likelihood chooses the parameter value that maximizes the likelihood function L(θ) = f(x₁, …, xₙ; θ), or equivalently the log-likelihood ℓ(θ) = log L(θ). The MLE θ̂ satisfies the likelihood equation ∂ℓ/∂θ = 0, provided regularity conditions hold. Under standard regularity, the MLE is consistent, asymptotically normal with variance equal to the inverse Fisher information, and asymptotically efficient, achieving the Cramér–Rao bound in the limit. The invariance property states that if θ̂ is the MLE of θ, then g(θ̂) is the MLE of g(θ) for any function g. This simplifies estimation of transformed parameters. The observed Fisher information −∂²ℓ/∂θ² evaluated at θ̂ provides an estimate of the asymptotic variance, used to construct Wald confidence intervals. The likelihood ratio statistic λ = 2[ℓ(θ̂) − ℓ(θ₀)] converges in distribution to chi-square with degrees of freedom equal to the number of restrictions, providing the basis for likelihood ratio tests. When the likelihood is intractable, numerical optimization such as Newton–Raphson or EM algorithms is employed.</p>
 <h3>Interval Estimation: Confidence Intervals and Pivot Methods</h3>
+<!-- passage-cartoon:1f7c8fa8f711 -->
+<figure class="passage-cartoon" data-cartoon="1f7c8fa8f711">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
+  <!-- Central metaphor: Target with confidence ring -->
+  <circle cx="280" cy="130" r="60" stroke="#1f2937" stroke-width="3" fill="none"/>
+  <circle cx="280" cy="130" r="35" stroke="#1f2937" stroke-width="3" fill="none" stroke-dasharray="8,4"/>
+  <circle cx="280" cy="130" r="8" fill="#1f2937"/>
+  <line x1="280" y1="70" x2="280" y2="50" stroke="#1f2937" stroke-width="2.5"/>
+  <line x1="280" y1="190" x2="280" y2="210" stroke="#1f2937" stroke-width="2.5"/>
+  <line x1="220" y1="130" x2="200" y2="130" stroke="#1f2937" stroke-width="2.5"/>
+  <line x1="340" y1="130" x2="360" y2="130" stroke="#1f2937" stroke-width="2.5"/>
+  <!-- Left: Pivot Z -->
+  <path d="M80,130 Q120,100 160,130 Q200,160 240,130" stroke="#1f2937" stroke-width="3" fill="none" stroke-dasharray="6,3"/>
+  <circle cx="160" cy="130" r="12" stroke="#1f2937" stroke-width="2.5" fill="none"/>
+  <!-- Right: Pivot T -->
+  <path d="M400,130 Q440,100 480,130 Q520,160 560,130" stroke="#1f2937" stroke-width="3" fill="none" stroke-dasharray="6,3"/>
+  <circle cx="480" cy="130" r="12" stroke="#1f2937" stroke-width="2.5" fill="none"/>
+  <!-- Top: CLT arrow -->
+  <line x1="280" y1="70" x2="280" y2="30" stroke="#1f2937" stroke-width="3" marker-end="url(#arrow)"/>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#1f2937"/></marker></defs>
+  <!-- Bottom: Bootstrap resamples -->
+  <rect x="180" y="220" width="40" height="25" stroke="#1f2937" stroke-width="2" fill="none"/>
+  <rect x="230" y="220" width="40" height="25" stroke="#1f2937" stroke-width="2" fill="none"/>
+  <rect x="280" y="220" width="40" height="25" stroke="#1f2937" stroke-width="2" fill="none"/>
+  <rect x="330" y="220" width="40" height="25" stroke="#1f2937" stroke-width="2" fill="none"/>
+  <!-- Labels -->
+  <text x="280" y="25" text-anchor="middle" font-size="14" fill="#1f2937" font-family="sans-serif">CLT Approximation</text>
+  <text x="160" y="100" text-anchor="middle" font-size="13" fill="#1f2937" font-family="sans-serif">Pivot Z</text>
+  <text x="480" y="100" text-anchor="middle" font-size="13" fill="#1f2937" font-family="sans-serif">Pivot T</text>
+  <text x="280" y="195" text-anchor="middle" font-size="14" fill="#1f2937" font-family="sans-serif">Confidence Interval</text>
+  <text x="280" y="260" text-anchor="middle" font-size="13" fill="#1f2937" font-family="sans-serif">Bootstrap Samples</text>
+  <!-- Caption strip -->
+  <rect x="14" y="290" width="532" height="20" fill="#1f2937"/>
+  <text x="280" y="284" text-anchor="middle" font-size="12" fill="#fbf7ec" font-family="sans-serif">Interval Estimation: Confidence Intervals and Pivot Methods</text>
+</svg></div>
+  <figcaption>Interval Estimation: Confidence Intervals and Pivot Methods</figcaption>
+</figure>
+
 <p>Interval estimation replaces a single point estimate with a random interval that covers the unknown parameter with a prescribed probability. A confidence interval (CI) for a parameter θ at confidence level 1−α is a pair of statistics (L, U) such that Pθ(L ≤ θ ≤ U) = 1−α for all θ in the parameter space. The construction typically relies on a pivot — a function of the sample and the parameter whose distribution does not depend on θ. For a normal sample with known variance σ², the pivot Z = (X̄ − μ)/(σ/√n) follows a standard normal distribution, yielding the familiar symmetric interval X̄ ± zα/2·σ/√n. When σ² is unknown, the pivot T = (X̄ − μ)/(S/√n) follows a Student t distribution with n−1 degrees of freedom, giving the t‑interval X̄ ± tα/2,n−1·S/√n.</p>
 <p>For non‑normal populations, large‑sample theory provides approximate pivots via the central limit theorem. The Wald interval uses the asymptotic normality of the MLE: θ̂ ± zα/2·√(I(θ̂)⁻¹). The score interval inverts the score test and often has better coverage for small samples, especially for binomial proportions. The likelihood‑ratio interval inverts the likelihood‑ratio test and is invariant under reparameterisation. Exact intervals exist for discrete distributions (Clopper–Pearson for binomial, Garwood for Poisson) but are conservative. Bootstrap percentile and bias‑corrected accelerated (BCa) intervals provide simulation‑based alternatives when analytic pivots are unavailable.</p>
 <p>Interpretation is frequentist: in repeated sampling, a proportion 1−α of such intervals will contain the true parameter. The interval itself is random; the parameter is fixed. A common mistake is to state “there is a 95 % probability that μ lies in this interval”. The correct phrasing is “we are 95 % confident that the procedure that generated this interval produces intervals covering μ in 95 % of repeated samples”. Coverage probability can differ from nominal level for small samples or discrete parameters; checking actual coverage via simulation is good practice.</p>
