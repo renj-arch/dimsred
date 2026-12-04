@@ -790,6 +790,49 @@ Furthermore, always address the socio-economic aspect. For example, in <strong>A
 <p>Superovulation in cattle uses FSH (pFSH or recombinant) to override follicular dominance, yielding 8-12 transferable embryos per donor. Embryo recovery (non-surgical uterine flush, Day 7) followed by morphological grading (IETS stages 1-9, grades 1-4) and vitrification (open-pulled straw, Cryotop) achieves >90% post-thaw survival. In vitro embryo production (IVEP) — oocyte pickup (OPU) via transvaginal ultrasound-guided aspiration, in vitro maturation (IVM, 22-24h in TCM-199 + FSH/LH/estradiol), fertilization (IVF, capacitated sperm, 18-22h), culture (SOF/BSA or KSOM, 5% O<sub>2</sub>, 5% CO<sub>2</sub>, 38.5°C) to blastocyst (Day 7-8) — bypasses superovulation variability. Sex-sorted semen (flow cytometry, Hoechst 33342, X/Y chromosome DNA difference 3.8%) enables 90% female calves but reduces conception rate by 10-15% due to lower sperm dose (2.1×10<sup>6</sup> vs 10×10<sup>6</sup>). Cloning by somatic cell nuclear transfer (SCNT): donor nucleus (fibroblast, granulosa cell) injected into enucleated MII oocyte, fused/activated (ionomycin + 6-DMAP), cultured to blastocyst. Efficiency remains low (1-5% live births) due to epigenetic reprogramming errors (incomplete DNA demethylation, aberrant histone modifications, X-chromosome inactivation dysregulation). Large offspring syndrome (LOS) — placental overgrowth, fetal macrosomia — links to dysregulation of imprinted genes (<em>IGF2</em>, <em>H19</em>, <em>IGF2R</em>). Genome editing: CRISPR-Cas9 (SpCas9, 4.2 kb) delivered as ribonucleoprotein (RNP) complex into zygotes (microinjection/electroporation) generates knockouts (NHEJ) or precise edits (HDR with ssODN donor). Applications: polled cattle (Celtic variant insertion at <em>POLLED</em> locus), heat-tolerant cattle (SLICK haplotype introgression via <em>PRLR</em> editing), disease resistance (CD163 exon 7 deletion for PRRSV resistance in pigs, CCR5 knockout for HIV resistance). Base editors (cytosine BE4, adenine ABE8e) enable C→T / A→G conversions without DSBs, reducing indels. Prime editing (pegRNA + Cas9-HF1-RT) allows all 12 substitution types and small indels. Mosaicism in edited embryos is mitigated by early delivery (RNP at 1-cell stage) and screening multiple blastomeres. Ethical/regulatory: India's Guidelines for Stem Cell Research (2017) and Draft Assisted Reproductive Technology (Regulation) Bill govern human applications; livestock editing falls under DBT/GEAC biosafety rules. Examiners distinguish between germline editing (heritable) and somatic editing (non-heritable), and test knowledge of off-target assessment (GUIDE-seq, CIRCLE-seq, DISCOVER-seq).</p>
 
 <h3>Biostatistical Design and Bioinformatic Pipelines for Zoological Data</h3>
+<!-- passage-cartoon:39d4a2134dd0 -->
+<figure class="passage-cartoon" data-cartoon="39d4a2134dd0">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
+  <!-- Central: Inflated Balloon (Pseudoreplication) -->
+  <circle cx="280" cy="130" r="80" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <line x1="280" y1="210" x2="280" y2="240" stroke="#1f2937" stroke-width="3"/>
+  <text x="280" y="50" font-size="14" fill="#1f2937" text-anchor="middle" font-family="sans-serif">Pseudoreplication</text>
+  <text x="280" y="265" font-size="13" fill="#1f2937" text-anchor="middle" font-family="sans-serif">Inflated df</text>
+
+  <!-- Left: Mixed-Effects Model (Correct) -->
+  <rect x="40" y="60" width="160" height="100" fill="none" stroke="#1f2937" stroke-width="2.5" rx="6"/>
+  <line x1="60" y1="90" x2="180" y2="90" stroke="#1f2937" stroke-width="2"/>
+  <line x1="60" y1="120" x2="180" y2="120" stroke="#1f2937" stroke-width="2" stroke-dasharray="4,2"/>
+  <text x="120" y="45" font-size="13" fill="#1f2937" text-anchor="middle" font-family="sans-serif">LMM/GLMM</text>
+  <text x="120" y="175" font-size="12" fill="#1f2937" text-anchor="middle" font-family="sans-serif">Random intercepts</text>
+
+  <!-- Right: Multiple Testing Correction -->
+  <rect x="360" y="60" width="160" height="100" fill="none" stroke="#1f2937" stroke-width="2.5" rx="6"/>
+  <line x1="380" y1="90" x2="500" y2="90" stroke="#1f2937" stroke-width="2"/>
+  <line x1="380" y1="120" x2="500" y2="120" stroke="#1f2937" stroke-width="2"/>
+  <line x1="380" y1="150" x2="500" y2="150" stroke="#1f2937" stroke-width="2"/>
+  <text x="440" y="45" font-size="13" fill="#1f2937" text-anchor="middle" font-family="sans-serif">BH-FDR</text>
+  <text x="440" y="175" font-size="12" fill="#1f2937" text-anchor="middle" font-family="sans-serif">q &lt; 0.05</text>
+
+  <!-- Bottom-Left: Power Analysis -->
+  <ellipse cx="120" cy="270" rx="70" ry="30" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+  <text x="120" y="265" font-size="12" fill="#1f2937" text-anchor="middle" font-family="sans-serif">Power</text>
+  
+
+  <!-- Bottom-Right: Phylogenomics Pipeline -->
+  <ellipse cx="440" cy="270" rx="70" ry="30" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+  <path d="M390 270 L410 250 L430 270 L450 250 L470 270 L490 250" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+  <text x="440" y="265" font-size="12" fill="#1f2937" text-anchor="middle" font-family="sans-serif">ASTRAL</text>
+  
+
+  <!-- Caption Strip -->
+  <rect x="14" y="296" width="532" height="20" fill="#1f2937"/>
+  <text x="280" y="290" font-size="12" fill="#fbf7ec" text-anchor="middle" font-family="sans-serif">Biostatistical Design &amp; Bioinformatic Pipelines for Zoological Data</text>
+</svg></div>
+  <figcaption>Biostatistical Design and Bioinformatic Pipelines for Zoological Data</figcaption>
+</figure>
+
 <p>Experimental design in zoology must address pseudoreplication (Hurlbert, 1984): the experimental unit is the independent replicate (e.g., pond, cage, social group), not the individual animal within it. Mixed-effects models (LMM/GLMM) with random intercepts for block, litter, or tank partition variance correctly. Power analysis (G*Power, simr package) for GLMMs requires specifying effect size (Cohen's f<sup>2</sup>), intraclass correlation (ICC), and number of clusters. For RNA-seq differential expression, DESeq2 (median-of-ratios normalization, negative binomial GLM, Wald test) and edgeR (TMM normalization, quasi-likelihood F-test) are standards; both model mean-variance dependence. Multiple testing correction: Benjamini-Hochberg FDR (q < 0.05) for exploratory studies; Bonferroni for confirmatory. Gene ontology (GO) enrichment uses topGO (weight01 algorithm) or clusterProfiler (GSEA) to account for GO hierarchy. Population genomics: variant calling (GATK Best Practices: BWA-MEM → MarkDuplicates → BaseRecalibrator → HaplotypeCaller → VQSR), filtering (QD < 2.0, FS > 60.0, MQ < 40.0), population structure (PCA, ADMIXTURE, fineRADstructure), selection scans (F<sub>ST</sub> outliers, XP-CLR, iHS, nSL), demographic inference (∂a∂i, fastsimcoal2, MSMC2). Phylogenomics: ortholog inference (OrthoFinder, OMA), alignment (MAFFT L-INS-i, trimAl), species tree (ASTRAL-III for coalescent, IQ-TREE2 for concatenation with ModelFinder), divergence dating (MCMCTree, BEAST2 with fossil calibrations). Mitochondrial phylogenies require partitioning by gene and codon position; nuclear-mitochondrial discordance signals introgression or incomplete lineage sorting. Microbiome 16S/ITS amplicon analysis: DADA2 (denoising → ASVs), taxonomy (SILVA/Greengenes/UNITE), diversity (α: Shannon, Faith's PD; β: Bray-Curtis, UniFrac), differential abundance (ANCOM-BC, DESeq2 on CLR-transformed counts). Examiners expect you to justify statistical choices — e.g., why PERMANOVA (adonis2) over ANOSIM for β-diversity, or why rarefaction is discouraged for α-diversity (use breakaway or iNEXT).</p>
 
 <ul>
