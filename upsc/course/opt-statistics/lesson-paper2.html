@@ -976,6 +976,41 @@
 <li>Treating the posterior mean from a Bayesian hierarchical model as a design‑consistent estimator without verifying prior sensitivity.</li>
 </ul>
 <h3>Generalized Linear Models: Link Functions, Estimation, and Diagnostics</h3>
+<!-- passage-cartoon:51a20ff037c6 -->
+<figure class="passage-cartoon" data-cartoon="51a20ff037c6">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
+  <!-- Central: GLM funnel linking random component to linear predictor -->
+  <path d="M280 30 L140 130 L420 130 Z" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <text x="280" y="23.2" font-size="14" fill="#1f2937" text-anchor="middle" font-family="sans-serif">Link g(μ)=η</text>
+  <!-- Random component left -->
+  <circle cx="100" cy="180" r="35" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+  <text x="100" cy="140" y="140" font-size="12" fill="#1f2937" text-anchor="middle" font-family="sans-serif">Random Y</text>
+  <text x="100" cy="180" y="180" font-size="11" fill="#1f2937" text-anchor="middle" font-family="sans-serif">Exp. Family</text>
+  <!-- Systematic component right -->
+  <rect x="380" y="150" width="120" height="60" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+  <text x="440" y="140" font-size="12" fill="#1f2937" text-anchor="middle" font-family="sans-serif">Systematic η=Xβ</text>
+  <!-- IRLS gears bottom center -->
+  <circle cx="220" cy="250" r="22" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+  <circle cx="340" cy="250" r="22" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+  <line x1="242" y1="250" x2="318" y2="250" stroke="#1f2937" stroke-width="2.5"/>
+  <text x="280" y="230" font-size="12" fill="#1f2937" text-anchor="middle" font-family="sans-serif">IRLS Update</text>
+  <!-- Diagnostics right bottom -->
+  <path d="M460 230 L500 230 L500 270 L460 270 Z" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+  <line x1="460" y1="230" x2="500" y2="270" stroke="#1f2937" stroke-width="2"/>
+  <line x1="460" y1="270" x2="500" y2="230" stroke="#1f2937" stroke-width="2"/>
+  <text x="480" y="220" font-size="11" fill="#1f2937" text-anchor="middle" font-family="sans-serif">Diagnostics</text>
+  <text x="480" y="285" font-size="11" fill="#1f2937" text-anchor="middle" font-family="sans-serif">r_D, r_P, h_ii</text>
+  <!-- Overdispersion left bottom -->
+  <ellipse cx="100" cy="260" rx="40" ry="20" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+  <text x="100" y="295" font-size="11" fill="#1f2937" text-anchor="middle" font-family="sans-serif">Overdispersion φ̂</text>
+  <!-- Bottom caption strip -->
+  
+  
+</svg></div>
+  <figcaption>Generalized Linear Models: Link Functions, Estimation, and Diagnostics</figcaption>
+</figure>
+
 <p>Generalized linear models (GLMs) extend the classical linear model by allowing the response distribution to belong to the exponential family and by linking the mean to a linear predictor through a monotone differentiable link function <em>g</em>. The three components are: (1) a random component specifying the distribution of <em>Y</em> (normal, binomial, Poisson, gamma, inverse Gaussian, etc.), (2) a systematic component <em>η = Xβ</em>, and (3) a link <em>g(μ) = η</em> where <em>μ = E(Y)</em>. Canonical links (identity for normal, logit for binomial, log for Poisson) simplify the score equations because the sufficient statistic equals the linear predictor. Maximum likelihood estimation proceeds via iteratively reweighted least squares (IRLS): at each step a working response <em>z = η + (y−μ) g′(μ)</em> and weights <em>w = 1 / [Var(Y) (g′(μ))²]</em> are formed, then a weighted least‑squares update <em>β⁽ᵏ⁺¹⁾ = (X′WX)⁻¹ X′Wz</em> is computed. Convergence is monitored by the change in deviance <em>D = 2 Σ [ℓ(y; y) − ℓ(y; μ̂)]</em>. Model diagnostics rely on deviance residuals <em>r_D = sign(y−μ̂) √d_i</em> where <em>d_i</em> are the components of the deviance, and on Pearson residuals <em>r_P = (y−μ̂) / √Var(μ̂)</em>. Leverage values <em>h_ii</em> from the hat matrix <em>H = W<sup>1/2</sup> X (X′WX)⁻¹ X′ W<sup>1/2</sup></em> identify influential observations; Cook’s distance <em>D_i = (r<sub>P,i</sub>² h_ii) / [p (1−h_ii)²]</em> combines residual and leverage information. Overdispersion in binomial or Poisson models is detected by comparing the residual deviance to its degrees of freedom; a quasi‑likelihood approach inflates the covariance matrix by the dispersion estimate <em>φ̂ = D / (n−p)</em>. For non‑canonical links, the observed information matrix must be used for standard errors because the expected information no longer equals the observed. Candidates should be able to write the score vector <em>U(β) = X′ D V⁻¹ (y−μ)</em> where <em>D = ∂μ/∂η</em> and <em>V = diag(Var(Y))</em>, derive the IRLS update, and explain how to test nested models using the deviance difference <em>ΔD ∼ χ²<sub>df</sub></em> under the null.</p>
 
 <h3>Survival Analysis: Kaplan–Meier Estimator, Cox Proportional Hazards, and Competing Risks</h3>

@@ -651,6 +651,47 @@
 <p>Decision theory formalises estimation and testing as minimising expected loss. For a loss function L(θ,δ), the Bayes rule δ*(x) minimises the posterior expected loss ∫ L(θ,δ) π(θ|x) dθ. Under squared error loss, δ* is the posterior mean; under absolute error loss, the posterior median. In hypothesis testing, the Bayes factor BF₁₀ = m₁(x)/m₀(x) compares marginal likelihoods under H₁ and H₀; posterior odds = prior odds × BF₁₀. Model selection uses posterior model probabilities or information criteria such as DIC, WAIC, or LOO‑CV that approximate out‑of‑sample predictive performance.</p>
 
 <h3>Sampling Theory: Design‑Based Estimation, Horvitz–Thompson Estimator, and Variance Estimation</h3>
+<!-- passage-cartoon:5932be2efc2d -->
+<figure class="passage-cartoon" data-cartoon="5932be2efc2d">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
+  <!-- Central: Giant balance scale -->
+  <line x1="280" y1="50" x2="280" y2="120" stroke="#1f2937" stroke-width="3"/>
+  <polygon points="280,50 260,70 300,70" fill="#1f2937"/>
+  <line x1="160" y1="120" x2="400" y2="120" stroke="#1f2937" stroke-width="3"/>
+  <line x1="160" y1="120" x2="160" y2="200" stroke="#1f2937" stroke-width="3"/>
+  <line x1="400" y1="120" x2="400" y2="200" stroke="#1f2937" stroke-width="3"/>
+  <rect x="140" y="200" width="40" height="60" stroke="#1f2937" stroke-width="3" fill="none"/>
+  <rect x="380" y="200" width="40" height="60" stroke="#1f2937" stroke-width="3" fill="none"/>
+  <!-- Left pan: Population U (fixed bricks) -->
+  <rect x="145" y="210" width="12" height="20" fill="#1f2937"/>
+  <rect x="158" y="210" width="12" height="20" fill="#1f2937"/>
+  <rect x="145" y="232" width="12" height="20" fill="#1f2937"/>
+  <rect x="158" y="232" width="12" height="20" fill="#1f2937"/>
+  <text x="160" y="275" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#1f2937">Population U</text>
+  <!-- Right pan: Sample s with weights 1/π -->
+  <circle cx="390" cy="220" r="18" stroke="#1f2937" stroke-width="2.5" fill="none"/>
+  <text x="390" y="225" text-anchor="middle" font-size="11" font-family="sans-serif" fill="#1f2937">s</text>
+  <text x="390" y="245" text-anchor="middle" font-size="11" font-family="sans-serif" fill="#1f2937">y/π</text>
+  <text x="400" y="275" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#1f2937">HT Estimator</text>
+  <!-- Top left: Design arrow -->
+  <path d="M100 80 Q180 60 260 80" stroke="#1f2937" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 Z" fill="#1f2937"/></marker></defs>
+  <text x="130" y="55" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1f2937">Design p(s)</text>
+  <!-- Top right: Variance formula -->
+  <text x="430" y="55" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1f2937">Var(Ŷ_HT)</text>
+  <text x="430" y="72" text-anchor="middle" font-size="11" font-family="sans-serif" fill="#1f2937">π_ij − π_iπ_j</text>
+  <!-- Bottom left: SRSWOR simplification -->
+  <text x="160" y="295" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1f2937">SRSWOR: N/n Σy_i</text>
+  <!-- Bottom right: Design vs Model -->
+  <text x="400" y="295" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1f2937">Design ≠ Model</text>
+  <!-- Caption strip -->
+  
+  
+</svg></div>
+  <figcaption>Sampling Theory: Design‑Based Estimation, Horvitz–Thompson Estimator, and Variance Estimation</figcaption>
+</figure>
+
 <p>Design‑based inference treats the population values as fixed and randomness arises solely from the sampling design. Let U = {1,…,N} be the finite population, y_i the study variable, and π_i = P(i ∈ s) the first‑order inclusion probability under a sampling design p(s). The Horvitz–Thompson (HT) estimator of the population total Y = ∑<sub>i∈U</sub> y_i is Ŷ_HT = ∑<sub>i∈s</sub> y_i/π_i. It is design‑unbiased: E_p[Ŷ_HT] = Y for any design with π_i > 0. The variance is Var_p(Ŷ_HT) = ∑<sub>i∈U</sub>∑<sub>j∈U</sub> (π<sub>ij</sub> − π_iπ_j) (y_i/π_i)(y_j/π_j), where π<sub>ij</sub> are second‑order inclusion probabilities.</p>
 <p>For simple random sampling without replacement (SRSWOR) of size n, π_i = n/N, π<sub>ij</sub> = n(n−1)/[N(N−1)], and the HT estimator reduces to the familiar expansion estimator Ŷ = (N/n)∑<sub>i∈s</sub> y_i with variance N²(1−f)S²/n, where f = n/N and S² is the population variance. For stratified sampling, the HT estimator applies within each stratum and the overall variance is the sum of stratum variances. Ratio and regression estimators improve efficiency by exploiting auxiliary variables x_i with known population totals X; the ratio estimator Ŷ_R = (∑<sub>i∈s</sub> y_i)/(∑<sub>i∈s</sub> x_i) · X is approximately unbiased and has smaller variance when y and x are highly correlated.</p>
 <p>Variance estimation in complex designs uses linearisation (Taylor series), replication methods (balanced repeated replication, jackknife, bootstrap), or the generalised variance estimator (GVF). The Sen–Yates–Grundy form Var_p(Ŷ_HT) = −½ ∑<sub>i≠j</sub> (π<sub>ij</sub> − π_iπ_j) (y_i/π_i − y_j/π_j)² is often preferred because it yields non‑negative estimates for many designs. Software packages (R survey, Stata svy) implement these estimators. Understanding the distinction between design‑based and model‑based (superpopulation) approaches is essential: design‑based properties hold for the realised sample under the known design, while model‑based properties rely on a stochastic model for the population values.</p>
