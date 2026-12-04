@@ -252,6 +252,13 @@ jobs:
           # rewritten bank grew to 28. Rebuild it on every deploy.
           node scripts/build-archive-proper.js
 
+      - name: Strip the lecture and video sections
+        run: |
+          # The owner removed video lessons and the spoken-lecture page; Films
+          # stays. Doing it here means a lane that regenerates either page (or
+          # re-adds its nav entry) cannot put them back on the live site.
+          node scripts/strip-videos.js .
+
       - name: Rebuild slim live tree (orphan root)
         run: |
           set -euo pipefail
