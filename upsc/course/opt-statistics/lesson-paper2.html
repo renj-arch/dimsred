@@ -1058,6 +1058,41 @@
 <p>Bayesian inference requires sampling from the posterior <em>π(θ|y) ∝ L(y|θ) π(θ)</em> when analytical integration is infeasible. The Metropolis–Hastings (MH) algorithm proposes <em>θ* ∼ q(θ*|θ<sup>(t)</sup>)</em> and accepts with probability <em>α = min{1, π(θ*|y) q(θ<sup>(t)</sup>|θ*) / [π(θ<sup>(t)</sup>|y) q(θ*|θ<sup>(t)</sup>)]}</em>. Gibbs sampling is a special case where full conditionals are sampled directly; it is efficient when conditionals are standard distributions. Convergence diagnostics include trace plots, the Gelman–Rubin potential scale reduction factor <em>R̂ = √(Var̂(θ|y) / W)</em> where <em>W</em> is within‑chain variance and <em>Var̂</em> combines within and between chain variance; values <em>R̂ < 1.1</em> indicate approximate convergence. Effective sample size (ESS) accounts for autocorrelation: <em>ESS = n / (1 + 2 Σ<sub>k=1</sub>^∞ ρ_k)</em>. Hamiltonian Monte Carlo (HMC) exploits gradient information to propose distant states with high acceptance. It introduces auxiliary momentum <em>p ∼ N(0, M)</em> and simulates Hamiltonian dynamics <em>dθ/dt = M⁻¹ p, dp/dt = ∇_θ log π(θ|y)</em> using the leapfrog integrator with step size <em>ε</em> and <em>L</em> steps. The No‑U‑Turn Sampler (NUTS) adaptively chooses <em>L</em> to avoid U‑turns. Stan implements NUTS with automatic differentiation for gradients. For hierarchical models, non‑centered parameterizations (e.g., <em>θ_j = μ + τ η_j, η_j ∼ N(0,1)</em>) improve geometry and sampling efficiency. Candidates must write the MH acceptance ratio, derive the full conditional for a normal‑normal hierarchy, explain the calculation of <em>R̂</em> and ESS, and outline the leapfrog steps: <em>p<sub>t+ε/2</sub> = p_t + (ε/2) ∇ log π(θ_t); θ<sub>t+ε</sub> = θ_t + ε M⁻¹ p<sub>t+ε/2</sub>; p<sub>t+ε</sub> = p<sub>t+ε/2</sub> + (ε/2) ∇ log π(θ<sub>t+ε</sub>)</em>.</p>
 
 <h3>Model Selection and Averaging: Information Criteria, Cross‑Validation, and Stacking</h3>
+<!-- passage-cartoon:1d9903fb5c92 -->
+<figure class="passage-cartoon" data-cartoon="1d9903fb5c92">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
+  <g stroke="#1f2937" stroke-width="3" fill="none">
+    <circle cx="280" cy="130" r="55"/>
+    <path d="M280 75 L280 25"/>
+    <path d="M225 130 L185 130"/>
+    <path d="M335 130 L375 130"/>
+    <path d="M280 185 L280 235"/>
+    <path d="M185 130 L150 80"/>
+    <path d="M185 130 L150 180"/>
+    <path d="M375 130 L410 80"/>
+    <path d="M375 130 L410 180"/>
+  </g>
+  <g stroke="#1f2937" stroke-width="3" fill="#1f2937">
+    <rect x="135" y="65" width="30" height="30" rx="3"/>
+    <rect x="135" y="165" width="30" height="30" rx="3"/>
+    <rect x="395" y="65" width="30" height="30" rx="3"/>
+    <rect x="395" y="165" width="30" height="30" rx="3"/>
+    <circle cx="280" cy="250" r="12"/>
+  </g>
+  <g font-family="Georgia, serif" font-size="13" fill="#1f2937" text-anchor="middle">
+    <text x="150" y="58">AIC</text>
+    <text x="150" y="205">BIC</text>
+    <text x="410" y="58">CV</text>
+    <text x="410" y="205">Stacking</text>
+    <text x="280" y="270">Model Avg</text>
+  </g>
+  <rect x="14" y="290" width="532" height="16" fill="#1f2937"/>
+  <text x="280" y="284" font-family="Georgia, serif" font-size="12" fill="#fbf7ec" text-anchor="middle">Model Selection and Averaging: Information Criteria, Cross‑Validation, and Stacking</text>
+</svg></div>
+  <figcaption>Model Selection and Averaging: Information Criteria, Cross‑Validation, and Stacking</figcaption>
+</figure>
+
 <p>Choosing among competing models balances fit and complexity. The Akaike information criterion <em>AIC = −2 ℓ(θ̂) + 2 p</em> estimates expected Kullback–Leibler divergence; the Bayesian information criterion <em>BIC = −2 ℓ(θ̂) + p log n</em> approximates the log marginal likelihood under a unit‑information prior and is consistent for true model selection. For small samples, the corrected AIC <em>AICc = AIC + 2p(p+1)/(n−p−1)</em> reduces bias. Cross‑validation (CV) directly estimates prediction error: K‑fold CV partitions data into K folds, fits the model on K−1 folds, and computes the validation loss on the held‑out fold; the average loss approximates the expected out‑of‑sample error. Leave‑one‑out CV (LOOCV) is a special case with K=n; for linear models, the LOOCV error equals <em>Σ_i (e_i / (1−h_ii))² / n</em> where <em>e_i</em> are residuals and <em>h_ii</em> leverages. Model averaging combines predictions from multiple models weighted by their posterior model probabilities <em>w_m ∝ exp(−½ BIC_m)</em> (BIC approximation) or by stacking weights that minimize the CV prediction error of the combined predictor <em>ŷ<sub>stack</sub> = Σ_m w_m ŷ_m</em> subject to <em>w_m ≥ 0, Σ w_m = 1</em>. Stacking often outperforms BIC weighting because it targets predictive performance directly. The focused information criterion (FIC) selects models based on a specific estimand of interest. Candidates should compute AIC, BIC, and AICc for given log‑likelihoods, derive the LOOCV formula for linear models, explain the difference between model selection (choosing one model) and model averaging (combining several), and write the quadratic programming problem for stacking weights: <em>min_w ‖y − Σ_m w_m ŷ_m‖² s.t. w ≥ 0, 1′w = 1</em>.</p>
 
 <ul>
@@ -1092,6 +1127,55 @@
 <p>Bayesian nonparametrics replaces a fixed finite‑dimensional parameter with an infinite‑dimensional prior that adapts complexity to the data. The Dirichlet process (DP) is the cornerstone prior for random probability measures. A DP with concentration parameter <em>α</em> > 0 and base distribution <em>G</em><sub>0</sub> is denoted <em>G</em> ∼ DP(<em>α</em>, <em>G</em><sub>0</sub>). It admits the stick‑breaking representation <em>G</em> = Σ<sub>k=1</sub><sup>∞</sup> <em>π</em><sub>k</sub> δ<sub><em>θ</em><sub>k</sub></sub>, where <em>π</em><sub>k</sub> = <em>V</em><sub>k</sub> Π<sub>l&lt;k&lt;/sub&gt; (1−<em>V</em><sub>l</sub>), <em>V</em><sub>k</sub> ∼ Beta(1, <em>α</em>), and <em>θ</em><sub>k</sub> ∼ <em>G</em><sub>0</sub> i.i.d. The Chinese restaurant process (CRP) describes the induced clustering: the first customer sits at table 1; the <em>n</em>‑th customer joins an existing table <em>k</em></sub> with probability <em>n</em><sub>k</sub>/(<em>α</em>+<em>n</em>−1) or starts a new table with probability <em>α</em>/(<em>α</em>+<em>n</em>−1). A Dirichlet process mixture (DPM) model places a DP prior on the mixing distribution of a parametric kernel: <em>y</em><sub>i</sub> | <em>θ</em><sub>i</sub> ∼ <em>f</em>(·|<em>θ</em><sub>i</sub>), <em>θ</em><sub>i</sub> | <em>G</em> ∼ <em>G</em>, <em>G</em> ∼ DP(<em>α</em>, <em>G</em><sub>0</sub>). Posterior inference is typically performed via Gibbs sampling using either the Pólya urn scheme (integrating out <em>G</em>) or the blocked Gibbs sampler with a truncated stick‑breaking approximation. Neal’s Algorithm 8 (auxiliary parameters) and Algorithm 2 (slice sampling) are standard. The DP automatically infers the number of clusters; the posterior expected number of clusters grows as <em>α</em> log <em>n</em>. Extensions include the hierarchical DP for grouped data, the dependent DP for spatial/temporal dependence, and the Pitman–Yor process for power‑law cluster sizes. DPMs are widely used for density estimation, clustering with unknown <em>K</em>, and as building blocks in Bayesian nonparametric regression (e.g., DP mixture of experts).</p>
 
 <h3>Survey Weight Calibration, Raking, and Variance Estimation for Complex Surveys</h3>
+<!-- passage-cartoon:7ba6daa3d141 -->
+<figure class="passage-cartoon" data-cartoon="7ba6daa3d141">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
+  <g stroke="#1f2937" stroke-width="3" fill="none">
+    <!-- Central: Calibration Scale -->
+    <rect x="240" y="80" width="80" height="120" rx="4"/>
+    <line x1="280" y1="80" x2="280" y2="200" stroke-dasharray="4,4"/>
+    <!-- Left pan: Design weights -->
+    <ellipse cx="200" cy="140" rx="30" ry="18"/>
+    <line x1="200" y1="122" x2="240" y2="140"/>
+    <!-- Right pan: Calibrated weights -->
+    <ellipse cx="360" cy="140" rx="30" ry="18"/>
+    <line x1="320" y1="140" x2="360" y2="122"/>
+    <!-- Known totals (top) -->
+    <rect x="250" y="30" width="60" height="30" rx="3"/>
+    <line x1="280" y1="60" x2="280" y2="80"/>
+    <!-- Residuals (bottom) -->
+    <path d="M280 200 Q300 230 280 260 Q260 230 280 200" fill="none"/>
+    <!-- Raking cycle (left) -->
+    <path d="M120 100 Q100 100 100 140 Q100 180 120 180 Q140 180 140 140 Q140 100 120 100" fill="none"/>
+    <path d="M120 100 L115 105 M120 100 L125 105" fill="none"/>
+    <!-- Replication (right) -->
+    <g transform="translate(420, 100)">
+      <rect x="0" y="0" width="30" height="30" rx="2"/>
+      <rect x="40" y="0" width="30" height="30" rx="2"/>
+      <rect x="80" y="0" width="30" height="30" rx="2"/>
+      <rect x="0" y="40" width="30" height="30" rx="2"/>
+      <rect x="40" y="40" width="30" height="30" rx="2"/>
+      <rect x="80" y="40" width="30" height="30" rx="2"/>
+    </g>
+    <!-- Variance formula (bottom) -->
+    <path d="M180 270 Q280 240 380 270" stroke-width="2.5"/>
+  </g>
+  <g font-family="sans-serif" font-size="13" fill="#1f2937" text-anchor="middle">
+    <text x="280" y="25">Known Totals Tₓ</text>
+    <text x="200" y="170">Design Weights dᵢ</text>
+    <text x="360" y="170">Calibrated Weights wᵢ</text>
+    
+    <text x="120" y="200">Raking</text>
+    <text x="469.3" y="185">Replication</text>
+  </g>
+  <!-- Caption strip -->
+  <rect x="14" y="290" width="532" height="20" fill="#1f2937" rx="2"/>
+  <text x="280" y="284" font-family="sans-serif" font-size="12" fill="#fbf7ec" text-anchor="middle">Survey Weight Calibration, Raking, and Variance Estimation</text>
+</svg></div>
+  <figcaption>Survey Weight Calibration, Raking, and Variance Estimation for Complex Surveys</figcaption>
+</figure>
+
 <p>Design weights <em>d</em><sub>i</sub> = 1/π<sub>i</sub> (inverse inclusion probabilities) are the starting point for inference from a probability sample. Nonresponse and frame imperfections necessitate adjustment. Weight calibration modifies the design weights to satisfy known population totals <em>T</em><sub>x</sub> = Σ<sub>i∈U</sub> <em>x</em><sub>i</sub> for a vector of auxiliary variables <em>x</em>. The calibrated weights <em>w</em><sub>i</sub> minimize a distance measure (e.g., chi‑square, entropy) subject to Σ<sub>i∈s</sub> <em>w</em><sub>i</sub> <em>x</em><sub>i</sub> = <em>T</em><sub>x</sub>. The generalized regression (GREG) estimator uses linear calibration: <em>w</em><sub>i</sub> = <em>d</em><sub>i</sub> (1 + (<em>T</em><sub>x</sub> − Σ<sub>s</sub> <em>d</em><sub>i</sub> <em>x</em><sub>i</sub>)′ <em>A</em><sup>−1</sup> <em>x</em><sub>i</sub>) where <em>A</em> = Σ<sub>s</sub> <em>d</em><sub>i</sub> <em>x</em><sub>i</sub> <em>x</em><sub>i</sub>′. Raking (iterative proportional fitting) is a multiplicative calibration used when auxiliary totals are available for several categorical margins; it iteratively adjusts weights to match each margin in turn until convergence. Calibration reduces variance and corrects for nonresponse bias if the response propensity depends on the calibration variables. Variance estimation for calibrated estimators must account for the weight adjustment. Linearization (Taylor series) yields an approximate variance formula: Var(Ŷ<sub>cal</sub>) ≈ Var(Σ<sub>s</sub> <em>w</em><sub>i</sub> <em>e</em><sub>i</sub>) where <em>e</em><sub>i</sub> are residuals from the regression of <em>y</em> on <em>x</em>. Replication methods (jackknife, balanced repeated replication (BRR), bootstrap) are often preferred because they automatically incorporate the calibration step: replicate weights are computed by applying the same calibration algorithm to each replicate sample. Software such as the R package <em>survey</em> and SAS PROC SURVEYMEANS implement these procedures. Key references: Deville & Särndal (1992), Lumley (2010).</p>
 
 <ul>
