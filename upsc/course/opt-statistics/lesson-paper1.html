@@ -278,6 +278,43 @@
 
 <p>The uniform distribution U(a, b) assigns constant density 1/(b−a) on the interval [a, b], serving as the baseline for generating other distributions via transformation methods. The exponential distribution Exp(λ) with density λe<sup>−λx</sup> for x ≥ 0 is the only continuous distribution possessing the memoryless property P(X > s+t | X > s) = P(X > t), making it the natural model for waiting times in a Poisson process. The gamma distribution Gamma(α, β) with density (β^α/Γ(α)) x<sup>α−1</sup> e<sup>−βx</sup> for x > 0 generalizes the exponential (α = 1) and the chi-square (α = k/2, β = 1/2). Its mean is α/β and variance α/β². The beta distribution Beta(α, β) with density x<sup>α−1</sup>(1−x)<sup>β−1</sup>/B(α, β) on (0, 1) is the conjugate prior for the binomial proportion and models random probabilities. The normal distribution N(μ, σ²) with density (1/√(2πσ²)) e<sup>−(x−μ)²/(2σ²)</sup> occupies a central role due to the central limit theorem; its symmetry, bell shape, and the 68–95–99.7 rule make it the default approximation for sums of independent random variables. The chi-square distribution with k degrees of freedom is the distribution of the sum of k independent standard normal squares; it underlies goodness-of-fit tests and variance inference. The t-distribution with ν degrees of freedom arises as the ratio of a standard normal to the square root of an independent chi-square divided by its degrees of freedom; its heavier tails account for the uncertainty in estimating σ. The F-distribution with (d₁, d₂) degrees of freedom is the ratio of two independent chi-squares divided by their respective degrees of freedom; it is the reference distribution for analysis of variance and regression F-tests.</p>
 <h3>3.3 Approximations and Transformations Between Distributions</h3>
+<!-- passage-cartoon:4ac9662db5b4 -->
+<figure class="passage-cartoon" data-cartoon="4ac9662db5b4">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect width="560" height="320" fill="#fbf7ec"/>
+  <!-- Central web node -->
+  <circle cx="280" cy="130" r="50" stroke="#1f2937" stroke-width="3" fill="none"/>
+  <text x="280" y="135" text-anchor="middle" font-size="14" font-family="sans-serif" fill="#1f2937">Distributions</text>
+  <!-- Approximation arrows -->
+  <path d="M130 130 L230 130" stroke="#1f2937" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <text x="180" y="115" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1f2937">Normal≈Binomial</text>
+  <path d="M330 130 L430 130" stroke="#1f2937" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <text x="380" y="115" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1f2937">Poisson≈Binomial</text>
+  <!-- Gamma/Exponential link -->
+  <path d="M280 180 L280 240" stroke="#1f2937" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <text x="295" y="210" text-anchor="start" font-size="12" font-family="sans-serif" fill="#1f2937">Gamma = Σ Exp</text>
+  <!-- Beta/Uniform link -->
+  <path d="M180 180 L130 240" stroke="#1f2937" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <text x="110" y="250" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1f2937">Beta = Order Stat</text>
+  <!-- Chi-square/F/t chain -->
+  <path d="M380 180 L430 240" stroke="#1f2937" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <text x="440" y="250" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1f2937">χ² → F, t</text>
+  <!-- Small sample inference -->
+  <rect x="200" y="260" width="160" height="30" rx="4" stroke="#1f2937" stroke-width="2.5" fill="none"/>
+  
+  <!-- Definitions -->
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#1f2937"/>
+    </marker>
+  </defs>
+  <!-- Caption strip -->
+  <rect x="14" y="290" width="532" height="22" rx="2" fill="#1f2937"/>
+  <text x="280" y="283.8" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#fbf7ec">Statistics Paper I: 3.3 Approximations and Transformations Between Distributions</text>
+</svg></div>
+  <figcaption>3.3 Approximations and Transformations Between Distributions</figcaption>
+</figure>
+
 <p>Relationships among distributions are not merely theoretical curiosities; they provide computational shortcuts and justify asymptotic procedures. The normal approximation to the binomial, with continuity correction, is accurate when np(1−p) > 5. The Poisson approximation to the binomial works when n is large and p is small. The gamma distribution with integer shape parameter α = r is the distribution of the sum of r independent exponential(β) variables, linking waiting times for the r-th event in a Poisson process to the gamma. The beta distribution with parameters (α, β) is the distribution of the α-th order statistic from a uniform sample of size α+β−1. The square of a standard normal is chi-square with one degree of freedom; the sum of independent chi-squares is chi-square with degrees of freedom added. The ratio of two independent chi-squares divided by their degrees of freedom follows the F-distribution. The t-statistic t = (X̄ − μ)/(S/√n) follows a t-distribution with n−1 degrees of freedom when sampling from a normal population, providing the basis for small-sample inference on the mean. These connections form a web that allows the statistician to move between exact and approximate distributions depending on sample size and modeling assumptions.</p>
 
 <table>
