@@ -1,0 +1,82 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cartoon: Small Area Estimation: Fay–Herriot Model and Empirical Best Linear Unbiased Prediction | vlymbooq</title>
+<link rel="stylesheet" href="/css/style.css">
+<style>
+body{background:#09090b;color:#fafafa;font-family:Inter,system-ui,sans-serif;margin:0}
+.wrap{max-width:1000px;margin:0 auto;padding:24px}
+a{color:#a78bfa;text-decoration:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.card{background:#111113;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:10px;transition:border-color .2s}
+.card:hover{border-color:#a78bfa}
+.card .fr{background:#fbf7ec;border-radius:8px;padding:6px}
+.card svg{width:100%;height:auto;display:block}
+.card .t{font-size:.82em;color:#d4d4d8;margin:8px 2px 2px;line-height:1.35}
+.card .l{font-size:.7em;color:#71717a;margin:0 2px 6px}
+.hero{background:#fbf7ec;border-radius:12px;padding:14px;margin:16px 0}
+.hero svg{width:100%;height:auto;display:block}
+.meta{color:#a1a1aa;font-size:.85em;line-height:1.6}
+h1{font-size:1.5em;margin:0 0 6px}
+</style></head><body><div class="wrap"><p><a href="/cartoons/">← All cartoons</a></p>
+<h1>Small Area Estimation: Fay–Herriot Model and Empirical Best Linear Unbiased Prediction</h1>
+<p class="meta">Statistics Paper II: Core Topics · <a href="/upsc/course/opt-statistics/lesson-paper2">Read the lesson →</a></p>
+<div class="hero"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
+  <g stroke="#1f2937" stroke-width="3" fill="none">
+    <!-- Central: India map with districts -->
+    <path d="M200,80 L220,60 L240,80 L260,50 L280,80 L300,60 L320,80 L340,100 L320,120 L300,140 L280,120 L260,140 L240,120 L220,140 L200,120 Z" stroke-width="2.5"/>
+    <circle cx="220" cy="90" r="8" fill="#1f2937"/>
+    <circle cx="260" cy="70" r="6" fill="#1f2937"/>
+    <circle cx="300" cy="90" r="7" fill="#1f2937"/>
+    <circle cx="280" cy="110" r="5" fill="#1f2937"/>
+    <circle cx="240" cy="115" r="6" fill="#1f2937"/>
+    <!-- Shrinkage arrows -->
+    <line x1="220" y1="90" x2="220" y2="140" stroke-dasharray="4,2" marker-end="url(#arrow)"/>
+    <line x1="260" y1="70" x2="260" y2="140" stroke-dasharray="4,2" marker-end="url(#arrow)"/>
+    <line x1="300" y1="90" x2="300" y2="140" stroke-dasharray="4,2" marker-end="url(#arrow)"/>
+    <line x1="280" y1="110" x2="280" y2="140" stroke-dasharray="4,2" marker-end="url(#arrow)"/>
+    <line x1="240" y1="115" x2="240" y2="140" stroke-dasharray="4,2" marker-end="url(#arrow)"/>
+    <!-- Synthetic line -->
+    <line x1="200" y1="140" x2="340" y2="140" stroke-width="2.5"/>
+    <defs>
+      <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+        <path d="M0,0 L0,6 L8,3 Z" fill="#1f2937"/>
+      </marker>
+    </defs>
+    <!-- Left: Direct estimate box -->
+    <rect x="30" y="60" width="130" height="80" rx="5"/>
+    <line x1="50" y1="85" x2="140" y2="85" stroke-width="2"/>
+    <circle cx="70" cy="110" r="10" stroke-width="2"/>
+    <line x1="70" y1="100" x2="70" y2="120" stroke-width="2"/>
+    <line x1="60" y1="110" x2="80" y2="110" stroke-width="2"/>
+    <!-- Right: EBLUP box -->
+    <rect x="400" y="60" width="130" height="80" rx="5"/>
+    <line x1="420" y1="85" x2="510" y2="85" stroke-width="2"/>
+    <circle cx="470" cy="110" r="10" stroke-width="2"/>
+    <line x1="470" y1="100" x2="470" y2="120" stroke-width="2"/>
+    <line x1="460" y1="110" x2="480" y2="110" stroke-width="2"/>
+    <path d="M430,120 Q470,100 510,120" stroke-width="2.5" fill="none"/>
+    <!-- Bottom left: REML -->
+    <rect x="30" y="200" width="130" height="60" rx="5"/>
+    <path d="M50,220 Q95,200 140,220" stroke-width="2.5" fill="none"/>
+    <path d="M50,240 Q95,260 140,240" stroke-width="2.5" fill="none"/>
+    <!-- Bottom right: MSE Bootstrap -->
+    <rect x="400" y="200" width="130" height="60" rx="5"/>
+    <circle cx="430" cy="230" r="8" stroke-width="2"/>
+    <circle cx="470" cy="230" r="8" stroke-width="2"/>
+    <circle cx="510" cy="230" r="8" stroke-width="2"/>
+    <path d="M430,230 Q450,210 470,230" stroke-width="2" fill="none"/>
+    <path d="M470,230 Q490,210 510,230" stroke-width="2" fill="none"/>
+  </g>
+  <g font-family="Georgia, serif" font-size="13" fill="#1f2937" text-anchor="middle">
+    <text x="260" y="40">Fay–Herriot Shrinkage</text>
+    <text x="95" y="55">Direct Estimate yᵢ</text>
+    <text x="465" y="55">EBLUP θ̂ᵢ</text>
+    <text x="260" y="165">Synthetic Line xᵢ'β̂</text>
+    <text x="95" y="195">REML σ̂ᵥ²</text>
+    <text x="446.2" y="195">Prasad–Rao MSE</text>
+  </g>
+  <rect x="14" y="284" width="532" height="22" fill="#1f2937"/>
+  <text x="280" y="278" font-family="Georgia, serif" font-size="12" fill="#fbf7ec" text-anchor="middle">Small Area Estimation: Fay–Herriot Model & EBLUP</text>
+</svg></div>
+<p class="meta">Small Area Estimation: Fay–Herriot Model and Empirical Best Linear Unbiased Prediction</p></div></body></html>
