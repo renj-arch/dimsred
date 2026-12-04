@@ -843,6 +843,58 @@
 </div>
 
 <h3>Decision Theory: Risk, Admissibility, and Minimax Rules</h3>
+<!-- passage-cartoon:7d0fc81aad8f -->
+<figure class="passage-cartoon" data-cartoon="7d0fc81aad8f">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
+  <!-- Central: Statistician vs Nature game board -->
+  <rect x="180" y="60" width="200" height="120" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <text x="280" y="50" text-anchor="middle" font-size="14" font-family="Georgia, serif" fill="#1f2937">Decision Game</text>
+  <!-- Statistician left -->
+  <circle cx="220" cy="130" r="20" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <line x1="220" y1="150" x2="220" y2="190" stroke="#1f2937" stroke-width="3"/>
+  <line x1="190" y1="170" x2="250" y2="170" stroke="#1f2937" stroke-width="3"/>
+  <line x1="220" y1="190" x2="190" y2="220" stroke="#1f2937" stroke-width="3"/>
+  <line x1="220" y1="190" x2="250" y2="220" stroke="#1f2937" stroke-width="3"/>
+  <text x="220" y="235" text-anchor="middle" font-size="12" font-family="Georgia, serif" fill="#1f2937">Statistician</text>
+  <!-- Nature right -->
+  <circle cx="340" cy="130" r="20" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <line x1="340" y1="150" x2="340" y2="190" stroke="#1f2937" stroke-width="3"/>
+  <line x1="310" y1="170" x2="370" y2="170" stroke="#1f2937" stroke-width="3"/>
+  <line x1="340" y1="190" x2="310" y2="220" stroke="#1f2937" stroke-width="3"/>
+  <line x1="340" y1="190" x2="370" y2="220" stroke="#1f2937" stroke-width="3"/>
+  <text x="340" y="235" text-anchor="middle" font-size="12" font-family="Georgia, serif" fill="#1f2937">Nature</text>
+  <!-- Arrow between -->
+  <line x1="240" y1="130" x2="320" y2="130" stroke="#1f2937" stroke-width="3" marker-end="url(#arrow)"/>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#1f2937"/>
+    </marker>
+  </defs>
+  <!-- Top-left: Risk function curve -->
+  <polyline points="40,40 80,80 120,50 160,90 200,60" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+  <text x="120" y="30" text-anchor="middle" font-size="12" font-family="Georgia, serif" fill="#1f2937">Risk R(θ,δ)</text>
+  <!-- Top-right: Admissibility shield -->
+  <path d="M420,40 L460,40 L470,60 L440,90 L410,60 Z" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <text x="440" y="30" text-anchor="middle" font-size="12" font-family="Georgia, serif" fill="#1f2937">Admissible</text>
+  <!-- Bottom-left: Minimax scale -->
+  <line x1="60" y1="250" x2="180" y2="250" stroke="#1f2937" stroke-width="3"/>
+  <line x1="120" y1="240" x2="120" y2="260" stroke="#1f2937" stroke-width="3"/>
+  <circle cx="120" cy="250" r="15" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+  
+  <!-- Bottom-right: Bayes prior -->
+  <ellipse cx="480" cy="260" rx="40" ry="20" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+  <ellipse cx="480" cy="260" rx="30" ry="15" fill="none" stroke="#1f2937" stroke-width="2" stroke-dasharray="4,2"/>
+  
+  <!-- Center-bottom: James-Stein paradox -->
+  <text x="280" y="200" text-anchor="middle" font-size="13" font-family="Georgia, serif" fill="#1f2937">X̄ dominated in p≥3</text>
+  <!-- Bottom caption strip -->
+  <rect x="14" y="290" width="532" height="26" fill="#1f2937"/>
+  <text x="280" y="283.5" text-anchor="middle" font-size="14" font-family="Georgia, serif" fill="#fbf7ec">Decision Theory: Risk, Admissibility, and Minimax Rules</text>
+</svg></div>
+  <figcaption>Decision Theory: Risk, Admissibility, and Minimax Rules</figcaption>
+</figure>
+
 <p>Statistical decision theory formalizes inference as a game between the statistician and nature. A decision problem is specified by a parameter space Θ, an action space 𝒜, a loss function L(θ, a) ≥ 0, and a class of decision rules δ: 𝒳 → 𝒜. The risk function of a rule δ is R(θ, δ) = E<sub>θ</sub>[L(θ, δ(X))]. A rule δ₁ dominates δ₂ if R(θ, δ₁) ≤ R(θ, δ₂) for all θ with strict inequality for some θ. A rule is admissible if no other rule dominates it.</p>
 <p>Under squared‑error loss L(θ, a) = (θ − a)², the risk is the mean squared error. For estimating a normal mean with known variance, the sample mean X̄ is admissible and minimax; its constant risk equals the variance σ²/n. The James–Stein estimator dominates X̄ in dimensions p ≥ 3, showing that X̄ is inadmissible in higher dimensions. This paradox highlights that admissibility depends on the dimension of the parameter space.</p>
 <p>A minimax rule minimizes the maximum risk: δ* = argmin<sub>δ</sub> sup<sub>θ</sub> R(θ, δ). If a rule has constant risk and is Bayes with respect to a prior that puts mass on the least favorable distribution, it is minimax. For example, in the binomial model with squared‑error loss, the Bayes estimator under the Beta(√n/2, √n/2) prior has constant risk and is minimax.</p>
@@ -859,6 +911,48 @@
 <p>Martingale theory underpins many sequential results. The likelihood ratio process is a martingale under the null hypothesis, and Doob's optional stopping theorem justifies the error probability bounds for the SPRT. The maximal inequality for martingales yields confidence sequences that are valid at all stopping times simultaneously, a property exploited in anytime‑valid inference.</p>
 
 <h3>Robust Estimation: Influence Functions and Breakdown Point</h3>
+<!-- passage-cartoon:21b1472851c6 -->
+<figure class="passage-cartoon" data-cartoon="21b1472851c6">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
+  <!-- Central: Balance scale -->
+  <line x1="280" y1="60" x2="280" y2="180" stroke="#1f2937" stroke-width="3"/>
+  <polygon points="280,60 260,80 300,80" fill="#1f2937"/>
+  <line x1="180" y1="180" x2="380" y2="180" stroke="#1f2937" stroke-width="3"/>
+  <line x1="180" y1="180" x2="180" y2="240" stroke="#1f2937" stroke-width="3"/>
+  <line x1="380" y1="180" x2="380" y2="240" stroke="#1f2937" stroke-width="3"/>
+  <rect x="160" y="240" width="40" height="50" stroke="#1f2937" stroke-width="3" fill="none"/>
+  <rect x="360" y="240" width="40" height="50" stroke="#1f2937" stroke-width="3" fill="none"/>
+  <!-- Left pan: Mean (unbounded IF) -->
+  <circle cx="180" cy="265" r="18" fill="#1f2937"/>
+  <line x1="170" y1="255" x2="190" y2="275" stroke="#fbf7ec" stroke-width="3"/>
+  <line x1="190" y1="255" x2="170" y2="275" stroke="#fbf7ec" stroke-width="3"/>
+  <!-- Right pan: Median (bounded IF) -->
+  <rect x="365" y="250" width="30" height="30" fill="#1f2937"/>
+  <line x1="365" y1="265" x2="395" y2="265" stroke="#fbf7ec" stroke-width="3"/>
+  <!-- Top-left: Outlier arrow -->
+  <line x1="100" y1="80" x2="160" y2="180" stroke="#1f2937" stroke-width="3" marker-end="url(#arrow)"/>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#1f2937"/></marker></defs>
+  <!-- Top-right: Bounded IF shield -->
+  <path d="M420,80 L460,100 L460,140 L420,160 L380,140 L380,100 Z" stroke="#1f2937" stroke-width="3" fill="none"/>
+  <line x1="420" y1="100" x2="420" y2="140" stroke="#1f2937" stroke-width="2" stroke-dasharray="4,4"/>
+  <!-- Bottom-left: Breakdown point 0% -->
+  <text x="140" y="305" font-family="Georgia,serif" font-size="13" fill="#1f2937" text-anchor="middle">Breakdown 0%</text>
+  <!-- Bottom-right: Breakdown 50% -->
+  <text x="420" y="305" font-family="Georgia,serif" font-size="13" fill="#1f2937" text-anchor="middle">Breakdown 50%</text>
+  <!-- Central label: Influence Function -->
+  <text x="280" y="45" font-family="Georgia,serif" font-size="15" fill="#1f2937" text-anchor="middle">Influence Function</text>
+  <!-- Left label: Mean (unbounded) -->
+  <text x="180" y="160" font-family="Georgia,serif" font-size="12" fill="#1f2937" text-anchor="middle">Mean: Unbounded IF</text>
+  <!-- Right label: Median (bounded) -->
+  <text x="380" y="160" font-family="Georgia,serif" font-size="12" fill="#1f2937" text-anchor="middle">Median: Bounded IF</text>
+  <!-- Caption strip -->
+  
+  
+</svg></div>
+  <figcaption>Robust Estimation: Influence Functions and Breakdown Point</figcaption>
+</figure>
+
 <p>Robust statistics quantifies the sensitivity of an estimator to small deviations from the assumed model. The influence function (IF) of an estimator T at a distribution F is defined as IF(x; T, F) = lim<sub>ε→0</sub> [T((1−ε)F + εΔ<sub>x</sub>) − T(F)] / ε, where Δ<sub>x</sub> is a point mass at x. It measures the asymptotic effect of an infinitesimal contamination at x. For the sample mean, IF(x) = x − μ, which is unbounded, explaining its non‑robustness. The sample median has <span class="model-fix" style="color:#34d399;border-bottom:1px dotted #34d399" title="The indicator condition uses 0.5 instead of the median; it should be 1{F(x) ≤ median}.">IF(x) = (1/2 − 1{F(x) ≤ median}) / f(median)</span>, which is bounded for densities positive at the median.</p>
 <p>The gross‑error sensitivity γ* = sup<sub>x</sub> |IF(x)| is the maximum asymptotic bias caused by a single outlier. The local‑shift sensitivity λ* = sup<sub>x≠y</sub> |IF(x) − IF(y)| / |x − y| measures the effect of rounding or grouping. An estimator with bounded IF is called B‑robust. M‑estimators defined by minimizing Σ ρ(X<sub>i</sub> − θ) have IF proportional to ψ(x − θ) / E[ψ'(X − θ)], where ψ = ρ'. Choosing a bounded ψ (e.g., Huber's ψ) yields a bounded IF.</p>
 <p>The breakdown point is the smallest fraction of contamination that can drive the estimator arbitrarily far. For the sample mean, the breakdown point is 0 (a single outlier can break it). The sample median has a breakdown point of 0.5, the highest possible for a translation‑equivariant location estimator. The trimmed mean with trimming proportion α has breakdown point α. High‑breakdown estimators like the least median of squares (LMS) or the minimum covariance determinant (MCD) achieve breakdown points near 0.5 in regression and multivariate location‑scatter estimation.</p>
