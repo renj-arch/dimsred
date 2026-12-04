@@ -251,6 +251,9 @@ jobs:
           # questions, so the archive count sat frozen at 3,962 while the
           # rewritten bank grew to 28. Rebuild it on every deploy.
           node scripts/build-archive-proper.js
+          # Which legacy rows are already absorbed by a merged MCQ (from the
+          # claims field). The archive hides those without deleting them.
+          node scripts/build-merged-sources.js
 
       - name: Strip the lecture and video sections
         run: |
