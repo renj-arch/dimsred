@@ -140,6 +140,50 @@
 <h3>2.2 Expectation, Variance, and Moment Generating Functions</h3>
 <p>The expectation of a random variable represents its long-run average value under repeated independent sampling. For a discrete variable, E[X] = Σ x p(x); for a continuous variable, E[X] = ∫ x f(x) dx, provided the sum or integral converges absolutely. Expectation is linear: E[aX + bY + c] = aE[X] + bE[Y] + c for any constants a, b, c and random variables X, Y, regardless of dependence. The variance Var(X) = E[(X − μ)²] = E[X²] − μ² measures dispersion about the mean μ = E[X]. The standard deviation σ = √Var(X) restores the original units. Higher central moments characterize shape: the third standardized moment γ₁ = E[(X−μ)³]/σ³ measures skewness, indicating asymmetry; the fourth standardized moment γ₂ = E[(X−μ)⁴]/σ³ − 3 measures excess kurtosis, indicating tail heaviness relative to the normal distribution. The moment generating function M_X(t) = E[e<sup>tX</sup>], when it exists in a neighborhood of zero, uniquely determines the distribution and generates moments via differentiation: E[Xᵏ] = M_X⁽ᵏ⁾(0). The characteristic function φ_X(t) = E[e<sup>itX</sup>] always exists and provides an alternative transform useful for proving limit theorems. The cumulant generating function K_X(t) = log M_X(t) yields cumulants, which simplify under addition of independent variables: the nth cumulant of a sum equals the sum of nth cumulants.</p>
 <h3>2.3 Conditional Expectation and Regression</h3>
+<!-- passage-cartoon:56ca4ecd2c7b -->
+<figure class="passage-cartoon" data-cartoon="56ca4ecd2c7b">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
+  <g stroke="#1f2937" stroke-width="3" fill="none">
+    <!-- Central: Law of Iterated Expectations (Tower) -->
+    <rect x="200" y="100" width="160" height="60" rx="5"/>
+    <text x="280" y="90" font-size="14" text-anchor="middle" fill="#1f2937">E[E[Y|X]]</text>
+    <line x1="280" y1="160" x2="280" y2="200" stroke-width="3"/>
+    <circle cx="280" cy="220" r="20" stroke-width="3"/>
+    <text x="280" y="225" font-size="14" text-anchor="middle" fill="#1f2937">E[Y]</text>
+
+    <!-- Left: Conditional Expectation Function -->
+    <path d="M 60 150 Q 120 100 180 140" stroke-width="3"/>
+    <text x="120" y="85" font-size="13" text-anchor="middle" fill="#1f2937">m(x)=E[Y|X=x]</text>
+
+    <!-- Right: Best Linear Predictor (Regression Line) -->
+    <line x1="380" y1="180" x2="500" y2="100" stroke-width="3" stroke-dasharray="6,4"/>
+    <text x="450" y="75" font-size="13" text-anchor="middle" fill="#1f2937">Y=α+βX</text>
+    <text x="450" y="195" font-size="12" text-anchor="middle" fill="#1f2937">β=Cov/Var(X)</text>
+
+    <!-- Top: Variance Decomposition -->
+    <rect x="230" y="20" width="100" height="35" rx="3"/>
+    <text x="280" y="43" font-size="12" text-anchor="middle" fill="#1f2937">Var(Y)</text>
+    <line x1="280" y1="55" x2="280" y2="75" stroke-width="2"/>
+    <line x1="230" y1="75" x2="260" y2="75" stroke-width="2"/>
+    <line x1="300" y1="75" x2="330" y2="75" stroke-width="2"/>
+    <rect x="200" y="75" width="60" height="25" rx="2"/>
+    <text x="230" y="105.3" font-size="11" text-anchor="middle" fill="#1f2937">E[Var|X]</text>
+    <rect x="300" y="75" width="60" height="25" rx="2"/>
+    <text x="330" y="105.3" font-size="11" text-anchor="middle" fill="#1f2937">Var(E[Y|X])</text>
+
+    <!-- Bottom: Bivariate Normal -->
+    <ellipse cx="280" cy="280" rx="50" ry="25" stroke-width="2"/>
+    <line x1="230" y1="280" x2="330" y2="280" stroke-width="2" stroke-dasharray="4,3"/>
+    <text x="280" y="308" font-size="12" text-anchor="middle" fill="#1f2937">Bivariate Normal</text>
+  </g>
+  <!-- Caption strip -->
+  
+  
+</svg></div>
+  <figcaption>2.3 Conditional Expectation and Regression</figcaption>
+</figure>
+
 <p>Conditional expectation E[Y|X = x] generalizes the idea of an average to subpopulations defined by the value of another variable. For discrete X, E[Y|X = x] = Σ y p(y|x); for continuous X, it is ∫ y f(y|x) dy. The law of iterated expectations, E[Y] = E[E[Y|X]], states that the overall mean equals the average of the conditional means, a result used repeatedly in variance decomposition: Var(Y) = E[Var(Y|X)] + Var(E[Y|X]). The conditional expectation function m(x) = E[Y|X = x] is the best predictor of Y given X in the sense of minimizing mean squared error among all functions of X. The best linear predictor, obtained by restricting to functions of the form a + bX, yields the regression line Y = α + βX with β = Cov(X,Y)/Var(X) and α = E[Y] − βE[X]. The correlation coefficient ρ = Cov(X,Y)/(σ_X σ_Y) measures the strength of linear association, bounded between −1 and 1 by the Cauchy–Schwarz inequality. When (X,Y) is bivariate normal, the conditional expectation is exactly linear and the conditional variance is constant, making the regression line coincide with the conditional mean function.</p>
 
 <div class="example-box">
@@ -695,11 +739,103 @@
 </div>
 
 <h3>Multivariate Analysis: Inference for Mean Vectors and Covariance</h3>
+<!-- passage-cartoon:929a50178958 -->
+<figure class="passage-cartoon" data-cartoon="929a50178958">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
+  <!-- Central: p-dimensional vector X -->
+  <g transform="translate(280,130)">
+    <circle r="55" stroke="#1f2937" stroke-width="3" fill="none"/>
+    <line x1="0" y1="0" x2="40" y2="-30" stroke="#1f2937" stroke-width="3" stroke-linecap="round"/>
+    <line x1="0" y1="0" x2="-35" y2="-20" stroke="#1f2937" stroke-width="3" stroke-linecap="round"/>
+    <line x1="0" y1="0" x2="0" y2="45" stroke="#1f2937" stroke-width="3" stroke-linecap="round"/>
+    <line x1="0" y1="0" x2="30" y2="25" stroke="#1f2937" stroke-width="3" stroke-linecap="round"/>
+    <line x1="0" y1="0" x2="-20" y2="35" stroke="#1f2937" stroke-width="3" stroke-linecap="round"/>
+    <text x="48.4" y="118.9" text-anchor="middle" font-size="14" font-family="Georgia, serif" fill="#1f2937">X ~ Nₚ(μ,Σ)</text>
+  </g>
+  <!-- Top-left: Sample mean X̄ -->
+  <g transform="translate(110,60)">
+    <rect x="-35" y="-20" width="70" height="40" rx="4" stroke="#1f2937" stroke-width="2.5" fill="none"/>
+    <line x1="-20" y1="0" x2="20" y2="0" stroke="#1f2937" stroke-width="3" stroke-linecap="round"/>
+    <line x1="0" y1="-12" x2="0" y2="12" stroke="#1f2937" stroke-width="3" stroke-linecap="round"/>
+    <text x="56.1" y="84.8" text-anchor="middle" font-size="13" font-family="Georgia, serif" fill="#1f2937">X̄ ~ Nₚ(μ,Σ/n)</text>
+  </g>
+  <!-- Top-right: Sample covariance S ~ Wishart -->
+  <g transform="translate(450,60)">
+    <rect x="-40" y="-20" width="80" height="40" rx="4" stroke="#1f2937" stroke-width="2.5" fill="none"/>
+    <text x="9.6" y="101.5" text-anchor="middle" font-size="13" font-family="Georgia, serif" fill="#1f2937">S</text>
+    <text x="39.3" y="20.8" text-anchor="middle" font-size="11" font-family="Georgia, serif" fill="#1f2937">(n-1)S ~ Wₚ</text>
+  </g>
+  <!-- Bottom-left: Hotelling's T² -->
+  <g transform="translate(110,240)">
+    <polygon points="-35,-20 35,-20 35,20 -35,20" stroke="#1f2937" stroke-width="2.5" fill="none"/>
+    <text x="13.7" y="136.6" text-anchor="middle" font-size="14" font-family="Georgia, serif" fill="#1f2937">T²</text>
+    <text x="68.7" y="36.2" text-anchor="middle" font-size="12" font-family="Georgia, serif" fill="#1f2937">n(X̄-μ₀)ᵀS⁻¹(X̄-μ₀)</text>
+  </g>
+  <!-- Bottom-right: PCA eigenvalues -->
+  <g transform="translate(450,240)">
+    <ellipse cx="0" cy="0" rx="38" ry="22" stroke="#1f2937" stroke-width="2.5" fill="none"/>
+    <line x1="-30" y1="0" x2="30" y2="0" stroke="#1f2937" stroke-width="2" stroke-dasharray="4,3"/>
+    <line x1="0" y1="-15" x2="0" y2="15" stroke="#1f2937" stroke-width="2" stroke-dasharray="4,3"/>
+    <text x="45.3" y="68.2" text-anchor="middle" font-size="13" font-family="Georgia, serif" fill="#1f2937">PCA: S=ΓΛΓᵀ</text>
+    <text x="29.1" y="51.8" text-anchor="middle" font-size="12" font-family="Georgia, serif" fill="#1f2937">λ₁≥…≥λₚ</text>
+  </g>
+  <!-- Arrows from center to four corners -->
+  <line x1="235" y1="95" x2="145" y2="80" stroke="#1f2937" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrow)"/>
+  <line x1="325" y1="95" x2="415" y2="80" stroke="#1f2937" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrow)"/>
+  <line x1="235" y1="165" x2="145" y2="220" stroke="#1f2937" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrow)"/>
+  <line x1="325" y1="165" x2="415" y2="220" stroke="#1f2937" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrow)"/>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L8,3 Z" fill="#1f2937"/>
+    </marker>
+  </defs>
+  <!-- Caption strip -->
+  <rect x="14" y="290" width="532" height="16" fill="#1f2937"/>
+  <text x="280" y="284" text-anchor="middle" font-size="12" font-family="Georgia, serif" fill="#fbf7ec">Multivariate Analysis: Inference for Mean Vectors and Covariance</text>
+</svg></div>
+  <figcaption>Multivariate Analysis: Inference for Mean Vectors and Covariance</figcaption>
+</figure>
+
 <p>Multivariate inference generalises univariate concepts to <em>p</em>‑dimensional random vectors. The <strong>multivariate normal distribution</strong> N<sub><em>p</em></sub>(<em>μ</em>, Σ) with density (2π)<sup>−<em>p</em>/2</sup>|Σ|<sup>−1/2</sup> exp{−½(<em>x</em>−<em>μ</em>)ᵀ Σ⁻¹ (<em>x</em>−<em>μ</em>)} is the workhorse. For a random sample <em>X</em><sub>1</sub>,…,<em>X<sub>n</sub></em> ∼ N<sub><em>p</em></sub>(<em>μ</em>, Σ), the sample mean <em>X̄</em> and sample covariance <em>S</em> = (1/(<em>n</em>−1))∑(<em>X<sub>i</sub></em>−<em>X̄</em>)(<em>X<sub>i</sub></em>−<em>X̄</em>)ᵀ are independent, with <em>X̄</em> ∼ N<sub><em>p</em></sub>(<em>μ</em>, Σ/<em>n</em>) and (<em>n</em>−1)<em>S</em> ∼ W<sub><em>p</em></sub>(<em>n</em>−1, Σ) (Wishart distribution).</p>
 <p>Testing <em>H</em><sub>0</sub>: <em>μ</em> = <em>μ</em><sub>0</sub> uses <strong>Hotelling’s T² statistic</strong> T² = <em>n</em>(<em>X̄</em>−<em>μ</em><sub>0</sub>)ᵀ <em>S</em>⁻¹ (<em>X̄</em>−<em>μ</em><sub>0</sub>). Under <em>H</em><sub>0</sub>, (<em>n</em>−<em>p</em>)/(<em>p</em>(<em>n</em>−1)) T² ∼ F<sub><em>p</em>, <em>n</em>−<em>p</em></sub>. For two independent samples with common Σ, the two‑sample T² replaces <em>S</em> by the pooled covariance. Simultaneous confidence intervals for linear combinations <em>a</em>ᵀ<em>μ</em> are derived from the T² distribution: <em>a</em>ᵀ<em>X̄</em> ± √(<em>p</em>(<em>n</em>−1)/(<em>n</em>−<em>p</em>) F<sub><em>p</em>, <em>n</em>−<em>p</em></sub>; 1−<em>α</em>) √(<em>a</em>ᵀ<em>S a</em>/<em>n</em>).</p>
 <p>Inference on Σ includes testing sphericity (Σ = σ²I) via the likelihood‑ratio statistic Λ = |<em>S</em>| / (tr(<em>S</em>)/<em>p</em>)<sup><em>p</em></sup>, which under normality yields −(<em>n</em>−1−(2<em>p</em>²+<em>p</em>+2)/(6<em>p</em>)) log Λ →<sub>d</sub> χ²<sub><em>p</em>(<em>p</em>+1)/2−1</sub>. Testing equality of covariance matrices across groups uses Box’s M test, sensitive to non‑normality. Principal component analysis (PCA) diagonalises <em>S</em> = <em>ΓΛΓ</em>ᵀ; the eigenvalues <em>λ</em><sub>1</sub> ≥ … ≥ <em>λ</em><sub><em>p</em></sub> explain variance proportions. Asymptotic distributions of sample eigenvalues and eigenvectors follow from perturbation theory; for distinct population eigenvalues, √<em>n</em>(<em>λ̂</em><sub>j</sub>−<em>λ</em><sub>j</sub>) →<sub>d</sub> N(0, 2<em>λ</em><sub>j</sub>²). Canonical correlation analysis finds linear combinations of two sets of variables with maximal correlation; the squared canonical correlations are eigenvalues of Σ<sub>11</sub>⁻¹ Σ<sub>12</sub> Σ<sub>22</sub>⁻¹ Σ<sub>21</sub>.</p>
 
 <h3>Linear Models: Estimation, Diagnostics, and Model Selection</h3>
+<!-- passage-cartoon:f60f162e0165 -->
+<figure class="passage-cartoon" data-cartoon="f60f162e0165">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect width="560" height="320" fill="#fbf7ec"/>
+  <!-- Central: Balance scale -->
+  <line x1="280" y1="50" x2="280" y2="120" stroke="#1f2937" stroke-width="3"/>
+  <line x1="200" y1="120" x2="360" y2="120" stroke="#1f2937" stroke-width="3"/>
+  <line x1="200" y1="120" x2="220" y2="200" stroke="#1f2937" stroke-width="3"/>
+  <line x1="360" y1="120" x2="340" y2="200" stroke="#1f2937" stroke-width="3"/>
+  <!-- Left pan: RSS -->
+  <rect x="185" y="200" width="70" height="50" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+  <text x="220" y="230" font-size="12" fill="#1f2937" text-anchor="middle" font-family="sans-serif">RSS</text>
+  <!-- Right pan: Penalty -->
+  <rect x="305" y="200" width="70" height="50" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+  <text x="340" y="230" font-size="12" fill="#1f2937" text-anchor="middle" font-family="sans-serif">Penalty</text>
+  <!-- Left support: OLS / BLUE -->
+  <circle cx="100" cy="80" r="35" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+  <text x="100" y="130" font-size="12" fill="#1f2937" text-anchor="middle" font-family="sans-serif">OLS / BLUE</text>
+  <!-- Right support: Diagnostics -->
+  <circle cx="460" cy="80" r="35" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+  <text x="460" y="130" font-size="12" fill="#1f2937" text-anchor="middle" font-family="sans-serif">Diagnostics</text>
+  <!-- Top support: Leverage / Cook's D -->
+  <rect x="240" y="14" width="80" height="30" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+  <text x="280" y="36" font-size="12" fill="#1f2937" text-anchor="middle" font-family="sans-serif">hᵢᵢ / Dᵢ</text>
+  <!-- Bottom support: VIF -->
+  <rect x="240" y="270" width="80" height="30" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+  
+  <!-- Caption strip -->
+  <rect x="14" y="292" width="532" height="24" fill="#1f2937"/>
+  <text x="280" y="285.8" font-size="13" fill="#fbf7ec" text-anchor="middle" font-family="sans-serif">Linear Models: Estimation, Diagnostics, and Model Selection</text>
+</svg></div>
+  <figcaption>Linear Models: Estimation, Diagnostics, and Model Selection</figcaption>
+</figure>
+
 <p>The <strong>general linear model</strong> <em>Y</em> = <em>Xβ</em> + <em>ε</em>, with <em>Y</em> (<em>n</em>×1), <em>X</em> (<em>n</em>×<em>p</em>) of full column rank, <em>β</em> (<em>p</em>×1), and <em>ε</em> ∼ N<sub><em>n</em></sub>(0, σ²I), is the foundation of regression and ANOVA. The ordinary least squares (OLS) estimator <em>β̂</em> = (<em>X</em>ᵀ<em>X</em>)⁻¹<em>X</em>ᵀ<em>Y</em> is BLUE (Gauss–Markov) and, under normality, the MLE. Its covariance is σ²(<em>X</em>ᵀ<em>X</em>)⁻¹, estimated by <em>s</em>²(<em>X</em>ᵀ<em>X</em>)⁻¹ where <em>s</em>² = RSS/(<em>n</em>−<em>p</em>) and RSS = <em>Y</em>ᵀ(<em>I</em>−<em>H</em>)<em>Y</em> with hat matrix <em>H</em> = <em>X</em>(<em>X</em>ᵀ<em>X</em>)⁻¹<em>X</em>ᵀ.</p>
 <p>Diagnostics assess model adequacy. <strong>Residuals</strong> <em>e</em> = (<em>I</em>−<em>H</em>)<em>Y</em> have covariance σ²(<em>I</em>−<em>H</em>); standardised residuals <em>r<sub>i</sub></em> = <em>e<sub>i</sub></em>/(<em>s</em>√(1−<em>h<sub>ii</sub></em>)) and studentised residuals <em>t<sub>i</sub></em> = <em>e<sub>i</sub></em>/(<em>s</em><sub>(−<em>i</em></sub>)√(1−<em>h<sub>ii</sub></em>)) (where <em>s</em><sub>(−<em>i</em></sub>) omits observation <em>i</em>) detect outliers. <strong>Leverage</strong> <em>h<sub>ii</sub></em> measures influence of <em>X<sub>i</sub></em> on its own fitted value; points with <em>h<sub>ii</sub></em> > 2<p>/<em>n</em> are high leverage. <strong>Cook’s distance</strong> D<sub>i</sub> = (<em>β̂</em>−<em>β̂</em><sub>(−<em>i</em></sub>))ᵀ<em>X</em>ᵀ<em>X</em>(<em>β̂</em>−<em>β̂</em><sub>(−<em>i</em></sub>))/(<em>p s</em>²) combines leverage and residual size; values > 4/<em>n</em> warrant inspection. <strong>Multicollinearity</strong> inflates variances; the variance inflation factor VIF<sub>j</sub> = 1/(1−R<sub>j</sub>²) (where R<sub>j</sub>² is from regressing <em>X<sub>j</sub></em> on other predictors) exceeding 10 signals severe collinearity.</p>
 <p>Model selection balances fit and parsimony. <strong>Mallows’ C<sub>p</sub></strong> = RSS<sub>p</sub>/<em>s</em>² − <em>n</em> + 2<p> estimates prediction error; models with C<sub>p</sub> ≈ <em>p</em> are preferred. <strong>AIC</strong> = <em>n</em> log(RSS/<em>n</em>) + 2<p> and <strong>BIC</strong> = <em>n</em> log(RSS/<em>n</em>) + <em>p</em> log <em>n</em> penalise complexity differently; BIC is consistent for true model selection, AIC is asymptotically efficient for prediction. <strong>Cross‑validation</strong> (leave‑one‑out or k‑fold) directly estimates out‑of‑sample MSE. Stepwise procedures (forward, backward, bidirectional) automate search but can overfit; modern practice favours regularisation (ridge, lasso) which shrinks coefficients and performs variable selection via the L1 penalty.</p>
@@ -780,6 +916,61 @@
 <li>Treating the percentile bootstrap interval as exact for skewed statistics; always consider BCa or studentised bootstrap intervals.</li>
 </ul></p></p></p>
 <h3>Order Statistics and Their Distributional Properties</h3>
+<!-- passage-cartoon:1e1375b97f5e -->
+<figure class="passage-cartoon" data-cartoon="1e1375b97f5e">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
+  <!-- Central: Sorted sample ladder -->
+  <g stroke="#1f2937" stroke-width="3" fill="none">
+    <!-- Ladder rails -->
+    <line x1="280" y1="40" x2="280" y2="240"/>
+    <line x1="320" y1="40" x2="320" y2="240"/>
+    <!-- Rungs = order statistics -->
+    <line x1="280" y1="220" x2="320" y2="220" stroke-width="4"/>
+    <line x1="280" y1="195" x2="320" y2="195" stroke-width="3.5"/>
+    <line x1="280" y1="170" x2="320" y2="170" stroke-width="3"/>
+    <line x1="280" y1="145" x2="320" y2="145" stroke-width="2.5"/>
+    <line x1="280" y1="120" x2="320" y2="120" stroke-width="2.5"/>
+    <line x1="280" y1="95" x2="320" y2="95" stroke-width="3"/>
+    <line x1="280" y1="70" x2="320" y2="70" stroke-width="3.5"/>
+    <line x1="280" y1="45" x2="320" y2="45" stroke-width="4"/>
+    <!-- Labels on rungs -->
+    <text x="330" y="225" font-size="13" fill="#1f2937">X(1) min</text>
+    <text x="330" y="175" font-size="13" fill="#1f2937">X(k) median</text>
+    <text x="330" y="50" font-size="13" fill="#1f2937">X(n) max</text>
+  </g>
+  <!-- Left: Beta density curve -->
+  <g stroke="#1f2937" stroke-width="2.5" fill="none">
+    <path d="M 80 200 Q 120 120 160 200"/>
+    <text x="80" y="225" font-size="13" fill="#1f2937">Beta(k, n-k+1)</text>
+  </g>
+  <!-- Right: Extreme value limit laws -->
+  <g stroke="#1f2937" stroke-width="2.5" fill="none">
+    <path d="M 400 80 Q 440 140 480 80" stroke-dasharray="4,3"/>
+    <path d="M 400 110 Q 440 170 480 110"/>
+    <path d="M 400 140 Q 440 200 480 140" stroke-dasharray="4,3"/>
+    <text x="400" y="60" font-size="12" fill="#1f2937">Gumbel Fréchet Weibull</text>
+  </g>
+  <!-- Top: Joint density formula -->
+  <g font-size="12" fill="#1f2937">
+    <text x="200" y="30" text-anchor="middle">n! ∏ f(x(i))</text>
+  </g>
+  <!-- Bottom: Exact CI for median -->
+  <g stroke="#1f2937" stroke-width="2.5" fill="none">
+    <line x1="180" y1="260" x2="380" y2="260" stroke-width="4"/>
+    <circle cx="180" cy="260" r="5" fill="#1f2937"/>
+    <circle cx="380" cy="260" r="5" fill="#1f2937"/>
+    <text x="180" y="250" text-anchor="middle" font-size="12">X(k)</text>
+    <text x="380" y="250" text-anchor="middle" font-size="12">X(n-k+1)</text>
+    
+  </g>
+  <!-- Caption strip -->
+  <rect x="14" y="300" width="532" height="16" fill="#1f2937"/>
+  <text x="280" y="294" text-anchor="middle" font-size="12" fill="#fbf7ec">Order Statistics and Their Distributional Properties</text>
+</svg></div>
+  <figcaption>Order Statistics and Their Distributional Properties</figcaption>
+</figure>
+
 <p>Order statistics arise naturally when a random sample is sorted. For a sample <em>X</em><sub>1</sub>, …, <em>X</em><sub>n</sub> drawn from a continuous distribution with cdf <em>F</em> and pdf <em>f</em>, the ordered values are denoted <em>X</em><sub>(1)</sub> ≤ <em>X</em><sub>(2)</sub> ≤ … ≤ <em>X</em><sub>(n)</sub>. The joint density of the order statistics is <em>n</em>! ∏<sub>i=1</sub><sup>n</sup> <em>f</em>(<em>x</em><sub>(i)</sub>) for <em>x</em><sub>(1)</sub> < … < <em>x</em><sub>(n)</sub>. The marginal density of the <em>k</em>‑th order statistic is</p>
 <p><em>f</em><sub>(k)</sub>(<em>x</em>) = <em>n</em>! / [(<em>k</em>−1)! (<em>n</em>−<em>k</em>)!] <em>F</em>(<em>x</em>)<sup><em>k</em>−1</sup> [1−<em>F</em>(<em>x</em>)]<sup><em>n</em>−<em>k</em></sup> <em>f</em>(<em>x</em>).</p>
 <p>This beta‑binomial form shows that <em>F</em>(<em>X</em><sub>(k)</sub>) follows a Beta(<em>k</em>, <em>n</em>−<em>k</em>+1) distribution. Consequently, moments of order statistics can be expressed in terms of beta functions. For the uniform(0,1) case, <em>X</em><sub>(k)</sub> ~ Beta(<em>k</em>, <em>n</em>−<em>k</em>+1) with mean <em>k</em>/(<em>n</em>+1) and variance <em>k</em>(<em>n</em>−<em>k</em>+1)/[(<em>n</em>+1)<sup>2</sup>(<em>n</em>+2)].</p>
@@ -843,6 +1034,58 @@
 </div>
 
 <h3>Decision Theory: Risk, Admissibility, and Minimax Rules</h3>
+<!-- passage-cartoon:7d0fc81aad8f -->
+<figure class="passage-cartoon" data-cartoon="7d0fc81aad8f">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
+  <!-- Central: Statistician vs Nature game board -->
+  <rect x="180" y="60" width="200" height="120" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <text x="280" y="50" text-anchor="middle" font-size="14" font-family="Georgia, serif" fill="#1f2937">Decision Game</text>
+  <!-- Statistician left -->
+  <circle cx="220" cy="130" r="20" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <line x1="220" y1="150" x2="220" y2="190" stroke="#1f2937" stroke-width="3"/>
+  <line x1="190" y1="170" x2="250" y2="170" stroke="#1f2937" stroke-width="3"/>
+  <line x1="220" y1="190" x2="190" y2="220" stroke="#1f2937" stroke-width="3"/>
+  <line x1="220" y1="190" x2="250" y2="220" stroke="#1f2937" stroke-width="3"/>
+  <text x="220" y="235" text-anchor="middle" font-size="12" font-family="Georgia, serif" fill="#1f2937">Statistician</text>
+  <!-- Nature right -->
+  <circle cx="340" cy="130" r="20" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <line x1="340" y1="150" x2="340" y2="190" stroke="#1f2937" stroke-width="3"/>
+  <line x1="310" y1="170" x2="370" y2="170" stroke="#1f2937" stroke-width="3"/>
+  <line x1="340" y1="190" x2="310" y2="220" stroke="#1f2937" stroke-width="3"/>
+  <line x1="340" y1="190" x2="370" y2="220" stroke="#1f2937" stroke-width="3"/>
+  <text x="340" y="235" text-anchor="middle" font-size="12" font-family="Georgia, serif" fill="#1f2937">Nature</text>
+  <!-- Arrow between -->
+  <line x1="240" y1="130" x2="320" y2="130" stroke="#1f2937" stroke-width="3" marker-end="url(#arrow)"/>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#1f2937"/>
+    </marker>
+  </defs>
+  <!-- Top-left: Risk function curve -->
+  <polyline points="40,40 80,80 120,50 160,90 200,60" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+  <text x="120" y="30" text-anchor="middle" font-size="12" font-family="Georgia, serif" fill="#1f2937">Risk R(θ,δ)</text>
+  <!-- Top-right: Admissibility shield -->
+  <path d="M420,40 L460,40 L470,60 L440,90 L410,60 Z" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <text x="440" y="30" text-anchor="middle" font-size="12" font-family="Georgia, serif" fill="#1f2937">Admissible</text>
+  <!-- Bottom-left: Minimax scale -->
+  <line x1="60" y1="250" x2="180" y2="250" stroke="#1f2937" stroke-width="3"/>
+  <line x1="120" y1="240" x2="120" y2="260" stroke="#1f2937" stroke-width="3"/>
+  <circle cx="120" cy="250" r="15" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+  
+  <!-- Bottom-right: Bayes prior -->
+  <ellipse cx="480" cy="260" rx="40" ry="20" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+  <ellipse cx="480" cy="260" rx="30" ry="15" fill="none" stroke="#1f2937" stroke-width="2" stroke-dasharray="4,2"/>
+  
+  <!-- Center-bottom: James-Stein paradox -->
+  <text x="280" y="200" text-anchor="middle" font-size="13" font-family="Georgia, serif" fill="#1f2937">X̄ dominated in p≥3</text>
+  <!-- Bottom caption strip -->
+  <rect x="14" y="290" width="532" height="26" fill="#1f2937"/>
+  <text x="280" y="283.5" text-anchor="middle" font-size="14" font-family="Georgia, serif" fill="#fbf7ec">Decision Theory: Risk, Admissibility, and Minimax Rules</text>
+</svg></div>
+  <figcaption>Decision Theory: Risk, Admissibility, and Minimax Rules</figcaption>
+</figure>
+
 <p>Statistical decision theory formalizes inference as a game between the statistician and nature. A decision problem is specified by a parameter space Θ, an action space 𝒜, a loss function L(θ, a) ≥ 0, and a class of decision rules δ: 𝒳 → 𝒜. The risk function of a rule δ is R(θ, δ) = E<sub>θ</sub>[L(θ, δ(X))]. A rule δ₁ dominates δ₂ if R(θ, δ₁) ≤ R(θ, δ₂) for all θ with strict inequality for some θ. A rule is admissible if no other rule dominates it.</p>
 <p>Under squared‑error loss L(θ, a) = (θ − a)², the risk is the mean squared error. For estimating a normal mean with known variance, the sample mean X̄ is admissible and minimax; its constant risk equals the variance σ²/n. The James–Stein estimator dominates X̄ in dimensions p ≥ 3, showing that X̄ is inadmissible in higher dimensions. This paradox highlights that admissibility depends on the dimension of the parameter space.</p>
 <p>A minimax rule minimizes the maximum risk: δ* = argmin<sub>δ</sub> sup<sub>θ</sub> R(θ, δ). If a rule has constant risk and is Bayes with respect to a prior that puts mass on the least favorable distribution, it is minimax. For example, in the binomial model with squared‑error loss, the Bayes estimator under the Beta(√n/2, √n/2) prior has constant risk and is minimax.</p>
@@ -851,6 +1094,55 @@
 <p>In hypothesis testing, the loss function is typically 0‑1: L(θ, a) = 0 if the decision matches the true hypothesis, 1 otherwise. The risk becomes the probability of error. The Neyman–Pearson lemma identifies the most powerful test for simple vs. simple hypotheses, which is a Bayes rule with 0‑1 loss and equal prior odds. For composite hypotheses, the concept of uniformly most powerful (UMP) tests parallels admissibility; the Karlin–Rubin theorem gives UMP tests for one‑sided alternatives in exponential families with monotone likelihood ratio.</p>
 
 <h3>Sequential Analysis: Wald's SPRT and Optimal Stopping</h3>
+<!-- passage-cartoon:2a8588228fbd -->
+<figure class="passage-cartoon" data-cartoon="2a8588228fbd">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect width="560" height="320" fill="#fbf7ec"/>
+  <!-- Central: Wald's SPRT Chart -->
+  <path d="M140 100 L420 100" stroke="#1f2937" stroke-width="3"/>
+  <path d="M140 220 L420 220" stroke="#1f2937" stroke-width="3" stroke-dasharray="8,4"/>
+  <path d="M140 160 L420 160" stroke="#1f2937" stroke-width="2" stroke-dasharray="4,4"/>
+  <polyline points="140,160 180,155 220,165 260,150 300,170 340,145 380,180 420,140" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <circle cx="420" cy="140" r="8" fill="#1f2937"/>
+  <text x="280" y="80" text-anchor="middle" font-size="14" font-family="Georgia, serif" fill="#1f2937">Wald SPRT Chart</text>
+  <text x="435" y="105" font-size="12" font-family="Georgia, serif" fill="#1f2937">Accept H₁</text>
+  <text x="435" y="225" font-size="12" font-family="Georgia, serif" fill="#1f2937">Accept H₀</text>
+
+  <!-- Left: Likelihood Ratio -->
+  <path d="M50 60 L110 60" stroke="#1f2937" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <path d="M50 100 L110 100" stroke="#1f2937" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="85.2" y="50" text-anchor="end" font-size="12" font-family="Georgia, serif" fill="#1f2937">Λₙ = ∏ f₁/f₀</text>
+
+  <!-- Right: Optimality Theorem -->
+  <path d="M450 60 L510 60" stroke="#1f2937" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <path d="M450 100 L510 100" stroke="#1f2937" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="501.2" y="50" font-size="12" font-family="Georgia, serif" fill="#1f2937">Min E[N]</text>
+  <text x="461.6" y="85" font-size="12" font-family="Georgia, serif" fill="#1f2937">Wald-Wolfowitz</text>
+
+  <!-- Top: Error Spending -->
+  <rect x="240" y="20" width="80" height="30" stroke="#1f2937" stroke-width="2" fill="none"/>
+  <line x1="240" y1="35" x2="320" y2="35" stroke="#1f2937" stroke-width="2"/>
+  <text x="280" y="21.6" text-anchor="middle" font-size="12" font-family="Georgia, serif" fill="#1f2937">α-Spending</text>
+
+  <!-- Bottom: Optimal Stopping / Snell Envelope -->
+  <path d="M140 260 Q280 240 420 260" stroke="#1f2937" stroke-width="2.5" fill="none"/>
+  <path d="M140 260 Q280 280 420 260" stroke="#1f2937" stroke-width="2.5" stroke-dasharray="6,3" fill="none"/>
+  <circle cx="280" cy="260" r="6" fill="#1f2937"/>
+  <text x="280" y="295" text-anchor="middle" font-size="13" font-family="Georgia, serif" fill="#1f2937">Snell Envelope τ*</text>
+
+  <!-- Section Title Strip -->
+  
+  
+
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3.5" orient="auto">
+      <path d="M0 0 L7 3.5 L0 7 Z" fill="#1f2937"/>
+    </marker>
+  </defs>
+</svg></div>
+  <figcaption>Sequential Analysis: Wald's SPRT and Optimal Stopping</figcaption>
+</figure>
+
 <p>Sequential analysis allows the sample size to be a random variable determined by a stopping rule. The sequential probability ratio test (SPRT) for testing H₀: θ = θ₀ vs. H₁: θ = θ₁ observes X₁, X₂, … sequentially and stops at the first time N when the likelihood ratio Λ<sub>N</sub> = ∏<sub>i=1</sub><sup>N</sup> f(X<sub>i</sub>; θ₁)/f(X<sub>i</sub>; θ₀) exits the interval (A, B), where 0 < A < 1 < B. The test accepts H₀ if Λ<sub>N</sub> ≤ A and accepts H₁ if Λ<sub>N</sub> ≥ B.</p>
 <p>Wald's approximations for the error probabilities are <span class="model-fix" style="color:#34d399;border-bottom:1px dotted #34d399" title="Wald's approximations are α ≈ 1/B and β ≈ A (or α ≈ (1-β)/B and β ≈ (1-α)A); the given formulas are incorrect.">α ≈ 1/B and β ≈ A</span>, where α = P<sub>θ₀</sub>(accept H₁) and β = P<sub>θ₁</sub>(accept H₀). The expected sample size under θ is approximately E<sub>θ</sub>[N] ≈ [α log((1−β)/α) + (1−α) log(β/(1−α))] / K(θ), where K(θ) is the Kullback–Leibler divergence between the two hypotheses. The SPRT minimizes the expected sample size among all tests with the same error probabilities, a result known as Wald and Wolfowitz's optimality theorem.</p>
 <p>The SPRT can be extended to composite hypotheses via the generalized likelihood ratio or by using a mixture prior over the alternative. The sequential probability ratio test for a one‑parameter exponential family reduces to monitoring the cumulative sum of the sufficient statistic. For normal observations with known variance, the SPRT boundaries are linear in the cumulative sum, leading to the classic Wald's sequential test chart.</p>
@@ -859,6 +1151,48 @@
 <p>Martingale theory underpins many sequential results. The likelihood ratio process is a martingale under the null hypothesis, and Doob's optional stopping theorem justifies the error probability bounds for the SPRT. The maximal inequality for martingales yields confidence sequences that are valid at all stopping times simultaneously, a property exploited in anytime‑valid inference.</p>
 
 <h3>Robust Estimation: Influence Functions and Breakdown Point</h3>
+<!-- passage-cartoon:21b1472851c6 -->
+<figure class="passage-cartoon" data-cartoon="21b1472851c6">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
+  <!-- Central: Balance scale -->
+  <line x1="280" y1="60" x2="280" y2="180" stroke="#1f2937" stroke-width="3"/>
+  <polygon points="280,60 260,80 300,80" fill="#1f2937"/>
+  <line x1="180" y1="180" x2="380" y2="180" stroke="#1f2937" stroke-width="3"/>
+  <line x1="180" y1="180" x2="180" y2="240" stroke="#1f2937" stroke-width="3"/>
+  <line x1="380" y1="180" x2="380" y2="240" stroke="#1f2937" stroke-width="3"/>
+  <rect x="160" y="240" width="40" height="50" stroke="#1f2937" stroke-width="3" fill="none"/>
+  <rect x="360" y="240" width="40" height="50" stroke="#1f2937" stroke-width="3" fill="none"/>
+  <!-- Left pan: Mean (unbounded IF) -->
+  <circle cx="180" cy="265" r="18" fill="#1f2937"/>
+  <line x1="170" y1="255" x2="190" y2="275" stroke="#fbf7ec" stroke-width="3"/>
+  <line x1="190" y1="255" x2="170" y2="275" stroke="#fbf7ec" stroke-width="3"/>
+  <!-- Right pan: Median (bounded IF) -->
+  <rect x="365" y="250" width="30" height="30" fill="#1f2937"/>
+  <line x1="365" y1="265" x2="395" y2="265" stroke="#fbf7ec" stroke-width="3"/>
+  <!-- Top-left: Outlier arrow -->
+  <line x1="100" y1="80" x2="160" y2="180" stroke="#1f2937" stroke-width="3" marker-end="url(#arrow)"/>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#1f2937"/></marker></defs>
+  <!-- Top-right: Bounded IF shield -->
+  <path d="M420,80 L460,100 L460,140 L420,160 L380,140 L380,100 Z" stroke="#1f2937" stroke-width="3" fill="none"/>
+  <line x1="420" y1="100" x2="420" y2="140" stroke="#1f2937" stroke-width="2" stroke-dasharray="4,4"/>
+  <!-- Bottom-left: Breakdown point 0% -->
+  <text x="140" y="305" font-family="Georgia,serif" font-size="13" fill="#1f2937" text-anchor="middle">Breakdown 0%</text>
+  <!-- Bottom-right: Breakdown 50% -->
+  <text x="420" y="305" font-family="Georgia,serif" font-size="13" fill="#1f2937" text-anchor="middle">Breakdown 50%</text>
+  <!-- Central label: Influence Function -->
+  <text x="280" y="45" font-family="Georgia,serif" font-size="15" fill="#1f2937" text-anchor="middle">Influence Function</text>
+  <!-- Left label: Mean (unbounded) -->
+  <text x="180" y="160" font-family="Georgia,serif" font-size="12" fill="#1f2937" text-anchor="middle">Mean: Unbounded IF</text>
+  <!-- Right label: Median (bounded) -->
+  <text x="380" y="160" font-family="Georgia,serif" font-size="12" fill="#1f2937" text-anchor="middle">Median: Bounded IF</text>
+  <!-- Caption strip -->
+  
+  
+</svg></div>
+  <figcaption>Robust Estimation: Influence Functions and Breakdown Point</figcaption>
+</figure>
+
 <p>Robust statistics quantifies the sensitivity of an estimator to small deviations from the assumed model. The influence function (IF) of an estimator T at a distribution F is defined as IF(x; T, F) = lim<sub>ε→0</sub> [T((1−ε)F + εΔ<sub>x</sub>) − T(F)] / ε, where Δ<sub>x</sub> is a point mass at x. It measures the asymptotic effect of an infinitesimal contamination at x. For the sample mean, IF(x) = x − μ, which is unbounded, explaining its non‑robustness. The sample median has <span class="model-fix" style="color:#34d399;border-bottom:1px dotted #34d399" title="The indicator condition uses 0.5 instead of the median; it should be 1{F(x) ≤ median}.">IF(x) = (1/2 − 1{F(x) ≤ median}) / f(median)</span>, which is bounded for densities positive at the median.</p>
 <p>The gross‑error sensitivity γ* = sup<sub>x</sub> |IF(x)| is the maximum asymptotic bias caused by a single outlier. The local‑shift sensitivity λ* = sup<sub>x≠y</sub> |IF(x) − IF(y)| / |x − y| measures the effect of rounding or grouping. An estimator with bounded IF is called B‑robust. M‑estimators defined by minimizing Σ ρ(X<sub>i</sub> − θ) have IF proportional to ψ(x − θ) / E[ψ'(X − θ)], where ψ = ρ'. Choosing a bounded ψ (e.g., Huber's ψ) yields a bounded IF.</p>
 <p>The breakdown point is the smallest fraction of contamination that can drive the estimator arbitrarily far. For the sample mean, the breakdown point is 0 (a single outlier can break it). The sample median has a breakdown point of 0.5, the highest possible for a translation‑equivariant location estimator. The trimmed mean with trimming proportion α has breakdown point α. High‑breakdown estimators like the least median of squares (LMS) or the minimum covariance determinant (MCD) achieve breakdown points near 0.5 in regression and multivariate location‑scatter estimation.</p>
