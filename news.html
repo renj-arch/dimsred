@@ -851,15 +851,28 @@ footer a:hover{color:var(--amber)}
   function appendMonthGroups(feed, rows) {
     var visible = state.visible || 18;
     var slice = rows.slice(0, visible);
+    // Rows reach this function in two shapes: {item, section} from the section
+    // lists and a bare item from the flat lists. Reading row.item on a bare item
+    // threw inside storyCard, which is why a section header could render with
+    // nothing under it. Normalise both shapes here.
+    var normalise = function (row) {
+      if (row && row.item) return row;
+      var sec = (state.view === 'section' || state.view === 'state') ? sectionById(state.id) : null;
+      return { item: row, section: sec };
+    };
+    slice = slice.map(normalise);
     var counts = {};
-    rows.forEach(function (row) {
-      var key = monthKey(row.item.publishedAt) || 'undated';
+    rows.map(normalise).forEach(function (row) {
+      var key = monthKey(row.item && row.item.publishedAt) || 'undated';
       counts[key] = (counts[key] || 0) + 1;
     });
     groupByMonth(slice).forEach(function (group) {
       feed.appendChild(monthHead(group.key, counts[group.key] || group.rows.length));
       var grid = el('div', 'grid two');
-      group.rows.forEach(function (row) { grid.appendChild(storyCard(row.item, row.section)); });
+      group.rows.forEach(function (row) {
+        var n = normalise(row);
+        if (n.item) grid.appendChild(storyCard(n.item, n.section));
+      });
       feed.appendChild(grid);
     });
   }
