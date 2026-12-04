@@ -1,48 +1,6 @@
 {
  "runs": [
   {
-   "at": "2026-12-04T02:33:19.378Z",
-   "model": "qwen3.5:9b",
-   "totalFixes": 4,
-   "byAgent": [
-    {
-     "agent": "proposals",
-     "count": 4
-    }
-   ],
-   "details": [
-    {
-     "agent": "proposals",
-     "fixes": [
-      {
-       "kind": "proposal",
-       "fix": "Fix lyrics lane JSON parsing failures",
-       "detail": "Two recent lyrics lane failures (2026-11-18, 2026-11-17) show 'payload is not JSON' errors with unterminated strings and malformed JSON, indicating the Ollama model outputs invalid JSON that breaks the parser.",
-       "text": "Add a JSON repair step in the lyrics lane workflow: use a lightweight Node script with jsonrepair or similar to fix common issues (trailing commas, unescaped quotes, truncated strings) before parsing. Log both raw and repaired output for debugging."
-      },
-      {
-       "kind": "proposal",
-       "fix": "Fix TTS lane edge-tts 403 errors",
-       "detail": "Two TTS lane failures (2026-11-17) show edge-tts failing with 'WSServerHandshakeError: 403, message=Invalid response', suggesting Microsoft's TTS service is blocking the runner's IP or requires updated headers.",
-       "text": "Add retry logic with exponential backoff (3 attempts) and rotate user-agent strings in the TTS workflow. If all retries fail, mark the request as failed gracefully and log the error without crashing the workflow. Test with a manual workflow dispatch."
-      },
-      {
-       "kind": "proposal",
-       "fix": "Expand single-click practice sets beyond 2 exams",
-       "detail": "Only 2 practice sets exist (ssc-je, ssc-je-production, last updated 2026-10-18), while the invented pool has 759 questions and corpus has 16M+ questions across 1245 subjects — vast untapped potential for new exam sets.",
-       "text": "Create 3 new practice sets (e.g., banking, railways, state PSC) by writing a Node script that pulls 50-100 questions per set from high-coverage corpus categories, formats them as static HTML/JS pages, and adds them to the single-click index. Run as a one-off Action."
-      },
-      {
-       "kind": "proposal",
-       "fix": "Add Next button to homepage and Ask Engine for quiz flow",
-       "detail": "Browser tests show 'flow-skipped on Homepage — no visible Next button' and 'flow-skipped on Ask Engine — no visible Next button', meaning the core quiz interaction is untested and likely broken for users.",
-       "text": "Add a visible 'Next' button to both pages' quiz containers with proper aria-labels and click handlers that advance the question index. Ensure the button appears only when a question is loaded. Verify with a local browser test run before committing."
-      }
-     ]
-    }
-   ]
-  },
-  {
    "at": "2026-12-04T07:53:29.754Z",
    "model": "rule-based (no LLM)",
    "totalFixes": 246,
@@ -358,8 +316,20 @@
      ]
     }
    ]
+  },
+  {
+   "at": "2026-12-04T13:42:31.256Z",
+   "model": "qwen3.5:9b",
+   "totalFixes": 0,
+   "byAgent": [
+    {
+     "agent": "mainsfresh",
+     "count": 0
+    }
+   ],
+   "details": []
   }
  ],
- "lastRun": "2026-12-04T13:35:54.697Z",
+ "lastRun": "2026-12-04T13:42:31.256Z",
  "model": "qwen3.5:9b"
 }
