@@ -135,8 +135,9 @@ const html = '<!doctype html><html lang="en"><head><meta charset="utf-8">' +
   '<main style="max-width:1000px;margin:0 auto;padding:40px 20px 80px">' +
   '<div style="font-size:.78em;letter-spacing:.14em;color:#9ca3af;text-transform:uppercase">vlymbooq</div>' +
   '<h1 style="font-size:1.9em;margin:6px 0 3px">Syllabus coverage</h1>' +
-  '<p style="color:#9ca3af;margin:0 0 18px">Generated ' + esc(prettyDate(new Date().toISOString().slice(0, 10))) +
+  '<p style="color:#9ca3af;margin:0 0 8px">Generated ' + esc(prettyDate(new Date().toISOString().slice(0, 10))) +
   ' from the audit. A clause counts as covered only when its keywords appear in the deployed text (page plus injected sections) and a carrying page is long enough to teach it.</p>' +
+  '<p style="margin:0 0 18px"><a href="audit-status.html" style="color:#93c5fd">Which lessons have been fact-audited, and which still carry open flags &rarr;</a></p>' +
   '<div style="display:flex;gap:10px;flex-wrap:wrap;margin:0 0 22px">' +
   ['covered', 'shallow', 'thin', 'missing'].map((k) =>
     '<div style="background:#111827;border:1px solid #1f2937;border-radius:12px;padding:10px 16px;min-width:110px">' +
