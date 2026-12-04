@@ -1,16 +1,57 @@
 {
  "meta": {
-  "generatedAt": "2026-11-21T08:46:33.508Z",
+  "generatedAt": "2026-12-04T02:33:19.378Z",
   "model": "qwen3.5:9b",
   "note": "Unreviewed improvement suggestions written by the site's own runner model. The owner approves by filing one as a GitHub issue — nothing is implemented automatically.",
   "count": 60,
   "lastAttempt": {
-   "at": "2026-12-02T23:23:19.648Z",
-   "ok": false,
-   "error": "local Ollama is not reachable at 127.0.0.1:11434 (this runner has no local model installed)"
+   "at": "2026-12-04T02:33:19.378Z",
+   "ok": true,
+   "count": 4,
+   "dropped": 1
   }
  },
  "proposals": [
+  {
+   "id": "prp-mx8dd0ya-1",
+   "at": "2026-12-04T02:33:19.378Z",
+   "title": "Fix lyrics lane JSON parsing failures",
+   "why": "Two recent lyrics lane failures (2026-11-18, 2026-11-17) show 'payload is not JSON' errors with unterminated strings and malformed JSON, indicating the Ollama model outputs invalid JSON that breaks the parser.",
+   "idea": "Add a JSON repair step in the lyrics lane workflow: use a lightweight Node script with jsonrepair or similar to fix common issues (trailing commas, unescaped quotes, truncated strings) before parsing. Log both raw and repaired output for debugging.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mx8dd0ya-2",
+   "at": "2026-12-04T02:33:19.378Z",
+   "title": "Fix TTS lane edge-tts 403 errors",
+   "why": "Two TTS lane failures (2026-11-17) show edge-tts failing with 'WSServerHandshakeError: 403, message=Invalid response', suggesting Microsoft's TTS service is blocking the runner's IP or requires updated headers.",
+   "idea": "Add retry logic with exponential backoff (3 attempts) and rotate user-agent strings in the TTS workflow. If all retries fail, mark the request as failed gracefully and log the error without crashing the workflow. Test with a manual workflow dispatch.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mx8dd0ya-3",
+   "at": "2026-12-04T02:33:19.378Z",
+   "title": "Expand single-click practice sets beyond 2 exams",
+   "why": "Only 2 practice sets exist (ssc-je, ssc-je-production, last updated 2026-10-18), while the invented pool has 759 questions and corpus has 16M+ questions across 1245 subjects — vast untapped potential for new exam sets.",
+   "idea": "Create 3 new practice sets (e.g., banking, railways, state PSC) by writing a Node script that pulls 50-100 questions per set from high-coverage corpus categories, formats them as static HTML/JS pages, and adds them to the single-click index. Run as a one-off Action.",
+   "effort": "medium",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mx8dd0ya-4",
+   "at": "2026-12-04T02:33:19.378Z",
+   "title": "Add Next button to homepage and Ask Engine for quiz flow",
+   "why": "Browser tests show 'flow-skipped on Homepage — no visible Next button' and 'flow-skipped on Ask Engine — no visible Next button', meaning the core quiz interaction is untested and likely broken for users.",
+   "idea": "Add a visible 'Next' button to both pages' quiz containers with proper aria-labels and click handlers that advance the question index. Ensure the button appears only when a question is loaded. Verify with a local browser test run before committing.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
   {
    "id": "prp-mwq5yxpg-1",
    "at": "2026-11-21T08:46:33.508Z",
@@ -569,46 +610,6 @@
    "idea": "Implement a lightweight watcher script that checks the status of the 'daily-feed-fill' process defined in the GitHub Actions workflow; if it runs longer than a set timeout without updating the corpus count, trigger a restart of the specific step to prevent silent hangs.",
    "effort": "small",
    "risk": "medium",
-   "status": "new"
-  },
-  {
-   "id": "prp-mvj6bv6a-4",
-   "at": "2026-10-22T06:42:31.186Z",
-   "title": "Visualize fault board trends",
-   "why": "The fault board lists 11 critical and 45 warn items, but the current state only shows raw counts without context on which specific files or types are causing issues.",
-   "idea": "Add a simple HTML/JS dashboard on the main page that aggregates data from the fault board JSON to show a pie chart of fault types (critical/warn/info) and a list of the top 5 most frequent fault categories, helping owners prioritize fixes.",
-   "effort": "small",
-   "risk": "low",
-   "status": "new"
-  },
-  {
-   "id": "prp-mvhw2wnz-1",
-   "at": "2026-10-21T09:07:50.879Z",
-   "title": "Fix 'flow-skipped' on Homepage and Ask Engine",
-   "why": "Browser tests show flow is skipped on both pages due to missing visible Next buttons, preventing quiz flow exercise.",
-   "idea": "Update the static HTML templates for the homepage and ask-engine page to include an explicit 'Next Question' button that triggers the practice set logic. This ensures users can progress through questions without relying on accidental clicks or hidden interactions.",
-   "effort": "small",
-   "risk": "low",
-   "status": "new"
-  },
-  {
-   "id": "prp-mvhw2wnz-2",
-   "at": "2026-10-21T09:07:50.879Z",
-   "title": "Improve Tutor-Questions Lane Reliability",
-   "why": "Recent logs show failures in this lane: one returned no JSON array, another only generated 2 of 5 required questions. The model (qwen3:4b) is sensitive to output formatting or count constraints.",
-   "idea": "Refine the prompt sent to the local Ollama model for the 'tutor-questions' lane to strictly enforce a JSON array format and request a specific minimum count (e.g., 'generate exactly 5 questions'). Add a post-processing step in the Node script to parse the raw text, extract valid JSON if wrapped in markdown, and retry or fallback if the count is insufficient.",
-   "effort": "medium",
-   "risk": "low",
-   "status": "new"
-  },
-  {
-   "id": "prp-mvhw2wnz-3",
-   "at": "2026-10-21T09:07:50.879Z",
-   "title": "Utilize Auto-Fix Mechanism for Fault Board Items",
-   "why": "The fault board lists 11 critical faults and mentions successful auto-fixes (e.g., creating figure pages); currently, these seem manual or sporadic rather than systematic.",
-   "idea": "Create a scheduled GitHub Action that scans the 'fault board' JSON data for items tagged as 'autofixable' (like missing figures) and automatically triggers the local AI model to generate the missing content, then updates the relevant HTML files without human intervention.",
-   "effort": "medium",
-   "risk": "low",
    "status": "new"
   }
  ]

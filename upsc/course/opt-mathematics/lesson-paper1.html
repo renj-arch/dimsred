@@ -2614,6 +2614,46 @@
 <p>An integral equation seeks an unknown function <strong>φ(x)</strong> appearing under an integral sign. The linear Fredholm equation of the second kind is <strong>φ(x) = f(x) + λ ∫ₐᵇ K(x,t) φ(t) dt</strong>; the first kind is <strong>f(x) = λ ∫ₐᵇ K(x,t) φ(t) dt</strong>. Volterra equations have variable upper limit: <strong>φ(x) = f(x) + λ ∫ₐˣ K(x,t) φ(t) dt</strong>. The kernel <strong>K(x,t)</strong> is degenerate (separable) if <strong>K(x,t) = Σ<sub>i=1</sub>^n u_i(x) v_i(t)</strong>; then the Fredholm equation reduces to a linear algebraic system for the moments <strong>c_i = ∫ v_i(t) φ(t) dt</strong>. For a general kernel, the Neumann series <strong>φ = f + λ Kf + λ² K²f + …</strong> converges for <strong>|λ| < 1/‖K‖</strong> where <strong>‖K‖</strong> is the operator norm on <strong>L²</strong> or <strong>C[a,b]</strong>. The resolvent kernel <strong>R(x,t;λ)</strong> satisfies <strong>φ(x) = f(x) + λ ∫ R(x,t;λ) f(t) dt</strong> and is given by the Fredholm determinants <strong>R = D(x,t;λ)/D(λ)</strong> where <strong>D(λ) = 1 – λ ∫ K(t,t) dt + …</strong>. The Fredholm alternative: for a compact operator <strong>K</strong> on a Banach space, either <strong>(I – λK)φ = f</strong> has a unique solution for every <strong>f</strong>, or the homogeneous equation <strong>(I – λK)φ = 0</strong> has non‑trivial solutions; in the latter case the inhomogeneous equation is solvable iff <strong>f</strong> is orthogonal to all solutions of the adjoint homogeneous equation <strong>ψ = λ K*ψ</strong>. For symmetric kernels <strong>K(x,t) = K(t,x)</strong>, the Hilbert–Schmidt theorem guarantees a complete orthonormal set of eigenfunctions <strong>{φₙ}</strong> with real eigenvalues <strong>λₙ → 0</strong>; the solution expands as <strong>φ = Σ (⟨f,φₙ⟩/(1 – λλₙ)) φₙ</strong>. Volterra equations of convolution type <strong>φ(x) = f(x) + λ ∫₀ˣ k(x–t) φ(t) dt</strong> are solved by Laplace transform: <strong>Φ(s) = F(s) + λ K(s) Φ(s) ⇒ Φ(s) = F(s)/(1 – λK(s))</strong>. The connection to ODEs: the initial value problem <strong>y'' + p(x)y' + q(x)y = 0, y(0)=y₀, y'(0)=y₁</strong> converts to a Volterra equation via Green's function. The method of successive approximations (Picard iteration) for <strong>φ = f + λ Kφ</strong> converges for all <strong>λ</strong> when <strong>K</strong> is a Volterra operator because <strong>‖Kⁿ‖ ≤ Mⁿ (x–a)ⁿ/n!</strong>.</p>
 
 <h3>Computer Programming for Numerical Methods: Algorithms, Flowcharts, and Error Control</h3>
+<!-- passage-cartoon:cc981b8908bb -->
+<figure class="passage-cartoon" data-cartoon="cc981b8908bb">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
+  <!-- Central flowchart metaphor -->
+  <ellipse cx="280" cy="60" rx="50" ry="20" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <text x="280" y="65" text-anchor="middle" font-size="13" fill="#1f2937">Start</text>
+  <path d="M280 80 L280 130" stroke="#1f2937" stroke-width="3" marker-end="url(#arrow)"/>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 Z" fill="#1f2937"/></marker></defs>
+  <rect x="180" y="130" width="200" height="40" fill="none" stroke="#1f2937" stroke-width="3" rx="5"/>
+  <text x="280" y="155" text-anchor="middle" font-size="12" fill="#1f2937">Input x0, eps, N</text>
+  <path d="M280 170 L280 210" stroke="#1f2937" stroke-width="3" marker-end="url(#arrow)"/>
+  <polygon points="280,210 230,250 280,290 330,250" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <text x="280" y="255" text-anchor="middle" font-size="11" fill="#1f2937">|f'| small?</text>
+  <path d="M230 250 L130 250" stroke="#1f2937" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="100" y="255" text-anchor="end" font-size="12" fill="#1f2937">Stop</text>
+  <path d="M330 250 L430 250" stroke="#1f2937" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="430" y="230" width="100" height="40" fill="none" stroke="#1f2937" stroke-width="3" rx="5"/>
+  <text x="480" y="255" text-anchor="middle" font-size="12" fill="#1f2937">Iterate</text>
+  <path d="M480 230 L480 130" stroke="#1f2937" stroke-width="3" stroke-dasharray="5,5"/>
+  <path d="M480 130 L280 130" stroke="#1f2937" stroke-width="3" stroke-dasharray="5,5" marker-end="url(#arrow)"/>
+  <!-- Supporting: Newton-Raphson formula -->
+  <text x="50" y="50" text-anchor="start" font-size="13" fill="#1f2937">x_{n+1}=x_n-f/f'</text>
+  <!-- Supporting: Gaussian elimination pivot -->
+  <rect x="40" y="180" width="100" height="60" fill="none" stroke="#1f2937" stroke-width="2"/>
+  <line x1="40" y1="210" x2="140" y2="210" stroke="#1f2937" stroke-width="2"/>
+  <line x1="90" y1="180" x2="90" y2="240" stroke="#1f2937" stroke-width="2"/>
+  <text x="90" y="175" text-anchor="middle" font-size="11" fill="#1f2937">Pivot</text>
+  <!-- Supporting: Condition number -->
+  <text x="40" y="290" text-anchor="start" font-size="13" fill="#1f2937">k(A)=||A|| ||A^-1||</text>
+  <!-- Supporting: Runge-Kutta steps -->
+  <path d="M450 40 Q500 60 450 80 Q400 60 450 40" fill="none" stroke="#1f2937" stroke-width="2"/>
+  <text x="450" y="35" text-anchor="middle" font-size="11" fill="#1f2937">k1,k2,k3,k4</text>
+  <!-- Bottom caption strip -->
+  
+  
+</svg></div>
+  <figcaption>Computer Programming for Numerical Methods: Algorithms, Flowcharts, and Error Control</figcaption>
+</figure>
+
 <p>The UPSC syllabus explicitly requires flowcharts and algorithms for numerical methods. A flowchart uses standard symbols: oval (start/end), parallelogram (input/output), rectangle (process), diamond (decision), and arrows (flow). For the Newton–Raphson method <strong>x<sub>n+1</sub> = x_n – f(x_n)/f'(x_n)</strong>, the algorithm is: (1) Input initial guess <strong>x₀</strong>, tolerance <strong>ε</strong>, max iterations <strong>N</strong>. (2) For <strong>i = 1 to N</strong>: compute <strong>f(x<sub>i-1</sub>)</strong> and <strong>f'(x<sub>i-1</sub>)</strong>; if <strong>|f'(x<sub>i-1</sub>)| < δ</strong> print "derivative too small" and stop; set <strong>x_i = x<sub>i-1</sub> – f(x<sub>i-1</sub>)/f'(x<sub>i-1</sub>)</strong>; if <strong>|x_i – x<sub>i-1</sub>| < ε</strong> print root <strong>x_i</strong> and stop. (3) Print "did not converge". The flowchart mirrors this with a decision diamond for the convergence test and another for the derivative check. For Gaussian elimination with partial pivoting on <strong>Ax = b</strong>: (1) Augment <strong>A</strong> with <strong>b</strong>. (2) For <strong>k = 1 to n-1</strong>: find pivot row <strong>p ≥ k</strong> with max <strong>|a<sub>pk</sub>|</strong>; swap rows <strong>k</strong> and <strong>p</strong>; for <strong>i = k+1 to n</strong>: factor <strong>m = a<sub>ik</sub>/a<sub>kk</sub></strong>; for <strong>j = k to n+1</strong>: <strong>a<sub>ij</sub> = a<sub>ij</sub> – m·a<sub>kj</sub></strong>. (3) Back substitution: <strong>x_n = a<sub>n,n+1</sub>/a<sub>nn</sub></strong>; for <strong>i = n-1 down to 1</strong>: <strong>sum = Σ<sub>j=i+1</sub>^n a<sub>ij</sub>x_j</strong>; <strong>x_i = (a<sub>i,n+1</sub> – sum)/a<sub>ii</sub></strong>. Error analysis in programming distinguishes round‑off error (finite precision) from truncation error (method approximation). The condition number <strong>κ(A) = ‖A‖‖A⁻¹‖</strong> amplifies relative errors: <strong>‖Δx‖/‖x‖ ≤ κ(A) (‖ΔA‖/‖A‖ + ‖Δb‖/‖b‖)</strong>. Stable algorithms avoid subtracting nearly equal numbers; e.g., the quadratic formula <strong>x = (–b ± √(b²–4ac))/(2a)</strong> is rewritten as <strong>q = –½(b + sign(b)√(b²–4ac))</strong>, roots are <strong>q/a</strong> and <strong>c/q</strong>. For Runge–Kutta 4th order: <strong>k₁ = h f(t_n, y_n)</strong>, <strong>k₂ = h f(t_n + h/2, y_n + k₁/2)</strong>, <strong>k₃ = h f(t_n + h/2, y_n + k₂/2)</strong>, <strong>k₄ = h f(t_n + h, y_n + k₃)</strong>, <strong>y<sub>n+1</sub> = y_n + (k₁ + 2k₂ + 2k₃ + k₄)/6</strong>. Adaptive step‑size control uses the difference between 4th and 5th order estimates (Runge–Kutta–Fehlberg) to adjust <strong>h</strong>.</p>
 
 <ul>
