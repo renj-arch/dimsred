@@ -666,6 +666,51 @@
 <p>Practical identification: for a normal sample with unknown mean μ and known variance, X̄ is complete sufficient; the sample variance S² is ancillary for μ. <span class="model-fix" style="color:#34d399;border-bottom:1px dotted #34d399" title="For Uniform(0,θ), the maximum is complete sufficient, and the range is not ancillary (its distribution depends on θ).">For a uniform distribution on (0,θ), the maximum X_(n) is complete sufficient; the range is not ancillary.</span> Recognising these structures allows rapid construction of MVUEs via Rao–Blackwellisation and Lehmann–Scheffé, and guides the choice of conditioning statistics for exact inference.</p>
 
 <h3>Bayesian Inference: Prior, Posterior, and Decision‑Theoretic Criteria</h3>
+<!-- passage-cartoon:9b8326d52874 -->
+<figure class="passage-cartoon" data-cartoon="9b8326d52874">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
+  <!-- Central: Bayesian Updating Machine -->
+  <rect x="180" y="60" width="200" height="180" fill="none" stroke="#1f2937" stroke-width="3" rx="8"/>
+  <text x="280" y="50" text-anchor="middle" font-size="14" font-family="sans-serif" fill="#1f2937">Bayesian Updating</text>
+  <!-- Prior -->
+  <circle cx="80" cy="150" r="35" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <text x="80" cy="105" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1f2937">Prior π(θ)</text>
+  <path d="M115 150 L180 150" stroke="#1f2937" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <!-- Likelihood -->
+  <circle cx="80" cy="220" r="35" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <text x="80" cy="265" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1f2937">Likelihood L(θ)</text>
+  <path d="M115 220 L180 190" stroke="#1f2937" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <!-- Posterior -->
+  <circle cx="480" cy="150" r="35" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <text x="480" cy="105" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1f2937">Posterior π(θ|x)</text>
+  <path d="M380 150 L445 150" stroke="#1f2937" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <!-- Decision Rule -->
+  <rect x="420" y="200" width="120" height="40" fill="none" stroke="#1f2937" stroke-width="3" rx="4"/>
+  <text x="480" cy="225" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1f2937">Bayes Rule δ*</text>
+  <path d="M480 185 L480 200" stroke="#1f2937" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <!-- Loss Functions -->
+  <rect x="180" y="255" width="200" height="30" fill="none" stroke="#1f2937" stroke-width="2" rx="4"/>
+  <text x="280" cy="275" text-anchor="middle" font-size="11" font-family="sans-serif" fill="#1f2937">Squared→Mean | Abs→Median | 0-1→Mode</text>
+  <!-- Credible Interval -->
+  <path d="M280 120 L280 80" stroke="#1f2937" stroke-width="2" stroke-dasharray="4,2" fill="none"/>
+  <text x="280" y="75" text-anchor="middle" font-size="11" font-family="sans-serif" fill="#1f2937">HPD Interval</text>
+  <!-- Prior Sensitivity -->
+  <circle cx="480" cy="260" r="20" fill="none" stroke="#1f2937" stroke-width="2" stroke-dasharray="3,3"/>
+  <text x="480" cy="290" text-anchor="middle" font-size="11" font-family="sans-serif" fill="#1f2937">Jeffreys Prior</text>
+  <!-- Arrow marker -->
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#1f2937"/>
+    </marker>
+  </defs>
+  <!-- Bottom caption strip -->
+  <rect x="14" y="290" width="532" height="20" fill="#1f2937"/>
+  <text x="280" y="284" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#fbf7ec">Bayesian Inference: Prior, Posterior, Decision-Theoretic Criteria</text>
+</svg></div>
+  <figcaption>Bayesian Inference: Prior, Posterior, and Decision‑Theoretic Criteria</figcaption>
+</figure>
+
 <p>Bayesian inference treats the parameter θ as a random variable with a prior distribution π(θ) reflecting pre‑sample uncertainty. After observing data x, Bayes’ theorem updates the prior to the posterior π(θ|x) ∝ L(θ)π(θ). Conjugate priors yield posteriors in the same family: Beta–Binomial, Gamma–Poisson, Normal–Normal (known variance), Inverse‑Gamma–Normal (unknown variance). The posterior mean, median, or mode serve as point estimates; the posterior mean minimises posterior expected squared error loss, the median minimises absolute error loss, and the mode (MAP) minimises 0‑1 loss.</p>
 <p>Credible intervals are direct probability statements: a 1−α credible set C satisfies ∫_C π(θ|x) dθ = 1−α. Highest posterior density (HPD) intervals have the shortest length for a given coverage. Unlike confidence intervals, credible intervals allow the interpretation “there is probability 1−α that θ lies in C”. Prior choice influences results, especially with small samples. Objective priors (Jeffreys prior π(θ) ∝ √I(θ), reference priors) aim to minimise prior information. Sensitivity analysis checks robustness to prior specification.</p>
 <p>Decision theory formalises estimation and testing as minimising expected loss. For a loss function L(θ,δ), the Bayes rule δ*(x) minimises the posterior expected loss ∫ L(θ,δ) π(θ|x) dθ. Under squared error loss, δ* is the posterior mean; under absolute error loss, the posterior median. In hypothesis testing, the Bayes factor BF₁₀ = m₁(x)/m₀(x) compares marginal likelihoods under H₁ and H₀; posterior odds = prior odds × BF₁₀. Model selection uses posterior model probabilities or information criteria such as DIC, WAIC, or LOO‑CV that approximate out‑of‑sample predictive performance.</p>
