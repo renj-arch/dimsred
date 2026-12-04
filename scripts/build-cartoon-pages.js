@@ -84,14 +84,42 @@ for (const it of items) {
   fs.writeFileSync(path.join(OUT, it.id + '.html'), page('Cartoon: ' + it.heading, body), 'utf8');
 }
 
-const cards = items.map((it) => `<a class="card" href="/cartoons/${it.id}.html">
+// The hub used to inline every cartoon SVG: 10,717 of them made a 34.9 MB
+// page, over Cloudflare's 25 MiB asset limit, so the deploy stripped it and
+// /cartoons/ 404d while every individual cartoon page still worked. Show the
+// newest 120 as cards and search the rest through a compact index (no SVG).
+const MAX_CARDS = 120;
+const recent = items.slice(-MAX_CARDS).reverse();
+const cards = recent.map((it) => `<a class="card" href="/cartoons/${it.id}.html">
   <div class="fr">${it.svg}</div>
   <div class="t">${esc(it.heading)}</div>
   <div class="l">${esc(it.lessonTitle)}</div>
 </a>`).join('\n');
+const compact = items.map((it) => ({ i: it.id, h: it.heading, l: it.lessonTitle }));
+try { fs.writeFileSync(path.join(OUT, 'index.json'), JSON.stringify(compact)); } catch (e) { /* best effort */ }
 
 const index = `<h1>Passage Cartoons</h1>
-<p class="meta">${items.length} mini editorial cartoon${items.length === 1 ? '' : 's'} — one per UPSC passage, showing the section in a nutshell. <a href="/upsc/course/">Browse the course →</a></p>
-<div class="grid">${cards || '<p class="meta">No cartoons yet.</p>'}</div>`;
+<p class="meta">${items.length} mini editorial cartoons — one per UPSC passage. <a href="/upsc/course/">Browse the course →</a></p>
+<input id="cq" placeholder="Search all ${items.length} cartoons by title or lesson…" style="width:100%;max-width:520px;padding:10px 12px;margin:0 0 14px;border-radius:8px;border:1px solid #2a2a33;background:#111114;color:#eee">
+<div id="cres" class="grid"></div>
+<h2 style="margin:26px 0 10px;font-size:1rem;color:#a1a1aa">Latest ${recent.length}</h2>
+<div class="grid">${cards || '<p class="meta">No cartoons yet.</p>'}</div>
+<script>
+(function(){
+  var all = ${JSON.stringify(compact)};
+  var input = document.getElementById('cq');
+  var res = document.getElementById('cres');
+  if (!input || !res) return;
+  input.addEventListener('input', function(){
+    var q = input.value.trim().toLowerCase();
+    if (q.length < 2) { res.innerHTML = ''; return; }
+    var hits = all.filter(function(c){ return (c.h + ' ' + c.l).toLowerCase().indexOf(q) !== -1; }).slice(0, 60);
+    res.innerHTML = hits.length
+      ? hits.map(function(c){ return '<a class="card" href="/cartoons/' + c.i + '.html"><div class="t">' + c.h.replace(/[<>&]/g,'') + '</div><div class="l">' + c.l.replace(/[<>&]/g,'') + '</div></a>'; }).join('')
+      : '<p class="meta">No cartoon matches that.</p>';
+  });
+})();
+</script>`;
+
 fs.writeFileSync(path.join(OUT, 'index.html'), page('Passage Cartoons', index), 'utf8');
 console.log('cartoon pages: ' + items.length + ' | hub: cartoons/index.html');
