@@ -85,11 +85,28 @@ function loadIndex() {
     _indexLoaded = true;
     buildSidebar();
     buildWelcomeGrid();
+    loadProperSets();
     if (_pendingSearch !== null) { var q = _pendingSearch; _pendingSearch = null; doSearch(q); }
   };
   xhr.onerror = xhr.ontimeout = showIndexError;
   xhr.open('GET', 'data/questions/archive-cat-index.json');
   xhr.send();
+}
+function loadProperSets() {
+  var x = new XMLHttpRequest();
+  x.timeout = 20000;
+  x.onload = function() {
+    if (x.status !== 200) return;
+    var d; try { d = JSON.parse(x.responseText); } catch (e) { return; }
+    if (!d || !d.entry || !d.entry.total) return;
+    for (var i = 0; i < CAT_INDEX.length; i++) { if (String(CAT_INDEX[i].name || "").indexOf("Proper MCQs") === 0) return; }
+    CAT_INDEX.unshift(d.entry);
+    buildSidebar();
+    buildWelcomeGrid();
+  };
+  x.onerror = x.ontimeout = function() {};
+  x.open("GET", "data/archive-proper-index.json");
+  x.send();
 }
 function showIndexError() {
   var root = document.getElementById('sidebar-root');
