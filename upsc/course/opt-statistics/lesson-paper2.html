@@ -691,6 +691,51 @@
 <p>Small area estimation borrows strength across areas to produce reliable estimates for domains with small sample sizes. The Fay–Herriot area‑level model specifies the direct survey estimate <em>y</em><sub>i</sub> = <em>x</em><sub>i</sub>′β + <em>v</em><sub>i</sub> + <em>e</em><sub>i</sub>, where <em>v</em><sub>i</sub> ∼ N(0, σ<sub>v</sub><sup>2</sup>) is the random area effect and <em>e</em><sub>i</sub> ∼ N(0, σ<sub>e,i</sub><sup>2</sup>) is the known sampling error variance. The empirical best linear unbiased predictor (EBLUP) of the small area mean θ<sub>i</sub> = <em>x</em><sub>i</sub>′β + <em>v</em><sub>i</sub> is θ̂<sub>i</sub> = γ̂<sub>i</sub><em>y</em><sub>i</sub> + (1−γ̂<sub>i</sub>)<em>x</em><sub>i</sub>′β̂, with shrinkage factor γ̂<sub>i</sub> = σ̂<sub>v</sub><sup>2</sup> / (σ̂<sub>v</sub><sup>2</sup> + σ<sub>e,i</sub><sup>2</sup>). Variance components σ<sub>v</sub><sup>2</sup> are estimated by restricted maximum likelihood (REML), method of moments (Prasad–Rao), or Henderson’s method III. Mean squared error (MSE) of the EBLUP is approximated by the Prasad–Rao second‑order unbiased estimator: MSE(θ̂<sub>i</sub>) ≈ g<sub>1i</sub>(σ̂<sub>v</sub>) + g<sub>2i</sub>(σ̂<sub>v</sub>) + 2g<sub>3i</sub>(σ̂<sub>v</sub>), where g<sub>1i</sub> captures sampling error, g<sub>2i</sub> estimation of β, and g<sub>3i</sub> estimation of σ<sub>v</sub><sup>2</sup>. Bootstrap MSE (parametric or wild) resamples the random effects and sampling errors to capture higher‑order terms. Extensions include spatial Fay–Herriot models with a conditional autoregressive (CAR) prior on <em>v</em><sub>i</sub>, unit‑level nested error regression models (Battese–Harter–Fuller), and benchmarking to known population totals via constrained EBLUP. In the Indian context, NSSO uses Fay–Herriot for district‑level poverty and employment estimates, with MSE reported via parametric bootstrap. Candidates must derive the EBLUP weight γ<sub>i</sub>, write the REML log‑likelihood for the area‑level model, and explain why the Prasad–Rao estimator includes a term for the variability of σ̂<sub>v</sub><sup>2</sup>.</p>
 
 <h3>Multiple Imputation and Missing Data Mechanisms in Complex Surveys</h3>
+<!-- passage-cartoon:324255e694a3 -->
+<figure class="passage-cartoon" data-cartoon="324255e694a3">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
+  <!-- Central: Survey form with holes (missing data) -->
+  <rect x="180" y="60" width="200" height="180" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <line x1="200" y1="90" x2="360" y2="90" stroke="#1f2937" stroke-width="2.5"/>
+  <circle cx="250" cy="90" r="12" fill="none" stroke="#1f2937" stroke-width="3" stroke-dasharray="6,4"/>
+  <line x1="200" y1="130" x2="360" y2="130" stroke="#1f2937" stroke-width="2.5"/>
+  <circle cx="300" cy="130" r="12" fill="none" stroke="#1f2937" stroke-width="3" stroke-dasharray="6,4"/>
+  <line x1="200" y1="170" x2="360" y2="170" stroke="#1f2937" stroke-width="2.5"/>
+  <circle cx="280" cy="170" r="12" fill="none" stroke="#1f2937" stroke-width="3" stroke-dasharray="6,4"/>
+  <text x="280" y="50" text-anchor="middle" font-size="14" fill="#1f2937">Survey Form</text>
+  <text x="280" y="250" text-anchor="middle" font-size="13" fill="#1f2937">Missing Items</text>
+
+  <!-- Left: MAR mechanism arrow -->
+  <path d="M80 130 Q130 100 170 130" fill="none" stroke="#1f2937" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="100" y="90" text-anchor="middle" font-size="13" fill="#1f2937">MAR Mechanism</text>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#1f2937"/>
+    </marker>
+  </defs>
+
+  <!-- Right: MI stack of imputed datasets -->
+  <rect x="400" y="70" width="120" height="30" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+  <rect x="400" y="110" width="120" height="30" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+  <rect x="400" y="150" width="120" height="30" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+  <rect x="400" y="190" width="120" height="30" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+  <text x="460" y="60" text-anchor="middle" font-size="13" fill="#1f2937">m Imputations</text>
+
+  <!-- Top: Rubin's Rules formula -->
+  <text x="280" y="30" text-anchor="middle" font-size="13" fill="#1f2937">θ̄ = Σθ̂/m, T = W + (1+1/m)B</text>
+
+  <!-- Bottom: Design-weighted imputation -->
+  <rect x="200" y="270" width="160" height="30" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <text x="280" y="295" text-anchor="middle" font-size="13" fill="#1f2937">Weights + Strata + Clusters</text>
+
+  <!-- Caption strip -->
+  
+  
+</svg></div>
+  <figcaption>Multiple Imputation and Missing Data Mechanisms in Complex Surveys</figcaption>
+</figure>
+
 <p>Missing data in surveys are classified as missing completely at random (MCAR), missing at random (MAR), or missing not at random (MNAR). Under MAR, the probability of missingness depends only on observed data, justifying multiple imputation (MI). Rubin’s rules combine <em>m</em> imputed datasets: the overall estimate θ̄ = (1/m) Σ θ̂<sub>(k)</sub>, total variance T = W + (1+1/m)B, where W = (1/m) Σ U<sub>(k)</sub> is the within‑imputation variance and B = (1/(m−1)) Σ (θ̂<sub>(k)</sub>−θ̄)<sup>2</sup> is the between‑imputation variance. For complex surveys, the imputation model must incorporate survey weights, stratification, and clustering. Fully conditional specification (FCS), also known as chained equations, iteratively imputes each incomplete variable conditional on all others using appropriate models (logistic for binary, predictive mean matching for continuous). Survey‑weighted imputation uses the weights as frequency weights in the imputation regressions or adopts a two‑phase approach: first impute ignoring design, then adjust via propensity score weighting. Variance estimation combines the MI variance with the design‑based variance using the bootstrap or jackknife replicate weights within each imputed dataset, then applying Rubin’s rules to the replicate estimates. Diagnostics include comparing observed and imputed distributions, checking convergence of FCS chains, and assessing the fraction of missing information (FMI = (1+1/m)B/T). When MNAR is suspected, sensitivity analysis via pattern‑mixture or selection models is required. Candidates should be able to write the FCS algorithm steps, derive the total variance formula for a scalar estimand, and explain why ignoring the survey design in imputation leads to biased variance estimates.</p>
 
 <ul>
@@ -1107,6 +1152,44 @@
 <p>Functional data analysis (FDA) treats each observation as a smooth curve or surface defined over a continuum such as time, wavelength, or spatial coordinate. The natural mathematical setting is the Hilbert space <em>L</em><sup>2</sup>(<em>T</em>) of square‑integrable functions on a compact domain <em>T</em>. A random function <em>X</em>(<em>t</em>) has mean function <em>μ</em>(<em>t</em>) = E[<em>X</em>(<em>t</em>)] and covariance operator <em>C</em>(<em>s</em>,<em>t</em>) = Cov(<em>X</em>(<em>s</em>), <em>X</em>(<em>t</em>)). The Karhunen–Loève expansion represents <em>X</em>(<em>t</em>) = <em>μ</em>(<em>t</em>) + Σ<sub>k=1</sub><sup>∞</sup> <em>ξ</em><sub>k</sub> <em>φ</em><sub>k</sub>(<em>t</em>) where <em>φ</em><sub>k</sub> are eigenfunctions of <em>C</em> satisfying ∫<em>C</em>(<em>s</em>,<em>t</em>)<em>φ</em><sub>k</sub>(<em>s</em>)d<em>s</em> = <em>λ</em><sub>k</sub><em>φ</em><sub>k</sub>(<em>t</em>) with eigenvalues <em>λ</em><sub>1</sub> ≥ <em>λ</em><sub>2</sub> ≥ … ≥ 0, and scores <em>ξ</em><sub>k</sub> = ∫(<em>X</em>(<em>t</em>)−<em>μ</em>(<em>t</em>))<em>φ</em><sub>k</sub>(<em>t</em>)d<em>t</em> are uncorrelated with variance <em>λ</em><sub>k</sub>. In practice curves are observed discretely and often with noise. The first step is smoothing: each raw trajectory is projected onto a finite basis {<em>ψ</em><sub>j</sub>} (B‑splines, Fourier, wavelets) yielding coefficient vectors <em>c</em><sub>i</sub>. The smoothed mean and covariance are then computed from these coefficients. Functional principal component analysis (FPCA) obtains empirical eigenfunctions by solving the discretized eigenproblem <em>Ĉ</em><em>φ</em> = <em>λ</em><em>φ</em>. The number of components <em>K</em> is chosen by proportion of variance explained (e.g., 95 %) or by cross‑validation. Scores for new curves are estimated by projecting onto the estimated eigenfunctions. FDA extends naturally to functional regression (scalar‑on‑function, function‑on‑scalar, function‑on‑function), functional ANOVA, and functional clustering. Key references: Ramsay & Silverman (2005), Horváth & Kokoszka (2012).</p>
 
 <h3>Causal Inference with Time‑Varying Treatments: Marginal Structural Models and G‑Computation</h3>
+<!-- passage-cartoon:4019e2daf13f -->
+<figure class="passage-cartoon" data-cartoon="4019e2daf13f">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect width="560" height="320" fill="#fbf7ec"/>
+  <g stroke="#1f2937" stroke-width="3" fill="none">
+    <!-- Central scale -->
+    <line x1="280" y1="50" x2="280" y2="220" stroke-width="4"/>
+    <line x1="230" y1="220" x2="330" y2="220" stroke-width="4"/>
+    <polygon points="280,50 270,65 290,65" fill="#1f2937"/>
+    <!-- Left pan: Standard Regression (biased) -->
+    <line x1="180" y1="120" x2="230" y2="220" stroke-width="3"/>
+    <rect x="150" y="80" width="60" height="40" rx="4"/>
+    <text x="180" y="70" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1f2937">Standard Reg</text>
+    <text x="180" y="135" text-anchor="middle" font-size="11" font-family="sans-serif" fill="#1f2937">Collider Bias</text>
+    <!-- Right pan: MSM (balanced) -->
+    <line x1="380" y1="120" x2="330" y2="220" stroke-width="3"/>
+    <rect x="350" y="80" width="60" height="40" rx="4"/>
+    <text x="380" y="70" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1f2937">MSM</text>
+    <text x="380" y="135" text-anchor="middle" font-size="11" font-family="sans-serif" fill="#1f2937">IPTW Balance</text>
+    <!-- Top: Time-varying confounder arrow -->
+    <path d="M180 80 Q280 30 380 80" stroke-dasharray="6,4" stroke-width="2"/>
+    <text x="280" y="25" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1f2937">L_t affected by A_{t-1}</text>
+    <!-- Bottom left: G-computation -->
+    <rect x="100" y="240" width="160" height="40" rx="4"/>
+    <text x="180" y="262" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1f2937">G-Computation</text>
+    
+    <!-- Bottom right: Doubly Robust -->
+    <rect x="300" y="240" width="160" height="40" rx="4"/>
+    <text x="380" y="262" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1f2937">Doubly Robust</text>
+    
+    <!-- Caption strip -->
+    <rect x="14" y="290" width="532" height="20" fill="#1f2937"/>
+    <text x="280" y="284" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#fbf7ec">Causal Inference: MSM &amp; G-Computation</text>
+  </g>
+</svg></div>
+  <figcaption>Causal Inference with Time‑Varying Treatments: Marginal Structural Models and G‑Computation</figcaption>
+</figure>
+
 <p>When treatment varies over time and time‑varying confounders are themselves affected by prior treatment, standard regression conditioning on the confounders induces collider bias. Marginal structural models (MSMs) circumvent this by modelling the marginal mean of the counterfactual outcome under a static treatment regime. Let <em>A</em><sub>t</sub> be treatment at time <em>t</em>, <em>L</em><sub>t</sub> time‑varying covariates, and <em>Y</em> the final outcome. The MSM posits E[<em>Y</em><sup><em>ā</em></sup>] = <em>g</em>(<em>ā</em>; <em>β</em>) for a regime <em>ā</em> = (<em>a</em><sub>0</sub>,…,<em>a</em><sub>T</sub>). Parameters <em>β</em> are estimated by inverse probability of treatment weighting (IPTW). The stabilized weight for subject <em>i is <em>SW</em><sub>i</sub> = Π<sub>t=0</sub><sup>T</sup> Pr(<em>A</em><sub>t</sub>=<em>a</em><sub>it</sub> | <em>Ā</em><sub>t−1</sub>=<em>ā</em><sub>i,t−1</sub>) / Pr(<em>A</em><sub>t</sub>=<em>a</em><sub>it</sub> | <em>Ā</em><sub>t−1</sub>=<em>ā</em><sub>i,t−1</sub>, <em>L̄</em><sub>t</sub>=<em>l̄</em><sub>it</sub>). The numerator models treatment given past treatment only; the denominator conditions on past treatment and covariates. A weighted pooled logistic regression (or linear model) of <em>Y</em> on treatment history yields consistent estimates of <em>β</em> under consistency, positivity, and sequential exchangeability. G‑computation (the parametric g‑formula) provides an alternative: fit sequential regression models for <em>L</em><sub>t</sub> given past, and for <em>Y given full history, then simulate outcomes under each regime by Monte Carlo integration. Both approaches require correct specification of the treatment and outcome models; doubly robust estimators combine IPTW with outcome regression to protect against misspecification of one component. Practical issues include weight truncation to reduce variance, assessment of covariate balance after weighting, and sensitivity analysis for unmeasured confounding.</em></em></p>
 
 <div class="example-box">
