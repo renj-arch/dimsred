@@ -1,49 +1,10 @@
 {
- "generatedAt": "2026-12-05T02:43:27.291Z",
+ "generatedAt": "2026-12-05T02:46:25.720Z",
  "lessonsAudited": 39,
- "flagged": 4,
+ "flagged": 0,
  "applied": 0,
- "modelCalls": 12,
- "modelFailures": 342,
+ "modelCalls": 11,
+ "modelFailures": 495,
  "deadlineHit": false,
- "problems": [
-  {
-   "file": "jee/course/maths/lesson-integration.html",
-   "quote": "∫ arcsin u d u = u arcsin u + √(1− u ²)",
-   "problem": "The antiderivative is missing the differential and constant, but more importantly, the integration by parts setup is inconsistent with the inverse function formula from paragraph 2.",
-   "correction": "∫ arcsin u du = u arcsin u + √(1-u²) + C",
-   "confidence": "medium",
-   "verified": true,
-   "verifierReason": "Quotation omits the differential 'du' and the constant of integration; proposed correction adds both."
-  },
-  {
-   "file": "jee/course/maths/lesson-integration.html",
-   "quote": "∫₀^∞ x ⁵ e −3 x ² d x . Let u = 3 x ², d x = d u /(2√(3 u )), x ⁵ = ( u /3) 5/2 . Integral = ∫₀^∞ ( u /3) 5/2 e − u d u /(2√(3 u )) = ½ · 3 −3 ∫₀^∞ u ² e − u d u = 1/54 · Γ(3) = 1/54 · 2! = 1/27.",
-   "problem": "The exponent calculation is wrong: (u/3)^(5/2) / (2√(3u)) = u^(5/2) / (3^(5/2) * 2 * 3^(1/2) * u^(1/2)) = u^2 / (2 * 3^3) = u^2 / 54. Then ∫ u^2 e^{-u} du = Γ(3) = 2, so result = 2/54 = 1/27. This is actually correct. But 3^{-3} = 1/27, and 1/2 * 1/27 = 1/54, times Γ(3)=2 gives 2/54=1/27. The step '",
-   "correction": "The calculation is correct but the notation '3 −3' should be '3^{-3}' or '1/27'.",
-   "confidence": "medium",
-   "verified": true,
-   "verifierReason": "Quotation uses ambiguous notation '3 −3' for 3^{-3}; proposed correction clarifies the notation without changing the value."
-  },
-  {
-   "file": "jee/course/maths/lesson-integration.html",
-   "quote": "lim n →∞ ∫ a b f ( n x ) g ( x ) d x = (1/ T ) ∫ 0 T f ( t ) d t · ∫ a b g ( x ) d x",
-   "problem": "This is not the Riemann-Lebesgue lemma; the Riemann-Lebesgue lemma states that the Fourier coefficients of an integrable function tend to zero. This is a result about weak convergence of periodic functions, sometimes called the 'Riemann-Lebesgue lemma for periodic functions' but more accurately the ",
-   "correction": "This is the averaging property of periodic functions (or the weak convergence of f(nx) to its mean), not the Riemann-Lebesgue lemma.",
-   "confidence": "high",
-   "verified": true,
-   "verifierReason": "Quotation mislabels the averaging property as the Riemann-Lebesgue lemma; proposed correction gives the proper name.",
-   "applied": false
-  },
-  {
-   "file": "jee/course/maths/lesson-integration.html",
-   "quote": "The u sin u part is odd about π/2 (since sin(π− u ) = sin u , but u → π− u changes sign), so it vanishes.",
-   "problem": "The function u sin u on [0,π] is not odd about π/2. Let v = u - π/2, then u = v + π/2, sin u = sin(v+π/2) = cos v. The function becomes (v+π/2) cos v, which is not odd in v (the v cos v part is odd, but π/2 cos v is even). The integral of u sin u from 0 to π is not zero; ∫_0^π u sin u du = π. The sy",
-   "correction": "The integral ∫_0^π u sin u / (1+cos² u) du does not vanish by symmetry. The correct approach: let u = π - t, then the integral becomes ∫_0^π (π-t) sin t / (1+cos² t) dt. Adding to original gives π ∫_0",
-   "confidence": "high",
-   "verified": true,
-   "verifierReason": "Quotation falsely claims u sin u is odd about π/2; proposed correction explains the symmetry error and gives the right value.",
-   "applied": false
-  }
- ]
+ "problems": []
 }
