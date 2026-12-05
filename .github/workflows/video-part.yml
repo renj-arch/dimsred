@@ -1,0 +1,76 @@
+name: Video part
+
+# Renders one part of one lesson. Dispatched manually:
+#   gh workflow run video-part.yml -f lesson=upsc/course/gs/lesson-environment-ecology.html
+#
+# The plan and the gate are live; the render step calls the lesson renderer's
+# --plan mode, which is the piece still being built, so it is marked
+# continue-on-error: the run reports exactly how far it gets instead of hiding it.
+
+on:
+  workflow_dispatch:
+    inputs:
+      lesson:
+        description: Lesson path, e.g. upsc/course/gs/lesson-environment-ecology.html
+        required: true
+        type: string
+      part:
+        description: Part id (blank = first planned part)
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+
+      - name: Refresh the plan
+        run: node scripts/plan-videos.js
+
+      - name: Show the part this run would render
+        run: |
+          node -e "
+            const j = require('./data/video-plan.json');
+            const wanted = '${{ inputs.lesson }}';
+            const id = '${{ inputs.part }}';
+            const l = j.lessons.find(x => x.lesson === wanted);
+            if (!l) { console.log('lesson not in the plan (not audit-clean or not found): ' + wanted); process.exit(1); }
+            const p = id ? l.parts.find(x => x.partId === id) : l.parts.find(x => x.status !== 'rendered');
+            if (!p) { console.log('no unrendered part for ' + wanted); process.exit(1); }
+            console.log('lesson : ' + l.lesson);
+            console.log('part   : ' + p.partId + '  (status ' + p.status + ')');
+            console.log('title  : ' + p.title);
+            console.log('covers : ' + p.sections.join(' | '));
+            console.log('words  : ' + p.words + '  seconds ~' + p.seconds);
+            console.log('hash   : ' + p.sectionHash);
+          "
+
+      - name: Render one part
+        continue-on-error: true
+        run: |
+          node scripts/lesson-video/render.js \
+            --plan data/video-plan.json \
+            --lesson "${{ inputs.lesson }}" \
+            --part "${{ inputs.part }}" \
+            --out out/video
+
+      - name: Upload whatever was produced
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-part
+          path: |
+            out/video
+            data/video-plan.json
+          if-no-files-found: warn
