@@ -1,20 +1,71 @@
 {
- "generatedAt": "2026-12-05T00:01:43.406Z",
+ "generatedAt": "2026-12-05T00:04:53.569Z",
  "lessonsAudited": 39,
- "flagged": 1,
+ "flagged": 6,
  "applied": 0,
- "modelCalls": 12,
- "modelFailures": 360,
+ "modelCalls": 11,
+ "modelFailures": 455,
  "deadlineHit": false,
  "problems": [
   {
-   "file": "gate/course/aptitude/lesson-logical-reasoning.html",
-   "quote": "Remove duplicate paragraph 9.",
-   "problem": "This is an editorial instruction left in the text, not instructional content.",
-   "correction": "",
+   "file": "jee/course/maths/lesson-integration.html",
+   "quote": "converges iff p x→∞ f(x)/g(x) = L with 0 < L < ∞",
+   "problem": "The text for the p-test at 0 is cut off and merged with the limit comparison test; it reads \"converges iff p x→∞ f(x)/g(x) = L...\" which is nonsensical.",
+   "correction": "converges iff p < 1. For the limit comparison test: if lim x→∞ f(x)/g(x) = L with 0 < L < ∞, then ∫ f and ∫ g share convergence behaviour.",
    "confidence": "high",
    "verified": true,
-   "verifierReason": "The quote is an editorial artifact, not instructional content; removing it is appropriate."
+   "verifierReason": "Original merges p-test and limit comparison test; correction separates them correctly.",
+   "applied": false
+  },
+  {
+   "file": "jee/course/maths/lesson-differentiation-applications.html",
+   "quote": "If f ″ > 0 on an interval, the graph is concave upward; if f ″ f ″ changes sign",
+   "problem": "Incomplete sentence: missing condition for concave downward (should be 'if f″ < 0') and garbled repetition of 'f″ f″ changes sign'.",
+   "correction": "If f ″ > 0 on an interval, the graph is concave upward; if f ″ < 0, it is concave downward. Points of inflection occur where f ″ changes sign",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Original quote is garbled and incomplete; correction accurately states concavity and inflection conditions.",
+   "applied": false
+  },
+  {
+   "file": "jee/course/maths/lesson-differentiation-applications.html",
+   "quote": "if for any x ₁ x ₂ in that interval, f ( x ₁) ≤ f ( x ₂)",
+   "problem": "Missing relational operator between x₁ and x₂ (should be x₁ < x₂).",
+   "correction": "if for any x ₁ < x ₂ in that interval, f ( x ₁) ≤ f ( x ₂)",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Original missing '<' between x₁ and x₂; correction inserts it correctly.",
+   "applied": false
+  },
+  {
+   "file": "jee/course/maths/lesson-differentiation-applications.html",
+   "quote": "if f ′( x ) f is strictly decreasing",
+   "problem": "Garbled text: missing condition (should be f'(x) < 0) and incomplete sentence.",
+   "correction": "if f ′( x ) < 0 then f is strictly decreasing",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Original garbled; correction supplies missing '< 0' and completes sentence.",
+   "applied": false
+  },
+  {
+   "file": "jee/course/maths/lesson-differentiation-applications.html",
+   "quote": "if f ″( c ) c is a local maximum",
+   "problem": "Missing condition and verb (should be 'if f″(c) < 0, then c is a local maximum').",
+   "correction": "if f ″( c ) < 0, then c is a local maximum",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Original missing '< 0' and 'then'; correction completes second-derivative test statement.",
+   "applied": false
+  },
+  {
+   "file": "jee/course/maths/lesson-differentiation-applications.html",
+   "quote": "if f (n) ( c ) n , the point is a point of inflection",
+   "problem": "Garbled condition for odd n (should be 'if n is odd, the point is a point of inflection').",
+   "correction": "if n is odd, the point is a point of inflection",
+   "confidence": "high",
+   "verified": true,
+   "verifierReason": "Original garbled; correction correctly states odd-order derivative test for inflection points.",
+   "applied": false
   }
  ]
 }
