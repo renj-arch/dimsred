@@ -226,6 +226,15 @@
     }
     var _res = researchFor(q.text);
     var _trick = quickTrick(q.text);
+    if (q.keyStatus === 'absent') {
+      // This paper has no readable answer key: the RRB shifts were ingested from
+      // a compilation whose key was a colour highlight, and a solver overlay
+      // once filled in guessed answers that were wrong (CI on 2000 at 20% for
+      // two years shown as 1000 instead of 880). Show no answer rather than
+      // teach one.
+      sol.innerHTML = '<div style="color:#fbbf24"><strong>No verified key.</strong> This paper has no readable answer key, so no answer or explanation is shown for it.</div>';
+      return;
+    }
     var _html = '<strong style="color:#34d399">Answer: ' + String.fromCharCode(65 + q.correct) + ') ' + (q.options[q.correct] || '') + '</strong>';
     if (q.solution) _html += '<br>' + q.solution;
     if (_trick) _html += '<div style="margin-top:8px;color:#f59e0b"><strong>⚡ Quick guess:</strong> ' + _trick + '</div>';
