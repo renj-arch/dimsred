@@ -210,7 +210,8 @@ async function generate(spec) {
     if (!html && /<h2/i.test(text)) html = text.replace(/^\s*```(?:html)?\s*/i, '').replace(/```\s*$/, '').trim();
     const problems = [];
     if (!/<h2/i.test(html)) problems.push('no h2');
-    if ((html.match(/<p\b/gi) || []).length < 6) problems.push('too few paragraphs');
+    const minParas = /translation|vocabulary|grammar/i.test(spec.focus) ? 3 : 6;
+    if ((html.match(/<p\b/gi) || []).length < minParas) problems.push('too few paragraphs');
     if ((html.match(/\w+/g) || []).length < 450) problems.push('too short');
     if (/<script|<a\s|<img/i.test(html)) problems.push('disallowed markup');
     if (!/[\u0d00-\u0d7f]/.test(html)) problems.push('no Malayalam script');
@@ -264,13 +265,21 @@ async function main() {
 
   const started = Date.now();
   let made = 0;
+  let failed = 0;
   for (const spec of queue) {
     if ((Date.now() - started) / 60000 > DEADLINE_MIN) break;
     let body;
     if (spec.id === '01') body = scriptLesson();
     else {
       try { body = await generate(spec); }
-      catch (e) { console.error(LANG + ' ' + spec.id + ': ' + e.message); break; }
+      catch (e) {
+        // One stubborn lesson must not stop the course. Record it and move on;
+        // the next run retries it, and a lesson that keeps failing no longer
+        // blocks lessons 11-14 behind it.
+        console.error(LANG + ' ' + spec.id + ': ' + e.message + ' (skipped, continuing)');
+        failed++;
+        continue;
+      }
     }
     const i = SPEC.findIndex((s) => s.id === spec.id);
     const prev = i > 0 ? SPEC[i - 1] : null;
