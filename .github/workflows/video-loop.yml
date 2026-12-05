@@ -99,5 +99,8 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          REMAIN=${{ needs.plan.outputs.remaining }}
-          [ "${REMAIN:-0}" -gt 0 ] && gh workflow run video-loop.yml --ref main || echo "queue empty"
+          # Do NOT re-dispatch from here. The plan job is cheap and the hourly
+          # cron is enough; a self-dispatch queued a second run into the same
+          # concurrency group, which cancelled the run still finishing its push
+          # (observed as 'completed cancelled' at Publish the plan).
+          echo "plan refreshed; the hourly schedule picks up the next tick"
