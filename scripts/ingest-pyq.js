@@ -90,7 +90,7 @@ function main() {
     try { doc = JSON.parse(fs.readFileSync(path.join(BASE, f), 'utf8')); } catch { skipped++; continue; }
     const list = Array.isArray(doc) ? doc : (doc.questions || []);
     const year = Number((doc && doc.year) || (String(f).match(/(19|20)\d\d/) || [])[0] || 0);
-    if (!year || year >= new Date().getFullYear()) { console.log('skip ' + f + ': no real past year'); skipped++; continue; }
+    if (!year || year > new Date().getFullYear()) { console.log('skip ' + f + ': no real past year'); skipped++; continue; }
     const paperName = String((doc && doc.paper) || f.replace(/\.json$/, ''));
     const outName = slug(EXAM + '-' + year + '-' + paperName) + '.json';
     const outPath = path.join(DATA, outName);
