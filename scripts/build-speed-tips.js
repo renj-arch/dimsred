@@ -98,29 +98,28 @@ async function main() {
   console.log(BANK + ': ' + list.length + ' question(s), ' + pool.length + ' need a real speed tip');
 
   const router = require('./lib/ollama');
+  const { invent } = require('./lib/invent-method');
   const started = Date.now();
   let done = 0, failed = 0;
   for (const q of pool) {
     if (done >= MAX || (Date.now() - started) / 60000 > DEADLINE_MIN) break;
-    let tip = '';
+    let tip = '', invented = null;
     for (let attempt = 1; attempt <= 2 && !tip; attempt++) {
       try {
-        const res = await router.callLLM([
-          { role: 'system', content: 'You are an exam topper writing speed tips. You answer in one short paragraph.' },
-          { role: 'user', content: prompt(q) },
-        ], { numPredict: 320, temperature: 0.4, timeoutMs: 120000 });
-        const cand = clean(res && res.text);
-        const problems = validate(cand, q);
-        if (!problems.length) tip = cand;
-        else console.error('  rejected (' + problems.join('; ') + ')');
+        invented = await invent({ router, question: { text: q.stem || q.question || '', options: q.options || q.opts || [], answer: q.answer || q.a || '' } });
+        tip = invented.name + ': ' + invented.idea + ' — ' + invented.kills + (invented.trap ? ' (trap: ' + invented.trap + ')' : '');
+        const problems = validate(tip, q);
+        if (problems.length) { console.error('  rejected (' + problems.join('; ') + ')'); tip = ''; }
       } catch (e) {
-        console.error('  model failed: ' + String(e.message).slice(0, 90));
+        console.error('  invent failed: ' + String(e.message).slice(0, 90));
         failed++;
         break;
       }
     }
     if (!tip) { failed++; continue; }
     q[bank.tip] = tip;
+    q.methodKind = 'invented';
+    if (invented && invented.others && invented.others.length) q.otherMethods = invented.others;
     q.speedTipAt = new Date().toISOString();
     done++;
     console.log('  + ' + String(q.topic || q.section || '').slice(0, 28) + ' :: ' + tip.slice(0, 110));
