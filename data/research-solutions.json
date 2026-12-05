@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T06:38:36.520Z",
+  "updatedAt": "2026-12-05T20:05:44.573Z",
   "note": "Original methods from the Vlymbooq Research Team. Every published method is checked against an independent solve. \"Original\" means original to this lab; no world-first claim is made.",
   "solutions": [
     {
@@ -37940,6 +37940,96 @@
       "note": "The lab answer differs from the answer key in the paper; kept for review.",
       "model": "qwen3.5:9b",
       "generatedAt": "2026-12-05T06:38:36.509Z"
+    },
+    {
+      "id": "a136ee22a621545f",
+      "exam": "nda",
+      "paperSlug": "full-2026-12-05-nda-maths",
+      "paperTitle": "NDA — Mathematics (Full Paper)",
+      "paperPath": "nda/mock-tests/full-2026-12-05-nda-maths.html",
+      "paperFile": "full-2026-12-05-nda-maths.json",
+      "questionNumber": 6,
+      "section": "Mathematics",
+      "question": "Find &int; 1/(1 + cos x) dx",
+      "options": [
+        {
+          "label": "A",
+          "text": "tan(x/2) + C",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "cot(x/2) + C",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "sec(x/2) + C",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "tan x + C",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": false,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Use the half-angle identity: 1 + cos x = 2 cos^2(x/2)",
+        "Rewrite the integrand: 1/(1 + cos x) = 1/(2 cos^2(x/2)) = (1/2) sec^2(x/2)",
+        "Integrate: ∫ (1/2) sec^2(x/2) dx",
+        "Substitute u = x/2, du = dx/2, so dx = 2 du",
+        "∫ (1/2) sec^2(u) * 2 du = ∫ sec^2(u) du = tan u + C",
+        "Substitute back: tan(x/2) + C"
+      ],
+      "verifierCheck": "",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Half-Angle Identity",
+          "idea": "Use 1+cos x = 2 cos²(x/2) to get sec² integral",
+          "kind": "shortcut",
+          "seconds": 5,
+          "steps": [
+            "1+cos x = 2 cos²(x/2)",
+            "Integrand = (1/2) sec²(x/2)",
+            "Integral = tan(x/2) + C"
+          ]
+        },
+        {
+          "name": "Conjugate Multiply",
+          "idea": "Multiply by (1-cos x)/(1-cos x) to get csc² - cot csc",
+          "kind": "shortcut",
+          "seconds": 8,
+          "steps": [
+            "Multiply by (1-cos x)/(1-cos x)",
+            "Get (1-cos x)/sin² x = csc² x - cot x csc x",
+            "Integral = -cot x + csc x = tan(x/2) + C"
+          ]
+        },
+        {
+          "name": "Weierstrass Sub",
+          "idea": "Standard t = tan(x/2) rationalizes trig integrals instantly",
+          "kind": "shortcut",
+          "seconds": 10,
+          "steps": [
+            "Let t = tan(x/2), dx = 2dt/(1+t²), cos x = (1-t²)/(1+t²)",
+            "Integrand becomes 1/(1+(1-t²)/(1+t²)) * 2/(1+t²) = 1",
+            "Integral = t + C = tan(x/2) + C"
+          ]
+        }
+      ],
+      "status": "review",
+      "note": "The Scientist and Verifier disagreed; this method is kept for review, not published as verified.",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-05T20:05:35.283Z"
     }
   ]
 }
