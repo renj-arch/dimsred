@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T20:29:42.375Z",
+  "updatedAt": "2026-12-05T06:38:36.520Z",
   "note": "Original methods from the Vlymbooq Research Team. Every published method is checked against an independent solve. \"Original\" means original to this lab; no world-first claim is made.",
   "solutions": [
     {
@@ -36922,6 +36922,1024 @@
       "note": "",
       "model": "qwen3.5:9b",
       "generatedAt": "2026-12-04T20:29:30.539Z"
+    },
+    {
+      "id": "eae978f692bae9fb",
+      "exam": "upsc",
+      "paperSlug": "full-2026-12-05-upsc-csat",
+      "paperTitle": "UPSC Civil Services Prelims — CSAT Paper II (qualifying) (Full Paper)",
+      "paperPath": "upsc/mock-tests/full-2026-12-05-upsc-csat.html",
+      "paperFile": "full-2026-12-05-upsc-csat.json",
+      "questionNumber": 1,
+      "section": "CSAT",
+      "question": "A car travels from city A to city B at an average speed of 50 km/h and returns at an average speed of 60 km/h. What is the average speed for the entire trip?",
+      "options": [
+        {
+          "label": "A",
+          "text": "54 km/h",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "55 km/h",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "56 km/h",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "58 km/h",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": false,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Let the distance between city A and city B be d km.",
+        "Time taken from A to B = d/50 hours.",
+        "Time taken from B to A = d/60 hours.",
+        "Total distance = 2d km.",
+        "Total time = d/50 + d/60 = 11d/300 hours.",
+        "Average speed = Total distance / Total time = 2d / (11d/300) = 600/11 ≈ 54.545 km/h."
+      ],
+      "verifierCheck": "Let the distance between city A and city B be d km. The time taken to travel from A to B is d/50 hours, and the time taken to return from B to A is d/60 hours. The total distance for the round trip is 2d km, and the total time is d/50 + d/60 = (6d + 5d)/300 = 11d/300 hours. The average speed for the entire trip is total distance divided by total time: 2d / (11d/300) = 2d * 300/(11d) = 600/11 ≈ 54.545 km/h. Since 54.545 km/h is closest to 55 km/h among the given options, the correct answer is B.",
+      "roles": {
+        "solver": "Scientist",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Harmonic Mean Formula",
+          "idea": "Direct formula for equal distance round trips",
+          "kind": "shortcut",
+          "seconds": 3,
+          "steps": [
+            "Use formula: 2ab/(a+b)",
+            "Calculate: 2×50×60/(50+60) = 6000/110",
+            "Result: 54.54... ≈ 54 km/h"
+          ]
+        },
+        {
+          "name": "Weighted Average Check",
+          "idea": "Eliminate wrong options by logic",
+          "kind": "estimate",
+          "seconds": 4,
+          "steps": [
+            "Average must be < arithmetic mean (55)",
+            "Average must be > 50, closer to 50 (more time at 50)",
+            "Only option A (54) satisfies both"
+          ]
+        },
+        {
+          "name": "Assume Distance LCM",
+          "idea": "Pick convenient distance to avoid fractions",
+          "kind": "shortcut",
+          "seconds": 5,
+          "steps": [
+            "Let distance = LCM(50,60) = 300 km",
+            "Time there = 300/50 = 6 hrs",
+            "Time back = 300/60 = 5 hrs",
+            "Total dist = 600 km, total time = 11 hrs",
+            "Avg speed = 600/11 = 54.54... ≈ 54 km/h"
+          ]
+        }
+      ],
+      "status": "review",
+      "note": "The Scientist and Verifier disagreed; this method is kept for review, not published as verified.",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-05T06:35:53.707Z"
+    },
+    {
+      "id": "37bceb1a0aeebd4d",
+      "exam": "upsc",
+      "paperSlug": "full-2026-12-05-upsc-csat",
+      "paperTitle": "UPSC Civil Services Prelims — CSAT Paper II (qualifying) (Full Paper)",
+      "paperPath": "upsc/mock-tests/full-2026-12-05-upsc-csat.html",
+      "paperFile": "full-2026-12-05-upsc-csat.json",
+      "questionNumber": 2,
+      "section": "CSAT",
+      "question": "The Sobolev embedding theorem W^{1,p}(Ω) ↪ L^{p*}(Ω) holds for a domain Ω ⊂ ℝ^n if:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Ω is any open set.",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "Ω has a Lipschitz boundary.",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "Ω is bounded.",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "Ω is convex.",
+          "correct": false
+        }
+      ],
+      "key": "B",
+      "answer": "B",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Recall the standard Sobolev embedding theorem W^{1,p}(Ω) ↪ L^{p*}(Ω) for p < n, where p* = np/(n-p).",
+        "The theorem requires the domain Ω to satisfy the cone condition or have a Lipschitz boundary to ensure the extension operator exists.",
+        "A general open set (A) may not support the embedding (e.g., domains with outward cusps).",
+        "Boundedness (C) alone is insufficient without boundary regularity.",
+        "Convexity (D) implies Lipschitz boundary, but is a stronger condition than necessary.",
+        "The minimal standard sufficient condition in textbooks is Lipschitz boundary."
+      ],
+      "verifierCheck": "The Sobolev embedding theorem W^{1,p}(Ω) ↪ L^{p*}(Ω) with p* = np/(n-p) for 1 ≤ p < n requires the domain Ω to support the Sobolev inequality. While the inequality holds for all of ℝ^n and for bounded domains with Lipschitz boundary (or satisfying the cone condition), it fails for general open sets (e.g., domains with outward cusps or infinitely many holes where the extension operator fails). Convex domains satisfy the embedding because they have Lipschitz boundary, but convexity is a stronger condition than necessary. Boundedness alone is insufficient (e.g., a bounded domain with a sharp outward cusp violates the embedding). The minimal standard geometric assumption in textbooks (e.g., Evans, Adams) for the global embedding on a domain is that Ω has a Lipschitz boundary (or satisfies the uniform cone condition), which guarantees the existence of a bounded extension operator W^{1,p}(Ω) → W^{1,p}(ℝ^n), thereby transferring the ℝ^n embedding to Ω. Thus, among the given options, Lipschitz boundary is the correct sufficient condition.",
+      "roles": {
+        "solver": "Scientist",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Sobolev Boundary Rule",
+          "idea": "Recall minimal boundary regularity for global embedding",
+          "kind": "shortcut",
+          "seconds": 3,
+          "steps": [
+            "Identify theorem: W^{1,p} to L^{p*} embedding",
+            "Recall condition: domain needs extension property",
+            "Lipschitz boundary guarantees extension operator",
+            "Select option B"
+          ]
+        },
+        {
+          "name": "Extension Operator Mnemonic",
+          "idea": "Lipschitz boundary = Extension operator = Embedding holds",
+          "kind": "mnemonic",
+          "seconds": 3,
+          "steps": [
+            "Embedding needs extension to ℝ^n",
+            "Lipschitz boundary allows extension operator",
+            "Extension operator proves embedding",
+            "Answer is B"
+          ]
+        },
+        {
+          "name": "Counterexample Elimination",
+          "idea": "Eliminate options using known counterexamples",
+          "kind": "invariant",
+          "seconds": 5,
+          "steps": [
+            "Option A: Any open set fails (slit disk counterexample)",
+            "Option C: Bounded alone fails (rooms-and-passages domain)",
+            "Option D: Convex works but is stronger than needed",
+            "Option B is minimal standard condition"
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-05T06:36:07.831Z"
+    },
+    {
+      "id": "295827483970d94f",
+      "exam": "upsc",
+      "paperSlug": "full-2026-12-05-upsc-csat",
+      "paperTitle": "UPSC Civil Services Prelims — CSAT Paper II (qualifying) (Full Paper)",
+      "paperPath": "upsc/mock-tests/full-2026-12-05-upsc-csat.html",
+      "paperFile": "full-2026-12-05-upsc-csat.json",
+      "questionNumber": 3,
+      "section": "CSAT",
+      "question": "Which of the following is a direct consequence of the Hahn‑Banach theorem?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Every bounded linear functional on a subspace extends to the whole space with the same norm.",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "The dual of L^∞ is isometrically isomorphic to L^1.",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "The closed unit ball of a Banach space is weakly compact.",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "Every linear operator between Banach spaces is bounded.",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Identify the core statement of the Hahn-Banach theorem: it guarantees the extension of a bounded linear functional defined on a subspace to the whole space without increasing its norm.",
+        "Evaluate Option A: It states exactly this extension property with preservation of the norm.",
+        "Evaluate Option B: The dual of L^∞ is not L^1 in general; this is false and unrelated to Hahn-Banach.",
+        "Evaluate Option C: Weak compactness of the closed unit ball is equivalent to reflexivity (Kakutani's theorem) or follows from Banach-Alaoglu in the weak* topology, not a direct consequence of Hahn-Banach.",
+        "Evaluate Option D: The existence of unbounded linear operators on infinite-dimensional Banach spaces (using Hamel bases) shows this is false; Hahn-Banach does not imply this."
+      ],
+      "verifierCheck": "The Hahn-Banach theorem (in its normed space form) states precisely that a bounded linear functional defined on a subspace of a normed vector space can be extended to the whole space without increasing its norm; since the extension restricts to the original functional on the subspace, the norm cannot decrease either, so the norm is preserved exactly. Option B is false in general (the dual of L^∞ is the space of finitely additive measures, not L^1, unless the measure space is sufficiently nice). Option C is the Banach-Alaoglu theorem (weak* compactness of the dual unit ball) or Kakutani's theorem (reflexivity characterization), not a direct consequence of Hahn-Banach. Option D is false; unbounded linear operators exist on infinite-dimensional Banach spaces (assuming the Axiom of Choice).",
+      "roles": {
+        "solver": "Scientist",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Definition Match",
+          "idea": "Hahn-Banach is exactly the extension theorem for bounded linear functionals preserving the norm.",
+          "kind": "mnemonic",
+          "seconds": 3,
+          "steps": [
+            "Recall Hahn-Banach theorem statement: bounded linear functional on subspace extends to whole space with same norm.",
+            "Match option A word-for-word."
+          ]
+        },
+        {
+          "name": "Eliminate False Classics",
+          "idea": "Options B, C, D are famous theorems with different names; only A is Hahn-Banach.",
+          "kind": "shortcut",
+          "seconds": 4,
+          "steps": [
+            "Label B: Riesz Representation / Duality (false for L^∞).",
+            "Label C: Banach-Alaoglu (weak* compact, not weak).",
+            "Label D: False (unbounded operators exist).",
+            "Only A remains."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-05T06:36:28.818Z"
+    },
+    {
+      "id": "27cfe344a64b63e7",
+      "exam": "upsc",
+      "paperSlug": "full-2026-12-05-upsc-csat",
+      "paperTitle": "UPSC Civil Services Prelims — CSAT Paper II (qualifying) (Full Paper)",
+      "paperPath": "upsc/mock-tests/full-2026-12-05-upsc-csat.html",
+      "paperFile": "full-2026-12-05-upsc-csat.json",
+      "questionNumber": 4,
+      "section": "CSAT",
+      "question": "The explicit FTCS finite difference scheme for the heat equation u_t = α u_xx is stable if the mesh ratio r = αΔt/Δx² satisfies which condition?",
+      "options": [
+        {
+          "label": "A",
+          "text": "r ≤ 1",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "r ≤ 1/2",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "r ≤ 1/4",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "r ≤ 2",
+          "correct": false
+        }
+      ],
+      "key": "B",
+      "answer": "B",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "The FTCS scheme for u_t = α u_xx uses forward difference in time and central difference in space.",
+        "The amplification factor from von Neumann stability analysis is G = 1 - 4r sin²(kΔx/2) where r = αΔt/Δx².",
+        "For stability we require |G| ≤ 1 for all wave numbers k.",
+        "The most restrictive condition occurs when sin²(kΔx/2) = 1, giving |1 - 4r| ≤ 1.",
+        "This inequality yields 0 ≤ 4r ≤ 2, so r ≤ 1/2.",
+        "Since r > 0 for positive diffusion coefficient and time step, the stability condition is r ≤ 1/2."
+      ],
+      "verifierCheck": "The stability of the explicit FTCS scheme for u_t = α u_xx is determined by von Neumann analysis. Substituting the Fourier mode u_j^n = ξ^n e^{ikjΔx} into the scheme u_j^{n+1} = u_j^n + r(u_{j+1}^n - 2u_j^n + u_{j-1}^n) yields the amplification factor ξ = 1 - 4r sin²(kΔx/2). For stability we require |ξ| ≤ 1 for all wavenumbers k. The most restrictive case occurs when sin²(kΔx/2) = 1, giving ξ = 1 - 4r. The condition |1 - 4r| ≤ 1 implies -1 ≤ 1 - 4r ≤ 1. The right inequality gives r ≥ 0 (trivially satisfied for positive parameters), while the left gives 4r ≤ 2, i.e., r ≤ 1/2. This is the well-known CFL stability condition for the explicit heat equation scheme.",
+      "roles": {
+        "solver": "Scientist",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "CFL Memory Hook",
+          "idea": "Memorize standard stability limits for canonical PDEs",
+          "kind": "mnemonic",
+          "seconds": 2,
+          "steps": [
+            "Recall: Heat FTCS → r ≤ 1/2",
+            "Recall: Wave Lax-Friedrichs → CFL ≤ 1",
+            "Recall: Advection Upwind → CFL ≤ 1",
+            "Match question: Heat equation + FTCS",
+            "Select r ≤ 1/2"
+          ]
+        },
+        {
+          "name": "Stencil Sum Rule",
+          "idea": "Explicit scheme stable if sum of absolute coefficients ≤ 1",
+          "kind": "shortcut",
+          "seconds": 3,
+          "steps": [
+            "Write scheme: u_j^{n+1} = r u_{j-1}^n + (1-2r) u_j^n + r u_{j+1}^n",
+            "Sum absolute coefficients: r + |1-2r| + r",
+            "For r>0: 2r + |1-2r| ≤ 1",
+            "Case 1-2r≥0: 2r+1-2r=1 ✓",
+            "Case 1-2r<0: 2r+2r-1≤1 → r≤1/2"
+          ]
+        },
+        {
+          "name": "Von Neumann Check",
+          "idea": "Amplification factor must be <= 1 for all wave numbers",
+          "kind": "invariant",
+          "seconds": 5,
+          "steps": [
+            "Substitute u_j^n = G^n e^{ikjΔx} into scheme",
+            "Get G = 1 - 4r sin²(kΔx/2)",
+            "Require |G| ≤ 1 for all k",
+            "Max sin² = 1 gives |1 - 4r| ≤ 1",
+            "Solve: -1 ≤ 1 - 4r ≤ 1 → r ≤ 1/2"
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-05T06:36:41.029Z"
+    },
+    {
+      "id": "f4e2dd424cdaa84c",
+      "exam": "upsc",
+      "paperSlug": "full-2026-12-05-upsc-csat",
+      "paperTitle": "UPSC Civil Services Prelims — CSAT Paper II (qualifying) (Full Paper)",
+      "paperPath": "upsc/mock-tests/full-2026-12-05-upsc-csat.html",
+      "paperFile": "full-2026-12-05-upsc-csat.json",
+      "questionNumber": 5,
+      "section": "CSAT",
+      "question": "A bounded function f on a closed interval [a, b] is Riemann integrable if and only if its set of discontinuities satisfies which condition?",
+      "options": [
+        {
+          "label": "A",
+          "text": "has measure zero",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "is countable",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "is finite",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "is empty",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Recall the Lebesgue criterion for Riemann integrability: a bounded function on a closed interval is Riemann integrable iff its set of discontinuities has Lebesgue measure zero.",
+        "Note that measure zero is a strictly weaker condition than countable, finite, or empty; e.g., the Cantor set is uncountable but has measure zero, and a function discontinuous exactly on the Cantor set is Riemann integrable.",
+        "Eliminate B, C, D because they are sufficient but not necessary conditions.",
+        "Conclude that the necessary and sufficient condition is that the set of discontinuities has measure zero."
+      ],
+      "verifierCheck": "The Riemann-Lebesgue theorem (Lebesgue's criterion for Riemann integrability) states that a bounded function on a closed interval [a, b] is Riemann integrable if and only if its set of discontinuities has Lebesgue measure zero. This is the precise necessary and sufficient condition. Option B (countable) is sufficient but not necessary, as uncountable sets like the Cantor set can have measure zero. Option C (finite) and D (empty) are stricter sufficient conditions but not necessary.",
+      "roles": {
+        "solver": "Scientist",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Lebesgue Criterion Recall",
+          "idea": "Direct theorem recall for Riemann integrability condition",
+          "kind": "mnemonic",
+          "seconds": 3,
+          "steps": [
+            "Recall Lebesgue's criterion for Riemann integrability",
+            "Bounded function on [a,b] is Riemann integrable iff discontinuity set has measure zero"
+          ]
+        },
+        {
+          "name": "Eliminate Stronger Options",
+          "idea": "Measure zero is weakest necessary condition among choices",
+          "kind": "shortcut",
+          "seconds": 4,
+          "steps": [
+            "Note: finite ⊂ countable ⊂ measure zero ⊂ non-empty",
+            "Riemann integrable functions can have infinitely many discontinuities (e.g., Thomae's function)",
+            "Only measure zero is necessary and sufficient"
+          ]
+        },
+        {
+          "name": "Counterexample Filter",
+          "idea": "Test options against known integrable functions with discontinuities",
+          "kind": "invariant",
+          "seconds": 5,
+          "steps": [
+            "Thomae's function: discontinuous on rationals (countable, measure zero), but Riemann integrable",
+            "Eliminates B (countable not necessary), C (finite not necessary), D (empty not necessary)",
+            "Only A (measure zero) remains valid"
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-05T06:36:51.777Z"
+    },
+    {
+      "id": "b6bdc561a61b33e5",
+      "exam": "upsc",
+      "paperSlug": "full-2026-12-05-upsc-csat",
+      "paperTitle": "UPSC Civil Services Prelims — CSAT Paper II (qualifying) (Full Paper)",
+      "paperPath": "upsc/mock-tests/full-2026-12-05-upsc-csat.html",
+      "paperFile": "full-2026-12-05-upsc-csat.json",
+      "questionNumber": 7,
+      "section": "CSAT",
+      "question": "For a compact self‑adjoint operator on a separable Hilbert space, the spectral theorem guarantees that the spectrum consists of:",
+      "options": [
+        {
+          "label": "A",
+          "text": "A sequence of real eigenvalues converging to 0, together with 0",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "Only the point 0",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "A continuous interval",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "A finite set of eigenvalues",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Recall the spectral theorem for compact self-adjoint operators on a separable Hilbert space.",
+        "The theorem states that the spectrum consists of a countable set of real eigenvalues with 0 as the only possible accumulation point.",
+        "If the operator is infinite-dimensional, 0 is always in the spectrum (though not necessarily an eigenvalue).",
+        "The eigenvalues form a sequence converging to 0, and 0 itself is included in the spectrum.",
+        "This matches option A exactly.",
+        "Options B, C, and D are incorrect: B is only true for the zero operator, C describes continuous spectrum which compact operators lack, and D is only true for finite-rank operators."
+      ],
+      "verifierCheck": "For a compact self-adjoint operator T on a separable Hilbert space H, the spectral theorem states that there exists an orthonormal basis of H consisting of eigenvectors of T with corresponding real eigenvalues λ_n. Since T is compact, the set of non-zero eigenvalues is at most countable, and any accumulation point of the spectrum must be 0. The spectrum σ(T) consists of the point spectrum (eigenvalues) together with 0, which is always in the spectrum for compact operators on infinite-dimensional spaces (as T cannot be invertible). Thus σ(T) = {λ_n} ∪ {0} where λ_n are real eigenvalues converging to 0 (or a finite set if H is finite-dimensional, but the separable infinite-dimensional case is standard). Option A correctly captures this structure.",
+      "roles": {
+        "solver": "Scientist",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Spectral Theorem Recall",
+          "idea": "Direct recall of the standard spectral theorem statement for compact self-adjoint operators.",
+          "kind": "mnemonic",
+          "seconds": 3,
+          "steps": [
+            "Identify operator type: compact self-adjoint on separable Hilbert space.",
+            "Recall spectral theorem: spectrum = eigenvalues + limit point 0.",
+            "Match to option A."
+          ]
+        },
+        {
+          "name": "Eliminate Impossibles",
+          "idea": "Use basic properties to rule out wrong options instantly.",
+          "kind": "shortcut",
+          "seconds": 4,
+          "steps": [
+            "Self-adjoint => spectrum is real (all options real).",
+            "Compact infinite-dim => 0 is in spectrum (eliminates D).",
+            "Compact => spectrum is discrete except 0 (eliminates C).",
+            "Infinite-dim separable => infinitely many eigenvalues (eliminates B)."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-05T06:37:08.948Z"
+    },
+    {
+      "id": "d2f16d9ba57f745d",
+      "exam": "upsc",
+      "paperSlug": "full-2026-12-05-upsc-csat",
+      "paperTitle": "UPSC Civil Services Prelims — CSAT Paper II (qualifying) (Full Paper)",
+      "paperPath": "upsc/mock-tests/full-2026-12-05-upsc-csat.html",
+      "paperFile": "full-2026-12-05-upsc-csat.json",
+      "questionNumber": 9,
+      "section": "CSAT",
+      "question": "In the context of hypothesis testing for a sample mean where the population variance sigma is unknown and estimated by the sample standard deviation S, which test statistic follows Student's t-distribution with n-1 degrees of freedom?",
+      "options": [
+        {
+          "label": "A",
+          "text": "A (X - mu) / (sigma / sqrt(n))",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "B (X - mu) / (S / sqrt(n))",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "C (Sigma^2 - S^2) / sigma^2",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "D (X_1 + X_2) / 2",
+          "correct": false
+        }
+      ],
+      "key": "B",
+      "answer": "B",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Identify the scenario: hypothesis testing for a sample mean with unknown population variance.",
+        "Recall that when population variance is unknown, the sample standard deviation S is used as an estimate.",
+        "The test statistic is the t-statistic: t = (X̄ - μ) / (S / √n).",
+        "This statistic follows Student's t-distribution with n-1 degrees of freedom.",
+        "Option B matches this formula exactly.",
+        "Options A, C, and D represent different statistics (z-statistic, variance ratio, and average of two samples)."
+      ],
+      "verifierCheck": "The test statistic for a sample mean when the population variance is unknown and estimated by the sample standard deviation S is the t-statistic, defined as t = (X̄ - μ) / (S / √n). This statistic follows Student's t-distribution with n-1 degrees of freedom under the assumption that the sample is drawn from a normal population. Option A uses the known population standard deviation σ, which yields a standard normal (Z) distribution, not a t-distribution. Option C is a ratio of variances related to the chi-squared distribution. Option D is simply the average of two observations and is not a standardized test statistic for a population mean.",
+      "roles": {
+        "solver": "Scientist",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Formula Recall",
+          "idea": "Direct memory of one-sample t-test formula",
+          "kind": "mnemonic",
+          "seconds": 2,
+          "steps": [
+            "Recall t = (Xbar - mu) / (S / sqrt(n))",
+            "Identify option B matches exactly"
+          ]
+        },
+        {
+          "name": "Keyword Match",
+          "idea": "Match unknown variance to sample SD and t-distribution",
+          "kind": "shortcut",
+          "seconds": 3,
+          "steps": [
+            "Spot 'sigma unknown' and 'estimated by S'",
+            "Recall t-statistic uses S not sigma",
+            "Select option with S in denominator"
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-05T06:37:20.002Z"
+    },
+    {
+      "id": "5c7d83a333a2a130",
+      "exam": "upsc",
+      "paperSlug": "full-2026-12-05-upsc-csat",
+      "paperTitle": "UPSC Civil Services Prelims — CSAT Paper II (qualifying) (Full Paper)",
+      "paperPath": "upsc/mock-tests/full-2026-12-05-upsc-csat.html",
+      "paperFile": "full-2026-12-05-upsc-csat.json",
+      "questionNumber": 10,
+      "section": "CSAT",
+      "question": "For the integral equation φ(x) - λ ∫_a^b K(x,y) φ(y) dy = f(x) with K ∈ L²([a,b]×[a,b]), the Neumann series for the resolvent converges if which condition holds?",
+      "options": [
+        {
+          "label": "A",
+          "text": "|λ| ‖K‖ < 1",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "λ is an eigenvalue of K",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "K is a Volterra kernel",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "f is orthogonal to the kernel of (I - λK)*",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "The integral equation is of the form (I - λK)φ = f where K is a Hilbert-Schmidt operator on L²([a,b]) with kernel K(x,y) ∈ L²([a,b]×[a,b]).",
+        "The Neumann series for the resolvent (I - λK)⁻¹ = Σ_{n=0}^∞ λⁿKⁿ converges in operator norm if and only if the spectral radius of λK is less than 1.",
+        "For any bounded linear operator, the spectral radius is bounded by the operator norm: r(λK) ≤ ‖λK‖ = |λ| ‖K‖.",
+        "Therefore, a sufficient condition for convergence of the Neumann series is |λ| ‖K‖ < 1.",
+        "Option B is incorrect because if λ is an eigenvalue, the resolvent does not exist.",
+        "Option C is a special case where the series always converges but is not the general condition."
+      ],
+      "verifierCheck": "The integral equation φ - λKφ = f can be written as (I - λK)φ = f. The Neumann series for the resolvent (I - λK)⁻¹ = Σ_{n=0}^∞ (λK)^n converges in operator norm if the spectral radius of λK is less than 1. Since K is a Hilbert-Schmidt operator on L² with norm ‖K‖ = (∫∫|K(x,y)|² dx dy)^{1/2}, a sufficient condition for convergence is |λ| ‖K‖ < 1, which ensures ‖λK‖ < 1 and thus the geometric series converges absolutely in operator norm. Option B is incorrect because if λ is an eigenvalue, I - λK is not invertible. Option C is a special case where the spectral radius is 0, making the series converge for all λ, but it is not the general condition. Option D is the Fredholm alternative solvability condition, not the Neumann series convergence condition.",
+      "roles": {
+        "solver": "Scientist",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Operator Norm Test",
+          "idea": "Neumann series converges when operator norm < 1",
+          "kind": "shortcut",
+          "seconds": 3,
+          "steps": [
+            "Identify operator T = λK with norm |λ|‖K‖",
+            "Recall ∑ Tⁿ converges iff ‖T‖ < 1"
+          ]
+        },
+        {
+          "name": "Banach Fixed-Point",
+          "idea": "Contraction mapping guarantees unique solution",
+          "kind": "mnemonic",
+          "seconds": 4,
+          "steps": [
+            "Write equation as φ = λKφ + f",
+            "Contraction requires ‖λK‖ = |λ|‖K‖ < 1"
+          ]
+        },
+        {
+          "name": "Spectral Radius Bound",
+          "idea": "ρ(T) ≤ ‖T‖ gives sufficient condition",
+          "kind": "estimate",
+          "seconds": 5,
+          "steps": [
+            "Series converges if spectral radius ρ(λK) < 1",
+            "Use ρ(λK) ≤ ‖λK‖ = |λ|‖K‖"
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-05T06:37:36.222Z"
+    },
+    {
+      "id": "8fb8b2e5d8225ee2",
+      "exam": "upsc",
+      "paperSlug": "full-2026-12-05-upsc-csat",
+      "paperTitle": "UPSC Civil Services Prelims — CSAT Paper II (qualifying) (Full Paper)",
+      "paperPath": "upsc/mock-tests/full-2026-12-05-upsc-csat.html",
+      "paperFile": "full-2026-12-05-upsc-csat.json",
+      "questionNumber": 11,
+      "section": "CSAT",
+      "question": "If the constraint matrix of a linear program is totally unimodular and the right-hand side vector is integral, then the LP relaxation yields:",
+      "options": [
+        {
+          "label": "A",
+          "text": "a fractional optimum",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "an integral optimum",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "no feasible solution",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "multiple optimal solutions",
+          "correct": false
+        }
+      ],
+      "key": "B",
+      "answer": "B",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "A matrix is totally unimodular if the determinant of every square submatrix is 0, 1, or -1.",
+        "If the constraint matrix A is totally unimodular and the right-hand side vector b is integral, then every basic feasible solution of the LP relaxation is integral.",
+        "This is a fundamental theorem in integer programming: the vertices of the polyhedron {x | Ax ≤ b, x ≥ 0} are integral.",
+        "Since the simplex method finds an optimal solution at a vertex (basic feasible solution), the LP relaxation yields an integral optimum."
+      ],
+      "verifierCheck": "A matrix is totally unimodular (TU) if the determinant of every square submatrix is 0, +1, or -1. A fundamental theorem in integer programming states that if the constraint matrix A is TU and the right-hand side vector b is integral, then every basic feasible solution of the LP relaxation (min/max c^T x s.t. Ax <= b, x >= 0) is integral. This occurs because basic solutions are computed via Cramer's rule as ratios of determinants of submatrices of A; since these determinants are in {0, +1, -1} and b is integral, the solution values must be integers. Consequently, the LP relaxation yields an integral optimum without requiring explicit integer constraints.",
+      "roles": {
+        "solver": "Scientist",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "TU Property Recall",
+          "idea": "Total unimodularity + integral RHS guarantees integer vertices",
+          "kind": "invariant",
+          "seconds": 3,
+          "steps": [
+            "Recognize TU matrix definition",
+            "Recall TU + integral b = integer BFS",
+            "Select integral optimum"
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-05T06:37:45.043Z"
+    },
+    {
+      "id": "6ba72e9aa1076e70",
+      "exam": "upsc",
+      "paperSlug": "full-2026-12-05-upsc-csat",
+      "paperTitle": "UPSC Civil Services Prelims — CSAT Paper II (qualifying) (Full Paper)",
+      "paperPath": "upsc/mock-tests/full-2026-12-05-upsc-csat.html",
+      "paperFile": "full-2026-12-05-upsc-csat.json",
+      "questionNumber": 12,
+      "section": "CSAT",
+      "question": "For the general second-degree equation in three variables, if the rank of the 3x3 matrix A of quadratic coefficients is 3 and the rank of the 4x4 augmented matrix B is 3, the surface represents a:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Central conicoid",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "Cone",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "Paraboloid",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "Cylinder",
+          "correct": false
+        }
+      ],
+      "key": "B",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": false,
+      "canonicalSteps": [
+        "Identify the general second-degree equation in three variables: F(x,y,z) = ax^2+by^2+cz^2+2fyz+2gzx+2hxy+2ux+2vy+2wz+d=0.",
+        "Define matrix A (3x3) of quadratic coefficients and augmented matrix B (4x4) including linear and constant terms.",
+        "Given rank(A)=3 and rank(B)=3.",
+        "Since rank(A)=3, the quadratic form is non-degenerate (det(A)≠0), so the surface is a central quadric (ellipsoid, hyperboloid) or a cone.",
+        "Since rank(B)=rank(A)=3 < 4, the system is consistent and the center exists (unique solution to ∇F=0). A cone has a vertex but its center equations are homogeneous (u=v=w=0) leading to rank(B)=rank(A) only if d=0; however, the standard classification for rank(A)=3, rank(B)=3 is a central conicoid (center exists and is unique).",
+        "Therefore, the surface is a central conicoid."
+      ],
+      "verifierCheck": "The general second-degree equation in three variables is $X^T A X + 2P^T X + d = 0$, where $A$ is the $3\\times3$ matrix of quadratic coefficients and $B = \\begin{pmatrix} A & P \\ P^T & d \\end{pmatrix}$ is the $4\\times4$ augmented matrix. Given $\\text{rank}(A)=3$ and $\\text{rank}(B)=3$, the quadratic form is non-degenerate (full rank) and the system $AX = -P$ is consistent because $\\text{rank}(A) = \\text{rank}(B)$. This implies the center exists and is unique. A non-degenerate central quadric with a unique center is classified as a central conicoid (ellipsoid or hyperboloid).",
+      "roles": {
+        "solver": "Scientist",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Rank Classification Rule",
+          "idea": "Memorize the standard rank table for quadric surfaces",
+          "kind": "mnemonic",
+          "seconds": 3,
+          "steps": [
+            "Recall: rank(A)=3, rank(B)=3 → Central Conicoid",
+            "Match given ranks to rule: A=3, B=3"
+          ]
+        },
+        {
+          "name": "Determinant Shortcut",
+          "idea": "Use non-zero determinant of A to identify central surface",
+          "kind": "shortcut",
+          "seconds": 4,
+          "steps": [
+            "rank(A)=3 means det(A) ≠ 0",
+            "det(A) ≠ 0 implies center exists (Central Conicoid)",
+            "rank(B)=rank(A) confirms non-degenerate"
+          ]
+        },
+        {
+          "name": "Elimination by Ranks",
+          "idea": "Eliminate options using rank conditions for each surface type",
+          "kind": "invariant",
+          "seconds": 5,
+          "steps": [
+            "Cone: rank(A) < 3 or rank(B) < rank(A) — excluded",
+            "Paraboloid: rank(A) = 1 or 2 — excluded",
+            "Cylinder: rank(A) < 3 — excluded",
+            "Only Central Conicoid fits rank(A)=3, rank(B)=3"
+          ]
+        }
+      ],
+      "status": "review",
+      "note": "The lab answer differs from the answer key in the paper; kept for review.",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-05T06:38:06.934Z"
+    },
+    {
+      "id": "042c2a098205d968",
+      "exam": "upsc",
+      "paperSlug": "full-2026-12-05-upsc-csat",
+      "paperTitle": "UPSC Civil Services Prelims — CSAT Paper II (qualifying) (Full Paper)",
+      "paperPath": "upsc/mock-tests/full-2026-12-05-upsc-csat.html",
+      "paperFile": "full-2026-12-05-upsc-csat.json",
+      "questionNumber": 13,
+      "section": "CSAT",
+      "question": "When applying the WKB method to the equation ε² y'' + Q(x) y = 0, what condition must be verified to ensure the approximation is valid in a region?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Q(x) must be constant",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "Q(x) must have no turning points in the region",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "ε must be larger than 1",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "The solution must be periodic",
+          "correct": false
+        }
+      ],
+      "key": "B",
+      "answer": "B",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "The WKB method provides an asymptotic approximation for solutions to differential equations with a small parameter ε.",
+        "The standard WKB approximation assumes the solution varies rapidly compared to the coefficient Q(x).",
+        "This requires the local wavelength to be small relative to the scale over which Q(x) changes.",
+        "Mathematically, the validity condition is |Q'(x)| ≪ |Q(x)|^{3/2}/ε (or similar derivative bounds).",
+        "If Q(x) has a turning point (where Q(x)=0), the wavelength becomes infinite and the approximation breaks down.",
+        "Therefore, the region must not contain any turning points."
+      ],
+      "verifierCheck": "The WKB approximation for ε²y'' + Q(x)y = 0 assumes solutions of the form y ~ exp(S₀/ε + S₁ + ...). Substituting into the ODE yields the eikonal equation (S₀')² = -Q(x) and the transport equation 2S₀'S₁' + S₀'' = 0. The asymptotic expansion is valid when successive terms are progressively smaller, which requires |ε S₁'| ≪ |S₀'|. Since S₀' = √(-Q) and S₁' = -Q'/(4Q), this condition becomes |ε Q'/(4Q^(3/2))| ≪ 1. This fails when Q(x) → 0 (turning points) because the wavelength 2π/√|Q| becomes comparable to the scale over which Q varies, violating the slowly-varying-medium assumption. Therefore, the region must contain no turning points where Q(x)=0.",
+      "roles": {
+        "solver": "Scientist",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "WKB Breakdown Rule",
+          "idea": "Standard textbook condition: approximation fails at turning points",
+          "kind": "shortcut",
+          "seconds": 2,
+          "steps": [
+            "Remember WKB fails where Q(x)=0 (turning points)",
+            "Select option stating no turning points in region"
+          ]
+        },
+        {
+          "name": "WKB Validity Check",
+          "idea": "WKB requires slowly varying Q(x) relative to wavelength; turning points break this",
+          "kind": "mnemonic",
+          "seconds": 3,
+          "steps": [
+            "Recall WKB assumes Q(x) varies slowly over a wavelength",
+            "Identify that turning points (Q=0) make wavelength infinite",
+            "Conclude region must have no turning points"
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-05T06:38:19.314Z"
+    },
+    {
+      "id": "6fd8ae07bddf2a3a",
+      "exam": "upsc",
+      "paperSlug": "full-2026-12-05-upsc-csat",
+      "paperTitle": "UPSC Civil Services Prelims — CSAT Paper II (qualifying) (Full Paper)",
+      "paperPath": "upsc/mock-tests/full-2026-12-05-upsc-csat.html",
+      "paperFile": "full-2026-12-05-upsc-csat.json",
+      "questionNumber": 14,
+      "section": "CSAT",
+      "question": "A company has 100 employees, and the average salary is Rs. 50,000 per month. If 20 new employees are hired at an average salary of Rs. 55,000 per month, what is the new average salary of all employees?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Rs. 50,500",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "Rs. 50,900",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "Rs. 51,000",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "Rs. 52,000",
+          "correct": false
+        }
+      ],
+      "key": "C",
+      "answer": "B",
+      "verified": true,
+      "answerAgreesWithKey": false,
+      "canonicalSteps": [
+        "Calculate total salary of original 100 employees: 100 × 50,000 = 5,000,000",
+        "Calculate total salary of 20 new employees: 20 × 55,000 = 1,100,000",
+        "Find combined total salary: 5,000,000 + 1,100,000 = 6,100,000",
+        "Find total number of employees: 100 + 20 = 120",
+        "Calculate new average salary: 6,100,000 ÷ 120 = 50,833.33...",
+        "Compare with options: closest to Rs. 50,900"
+      ],
+      "verifierCheck": "Total salary of original 100 employees = 100 × 50,000 = 5,000,000. Total salary of 20 new employees = 20 × 55,000 = 1,100,000. Combined total salary = 6,100,000. Total employees = 120. New average = 6,100,000 / 120 = 50,833.33. The closest option is B (50,900), though the exact value is not listed.",
+      "roles": {
+        "solver": "Scientist",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Ratio Shortcut",
+          "idea": "Use count ratio 5:1 (old:new)",
+          "kind": "mnemonic",
+          "seconds": 4,
+          "steps": [
+            "Old:New = 100:20 = 5:1 → 5 parts old, 1 part new",
+            "Avg = (5 x 50,000 + 1 x 55,000) / 6",
+            "= (250,000 + 55,000) / 6 = 305,000/6",
+            "= 50,833.33 ≈ 50,900"
+          ]
+        },
+        {
+          "name": "Weighted Gap Split",
+          "idea": "Split total difference by new total count",
+          "kind": "shortcut",
+          "seconds": 5,
+          "steps": [
+            "Gap = 55,000 - 50,000 = 5,000",
+            "Total weight = 20/120 = 1/6",
+            "Shift = 5,000 x 1/6 = 833.33",
+            "New avg = 50,000 + 833.33 = 50,833.33 ≈ 50,900"
+          ]
+        },
+        {
+          "name": "Deviation Sum",
+          "idea": "Sum deviations from old average",
+          "kind": "shortcut",
+          "seconds": 5,
+          "steps": [
+            "Each new emp adds +5,000 vs old avg",
+            "Total extra = 20 x 5,000 = 100,000",
+            "Spread over 120 people = 100,000/120 = 833.33",
+            "New avg = 50,000 + 833.33 = 50,833.33 ≈ 50,900"
+          ]
+        }
+      ],
+      "status": "review",
+      "note": "The lab answer differs from the answer key in the paper; kept for review.",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-05T06:38:36.509Z"
     }
   ]
 }
