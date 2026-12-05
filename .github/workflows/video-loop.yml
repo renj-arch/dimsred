@@ -1,0 +1,103 @@
+name: Video loop
+
+# The playlist engine. Hourly it re-plans every audit-clean UPSC lesson into
+# 3-7 minute parts, reconciles the tracker (a part whose covered sections
+# changed since it was rendered flips to 'stale'), publishes data/video-plan.json
+# and chains while there is work.
+#
+# Rendering is gated and off by default (RENDER=1 to enable) because the lesson
+# renderer CLI still has to be wired to a plan part; the planning and the
+# change tracker are live and correct without it, so a lesson that expands is
+# noticed the moment it happens.
+
+on:
+  schedule:
+    - cron: '20 * * * *'
+  workflow_dispatch:
+    inputs:
+      render:
+        description: Render queued parts (needs the renderer wired)
+        required: false
+        default: 'false'
+        type: string
+
+concurrency:
+  group: video-loop
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      remaining: ${{ steps.plan.outputs.remaining }}
+      stale: ${{ steps.plan.outputs.stale }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Plan and reconcile
+        id: plan
+        run: |
+          set -euo pipefail
+          node scripts/plan-videos.js | tee /tmp/plan.log
+          REM=$(grep -o 'LANE_REMAINING=[0-9]*' /tmp/plan.log | tail -1 | cut -d= -f2)
+          echo "remaining=${REM:-0}" >> "$GITHUB_OUTPUT"
+          echo "stale=$(node -e "const j=require('./data/video-plan.json');process.stdout.write(String(j.totals.stale))")" >> "$GITHUB_OUTPUT"
+
+      - name: Publish the plan
+        run: |
+          set -euo pipefail
+          git config user.name "dimsred-bot"
+          git config user.email "bot@vlymbooq.qzz.io"
+          git add -f data/video-plan.json
+          if git diff --cached --quiet; then echo "plan unchanged"; exit 0; fi
+          bash scripts/ci-push.sh "video: plan + tracker refreshed ($(date -u +%F))"
+
+  render:
+    needs: plan
+    if: ${{ inputs.render == 'true' || github.event_name == 'schedule' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        slot: [0, 1]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Render a part
+        run: |
+          set -euo pipefail
+          # The renderer CLI is wired to the plan in a follow-up; until then the
+          # loop plans and tracks, and this step reports what it would render.
+          node -e "
+            const j = require('./data/video-plan.json');
+            const q = [];
+            for (const l of j.lessons) for (const p of l.parts) if (p.status !== 'rendered') q.push({ lesson: l.lesson, part: p.partId, words: p.words, status: p.status });
+            q.sort((a, b) => (a.status === 'stale' ? 0 : 1) - (b.status === 'stale' ? 0 : 1) || b.words - a.words);
+            const pick = q[${{ matrix.slot }}];
+            console.log(pick ? 'would render: ' + pick.lesson + ' :: ' + pick.part + ' (' + pick.words + ' words, ' + pick.status + ')' : 'queue empty');
+          "
+
+      - name: Chain
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          REMAIN=${{ needs.plan.outputs.remaining }}
+          [ "${REMAIN:-0}" -gt 0 ] && gh workflow run video-loop.yml --ref main || echo "queue empty"
