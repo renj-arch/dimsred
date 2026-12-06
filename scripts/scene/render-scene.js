@@ -410,15 +410,15 @@ html,body{width:100%;height:100%;overflow:hidden;background:${SHEET};color:${INK
 .shows{font-family:${FONT};font-size:17px;color:${MUTED};margin:0 0 6px;font-style:italic}
 .transcript{position:absolute;left:52px;right:52px;bottom:24px;font-family:${FONT};font-size:22px;line-height:1.35;
   text-align:center;color:${INK}}
-.transcript .w{opacity:.16;transition:opacity .08s linear}
-.transcript .w.on{opacity:1}
+.transcript .sent{display:none}
+.transcript .sent.on{display:inline}
 `;
 
 function sceneHtml(scene, meta) {
   const kick = esc(scene.topic || scene.title || '');
   const num = 'Scene ' + String(meta.index + 1).padStart(2, '0') + ' / ' + String(meta.total).padStart(2, '0');
-  const words = (Array.isArray(scene.narration) ? scene.narration.join(' ') : String(scene.narration || '')).split(/\s+/).filter(Boolean);
-  const transcript = words.map((w, i) => '<span class="w" data-i="' + i + '">' + esc(w) + '</span>').join(' ');
+  const sents = (Array.isArray(scene.narration) ? scene.narration : [String(scene.narration || '')]).map((x) => String(x || '').trim()).filter(Boolean);
+  const transcript = sents.map((s, i) => '<span class="sent" data-i="' + i + '">' + esc(s) + '</span>').join(' ');
   const shows = scene.caption ? '<div class="shows">' + esc(scene.caption) + '</div>' : '';
   return `<!DOCTYPE html><html><head><meta charset="utf-8"><style>${CSS}</style></head><body>
 <div class="stage">
@@ -431,7 +431,7 @@ function sceneHtml(scene, meta) {
 <script>
 (function(){
   function clamp(v){return Math.max(0,Math.min(1,v));}
-  var ws = document.querySelectorAll('.transcript .w');
+  var ws = document.querySelectorAll('.transcript .sent');
   function seek(p){
     document.querySelectorAll('.el').forEach(function(el){
       var at=parseFloat(el.dataset.at||'0'), d=parseFloat(el.dataset.dur||'0.1');
@@ -458,9 +458,11 @@ function sceneHtml(scene, meta) {
         el.style.transform='translateY('+((1-lp)*14)+'px)';
       }
     });
-    // Word-by-word transcript: reveal the words as they are spoken.
-    var on = Math.floor((p||0) * ws.length);
-    for (var i=0;i<ws.length;i++){ if(i<=on) ws[i].classList.add('on'); else ws[i].classList.remove('on'); }
+    // Caption: reveal sentence by sentence as it is spoken (readable, not
+    // word-by-word). The VISUALS are what build up phrase by phrase.
+    var ss = document.querySelectorAll('.transcript .sent');
+    var on = Math.floor((p||0) * ss.length);
+    for (var i=0;i<ss.length;i++){ if(i===on) ss[i].classList.add('on'); else ss[i].classList.remove('on'); }
   }
   window.__seek=seek; seek(0);
 })();
