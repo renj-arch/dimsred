@@ -90,8 +90,15 @@ function main() {
   if (!gate.eligible && !has('allow-unaudited')) {
     console.error('refusing to plan video from an unaudited lesson:');
     (gate.reasons || []).forEach((x) => console.error('  - ' + x));
-    console.error('run --audit, or pass --allow-unaudited to override (will be recorded in the playlist).');
-    process.exit(2);
+    // Record the skip so the auto-chain moves on to the next lesson instead of
+    // stopping, and so next-lesson.js never picks this one again.
+    const skipFile = path.join(ROOT, 'data', 'scenes', '_skipped.json');
+    let sk = {};
+    try { sk = JSON.parse(fs.readFileSync(skipFile, 'utf8')); } catch (e) {}
+    sk[slugify(rel)] = { lesson: rel, reason: 'fact audit not clean', at: new Date().toISOString(), reasons: gate.reasons || [] };
+    try { fs.writeFileSync(skipFile, JSON.stringify(sk, null, 2) + '\n'); } catch (e) {}
+    console.log('SKIPPED ' + rel + ' (recorded in data/scenes/_skipped.json)');
+    process.exit(0);
   }
 
   let parts = buildParts(doc, {

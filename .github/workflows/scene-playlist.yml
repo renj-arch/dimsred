@@ -1,29 +1,31 @@
 name: Scene playlist
 
-# Plans and renders a 2D hand-drawn infographic documentary part by part.
+# Renders 2D hand-drawn lesson videos, part by part, and chains itself.
 #
-# Two modes:
-#   plan + render  -> give a topic (or a prompt file); the model writes the scene
-#                     spec, then every scene is rendered as its own part.
-#   render only    -> give an existing spec path.
+# Modes:
+#   auto        -> pick the next unrendered UPSC lesson, render it, chain onward
+#   lesson      -> render one named lesson
+#   plan+render -> the model writes the scenes from a topic/prompt, then renders
+#   render      -> render an existing spec
 #
-# Each scene becomes media/scenes/<id>/part-NN.mp4; the full film is
-# media/scenes/<id>.mp4; data/scenes/<id>.playlist.json lists the parts.
+# Every part: media/scenes/<id>/part-NN.mp4. The continuous film is
+# media/scenes/<id>.mp4. data/scenes/<id>.playlist.json lists the parts, and
+# videos.html (the live page) is rebuilt from all playlists after each run.
 #
-#   gh workflow run scene-playlist.yml -f topic="The Eighteen Mahāpurāṇas ..." -f scenes=12
-#   gh workflow run scene-playlist.yml -f spec=data/scenes/puranas.json
+#   gh workflow run scene-playlist.yml -f mode=auto
+#   gh workflow run scene-playlist.yml -f mode=lesson -f lesson=upsc/course/.../lesson-x.html
 
 on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'plan+render or render'
+        description: 'auto | lesson | plan+render | render'
         required: true
         default: 'render'
         type: choice
-        options: [render, plan+render, lesson]
+        options: [auto, lesson, plan+render, render]
       spec:
-        description: 'Scene spec path (render mode), e.g. data/scenes/puranas.json'
+        description: 'Scene spec path (render mode)'
         required: false
         default: 'data/scenes/puranas.json'
       topic:
@@ -31,23 +33,23 @@ on:
         required: false
         default: ''
       prompt_file:
-        description: 'Brief as a file, e.g. data/scenes/prompts/puranas.md (plan mode)'
+        description: 'Brief as a file (plan mode)'
         required: false
         default: ''
       id:
         description: 'Slug for the output'
         required: false
-        default: 'puranas'
+        default: ''
       lesson:
         description: 'Lesson path (lesson mode)'
         required: false
         default: ''
       parts:
-        description: 'Max parts in lesson mode; 0 = every part'
+        description: 'Max parts in lesson/auto mode; 0 = every part'
         required: false
         default: '0'
       audit:
-        description: 'Run the fact audit on the lesson first (lesson mode)'
+        description: 'Run the fact audit on the lesson first'
         required: false
         default: 'true'
       scenes:
@@ -61,6 +63,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: scene-playlist
@@ -74,8 +77,11 @@ jobs:
       PIPER_VOICE: ${{ inputs.voice || 'en_US-lessac-medium' }}
       PIPER_DATA_DIR: .cache/piper
       PYTHON: python3
+      # Model router: NVIDIA Nemotron first, then the fallbacks. The id is a repo
+      # variable so it can be changed without editing this file.
       NVAPI: '1'
       NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+      NVIDIA_MODEL: ${{ vars.NVIDIA_MODEL || 'nvidia/nemotron-3-super-vl-120b-a12b' }}
       GROQ: '1'
       GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
       OPENROUTER: '1'
@@ -118,14 +124,36 @@ jobs:
           path: .cache/piper
           key: scene-piper-${{ inputs.voice || 'en_US-lessac-medium' }}
 
-      - name: Split the lesson into parts (facts first)
-        if: ${{ inputs.mode == 'lesson' }}
+      - name: Pick the next lesson (auto)
+        id: next
+        if: ${{ inputs.mode == 'auto' }}
         run: |
           set -euo pipefail
+          OUT=$(node scripts/scene/next-lesson.js | tee /dev/stderr)
+          LESSON=$(echo "$OUT" | sed -n 's/^LESSON=//p')
+          ID=$(echo "$OUT" | sed -n 's/^ID=//p')
+          REM=$(echo "$OUT" | sed -n 's/^REMAINING=//p')
+          echo "lesson=$LESSON" >> "$GITHUB_OUTPUT"
+          echo "id=$ID" >> "$GITHUB_OUTPUT"
+          echo "remaining=${REM:-0}" >> "$GITHUB_OUTPUT"
+          echo "next lesson: ${LESSON:-none} (remaining ${REM:-0})"
+
+      - name: Split the lesson into parts (facts first)
+        id: split
+        if: ${{ inputs.mode == 'lesson' || inputs.mode == 'auto' }}
+        run: |
+          set -euo pipefail
+          LESSON="${{ inputs.lesson }}"
+          ID="${{ inputs.id }}"
+          if [ "${{ inputs.mode }}" = "auto" ]; then LESSON="${{ steps.next.outputs.lesson }}"; ID="${{ steps.next.outputs.id }}"; fi
+          if [ -z "$LESSON" ]; then echo "queue empty — nothing to split"; exit 0; fi
+          if [ -z "$ID" ]; then ID=$(echo "$LESSON" | sed 's#^upsc/course/##; s#\.html$##; s#/#-#g' | tr 'A-Z' 'a-z'); fi
+          echo "id=$ID" >> "$GITHUB_OUTPUT"
+          echo "lesson=$LESSON" >> "$GITHUB_OUTPUT"
           node scripts/scene/lesson-scenes.js \
-            --lesson "${{ inputs.lesson }}" \
+            --lesson "$LESSON" --id "$ID" \
             --parts "${{ inputs.parts || '0' }}" \
-            --out "data/scenes/${{ inputs.id || 'lesson' }}.json" \
+            --out "data/scenes/$ID.json" \
             ${{ (inputs.audit || 'true') == 'true' && '--audit' || '' }}
 
       - name: Plan the scenes (model)
@@ -148,12 +176,18 @@ jobs:
           set -euo pipefail
           SPEC="${{ inputs.spec }}"
           if [ "${{ inputs.mode }}" = "plan+render" ]; then SPEC="data/scenes/${{ inputs.id || 'scene' }}.json"; fi
-          if [ "${{ inputs.mode }}" = "lesson" ]; then SPEC="data/scenes/${{ inputs.id || 'lesson' }}.json"; fi
+          if [ "${{ inputs.mode }}" = "lesson" ] || [ "${{ inputs.mode }}" = "auto" ]; then SPEC="data/scenes/${{ steps.split.outputs.id }}.json"; fi
+          if [ ! -f "$SPEC" ]; then echo "no spec at $SPEC — skipping (lesson likely skipped by the fact gate)"; echo "id=" >> "$GITHUB_OUTPUT"; exit 0; fi
           ID=$(basename "$SPEC" .json)
           echo "id=$ID" >> "$GITHUB_OUTPUT"
           node scripts/scene/build-playlist.js --spec "$SPEC" --tts piper --voice "$PIPER_VOICE"
 
+      - name: Rebuild the videos page
+        if: ${{ steps.render.outputs.id != '' }}
+        run: node scripts/scene/build-videos-page.js
+
       - name: Upload the parts
+        if: ${{ steps.render.outputs.id != '' }}
         uses: actions/upload-artifact@v4
         with:
           name: scene-playlist-${{ steps.render.outputs.id }}
@@ -166,6 +200,7 @@ jobs:
             data/scenes/${{ steps.render.outputs.id }}.playlist.json
 
       - name: Publish the playlist to the site
+        if: ${{ steps.render.outputs.id != '' }}
         run: |
           set -euo pipefail
           ID="${{ steps.render.outputs.id }}"
@@ -173,7 +208,16 @@ jobs:
           git config user.email "bot@vlymbooq.qzz.io"
           git add -f "media/scenes/$ID" "media/scenes/$ID.mp4" \
                      "data/scenes/$ID.json" "data/scenes/$ID.playlist.json" \
-                     "out/playlist-$ID/captions.srt" "out/playlist-$ID/captions.vtt" \
-                     "out/playlist-$ID/chapters.txt" 2>/dev/null || true
+                     data/scenes/_skipped.json videos.html 2>/dev/null || true
           if git diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
-          bash scripts/ci-push.sh "scene: playlist for $ID (2D infographic, piper)"
+          bash scripts/ci-push.sh "scene: playlist for $ID (2D lesson video, piper)"
+
+      - name: Chain to the next lesson
+        if: ${{ always() && inputs.mode == 'auto' && steps.split.outputs.id != '' && steps.render.outputs.id != '' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # One lesson per run; the next run picks the next unrendered lesson
+          # and stops itself when the queue is empty.
+          gh workflow run scene-playlist.yml --ref "${{ github.ref_name }}" -f mode=auto || \
+            echo "::warning::could not re-dispatch the next lesson"

@@ -257,10 +257,10 @@ jobs:
 
       - name: Strip the lecture and video sections
         run: |
-          # The owner removed video lessons and the spoken-lecture page; Films
-          # stays. Doing it here means a lane that regenerates either page (or
-          # re-adds its nav entry) cannot put them back on the live site.
-          node scripts/strip-videos.js .
+          # The owner now wants the 2D videos, so the strip is disabled: it used
+          # to delete the video hub and every "Videos"/"Lectures" nav link. The
+          # /videos page and its links must survive the deploy.
+          echo "strip-videos disabled: videos are back"; lane_noop=1
 
       - name: Rebuild slim live tree (orphan root)
         run: |
