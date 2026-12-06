@@ -104,7 +104,7 @@ a{color:var(--gold)}
 <h1>Videos</h1>
 <p class="lede">2D hand-drawn explainers, built from the lesson text and its own diagrams. Watch the continuous film or step through the parts.</p>
 ${cards}${empty}
-<footer>vlymbooq · <a href="index.html">home</a></footer>
+<footer>© vlymbooq · <a href="index.html">home</a></footer>
 </div>
 <script>
 document.querySelectorAll('.pl').forEach(function(pl){
