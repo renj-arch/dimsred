@@ -21,7 +21,7 @@ on:
         required: true
         default: 'render'
         type: choice
-        options: [render, plan+render]
+        options: [render, plan+render, lesson]
       spec:
         description: 'Scene spec path (render mode), e.g. data/scenes/puranas.json'
         required: false
@@ -35,9 +35,21 @@ on:
         required: false
         default: ''
       id:
-        description: 'Slug for the output (plan mode)'
+        description: 'Slug for the output'
         required: false
         default: 'puranas'
+      lesson:
+        description: 'Lesson path (lesson mode)'
+        required: false
+        default: ''
+      parts:
+        description: 'Max parts in lesson mode; 0 = every part'
+        required: false
+        default: '0'
+      audit:
+        description: 'Run the fact audit on the lesson first (lesson mode)'
+        required: false
+        default: 'true'
       scenes:
         description: 'Number of scenes (plan mode)'
         required: false
@@ -106,6 +118,16 @@ jobs:
           path: .cache/piper
           key: scene-piper-${{ inputs.voice || 'en_US-lessac-medium' }}
 
+      - name: Split the lesson into parts (facts first)
+        if: ${{ inputs.mode == 'lesson' }}
+        run: |
+          set -euo pipefail
+          node scripts/scene/lesson-scenes.js \
+            --lesson "${{ inputs.lesson }}" \
+            --parts "${{ inputs.parts || '0' }}" \
+            --out "data/scenes/${{ inputs.id || 'lesson' }}.json" \
+            ${{ (inputs.audit || 'true') == 'true' && '--audit' || '' }}
+
       - name: Plan the scenes (model)
         if: ${{ inputs.mode == 'plan+render' }}
         run: |
@@ -126,6 +148,7 @@ jobs:
           set -euo pipefail
           SPEC="${{ inputs.spec }}"
           if [ "${{ inputs.mode }}" = "plan+render" ]; then SPEC="data/scenes/${{ inputs.id || 'scene' }}.json"; fi
+          if [ "${{ inputs.mode }}" = "lesson" ]; then SPEC="data/scenes/${{ inputs.id || 'lesson' }}.json"; fi
           ID=$(basename "$SPEC" .json)
           echo "id=$ID" >> "$GITHUB_OUTPUT"
           node scripts/scene/build-playlist.js --spec "$SPEC" --tts piper --voice "$PIPER_VOICE"

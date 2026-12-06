@@ -43,6 +43,7 @@ async function main() {
     id,
     series: spec.series || '',
     title: spec.title || '',
+    factAudit: spec.factAudit || null,
     generatedAt: new Date().toISOString(),
     durationSec: res.durationSec,
     parts: res.parts.map((p) => ({

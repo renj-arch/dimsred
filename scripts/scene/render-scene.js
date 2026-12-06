@@ -94,10 +94,20 @@ function layout(scene) {
     shapes.push(o); seq.push(o); return o;
   };
 
-  // An illustration (e.g. the manuscript) contributes ordered pieces first.
+  // An illustration contributes ordered pieces first. It is either a library
+  // illustration by name, or an inline SVG (a lesson's own passage cartoon).
   if (scene.illustration) {
-    for (const pc of illustrations.pieces(scene.illustration)) {
-      push({ mode: pc.mode, drawEl: pc.mode === 'ink', inner: pc.svg, at: pc.at });
+    if (scene.illustration.svg) {
+      const s = scene.illustration;
+      const vb = (/viewBox="([^"]+)"/i.exec(s.svg) || [])[1] || '0 0 560 320';
+      const inner = String(s.svg).replace(/^[\s\S]*?<svg[^>]*>/i, '').replace(/<\/svg>\s*$/i, '');
+      const x = s.x != null ? s.x : 150, y = s.y != null ? s.y : 55, w = s.w || 700, h = s.h || 400;
+      push({ mode: 'fill', at: 0.03, inner: '<svg x="' + x + '" y="' + y + '" width="' + w + '" height="' + h +
+        '" viewBox="' + vb + '" preserveAspectRatio="xMidYMid meet">' + inner + '</svg>' });
+    } else {
+      for (const pc of illustrations.pieces(scene.illustration)) {
+        push({ mode: pc.mode, drawEl: pc.mode === 'ink', inner: pc.svg, at: pc.at });
+      }
     }
   }
 
