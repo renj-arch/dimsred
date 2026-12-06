@@ -1,0 +1,116 @@
+name: Scene video
+
+# Renders a 2D hand-drawn infographic video from a scene spec (data/scenes/*.json).
+# The illustrations are SVG (the toolchain has no image model), built with the
+# pen-and-ink figure kit; every object, arrow and label is its own group and is
+# animated on its own cue by render-scene.js. Piper reads the narration, ffmpeg
+# encodes. This is the replacement for the retired Blender film lane.
+#
+#   gh workflow run scene-video.yml -f spec=data/scenes/puranas.json
+
+on:
+  workflow_dispatch:
+    inputs:
+      spec:
+        description: 'Scene spec path, e.g. data/scenes/puranas.json'
+        required: true
+        default: 'data/scenes/puranas.json'
+      voice:
+        description: 'Piper voice'
+        required: false
+        default: 'en_US-lessac-medium'
+      width:
+        description: 'Width'
+        required: false
+        default: '1920'
+      height:
+        description: 'Height'
+        required: false
+        default: '1080'
+      fps:
+        description: 'Frames per second'
+        required: false
+        default: '12'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: scene-video
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      PIPER_VOICE: ${{ inputs.voice || 'en_US-lessac-medium' }}
+      PIPER_DATA_DIR: .cache/piper
+      PYTHON: python3
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install ffmpeg, Python and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-liberation python3 python3-pip
+
+      - name: Install Node dependencies
+        run: npm ci
+
+      - name: Install Chromium for frame capture
+        run: npx playwright install --with-deps chromium
+
+      - name: Install Piper
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install piper-tts==1.8.0
+
+      - name: Cache the Piper voice
+        uses: actions/cache@v4
+        with:
+          path: .cache/piper
+          key: scene-piper-${{ inputs.voice || 'en_US-lessac-medium' }}
+
+      - name: Render the scene video
+        id: render
+        run: |
+          set -euo pipefail
+          ID=$(basename "${{ inputs.spec }}" .json)
+          node scripts/scene/render-scene.js \
+            --spec "${{ inputs.spec }}" \
+            --out "out/scene-$ID" \
+            --tts piper --voice "$PIPER_VOICE" \
+            --width "${{ inputs.width || '1920' }}" \
+            --height "${{ inputs.height || '1080' }}" \
+            --fps "${{ inputs.fps || '12' }}" | tee /tmp/scene.log
+          echo "id=$ID" >> "$GITHUB_OUTPUT"
+          mkdir -p media/scenes
+          cp "out/scene-$ID/$ID.mp4" "media/scenes/$ID.mp4"
+
+      - name: Upload the video
+        uses: actions/upload-artifact@v4
+        with:
+          name: scene-${{ steps.render.outputs.id }}
+          if-no-files-found: error
+          retention-days: 14
+          path: media/scenes/${{ steps.render.outputs.id }}.mp4
+
+      - name: Publish the video to the site
+        run: |
+          set -euo pipefail
+          ID="${{ steps.render.outputs.id }}"
+          git config user.name "vlymbooq-bot"
+          git config user.email "bot@vlymbooq.qzz.io"
+          git add -f "media/scenes/$ID.mp4" "data/scenes/$ID.rendered.json" 2>/dev/null || true
+          if git diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
+          bash scripts/ci-push.sh "scene: render $ID (2D infographic, piper)"
