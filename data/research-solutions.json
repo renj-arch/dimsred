@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T20:05:44.573Z",
+  "updatedAt": "2026-12-06T06:22:26.005Z",
   "note": "Original methods from the Vlymbooq Research Team. Every published method is checked against an independent solve. \"Original\" means original to this lab; no world-first claim is made.",
   "solutions": [
     {
@@ -38030,6 +38030,188 @@
       "note": "The Scientist and Verifier disagreed; this method is kept for review, not published as verified.",
       "model": "qwen3.5:9b",
       "generatedAt": "2026-12-05T20:05:35.283Z"
+    },
+    {
+      "id": "e2e292809a4f339b",
+      "exam": "nda",
+      "paperSlug": "full-2026-12-05-nda-maths",
+      "paperTitle": "NDA — Mathematics (Full Paper)",
+      "paperPath": "nda/mock-tests/full-2026-12-05-nda-maths.html",
+      "paperFile": "full-2026-12-05-nda-maths.json",
+      "questionNumber": 1,
+      "section": "Mathematics",
+      "question": "A government office has a project requiring exactly 320 work‑units to be completed. Team X consists of 5 workers, each capable of completing 4 units per hour. Team Y consists of 3 workers, each capable of completing 6 units per hour. Both teams work together for the first 4 hours, after which Team X leaves and only Team Y continues. After a total of 10 hours from the start, 60 work‑units are still left. The office decides to hire additional workers, each having the same efficiency as a worker of Team Y, to finish the remaining work in the next 2 hours. How many additional workers should be hired?",
+      "options": [
+        {
+          "label": "A",
+          "text": "A) 1",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "B) 2",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "C) 3",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "D) 4",
+          "correct": false
+        }
+      ],
+      "key": "B",
+      "answer": "B",
+      "verified": false,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Calculate Team X rate: 5 workers × 4 units/hour = 20 units/hour",
+        "Calculate Team Y rate: 3 workers × 6 units/hour = 18 units/hour",
+        "Combined rate for first 4 hours: 20 + 18 = 38 units/hour",
+        "Work done in first 4 hours: 38 × 4 = 152 units",
+        "Team Y works alone for next 6 hours (hours 4-10): 18 × 6 = 108 units",
+        "Total work done in 10 hours: 152 + 108 = 260 units"
+      ],
+      "verifierCheck": "Team X rate: 5 workers × 4 units/hour = 20 units/hour. Team Y rate: 3 workers × 6 units/hour = 18 units/hour. Combined rate for first 4 hours: 20 + 18 = 38 units/hour. Work done in first 4 hours: 38 × 4 = 152 units. Team Y alone for next 6 hours (hours 4 to 10): 18 × 6 = 108 units. Total work done in 10 hours: 152 + 108 = 260 units. Remaining work: 320 - 260 = 60 units (matches given). To finish 60 units in 2 hours, required rate = 60/2 = 30 units/hour. Current Team Y rate = 18 units/hour. Additional rate needed = 30 - 18 = 12 units/hour. Each additional worker (Team Y efficiency) provides 6 units/hour. Number of additional workers = 12/6 = 2.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Backsolve Check",
+          "idea": "Test option B (2 workers) to verify it finishes exactly on time",
+          "kind": "estimate",
+          "seconds": 10,
+          "steps": [
+            "Assume 2 extra Y-workers hired (total Y = 5).",
+            "Rate of 5 Y-workers = 5 × 6 = 30 u/h.",
+            "In last 2 hours they produce 30 × 2 = 60 units.",
+            "Matches the 60 units remaining exactly.",
+            "Therefore 2 workers is correct."
+          ]
+        },
+        {
+          "name": "Rate & Deficit",
+          "idea": "Compute combined rate, find remaining work, divide by new team rate",
+          "kind": "shortcut",
+          "seconds": 15,
+          "steps": [
+            "Team X rate: 5×4 = 20 u/h. Team Y rate: 3×6 = 18 u/h.",
+            "Together 10 hours: 4h × 38 + 6h × 18 = 152 + 108 = 260 units done.",
+            "Remaining = 320 − 260 = 60 units.",
+            "Need 60 units in 2 hours → required rate = 30 u/h.",
+            "Current Team Y rate = 18 u/h. Extra rate needed = 12 u/h.",
+            "Each new worker = 6 u/h → 12 ÷ 6 = 2 workers."
+          ]
+        }
+      ],
+      "status": "review",
+      "note": "The Scientist and Verifier disagreed; this method is kept for review, not published as verified.",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-06T06:21:53.553Z"
+    },
+    {
+      "id": "db4b7757e6399ecb",
+      "exam": "nda",
+      "paperSlug": "full-2026-12-05-nda-maths",
+      "paperTitle": "NDA — Mathematics (Full Paper)",
+      "paperPath": "nda/mock-tests/full-2026-12-05-nda-maths.html",
+      "paperFile": "full-2026-12-05-nda-maths.json",
+      "questionNumber": 2,
+      "section": "Mathematics",
+      "question": "Three friends A, B and C start a partnership business on 1st January with capitals in the ratio 5:3:2. After 4 months, A withdraws half of his capital. After 6 months, B adds an amount equal to 50% of his initial capital. After 8 months, C leaves the business and a new partner D joins with a capital equal to 40% of the total initial capital of A, B and C. At the end of the year, the total profit is ₹1,17,000. What is D's share of the profit?",
+      "options": [
+        {
+          "label": "A",
+          "text": "₹16,000",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "₹15,000",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "₹17,000",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "₹18,000",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "B",
+      "verified": true,
+      "answerAgreesWithKey": false,
+      "canonicalSteps": [
+        "Let initial capitals be 5x, 3x, 2x for A, B, C respectively. Total initial capital = 10x.",
+        "A: 5x for 4 months, then 2.5x for 8 months. Capital-months = 5x×4 + 2.5x×8 = 20x + 20x = 40x.",
+        "B: 3x for 6 months, then 4.5x for 6 months. Capital-months = 3x×6 + 4.5x×6 = 18x + 27x = 45x.",
+        "C: 2x for 8 months. Capital-months = 2x×8 = 16x.",
+        "D joins after 8 months with capital = 40% of 10x = 4x for 4 months. Capital-months = 4x×4 = 16x.",
+        "Total capital-months = 40x+45x+16x+16x = 117x. D's share = (16x/117x)×1,17,000 = 16,000."
+      ],
+      "verifierCheck": "Let initial capitals be 5x, 3x, 2x for A, B, C. Total initial = 10x. A: 5x for 4 months, then 2.5x for 8 months => capital-months = 5x*4 + 2.5x*8 = 20x + 20x = 40x. B: 3x for 6 months, then 4.5x for 6 months => 3x*6 + 4.5x*6 = 18x + 27x = 45x. C: 2x for 8 months => 16x. D joins after 8 months (4 months left) with capital = 40% of 10x = 4x => 4x*4 = 16x. Total capital-months = 40x+45x+16x+16x = 117x. D's share = (16x/117x)*117000 = 16000. Option A.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Weighted Ratio Shortcut",
+          "idea": "Compute each partner's time-weighted capital ratio directly",
+          "kind": "shortcut",
+          "seconds": 25,
+          "steps": [
+            "Write time segments: A(5,4; 2.5,8), B(3,6; 4.5,6), C(2,8), D(4,4).",
+            "Multiply capital×months: A=20+20=40, B=18+27=45, C=16, D=16.",
+            "Sum = 117. D ratio = 16/117.",
+            "Profit = 1,17,000 ÷ 117 = 1,000 per unit.",
+            "D share = 16 × 1,000 = 16,000."
+          ]
+        },
+        {
+          "name": "Month-Capital Units",
+          "idea": "Use ratio numbers as capital; compute month-capital units directly",
+          "kind": "shortcut",
+          "seconds": 30,
+          "steps": [
+            "Let initial capitals be 5, 3, 2 units (ratio values). Total initial = 10 units.",
+            "A: 5×4 + 2.5×8 = 20+20 = 40 unit-months.",
+            "B: 3×6 + 4.5×6 = 18+27 = 45 unit-months.",
+            "C: 2×8 = 16 unit-months.",
+            "D: joins month 9 with 40% of 10 = 4 units for 4 months = 16 unit-months.",
+            "Total units = 40+45+16+16 = 117. D share = (16/117)×1,17,000 = 16,000."
+          ]
+        },
+        {
+          "name": "LCM Scaling",
+          "idea": "Scale capitals to avoid fractions; use LCM of denominators (2)",
+          "kind": "shortcut",
+          "seconds": 35,
+          "steps": [
+            "Multiply ratio 5:3:2 by 2 → A=10, B=6, C=4 (total initial=20).",
+            "A: 10×4 + 5×8 = 40+40 = 80.",
+            "B: 6×6 + 9×6 = 36+54 = 90.",
+            "C: 4×8 = 32.",
+            "D: 40% of 20 = 8 for 4 months = 32.",
+            "Total = 80+90+32+32 = 234. D share = (32/234)×1,17,000 = 16,000."
+          ]
+        }
+      ],
+      "status": "review",
+      "note": "The lab answer differs from the answer key in the paper; kept for review.",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-06T06:22:18.617Z"
     }
   ]
 }
