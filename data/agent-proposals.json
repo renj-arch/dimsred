@@ -1,17 +1,37 @@
 {
  "meta": {
-  "generatedAt": "2026-12-04T02:33:19.378Z",
+  "generatedAt": "2026-12-06T09:41:09.017Z",
   "model": "qwen3.5:9b",
   "note": "Unreviewed improvement suggestions written by the site's own runner model. The owner approves by filing one as a GitHub issue — nothing is implemented automatically.",
   "count": 60,
   "lastAttempt": {
-   "at": "2026-12-04T02:33:19.378Z",
+   "at": "2026-12-06T09:41:09.017Z",
    "ok": true,
-   "count": 4,
-   "dropped": 1
+   "count": 2,
+   "dropped": 3
   }
  },
  "proposals": [
+  {
+   "id": "prp-mxbnix3t-1",
+   "at": "2026-12-06T09:41:09.017Z",
+   "title": "Seed mains bank from invented pool to grow hand-authored content",
+   "why": "Mains page has only 19 hand-authored questions and a frozen AI batch from 29 days ago (2026-11-07), while invented pool holds 770 questions across difficulties.",
+   "idea": "Add a GitHub Action step that samples 50-100 high-quality questions from invented pool (mental.html) by difficulty mix, converts to mains format, and appends to data/mains-bank.json with 'unreviewed practice material' label. Run weekly via workflow_dispatch or schedule.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mxbnix3t-2",
+   "at": "2026-12-06T09:41:09.017Z",
+   "title": "Add visible Next button to Homepage and Ask Engine quiz flows",
+   "why": "Browser test shows 'flow-skipped on Homepage — no visible Next button' and same for Ask Engine; 18/23 pages passed but quiz flows unexercised due to missing UI element.",
+   "idea": "Ensure quiz container renders a 'Next' button with data-testid='quiz-next' on both pages. Add minimal CSS to make it visible (not hidden by z-index or opacity). Update browser test to click and verify navigation. No logic change, only DOM guarantee.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
   {
    "id": "prp-mx8dd0ya-1",
    "at": "2026-12-04T02:33:19.378Z",
@@ -590,26 +610,6 @@
    "idea": "Create a GitHub Action or Node script that periodically selects a random subset of questions from the 'invented pool' JSON data to populate the 'frozen AI batch' on the main page, increasing content availability without manual review.",
    "effort": "small",
    "risk": "low",
-   "status": "new"
-  },
-  {
-   "id": "prp-mvj6bv6a-2",
-   "at": "2026-10-22T06:42:31.186Z",
-   "title": "Parse tutor-questions lane robustness",
-   "why": "Recent failures show the model sometimes outputs non-array JSON or insufficient question counts (e.g., only 2 of 5 valid).",
-   "idea": "Update the request handler script to wrap the LLM output in a try-catch block that attempts to extract the first valid JSON array from the text response, and if the count is below the minimum threshold, automatically retry the generation with adjusted parameters or fallback logic.",
-   "effort": "medium",
-   "risk": "low",
-   "status": "new"
-  },
-  {
-   "id": "prp-mvj6bv6a-3",
-   "at": "2026-10-22T06:42:31.186Z",
-   "title": "Auto-fix corpus fill pipeline",
-   "why": "The fault board indicates a 'Corpus fill run in progress' for daily-feed-fill #36, suggesting the automated filling mechanism is active but potentially stalled or needs monitoring.",
-   "idea": "Implement a lightweight watcher script that checks the status of the 'daily-feed-fill' process defined in the GitHub Actions workflow; if it runs longer than a set timeout without updating the corpus count, trigger a restart of the specific step to prevent silent hangs.",
-   "effort": "small",
-   "risk": "medium",
    "status": "new"
   }
  ]
