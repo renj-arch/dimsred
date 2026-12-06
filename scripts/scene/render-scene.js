@@ -54,6 +54,22 @@ function synthesize(scenes, outDir, opts) {
   const durations = JSON.parse(fs.readFileSync(path.join(vdir, 'durations.json'), 'utf8')).durations;
   return texts.map((t, i) => ({ file: path.join(vdir, 'audio-' + String(i).padStart(4, '0') + '.wav'), duration: durations[i] || 0 }));
 }
+
+// Music bed: loops a source file to `duration` seconds with fade in/out, used
+// as a low bed under the narration on the final film. Parts keep clean speech.
+function musicBed(duration, musicPath, outWav) {
+  // Loop the source enough to cover `duration`, then trim exactly to it.
+  sh('ffmpeg', ['-y', '-stream_loop', '99', '-i', musicPath, '-t', duration.toFixed(3),
+    '-c:a', 'pcm_s16le', outWav]);
+  // Fade in first 1.5s, fade out last 1.5s so it sits under speech cleanly.
+  const fin = Math.min(1.5, duration / 3);
+  const foutStart = Math.max(0, duration - fin);
+  sh('ffmpeg', ['-y', '-i', outWav, '-af',
+    'afade=t=in:st=0:d=' + fin.toFixed(2) + ',afade=t=out:st=' + foutStart.toFixed(2) + ':d=' + fin.toFixed(2),
+    outWav + '.fade', '-c:a', 'pcm_s16le']);
+  fs.renameSync(outWav + '.fade', outWav);
+  return outWav;
+}
 function esc(s) {
   return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
@@ -220,6 +236,14 @@ function layout(scene) {
     }
     if (el.kind === 'icon') {
       push({ draw: true, drawEl: true, inner: iconMarkup(el) });
+      continue;
+    }
+    if (el.kind === 'illustration') {
+      // A full drawn figure (Vishnu, Shiva, Devi, temple…) — each stroke is its
+      // own animated piece on its own `at` cue.
+      for (const pc of illustrations.pieces(el.illustration)) {
+        push({ mode: pc.mode, drawEl: pc.mode === 'ink', inner: pc.svg, at: pc.at });
+      }
       continue;
     }
   }
@@ -430,8 +454,20 @@ async function renderScenes(spec, opts) {
 
   const listFile = path.join(outDir, 'clips.txt');
   fs.writeFileSync(listFile, clips.map((c) => "file '" + path.resolve(c).replace(/'/g, "'\\''") + "'").join('\n') + '\n', 'utf8');
-  const video = opts.outFile || path.join(outDir, 'scene.mp4');
-  sh('ffmpeg', ['-y', '-f', 'concat', '-safe', '0', '-i', listFile, '-c', 'copy', video]);
+  const speechVideo = path.join(outDir, 'speech.mp4');
+  sh('ffmpeg', ['-y', '-f', 'concat', '-safe', '0', '-i', listFile, '-c', 'copy', speechVideo]);
+
+  // Music bed mixed under the narration on the full film. Parts stay clean.
+  const video = opts.outFile || path.join(outDir, (spec.id || 'scene') + '.mp4');
+  if (opts.musicPath && fs.existsSync(opts.musicPath)) {
+    const bed = path.join(outDir, 'music-bed.wav');
+    musicBed(total, opts.musicPath, bed);
+    sh('ffmpeg', ['-y', '-i', speechVideo, '-i', bed,
+      '-filter_complex', '[0:a]volume=1.0[a0];[1:a]volume=0.22[a1];[a0][a1]amix=inputs=2:duration=first:dropout_transition=2',
+      '-c:v', 'copy', '-c:a', 'aac', '-b:a', '128k', '-shortest', video]);
+  } else {
+    sh('ffmpeg', ['-y', '-i', speechVideo, '-c', 'copy', video]);
+  }
 
   // Sidecars: burned captions are inside the clip; ship a .srt + .vtt so the
   // site player and any downloader have real subtitles, plus a chapters file.
@@ -470,6 +506,7 @@ async function main() {
     voice: arg('voice', process.env.PIPER_VOICE || 'en_US-lessac-medium'),
     piperData: process.env.PIPER_DATA_DIR || '',
     partsDir: arg('parts', '') || '',
+    musicPath: arg('music', '') || '',
     outFile: arg('outfile', path.join(outDir, (spec.id || 'scene') + '.mp4')),
     onProgress: (n, tot, s, dur) => console.log('  [' + n + '/' + tot + '] ' + (s.topic || '') + '  (' + dur.toFixed(1) + 's)')
   });
