@@ -1,36 +1,6 @@
 {
  "runs": [
   {
-   "at": "2026-12-06T09:41:09.017Z",
-   "model": "qwen3.5:9b",
-   "totalFixes": 2,
-   "byAgent": [
-    {
-     "agent": "proposals",
-     "count": 2
-    }
-   ],
-   "details": [
-    {
-     "agent": "proposals",
-     "fixes": [
-      {
-       "kind": "proposal",
-       "fix": "Seed mains bank from invented pool to grow hand-authored content",
-       "detail": "Mains page has only 19 hand-authored questions and a frozen AI batch from 29 days ago (2026-11-07), while invented pool holds 770 questions across difficulties.",
-       "text": "Add a GitHub Action step that samples 50-100 high-quality questions from invented pool (mental.html) by difficulty mix, converts to mains format, and appends to data/mains-bank.json with 'unreviewed practice material' label. Run weekly via workflow_dispatch or schedule."
-      },
-      {
-       "kind": "proposal",
-       "fix": "Add visible Next button to Homepage and Ask Engine quiz flows",
-       "detail": "Browser test shows 'flow-skipped on Homepage — no visible Next button' and same for Ask Engine; 18/23 pages passed but quiz flows unexercised due to missing UI element.",
-       "text": "Ensure quiz container renders a 'Next' button with data-testid='quiz-next' on both pages. Add minimal CSS to make it visible (not hidden by z-index or opacity). Update browser test to click and verify navigation. No logic change, only DOM guarantee."
-      }
-     ]
-    }
-   ]
-  },
-  {
    "at": "2026-12-06T13:25:58.768Z",
    "model": "rule-based (no LLM)",
    "totalFixes": 192,
@@ -268,8 +238,20 @@
     }
    ],
    "details": []
+  },
+  {
+   "at": "2026-12-06T15:43:33.710Z",
+   "model": "qwen3.5:9b",
+   "totalFixes": 0,
+   "byAgent": [
+    {
+     "agent": "mainsfresh",
+     "count": 0
+    }
+   ],
+   "details": []
   }
  ],
- "lastRun": "2026-12-06T15:41:27.847Z",
+ "lastRun": "2026-12-06T15:43:33.710Z",
  "model": "qwen3.5:9b"
 }
