@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T06:22:26.005Z",
+  "updatedAt": "2026-12-06T20:01:36.463Z",
   "note": "Original methods from the Vlymbooq Research Team. Every published method is checked against an independent solve. \"Original\" means original to this lab; no world-first claim is made.",
   "solutions": [
     {
@@ -38212,6 +38212,94 @@
       "note": "The lab answer differs from the answer key in the paper; kept for review.",
       "model": "qwen3.5:9b",
       "generatedAt": "2026-12-06T06:22:18.617Z"
+    },
+    {
+      "id": "52594cc96772eb27",
+      "exam": "cds",
+      "paperSlug": "full-2026-12-06-cds-maths",
+      "paperTitle": "CDS — Elementary Mathematics (Full Paper)",
+      "paperPath": "cds/mock-tests/full-2026-12-06-cds-maths.html",
+      "paperFile": "full-2026-12-06-cds-maths.json",
+      "questionNumber": 1,
+      "section": "Mathematics",
+      "question": "A tank of capacity 1200 litres is fitted with two inlet pipes A and B and a leak at the bottom. Pipe A fills at 50 L/min, pipe B at 30 L/min. The leak initially drains 10 L/min, but once the tank reaches half its capacity, the leak rate doubles. If all three are opened together, how long will it take to fill the tank completely?",
+      "options": [
+        {
+          "label": "A",
+          "text": "130/7 minutes",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "120/7 minutes",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "15 minutes",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "20 minutes",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Tank capacity = 1200 L, half capacity = 600 L.",
+        "Phase 1 (0 to 600 L): Net fill rate = 50 + 30 - 10 = 70 L/min. Time = 600 / 70 = 60/7 min.",
+        "Phase 2 (600 to 1200 L): Leak doubles to 20 L/min. Net fill rate = 50 + 30 - 20 = 60 L/min. Time = 600 / 60 = 10 min.",
+        "Total time = 60/7 + 10 = 60/7 + 70/7 = 130/7 min."
+      ],
+      "verifierCheck": "The tank capacity is 1200 L, so half capacity is 600 L. Phase 1 (0 to 600 L): Net fill rate = 50 + 30 - 10 = 70 L/min. Time to reach 600 L = 600/70 = 60/7 minutes. Phase 2 (600 to 1200 L): Leak doubles to 20 L/min, so net fill rate = 50 + 30 - 20 = 60 L/min. Volume to fill = 600 L. Time = 600/60 = 10 minutes. Total time = 60/7 + 10 = 60/7 + 70/7 = 130/7 minutes. This matches option A.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Mental Fraction Sum",
+          "idea": "Compute each stage as fraction of 600L; add mentally in 7ths",
+          "kind": "mnemonic",
+          "seconds": 5,
+          "steps": [
+            "Stage 1: 600/70 = 60/7 min (≈8.57)",
+            "Stage 2: 600/60 = 10 min = 70/7 min",
+            "Add: 60/7 + 70/7 = 130/7 min"
+          ]
+        },
+        {
+          "name": "Two-Stage Net Rate",
+          "idea": "Split at half-capacity where leak rate changes; compute time per stage",
+          "kind": "shortcut",
+          "seconds": 8,
+          "steps": [
+            "Stage 1 (0-600L): Net rate = 50+30-10 = 70 L/min; Time = 600/70 = 60/7 min",
+            "Stage 2 (600-1200L): Leak doubles to 20 L/min; Net rate = 50+30-20 = 60 L/min; Time = 600/60 = 10 min",
+            "Total = 60/7 + 10 = 60/7 + 70/7 = 130/7 min"
+          ]
+        },
+        {
+          "name": "Work Equation",
+          "idea": "Set up single equation with two time segments using capacity fractions",
+          "kind": "shortcut",
+          "seconds": 10,
+          "steps": [
+            "Let t1 = time to half (600L), t2 = time from half to full (600L)",
+            "Equation: (50+30-10)t1 = 600 and (50+30-20)t2 = 600",
+            "Solve: 70t1=600 => t1=60/7; 60t2=600 => t2=10; Sum = 130/7"
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-06T20:01:20.473Z"
     }
   ]
 }
