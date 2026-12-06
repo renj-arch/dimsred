@@ -1,0 +1,403 @@
+#!/usr/bin/env node
+'use strict';
+/**
+ * render-scene.js — the 2D scene renderer.
+ *
+ * Turns a scene spec into a hand-drawn infographic video. The style is the
+ * pen-and-ink figure kit (cream sheet, one black ink, muted gold/navy/red,
+ * hand-lettered stack): the illustrations are SVG, not AI raster art, because
+ * the toolchain has no image model — and SVG is the right choice anyway, since
+ * every object, arrow and label is its own group and can be animated on its own
+ * cue instead of a slideshow.
+ *
+ * Each element carries an `at` (0..1 of the scene). `window.__seek(p)` reveals
+ * elements in order (fade + rise) and draws connectors on (stroke-dashoffset),
+ * so the diagram assemblies itself as the narration plays.
+ *
+ *   node scripts/scene/render-scene.js --spec data/scenes/puranas.json \
+ *        --out out/scene-puranas --tts sapi
+ *
+ * Exports: buildSceneSvg, sceneHtml, renderScenes.
+ */
+const fs = require('fs');
+const path = require('path');
+const { spawnSync } = require('child_process');
+const { sapi, piper, ffprobeDuration } = require('../lesson-video/render');
+const illustrations = require('./illustrations');
+
+const ROOT = path.resolve(__dirname, '..', '..');
+
+function sh(cmd, args, opts) {
+  const r = spawnSync(cmd, args, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, ...(opts || {}) });
+  if (r.error) throw r.error;
+  if (r.status !== 0) throw new Error(cmd + ' failed (' + r.status + '): ' + (r.stderr || '').slice(-500));
+  return (r.stdout || '').trim();
+}
+
+// Batch-synthesise every scene with the repo's Piper wrapper (keeps the voice
+// loaded and downloads it on first use). Used on CI, where the `piper` binary
+// is not on PATH but python -m piper is. Returns [{file,duration}] and writes a
+// durations sidecar. Mirrors lesson-video/build.js.
+function synthesize(scenes, outDir, opts) {
+  const texts = scenes.map((s) => (Array.isArray(s.narration) ? s.narration.join(' ') : String(s.narration || '')).trim());
+  const input = path.join(outDir, 'narration.json');
+  const vdir = path.join(outDir, 'vo');
+  fs.mkdirSync(vdir, { recursive: true });
+  fs.writeFileSync(input, JSON.stringify({ texts }, null, 1), 'utf8');
+  const PYTHON = opts.python || process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3');
+  const voice = opts.voice || process.env.PIPER_VOICE || 'en_US-lessac-medium';
+  const dataDir = opts.piperData || process.env.PIPER_DATA_DIR || path.join(ROOT, '.cache', 'piper');
+  const r = spawnSync(PYTHON, ['scripts/film/piper-tts.py', '--input', input, '--out-dir', vdir, '--voice', voice, '--data-dir', dataDir],
+    { cwd: ROOT, stdio: 'inherit', env: process.env });
+  if (r.error) throw r.error;
+  if (r.status !== 0) throw new Error('piper synthesis failed (' + r.status + ')');
+  const durations = JSON.parse(fs.readFileSync(path.join(vdir, 'durations.json'), 'utf8')).durations;
+  return texts.map((t, i) => ({ file: path.join(vdir, 'audio-' + String(i).padStart(4, '0') + '.wav'), duration: durations[i] || 0 }));
+}
+function esc(s) {
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+// ---- hand-drawn palette (from scripts/lib/upsc-svg-figures.js) ----
+const INK = '#1f2937';
+const SHEET = '#fffdf7';
+const MUTED = '#6b7280';
+const FONT = "'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive";
+const TONES = { ink: INK, gold: '#a9762f', navy: '#1b3a5b', red: '#8f2d2d', muted: MUTED };
+function tone(t) { return TONES[t] || INK; }
+
+const W = 1000, H = 560;            // scene canvas (viewBox)
+const MARGIN = 40;
+
+function textLines(lines, cx, cy, opts) {
+  opts = opts || {};
+  const size = opts.size || 17, fill = opts.fill || INK, weight = opts.weight || 650;
+  const anchor = opts.anchor || 'middle';
+  const lh = size * 1.25;
+  const arr = Array.isArray(lines) ? lines : String(lines == null ? '' : lines).split('\n');
+  const x = anchor === 'start' ? cx : anchor === 'end' ? cx : cx;
+  const out = ['<text x="' + x + '" y="' + (cy - ((arr.length - 1) * lh) / 2) + '" text-anchor="' + anchor +
+    '" font-size="' + size + '" font-weight="' + weight + '" fill="' + fill + '" font-family="' + FONT + '">'];
+  arr.forEach((ln, i) => { out.push('<tspan x="' + x + '" dy="' + (i === 0 ? 0 : lh) + '">' + esc(ln) + '</tspan>'); });
+  out.push('</text>');
+  return out.join('');
+}
+
+// Resolve a spec's elements into ordered, absolutely-positioned shapes.
+function layout(scene) {
+  const shapes = [];           // { inner, draw, box? , id? }
+  const boxes = {};            // id -> {x,y,w,h}
+  const seq = [];
+
+  const push = (o) => {
+    o.mode = o.mode || (o.drawEl ? 'ink' : (/clip-path=/.test(o.inner) ? 'write' : 'fill'));
+    shapes.push(o); seq.push(o); return o;
+  };
+
+  // An illustration contributes ordered pieces first. It is either a library
+  // illustration by name, or an inline SVG (a lesson's own passage cartoon).
+  if (scene.illustration) {
+    if (scene.illustration.svg) {
+      const s = scene.illustration;
+      const vb = (/viewBox="([^"]+)"/i.exec(s.svg) || [])[1] || '0 0 560 320';
+      const inner = String(s.svg).replace(/^[\s\S]*?<svg[^>]*>/i, '').replace(/<\/svg>\s*$/i, '');
+      const x = s.x != null ? s.x : 150, y = s.y != null ? s.y : 55, w = s.w || 700, h = s.h || 400;
+      push({ mode: 'fill', at: 0.03, inner: '<svg x="' + x + '" y="' + y + '" width="' + w + '" height="' + h +
+        '" viewBox="' + vb + '" preserveAspectRatio="xMidYMid meet">' + inner + '</svg>' });
+    } else {
+      for (const pc of illustrations.pieces(scene.illustration)) {
+        push({ mode: pc.mode, drawEl: pc.mode === 'ink', inner: pc.svg, at: pc.at });
+      }
+    }
+  }
+
+  for (const el of (scene.elements || [])) {
+    if (el.kind === 'row') {
+      const row = el;
+      const n = row.boxes.length;
+      const gap = row.gap == null ? 26 : row.gap;
+      const availW = W - 2 * MARGIN;
+      const defW = (availW - gap * (n - 1)) / n;
+      let x = MARGIN;
+      const h = row.h || 92;
+      const y = row.y == null ? 120 : row.y;
+      row.boxes.forEach((b, i) => {
+        const w = b.w || (b.flex ? defW * b.flex : defW);
+        boxes[b.id] = { x, y, w, h };
+        const col = tone(b.tone);
+        const fill = b.tone ? 'rgba(0,0,0,0.03)' : 'none';
+        push({
+          draw: false, id: b.id,
+          inner: '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="8" fill="' + fill +
+            '" stroke="' + col + '" stroke-width="2.4"/>' +
+            textLines(b.label, x + w / 2, y + h / 2, { size: b.size || 16, fill: col })
+        });
+        x += w + gap;
+      });
+      continue;
+    }
+    if (el.kind === 'box') {
+      const col = tone(el.tone);
+      boxes[el.id] = { x: el.x, y: el.y, w: el.w, h: el.h };
+      push({
+        draw: false, id: el.id,
+        inner: '<rect x="' + el.x + '" y="' + el.y + '" width="' + el.w + '" height="' + el.h + '" rx="8" fill="' +
+          (el.tone ? 'rgba(0,0,0,0.03)' : 'none') + '" stroke="' + col + '" stroke-width="2.4"/>' +
+          textLines(el.label, el.x + el.w / 2, el.y + el.h / 2, { size: el.size || 16, fill: col })
+      });
+      continue;
+    }
+    if (el.kind === 'arrow') {
+      const a = boxes[el.from], b = boxes[el.to];
+      if (!a || !b) continue;
+      const ax = a.x + a.w / 2, ay = a.y + a.h / 2;
+      const bx = b.x + b.w / 2, by = b.y + b.h / 2;
+      // trim to edge of the target on the dominant axis
+      let x2 = bx, y2 = by;
+      const dx = bx - ax, dy = by - ay;
+      if (Math.abs(dx) > Math.abs(dy)) x2 = bx - Math.sign(dx) * (b.w / 2 + 4);
+      else y2 = by - Math.sign(dy) * (b.h / 2 + 4);
+      push({
+        draw: true, drawEl: true,
+        inner: '<line x1="' + ax + '" y1="' + ay + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + INK +
+          '" stroke-width="2.2" marker-end="url(#arw)"/>' +
+          (el.label ? textLines(el.label, (ax + x2) / 2, (ay + y2) / 2 - 10, { size: 14, fill: MUTED }) : '')
+      });
+      continue;
+    }
+    if (el.kind === 'label') {
+      push({ draw: false, inner: textLines(el.text, el.x, el.y, { size: el.size || 18, fill: tone(el.tone), anchor: el.anchor, weight: el.weight }) });
+      continue;
+    }
+    if (el.kind === 'hr') {
+      push({ draw: true, drawEl: true, inner: '<line x1="' + el.x1 + '" y1="' + el.y1 + '" x2="' + el.x2 + '" y2="' + el.y2 + '" stroke="' + (el.tone ? tone(el.tone) : INK) + '" stroke-width="2"/>' });
+      continue;
+    }
+    if (el.kind === 'icon') {
+      push({ draw: true, drawEl: true, inner: iconMarkup(el) });
+      continue;
+    }
+  }
+  return { shapes, boxes };
+}
+
+// A few simple line icons drawn with the pen (objects stay separate so they animate).
+function iconMarkup(el) {
+  const x = el.x, y = el.y, s = el.size || 60, c = tone(el.tone);
+  const sw = 2.4;
+  if (el.icon === 'book') {
+    return '<path d="M' + x + ' ' + (y + s) + ' L' + x + ' ' + y + ' Q' + (x + s / 2) + ' ' + (y - s * 0.12) + ' ' + (x + s) + ' ' + y +
+      ' L' + (x + s) + ' ' + (y + s) + ' Q' + (x + s / 2) + ' ' + (y + s * 0.88) + ' ' + x + ' ' + (y + s) + ' Z" fill="' + SHEET + '" stroke="' + c + '" stroke-width="' + sw + '"/>' +
+      '<line x1="' + (x + s / 2) + '" y1="' + (y - s * 0.08) + '" x2="' + (x + s / 2) + '" y2="' + (y + s * 0.9) + '" stroke="' + c + '" stroke-width="' + sw + '"/>';
+  }
+  if (el.icon === 'scroll') {
+    return '<rect x="' + (x + s * 0.12) + '" y="' + (y + s * 0.12) + '" width="' + s * 0.76 + '" height="' + s * 0.76 + '" rx="4" fill="' + SHEET + '" stroke="' + c + '" stroke-width="' + sw + '"/>' +
+      '<line x1="' + (x + s * 0.28) + '" y1="' + (y + s * 0.36) + '" x2="' + (x + s * 0.72) + '" y2="' + (y + s * 0.36) + '" stroke="' + c + '" stroke-width="2"/>' +
+      '<line x1="' + (x + s * 0.28) + '" y1="' + (y + s * 0.52) + '" x2="' + (x + s * 0.72) + '" y2="' + (y + s * 0.52) + '" stroke="' + c + '" stroke-width="2"/>' +
+      '<line x1="' + (x + s * 0.28) + '" y1="' + (y + s * 0.68) + '" x2="' + (x + s * 0.6) + '" y2="' + (y + s * 0.68) + '" stroke="' + c + '" stroke-width="2"/>';
+  }
+  if (el.icon === 'temple') {
+    return '<path d="M' + (x + s / 2) + ' ' + y + ' L' + (x + s * 0.9) + ' ' + (y + s * 0.42) + ' L' + (x + s * 0.1) + ' ' + (y + s * 0.42) + ' Z" fill="' + SHEET + '" stroke="' + c + '" stroke-width="' + sw + '"/>' +
+      '<rect x="' + (x + s * 0.2) + '" y="' + (y + s * 0.42) + '" width="' + s * 0.6 + '" height="' + s * 0.5 + '" fill="' + SHEET + '" stroke="' + c + '" stroke-width="' + sw + '"/>' +
+      '<line x1="' + (x + s / 2) + '" y1="' + (y - s * 0.06) + '" x2="' + (x + s / 2) + '" y2="' + y + '" stroke="' + c + '" stroke-width="' + sw + '"/>';
+  }
+  if (el.icon === 'flame') {
+    return '<path d="M' + (x + s / 2) + ' ' + y + ' Q' + (x + s * 0.95) + ' ' + (y + s * 0.5) + ' ' + (x + s / 2) + ' ' + (y + s) +
+      ' Q' + (x + s * 0.05) + ' ' + (y + s * 0.5) + ' ' + (x + s / 2) + ' ' + y + ' Z" fill="' + SHEET + '" stroke="' + c + '" stroke-width="' + sw + '"/>';
+  }
+  if (el.icon === 'coin') {
+    return '<circle cx="' + (x + s / 2) + '" cy="' + (y + s / 2) + '" r="' + s * 0.42 + '" fill="' + SHEET + '" stroke="' + c + '" stroke-width="' + sw + '"/>' +
+      textLines(el.text || '₹', x + s / 2, y + s / 2 + 1, { size: s * 0.42, fill: c });
+  }
+  if (el.icon === 'map') {
+    // a rough subcontinent outline (stylised, not geographic)
+    return '<path d="M' + (x + s * 0.5) + ' ' + y + ' Q' + (x + s * 0.95) + ' ' + (y + s * 0.35) + ' ' + (x + s * 0.68) + ' ' + (y + s * 0.68) +
+      ' Q' + (x + s * 0.5) + ' ' + (y + s * 0.98) + ' ' + (x + s * 0.3) + ' ' + (y + s * 0.62) +
+      ' Q' + (x + s * 0.05) + ' ' + (y + s * 0.3) + ' ' + (x + s * 0.5) + ' ' + y + ' Z" fill="' + SHEET + '" stroke="' + c + '" stroke-width="' + sw + '"/>';
+  }
+  if (el.icon === 'dot') {
+    return '<circle cx="' + (x + s / 2) + '" cy="' + (y + s / 2) + '" r="' + s * 0.2 + '" fill="' + c + '" stroke="none"/>';
+  }
+  return '';
+}
+
+function buildSceneSvg(scene) {
+  const { shapes } = layout(scene);
+  const n = shapes.length;
+  const body = shapes.map((s, i) => {
+    const at = s.at != null ? s.at : (0.10 + (0.72 * i) / Math.max(1, n));
+    const mode = s.mode || 'fill';
+    const cls = 'el' + (mode === 'ink' ? ' draw' : '') + (mode === 'write' ? ' write' : '');
+    return '<g class="' + cls + '" data-at="' + at.toFixed(3) + '" data-dur="0.10">' + s.inner + '</g>';
+  }).join('\n');
+  return '<svg class="scene" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">' +
+    '<defs><marker id="arw" markerWidth="12" markerHeight="12" refX="9" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 z" fill="' + INK + '"/></marker></defs>' +
+    '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="' + SHEET + '"/>' +
+    body + '</svg>';
+}
+
+const CSS = `
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:${SHEET};color:${INK};
+  font-family:'Segoe UI',system-ui,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.stage{position:absolute;inset:0;padding:40px 52px 96px;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid ${INK};
+  padding-bottom:12px;margin-bottom:14px}
+.top .kick{font-family:${FONT};font-size:22px;font-weight:700;color:${INK}}
+.top .num{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:${MUTED}}
+.frame{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.scene{width:100%;height:100%}
+.el{opacity:0}
+.cap{position:absolute;left:52px;right:52px;bottom:34px;font-family:${FONT};font-size:24px;line-height:1.35;
+  color:${INK};text-align:center;border-top:1.5px dashed rgba(31,41,55,.35);padding-top:14px}
+`;
+
+function sceneHtml(scene, meta) {
+  const kick = esc(scene.topic || scene.title || '');
+  const num = 'Scene ' + String(meta.index + 1).padStart(2, '0') + ' / ' + String(meta.total).padStart(2, '0');
+  const cap = esc(scene.caption || scene.topic || '');
+  return `<!DOCTYPE html><html><head><meta charset="utf-8"><style>${CSS}</style></head><body>
+<div class="stage">
+  <div class="top"><span class="kick">${esc(meta.series || scene.series || '')}</span><span class="num">${num}</span></div>
+  <div class="frame">${buildSceneSvg(scene)}</div>
+  <div class="cap">${cap}</div>
+</div>
+<script>
+(function(){
+  function clamp(v){return Math.max(0,Math.min(1,v));}
+  function seek(p){
+    document.querySelectorAll('.el').forEach(function(el){
+      var at=parseFloat(el.dataset.at||'0'), d=parseFloat(el.dataset.dur||'0.1');
+      var lp=clamp((p-at)/d);
+      if(el.classList.contains('write')){
+        var r=el.querySelector('clipPath rect');
+        if(r){ var full=parseFloat(r.getAttribute('data-w')||'0'); if(full>0) r.setAttribute('width', (full*lp).toFixed(1)); }
+        el.style.opacity = 1;
+      } else if(el.classList.contains('draw')){
+        el.querySelectorAll('path,line,polyline,polygon').forEach(function(s){
+          var len=0; try{ len=s.getTotalLength(); }catch(e){}
+          if(len>1){ s.style.strokeDasharray=len; s.style.strokeDashoffset=len*(1-lp); }
+        });
+        el.style.opacity = (p>=at?1:0);
+      } else {
+        el.style.opacity=lp;
+        el.style.transform='translateY('+((1-lp)*14)+'px)';
+      }
+    });
+  }
+  window.__seek=seek; seek(0);
+})();
+</script></body></html>`;
+}
+
+async function renderScenes(spec, opts) {
+  const { chromium } = require('playwright');
+  const outDir = opts.outDir;
+  const framesRoot = path.join(outDir, 'frames');
+  const clipsDir = path.join(outDir, 'clips');
+  fs.mkdirSync(framesRoot, { recursive: true });
+  fs.mkdirSync(clipsDir, { recursive: true });
+  const width = opts.width || 1920, height = opts.height || 1080;
+  const fps = opts.fps || 12;
+  const scenes = spec.scenes || [];
+  const browser = await chromium.launch({ headless: true });
+  const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
+  const clips = [];
+  const parts = [];
+  let total = 0;
+  let audioFiles = opts.audioFiles || null;
+  if (!audioFiles && opts.tts === 'piper') audioFiles = synthesize(scenes, outDir, opts);
+  try {
+    for (let i = 0; i < scenes.length; i++) {
+      const scene = scenes[i];
+      const dir = path.join(framesRoot, String(i).padStart(3, '0'));
+      fs.mkdirSync(dir, { recursive: true });
+      await page.setContent(sceneHtml(scene, { index: i, total: scenes.length, series: spec.series }), { waitUntil: 'load' });
+
+      // Narration first (the scene lasts as long as it is spoken).
+      let wav = null, audioDur = 0;
+      const nar = (Array.isArray(scene.narration) ? scene.narration.join(' ') : String(scene.narration || '')).trim();
+      if (audioFiles && audioFiles[i] && audioFiles[i].duration > 0) {
+        wav = audioFiles[i].file;
+        audioDur = audioFiles[i].duration;
+      } else if (opts.tts && opts.tts !== 'none' && nar) {
+        wav = path.join(dir, 'voice.wav');
+        try {
+          if (opts.tts === 'piper') piper(nar, wav, opts.piperModel);
+          else sapi(nar, wav);
+          audioDur = ffprobeDuration(wav);
+        } catch (e) { console.error('  tts failed on scene ' + i + ': ' + e.message); wav = null; audioDur = 0; }
+      }
+      const est = Math.max(6, nar.split(/\s+/).filter(Boolean).length / 2.4);
+      const duration = audioDur ? audioDur + 0.5 : est;
+      const animSec = Math.min(9, Math.max(3, duration * 0.7));
+      const animFrames = Math.max(2, Math.round(fps * animSec));
+
+      for (let f = 0; f < animFrames; f++) {
+        const p = f / (animFrames - 1);
+        await page.evaluate((x) => window.__seek(x), p);
+        await page.screenshot({ path: path.join(dir, String(f).padStart(5, '0') + '.png') });
+      }
+      const hold = Math.max(0, duration - animSec);
+      const clip = path.join(clipsDir, 'clip-' + String(i).padStart(3, '0') + '.mp4');
+      const fadeD = Math.min(0.45, duration / 6);
+      const vf = 'tpad=stop_mode=clone:stop_duration=' + hold.toFixed(3) +
+        ',fade=t=in:st=0:d=' + fadeD.toFixed(2) +
+        ',fade=t=out:st=' + Math.max(0, duration - fadeD).toFixed(2) + ':d=' + fadeD.toFixed(2) +
+        ',format=yuv420p';
+      const args = ['-y', '-framerate', String(fps), '-i', path.join(dir, '%05d.png')];
+      if (wav) args.push('-i', wav);
+      else args.push('-f', 'lavfi', '-t', duration.toFixed(3), '-i', 'anullsrc=r=44100:cl=stereo');
+      args.push('-filter_complex', '[0:v]' + vf + '[v]', '-map', '[v]', '-map', '1:a', '-t', duration.toFixed(3),
+        '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', '-c:a', 'aac', '-b:a', '128k', '-shortest', clip);
+      sh('ffmpeg', args);
+      clips.push(clip);
+      // Part = one scene, kept as its own file so the film is a playlist.
+      let partFile = clip;
+      if (opts.partsDir) {
+        fs.mkdirSync(opts.partsDir, { recursive: true });
+        partFile = path.join(opts.partsDir, 'part-' + String(i + 1).padStart(2, '0') + '.mp4');
+        fs.copyFileSync(clip, partFile);
+      }
+      parts.push({ n: i + 1, topic: scene.topic || ('Scene ' + (i + 1)), file: partFile, duration: Math.round(duration) });
+      total += duration;
+      if (opts.onProgress) opts.onProgress(i + 1, scenes.length, scene, duration);
+      try { fs.rmSync(dir, { recursive: true, force: true }); } catch (e) {}
+    }
+  } finally { await browser.close(); }
+
+  const listFile = path.join(outDir, 'clips.txt');
+  fs.writeFileSync(listFile, clips.map((c) => "file '" + path.resolve(c).replace(/'/g, "'\\''") + "'").join('\n') + '\n', 'utf8');
+  const video = opts.outFile || path.join(outDir, 'scene.mp4');
+  sh('ffmpeg', ['-y', '-f', 'concat', '-safe', '0', '-i', listFile, '-c', 'copy', video]);
+  return { video, durationSec: Math.round(total), scenes: scenes.length, parts };
+}
+
+async function main() {
+  const arg = (n, d) => { const i = process.argv.indexOf('--' + n); return i >= 0 && i + 1 < process.argv.length ? process.argv[i + 1] : d; };
+  const specPath = arg('spec');
+  if (!specPath) { console.error('need --spec <scene.json>'); process.exit(2); }
+  const spec = JSON.parse(fs.readFileSync(specPath, 'utf8'));
+  const first = parseInt(arg('first', '0'), 10) || 0;
+  const only = parseInt(arg('only', '0'), 10) || 0;
+  if (only > 0) spec.scenes = [spec.scenes[only - 1]].filter(Boolean);
+  else if (first > 0) spec.scenes = spec.scenes.slice(0, first);
+  const outDir = arg('out', path.join('out', 'scene-' + (spec.id || 'untitled')));
+  const res = await renderScenes(spec, {
+    outDir,
+    width: parseInt(arg('width', '1920'), 10),
+    height: parseInt(arg('height', '1080'), 10),
+    fps: parseInt(arg('fps', '12'), 10),
+    tts: arg('tts', process.env.SCENE_TTS || 'none'),
+    piperModel: arg('piper-model', process.env.PIPER_MODEL || ''),
+    voice: arg('voice', process.env.PIPER_VOICE || 'en_US-lessac-medium'),
+    piperData: process.env.PIPER_DATA_DIR || '',
+    partsDir: arg('parts', '') || '',
+    outFile: arg('outfile', path.join(outDir, (spec.id || 'scene') + '.mp4')),
+    onProgress: (n, tot, s, dur) => console.log('  [' + n + '/' + tot + '] ' + (s.topic || '') + '  (' + dur.toFixed(1) + 's)')
+  });
+  console.log('RENDERED ' + res.video + '  (' + res.durationSec + 's, ' + res.scenes + ' scenes)');
+}
+if (require.main === module) main().catch((e) => { console.error(e && e.stack || e); process.exitCode = 1; });
+
+module.exports = { buildSceneSvg, sceneHtml, renderScenes, layout };
