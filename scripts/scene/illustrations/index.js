@@ -1,19 +1,23 @@
 'use strict';
 /**
- * illustrations/index.js — the reusable illustration library.
+ * illustrations/index.js — reusable illustration library.
  *
- * An illustration is a function that returns an ordered list of pieces:
- *   { mode: 'fill' | 'ink' | 'write', svg: '<markup>', at?: 0..1, tone? }
+ * Each module exports a function(opts) -> ordered pieces:
+ *   { mode: 'fill' | 'ink' | 'write', svg: '<markup>', at?: 0..1 }
+ *   fill  — fades + rises into place (panels, seats, halos)
+ *   ink   — draws on with stroke-dash (pen lines, figures, arrows)
+ *   write — clip-reveals left-to-right (headings, names, labels)
  *
- *   fill  — fades + rises into place (panels, blocks of colour)
- *   ink   — draws on with a stroke-dash (pen lines, arrows, rules, figures)
- *   write — clip-reveals left-to-right, as if being written (headings, names)
- *
- * The renderer places them on the 1000x560 scene canvas and animates each on its
- * own cue, so an illustration assembles itself rather than appearing whole.
+ * The renderer places each piece on the 1000x560 scene canvas and animates it
+ * on its own `at` cue, timed to the narration — never a flat image.
  */
 const registry = {
   manuscript: require('./manuscript'),
+  vishnu: require('./vishnu'),
+  shiva: require('./shiva'),
+  devi: require('./devi'),
+  temple: require('./temple'),
+  'india-map': require('./india-map'),
 };
 
 function pieces(spec) {
