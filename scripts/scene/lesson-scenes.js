@@ -32,22 +32,22 @@ function buildParts(doc, opts) {
   const maxWords = opts.maxWords, maxSent = opts.maxSent;
   const parts = [];
   let cur = null;
-  const start = (topic) => { if (cur && cur.narration.length) parts.push(cur); cur = { topic: topic || '', narration: [], words: 0, cartoon: null }; };
+  const start = (topic) => { if (cur && cur.narration.length) parts.push(cur); cur = { topic: topic || '', narration: [], words: 0, cartoon: null, cartoonCaption: '' }; };
   start(doc.title || 'Introduction');
-  const takeCartoon = (svg) => { if (cur && !cur.cartoon && svg) cur.cartoon = svg; };
+  const takeCartoon = (svg, caption) => { if (cur && !cur.cartoon && svg) { cur.cartoon = svg; cur.cartoonCaption = caption || ''; } };
 
   for (const b of doc.blocks) {
     if (b.type === 'h2' || b.type === 'h3' || b.type === 'h4') { start(b.text); continue; }
-    if (b.type === 'cartoon') { takeCartoon(b.svg); continue; }
+    if (b.type === 'cartoon') { takeCartoon(b.svg, b.caption); continue; }
     const text = b.text || (b.items || []).join('. ');
-    if (!text) { if (b.svg) takeCartoon(b.svg); continue; }
+    if (!text) { if (b.svg) takeCartoon(b.svg, b.caption); continue; }
     for (const s of sentences(text)) {
       const w = words(s);
       const over = cur.narration.length >= 2 && (cur.words + w > maxWords || cur.narration.length >= maxSent);
-      if (over) { const t = cur.topic; parts.push(cur); cur = { topic: t ? t + ' (cont.)' : '', narration: [], words: 0, cartoon: null }; }
+      if (over) { const t = cur.topic; parts.push(cur); cur = { topic: t ? t + ' (cont.)' : '', narration: [], words: 0, cartoon: null, cartoonCaption: '' }; }
       cur.narration.push(s); cur.words += w;
     }
-    if (b.svg) takeCartoon(b.svg);
+    if (b.svg) takeCartoon(b.svg, b.caption);
   }
   if (cur && cur.narration.length) parts.push(cur);
   return parts;
@@ -57,7 +57,7 @@ function toScenes(parts) {
   return parts.map((p) => {
     const scene = {
       topic: p.topic || 'Part',
-      caption: (p.narration[0] || p.topic || '').replace(/\s+/g, ' ').slice(0, 100),
+      caption: p.cartoonCaption || (p.narration[0] || p.topic || '').replace(/\s+/g, ' ').slice(0, 100),
       narration: p.narration
     };
     if (p.cartoon) scene.illustration = { svg: p.cartoon, x: 150, y: 55, w: 700, h: 400 };

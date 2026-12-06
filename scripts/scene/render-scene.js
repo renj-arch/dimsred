@@ -145,6 +145,25 @@ function textLines(lines, cx, cy, opts) {
 }
 
 // Resolve a spec's elements into ordered, absolutely-positioned shapes.
+// Map a spoken phrase to a 0..1 position in the scene, by word count. This is
+// how an element is cued to appear exactly when its words are spoken.
+function narrationWords(narration) {
+  return (Array.isArray(narration) ? narration.join(' ') : String(narration || ''))
+    .toLowerCase().replace(/[^a-z0-9\s'-]/g, ' ').split(/\s+/).filter(Boolean);
+}
+function wordFraction(phrase, narration) {
+  const words = narrationWords(narration);
+  const target = String(phrase || '').toLowerCase().replace(/[^a-z0-9\s'-]/g, ' ').split(/\s+/).filter(Boolean);
+  if (!words.length || !target.length) return 0.2;
+  for (let i = 0; i <= words.length - target.length; i++) {
+    let ok = true;
+    for (let j = 0; j < target.length; j++) { if (words[i + j] !== target[j]) { ok = false; break; } }
+    if (ok) return Math.max(0.02, Math.min(0.96, i / words.length));
+  }
+  const idx = words.indexOf(target[0]);
+  return idx >= 0 ? Math.max(0.02, Math.min(0.96, idx / words.length)) : 0.2;
+}
+
 function layout(scene) {
   const shapes = [];           // { inner, draw, box? , id? }
   const boxes = {};            // id -> {x,y,w,h}
@@ -173,6 +192,7 @@ function layout(scene) {
   }
 
   for (const el of (scene.elements || [])) {
+    const wAt = el.word ? wordFraction(el.word, scene.narration) : null;
     if (el.kind === 'row') {
       const row = el;
       const n = row.boxes.length;
@@ -188,7 +208,7 @@ function layout(scene) {
         const col = tone(b.tone);
         const fill = b.tone ? 'rgba(0,0,0,0.03)' : 'none';
         push({
-          draw: false, id: b.id,
+          draw: false, id: b.id, at: wAt != null ? wAt : undefined,
           inner: '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="8" fill="' + fill +
             '" stroke="' + col + '" stroke-width="2.4"/>' +
             textLines(b.label, x + w / 2, y + h / 2, { size: b.size || 16, fill: col })
@@ -201,7 +221,7 @@ function layout(scene) {
       const col = tone(el.tone);
       boxes[el.id] = { x: el.x, y: el.y, w: el.w, h: el.h };
       push({
-        draw: false, id: el.id,
+        draw: false, id: el.id, at: wAt != null ? wAt : undefined,
         inner: '<rect x="' + el.x + '" y="' + el.y + '" width="' + el.w + '" height="' + el.h + '" rx="8" fill="' +
           (el.tone ? 'rgba(0,0,0,0.03)' : 'none') + '" stroke="' + col + '" stroke-width="2.4"/>' +
           textLines(el.label, el.x + el.w / 2, el.y + el.h / 2, { size: el.size || 16, fill: col })
@@ -219,7 +239,7 @@ function layout(scene) {
       if (Math.abs(dx) > Math.abs(dy)) x2 = bx - Math.sign(dx) * (b.w / 2 + 4);
       else y2 = by - Math.sign(dy) * (b.h / 2 + 4);
       push({
-        draw: true, drawEl: true,
+        draw: true, drawEl: true, at: wAt != null ? wAt : undefined,
         inner: '<line x1="' + ax + '" y1="' + ay + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + INK +
           '" stroke-width="2.2" marker-end="url(#arw)"/>' +
           (el.label ? textLines(el.label, (ax + x2) / 2, (ay + y2) / 2 - 10, { size: 14, fill: MUTED }) : '')
@@ -227,27 +247,86 @@ function layout(scene) {
       continue;
     }
     if (el.kind === 'label') {
-      push({ draw: false, inner: textLines(el.text, el.x, el.y, { size: el.size || 18, fill: tone(el.tone), anchor: el.anchor, weight: el.weight }) });
+      push({ draw: false, at: wAt != null ? wAt : undefined, inner: textLines(el.text, el.x, el.y, { size: el.size || 18, fill: tone(el.tone), anchor: el.anchor, weight: el.weight }) });
       continue;
     }
     if (el.kind === 'hr') {
-      push({ draw: true, drawEl: true, inner: '<line x1="' + el.x1 + '" y1="' + el.y1 + '" x2="' + el.x2 + '" y2="' + el.y2 + '" stroke="' + (el.tone ? tone(el.tone) : INK) + '" stroke-width="2"/>' });
+      push({ draw: true, drawEl: true, at: wAt != null ? wAt : undefined, inner: '<line x1="' + el.x1 + '" y1="' + el.y1 + '" x2="' + el.x2 + '" y2="' + el.y2 + '" stroke="' + (el.tone ? tone(el.tone) : INK) + '" stroke-width="2"/>' });
       continue;
     }
     if (el.kind === 'icon') {
-      push({ draw: true, drawEl: true, inner: iconMarkup(el) });
+      push({ draw: true, drawEl: true, at: wAt != null ? wAt : undefined, inner: iconMarkup(el) });
       continue;
     }
     if (el.kind === 'illustration') {
       // A full drawn figure (Vishnu, Shiva, Devi, temple…) — each stroke is its
-      // own animated piece on its own `at` cue.
+      // own animated piece on its own `at` cue. A `word` on the element shifts
+      // the whole figure to the beat where it is spoken.
+      const base = wAt != null ? wAt : null;
       for (const pc of illustrations.pieces(el.illustration)) {
-        push({ mode: pc.mode, drawEl: pc.mode === 'ink', inner: pc.svg, at: pc.at });
+        const a = base != null ? Math.min(0.95, base + (pc.at || 0) * 0.12) : pc.at;
+        push({ mode: pc.mode, drawEl: pc.mode === 'ink', inner: pc.svg, at: a, anim: pc.anim });
       }
+      continue;
+    }
+    if (el.kind === 'motion') {
+      // A sketch that physically moves/rotates/scales as the narration runs —
+      // e.g. two plates sliding toward each other, a slab rotating down.
+      const base = wAt != null ? wAt : (el.at != null ? el.at : 0.1);
+      push({
+        mode: el.mode || 'fill', at: base,
+        anim: { dx: el.dx || 0, dy: el.dy || 0, rot: el.rot || 0, scale: el.scale || 0, dur: el.dur != null ? el.dur : 0.6 },
+        inner: el.svg || ''
+      });
+      continue;
+    }
+    if (el.kind === 'dateline') {
+      // A year/era card, e.g. "early 20th century" or "1919".
+      const base = wAt != null ? wAt : (el.at != null ? el.at : 0.1);
+      push({ mode: 'write', at: base, inner: writeText(el.text || '', el.x || 500, el.y || 120, el.size || 40, tone(el.tone || 'gold'), el.w) });
+      continue;
+    }
+    if (el.kind === 'person') {
+      // A portrait bust with a name plate — enough to depict "Albert" etc.
+      const base = wAt != null ? wAt : (el.at != null ? el.at : 0.1);
+      push({ mode: 'fill', at: base, inner: portrait(el) });
+      continue;
+    }
+    if (el.kind === 'callout') {
+      // A highlighted key term with a hand-drawn underline.
+      const base = wAt != null ? wAt : (el.at != null ? el.at : 0.1);
+      push({ mode: 'fill', at: base, inner: callout(el) });
       continue;
     }
   }
   return { shapes, boxes };
+}
+
+let _wt = 0;
+function writeText(text, x, y, size, colour, width) {
+  const id = 'cw' + (_wt++);
+  const w = width || Math.max(140, String(text).length * size * 0.6);
+  return '<defs><clipPath id="' + id + '"><rect x="' + (x - w / 2) + '" y="' + (y - size) + '" width="0" height="' + (size * 1.5) +
+    '" data-w="' + w + '"/></clipPath></defs>' +
+    '<g clip-path="url(#' + id + ')"><text x="' + x + '" y="' + y + '" font-size="' + size + '" font-weight="700" fill="' + colour +
+    '" font-family="' + FONT + '" text-anchor="middle">' + esc(text) + '</text></g>';
+}
+function portrait(el) {
+  const x = el.x != null ? el.x : 500, y = el.y != null ? el.y : 250, s = el.size || 150;
+  const c = tone(el.tone || 'ink');
+  let out = '<circle cx="' + x + '" cy="' + (y - s * 0.05) + '" r="' + s * 0.16 + '" fill="' + SHEET + '" stroke="' + c + '" stroke-width="2.6"/>';
+  out += '<path d="M' + (x - s * 0.30) + ' ' + (y + s * 0.42) + ' Q' + x + ' ' + (y + s * 0.02) + ' ' + (x + s * 0.30) + ' ' + (y + s * 0.42) +
+    ' Z" fill="' + SHEET + '" stroke="' + c + '" stroke-width="2.6"/>';
+  if (el.name) out += writeText(el.name, x, y + s * 0.62, 20, c, s * 0.9);
+  return out;
+}
+function callout(el) {
+  const x = el.x != null ? el.x : 500, y = el.y != null ? el.y : 300, size = el.size || 26;
+  const c = tone(el.tone || 'gold');
+  const w = Math.max(120, String(el.text || '').length * size * 0.5);
+  return textLines(el.text || '', x, y, { size: size, fill: INK, weight: 700 }) +
+    '<path d="M' + (x - w / 2) + ' ' + (y + size * 0.7) + ' Q' + x + ' ' + (y + size * 0.95) + ' ' + (x + w / 2) + ' ' + (y + size * 0.7) +
+    '" fill="none" stroke="' + c + '" stroke-width="3" stroke-linecap="round"/>';
 }
 
 // A few simple line icons drawn with the pen (objects stay separate so they animate).
@@ -296,8 +375,16 @@ function buildSceneSvg(scene) {
   const body = shapes.map((s, i) => {
     const at = s.at != null ? s.at : (0.10 + (0.72 * i) / Math.max(1, n));
     const mode = s.mode || 'fill';
-    const cls = 'el' + (mode === 'ink' ? ' draw' : '') + (mode === 'write' ? ' write' : '');
-    return '<g class="' + cls + '" data-at="' + at.toFixed(3) + '" data-dur="0.10">' + s.inner + '</g>';
+    const anim = s.anim;
+    let cls = 'el' + (mode === 'ink' ? ' draw' : '') + (mode === 'write' ? ' write' : '') + (anim ? ' motion' : '');
+    let extra = '';
+    if (anim) {
+      extra = ' data-anim="1"' +
+        ' data-dx="' + (anim.dx || 0) + '" data-dy="' + (anim.dy || 0) + '"' +
+        ' data-rot="' + (anim.rot || 0) + '" data-scale="' + (anim.scale || 0) + '"' +
+        ' data-adur="' + (anim.dur != null ? anim.dur : 0.6) + '"';
+    }
+    return '<g class="' + cls + '" data-at="' + at.toFixed(3) + '" data-dur="0.10"' + extra + '>' + s.inner + '</g>';
   }).join('\n');
   return '<svg class="scene" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">' +
     '<defs><marker id="arw" markerWidth="12" markerHeight="12" refX="9" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 z" fill="' + INK + '"/></marker></defs>' +
@@ -320,21 +407,31 @@ html,body{width:100%;height:100%;overflow:hidden;background:${SHEET};color:${INK
 .el{opacity:0}
 .cap{position:absolute;left:52px;right:52px;bottom:34px;font-family:${FONT};font-size:24px;line-height:1.35;
   color:${INK};text-align:center;border-top:1.5px dashed rgba(31,41,55,.35);padding-top:14px}
+.shows{font-family:${FONT};font-size:17px;color:${MUTED};margin:0 0 6px;font-style:italic}
+.transcript{position:absolute;left:52px;right:52px;bottom:24px;font-family:${FONT};font-size:22px;line-height:1.35;
+  text-align:center;color:${INK}}
+.transcript .w{opacity:.16;transition:opacity .08s linear}
+.transcript .w.on{opacity:1}
 `;
 
 function sceneHtml(scene, meta) {
   const kick = esc(scene.topic || scene.title || '');
   const num = 'Scene ' + String(meta.index + 1).padStart(2, '0') + ' / ' + String(meta.total).padStart(2, '0');
-  const cap = esc(scene.caption || scene.topic || '');
+  const words = (Array.isArray(scene.narration) ? scene.narration.join(' ') : String(scene.narration || '')).split(/\s+/).filter(Boolean);
+  const transcript = words.map((w, i) => '<span class="w" data-i="' + i + '">' + esc(w) + '</span>').join(' ');
+  const shows = scene.caption ? '<div class="shows">' + esc(scene.caption) + '</div>' : '';
   return `<!DOCTYPE html><html><head><meta charset="utf-8"><style>${CSS}</style></head><body>
 <div class="stage">
   <div class="top"><span class="kick">${esc(meta.series || scene.series || '')}</span><span class="num">${num}</span></div>
   <div class="topic">${esc(scene.topic || '')}</div>
+  ${shows}
   <div class="frame">${buildSceneSvg(scene)}</div>
+  <div class="transcript" id="tr">${transcript}</div>
 </div>
 <script>
 (function(){
   function clamp(v){return Math.max(0,Math.min(1,v));}
+  var ws = document.querySelectorAll('.transcript .w');
   function seek(p){
     document.querySelectorAll('.el').forEach(function(el){
       var at=parseFloat(el.dataset.at||'0'), d=parseFloat(el.dataset.dur||'0.1');
@@ -343,6 +440,13 @@ function sceneHtml(scene, meta) {
         var r=el.querySelector('clipPath rect');
         if(r){ var full=parseFloat(r.getAttribute('data-w')||'0'); if(full>0) r.setAttribute('width', (full*lp).toFixed(1)); }
         el.style.opacity = 1;
+      } else if(el.classList.contains('motion')){
+        var ad=parseFloat(el.dataset.adur||'0.6'); var mp=clamp((p-at)/ad);
+        var dx=(parseFloat(el.dataset.dx||'0'))*mp, dy=(parseFloat(el.dataset.dy||'0'))*mp;
+        var rot=(parseFloat(el.dataset.rot||'0'))*mp, sc=1+(parseFloat(el.dataset.scale||'0'))*mp;
+        el.style.opacity = (p>=at?1:0);
+        el.style.transformOrigin='center';
+        el.style.transform='translate('+dx+'px,'+dy+'px) rotate('+rot+'deg) scale('+sc+')';
       } else if(el.classList.contains('draw')){
         el.querySelectorAll('path,line,polyline,polygon').forEach(function(s){
           var len=0; try{ len=s.getTotalLength(); }catch(e){}
@@ -354,6 +458,9 @@ function sceneHtml(scene, meta) {
         el.style.transform='translateY('+((1-lp)*14)+'px)';
       }
     });
+    // Word-by-word transcript: reveal the words as they are spoken.
+    var on = Math.floor((p||0) * ws.length);
+    for (var i=0;i<ws.length;i++){ if(i<=on) ws[i].classList.add('on'); else ws[i].classList.remove('on'); }
   }
   window.__seek=seek; seek(0);
 })();
@@ -407,35 +514,28 @@ async function renderScenes(spec, opts) {
       const srtRel = (opts.captions !== false && cues.length) ? 'captions.srt' : null;
       if (srtRel) fs.writeFileSync(path.join(dir, srtRel), buildSrt(cues));
       for (const c of cues) allCues.push({ start: total + c.start, end: total + c.end, text: c.text });
-      const animSec = Math.min(9, Math.max(3, duration * 0.7));
-      const animFrames = Math.max(2, Math.round(fps * animSec));
+      // Sample frames across the WHOLE scene (not just the intro) so the
+      // word-by-word transcript and motion stay in sync with the narration.
+      const MAXFRAMES = parseInt(opts.maxFrames || 0, 10) || 300;
+      let sampleFps = fps;
+      if (duration * sampleFps > MAXFRAMES) sampleFps = Math.max(1.5, MAXFRAMES / duration);
+      const frames = Math.max(2, Math.round(duration * sampleFps));
 
-      for (let f = 0; f < animFrames; f++) {
-        const p = f / (animFrames - 1);
+      for (let f = 0; f < frames; f++) {
+        const p = frames === 1 ? 1 : f / (frames - 1);
         await page.evaluate((x) => window.__seek(x), p);
         await page.screenshot({ path: path.join(dir, String(f).padStart(5, '0') + '.png') });
       }
-      const hold = Math.max(0, duration - animSec);
       const clip = path.join(clipsDir, 'clip-' + String(i).padStart(3, '0') + '.mp4');
       const fadeD = Math.min(0.45, duration / 6);
-      const vf = 'tpad=stop_mode=clone:stop_duration=' + hold.toFixed(3) +
-        ',fade=t=in:st=0:d=' + fadeD.toFixed(2) +
+      const vf = 'fade=t=in:st=0:d=' + fadeD.toFixed(2) +
         ',fade=t=out:st=' + Math.max(0, duration - fadeD).toFixed(2) + ':d=' + fadeD.toFixed(2) +
         ',format=yuv420p';
-      const args = ['-y', '-framerate', String(fps), '-i', path.join(dir, '%05d.png')];
+      const args = ['-y', '-framerate', sampleFps.toFixed(3), '-i', path.join(dir, '%05d.png')];
       if (wav) args.push('-i', wav);
       else args.push('-f', 'lavfi', '-t', duration.toFixed(3), '-i', 'anullsrc=r=44100:cl=stereo');
-      if (srtRel && wav) {
-        const srtAbs = path.join(dir, srtRel);
-        // Relative to the repo root so there is no drive-letter colon inside
-        // ffmpeg's filter argument string (which breaks parsing).
-        const srtPath = path.relative(ROOT, srtAbs).replace(/\\/g, '/');
-        args.push('-filter_complex', '[0:v]' + vf + ',subtitles=' + srtPath + '[v]', '-map', '[v]', '-map', '1:a', '-t', duration.toFixed(3),
-          '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', '-c:a', 'aac', '-b:a', '128k', '-shortest', clip);
-      } else {
-        args.push('-filter_complex', '[0:v]' + vf + '[v]', '-map', '[v]', '-map', '1:a', '-t', duration.toFixed(3),
-          '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', '-c:a', 'aac', '-b:a', '128k', '-shortest', clip);
-      }
+      args.push('-filter_complex', '[0:v]' + vf + '[v]', '-map', '[v]', '-map', '1:a', '-t', duration.toFixed(3),
+        '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', '-c:a', 'aac', '-b:a', '128k', '-shortest', clip);
       sh('ffmpeg', args);
       clips.push(clip);
       // Part = one scene, kept as its own file so the film is a playlist.
