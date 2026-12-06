@@ -1,0 +1,130 @@
+name: Lesson Film
+
+# A detailed lesson film: one whole chapter of an audited lesson, every bullet
+# and cartoon, in the cinematic style (camera push-in, kinetic type, cartoons,
+# film grade, score). Not a teaser — this is the study video.
+
+on:
+  workflow_dispatch:
+    inputs:
+      lesson:
+        description: 'Lesson path'
+        required: false
+        default: 'upsc/course/mains-gs1/lesson-ancient-india.html'
+      chapter:
+        description: 'Chapter heading (substring), or "all" for the whole lesson'
+        required: true
+        default: 'Vedic'
+      fps:
+        description: 'Frames per second'
+        required: false
+        default: '8'
+      voice:
+        description: 'Piper voice'
+        required: false
+        default: 'en_US-lessac-medium'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lesson-film
+  cancel-in-progress: false
+
+jobs:
+  film:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      PIPER_VOICE: ${{ inputs.voice || 'en_US-lessac-medium' }}
+      PIPER_DATA_DIR: .cache/piper
+      PYTHON: python3
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            /*
+            !/data/questions/
+          sparse-checkout-cone-mode: false
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install ffmpeg, Python and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-liberation python3 python3-pip
+
+      - name: Install Node dependencies
+        run: npm ci
+
+      - name: Install Chromium for frame capture
+        run: npx playwright install --with-deps chromium
+
+      - name: Install Piper
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install piper-tts==1.8.0
+
+      - name: Cache the Piper voice
+        uses: actions/cache@v4
+        with:
+          path: .cache/piper
+          key: teaser-piper-${{ inputs.voice || 'en_US-lessac-medium' }}
+
+      - name: Render the chapter film
+        id: render
+        env:
+          NVAPI: '1'
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          GROQ: '1'
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER: '1'
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GH_MODELS: '1'
+          GH_MODELS_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PIPER_VOICE: ${{ inputs.voice || 'en_US-lessac-medium' }}
+          PIPER_DATA_DIR: .cache/piper
+          PYTHON: python3
+        run: |
+          set -o pipefail
+          node scripts/lesson-video/teaser.js --lesson-film --audit \
+            --lesson "${{ inputs.lesson }}" \
+            --chapter "${{ inputs.chapter }}" \
+            --tts piper --voice "$PIPER_VOICE" \
+            --fps "${{ inputs.fps || '24' }}" 2>&1 | tee /tmp/film.log
+          TAG=$(grep -o 'TAG=[a-z0-9-]*' /tmp/film.log | tail -1 | cut -d= -f2)
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
+      - name: Upload film artifact
+        if: steps.render.outputs.tag != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.render.outputs.tag }}
+          if-no-files-found: error
+          retention-days: 14
+          path: out/${{ steps.render.outputs.tag }}/teaser.mp4
+
+      - name: Publish to Release
+        if: steps.render.outputs.tag != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          TAG="${{ steps.render.outputs.tag }}"
+          MP4="out/$TAG/teaser.mp4"
+          test -f "$MP4"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$MP4" --clobber
+          else
+            gh release create "$TAG" "$MP4" \
+              --title "Lesson film — $TAG" \
+              --notes "Detailed chapter film rendered from the audited lesson text." \
+              --prerelease
+          fi
+          echo "::notice::Lesson film: https://github.com/${{ github.repository }}/releases/download/$TAG/teaser.mp4"

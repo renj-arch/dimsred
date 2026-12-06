@@ -1,0 +1,102 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cartoon: Blood Relations: Recursive Generation Mapping and Ambiguity Resolution | vlymbooq</title>
+<link rel="stylesheet" href="/css/style.css">
+<style>
+body{background:#09090b;color:#fafafa;font-family:Inter,system-ui,sans-serif;margin:0}
+.wrap{max-width:1000px;margin:0 auto;padding:24px}
+a{color:#a78bfa;text-decoration:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.card{background:#111113;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:10px;transition:border-color .2s}
+.card:hover{border-color:#a78bfa}
+.card .fr{background:#fbf7ec;border-radius:8px;padding:6px}
+.card svg{width:100%;height:auto;display:block}
+.card .t{font-size:.9em;color:#d4d4d8;margin:8px 2px 2px;line-height:1.35}
+.card .l{font-size:.75em;color:#71717a;margin:0 2px 6px}
+.hero{background:#fbf7ec;border-radius:12px;padding:14px;margin:16px 0}
+.hero svg{width:100%;height:auto;display:block}
+.meta{color:#a1a1aa;font-size:.9em;line-height:1.6}
+h1{font-size:1.5em;margin:0 0 6px}
+</style></head><body><div class="wrap"><p><a href="/cartoons/">← All cartoons</a></p>
+<h1>Blood Relations: Recursive Generation Mapping and Ambiguity Resolution</h1>
+<p class="meta">Logical Reasoning · <a href="/upsc/course/csat/lesson-logical-reasoning">Read the lesson →</a></p>
+<div class="hero"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect width="560" height="320" fill="#fbf7ec"/>
+  <!-- Central Family Tree Graph -->
+  <g stroke="#1f2937" stroke-width="1.4" fill="none">
+    <!-- Generation lines -->
+    <line x1="80" y1="60" x2="480" y2="60" stroke-dasharray="4,4"/> <!-- G-2 -->
+    <line x1="80" y1="120" x2="480" y2="120" stroke-dasharray="4,4"/> <!-- G-1 -->
+    <line x1="80" y1="180" x2="480" y2="180"/> <!-- G0 -->
+    <line x1="80" y1="240" x2="480" y2="240" stroke-dasharray="4,4"/> <!-- G+1 -->
+    <!-- Vertical edges -->
+    <line x1="160" y1="60" x2="160" y2="120"/> <!-- GP1 -->
+    <line x1="240" y1="60" x2="240" y2="120"/> <!-- GP2 -->
+    <line x1="320" y1="60" x2="320" y2="120"/> <!-- GP3 -->
+    <line x1="400" y1="60" x2="400" y2="120"/> <!-- GP4 -->
+    <line x1="160" y1="120" x2="160" y2="180"/> <!-- Father -->
+    <line x1="240" y1="120" x2="240" y2="180"/> <!-- Mother -->
+    <line x1="320" y1="120" x2="320" y2="180"/> <!-- Uncle -->
+    <line x1="400" y1="120" x2="400" y2="180"/> <!-- Aunt -->
+    <line x1="160" y1="180" x2="160" y2="240"/> <!-- Brother -->
+    <line x1="240" y1="180" x2="240" y2="240"/> <!-- Sister -->
+    <line x1="320" y1="180" x2="320" y2="240"/> <!-- Cousin -->
+    <line x1="400" y1="180" x2="400" y2="240"/> <!-- Cousin -->
+    <!-- Spouse horizontal -->
+    <line x1="160" y1="120" x2="240" y2="120"/>
+    <line x1="320" y1="120" x2="400" y2="120"/>
+    <!-- Sibling horizontal -->
+    <line x1="160" y1="180" x2="240" y2="180" stroke-dasharray="2,2"/>
+    <line x1="320" y1="180" x2="400" y2="180" stroke-dasharray="2,2"/>
+  </g>
+  <!-- Person nodes -->
+  <g stroke="#1f2937" stroke-width="1.4" fill="#fbf7ec">
+    <circle cx="160" cy="60" r="14"/> <circle cx="240" cy="60" r="14"/> <circle cx="320" cy="60" r="14"/> <circle cx="400" cy="60" r="14"/>
+    <circle cx="160" cy="120" r="14"/> <circle cx="240" cy="120" r="14"/> <circle cx="320" cy="120" r="14"/> <circle cx="400" cy="120" r="14"/>
+    <circle cx="160" cy="180" r="14"/> <circle cx="240" cy="180" r="14"/> <circle cx="320" cy="180" r="14"/> <circle cx="400" cy="180" r="14"/>
+    <circle cx="160" cy="240" r="14"/> <circle cx="240" cy="240" r="14"/> <circle cx="320" cy="240" r="14"/> <circle cx="400" cy="240" r="14"/>
+  </g>
+  <!-- Gender markers -->
+  <g stroke="#1f2937" stroke-width="1.2" fill="none">
+    <!-- Males: arrow up-right -->
+    <path d="M152 52 l8 -8 m0 8 l-8 -8"/> <!-- GP1 -->
+    <path d="M312 52 l8 -8 m0 8 l-8 -8"/> <!-- GP3 -->
+    <path d="M152 112 l8 -8 m0 8 l-8 -8"/> <!-- Father -->
+    <path d="M312 112 l8 -8 m0 8 l-8 -8"/> <!-- Uncle -->
+    <path d="M152 172 l8 -8 m0 8 l-8 -8"/> <!-- Brother -->
+    <path d="M312 172 l8 -8 m0 8 l-8 -8"/> <!-- Cousin M -->
+    <path d="M152 232 l8 -8 m0 8 l-8 -8"/> <!-- Son -->
+    <!-- Females: cross -->
+    <path d="M232 52 l16 16 m0 -16 l-16 16"/> <!-- GP2 -->
+    <path d="M392 52 l16 16 m0 -16 l-16 16"/> <!-- GP4 -->
+    <path d="M232 112 l16 16 m0 -16 l-16 16"/> <!-- Mother -->
+    <path d="M392 112 l16 16 m0 -16 l-16 16"/> <!-- Aunt -->
+    <path d="M232 172 l16 16 m0 -16 l-16 16"/> <!-- Sister -->
+    <path d="M392 172 l16 16 m0 -16 l-16 16"/> <!-- Cousin F -->
+    <path d="M232 232 l16 16 m0 -16 l-16 16"/> <!-- Daughter -->
+  </g>
+  <!-- Ambiguity marker on central G0 node (X) -->
+  <g stroke="#1f2937" stroke-width="1.4" fill="none">
+    <circle cx="280" cy="180" r="18" stroke-dasharray="4,4"/>
+    <text x="280" y="185" text-anchor="middle" font-size="17" font-family="sans-serif" fill="#1f2937">X</text>
+    <path d="M265 165 l30 30 m0 -30 l-30 30" stroke="#1f2937" stroke-width="1.1"/>
+  </g>
+  <!-- Recursive path highlight: X -> Mother -> Brother -> Son -->
+  <g stroke="#1f2937" stroke-width="3.5" fill="none" opacity="0.7">
+    <path d="M280 180 L240 180 L240 120 L320 120 L320 180 L320 240" stroke-dasharray="6,3"/>
+    <polygon points="320,240 315,230 325,230" fill="#1f2937"/> <!-- arrowhead -->
+  </g>
+  <!-- Labels -->
+  <text x="280" y="40" text-anchor="middle" font-size="16" font-family="sans-serif" fill="#1f2937">Generation Indexed Tree</text>
+  <text x="111.6" y="115" text-anchor="end" font-size="15" font-family="sans-serif" fill="#1f2937">G-2 Grandparents</text>
+  <text x="80" y="175" text-anchor="end" font-size="15" font-family="sans-serif" fill="#1f2937">G-1 Parents</text>
+  <text x="80" y="235" text-anchor="end" font-size="15" font-family="sans-serif" fill="#1f2937">G0 Self</text>
+  <text x="85.2" y="295" text-anchor="end" font-size="15" font-family="sans-serif" fill="#1f2937">G+1 Children</text>
+  <text x="480" y="115" text-anchor="start" font-size="15" font-family="sans-serif" fill="#1f2937">Spouse ↔</text>
+  <text x="480" y="175" text-anchor="start" font-size="15" font-family="sans-serif" fill="#1f2937">Sibling ↔</text>
+  <text x="461.6" y="235" text-anchor="start" font-size="15" font-family="sans-serif" fill="#1f2937">Parent → Child</text>
+  <!-- Caption strip -->
+  
+  
+</svg></div>
+<p class="meta">Blood Relations: Recursive Generation Mapping and Ambiguity Resolution</p></div><!-- vlymbooq-watermark --><style>#vlymbooq-mark{position:fixed;right:12px;bottom:10px;z-index:60;font:600 11px/1 Inter,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:rgba(242,230,208,.34);text-shadow:0 1px 2px rgba(0,0,0,.6);pointer-events:none;user-select:none}</style><div id="vlymbooq-mark" aria-hidden="true">vlymbooq</div></body></html>

@@ -1,0 +1,118 @@
+#!/usr/bin/env node
+/*
+ * build-ca-quiz.js - the dated bank the Current Affairs quiz actually reads.
+ *
+ * Why: current-affairs.html reads data/quiz.json, which is a sharded pointer
+ * ({"questions":[],"shardCount":27}) whose .part.N shards are neither committed
+ * nor deployed, so the browser always saw an empty bank and "Today" showed
+ * nothing. The dated questions live in data/questions/current-affairs.json
+ * (6,363 of them, Dec 2025 -> today), but data/questions/ is removed from the
+ * deploy tree, so nothing linked the two.
+ *
+ * This writes one small, committed, deployed file - data/current-affairs-quiz
+ * .json - with the most recent questions in the shape the page already expects
+ * (question, answer, options, category, fact, pubDate). Undated trivia from
+ * mega-quiz.json is NOT mixed in: a "Today" list must be genuinely dated.
+ *
+ *   node scripts/build-ca-quiz.js [--days 120] [--max 1800]
+ */
+'use strict';
+
+const fs = require('fs');
+const path = require('path');
+
+const ROOT = path.resolve(__dirname, '..');
+const OUT = path.join(ROOT, 'data', 'current-affairs-quiz.json');
+const DAYS = Math.max(7, parseInt(arg('days', '400'), 10) || 400);
+const MAX = Math.max(50, parseInt(arg('max', '1800'), 10) || 1800);
+
+function arg(name, fallback) {
+  const i = process.argv.indexOf('--' + name);
+  if (i === -1) return fallback;
+  const next = process.argv[i + 1];
+  return next && !next.startsWith('--') ? next : true;
+}
+
+function readJson(file, fallback) {
+  try { return JSON.parse(fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, '')); } catch { return fallback; }
+}
+
+function flatten(doc) {
+  const out = [];
+  if (!doc) return out;
+  if (Array.isArray(doc)) return doc;
+  for (const key of Object.keys(doc)) {
+    const v = doc[key];
+    if (Array.isArray(v)) out.push(...v);
+    else if (v && v.subSubjects) for (const s of Object.keys(v.subSubjects)) out.push(...(v.subSubjects[s] || []));
+  }
+  return out;
+}
+
+function normQuestion(q) {
+  const text = String(q.question || q.q || '').trim();
+  if (!text || text.length < 15) return null;
+  let options = Array.isArray(q.options) ? q.options.slice(0, 4) : (Array.isArray(q.opts) ? q.opts.slice(0, 4) : null);
+  if (options) options = options.map((o) => String((o && (o.t || o.text)) || o));
+  let answer = String(q.answer || q.a || '').trim();
+  if (options && typeof q.answer === 'number') answer = options[q.answer] || '';
+  if (options && !answer) answer = options.find((o, i) => (q.options[i] || {}).correct) || '';
+  if (!answer || answer.length < 2) return null;
+  const date = String(q.pubDate || q.date || '').slice(0, 10);
+  const fact = String(q.fact || q.explanation || q.solution || '').trim();
+  return {
+    question: text,
+    answer,
+    options,
+    category: String(q.subject || q.subSubject || q.category || 'Current Affairs'),
+    hint: String(q.hint || q.topic || ''),
+    fact: fact || (text + ' — ' + answer),
+    pubDate: date,
+    source: String(q.source || ''),
+  };
+}
+
+const sources = [
+  path.join(ROOT, 'data', 'questions', 'current-affairs.json'),
+  path.join(ROOT, 'data', 'questions', 'curated', 'upsc.json'),
+];
+for (const f of ['economy.json', 'environment.json', 'governance.json', 'international-relations.json', 'polity.json', 'world-history.json']) {
+  sources.push(path.join(ROOT, 'data', 'questions', 'rewritten', f));
+}
+
+const seen = new Set();
+const rows = [];
+for (const f of sources) {
+  const doc = readJson(f, null);
+  if (!doc) continue;
+  for (const raw of flatten(doc)) {
+    const q = normQuestion(raw);
+    if (!q) continue;
+    const key = q.question.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().slice(0, 120);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    rows.push(q);
+  }
+}
+
+// Rolling window, newest first, then cap so the deployed file stays small.
+rows.sort((a, b) => String(b.pubDate).localeCompare(String(a.pubDate)));
+const newest = rows.length ? String(rows[0].pubDate) : new Date().toISOString().slice(0, 10);
+const cutoff = new Date(Date.parse(newest) - DAYS * 86400000).toISOString().slice(0, 10);
+const window_ = rows.filter((r) => !r.pubDate || r.pubDate >= cutoff);
+const kept = (window_.length >= MAX ? window_ : rows).slice(0, MAX);
+
+const out = {
+  generatedAt: new Date().toISOString(),
+  totalQuestions: kept.length,
+  windowFrom: cutoff,
+  newest,
+  questions: kept.map((q, i) => Object.assign({ id: 'ca-' + (i + 1) }, q)),
+};
+
+fs.writeFileSync(OUT, JSON.stringify(out));
+const byDate = {};
+for (const q of kept) byDate[q.pubDate] = (byDate[q.pubDate] || 0) + 1;
+const days = Object.keys(byDate).sort().reverse().slice(0, 5);
+console.log('ca-quiz: ' + kept.length + ' question(s), ' + (fs.statSync(OUT).size / 1024).toFixed(0) + ' KB, newest ' + newest +
+  ' | last days: ' + days.map((d) => d + '=' + byDate[d]).join(' '));

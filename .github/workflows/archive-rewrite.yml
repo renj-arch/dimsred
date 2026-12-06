@@ -1,0 +1,149 @@
+name: Archive Rewrite
+
+# Continuous audit->rewrite of the wiki archive. NO LOSS: the legacy files are
+# read-only here; rewritten questions are appended to data/questions/rewritten
+# and the per-category cursor advances. Runs one category file per run (the
+# corpus is 9 GB, so we checkout only the index + that file), then queues the
+# next run while categories remain.
+
+on:
+  workflow_dispatch:
+    inputs:
+      file:
+        description: 'Category file, e.g. data/questions/accounting-auditing.json'
+        required: true
+        default: 'data/questions/accounting-auditing.json'
+      limit:
+        description: 'Batches this run'
+        required: false
+        default: '5'
+      workers:
+        description: 'Parallel batches'
+        required: false
+        default: '2'
+  schedule:
+    - cron: '23 */6 * * *'
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: archive-rewrite-${{ github.event.inputs.file || 'default' }}
+  cancel-in-progress: false
+
+jobs:
+  rewrite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - name: Checkout (index + one category only)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            /*
+            !/data/questions/*
+            /data/questions/archive-cat-index.json
+            /${{ github.event.inputs.file || 'data/questions/accounting-auditing.json' }}
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Rewrite a batch
+        env:
+          NVAPI: '1'
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          NVIDIA_MODEL: ${{ vars.NVIDIA_MODEL || 'nvidia/nemotron-3-ultra-550b-a55b' }}
+          GROQ: '1'
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER: '1'
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          # Gemini's free tier is a separate daily quota from Groq/OpenRouter.
+          # Without it the lane stops the moment both of those hit their cap.
+          GEMINI: '1'
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-2.5-flash' }}
+          GH_MODELS: '1'
+          GH_MODELS_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FILE: ${{ github.event.inputs.file || 'data/questions/accounting-auditing.json' }}
+          LIMIT: ${{ inputs.limit || '5' }}
+          WORKERS: ${{ inputs.workers || '2' }}
+        run: |
+          set -o pipefail
+          node scripts/rewrite-archive.js --file "$FILE" --limit "$LIMIT" --workers "$WORKERS" 2>&1 | tee /tmp/rw.log
+
+      - name: Publish rewritten questions + state
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          rm -f .git/config.lock .git/index.lock .git/HEAD.lock
+          # The rewritten store lives under data/questions, which the sparse
+          # checkout excluded; re-include it or git silently drops the files.
+          git sparse-checkout add data/questions/rewritten data/questions/rewritten-cat-index.json 2>/dev/null || true
+          # Rebuild the index from ALL rewritten files now present, so a run for
+          # one category never drops the others (important for parallel runs).
+          node scripts/rewrite-archive.js --reindex
+          git config user.name "vlymbooq-bot"
+          git config user.email "bot@vlymbooq.qzz.io"
+          git add -f data/questions/rewritten data/questions/rewritten-cat-index.json data/archive-rewrite-state 2>/dev/null || true
+          if git diff --staged --quiet; then echo "nothing to publish"; exit 0; fi
+          bash scripts/ci-push.sh "archive-rewrite: audited+rewritten questions (run #${{ github.run_number }})"
+
+      # Self-chain: keep rewriting back-to-back while any category has work.
+      # The 6-hour cron is only a restart net (and the retry after quota resets).
+      - name: Queue the next run
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CUR_FILE: ${{ github.event.inputs.file || 'data/questions/accounting-auditing.json' }}
+          LIMIT: ${{ inputs.limit || '5' }}
+          WORKERS: ${{ inputs.workers || '2' }}
+        run: |
+          DONE=$(grep -o 'LANE_DONE=[0-9]*' /tmp/rw.log 2>/dev/null | tail -1 | cut -d= -f2)
+          NEXT=$(node -e '
+            const fs=require("fs");
+            let idx=[]; try{idx=JSON.parse(fs.readFileSync("data/questions/archive-cat-index.json","utf8"))}catch(e){}
+            let st={cats:{}}; try{st=JSON.parse(fs.readFileSync("data/archive-rewrite-state.json","utf8"))}catch(e){}
+            const slug=(s)=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")||"misc";
+            const curOf=(name)=>{ try{ return JSON.parse(fs.readFileSync("data/archive-rewrite-state/"+slug(name)+".json","utf8")).cursor||0 }catch(e){ return (st.cats&&st.cats[name])||0 } };
+            const fileOf=(c)=>Array.isArray(c.file)?c.file[0]:c.file;
+            const here=idx.find(c=>fileOf(c)===(process.env.CUR_FILE||""));
+            if(here && (here.total||0)>curOf(here.name)){ console.log(process.env.CUR_FILE); process.exit(0); }
+            const n=idx.find(c=>(c.total||0)>curOf(c.name));
+            console.log(n?fileOf(n):"");
+          ')
+          echo "done=${DONE:-0} next=${NEXT:-none}"
+          if [ -z "$NEXT" ]; then echo "::notice::archive rewrite complete - every category processed."; exit 0; fi
+          if [ "${DONE:-0}" -le 0 ]; then
+            # Quota exhausted, not a dead end. GitHub throttles scheduled
+            # workflows on busy repos (this lane sat 17 hours with no cron tick),
+            # so a zero-progress run used to stop the chain and wait for a cron
+            # that never came. Re-arm the same file ourselves, but no more than
+            # once every three hours: a quota-blocked probe exits in about a
+            # minute, so a hot loop would burn a lot of runner time.
+            LAST=$(gh run list --workflow archive-rewrite.yml --status completed --limit 1 --json createdAt -q '.[0].createdAt' 2>/dev/null || echo '')
+            if [ -n "$LAST" ]; then
+              AGE=$(( ( $(date -u +%s) - $(date -u -d "$LAST" +%s) ) / 60 ))
+            else
+              AGE=999
+            fi
+            if [ "$AGE" -lt 180 ]; then
+              echo "::warning::no progress this run (model/quota); last run was ${AGE}m ago, waiting before re-arming."
+              exit 0
+            fi
+            if gh workflow run archive-rewrite.yml --ref main -f file="$NEXT" -f limit="$LIMIT" -f workers="$WORKERS"; then
+              echo "::notice::no progress (model/quota); re-armed $NEXT after ${AGE}m."
+              exit 0
+            fi
+            echo "::warning::no progress and could not re-arm the next run"; exit 0
+          fi
+          for i in 1 2 3; do
+            if gh workflow run archive-rewrite.yml --ref main -f file="$NEXT" -f limit="$LIMIT" -f workers="$WORKERS"; then
+              echo "Queued the next archive-rewrite run: $NEXT"; exit 0
+            fi
+            echo "dispatch attempt $i failed; retrying..."; sleep 10
+          done
+          echo "::warning::could not dispatch the next run"
