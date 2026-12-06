@@ -39,6 +39,15 @@ async function main() {
     onProgress: (n, tot, s, dur) => console.log('  [' + n + '/' + tot + '] ' + (s.topic || '') + '  (' + dur.toFixed(1) + 's)')
   });
 
+  // Ship the captions sidecars + chapters alongside the parts so the site
+  // player can serve real subtitles and chapters.
+  if (res.captions) {
+    for (const side of ['captions.srt', 'captions.vtt', 'chapters.txt']) {
+      const src = path.join(outDir, side);
+      if (fs.existsSync(src)) fs.copyFileSync(src, path.join(partsDir, side));
+    }
+  }
+
   const playlist = {
     id,
     series: spec.series || '',
@@ -46,6 +55,11 @@ async function main() {
     factAudit: spec.factAudit || null,
     generatedAt: new Date().toISOString(),
     durationSec: res.durationSec,
+    captions: res.captions ? {
+      srt: path.relative(ROOT, res.captions.srt).replace(/\\/g, '/'),
+      vtt: path.relative(ROOT, res.captions.vtt).replace(/\\/g, '/')
+    } : null,
+    chapters: res.captions ? path.relative(ROOT, path.join(path.dirname(res.captions.srt), 'chapters.txt')).replace(/\\/g, '/') : null,
     parts: res.parts.map((p) => ({
       n: p.n, topic: p.topic, duration: p.duration,
       file: path.relative(ROOT, p.file).replace(/\\/g, '/')

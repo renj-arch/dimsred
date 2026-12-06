@@ -39,7 +39,7 @@ function sh(cmd, args, opts) {
 // is not on PATH but python -m piper is. Returns [{file,duration}] and writes a
 // durations sidecar. Mirrors lesson-video/build.js.
 function synthesize(scenes, outDir, opts) {
-  const texts = scenes.map((s) => (Array.isArray(s.narration) ? s.narration.join(' ') : String(s.narration || '')).trim());
+  const texts = scenes.map((s) => ttsText(Array.isArray(s.narration) ? s.narration.join(' ') : String(s.narration || '')).trim());
   const input = path.join(outDir, 'narration.json');
   const vdir = path.join(outDir, 'vo');
   fs.mkdirSync(vdir, { recursive: true });
@@ -56,6 +56,51 @@ function synthesize(scenes, outDir, opts) {
 }
 function esc(s) {
   return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+// TTS-only pronunciation: Sanskrit diacritics and key terms are respelled for
+// the voice, while the captions keep the correct spelling. Piper mispronounces
+// "ā/ṣ/ṇ/ś" badly, so this is what the ears hear; the eyes read the original.
+const PRON = [
+  [/Mahāpurāṇas/gi, 'Mahaapuraanas'], [/Upapurāṇas/gi, 'Upapuraanas'], [/Purāṇic/gi, 'Puraanic'], [/Purāṇas?/gi, 'Puraanas'],
+  [/Viṣṇu/gi, 'Vishnu'], [/Vaiṣṇava/gi, 'Vaishnava'], [/Śaiva/gi, 'Shaiva'], [/Śākta/gi, 'Shaakta'], [/Śiva/gi, 'Shiva'],
+  [/Devī/gi, 'Devee'], [/Kṛṣṇa/gi, 'Krishna'], [/liṅga/gi, 'linga'], [/pīṭhas?/gi, 'peethas'], [/Bhāgavata/gi, 'Bhaagavata'],
+  [/Garuḍa/gi, 'Garuda'], [/Mārkaṇḍeya/gi, 'Maarkandeya'], [/Kālikā/gi, 'Kaalikaa'], [/Gauḍīya/gi, 'Gaudiya'],
+  [/Ikṣvāku/gi, 'Ikshvaaku'], [/Sūrya-vaṃśa/gi, 'Soorya vamsha'], [/Veṅkaṭeśvara/gi, 'Venkateshwara'],
+  [/Jagannātha/gi, 'Jagannaath'], [/Paṇḍharpur/gi, 'Pandharpur'], [/Rāma/gi, 'Raama'], [/Sadāśiva/gi, 'Sadaashiva'],
+  [/Maheśvara/gi, 'Maheshvara'], [/Rudra/gi, 'Rudra'], [/Vijayanagara/gi, 'Vijayanagara'],
+  [/ā/g, 'aa'], [/ī/g, 'ee'], [/ū/g, 'oo'], [/ṛ/g, 'ri'], [/ṣ/g, 'sh'], [/ś/g, 'sh'], [/ṇ/g, 'n'], [/ṃ/g, 'm'], [/ḥ/g, 'h'], [/ṭ/g, 't'], [/ḍ/g, 'd']
+];
+function ttsText(s) { let t = String(s == null ? '' : s); for (const pair of PRON) t = t.replace(pair[0], pair[1]); return t; }
+
+// Proportional sentence timings → SRT. Good enough for a narrated explainer:
+// each sentence owns the slice of the scene proportional to its words.
+function srtTime(t) {
+  const ms = Math.max(0, Math.round(t * 1000));
+  const h = Math.floor(ms / 3600000), m = Math.floor((ms % 3600000) / 60000), s = Math.floor((ms % 60000) / 1000), r = ms % 1000;
+  const p = (n, w) => String(n).padStart(w || 2, '0');
+  return p(h) + ':' + p(m) + ':' + p(s) + ',' + p(r, 3);
+}
+function sceneCues(sentences, duration) {
+  const list = (sentences || []).map((x) => String(x || '').trim()).filter(Boolean);
+  if (!list.length) return [];
+  const totalWords = list.reduce((n, s) => n + s.split(/\s+/).length, 0) || 1;
+  let cum = 0; const cues = [];
+  for (const s of list) {
+    const w = s.split(/\s+/).length;
+    const start = (cum / totalWords) * duration;
+    cum += w;
+    const end = (cum / totalWords) * duration;
+    cues.push({ start, end, text: s });
+  }
+  return cues;
+}
+function buildSrt(cues) {
+  return cues.map((c, i) => (i + 1) + '\r\n' + srtTime(c.start) + ' --> ' + srtTime(c.end) + '\r\n' + c.text + '\r\n').join('\r\n');
+}
+function buildVtt(cues) {
+  const vocab = cues.map((c, i) => (i + 1) + '\n' + srtTime(c.start).replace(',', '.') + ' --> ' + srtTime(c.end).replace(',', '.') + '\n' + c.text + '\n');
+  return 'WEBVTT\n\n' + vocab.join('\n');
 }
 
 // ---- hand-drawn palette (from scripts/lib/upsc-svg-figures.js) ----
@@ -245,6 +290,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:${SHEET};color:${INK
   padding-bottom:12px;margin-bottom:14px}
 .top .kick{font-family:${FONT};font-size:22px;font-weight:700;color:${INK}}
 .top .num{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:${MUTED}}
+.topic{font-family:${FONT};font-size:30px;font-weight:700;color:${INK};margin:6px 0 2px}
 .frame{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
 .scene{width:100%;height:100%}
 .el{opacity:0}
@@ -259,8 +305,8 @@ function sceneHtml(scene, meta) {
   return `<!DOCTYPE html><html><head><meta charset="utf-8"><style>${CSS}</style></head><body>
 <div class="stage">
   <div class="top"><span class="kick">${esc(meta.series || scene.series || '')}</span><span class="num">${num}</span></div>
+  <div class="topic">${esc(scene.topic || '')}</div>
   <div class="frame">${buildSceneSvg(scene)}</div>
-  <div class="cap">${cap}</div>
 </div>
 <script>
 (function(){
@@ -292,7 +338,7 @@ function sceneHtml(scene, meta) {
 
 async function renderScenes(spec, opts) {
   const { chromium } = require('playwright');
-  const outDir = opts.outDir;
+  const outDir = path.resolve(opts.outDir);
   const framesRoot = path.join(outDir, 'frames');
   const clipsDir = path.join(outDir, 'clips');
   fs.mkdirSync(framesRoot, { recursive: true });
@@ -304,6 +350,7 @@ async function renderScenes(spec, opts) {
   const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
   const clips = [];
   const parts = [];
+  const allCues = [];
   let total = 0;
   let audioFiles = opts.audioFiles || null;
   if (!audioFiles && opts.tts === 'piper') audioFiles = synthesize(scenes, outDir, opts);
@@ -323,13 +370,19 @@ async function renderScenes(spec, opts) {
       } else if (opts.tts && opts.tts !== 'none' && nar) {
         wav = path.join(dir, 'voice.wav');
         try {
-          if (opts.tts === 'piper') piper(nar, wav, opts.piperModel);
-          else sapi(nar, wav);
+          if (opts.tts === 'piper') piper(ttsText(nar), wav, opts.piperModel);
+          else sapi(ttsText(nar), wav);
           audioDur = ffprobeDuration(wav);
         } catch (e) { console.error('  tts failed on scene ' + i + ': ' + e.message); wav = null; audioDur = 0; }
       }
       const est = Math.max(6, nar.split(/\s+/).filter(Boolean).length / 2.4);
       const duration = audioDur ? audioDur + 0.5 : est;
+      // Captions: sentence cues → an SRT burned into the clip, and saved for
+      // the site (a .srt and .vtt sidecar) so the video has real subtitles.
+      const cues = sceneCues(scene.narration, duration);
+      const srtRel = (opts.captions !== false && cues.length) ? 'captions.srt' : null;
+      if (srtRel) fs.writeFileSync(path.join(dir, srtRel), buildSrt(cues));
+      for (const c of cues) allCues.push({ start: total + c.start, end: total + c.end, text: c.text });
       const animSec = Math.min(9, Math.max(3, duration * 0.7));
       const animFrames = Math.max(2, Math.round(fps * animSec));
 
@@ -348,8 +401,17 @@ async function renderScenes(spec, opts) {
       const args = ['-y', '-framerate', String(fps), '-i', path.join(dir, '%05d.png')];
       if (wav) args.push('-i', wav);
       else args.push('-f', 'lavfi', '-t', duration.toFixed(3), '-i', 'anullsrc=r=44100:cl=stereo');
-      args.push('-filter_complex', '[0:v]' + vf + '[v]', '-map', '[v]', '-map', '1:a', '-t', duration.toFixed(3),
-        '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', '-c:a', 'aac', '-b:a', '128k', '-shortest', clip);
+      if (srtRel && wav) {
+        const srtAbs = path.join(dir, srtRel);
+        // Relative to the repo root so there is no drive-letter colon inside
+        // ffmpeg's filter argument string (which breaks parsing).
+        const srtPath = path.relative(ROOT, srtAbs).replace(/\\/g, '/');
+        args.push('-filter_complex', '[0:v]' + vf + ',subtitles=' + srtPath + '[v]', '-map', '[v]', '-map', '1:a', '-t', duration.toFixed(3),
+          '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', '-c:a', 'aac', '-b:a', '128k', '-shortest', clip);
+      } else {
+        args.push('-filter_complex', '[0:v]' + vf + '[v]', '-map', '[v]', '-map', '1:a', '-t', duration.toFixed(3),
+          '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', '-c:a', 'aac', '-b:a', '128k', '-shortest', clip);
+      }
       sh('ffmpeg', args);
       clips.push(clip);
       // Part = one scene, kept as its own file so the film is a playlist.
@@ -370,7 +432,22 @@ async function renderScenes(spec, opts) {
   fs.writeFileSync(listFile, clips.map((c) => "file '" + path.resolve(c).replace(/'/g, "'\\''") + "'").join('\n') + '\n', 'utf8');
   const video = opts.outFile || path.join(outDir, 'scene.mp4');
   sh('ffmpeg', ['-y', '-f', 'concat', '-safe', '0', '-i', listFile, '-c', 'copy', video]);
-  return { video, durationSec: Math.round(total), scenes: scenes.length, parts };
+
+  // Sidecars: burned captions are inside the clip; ship a .srt + .vtt so the
+  // site player and any downloader have real subtitles, plus a chapters file.
+  if (allCues.length && opts.captions !== false) {
+    fs.writeFileSync(path.join(outDir, 'captions.srt'), buildSrt(allCues));
+    fs.writeFileSync(path.join(outDir, 'captions.vtt'), buildVtt(allCues));
+    fs.writeFileSync(path.join(outDir, 'chapters.txt'),
+      allCues.map((c, i) => formatChapter(c.start, c.text)).join('\n') + '\n');
+  }
+
+  return { video, durationSec: Math.round(total), scenes: scenes.length, parts, captions: allCues.length ? { srt: path.join(outDir, 'captions.srt'), vtt: path.join(outDir, 'captions.vtt') } : null };
+}
+
+function formatChapter(t, text) {
+  const srt = srtTime(t).replace(',', '.');
+  return srt + ' ' + text.slice(0, 60);
 }
 
 async function main() {

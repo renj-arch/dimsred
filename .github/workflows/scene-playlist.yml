@@ -172,6 +172,8 @@ jobs:
           git config user.name "vlymbooq-bot"
           git config user.email "bot@vlymbooq.qzz.io"
           git add -f "media/scenes/$ID" "media/scenes/$ID.mp4" \
-                     "data/scenes/$ID.json" "data/scenes/$ID.playlist.json" 2>/dev/null || true
+                     "data/scenes/$ID.json" "data/scenes/$ID.playlist.json" \
+                     "out/playlist-$ID/captions.srt" "out/playlist-$ID/captions.vtt" \
+                     "out/playlist-$ID/chapters.txt" 2>/dev/null || true
           if git diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
           bash scripts/ci-push.sh "scene: playlist for $ID (2D infographic, piper)"
