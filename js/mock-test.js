@@ -3,7 +3,7 @@
 // Usage: data-exam="upsc" data-paper="upsc-prelims-2023-gs1" on the page body.
 
 (function () {
-  // Read data attributes lazily â€” they are set by the inline config script
+  // Read data attributes lazily — they are set by the inline config script
   // which runs after this IIFE. Use getters so values are always current.
   function cfg() {
     return {
@@ -34,16 +34,16 @@
   function explainFor(t) { return EXPLAIN[_qaKey(t)] || null; }
   function quickTrick(t) {
     var s = String(t || '').toLowerCase();
-    if (/average|mean/.test(s)) return 'The average must lie between the smallest and largest value, pulled toward the biggest group â€” reject any option outside that band.';
-    if (/scheme|invest|principal|compound|semi-?annual|per annum/.test(s)) return 'Work out the whole amount at the base rate once; moving part of it to a scheme that compounds more often adds only a small margin â€” so pick the option just above (or below) that base figure and eliminate the far ones.';
+    if (/average|mean/.test(s)) return 'The average must lie between the smallest and largest value, pulled toward the biggest group — reject any option outside that band.';
+    if (/scheme|invest|principal|compound|semi-?annual|per annum/.test(s)) return 'Work out the whole amount at the base rate once; moving part of it to a scheme that compounds more often adds only a small margin — so pick the option just above (or below) that base figure and eliminate the far ones.';
     if (/percentage|percent|% ?increase|% ?decrease/.test(s)) return 'Build from 10% (shift the decimal), then add multiples; pick the option nearest your estimate.';
     if (/ratio|proportion|respectively/.test(s)) return 'Add the parts for the denominator, then scale; the answer is a simple fraction of the total.';
-    if (/profit|loss|cost price|selling price|marked price|discount/.test(s)) return 'Take CP = 100, apply the percentage, then convert â€” SP/CP gives the answer directly.';
+    if (/profit|loss|cost price|selling price|marked price|discount/.test(s)) return 'Take CP = 100, apply the percentage, then convert — SP/CP gives the answer directly.';
     if (/time and work|efficiency|together|days|hours/.test(s)) return 'Convert to per-day rates, add for "together", and invert; together is always faster than the fastest alone.';
-    if (/speed|distance|train|km\/|m\/s/.test(s)) return 'Speeds are in inverse ratio to times for the same distance; fix units first (Ã—5/18 for km/h to m/s).';
-    if (/interest|simple|compound/.test(s)) return 'SI grows linearly (PÃ—RÃ—T/100); CI is slightly more â€” estimate and pick the nearest, not the linear value.';
-    if (/data interpretation|chart|graph|pie|bar|table/.test(s)) return 'Read the axis units first; the answer is usually a clean round figure â€” reject odd ones.';
-    if (/probability|chance/.test(s)) return 'Probability = favourable Ã· total; eliminate options above 1 or outside the obvious range.';
+    if (/speed|distance|train|km\/|m\/s/.test(s)) return 'Speeds are in inverse ratio to times for the same distance; fix units first (×5/18 for km/h to m/s).';
+    if (/interest|simple|compound/.test(s)) return 'SI grows linearly (P×R×T/100); CI is slightly more — estimate and pick the nearest, not the linear value.';
+    if (/data interpretation|chart|graph|pie|bar|table/.test(s)) return 'Read the axis units first; the answer is usually a clean round figure — reject odd ones.';
+    if (/probability|chance/.test(s)) return 'Probability = favourable ÷ total; eliminate options above 1 or outside the obvious range.';
     if (/area|perimeter|volume|radius|diameter/.test(s)) return 'Write the formula, keep units consistent, and sanity-check the magnitude (areas scale as the square).';
     return 'Estimate first, then eliminate options far from your estimate; the paper rarely hides the answer in a messy number.';
   }
@@ -123,15 +123,15 @@
         if (els.paperTitle) els.paperTitle.textContent = (meta.pageTitle || meta.paper || cfg().paper);
         if (els.paperMeta) {
           els.paperMeta.textContent =
-            (meta.exam || '') + ' Â· ' + state.totalQuestions + ' Q Â· ' +
-            mins + ' min Â· ' + (d.pageDesc || '');
+            (meta.exam || '') + ' · ' + state.totalQuestions + ' Q · ' +
+            mins + ' min · ' + (d.pageDesc || '');
         }
         var mq = document.getElementById('metaQuestions'); if (mq) mq.textContent = state.totalQuestions;
         var me = document.getElementById('metaExam'); if (me) me.textContent = (meta.exam || cfg().exam || 'Paper');
         var mt = document.getElementById('metaTime'); if (mt) mt.textContent = mins + ' min';
         if (els.testWrapper) els.testWrapper.style.display = 'block';
         if (!state.questions.length) {
-          if (els.qText) els.qText.innerHTML = 'This paper has no questions. <a href="mock-test.html">Choose another paper â†’</a>';
+          if (els.qText) els.qText.innerHTML = 'This paper has no questions. <a href="mock-test.html">Choose another paper →</a>';
           return;
         }
         renderGrid();
@@ -140,7 +140,7 @@
       })
       .catch(function (e) {
         console.error('Mock test: failed to load paper', e);
-        if (els.qText) els.qText.innerHTML = 'Could not load this paper. <a href="mock-test.html">Browse papers â†’</a>';
+        if (els.qText) els.qText.innerHTML = 'Could not load this paper. <a href="mock-test.html">Browse papers →</a>';
       });
   }
 
@@ -237,8 +237,8 @@
     }
     var _html = '<strong style="color:#34d399">Answer: ' + String.fromCharCode(65 + q.correct) + ') ' + (q.options[q.correct] || '') + '</strong>';
     if (q.solution) _html += '<br>' + q.solution;
-    if (_trick) _html += '<div style="margin-top:8px;color:#f59e0b"><strong>âš¡ Quick guess:</strong> ' + _trick + '</div>';
-    if (_res) _html += '<div style="margin-top:8px;color:#c4b5fd"><strong>ðŸ§ª Research Team â€” ' + (_res.name || 'method') + (_res.seconds ? ' (' + _res.seconds + 's)' : '') + ':</strong>' + (_res.shortcut ? '<div style="color:#f59e0b;margin:4px 0">âš¡ ' + _res.shortcut + '</div>' : '') + '<ol style="margin:4px 0 0 18px">' + (_res.steps || []).map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol></div>';
+    if (_trick) _html += '<div style="margin-top:8px;color:#f59e0b"><strong>⚡ Quick guess:</strong> ' + _trick + '</div>';
+    if (_res) _html += '<div style="margin-top:8px;color:#c4b5fd"><strong>🧪 Research Team — ' + (_res.name || 'method') + (_res.seconds ? ' (' + _res.seconds + 's)' : '') + ':</strong>' + (_res.shortcut ? '<div style="color:#f59e0b;margin:4px 0">⚡ ' + _res.shortcut + '</div>' : '') + '<ol style="margin:4px 0 0 18px">' + (_res.steps || []).map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol></div>';
     var _ex = explainFor(q.text);
     if (_ex) {
       var _cl = String.fromCharCode(65 + q.correct);
@@ -248,7 +248,7 @@
         if (j === q.correct) return;
         var L = String.fromCharCode(65 + j);
         var why = (_ex.wrong || {})[L];
-        if (why) _w += '<li><strong>' + L + ') ' + o + '</strong> â€” ' + why + '</li>';
+        if (why) _w += '<li><strong>' + L + ') ' + o + '</strong> — ' + why + '</li>';
       });
       if (_w) _exHtml += '<div style="margin-top:4px;color:#fca5a5"><strong>Why the others are wrong:</strong><ul style="margin:4px 0 0 18px">' + _w + '</ul></div>';
       _html += _exHtml;
@@ -362,7 +362,7 @@
       var _revEx = explainFor(q.text);
       var _revWrong = '';
       if (_revEx) {
-        q.options.forEach(function (o, j) { if (j === q.correct) return; var L = String.fromCharCode(65 + j); var w = (_revEx.wrong || {})[L]; if (w) _revWrong += '<li><strong>' + L + ') ' + o + '</strong> â€” ' + w + '</li>'; });
+        q.options.forEach(function (o, j) { if (j === q.correct) return; var L = String.fromCharCode(65 + j); var w = (_revEx.wrong || {})[L]; if (w) _revWrong += '<li><strong>' + L + ') ' + o + '</strong> — ' + w + '</li>'; });
       }
       item.innerHTML =
         '<div class="review-q">Q' + (i + 1) + '. ' + q.text + '</div>' +
@@ -370,8 +370,8 @@
         (userAns ? userAns : '') + '</div>' +
         '<div class="review-correct">Correct: <strong>' + correctLetter + '</strong> ' + q.options[q.correct] + '</div>' +
         (q.solution ? '<div class="review-sol">Solution: ' + q.solution + '</div>' : '') +
-        (_revTrick ? '<div class="review-sol" style="color:#f59e0b">âš¡ ' + _revTrick + '</div>' : '') +
-        (_revRes ? '<div class="review-sol" style="color:#c4b5fd">ðŸ§ª ' + (_revRes.name || 'Research method') + ': ' + (_revRes.shortcut ? 'âš¡ ' + _revRes.shortcut + ' â€” ' : '') + (_revRes.steps || []).join(' â†’ ') + '</div>' : '') +
+        (_revTrick ? '<div class="review-sol" style="color:#f59e0b">⚡ ' + _revTrick + '</div>' : '') +
+        (_revRes ? '<div class="review-sol" style="color:#c4b5fd">🧪 ' + (_revRes.name || 'Research method') + ': ' + (_revRes.shortcut ? '⚡ ' + _revRes.shortcut + ' — ' : '') + (_revRes.steps || []).join(' → ') + '</div>' : '') +
         (_revEx ? '<div class="review-sol" style="color:#93c5fd"><strong>Why ' + correctLetter + ' is right:</strong> ' + (_revEx.whyCorrect || '') + '</div>' : '') +
         (_revWrong ? '<div class="review-sol" style="color:#fca5a5"><strong>Why the others are wrong:</strong><ul style="margin:4px 0 0 18px">' + _revWrong + '</ul></div>' : '');
       els.reviewList.appendChild(item);

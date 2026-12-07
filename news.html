@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The vlymbooq Wire â€” news that links home</title>
+<title>The vlymbooq Wire — news that links home</title>
 <meta name="description" content="A live, deterministic news wire: national, statewise, world, business, technology, sport, health, science, culture and trending headlines. Every story links to its original publisher. Refreshed every 15 minutes.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <style>
@@ -176,7 +176,7 @@ kbd{position:absolute;right:12px;top:50%;transform:translateY(-50%);font:inherit
 .notes summary{display:flex;align-items:center;gap:7px;cursor:pointer;list-style:none;font-size:.66em;font-weight:850;letter-spacing:.08em;text-transform:uppercase;color:var(--amber)}
 .notes summary::-webkit-details-marker{display:none}
 .notes summary:after{content:"+";margin-left:auto;font-size:1.3em;line-height:1;color:var(--faint)}
-.notes[open] summary:after{content:"â€“"}
+.notes[open] summary:after{content:"–"}
 .notes .paper{font-size:.92em;letter-spacing:.04em;color:var(--cyan);border:1px solid rgba(34,211,238,.28);background:rgba(34,211,238,.08);border-radius:100px;padding:2px 7px}
 .notes .subject{color:var(--muted);letter-spacing:.02em;text-transform:none;font-weight:750}
 .notes .kp{margin:8px 0 0 16px;display:flex;flex-direction:column;gap:5px;font-size:.76em;color:var(--muted);line-height:1.45}
@@ -259,8 +259,8 @@ footer a:hover{color:var(--amber)}
     </a>
     <div class="nav-links">
       <a href="index.html">Home</a>
-      <a class="active" href="news.html" aria-current="page">ðŸ“° Wire</a>
-      <a class="mag" href="magazine.html">ðŸ“– Magazine</a>
+      <a class="active" href="news.html" aria-current="page">📰 Wire</a>
+      <a class="mag" href="magazine.html">📖 Magazine</a>
       <a href="revision.html">Revision</a>
       <a href="recall.html">Recall</a>
       <a href="mock-test.html">Papers</a>
@@ -274,20 +274,20 @@ footer a:hover{color:var(--amber)}
   <div class="mast-inner">
     <div class="mast-meta">
       <span class="live"><i aria-hidden="true"></i> Live wire</span>
-      <span id="today">â€”</span>
-      <span id="updated">Loadingâ€¦</span>
+      <span id="today">—</span>
+      <span id="updated">Loading…</span>
     </div>
     <div class="mast-grid">
       <div>
         <h1 class="wordmark">The vlymbooq <em>Wire</em></h1>
-        <p class="tagline">National, statewise, world, business, sport, health, science, culture and the small stories in between â€” carried exactly as the publisher told them, with a link home in every headline.</p>
+        <p class="tagline">National, statewise, world, business, sport, health, science, culture and the small stories in between — carried exactly as the publisher told them, with a link home in every headline.</p>
         <div class="mast-stats" id="mastStats"></div>
       </div>
       <a class="mag-cta" href="magazine.html">
         <span class="mag-kicker">Companion magazine</span>
         <span class="mag-title">The Long Read</span>
-        <span class="mag-sub">Literature, women's lives, money, health, children's stories, celebrity, travel â€” and a photo essay.</span>
-        <span class="mag-go">Open the magazine â†’</span>
+        <span class="mag-sub">Literature, women's lives, money, health, children's stories, celebrity, travel — and a photo essay.</span>
+        <span class="mag-go">Open the magazine →</span>
       </a>
     </div>
   </div>
@@ -301,7 +301,7 @@ footer a:hover{color:var(--amber)}
     <div class="search-row">
       <div class="search-wrap">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
-        <input id="search" type="search" placeholder="Search headlines, publishers, statesâ€¦" autocomplete="off" aria-label="Search the wire">
+        <input id="search" type="search" placeholder="Search headlines, publishers, states…" autocomplete="off" aria-label="Search the wire">
         <kbd>/</kbd>
       </div>
       <div class="state-wrap">
@@ -318,7 +318,7 @@ footer a:hover{color:var(--amber)}
     <p class="relevance-note"><b>Exam relevance</b> is a deterministic syllabus match from the headline and publisher summary, not an editorial judgement. High-yield stories touch two or more GS papers or carry several glossary terms; the quiz links open the current-affairs archive for that date or month. The Wire keeps a rolling snapshot, so older months stay in the current-affairs quiz archive rather than disappearing.</p>
   </section>
 
-  <div class="status" id="status" role="status" aria-live="polite">Warming up the wireâ€¦</div>
+  <div class="status" id="status" role="status" aria-live="polite">Warming up the wire…</div>
   <section id="lead" class="lead" hidden aria-label="Lead stories"></section>
   <section id="feed" class="feed" aria-label="Stories"></section>
   <div id="moreWrap" class="more-wrap" hidden><button class="more-btn" id="moreBtn" type="button">Load more stories</button></div>
@@ -351,7 +351,7 @@ footer a:hover{color:var(--amber)}
         <li>Feeds fail closed, never blank</li>
       </ul>
     </div>
-    <p class="foot-note" id="footNote">vlymbooq Â· The Wire is a headline index, not a publisher of record.</p>
+    <p class="foot-note" id="footNote">vlymbooq · The Wire is a headline index, not a publisher of record.</p>
   </div>
 </footer>
 
@@ -519,7 +519,7 @@ footer a:hover{color:var(--amber)}
     }
     var notesDay = String(item.publishedAt || '').slice(0, 10);
     if (/^\d{4}-\d{2}-\d{2}$/.test(notesDay)) {
-      var notesQuiz = el('a', 'notes-quiz', 'Quiz current affairs for this date â†’');
+      var notesQuiz = el('a', 'notes-quiz', 'Quiz current affairs for this date →');
       notesQuiz.href = 'current-affairs.html?date=' + encodeURIComponent(notesDay);
       notesQuiz.title = 'Open the current-affairs quiz archive for ' + notesDay;
       box.appendChild(notesQuiz);
@@ -536,7 +536,7 @@ footer a:hover{color:var(--amber)}
     var src = el('span', 'src', item.source);
     badge.appendChild(mono); badge.appendChild(src);
     top.appendChild(badge);
-    top.appendChild(el('span', 'dot', 'Â·'));
+    top.appendChild(el('span', 'dot', '·'));
     var time = el('span', 'time', timeAgo(item.publishedAt));
     time.title = new Date(item.publishedAt).toLocaleString();
     time.setAttribute('data-ts', item.publishedAt);
@@ -585,7 +585,7 @@ footer a:hover{color:var(--amber)}
 
     var meta = el('div', 'meta');
     if (section.id.indexOf('state:') === 0 && section.region) meta.appendChild(el('span', 'region', section.region));
-    else if (item.section === 'trending' || section.id === 'trending') meta.appendChild(el('span', 'trend', 'Trending Â· not verified'));
+    else if (item.section === 'trending' || section.id === 'trending') meta.appendChild(el('span', 'trend', 'Trending · not verified'));
     var impInfo = itemImportance(item);
     if (impInfo) {
       var imp = el('span', 'imp ' + impInfo.level, impInfo.label);
@@ -599,7 +599,7 @@ footer a:hover{color:var(--amber)}
       quiz.title = 'Open the current-affairs quiz archive for ' + quizDay;
       meta.appendChild(quiz);
     }
-    var arrow = el('span', 'arrow', 'â†—');
+    var arrow = el('span', 'arrow', '↗');
     arrow.setAttribute('aria-hidden', 'true');
     meta.appendChild(arrow);
     card.appendChild(meta);
@@ -631,7 +631,7 @@ footer a:hover{color:var(--amber)}
     badge.appendChild(el('span', 'mono', monogram(item.source)));
     badge.appendChild(el('span', 'src', item.source));
     top.appendChild(badge);
-    top.appendChild(el('span', 'dot', 'Â·'));
+    top.appendChild(el('span', 'dot', '·'));
     var t = el('span', 'time', timeAgo(item.publishedAt));
     t.title = new Date(item.publishedAt).toLocaleString();
     t.setAttribute('data-ts', item.publishedAt);
@@ -701,7 +701,7 @@ footer a:hover{color:var(--amber)}
     var saved = el('button', 'chip saved');
     saved.type = 'button';
     saved.setAttribute('aria-pressed', state.view === 'saved' ? 'true' : 'false');
-    saved.appendChild(document.createTextNode('ðŸ”– Saved'));
+    saved.appendChild(document.createTextNode('🔖 Saved'));
     saved.appendChild(el('span', 'n', String(savedCount)));
     saved.addEventListener('click', function () { setView('saved'); });
     wrap.appendChild(saved);
@@ -799,7 +799,7 @@ footer a:hover{color:var(--amber)}
     var sectionItems = filteredSectionItems(section);
     head.appendChild(el('h2', null, section.label));
     head.appendChild(el('span', 'count', sectionItems.length + ' stories'));
-    var more = el('button', 'more', 'More â†’');
+    var more = el('button', 'more', 'More →');
     more.type = 'button';
     more.addEventListener('click', function () { setView('section', section.id); });
     head.appendChild(more);
@@ -815,7 +815,7 @@ footer a:hover{color:var(--amber)}
     if (!states.length) return null;
     var block = el('section', 'block');
     var head = el('div', 'block-head');
-    head.appendChild(el('span', 'ico', 'ðŸ“'));
+    head.appendChild(el('span', 'ico', '📍'));
     head.appendChild(el('h2', null, 'Across India'));
     head.appendChild(el('span', 'count', states.length + ' states & UTs with fresh stories'));
     block.appendChild(head);
@@ -840,7 +840,7 @@ footer a:hover{color:var(--amber)}
     head.appendChild(el('h2', null, monthLabel(key)));
     head.appendChild(el('span', 'count', count + ' ' + (count === 1 ? 'story' : 'stories')));
     if (/^\d{4}-\d{2}$/.test(key)) {
-      var quiz = el('a', 'quiz-link', 'Quiz this month â†’');
+      var quiz = el('a', 'quiz-link', 'Quiz this month →');
       quiz.href = 'current-affairs.html?month=' + encodeURIComponent(key);
       quiz.title = 'Open the current-affairs quiz archive for ' + monthLabel(key);
       head.appendChild(quiz);
@@ -905,10 +905,10 @@ footer a:hover{color:var(--amber)}
     if (!rows.length) return null;
     var block = el('section', 'block imp-block');
     var head = el('div', 'block-head');
-    head.appendChild(el('span', 'ico', 'ðŸŽ¯'));
+    head.appendChild(el('span', 'ico', '🎯'));
     head.appendChild(el('h2', null, 'Exam-important stories'));
-    head.appendChild(el('span', 'count', rows.length + ' high-yield stories Â· newest months first'));
-    var more = el('button', 'more', 'Browse all high-yield â†’');
+    head.appendChild(el('span', 'count', rows.length + ' high-yield stories · newest months first'));
+    var more = el('button', 'more', 'Browse all high-yield →');
     more.type = 'button';
     more.addEventListener('click', function () {
       state.importance = 'high';
@@ -957,7 +957,7 @@ footer a:hover{color:var(--amber)}
     if (state.query) {
       feed.className = 'feed';
       var rows = visibleItems();
-      status.innerHTML = '<span><b>' + rows.length + '</b> results for â€œ' + escapeHtml(state.query) + 'â€</span><span>Across every section</span>';
+      status.innerHTML = '<span><b>' + rows.length + '</b> results for “' + escapeHtml(state.query) + '”</span><span>Across every section</span>';
       feed.innerHTML = '';
       if (!rows.length) {
         var none = el('div', 'empty');
@@ -984,7 +984,7 @@ footer a:hover{color:var(--amber)}
       var hero = el('div', 'section-hero');
       if (section.icon) hero.appendChild(el('span', null, section.icon));
       hero.appendChild(el('h2', null, section.label));
-      hero.appendChild(el('span', 'count', sectionItems.length + ' stories Â· newest first'));
+      hero.appendChild(el('span', 'count', sectionItems.length + ' stories · newest first'));
       feed.appendChild(hero);
       appendMonthGroups(feed, sectionItems);
       $('moreWrap').hidden = sectionItems.length <= (state.visible || 24);
@@ -1003,7 +1003,7 @@ footer a:hover{color:var(--amber)}
       var filterBits = [];
       if (state.month) filterBits.push(monthLabel(state.month));
       if (state.importance !== 'all') filterBits.push(state.importance === 'high' ? 'high yield' : state.importance);
-      status.innerHTML = '<span><b>' + filteredRows.length + '</b> live headlines Â· ' + escapeHtml(filterBits.join(' Â· ')) + '</span><span>Updated ' + timeAgo(state.data.generatedAt) + '</span>';
+      status.innerHTML = '<span><b>' + filteredRows.length + '</b> live headlines · ' + escapeHtml(filterBits.join(' · ')) + '</span><span>Updated ' + timeAgo(state.data.generatedAt) + '</span>';
       renderFlat(filteredRows);
       $('moreWrap').hidden = filteredRows.length <= (state.visible || 18);
       return;
@@ -1071,7 +1071,7 @@ footer a:hover{color:var(--amber)}
       a.href = item.link;
       a.target = '_blank';
       a.rel = 'noopener noreferrer nofollow';
-      if (i % items.length === 0) a.appendChild(el('b', null, 'â—'));
+      if (i % items.length === 0) a.appendChild(el('b', null, '●'));
       a.appendChild(el('span', null, item.title));
       track.appendChild(a);
     });
@@ -1100,7 +1100,7 @@ footer a:hover{color:var(--amber)}
       if (d[key]) wrap.appendChild(el('p', null, d[key]));
     });
     if (state.data) {
-      $('footNote').textContent = 'vlymbooq Â· The Wire indexes ' + (state.data.stats ? state.data.stats.items : 0) + ' headlines from ' + (state.data.stats ? state.data.stats.feedsOk : 0) + ' feeds. Last build ' + new Date(state.data.generatedAt).toLocaleString() + '.';
+      $('footNote').textContent = 'vlymbooq · The Wire indexes ' + (state.data.stats ? state.data.stats.items : 0) + ' headlines from ' + (state.data.stats ? state.data.stats.feedsOk : 0) + ' feeds. Last build ' + new Date(state.data.generatedAt).toLocaleString() + '.';
     }
   }
 
@@ -1131,7 +1131,7 @@ footer a:hover{color:var(--amber)}
   }
 
   function load() {
-    $('status').textContent = 'Warming up the wireâ€¦';
+    $('status').textContent = 'Warming up the wire…';
     fetch(DATA_URL, { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (data) {
