@@ -77,7 +77,7 @@ const sources = [
   path.join(ROOT, 'data', 'questions', 'current-affairs.json'),
   path.join(ROOT, 'data', 'questions', 'curated', 'upsc.json'),
 ];
-for (const f of ['economy.json', 'environment.json', 'governance.json', 'international-relations.json', 'polity.json', 'world-history.json']) {
+for (const f of ['economy.json', 'environment.json', 'governance.json', 'international-relations.json', 'polity.json', 'world-history.json', 'current-affairs.json']) {
   sources.push(path.join(ROOT, 'data', 'questions', 'rewritten', f));
 }
 
