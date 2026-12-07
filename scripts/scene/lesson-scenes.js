@@ -32,7 +32,8 @@ function buildParts(doc, opts) {
   const maxWords = opts.maxWords, maxSent = opts.maxSent;
   const parts = [];
   let cur = null;
-  const start = (topic) => { if (cur && cur.narration.length) parts.push(cur); cur = { topic: topic || '', narration: [], words: 0, cartoon: null, cartoonCaption: '' }; };
+  const counts = {};
+  const start = (topic) => { if (cur && cur.narration.length) parts.push(cur); cur = { topic: topic || '', base: topic || '', narration: [], words: 0, cartoon: null, cartoonCaption: '' }; };
   start(doc.title || 'Introduction');
   const takeCartoon = (svg, caption) => { if (cur && !cur.cartoon && svg) { cur.cartoon = svg; cur.cartoonCaption = caption || ''; } };
 
@@ -44,7 +45,12 @@ function buildParts(doc, opts) {
     for (const s of sentences(text)) {
       const w = words(s);
       const over = cur.narration.length >= 2 && (cur.words + w > maxWords || cur.narration.length >= maxSent);
-      if (over) { const t = cur.topic; parts.push(cur); cur = { topic: t ? t + ' (cont.)' : '', narration: [], words: 0, cartoon: null, cartoonCaption: '' }; }
+      if (over) {
+        const base = cur.base || cur.topic;
+        counts[base] = (counts[base] || 1) + 1;
+        parts.push(cur);
+        cur = { topic: base + ' (part ' + counts[base] + ')', base: base, narration: [], words: 0, cartoon: null, cartoonCaption: '' };
+      }
       cur.narration.push(s); cur.words += w;
     }
     if (b.svg) takeCartoon(b.svg, b.caption);
@@ -102,8 +108,8 @@ function main() {
   }
 
   let parts = buildParts(doc, {
-    maxWords: parseInt(arg('words', '150'), 10) || 150,
-    maxSent: parseInt(arg('sentences', '7'), 10) || 7
+    maxWords: parseInt(arg('words', '520'), 10) || 520,
+    maxSent: parseInt(arg('sentences', '60'), 10) || 60
   });
   const limit = parseInt(arg('parts', '0'), 10) || 0;
   if (limit > 0) parts = parts.slice(0, limit);
