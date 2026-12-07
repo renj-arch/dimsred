@@ -26,6 +26,8 @@ for (const flag of Object.keys(ROUTES)) {
 }
 const hosted = require('./lib/hosted');
 const { isMetaQuestion, hasLeakedReasoning } = require('./lib/question-quality');
+const { parseLesson } = require('./lib/lesson-doc');
+const { status } = require('./lesson-video/audit-gate');
 
 const ROOT = path.resolve(__dirname, '..');
 const OUT = path.join(ROOT, 'data', 'lesson-invented.json');
@@ -151,19 +153,38 @@ async function main() {
   });
 
   const candidates = [];
+  const auditProblems = (() => {
+    try { return (JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'fact-audit.json'), 'utf8')).problems) || []; }
+    catch (e) { return []; }
+  })();
+  let unaudited = 0, gated = 0;
   for (const f of files) {
     let html;
     try { html = fs.readFileSync(f, 'utf8'); } catch (e) { continue; }
     const rel = path.relative(ROOT, f).replace(/\\/g, '/');
     const section = rel.split('/')[0].toUpperCase();
+    // Only invent from prose the fact audit has certified. A question that is
+    // "verified against its passage" is worthless if the passage itself is an
+    // invented claim, and the audit is what certifies the passage.
+    let doc;
+    try { doc = parseLesson(html, { rel }); } catch (e) { continue; }
+    const st = status(rel, doc);
+    if (!st.auditedAt || !st.recordedHash || st.recordedHash !== doc.proseHash) { unaudited++; continue; }
+    const flagged = auditProblems
+      .filter((p) => p && p.file === rel)
+      .map((p) => norm(p.quote).slice(0, 90))
+      .filter(Boolean);
     for (const p of paragraphs(html)) {
       const h = hash(p);
       if (mined.has(h)) continue;
+      // Never build an item on a paragraph the audit flagged as wrong.
+      if (flagged.some((q) => norm(p).includes(q))) { gated++; continue; }
       // Prefer paragraphs with concrete facts (numbers, names) over general prose.
       const score = (p.match(/\b\d{3,4}\b|\b[A-Z][a-z]+ [A-Z][a-z]+\b/g) || []).length;
       candidates.push({ p, h, rel, section, score });
     }
   }
+  if (unaudited || gated) console.log('skipped ' + unaudited + ' unaudited lesson(s) and ' + gated + ' flagged paragraph(s)');
   candidates.sort((a, b) => b.score - a.score);
 
   const startedAt = Date.now();

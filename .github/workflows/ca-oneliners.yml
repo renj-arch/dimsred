@@ -1,0 +1,86 @@
+name: CA One-liners (bilingual)
+
+# Builds the day's current-affairs one-liners (English from the dated bank, Hindi
+# a translation of the same line -- the model may not add, drop or change a fact)
+# into data/ca-oneliners.json, which ca-quiz.html shows for the selected day.
+
+on:
+  schedule:
+    - cron: '40 1 * * *'
+  workflow_dispatch:
+    inputs:
+      days:
+        description: 'How many recent days to build'
+        required: false
+        default: '30'
+      force:
+        description: 'Rebuild days already present'
+        required: false
+        default: 'false'
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: ca-oneliners
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            /*
+            !/data/questions/
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Build the bilingual one-liners
+        env:
+          NVAPI: '1'
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          GROQ: '1'
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER: '1'
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GH_MODELS: '1'
+          GH_MODELS_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GEMINI: '1'
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          set -o pipefail
+          ARGS="--days ${{ github.event.inputs.days || '30' }}"
+          if [ "${{ github.event.inputs.force || 'false' }}" = "true" ]; then ARGS="$ARGS --force"; fi
+          node scripts/build-ca-oneliners.js $ARGS 2>&1 | tee /tmp/oneliner.log
+
+      - name: Publish
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          rm -f .git/config.lock .git/index.lock .git/HEAD.lock
+          git config user.name "dimsred-bot"
+          git config user.email "bot@vlymbooq.qzz.io"
+          git add -f data/ca-oneliners.json 2>/dev/null || true
+          if git diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
+          bash scripts/ci-push.sh "ca-oneliners: bilingual current-affairs lines"
+
+      - name: Queue the next run
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for i in 1 2 3; do
+            if gh workflow run ca-oneliners.yml --ref main; then
+              echo "Queued the next CA One-liners run"; exit 0
+            fi
+            echo "dispatch attempt $i failed, retrying..."; sleep $((5 + RANDOM % 10))
+          done
+          echo "::warning::could not queue the next run; the daily cron will restart it"
