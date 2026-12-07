@@ -56,7 +56,7 @@ function buildPrompt(info, focus, startId) {
     '- Give each <h2> an id continuing the lesson style: deep-' + startId + ', deep-' + (startId + 1) + ', ... The id is for links only.',
     '- The VISIBLE heading text must be a plain descriptive title. Never start it with "Deep-N:", "Section N:", "Part N:" or any other numeric label - that scaffolding has already leaked into public pages once.',
     '- Total output ~' + TARGET_WORDS + ' words. Dense, factual, exam-relevant.',
-    '- NO invented facts, dates, quotes, or statistics. If unsure of a specific, keep it general.',
+    '- NO invented facts, dates, quotes or statistics. Name a programme, mission, scheme, designation, MoU or exact figure only when it is true and a matter of public record. This matters most in space, defence, security, science and current affairs, where plausible detail is routinely fabricated; when unsure, state the general verifiable fact and omit the detail.',
     '- Prefer named, checkable instruments: Article numbers, amendment years, Act years, landmark case names, committee names, scheme names. Never invent a source, a quotation or a casualty figure.',
     '- No markdown fences, no commentary, no <html>/<body> tags.'
   ].join('\n');
