@@ -69,6 +69,7 @@ function normQuestion(q) {
     fact: fact || (text + ' — ' + answer),
     pubDate: date,
     source: String(q.source || ''),
+    lesson: String(q.lesson || ''),
   };
 }
 
@@ -96,11 +97,18 @@ for (const f of sources) {
 }
 
 // Rolling window, newest first, then cap so the deployed file stays small.
-rows.sort((a, b) => String(b.pubDate).localeCompare(String(a.pubDate)));
-const newest = rows.length ? String(rows[0].pubDate) : new Date().toISOString().slice(0, 10);
+// A lesson the fact audit has marked unclean must not feed the quiz: its
+// questions are withheld until the lesson is corrected, so the quiz inherits
+// the audit's verdict instead of outliving it.
+const auditState = readJson(path.join(ROOT, 'data', 'fact-audit-state.json'), { clean: {} });
+const unclean = new Set(Object.keys(auditState.clean || {}).filter((k) => auditState.clean[k] === false));
+const rowsClean = rows.filter((r) => !r.lesson || !unclean.has(r.lesson));
+if (unclean.size) console.log('ca-quiz: ' + unclean.size + ' lesson(s) marked unclean; questions from them withheld');
+rowsClean.sort((a, b) => String(b.pubDate).localeCompare(String(a.pubDate)));
+const newest = rowsClean.length ? String(rowsClean[0].pubDate) : new Date().toISOString().slice(0, 10);
 const cutoff = new Date(Date.parse(newest) - DAYS * 86400000).toISOString().slice(0, 10);
-const window_ = rows.filter((r) => !r.pubDate || r.pubDate >= cutoff);
-const kept = (window_.length >= MAX ? window_ : rows).slice(0, MAX);
+const window_ = rowsClean.filter((r) => !r.pubDate || r.pubDate >= cutoff);
+const kept = (window_.length >= MAX ? window_ : rowsClean).slice(0, MAX);
 
 const out = {
   generatedAt: new Date().toISOString(),
