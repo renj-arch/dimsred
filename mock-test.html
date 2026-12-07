@@ -55,15 +55,28 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .review-ans strong,.review-correct strong{color:var(--text)}
 a.back-link{color:var(--accent2);text-decoration:none}
 a.back-link:hover{text-decoration:underline}
+/* Paper picker (bare /mock-test) — scoped so it cannot clash with the runner */
+#picker .pk-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:10px;display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between}
+#picker .pk-card:hover{border-color:var(--accent)}
+#picker .pk-title{font-weight:700;font-size:14px}
+#picker .pk-meta{color:var(--muted);font-size:12px;margin-top:2px}
+#picker .pk-actions{display:flex;gap:8px;flex-wrap:wrap}
+#picker .pk-btn{display:inline-block;text-decoration:none;padding:8px 14px;border-radius:8px;font-size:13px;font-weight:700}
+#picker .pk-primary{background:var(--accent);color:#fff}
+#picker .pk-ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+#picker .pk-empty{color:var(--muted);text-align:center;padding:40px 20px}
+#picker .pk-search{width:100%;padding:10px 14px;border-radius:8px;border:1px solid var(--border);background:rgba(255,255,255,.03);color:var(--text);font-size:14px;margin-bottom:14px}
 @media(max-width:600px){.container{padding:10px}.timer-value{font-size:26px}.result-big{font-size:30px}}
 </style>
 </head>
 <body data-exam="" data-paper="">
-<div class="container">
+
+<!-- ============ THE TEST RUNNER (only when ?paper= is present) ============ -->
+<div class="container" id="testRunner" style="display:none">
   <div class="test-header">
     <div style="display:flex;justify-content:space-between;align-items:center">
       <h2 id="testTitle">Mock Test</h2>
-      <a href="papers.html" class="back-link">← Browse All Papers</a>
+      <a href="mock-test.html" class="back-link">← All Mock Tests</a>
     </div>
     <div class="timer-bar">
       <div class="timer-label">Time Remaining</div>
@@ -99,17 +112,78 @@ a.back-link:hover{text-decoration:underline}
     </div>
     <div class="review-list" id="reviewList"></div>
     <div style="margin-top:24px">
-      <button class="btn-ghost" onclick="location.href='papers.html'">← Browse Papers</button>
+      <a class="btn-ghost" href="mock-test.html" style="display:inline-block;text-decoration:none">← All Mock Tests</a>
       <button class="btn-primary" onclick="location.reload()">Retake Test</button>
     </div>
   </div>
 </div>
 
+<!-- ============ THE PAPER PICKER (bare /mock-test) ============ -->
+<div class="container" id="picker" style="display:none">
+  <div class="test-header">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h2>📝 Mock Tests</h2>
+      <a href="index.html" class="back-link">🏠 Home</a>
+    </div>
+    <p style="color:var(--muted);font-size:13px">Pick a paper to start a timed mock test — or study it with answers shown.</p>
+    <input id="pkSearch" class="pk-search" type="search" placeholder="Filter by exam, year or subject…">
+  </div>
+  <div class="test-content" style="min-height:0">
+    <div id="pickerList"><div class="pk-empty">Loading papers…</div></div>
+  </div>
+</div>
+
 <script>
 function getParam(name){const u=new URLSearchParams(location.search);return u.get(name);}
-document.body.setAttribute('data-exam', getParam('exam') || '');
-document.body.setAttribute('data-paper', getParam('paper') || '');
+var PARAM_EXAM = getParam('exam') || '';
+var PARAM_PAPER = getParam('paper') || '';
+document.body.setAttribute('data-exam', PARAM_EXAM);
+document.body.setAttribute('data-paper', PARAM_PAPER);
+
+if (PARAM_PAPER) {
+  // ---- Run the test: show the runner and load the engine ----
+  document.getElementById('testRunner').style.display = '';
+  var s = document.createElement('script');
+  s.src = 'js/mock-test.js';
+  document.body.appendChild(s);
+} else {
+  // ---- Bare /mock-test: show the picker ----
+  document.getElementById('picker').style.display = '';
+  (function () {
+    function esc(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+    var ALL = [];
+    function card(p) {
+      var slug = String(p.sourceFile || p.slug || p.id || '').replace(/\.json$/i, '');
+      var href = 'mock-test.html?exam=' + encodeURIComponent(p.examKey || '') + '&paper=' + encodeURIComponent(slug);
+      var qc = (p.questions && p.questions.length) || p.totalQuestions || p.totalQ || '';
+      var title = esc((p.exam || '') + ' ' + (p.year || '') + ' ' + (p.type || '') + (p.subject ? ' — ' + p.subject : ''));
+      return '<div class="pk-card" data-q="' + esc(((p.exam || '') + ' ' + (p.year || '') + ' ' + (p.type || '') + ' ' + (p.subject || '')).toLowerCase()) + '">' +
+        '<div><div class="pk-title">' + title + '</div>' +
+        '<div class="pk-meta">' + (qc ? qc + ' questions' : 'Full paper') + (p.cutoff ? ' · Cutoff ' + esc(String(p.cutoff)) : '') + '</div></div>' +
+        '<div class="pk-actions">' +
+        '<a class="pk-btn pk-primary" href="' + href + '">▶ Take test</a>' +
+        '<a class="pk-btn pk-ghost" href="' + href + '&answers=1">👁 With answers</a>' +
+        '</div></div>';
+    }
+    function render() {
+      var q = (document.getElementById('pkSearch').value || '').toLowerCase().trim();
+      var list = ALL.filter(function (p) { return !q || ((p.exam || '') + ' ' + (p.year || '') + ' ' + (p.type || '') + ' ' + (p.subject || '')).toLowerCase().indexOf(q) >= 0; });
+      var el = document.getElementById('pickerList');
+      if (!list.length) { el.innerHTML = '<div class="pk-empty">No papers match.</div>'; return; }
+      el.innerHTML = list.map(card).join('');
+    }
+    fetch('data/papers.json')
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        var list = Array.isArray(data) ? data : (data.papers || []);
+        ALL = list.filter(function (p) { return p && (p.id || p.sourceFile || p.slug); });
+        ALL.sort(function (a, b) { return (b.year || 0) - (a.year || 0); });
+        document.getElementById('pkSearch').addEventListener('input', render);
+        render();
+      })
+      .catch(function () { document.getElementById('pickerList').innerHTML = '<div class="pk-empty">Could not load papers.</div>'; });
+  })();
+}
 </script>
-<script src="js/mock-test.js"></script>
 </body>
 </html>
