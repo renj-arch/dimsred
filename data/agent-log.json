@@ -1,50 +1,6 @@
 {
  "runs": [
   {
-   "at": "2026-12-07T09:16:48.320Z",
-   "model": "qwen3.5:9b",
-   "totalFixes": 4,
-   "byAgent": [
-    {
-     "agent": "foresight",
-     "count": 0
-    },
-    {
-     "agent": "questions",
-     "count": 4
-    },
-    {
-     "agent": "content",
-     "count": 0
-    },
-    {
-     "agent": "papers",
-     "count": 0
-    },
-    {
-     "agent": "wikisyllabus",
-     "count": 0
-    },
-    {
-     "agent": "questioncats",
-     "count": 0
-    }
-   ],
-   "details": []
-  },
-  {
-   "at": "2026-12-07T09:33:43.545Z",
-   "model": "qwen3.5:9b",
-   "totalFixes": 0,
-   "byAgent": [
-    {
-     "agent": "mainsfresh",
-     "count": 0
-    }
-   ],
-   "details": []
-  },
-  {
    "at": "2026-12-07T09:57:15.595Z",
    "model": "qwen3.5:9b",
    "totalFixes": 0,
@@ -199,8 +155,50 @@
     }
    ],
    "details": []
+  },
+  {
+   "at": "2026-12-07T10:30:52.942Z",
+   "model": "qwen3.5:9b",
+   "totalFixes": 0,
+   "byAgent": [
+    {
+     "agent": "mainsfresh",
+     "count": 0
+    }
+   ],
+   "details": []
+  },
+  {
+   "at": "2026-12-07T10:32:37.932Z",
+   "model": "qwen3.5:9b",
+   "totalFixes": 2,
+   "byAgent": [
+    {
+     "agent": "proposals",
+     "count": 2
+    }
+   ],
+   "details": [
+    {
+     "agent": "proposals",
+     "fixes": [
+      {
+       "kind": "proposal",
+       "fix": "Add retry logic for on-demand lanes with JSON output",
+       "detail": "Multiple on-demand lanes show failures: mental-batch (1 fail), tutor-questions (2 fail), mains-fresh (1 fail), lyrics (3 fail), tts (2 fail) — many likely transient (JSON parsing, network) and would succeed on retry.",
+       "text": "Wrap each on-demand lane's generation step in a retry loop (max 3 attempts, 10s delay) in the GitHub Actions workflow; on final failure, write the raw model output to an artifact for debugging instead of failing silently."
+      },
+      {
+       "kind": "proposal",
+       "fix": "Resolve 128 unchanged faults on fault board",
+       "detail": "Fault board shows 128 unchanged faults (76 critical, 41 warn, 14 info) — indicating stale issues not being triaged or fixed, while the Site Agent ran 3 times recently with 0 fixes.",
+       "text": "Add a weekly scheduled workflow that: (1) fetches fault board, (2) filters faults older than 14 days with no recent activity, (3) auto-closes info/warn faults with a 'stale' label, (4) creates a GitHub Issue for each critical fault older than 14 days for owner triage."
+      }
+     ]
+    }
+   ]
   }
  ],
- "lastRun": "2026-12-07T10:28:18.107Z",
+ "lastRun": "2026-12-07T10:32:37.932Z",
  "model": "qwen3.5:9b"
 }
