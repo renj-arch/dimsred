@@ -170,5 +170,6 @@ module.exports = {
   hostAllowed: hostAllowed,
   validDate: validDate,
   validateNewsData: validateNewsData,
+  itemProblems: itemProblems,
   validateMagazineData: validateMagazineData
 };

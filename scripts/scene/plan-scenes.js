@@ -123,26 +123,39 @@ function normalize(spec) {
     if (sc.illustration && sc.illustration.name === 'manuscript') scene.illustration = { name: 'manuscript' };
     const ids = new Set();
     const elements = [];
+    const withWord = (o, e) => { if (e && e.word) o.word = String(e.word); return o; };
     for (const el of (sc.elements || [])) {
       if (!el || typeof el !== 'object') continue;
+      let o = null;
       if (el.kind === 'row' && Array.isArray(el.boxes) && el.boxes.length) {
         const boxes = el.boxes.slice(0, 5).map((b) => {
           ids.add(String(b.id));
           return { id: String(b.id), label: String(b.label || ''), tone: TONES.has(b.tone) ? b.tone : 'ink', size: Number(b.size) || 18 };
         });
-        elements.push({ kind: 'row', y: clampY(el.y), h: Number(el.h) || 100, gap: Number(el.gap) || undefined, boxes });
+        o = { kind: 'row', y: clampY(el.y), h: Number(el.h) || 100, gap: Number(el.gap) || undefined, boxes };
       } else if (el.kind === 'box' && el.id) {
         ids.add(String(el.id));
-        elements.push({ kind: 'box', id: String(el.id), x: clampX(el.x), y: clampY(el.y), w: Number(el.w) || 200, h: Number(el.h) || 64, label: String(el.label || ''), tone: TONES.has(el.tone) ? el.tone : 'ink', size: Number(el.size) || 18 });
+        o = { kind: 'box', id: String(el.id), x: clampX(el.x), y: clampY(el.y), w: Number(el.w) || 200, h: Number(el.h) || 64, label: String(el.label || ''), tone: TONES.has(el.tone) ? el.tone : 'ink', size: Number(el.size) || 18 };
       } else if (el.kind === 'arrow') {
-        elements.push({ kind: 'arrow', from: String(el.from), to: String(el.to) });
+        o = { kind: 'arrow', from: String(el.from), to: String(el.to) };
       } else if (el.kind === 'label') {
-        elements.push({ kind: 'label', x: clampX(el.x), y: clampY(el.y), text: String(el.text || ''), size: Number(el.size) || 18, tone: TONES.has(el.tone) ? el.tone : 'ink', anchor: el.anchor === 'start' ? 'start' : 'middle' });
+        o = { kind: 'label', x: clampX(el.x), y: clampY(el.y), text: String(el.text || ''), size: Number(el.size) || 18, tone: TONES.has(el.tone) ? el.tone : 'ink', anchor: el.anchor === 'start' ? 'start' : 'middle' };
       } else if (el.kind === 'hr') {
-        elements.push({ kind: 'hr', x1: clampX(el.x1), y1: clampY(el.y1), x2: clampX(el.x2), y2: clampY(el.y2), tone: TONES.has(el.tone) ? el.tone : 'muted' });
+        o = { kind: 'hr', x1: clampX(el.x1), y1: clampY(el.y1), x2: clampX(el.x2), y2: clampY(el.y2), tone: TONES.has(el.tone) ? el.tone : 'muted' };
       } else if (el.kind === 'icon' && ICONS.has(el.icon)) {
-        elements.push({ kind: 'icon', icon: el.icon, x: clampX(el.x), y: clampY(el.y), size: Number(el.size) || 60, tone: TONES.has(el.tone) ? el.tone : 'ink' });
+        o = { kind: 'icon', icon: el.icon, x: clampX(el.x), y: clampY(el.y), size: Number(el.size) || 60, tone: TONES.has(el.tone) ? el.tone : 'ink' };
+      } else if (el.kind === 'person') {
+        o = { kind: 'person', x: clampX(el.x), y: clampY(el.y), size: Number(el.size) || 150, name: String(el.name || ''), tone: TONES.has(el.tone) ? el.tone : 'ink' };
+      } else if (el.kind === 'dateline') {
+        o = { kind: 'dateline', x: clampX(el.x), y: clampY(el.y), text: String(el.text || ''), size: Number(el.size) || 40, tone: TONES.has(el.tone) ? el.tone : 'gold' };
+      } else if (el.kind === 'callout') {
+        o = { kind: 'callout', x: clampX(el.x), y: clampY(el.y), text: String(el.text || ''), size: Number(el.size) || 26, tone: TONES.has(el.tone) ? el.tone : 'gold' };
+      } else if (el.kind === 'motion') {
+        o = { kind: 'motion', svg: String(el.svg || ''), dx: Number(el.dx) || 0, dy: Number(el.dy) || 0, rot: Number(el.rot) || 0, scale: Number(el.scale) || 0, dur: el.dur != null ? Number(el.dur) : 0.6 };
+      } else if (el.kind === 'illustration' && el.illustration && el.illustration.name) {
+        o = { kind: 'illustration', illustration: { name: String(el.illustration.name), x: clampX(el.illustration.x), y: clampY(el.illustration.y), size: Number(el.illustration.size) || 200 } };
       }
+      if (o) elements.push(withWord(o, el));
     }
     // Drop arrows whose endpoints are unknown (would render nothing / crash).
     scene.elements = elements.filter((e) => e.kind !== 'arrow' || (ids.has(e.from) && ids.has(e.to)));
