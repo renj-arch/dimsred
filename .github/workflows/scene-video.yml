@@ -106,11 +106,16 @@ jobs:
           path: media/scenes/${{ steps.render.outputs.id }}.mp4
 
       - name: Publish the video to the site
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           ID="${{ steps.render.outputs.id }}"
           git config user.name "vlymbooq-bot"
           git config user.email "bot@vlymbooq.qzz.io"
-          git add -f "media/scenes/$ID.mp4" "data/scenes/$ID.rendered.json" 2>/dev/null || true
+          # Separate adds: one missing path must not fail the whole add.
+          for f in "media/scenes/$ID.mp4" "data/scenes/$ID.rendered.json"; do
+            git add -f -- "$f" 2>/dev/null || true
+          done
           if git diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
           bash scripts/ci-push.sh "scene: render $ID (2D infographic, piper)"
