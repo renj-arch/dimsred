@@ -305,10 +305,20 @@ async function main() {
   var sections = [];
   var total = 0;
 
+  // Items carried over from the previous snapshot were never re-validated, so
+  // one stale item with a bad link (or an off-allowlist host) failed the whole
+  // snapshot's contract and the wire sat frozen for days. Re-check every item
+  // against the same contract before it can enter the new snapshot.
+  function keepValid(items) {
+    return items.filter(function (it) {
+      return it && V.itemProblems(it, sources.allowDomains, now, 'carry').length === 0;
+    });
+  }
+
   sources.sections.forEach(function (def) {
     var incoming = bySection[def.id] || [];
     var old = (oldSections[def.id] && oldSections[def.id].items) || [];
-    var items = capSection(incoming.concat(old), cap);
+    var items = capSection(keepValid(incoming.concat(old)), cap);
     total += items.length;
     sections.push({
       id: def.id,
@@ -326,7 +336,7 @@ async function main() {
     var id = 'state:' + stateSlug(name);
     var incoming = bySection[id] || [];
     var old = (oldSections[id] && oldSections[id].items) || [];
-    var items = capSection(incoming.concat(old), Math.min(cap, 30));
+    var items = capSection(keepValid(incoming.concat(old)), Math.min(cap, 30));
     total += items.length;
     sections.push({
       id: id,
