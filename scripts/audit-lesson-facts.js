@@ -154,27 +154,56 @@ function addonParagraphs(rel) {
   return out;
 }
 
-// The practice block (question, options, answer, explanation) carries claims a
-// reader is graded on, and it was excluded from the audit entirely. The wrong
-// case citation in the Polity lesson lived in exactly this block. Read it, but
-// flag only: the answers are stored as a JS array inside the page, and rewriting
-// a quote there would inject markup into that array.
-function questionParagraphs(html) {
-  const m = String(html).match(/(?:var|const|let)\s+practiceQs\s*=\s*(\[[\s\S]*?\])\s*;/);
-  if (!m) return [];
-  let list;
-  try { list = JSON.parse(m[1]); } catch { return []; }
-  const out = [];
-  for (const q of list) {
-    if (!q || typeof q !== 'object') continue;
-    const opts = Array.isArray(q.options) ? q.options.map((o) => String((o && o.t) || o)).join(' / ') : '';
-    const marked = Array.isArray(q.options) ? q.options.find((o) => o && o.c) : null;
-    const answer = String(q.answer || (marked && marked.t) || '');
-    const explain = String(q.fact || q.explanation || q.sol || '');
-    const text = ['[practice question] ' + String(q.text || q.question || ''), opts, 'Answer: ' + answer, 'Explanation: ' + explain]
-      .filter(Boolean).join(' ').replace(/\s+/g, ' ').trim();
-    if (text.length >= 80) out.push(text);
+function practiceArray(html) {
+  const i = String(html).indexOf('practiceQs');
+  if (i < 0) return null;
+  const bs = String(html).indexOf('[', i);
+  if (bs < 0) return null;
+  let d = 0, str = false, esc = false;
+  for (let k = bs; k < html.length; k++) {
+    const c = html[k];
+    if (str) { if (esc) esc = false; else if (c === '\\') esc = true; else if (c === '"') str = false; continue; }
+    if (c === '"') str = true;
+    else if (c === '[' || c === '{') d++;
+    else if (c === ']' || c === '}') { d--; if (d === 0) return html.slice(bs, k + 1); }
   }
+  return null;
+}
+
+// The practice block (question, options, answer, explanation) carries claims a
+// reader is graded on. Some pages store it as slightly malformed JSON (raw
+// quotes from an injected <span>, unquoted keys), and the old JSON.parse-only
+// reader silently returned [] for all of them, so a whole class of graded
+// claims was never audited. Parse the well-formed ones; for the rest, pull the
+// string values out tolerantly. This block is flag-only (nothing is applied to
+// it), so a best-effort extraction is safe.
+function questionParagraphs(html) {
+  const raw = practiceArray(html);
+  if (!raw) return [];
+  let list = null;
+  try { list = JSON.parse(raw); } catch (e) { list = null; }
+  if (Array.isArray(list)) {
+    const out = [];
+    for (const q of list) {
+      if (!q || typeof q !== 'object') continue;
+      const opts = Array.isArray(q.options) ? q.options.map((o) => String((o && o.t) || o)).join(' / ') : '';
+      const marked = Array.isArray(q.options) ? q.options.find((o) => o && o.c) : null;
+      const answer = String(q.answer || (marked && marked.t) || '');
+      const explain = String(q.fact || q.explanation || q.sol || '');
+      const text = ['[practice question] ' + String(q.text || q.question || ''), opts, 'Answer: ' + answer, 'Explanation: ' + explain]
+        .filter(Boolean).join(' ').replace(/\s+/g, ' ').trim();
+      if (text.length >= 80) out.push(text);
+    }
+    return out;
+  }
+  // Malformed: extract each JSON string value tolerantly.
+  const out = [];
+  const unescape = (s) => s.replace(/\\"/g, '"').replace(/\\n/g, ' ').replace(/\\t/g, ' ').replace(/\\\\/g, '\\');
+  const reQ = /"(?:text|question)"\s*:\s*"((?:[^"\\]|\\.)*)"/g;
+  const reS = /"(?:sol|explanation|fact)"\s*:\s*"((?:[^"\\]|\\.)*)"/g;
+  let m;
+  while ((m = reQ.exec(raw)) !== null) { const t = unescape(m[1]).replace(/\s+/g, ' ').trim(); if (t.length >= 20) out.push('[practice question] ' + t); }
+  while ((m = reS.exec(raw)) !== null) { const t = unescape(m[1]).replace(/\s+/g, ' ').trim(); if (t.length >= 40) out.push('[practice explanation] ' + t); }
   return out;
 }
 
@@ -464,6 +493,7 @@ async function main() {
     if (!paras.length && !qParas.length) return;
 
     audited++;
+    let lessonCallsOk = 0;
 
     async function runChunks(list, allowApply) {
       for (let i = 0; i < list.length; i += PARAS_PER_CALL) {
@@ -472,6 +502,7 @@ async function main() {
         try {
           problems = await auditParagraphs(chunk);
           callsOk++;
+          lessonCallsOk++;
         } catch (e) {
           callsFail++;
           console.error('  ' + rel + ': model call failed - ' + e.message);
@@ -518,7 +549,18 @@ async function main() {
       const fresh = fs.readFileSync(file, 'utf8');
       const doc = parseLesson(fresh, { rel });
       state.hashes[rel] = doc.proseHash;
-      state.clean[rel] = !results.some((r) => r.file === rel && !r.applied);
+      // A lesson is only "clean" if the model actually answered for it and no
+      // problem was left unresolved. Zero successful calls means "not checked",
+      // never "clean" -- previously a run whose calls all failed still stamped
+      // the lesson clean, and one clean pass was treated as proof. Record the
+      // pass counts so a single pass is visible as evidence, not a guarantee.
+      const isClean = lessonCallsOk > 0 && !results.some((r) => r.file === rel && !r.applied);
+      state.clean[rel] = isClean;
+      if (!state.passes || typeof state.passes !== 'object') state.passes = {};
+      if (!state.cleanPasses || typeof state.cleanPasses !== 'object') state.cleanPasses = {};
+      state.passes[rel] = (state.passes[rel] || 0) + 1;
+      state.cleanPasses[rel] = (state.cleanPasses[rel] || 0) + (isClean ? 1 : 0);
+      if (lessonCallsOk === 0) console.error('  ' + rel + ': no successful model call -- NOT marked clean');
     } catch (e) { console.error('  ' + rel + ': could not record audit hash - ' + e.message); }
     saveJson(STATE, state);
     saveReport();
