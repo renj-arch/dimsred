@@ -33,6 +33,10 @@ on:
         description: 'One lesson path, or blank for all'
         required: false
         default: ''
+      priority:
+        description: 'Regex on the lesson path to audit first (e.g. science|space|defence)'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -78,6 +82,7 @@ jobs:
           LIMIT: ${{ github.event.inputs.limit || '40' }}
           APPLY: ${{ github.event.inputs.apply || 'true' }}
           FILE: ${{ github.event.inputs.file || '' }}
+          AUDIT_PRIORITY: ${{ github.event.inputs.priority || '' }}
           AUDIT_DEADLINE_MIN: '45'
           AUDIT_WORKERS: '6'
         run: |

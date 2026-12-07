@@ -116,8 +116,17 @@ const VERIFY = 'You are an independent verifier. You get a passage, a question, 
   'If the answer needs outside knowledge, or more than one option is supported, or the proposed key is not supported, reject it. ' +
   'Reply JSON only: {"ok":true|false,"reason":"<=160 chars"}';
 
+// The hosted reasoning model can take many minutes per call; a single runaway
+// call is what pushed the job into its 75-minute timeout, so no question was
+// ever published. Cap every call so the loop always reaches the deadline check
+// (and the workflow always reaches Publish).
+function withTimeout(p, ms, label) {
+  return Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout:' + label)), ms))]);
+}
+const CALL_MS = parseInt(process.env.LESSON_INVENT_CALL_MS || '240000', 10) || 240000;
+
 async function propose(passage, section) {
-  const text = await hosted.chat(SYSTEM, 'SECTION: ' + section + '\n\nPASSAGE:\n' + passage, { numPredict: 6000, temperature: 0.3 });
+  const text = await withTimeout(hosted.chat(SYSTEM, 'SECTION: ' + section + '\n\nPASSAGE:\n' + passage, { numPredict: 4000, temperature: 0.3 }), CALL_MS, 'propose');
   const j = extractJson(text);
   if (!j || !j.question || !Array.isArray(j.options) || j.options.length !== 4) return null;
   const opts = j.options.map((o) => clean(o));
@@ -132,7 +141,7 @@ async function verify(passage, cand) {
   const user = 'PASSAGE:\n' + passage + '\n\nQUESTION: ' + cand.question +
     '\n\nOPTIONS:\n' + cand.options.map((o, i) => (i + 1) + '. ' + o).join('\n') +
     '\n\nPROPOSED KEY: ' + (cand.answer + 1);
-  const text = await hosted.chat(VERIFY, user, { numPredict: 4000, temperature: 0 });
+  const text = await withTimeout(hosted.chat(VERIFY, user, { numPredict: 3000, temperature: 0 }), CALL_MS, 'verify');
   const j = extractJson(text);
   return !!(j && j.ok === true);
 }

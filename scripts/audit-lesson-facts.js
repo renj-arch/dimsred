@@ -57,6 +57,11 @@ const PARAS_PER_CALL = parseInt(arg('chunk', '20'), 10) || 20;
 // away the entire run - which is why the corpus never advanced past one file.
 const DEADLINE_MIN = parseInt(process.env.AUDIT_DEADLINE_MIN || '75', 10) || 75;
 const STATE = arg('state', 'data/fact-audit-state.json');
+// AUDIT_PRIORITY: an optional regex on the lesson path. Matching lessons are
+// audited first (e.g. the space/defence/science pages, which invent the most
+// plausible-looking fabricated detail). Everything else still follows.
+const PRIORITY = process.env.AUDIT_PRIORITY || '';
+const priorityRe = PRIORITY ? new RegExp(PRIORITY, 'i') : null;
 
 function loadJson(file, fallback) {
   try { return JSON.parse(fs.readFileSync(path.resolve(ROOT, file), 'utf8')); } catch (e) { return fallback; }
@@ -407,6 +412,11 @@ async function main() {
   const relOf = (f) => path.relative(ROOT, f).replace(/\\/g, '/');
   files.sort((a, b) => {
     const ra = relOf(a), rb = relOf(b);
+    if (priorityRe) {
+      const pa = priorityRe.test(ra) ? 0 : 1;
+      const pb = priorityRe.test(rb) ? 0 : 1;
+      if (pa !== pb) return pa - pb;
+    }
     const ta = Date.parse(state.lessons[ra] || '') || 0;
     const tb = Date.parse(state.lessons[rb] || '') || 0;
     // A lesson that changed AFTER its last audit goes first: the expanders keep
