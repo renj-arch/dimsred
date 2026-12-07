@@ -156,6 +156,16 @@ jobs:
             --out "data/scenes/$ID.json" \
             ${{ (inputs.audit || 'true') == 'true' && '--audit' || '' }}
 
+      - name: Depict the narration (model)
+        if: ${{ (inputs.mode == 'auto' || inputs.mode == 'lesson') && steps.split.outputs.id != '' }}
+        run: |
+          set -euo pipefail
+          # Split each part's narration into beats and let the model draw what is
+          # being said (person/dateline/callout/motion, word-cued). Best-effort:
+          # on any failure the deterministic spec from the split step is rendered.
+          node scripts/scene/plan-lesson-scenes.js --spec "data/scenes/${{ steps.split.outputs.id }}.json" || \
+            echo "::warning::scene depiction failed; rendering the deterministic spec"
+
       - name: Plan the scenes (model)
         if: ${{ inputs.mode == 'plan+render' }}
         run: |
@@ -221,11 +231,13 @@ jobs:
           bash scripts/ci-push.sh "scene: playlist for $ID (2D lesson video, piper)"
 
       - name: Chain to the next lesson
-        if: ${{ always() && inputs.mode == 'auto' && steps.split.outputs.id != '' && steps.render.outputs.id != '' }}
+        if: ${{ always() && inputs.mode == 'auto' && steps.next.outputs.lesson != '' }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           # One lesson per run; the next run picks the next unrendered lesson
-          # and stops itself when the queue is empty.
+          # and stops itself when the queue is empty. Chain even when THIS
+          # lesson was skipped by the fact gate (render id empty) — otherwise a
+          # single skipped lesson stranded the whole queue.
           gh workflow run scene-playlist.yml --ref "${{ github.ref_name }}" -f mode=auto || \
             echo "::warning::could not re-dispatch the next lesson"

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Exam Calendar â€” vlymbooq</title>
+<title>Exam Calendar — vlymbooq</title>
 <link rel="stylesheet" href="css/style.css">
 <style>
 :root{--bg:#0a0e17;--card:#111827;--border:#1e293b;--accent:#3b82f6;--accent2:#8b5cf6;--text:#e2e8f0;--muted:#64748b;--green:#10b981;--red:#ef4444;--yellow:#f59e0b}
@@ -32,7 +32,7 @@ a.back-link:hover{text-decoration:underline}
 <body>
 <div class="container">
   <div class="page-header">
-    <h1>ðŸ“… Exam Calendar</h1>
+    <h1>📅 Exam Calendar</h1>
     <p>Upcoming exam dates, result dates, and registration deadlines across all exams.</p>
   </div>
 
@@ -45,18 +45,18 @@ a.back-link:hover{text-decoration:underline}
   <div class="calendar-grid" id="calGrid"></div>
 
   <div class="empty" id="emptyState" style="display:none">
-    <div class="empty-icon">ðŸ“­</div>
+    <div class="empty-icon">📭</div>
     <div class="empty-text">No upcoming events.</div>
   </div>
 
   <div style="margin-top:24px;text-align:center">
-    <a href="mock-test.html" class="btn-link">â† Browse Papers</a>
+    <a href="mock-test.html" class="btn-link">← Browse Papers</a>
   </div>
 </div>
 
 <script>
 (function(){
-  // Exam calendar data â€” in production this is scraped from official exam calendars
+  // Exam calendar data — in production this is scraped from official exam calendars
   var today = new Date();
   today.setHours(0,0,0,0);
 
@@ -128,7 +128,7 @@ a.back-link:hover{text-decoration:underline}
         cell.appendChild(ev);
       });
       cell.style.cursor = 'pointer';
-      cell.title = evts.map(function(e){ return e.title + ' â€” ' + e.exam; }).join('\n');
+      cell.title = evts.map(function(e){ return e.title + ' — ' + e.exam; }).join('\n');
     }
     
     calGrid.appendChild(cell);
