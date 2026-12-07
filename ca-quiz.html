@@ -65,6 +65,7 @@ a.back-link:hover{text-decoration:underline}
       <button class="range-btn" data-range="month">1 Month</button>
       <button class="range-btn" data-range="6month">6 Months</button>
       <button class="range-btn" data-range="alldates">Latest day</button>
+      <button id="olToggle" style="padding:7px 14px;border-radius:20px;border:1px solid var(--accent2);background:transparent;color:var(--accent2);font-size:13px;cursor:pointer;margin-left:auto">📝 One-liners</button>
     </div>
     <div class="row">
       <select id="dateSelect" title="Pick a specific date"></select>
@@ -85,6 +86,8 @@ a.back-link:hover{text-decoration:underline}
 
   <div class="result-banner" id="resultBanner"></div>
 
+  <div id="onelinerPanel" style="display:none;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;margin-top:16px"></div>
+
   <div style="margin-top:20px;text-align:center">
     <a href="performance.html" style="text-decoration:none">View Performance Dashboard →</a>
   </div>
@@ -94,6 +97,9 @@ a.back-link:hover{text-decoration:underline}
 (function(){
   var ALL = [];          // every question: {date, question, options, correct, explanation, topic, source}
   var session = [];      // the current selection
+  var OL = null;         // bilingual one-liners: { days: { date: [{en,hi,cat}] } }
+  var LAST_DATES = [];   // dates in the current selection
+  var olOpen = false;
   var currentIndex = 0;
   var score = 0;
   var answered = false;
@@ -156,6 +162,7 @@ a.back-link:hover{text-decoration:underline}
     else if (range === 'month'){ session = within(30); }
     else if (range === '6month'){ session = within(182); }
     else { session = ALL.slice(); }
+    LAST_DATES = Array.from(new Set(session.map(function(q){ return q.date; }).filter(Boolean)));
     // A range can be huge; keep a single day complete, and cap ranges at 60.
     var capped = false;
     if (!chosenDate && range !== 'today'){
@@ -170,6 +177,7 @@ a.back-link:hover{text-decoration:underline}
     if (range === 'today' && ANCHOR) note += ' for ' + ANCHOR + (ANCHOR !== todayStr() ? ' (latest available day)' : '');
     if (capped) note += ' (showing 60)';
     document.getElementById('pickerNote').textContent = note;
+    if (olOpen) renderOneLiners();
     if (!session.length){ document.getElementById('quizQuestion').textContent = 'No questions for this selection.'; document.getElementById('quizOptions').innerHTML=''; document.getElementById('submitBtn').style.display='none'; document.getElementById('nextBtn').style.display='none'; document.getElementById('quizDate').textContent=''; return; }
     document.getElementById('submitBtn').style.display = 'inline-block';
     renderQuestion();
@@ -273,13 +281,44 @@ a.back-link:hover{text-decoration:underline}
     document.querySelectorAll('.range-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.range === r); });
   }
 
+  function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function renderOneLiners(){
+    var el = document.getElementById('onelinerPanel');
+    if(!OL || !OL.days){ el.innerHTML = '<div class="empty">No one-liners yet — the translation lane has not run.</div>'; return; }
+    var dates = LAST_DATES.filter(function(d){ return OL.days[d] && OL.days[d].length; }).sort().reverse();
+    if(!dates.length){ el.innerHTML = '<div class="empty">No one-liners for this selection.</div>'; return; }
+    var h = '<h2 style="font-size:18px;margin-bottom:4px">📝 Current-affairs one-liners</h2>' +
+      '<p style="color:var(--muted);font-size:12px;margin-bottom:8px">English line from the dated bank; Hindi is a translation of the same line.</p>';
+    dates.forEach(function(d){
+      h += '<div style="margin:16px 0 6px;font-weight:700;color:var(--accent)">'+esc(d)+'</div>';
+      OL.days[d].forEach(function(l){
+        h += '<div style="padding:8px 0;border-bottom:1px solid var(--border)">'+
+          '<div style="font-size:14px">'+esc(l.en)+'</div>'+
+          '<div style="font-size:14px;color:var(--muted)">'+esc(l.hi)+'</div></div>';
+      });
+    });
+    el.innerHTML = h;
+  }
+  function loadOneLiners(){
+    return fetch('data/ca-oneliners.json?' + Date.now())
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(d){ OL = d; })
+      .catch(function(){ OL = null; });
+  }
+
   document.querySelectorAll('.range-btn').forEach(function(b){
     b.addEventListener('click', function(){ setRange(b.dataset.range); document.getElementById('dateSelect').value=''; document.getElementById('customDate').value=''; select(b.dataset.range, null); });
+  });
+  document.getElementById('olToggle').addEventListener('click', function(){
+    olOpen = !olOpen;
+    document.getElementById('onelinerPanel').style.display = olOpen ? 'block' : 'none';
+    document.querySelector('.quiz-card').style.display = olOpen ? 'none' : '';
+    if (olOpen) renderOneLiners();
   });
   document.getElementById('submitBtn').addEventListener('click', submitAnswer);
   document.getElementById('nextBtn').addEventListener('click', nextQuestion);
 
-  loadQuiz().then(function(){
+  Promise.all([loadQuiz(), loadOneLiners()]).then(function(){
     if(!ALL.length) return;
     DATES = uniqDates();
     ANCHOR = DATES.length ? DATES[0].date : todayStr();
