@@ -276,7 +276,7 @@ function layout(scene) {
       push({
         mode: el.mode || 'fill', at: base,
         anim: { dx: el.dx || 0, dy: el.dy || 0, rot: el.rot || 0, scale: el.scale || 0, dur: el.dur != null ? el.dur : 0.6 },
-        inner: el.svg || ''
+        inner: el.svg || (el.icon ? iconMarkup(el) : '')
       });
       continue;
     }
@@ -365,6 +365,42 @@ function iconMarkup(el) {
   }
   if (el.icon === 'dot') {
     return '<circle cx="' + (x + s / 2) + '" cy="' + (y + s / 2) + '" r="' + s * 0.2 + '" fill="' + c + '" stroke="none"/>';
+  }
+  if (el.icon === 'sun') {
+    let g = '<circle cx="' + (x + s / 2) + '" cy="' + (y + s / 2) + '" r="' + s * 0.22 + '" fill="' + SHEET + '" stroke="' + c + '" stroke-width="' + sw + '"/>';
+    for (let k = 0; k < 8; k++) {
+      const a = (k * Math.PI) / 4, r1 = s * 0.28, r2 = s * 0.42;
+      g += '<line x1="' + (x + s / 2 + Math.cos(a) * r1) + '" y1="' + (y + s / 2 + Math.sin(a) * r1) + '" x2="' + (x + s / 2 + Math.cos(a) * r2) + '" y2="' + (y + s / 2 + Math.sin(a) * r2) + '" stroke="' + c + '" stroke-width="' + sw + '" stroke-linecap="round"/>';
+    }
+    return g;
+  }
+  if (el.icon === 'wind') {
+    return '<path d="M' + x + ' ' + (y + s * 0.3) + ' Q' + (x + s * 0.5) + ' ' + (y + s * 0.15) + ' ' + (x + s) + ' ' + (y + s * 0.3) + '" fill="none" stroke="' + c + '" stroke-width="' + sw + '" stroke-linecap="round"/>' +
+      '<path d="M' + x + ' ' + (y + s * 0.55) + ' Q' + (x + s * 0.5) + ' ' + (y + s * 0.4) + ' ' + (x + s * 0.85) + ' ' + (y + s * 0.55) + '" fill="none" stroke="' + c + '" stroke-width="' + sw + '" stroke-linecap="round"/>';
+  }
+  if (el.icon === 'fish') {
+    return '<path d="M' + x + ' ' + (y + s * 0.5) + ' Q' + (x + s * 0.4) + ' ' + (y + s * 0.15) + ' ' + (x + s * 0.8) + ' ' + (y + s * 0.5) + ' Q' + (x + s * 0.4) + ' ' + (y + s * 0.85) + ' ' + x + ' ' + (y + s * 0.5) + ' Z" fill="' + SHEET + '" stroke="' + c + '" stroke-width="' + sw + '"/>' +
+      '<path d="M' + x + ' ' + (y + s * 0.5) + ' L' + (x - s * 0.2) + ' ' + (y + s * 0.3) + ' L' + (x - s * 0.2) + ' ' + (y + s * 0.7) + ' Z" fill="' + SHEET + '" stroke="' + c + '" stroke-width="' + sw + '"/>' +
+      '<circle cx="' + (x + s * 0.62) + '" cy="' + (y + s * 0.42) + '" r="' + s * 0.03 + '" fill="' + c + '"/>';
+  }
+  if (el.icon === 'plant') {
+    let g = '<circle cx="' + (x + s / 2) + '" cy="' + (y + s / 2) + '" r="' + s * 0.42 + '" fill="none" stroke="' + c + '" stroke-width="' + sw + '"/>';
+    for (let k = 0; k < 6; k++) { const a = (k * Math.PI) / 3; g += '<circle cx="' + (x + s / 2 + Math.cos(a) * s * 0.22) + '" cy="' + (y + s / 2 + Math.sin(a) * s * 0.22) + '" r="' + s * 0.05 + '" fill="' + c + '"/>'; }
+    return g;
+  }
+  if (el.icon === 'co2') {
+    return '<circle cx="' + (x + s / 2) + '" cy="' + (y + s / 2) + '" r="' + s * 0.4 + '" fill="' + SHEET + '" stroke="' + c + '" stroke-width="' + sw + '"/>' +
+      textLines('CO₂', x + s / 2, y + s / 2 + 1, { size: s * 0.34, fill: c });
+  }
+  if (el.icon === 'wave') {
+    return '<path d="M' + x + ' ' + (y + s * 0.5) + ' Q' + (x + s * 0.2) + ' ' + (y + s * 0.2) + ' ' + (x + s * 0.4) + ' ' + (y + s * 0.5) + ' Q' + (x + s * 0.6) + ' ' + (y + s * 0.8) + ' ' + (x + s * 0.8) + ' ' + (y + s * 0.5) + ' Q' + (x + s * 0.9) + ' ' + (y + s * 0.3) + ' ' + (x + s) + ' ' + (y + s * 0.5) + '" fill="none" stroke="' + c + '" stroke-width="' + sw + '" stroke-linecap="round"/>';
+  }
+  if (el.icon === 'arrow-r' || el.icon === 'arrow-l' || el.icon === 'arrow-up' || el.icon === 'arrow-down') {
+    const Y = y + s / 2;
+    if (el.icon === 'arrow-r') return '<line x1="' + x + '" y1="' + Y + '" x2="' + (x + s) + '" y2="' + Y + '" stroke="' + c + '" stroke-width="' + sw + '" marker-end="url(#arw)"/>';
+    if (el.icon === 'arrow-l') return '<line x1="' + (x + s) + '" y1="' + Y + '" x2="' + x + '" y2="' + Y + '" stroke="' + c + '" stroke-width="' + sw + '" marker-end="url(#arw)"/>';
+    if (el.icon === 'arrow-up') return '<line x1="' + (x + s / 2) + '" y1="' + (y + s) + '" x2="' + (x + s / 2) + '" y2="' + y + '" stroke="' + c + '" stroke-width="' + sw + '" marker-end="url(#arw)"/>';
+    return '<line x1="' + (x + s / 2) + '" y1="' + y + '" x2="' + (x + s / 2) + '" y2="' + (y + s) + '" stroke="' + c + '" stroke-width="' + sw + '" marker-end="url(#arw)"/>';
   }
   return '';
 }
