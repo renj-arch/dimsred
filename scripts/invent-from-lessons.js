@@ -26,6 +26,8 @@ for (const flag of Object.keys(ROUTES)) {
 }
 const hosted = require('./lib/hosted');
 const { isMetaQuestion, hasLeakedReasoning } = require('./lib/question-quality');
+const { parseLesson } = require('./lib/lesson-doc');
+const { status } = require('./lesson-video/audit-gate');
 
 const ROOT = path.resolve(__dirname, '..');
 const OUT = path.join(ROOT, 'data', 'lesson-invented.json');
@@ -114,8 +116,17 @@ const VERIFY = 'You are an independent verifier. You get a passage, a question, 
   'If the answer needs outside knowledge, or more than one option is supported, or the proposed key is not supported, reject it. ' +
   'Reply JSON only: {"ok":true|false,"reason":"<=160 chars"}';
 
+// The hosted reasoning model can take many minutes per call; a single runaway
+// call is what pushed the job into its 75-minute timeout, so no question was
+// ever published. Cap every call so the loop always reaches the deadline check
+// (and the workflow always reaches Publish).
+function withTimeout(p, ms, label) {
+  return Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout:' + label)), ms))]);
+}
+const CALL_MS = parseInt(process.env.LESSON_INVENT_CALL_MS || '240000', 10) || 240000;
+
 async function propose(passage, section) {
-  const text = await hosted.chat(SYSTEM, 'SECTION: ' + section + '\n\nPASSAGE:\n' + passage, { numPredict: 6000, temperature: 0.3 });
+  const text = await withTimeout(hosted.chat(SYSTEM, 'SECTION: ' + section + '\n\nPASSAGE:\n' + passage, { numPredict: 4000, temperature: 0.3 }), CALL_MS, 'propose');
   const j = extractJson(text);
   if (!j || !j.question || !Array.isArray(j.options) || j.options.length !== 4) return null;
   const opts = j.options.map((o) => clean(o));
@@ -130,7 +141,7 @@ async function verify(passage, cand) {
   const user = 'PASSAGE:\n' + passage + '\n\nQUESTION: ' + cand.question +
     '\n\nOPTIONS:\n' + cand.options.map((o, i) => (i + 1) + '. ' + o).join('\n') +
     '\n\nPROPOSED KEY: ' + (cand.answer + 1);
-  const text = await hosted.chat(VERIFY, user, { numPredict: 4000, temperature: 0 });
+  const text = await withTimeout(hosted.chat(VERIFY, user, { numPredict: 3000, temperature: 0 }), CALL_MS, 'verify');
   const j = extractJson(text);
   return !!(j && j.ok === true);
 }
@@ -151,19 +162,38 @@ async function main() {
   });
 
   const candidates = [];
+  const auditProblems = (() => {
+    try { return (JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'fact-audit.json'), 'utf8')).problems) || []; }
+    catch (e) { return []; }
+  })();
+  let unaudited = 0, gated = 0;
   for (const f of files) {
     let html;
     try { html = fs.readFileSync(f, 'utf8'); } catch (e) { continue; }
     const rel = path.relative(ROOT, f).replace(/\\/g, '/');
     const section = rel.split('/')[0].toUpperCase();
+    // Only invent from prose the fact audit has certified. A question that is
+    // "verified against its passage" is worthless if the passage itself is an
+    // invented claim, and the audit is what certifies the passage.
+    let doc;
+    try { doc = parseLesson(html, { rel }); } catch (e) { continue; }
+    const st = status(rel, doc);
+    if (!st.auditedAt || !st.recordedHash || st.recordedHash !== doc.proseHash) { unaudited++; continue; }
+    const flagged = auditProblems
+      .filter((p) => p && p.file === rel)
+      .map((p) => norm(p.quote).slice(0, 90))
+      .filter(Boolean);
     for (const p of paragraphs(html)) {
       const h = hash(p);
       if (mined.has(h)) continue;
+      // Never build an item on a paragraph the audit flagged as wrong.
+      if (flagged.some((q) => norm(p).includes(q))) { gated++; continue; }
       // Prefer paragraphs with concrete facts (numbers, names) over general prose.
       const score = (p.match(/\b\d{3,4}\b|\b[A-Z][a-z]+ [A-Z][a-z]+\b/g) || []).length;
       candidates.push({ p, h, rel, section, score });
     }
   }
+  if (unaudited || gated) console.log('skipped ' + unaudited + ' unaudited lesson(s) and ' + gated + ' flagged paragraph(s)');
   candidates.sort((a, b) => b.score - a.score);
 
   const startedAt = Date.now();

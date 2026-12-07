@@ -9,9 +9,17 @@
 :root{--bg:#0a0e17;--card:#111827;--border:#1e293b;--accent:#3b82f6;--accent2:#8b5cf6;--text:#e2e8f0;--muted:#64748b;--green:#10b981;--red:#ef4444;--yellow:#f59e0b}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
-.container{max-width:700px;margin:40px auto;padding:16px}
-.page-header{text-align:center;margin-bottom:24px}
-.quiz-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px;min-height:400px}
+.container{max-width:760px;margin:32px auto;padding:16px}
+.page-header{text-align:center;margin-bottom:18px}
+.picker{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:16px}
+.picker .ranges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.range-btn{padding:7px 14px;border-radius:20px;border:1px solid var(--border);background:transparent;color:var(--muted);font-size:13px;cursor:pointer}
+.range-btn:hover{color:var(--text);border-color:var(--accent)}
+.range-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.picker .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.picker select,.picker input[type=date]{padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:rgba(255,255,255,.03);color:var(--text);font-size:13px}
+.picker .note{font-size:12px;color:var(--muted);margin-top:8px}
+.quiz-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px;min-height:360px}
 .q-date{font-size:12px;color:var(--muted);margin-bottom:8px}
 .q-topic{display:inline-block;background:rgba(139,92,246,.15);color:var(--accent2);padding:4px 10px;border-radius:20px;font-size:11px;margin-bottom:12px}
 .q-text{font-size:17px;line-height:1.7;margin-bottom:20px;font-weight:600}
@@ -44,10 +52,26 @@ a.back-link:hover{text-decoration:underline}
     <div style="display:flex;justify-content:space-between;align-items:center">
       <div>
         <h1>📰 Daily Current Affairs Quiz</h1>
-        <p>5-10 questions every day from PIB, The Hindu, and official sources. Covers Polity, Economy, Science, Environment, and Governance.</p>
+        <p style="color:var(--muted);font-size:13px">Every dated current-affairs question, from PIB and official sources. Pick a day, a range, or a custom date.</p>
       </div>
       <a href="index.html" class="back-link">← Home</a>
     </div>
+  </div>
+
+  <div class="picker">
+    <div class="ranges">
+      <button class="range-btn active" data-range="today">Today</button>
+      <button class="range-btn" data-range="week">7 days</button>
+      <button class="range-btn" data-range="month">1 Month</button>
+      <button class="range-btn" data-range="6month">6 Months</button>
+      <button class="range-btn" data-range="alldates">Latest day</button>
+      <button id="olToggle" style="padding:7px 14px;border-radius:20px;border:1px solid var(--accent2);background:transparent;color:var(--accent2);font-size:13px;cursor:pointer;margin-left:auto">📝 One-liners</button>
+    </div>
+    <div class="row">
+      <select id="dateSelect" title="Pick a specific date"></select>
+      <input type="date" id="customDate" title="Custom date">
+    </div>
+    <div class="note" id="pickerNote">Loading…</div>
   </div>
 
   <div class="quiz-card">
@@ -62,6 +86,8 @@ a.back-link:hover{text-decoration:underline}
 
   <div class="result-banner" id="resultBanner"></div>
 
+  <div id="onelinerPanel" style="display:none;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;margin-top:16px"></div>
+
   <div style="margin-top:20px;text-align:center">
     <a href="performance.html" style="text-decoration:none">View Performance Dashboard →</a>
   </div>
@@ -69,70 +95,105 @@ a.back-link:hover{text-decoration:underline}
 
 <script>
 (function(){
-  var questions = [];
+  var ALL = [];          // every question: {date, question, options, correct, explanation, topic, source}
+  var session = [];      // the current selection
+  var OL = null;         // bilingual one-liners: { days: { date: [{en,hi,cat}] } }
+  var LAST_DATES = [];   // dates in the current selection
+  var olOpen = false;
   var currentIndex = 0;
   var score = 0;
   var answered = false;
 
-  function loadQuiz(){
-    function norm(d){
-      var raw = (d && d.questions) || [];
-      return raw.map(function(q){
-        var opts = Array.isArray(q.options) ? q.options.map(function(o){ return String(o); }) : [];
-        var correct = -1;
-        if (q.correct != null) correct = q.correct;
-        else if (q.answer != null) correct = opts.findIndex(function(o){ return o.trim().toLowerCase() === String(q.answer).trim().toLowerCase(); });
-        return {
-          date: String(q.date || q.pubDate || '').slice(0, 10),
-          question: String(q.question || q.q || ''),
-          options: opts,
-          correct: correct,
-          explanation: q.explanation || q.solution || q.fact || '',
-          topic: q.topic || q.subject || q.category || 'Current Affairs',
-          source: q.source || 'PIB'
-        };
-      }).filter(function(q){
-        if (q.question.length < 25) return false;
-        if (/\.\.\.\s*$/.test(q.question)) return false;
-        if (q.options.length < 3 || q.correct < 0) return false;
-        // Reject options that differ only by punctuation/ordinal suffix, and
-        // number-only options (date/number fill-blanks like the "Money Market
-        // Operations as on November _____ 2026" item: 19 / 20 / 19, / 19th).
-        var keys = q.options.map(function(o){ return String(o).trim().toLowerCase().replace(/\b(st|nd|rd|th)\b/g, '').replace(/[^a-z0-9]/g, ''); });
-        if (new Set(keys).size !== keys.length) return false;
-        if (keys.every(function(k){ return /^\d{1,6}$/.test(k); })) return false;
-        if (/_____/.test(q.question) && keys.every(function(k){ return /^\d{1,6}$/.test(k); })) return false;
-        return true;
-      });
-    }
-    // data/quiz.json is refreshed by the daily PIB lane; the old
-    // current-affairs-quiz.json was a frozen 8-question file (the same Article
-    // 368 question every day). Fall back only if the fresh file is empty.
-    return fetch('data/quiz.json?' + Date.now()).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(d){
-      questions = norm(d);
-      if(!questions.length) throw 0;
-    }).catch(function(){
-      return fetch('data/current-affairs-quiz.json').then(function(r){ return r.json(); }).then(function(d){ questions = norm(d); });
-    }).then(function(){
-      if(!questions.length){
-        document.getElementById('quizQuestion').textContent = 'No questions available yet.';
-        return;
-      }
-      // Take the most recent batch, then 10 for this session: the set changes
-      // as the lane adds today's questions.
-      questions.sort(function(a,b){ return String(b.date).localeCompare(String(a.date)); });
-      questions = questions.slice(0, 40).sort(function(){ return 0.5 - Math.random(); }).slice(0, 10);
-      renderQuestion();
-    }).catch(function(e){
-      document.getElementById('quizQuestion').textContent = 'Could not load quiz data.';
-      console.error(e);
+  function norm(d){
+    var raw = (d && d.questions) || [];
+    return raw.map(function(q){
+      var opts = Array.isArray(q.options) ? q.options.map(function(o){ return String(o); }) : [];
+      var correct = -1;
+      if (q.correct != null) correct = q.correct;
+      else if (q.answer != null) correct = opts.findIndex(function(o){ return o.trim().toLowerCase() === String(q.answer).trim().toLowerCase(); });
+      return {
+        date: String(q.date || q.pubDate || '').slice(0, 10),
+        question: String(q.question || q.q || ''),
+        options: opts,
+        correct: correct,
+        explanation: q.explanation || q.solution || q.fact || '',
+        topic: q.topic || q.subject || q.category || 'Current Affairs',
+        source: q.source || 'PIB'
+      };
+    }).filter(function(q){
+      if (q.question.length < 25) return false;
+      if (/\.\.\.\s*$/.test(q.question)) return false;
+      if (q.options.length < 3 || q.correct < 0) return false;
+      var keys = q.options.map(function(o){ return String(o).trim().toLowerCase().replace(/\b(st|nd|rd|th)\b/g, '').replace(/[^a-z0-9]/g, ''); });
+      if (new Set(keys).size !== keys.length) return false;
+      if (keys.every(function(k){ return /^\d{1,6}$/.test(k); })) return false;
+      if (/_____/.test(q.question) && keys.every(function(k){ return /^\d{1,6}$/.test(k); })) return false;
+      return true;
     });
   }
 
+  function loadQuiz(){
+    // Prefer the dated, committed bank; data/quiz.json is the live PIB lane and
+    // is often an empty sharded pointer, so it is the fallback, not the source.
+    return fetch('data/current-affairs-quiz.json?' + Date.now())
+      .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+      .then(function(d){ ALL = norm(d); if(!ALL.length) throw 0; })
+      .catch(function(){
+        return fetch('data/quiz.json?' + Date.now()).then(function(r){ return r.json(); }).then(function(d){ ALL = norm(d); });
+      })
+      .catch(function(e){ document.getElementById('quizQuestion').textContent = 'Could not load quiz data.'; console.error(e); });
+  }
+
+  var DAY = 86400000;
+  function uniqDates(){
+    var set = {};
+    ALL.forEach(function(q){ if(q.date) set[q.date] = (set[q.date]||0)+1; });
+    return Object.keys(set).sort().reverse().map(function(d){ return { date: d, count: set[d] }; });
+  }
+  var DATES = [];
+  var ANCHOR = '';   // newest date in the data
+
+  function dayDiff(a, b){ return Math.round((Date.parse(a) - Date.parse(b)) / DAY); }
+
+  function select(range, chosenDate){
+    if (chosenDate){ session = ALL.filter(function(q){ return q.date === chosenDate; }); }
+    else if (range === 'today'){ session = ALL.filter(function(q){ return q.date === ANCHOR; }); }
+    else if (range === 'week'){ session = within(7); }
+    else if (range === 'month'){ session = within(30); }
+    else if (range === '6month'){ session = within(182); }
+    else { session = ALL.slice(); }
+    LAST_DATES = Array.from(new Set(session.map(function(q){ return q.date; }).filter(Boolean)));
+    // A range can be huge; keep a single day complete, and cap ranges at 60.
+    var capped = false;
+    if (!chosenDate && range !== 'today'){
+      shuffle(session);
+      if (session.length > 60){ session = session.slice(0, 60); capped = true; }
+    } else {
+      shuffle(session);
+    }
+    currentIndex = 0; score = 0; answered = false;
+    // The anchor day may lag the real today; say which day "Today" means.
+    var note = session.length + ' question' + (session.length === 1 ? '' : 's');
+    if (range === 'today' && ANCHOR) note += ' for ' + ANCHOR + (ANCHOR !== todayStr() ? ' (latest available day)' : '');
+    if (capped) note += ' (showing 60)';
+    document.getElementById('pickerNote').textContent = note;
+    if (olOpen) renderOneLiners();
+    if (!session.length){ document.getElementById('quizQuestion').textContent = 'No questions for this selection.'; document.getElementById('quizOptions').innerHTML=''; document.getElementById('submitBtn').style.display='none'; document.getElementById('nextBtn').style.display='none'; document.getElementById('quizDate').textContent=''; return; }
+    document.getElementById('submitBtn').style.display = 'inline-block';
+    renderQuestion();
+  }
+
+  function within(days){
+    var cut = Date.parse(ANCHOR) - days * DAY;
+    return ALL.filter(function(q){ return q.date && Date.parse(q.date) >= cut; });
+  }
+  function todayStr(){ return new Date().toISOString().slice(0,10); }
+  function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } }
+
   function renderQuestion(){
-    var q = questions[currentIndex];
+    var q = session[currentIndex];
     if(!q) return;
-    document.getElementById('quizDate').textContent = q.date;
+    document.getElementById('quizDate').textContent = q.date + ' · Question ' + (currentIndex+1) + ' of ' + session.length;
     document.getElementById('quizTopic').textContent = q.topic + ' · ' + q.source;
     document.getElementById('quizQuestion').textContent = (currentIndex+1) + '. ' + q.question;
     var optsEl = document.getElementById('quizOptions');
@@ -141,13 +202,10 @@ a.back-link:hover{text-decoration:underline}
       var label = document.createElement('label');
       label.className = 'q-opt';
       var radio = document.createElement('input');
-      radio.type = 'radio';
-      radio.name = 'caq';
-      radio.value = i;
+      radio.type = 'radio'; radio.name = 'caq'; radio.value = i;
       var span = document.createElement('span');
       span.textContent = String.fromCharCode(65+i) + ') ' + opt;
-      label.appendChild(radio);
-      label.appendChild(span);
+      label.appendChild(radio); label.appendChild(span);
       optsEl.appendChild(label);
     });
     answered = false;
@@ -161,25 +219,22 @@ a.back-link:hover{text-decoration:underline}
 
   function submitAnswer(){
     if(answered) return;
-    var q = questions[currentIndex];
+    var q = session[currentIndex];
     var selected = document.querySelector('input[name="caq"]:checked');
     if(!selected){ alert('Please select an option.'); return; }
     var optIndex = parseInt(selected.value);
     answered = true;
     var isCorrect = optIndex === q.correct;
     if(isCorrect) score++;
-    
     var labels = document.querySelectorAll('.q-opt');
     labels.forEach(function(l, i){
       l.classList.remove('selected');
       if(i === q.correct) l.classList.add('correct');
       else if(i === optIndex) l.classList.add('wrong');
     });
-
     var explain = document.getElementById('quizExplain');
     explain.className = 'q-explain show';
     explain.innerHTML = '<span class="q-sol-label">💡 Explanation:</span> ' + q.explanation;
-
     var banner = document.getElementById('resultBanner');
     banner.className = 'result-banner show';
     var pct = Math.round((score/(currentIndex+1))*100);
@@ -187,29 +242,22 @@ a.back-link:hover{text-decoration:underline}
     banner.innerHTML = '<div style="font-size:13px;color:var(--muted);margin-bottom:6px">Score so far</div>' +
       '<div class="result-score '+cls+'">'+score+' / '+(currentIndex+1)+'</div>' +
       '<div style="font-size:12px;color:var(--muted);margin-top:4px">'+pct+'%</div>';
-
     document.getElementById('submitBtn').style.display = 'none';
     document.getElementById('nextBtn').style.display = 'inline-block';
-
-    var key = 'caq_progress';
-    var prog = JSON.parse(localStorage.getItem(key) || '{}');
-    prog.score = score;
-    prog.total = currentIndex + 1;
-    prog.lastDate = q.date;
-    localStorage.setItem(key, JSON.stringify(prog));
+    try { localStorage.setItem('caq_progress', JSON.stringify({ score: score, total: currentIndex + 1, lastDate: q.date })); } catch(e){}
   }
 
   function nextQuestion(){
     currentIndex++;
-    if(currentIndex >= questions.length){
+    if(currentIndex >= session.length){
       document.getElementById('quizOptions').innerHTML = '';
       document.getElementById('submitBtn').style.display = 'none';
       document.getElementById('nextBtn').style.display = 'none';
       document.getElementById('quizQuestion').textContent = 'Quiz Complete!';
-      document.getElementById('quizExplain').innerHTML = '<div class="q-sol-label">Final Score:</div><div style="font-size:28px;font-weight:800">'+score+' / '+questions.length+'</div>';
+      document.getElementById('quizExplain').innerHTML = '<div class="q-sol-label">Final Score:</div><div style="font-size:28px;font-weight:800">'+score+' / '+session.length+'</div>';
       document.getElementById('quizExplain').className = 'q-explain show';
       document.getElementById('resultBanner').innerHTML = '<div style="font-size:13px;color:var(--muted);margin-bottom:6px">Daily Quiz Complete</div>' +
-        '<div class="result-score">'+Math.round((score/questions.length)*100)+'%</div>';
+        '<div class="result-score">'+Math.round((score/session.length)*100)+'%</div>';
       document.getElementById('resultBanner').className = 'result-banner show';
       document.getElementById('resultBanner').style.display = 'block';
       return;
@@ -217,11 +265,72 @@ a.back-link:hover{text-decoration:underline}
     renderQuestion();
   }
 
-  // Wire up buttons (functions are inside this IIFE, so inline onclick won't reach them)
+  function buildDateSelect(){
+    var sel = document.getElementById('dateSelect');
+    sel.innerHTML = '<option value="">Jump to a date…</option>' + DATES.map(function(d){
+      return '<option value="'+d.date+'">'+d.date+' ('+d.count+')</option>';
+    }).join('');
+    sel.addEventListener('change', function(){
+      if(sel.value){ setRange(''); select(null, sel.value); }
+    });
+    document.getElementById('customDate').addEventListener('change', function(e){
+      if(e.target.value){ setRange(''); select(null, e.target.value); }
+    });
+  }
+  function setRange(r){
+    document.querySelectorAll('.range-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.range === r); });
+  }
+
+  function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function renderOneLiners(){
+    var el = document.getElementById('onelinerPanel');
+    if(!OL || !OL.days){ el.innerHTML = '<div class="empty">No one-liners yet — the translation lane has not run.</div>'; return; }
+    var dates = LAST_DATES.filter(function(d){ return OL.days[d] && OL.days[d].length; }).sort().reverse();
+    if(!dates.length){ el.innerHTML = '<div class="empty">No one-liners for this selection.</div>'; return; }
+    var h = '<h2 style="font-size:18px;margin-bottom:4px">📝 Current-affairs one-liners</h2>' +
+      '<p style="color:var(--muted);font-size:12px;margin-bottom:8px">English line from the dated bank; Hindi is a translation of the same line.</p>';
+    dates.forEach(function(d){
+      h += '<div style="margin:16px 0 6px;font-weight:700;color:var(--accent)">'+esc(d)+'</div>';
+      OL.days[d].forEach(function(l){
+        h += '<div style="padding:8px 0;border-bottom:1px solid var(--border)">'+
+          '<div style="font-size:14px">'+esc(l.en)+'</div>'+
+          '<div style="font-size:14px;color:var(--muted)">'+esc(l.hi)+'</div></div>';
+      });
+    });
+    el.innerHTML = h;
+  }
+  function loadOneLiners(){
+    return fetch('data/ca-oneliners.json?' + Date.now())
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(d){ OL = d; })
+      .catch(function(){ OL = null; });
+  }
+
+  document.querySelectorAll('.range-btn').forEach(function(b){
+    b.addEventListener('click', function(){ setRange(b.dataset.range); document.getElementById('dateSelect').value=''; document.getElementById('customDate').value=''; select(b.dataset.range, null); });
+  });
+  document.getElementById('olToggle').addEventListener('click', function(){
+    olOpen = !olOpen;
+    document.getElementById('onelinerPanel').style.display = olOpen ? 'block' : 'none';
+    document.querySelector('.quiz-card').style.display = olOpen ? 'none' : '';
+    if (olOpen) renderOneLiners();
+  });
   document.getElementById('submitBtn').addEventListener('click', submitAnswer);
   document.getElementById('nextBtn').addEventListener('click', nextQuestion);
 
-  loadQuiz();
+  Promise.all([loadQuiz(), loadOneLiners()]).then(function(){
+    if(!ALL.length) return;
+    DATES = uniqDates();
+    ANCHOR = DATES.length ? DATES[0].date : todayStr();
+    buildDateSelect();
+    // Honour ?date=YYYY-MM-DD or ?range=today|week|month|6month from the home page.
+    var params = new URLSearchParams(location.search);
+    var pd = params.get('date');
+    var pr = params.get('range');
+    if (pd && /^\d{4}-\d{2}-\d{2}$/.test(pd)){ setRange(''); document.getElementById('dateSelect').value = pd; select(null, pd); }
+    else if (pr && ['today','week','month','6month','alldates'].indexOf(pr) !== -1){ setRange(pr); select(pr, null); }
+    else { select('today', null); }
+  });
 })();
 </script>
 </body>

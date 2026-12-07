@@ -79,7 +79,14 @@ async function main() {
       const html = fs.readFileSync(f, 'utf8');
       const re = /<figure class="passage-cartoon"[^>]*data-cartoon="([a-z0-9]+)"[\s\S]*?<\/figure>/g;
       let m;
-      while ((m = re.exec(html))) { if (!st.figures[f + '#' + m[1]] && labelsOf(m[0]).length) remaining++; }
+      while ((m = re.exec(html))) {
+        const key = f + '#' + m[1];
+        if (!labelsOf(m[0]).length) continue;
+        const p = figurePassage(html, m.index);
+        const ph = hash(p.title + '\u0000' + p.text);
+        const rec = st.figures[key];
+        if (!rec || rec.passageHash !== ph) remaining++;   // never checked, or the passage changed
+      }
     }
     console.log('LANE_REMAINING=' + remaining);
     return;
@@ -97,11 +104,12 @@ async function main() {
     let m;
     while ((m = re.exec(html))) {
       const key = f + '#' + m[1];
-      if (state.figures[key]) continue;
       const p = figurePassage(html, m.index);
+      const ph = hash(p.title + '\u0000' + p.text);
+      if (state.figures[key] && state.figures[key].passageHash === ph) continue; // unchanged since last check
       const labels = labelsOf(m[0]);
       if (!labels.length) continue;
-      figures.push({ file: f, html, id: m[1], key, title: p.title, text: p.text, labels, block: m[0] });
+      figures.push({ file: f, html, id: m[1], key, title: p.title, text: p.text, labels, block: m[0], passageHash: ph });
       if (figures.length >= LIMIT) break;
     }
     if (figures.length >= LIMIT) break;
@@ -120,7 +128,7 @@ async function main() {
       found = extractJson(t);
     } catch (e) { console.error('  model failed: ' + e.message); }
     const probs = (found && Array.isArray(found.problems)) ? found.problems.filter((p) => p && p.label && p.confidence === 'high') : [];
-    if (!probs.length) { state.figures[fig.key] = { at: new Date().toISOString(), labels: fig.labels.length, flagged: 0 }; continue; }
+    if (!probs.length) { state.figures[fig.key] = { at: new Date().toISOString(), labels: fig.labels.length, flagged: 0, passageHash: fig.passageHash }; continue; }
     flagged += probs.length;
     // independent verifier
     let verdicts = [];
@@ -146,7 +154,7 @@ async function main() {
       const out = page.replace(fig.block, block);
       if (out !== page) { fs.writeFileSync(fig.file, out, 'utf8'); removed += removedHere; }
     }
-    state.figures[fig.key] = { at: new Date().toISOString(), labels: fig.labels.length, flagged: probs.length, removed: removedHere, problems: probs.slice(0, 6) };
+    state.figures[fig.key] = { at: new Date().toISOString(), labels: fig.labels.length, flagged: probs.length, removed: removedHere, passageHash: fig.passageHash, problems: probs.slice(0, 6) };
     fs.writeFileSync(STATE, JSON.stringify(state, null, 1) + '\n', 'utf8');
     console.log('  ' + fig.id + ' :: ' + probs.length + ' flagged, ' + removedHere + ' label(s) removed');
   }

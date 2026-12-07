@@ -1,17 +1,37 @@
 {
  "meta": {
-  "generatedAt": "2026-12-06T09:41:09.017Z",
+  "generatedAt": "2026-12-07T10:32:37.932Z",
   "model": "qwen3.5:9b",
   "note": "Unreviewed improvement suggestions written by the site's own runner model. The owner approves by filing one as a GitHub issue — nothing is implemented automatically.",
   "count": 60,
   "lastAttempt": {
-   "at": "2026-12-06T09:41:09.017Z",
+   "at": "2026-12-07T10:32:37.932Z",
    "ok": true,
    "count": 2,
    "dropped": 3
   }
  },
  "proposals": [
+  {
+   "id": "prp-mxd4sz70-1",
+   "at": "2026-12-07T10:32:37.932Z",
+   "title": "Add retry logic for on-demand lanes with JSON output",
+   "why": "Multiple on-demand lanes show failures: mental-batch (1 fail), tutor-questions (2 fail), mains-fresh (1 fail), lyrics (3 fail), tts (2 fail) — many likely transient (JSON parsing, network) and would succeed on retry.",
+   "idea": "Wrap each on-demand lane's generation step in a retry loop (max 3 attempts, 10s delay) in the GitHub Actions workflow; on final failure, write the raw model output to an artifact for debugging instead of failing silently.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mxd4sz70-2",
+   "at": "2026-12-07T10:32:37.932Z",
+   "title": "Resolve 128 unchanged faults on fault board",
+   "why": "Fault board shows 128 unchanged faults (76 critical, 41 warn, 14 info) — indicating stale issues not being triaged or fixed, while the Site Agent ran 3 times recently with 0 fixes.",
+   "idea": "Add a weekly scheduled workflow that: (1) fetches fault board, (2) filters faults older than 14 days with no recent activity, (3) auto-closes info/warn faults with a 'stale' label, (4) creates a GitHub Issue for each critical fault older than 14 days for owner triage.",
+   "effort": "medium",
+   "risk": "low",
+   "status": "new"
+  },
   {
    "id": "prp-mxbnix3t-1",
    "at": "2026-12-06T09:41:09.017Z",
@@ -589,26 +609,6 @@
    "why": "Recent failures show the tutor-questions lane generating only 2 valid questions instead of the required 3, and sometimes failing to output a JSON array entirely.",
    "idea": "Update the Node.js script for the 'tutor-questions' lane to wrap the LLM response in a strict template that guarantees at least 3 items, adding a fallback loop that retries generation until the count threshold is met or a max retry limit is reached.",
    "effort": "medium",
-   "risk": "low",
-   "status": "new"
-  },
-  {
-   "id": "prp-mvkuer8v-2",
-   "at": "2026-10-23T10:44:23.023Z",
-   "title": "Auto-Resolve Fault Board Info Items",
-   "why": "The fault board shows 14 info items and recent agent runs have successfully applied '270 fix(es)' to workflows, perf, and a11y issues.",
-   "idea": "Implement a lightweight cron job in the GitHub Actions schedule that scans the fault board JSON for 'info' severity items matching known patterns (like missing buttons or skipped flows) and automatically applies the corresponding HTML/JS patch from the agent's fix repository.",
-   "effort": "small",
-   "risk": "medium",
-   "status": "new"
-  },
-  {
-   "id": "prp-mvj6bv6a-1",
-   "at": "2026-10-22T06:42:31.186Z",
-   "title": "Seed mains bank from Invented pool",
-   "why": "The main page shows only 9 hand-authored questions and a frozen batch, while the 'Invented' arena holds 43 questions ready for use.",
-   "idea": "Create a GitHub Action or Node script that periodically selects a random subset of questions from the 'invented pool' JSON data to populate the 'frozen AI batch' on the main page, increasing content availability without manual review.",
-   "effort": "small",
    "risk": "low",
    "status": "new"
   }

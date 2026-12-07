@@ -57,6 +57,11 @@ const PARAS_PER_CALL = parseInt(arg('chunk', '20'), 10) || 20;
 // away the entire run - which is why the corpus never advanced past one file.
 const DEADLINE_MIN = parseInt(process.env.AUDIT_DEADLINE_MIN || '75', 10) || 75;
 const STATE = arg('state', 'data/fact-audit-state.json');
+// AUDIT_PRIORITY: an optional regex on the lesson path. Matching lessons are
+// audited first (e.g. the space/defence/science pages, which invent the most
+// plausible-looking fabricated detail). Everything else still follows.
+const PRIORITY = process.env.AUDIT_PRIORITY || '';
+const priorityRe = PRIORITY ? new RegExp(PRIORITY, 'i') : null;
 
 function loadJson(file, fallback) {
   try { return JSON.parse(fs.readFileSync(path.resolve(ROOT, file), 'utf8')); } catch (e) { return fallback; }
@@ -195,15 +200,24 @@ function extractJson(text) {
   return null;
 }
 
-const SYSTEM = 'You are a careful history, polity, geography and science editor for an Indian civil-services ' +
-  'exam site. You are given numbered paragraphs from one lesson. Find statements that are factually WRONG: ' +
-  'wrong dates, wrong attributions, wrong relations between two true facts ("the anniversary of a death on the ' +
-  'day of the death"), wrong article numbers, wrong places, wrong orders of events, invented quotes or numbers. ' +
-  'Do not report style, wording, simplification, or things that are debatable. Only report something when you ' +
-  'are confident it is wrong, and only when you can state the correction precisely. ' +
-  'Answer with JSON only: {"problems":[{"n":<paragraph number>,"quote":"<the exact wrong phrase, <=120 chars>",' +
-  '"problem":"<what is wrong>","correction":"<the corrected phrase, same length or shorter>",' +
-  '"confidence":"high|medium"}]} If there are none, answer {"problems":[]}.';
+const SYSTEM = 'You are a rigorous fact-checker for an Indian civil-services exam site whose core promise is truth. ' +
+  'You are given numbered paragraphs from one lesson. Find claims a reader could be misled by, in two classes. ' +
+  '(1) WRONG: the statement is factually false - wrong dates, wrong attributions, wrong relations between two true ' +
+  'facts, wrong article numbers, wrong places, wrong order of events, invented quotes. ' +
+  '(2) UNSUPPORTED / INVENTED: the statement asserts a highly specific empirical fact you cannot corroborate and ' +
+  'that has the shape of a fabrication. Indian space, defence, security and current-affairs prose is heavily prone ' +
+  'to these: named government programmes or missions (an agency + a programme + a year), vehicle/satellite/missile ' +
+  'designations (for example "GSAT-6A AIS payload", "HET-1.5"), precise technical specifications (units, energy ' +
+  'densities, detection ranges, cold temperatures, data rates), exact statistics, budgets, MoUs, and hackathon or ' +
+  'roadmap artefacts. If a sentence states such a specific and you are not confident it is real, flag it. ' +
+  'Do not report style, wording, simplification, or things that are genuinely debatable. ' +
+  'For class (1) give the exact correction. For class (2), when there is no safe correction, set "correction" to ' +
+  '"" and say plainly that the specific is unverified. Prefer flagging a suspicious specific over letting it pass: ' +
+  'a false "unsupported" flag costs an editor a minute, but a fabricated fact printed as truth costs the site its ' +
+  'credibility. ' +
+  'Answer with JSON only: {"problems":[{"n":<paragraph number>,"quote":"<the exact wrong or unverified phrase, ' +
+  '<=120 chars>","problem":"<what is wrong or unverifiable>","correction":"<corrected phrase, or empty>",' +
+  '"kind":"wrong|unsupported","confidence":"high|medium"}]} If there are none, answer {"problems":[]}.';
 
 async function auditParagraphs(paras) {
   const user = paras.map((p, i) => '(' + (i + 1) + ') ' + p).join('\n\n');
@@ -224,13 +238,16 @@ async function auditParagraphs(paras) {
 // dropped (and never applied), even when the first pass called them
 // high-confidence.
 const VERIFY_SYSTEM = 'You are an independent fact-checker for an Indian civil-services exam site. ' +
-  'A first reviewer says each numbered quotation is factually wrong and proposes a correction. ' +
-  'Judge each one on your own knowledge - do not defer to the reviewer. ' +
-  'Answer "agree": true ONLY when the original quotation is clearly wrong AND the proposed correction ' +
-  'is accurate and would not itself introduce an error. If the original is right, if the correction is ' +
-  'incomplete or misleading, or if the matter is debatable, answer "agree": false. ' +
-  'Be strict: a missed error is cheaper than a false correction printed on the site. ' +
-  'Answer with JSON only: {"verdicts":[{"n":<number>,"agree":true|false,"reason":"<=160 chars","source":"url or official document (required when the only change is a date/year)"}]}';
+  'A first reviewer flags each numbered quotation as either WRONG (factually false) or UNSUPPORTED/INVENTED ' +
+  '(a suspiciously specific claim - an agency + programme + year, a designation, a precise specification or ' +
+  'statistic - that is not corroborated by well-known public record). Judge each on your own knowledge; do not ' +
+  'defer to the reviewer. Answer "agree": true when the quotation is clearly wrong, OR when it is an unsupported ' +
+  'high-specificity claim you cannot corroborate. Answer "agree": false when the quotation is a well-established ' +
+  'fact, when the correction would itself introduce an error, or when the matter is genuinely debatable. ' +
+  'A missed error is cheaper than a false correction printed on the site, so be strict about a WRONG verdict; ' +
+  'but for an UNSUPPORTED verdict, err toward agreeing when the claim is a specific you cannot confirm. ' +
+  'Answer with JSON only: {"verdicts":[{"n":<number>,"agree":true|false,"reason":"<=160 chars",' +
+  '"source":"url or official document (required when the only change is a date/year)"}]}';
 
 // Manually verified facts that the model must never "correct" again.
 var OVERRIDES = (function () {
@@ -395,6 +412,11 @@ async function main() {
   const relOf = (f) => path.relative(ROOT, f).replace(/\\/g, '/');
   files.sort((a, b) => {
     const ra = relOf(a), rb = relOf(b);
+    if (priorityRe) {
+      const pa = priorityRe.test(ra) ? 0 : 1;
+      const pb = priorityRe.test(rb) ? 0 : 1;
+      if (pa !== pb) return pa - pb;
+    }
     const ta = Date.parse(state.lessons[ra] || '') || 0;
     const tb = Date.parse(state.lessons[rb] || '') || 0;
     // A lesson that changed AFTER its last audit goes first: the expanders keep
@@ -465,6 +487,7 @@ async function main() {
             quote: String(p.quote).slice(0, 200),
             problem: String(p.problem || '').slice(0, 300),
             correction: String(p.correction || '').slice(0, 200),
+            kind: p.kind === 'unsupported' ? 'unsupported' : 'wrong',
             confidence: p.confidence === 'high' ? 'high' : 'medium',
             verified: true,
             verifierReason: p.verifierReason || ''
