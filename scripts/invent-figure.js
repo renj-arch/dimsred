@@ -165,7 +165,7 @@ function prompt(ctx, id, paper, tag) {
     '- A section or map drawing is built from lines and circles, not from a grid of boxes; label the parts with text or short pill labels and leader lines.',
     '- Name one or two real examples the lesson gives (a temple, a river, a scheme, a year) in a caption or pill.',
     '- Add 1-2 text captions carrying the exam hook (an article number, a definition, a mechanism).',
-    '- Do not invent statistics. If a number is not in the lesson, leave it out.',
+    '- Do not invent statistics, and do not invent any name, date, designation, programme, scheme or specification the lesson does not state. Every label must come from the lesson text; if a detail is not in the lesson, leave it out.',
     '',
     'Return JSON only.'
   ].join('\n');

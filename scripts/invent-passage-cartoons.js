@@ -163,6 +163,7 @@ function prompt(title, text, lessonTitle) {
     'Add the labels using the passage\'s own key terms. Put a thin caption strip at the bottom with the section title.',
     'Keep every element inside 0..560 x 0..320. No external images, no <script>, no <style>, no gradients, no photographs.',
     'Be legible at 300px wide. If a label cannot fit without overlap, drop it — a clean panel with four labels beats a crowded one.',
+    'FACT RULE: every label must be a term the passage itself states. Never invent a name, date, number, designation, programme or statistic the passage does not contain — a cartoon label is printed in large type and a wrong one misleads at a glance.',
     '',
     'LESSON: ' + lessonTitle,
     'PASSAGE SECTION: ' + title,
