@@ -231,21 +231,21 @@
             <div class="welcome-card" style="margin-bottom:12px">
                 <div class="icon">📖</div>
                 <div class="title">Knowledge Booster</div>
-                <div class="desc">Browse PIB & Current Affairs by date — auto-advances every 4 seconds. Pause anytime.</div>
+                <div class="desc">Pick a day or a range to start the dated current-affairs quiz.</div>
             </div>
 
-            <!-- Mega GK replaced with PIB/CA time-range feed -->
+            <!-- Opens the dated quiz at /ca-quiz for the chosen day/range -->
             <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;justify-content:center">
-                <button class="action-btn secondary" style="padding:12px 16px;font-size:.9em;background:rgba(99,102,241,.12);color:var(--purple);border:1px solid rgba(99,102,241,.2);flex:1;min-width:80px" onclick="startArchiveFeed(0)">Today</button>
-                <button class="action-btn secondary" style="padding:12px 16px;font-size:.9em;background:rgba(99,102,241,.12);color:var(--purple);border:1px solid rgba(99,102,241,.2);flex:1;min-width:80px" onclick="startArchiveFeed(30)">1 Month</button>
-                <button class="action-btn secondary" style="padding:12px 16px;font-size:.9em;background:rgba(99,102,241,.12);color:var(--purple);border:1px solid rgba(99,102,241,.2);flex:1;min-width:80px" onclick="startArchiveFeed(180)">6 Months</button>
+                <button class="action-btn secondary" style="padding:12px 16px;font-size:.9em;background:rgba(99,102,241,.12);color:var(--purple);border:1px solid rgba(99,102,241,.2);flex:1;min-width:80px" onclick="location.href='ca-quiz.html?range=today'">Today</button>
+                <button class="action-btn secondary" style="padding:12px 16px;font-size:.9em;background:rgba(99,102,241,.12);color:var(--purple);border:1px solid rgba(99,102,241,.2);flex:1;min-width:80px" onclick="location.href='ca-quiz.html?range=month'">1 Month</button>
+                <button class="action-btn secondary" style="padding:12px 16px;font-size:.9em;background:rgba(99,102,241,.12);color:var(--purple);border:1px solid rgba(99,102,241,.2);flex:1;min-width:80px" onclick="location.href='ca-quiz.html?range=6month'">6 Months</button>
                 <button class="action-btn secondary" style="padding:12px 16px;font-size:.9em;background:rgba(99,102,241,.12);color:var(--purple);border:1px solid rgba(99,102,241,.2);flex:1;min-width:80px" onclick="document.getElementById('customDateRow').style.display='flex'">Custom</button>
             </div>
             <div id="customDateRow" style="display:none;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;margin-bottom:14px">
                 <input type="date" id="archiveFrom" style="padding:4px 8px;border-radius:6px;border:1px solid var(--border);background:var(--bg-card);color:var(--text);font-size:.9em;width:130px">
                 <span style="font-size:.75em;color:var(--text-muted)">→</span>
                 <input type="date" id="archiveTo" style="padding:4px 8px;border-radius:6px;border:1px solid var(--border);background:var(--bg-card);color:var(--text);font-size:.9em;width:130px">
-                <button onclick="startArchiveFeed(-2)" style="padding:4px 12px;border-radius:6px;border:1px solid var(--purple);background:rgba(99,102,241,.12);color:var(--purple);cursor:pointer;font-size:.75em;font-weight:600">Go</button>
+                <button onclick="var d=document.getElementById('archiveFrom').value;if(!d){alert('Pick a date first.');return}location.href='ca-quiz.html?date='+d" style="padding:4px 12px;border-radius:6px;border:1px solid var(--purple);background:rgba(99,102,241,.12);color:var(--purple);cursor:pointer;font-size:.75em;font-weight:600">Go</button>
             </div>
 
             <button class="action-btn secondary" style="padding:14px;font-size:.95em;background:rgba(99,102,241,.12);color:var(--purple);border:1px solid rgba(99,102,241,.2);margin-bottom:6px" onclick="startStaticGk()">📚 Static GK — All 26 Categories</button>
