@@ -73,6 +73,9 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: node scripts/build-ca-oneliners.js --days 3 2>&1 | tee /tmp/oneliner.log || true
 
+      - name: Refresh news.html from the live PIB feed
+        run: node scripts/build-news-from-pib.js
+
       - name: Publish
         if: always()
         env:
@@ -81,7 +84,7 @@ jobs:
           rm -f .git/config.lock .git/index.lock .git/HEAD.lock
           git config user.name "dimsred-bot"
           git config user.email "bot@vlymbooq.qzz.io"
-          for f in data/questions/rewritten/current-affairs.json data/ca-daily-state.json data/current-affairs-quiz.json data/ca-oneliners.json; do
+          for f in data/questions/rewritten/current-affairs.json data/ca-daily-state.json data/current-affairs-quiz.json data/ca-oneliners.json data/news.json; do
             git add -f -- "$f" 2>/dev/null || true
           done
           if git diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
