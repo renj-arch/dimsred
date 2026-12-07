@@ -201,14 +201,22 @@ jobs:
 
       - name: Publish the playlist to the site
         if: ${{ steps.render.outputs.id != '' }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           ID="${{ steps.render.outputs.id }}"
           git config user.name "vlymbooq-bot"
           git config user.email "bot@vlymbooq.qzz.io"
-          git add -f "media/scenes/$ID" "media/scenes/$ID.mp4" \
-                     "data/scenes/$ID.json" "data/scenes/$ID.playlist.json" \
-                     data/scenes/_skipped.json videos.html 2>/dev/null || true
+          # Add each path SEPARATELY: `git add a b c` is atomic, so one path
+          # that does not exist (e.g. _skipped.json before any skip) fails the
+          # whole add and the run silently publishes nothing. That is exactly
+          # what stranded every lesson render on the runner.
+          for f in "media/scenes/$ID" "media/scenes/$ID.mp4" \
+                   "data/scenes/$ID.json" "data/scenes/$ID.playlist.json" videos.html; do
+            git add -f -- "$f" 2>/dev/null || true
+          done
+          [ -f data/scenes/_skipped.json ] && { git add -f -- data/scenes/_skipped.json 2>/dev/null || true; }
           if git diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
           bash scripts/ci-push.sh "scene: playlist for $ID (2D lesson video, piper)"
 
