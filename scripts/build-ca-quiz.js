@@ -25,6 +25,11 @@ const ROOT = path.resolve(__dirname, '..');
 const OUT = path.join(ROOT, 'data', 'current-affairs-quiz.json');
 const DAYS = Math.max(7, parseInt(arg('days', '400'), 10) || 400);
 const MAX = Math.max(50, parseInt(arg('max', '1800'), 10) || 1800);
+// No single date may take more than this share of the file. A bulk pool stamped
+// with one date (curated/upsc.json: 3,948 rows all on 2026-11-30) otherwise fills
+// the newest-first cap on its own and every OLDER date disappears from the quiz.
+// The cap keeps a full day while letting earlier days through.
+const PER_DATE_MAX = Math.max(20, parseInt(arg('perdate', '120'), 10) || 120);
 
 function arg(name, fallback) {
   const i = process.argv.indexOf('--' + name);
@@ -111,7 +116,17 @@ rowsClean.sort((a, b) => String(b.pubDate).localeCompare(String(a.pubDate)));
 const newest = rowsClean.length ? String(rowsClean[0].pubDate) : new Date().toISOString().slice(0, 10);
 const cutoff = new Date(Date.parse(newest) - DAYS * 86400000).toISOString().slice(0, 10);
 const window_ = rowsClean.filter((r) => !r.pubDate || r.pubDate >= cutoff);
-const kept = (window_.length >= MAX ? window_ : rowsClean).slice(0, MAX);
+// Newest-first, but no single date beyond PER_DATE_MAX. This spreads the cap
+// across days instead of letting one stamped-bulk date consume all of it.
+const kept = [];
+const perDate = {};
+for (const r of window_) {
+  const d = r.pubDate || '';
+  if (d && (perDate[d] || 0) >= PER_DATE_MAX) continue;
+  if (d) perDate[d] = (perDate[d] || 0) + 1;
+  kept.push(r);
+  if (kept.length >= MAX) break;
+}
 
 const out = {
   generatedAt: new Date().toISOString(),

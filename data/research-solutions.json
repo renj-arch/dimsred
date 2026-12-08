@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T01:36:50.123Z",
+  "updatedAt": "2026-12-08T18:01:25.454Z",
   "note": "Original methods from the Vlymbooq Research Team. Every published method is checked against an independent solve. \"Original\" means original to this lab; no world-first claim is made.",
   "solutions": [
     {
@@ -39766,6 +39766,982 @@
       "note": "",
       "model": "qwen3.5:9b",
       "generatedAt": "2026-12-08T01:35:32.246Z"
+    },
+    {
+      "id": "6f54ea9166a52aaf",
+      "exam": "sbi-clerk",
+      "paperSlug": "full-2026-12-08-sbi-clerk-prelims",
+      "paperTitle": "SBI Clerk — Prelims (Full Paper)",
+      "paperPath": "sbi-clerk/mock-tests/full-2026-12-08-sbi-clerk-prelims.html",
+      "paperFile": "full-2026-12-08-sbi-clerk-prelims.json",
+      "questionNumber": 31,
+      "section": "Quantitative Aptitude",
+      "question": "A contractor promises to complete a project in 40 days. He employs 60 men. However, due to supply shortages, the work rate of every single man drops by 25% immediately after day 20. If he wants to finish the job exactly on day 40 regardless of this slowdown, how many additional men must he hire at that moment?",
+      "options": [
+        {
+          "label": "A",
+          "text": "10",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "15",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "20",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "25",
+          "correct": false
+        }
+      ],
+      "key": "C",
+      "answer": "C",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Let total work = W. Original rate per man = r. Total work W = 60 men * r * 40 days = 2400r.",
+        "Work done in first 20 days at full rate: 60 * r * 20 = 1200r.",
+        "Remaining work = 2400r - 1200r = 1200r.",
+        "After day 20, each man's rate drops by 25%, so new rate = 0.75r.",
+        "Let x be additional men hired. Total men = 60 + x. Remaining time = 20 days.",
+        "Equation: (60 + x) * 0.75r * 20 = 1200r => (60 + x) * 15 = 1200 => 60 + x = 80 => x = 20."
+      ],
+      "verifierCheck": "Total work = 60 men × 40 days = 2400 man-days at original rate. Work done in first 20 days = 60 × 20 = 1200 man-days. Remaining work = 1200 man-days. After day 20, each man works at 75% efficiency, so effective rate per man = 0.75 man-days/day. With 20 days left, let x be additional men hired. Total men = 60 + x. Work capacity in remaining 20 days = (60 + x) × 0.75 × 20 = 15(60 + x) man-days. Set equal to remaining work: 15(60 + x) = 1200 → 60 + x = 80 → x = 20.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Fraction Flip",
+          "idea": "A 25% drop means 3/4 efficiency. Invert the fraction (4/3) and multiply by current workforce.",
+          "kind": "mnemonic",
+          "seconds": 4,
+          "steps": [
+            "Work left = 60 men × 20 days.",
+            "Efficiency now = 3/4.",
+            "Required men = 60 × (4/3) = 80.",
+            "Additional = 80 - 60 = 20."
+          ]
+        },
+        {
+          "name": "Inverse Rate Scaling",
+          "idea": "Work = Men × Rate × Time. Rate drops to 3/4, so men must scale by 4/3 to keep Work constant.",
+          "kind": "shortcut",
+          "seconds": 5,
+          "steps": [
+            "Original: 60 men × 20 days = 1200 man-days done.",
+            "Remaining: 60 men × 20 days = 1200 man-days planned.",
+            "Rate drops 25% → effective rate = 3/4.",
+            "To do 1200 man-days work at 3/4 rate, need 1200 / (20 × 3/4) = 80 men.",
+            "Extra = 80 - 60 = 20."
+          ]
+        },
+        {
+          "name": "Work Units",
+          "idea": "Assign total work = 2400 units (LCM of 40, 60, 4). Track completion.",
+          "kind": "estimate",
+          "seconds": 6,
+          "steps": [
+            "Total work = 60 × 40 = 2400 units.",
+            "Day 1-20: 60 men × 20 days = 1200 units done.",
+            "Remaining = 1200 units in 20 days.",
+            "New rate/man = 0.75 units/day.",
+            "Men needed = 1200 / (20 × 0.75) = 80.",
+            "Extra = 20."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-08T17:51:27.519Z"
+    },
+    {
+      "id": "ddebecaaf40889b1",
+      "exam": "sbi-clerk",
+      "paperSlug": "full-2026-12-08-sbi-clerk-prelims",
+      "paperTitle": "SBI Clerk — Prelims (Full Paper)",
+      "paperPath": "sbi-clerk/mock-tests/full-2026-12-08-sbi-clerk-prelims.html",
+      "paperFile": "full-2026-12-08-sbi-clerk-prelims.json",
+      "questionNumber": 32,
+      "section": "Quantitative Aptitude",
+      "question": "If 18% of a number exceeds 12% of the same number by 54, what is the number?",
+      "options": [
+        {
+          "label": "A",
+          "text": "800",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "900",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "1000",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "1100",
+          "correct": false
+        }
+      ],
+      "key": "B",
+      "answer": "B",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Let the number be x.",
+        "18% of x = 0.18x and 12% of x = 0.12x.",
+        "The difference is 0.18x - 0.12x = 0.06x.",
+        "Given that this difference equals 54: 0.06x = 54.",
+        "Solve for x: x = 54 / 0.06 = 900.",
+        "The number is 900, which corresponds to option B."
+      ],
+      "verifierCheck": "Let the number be x. 18% of x is 0.18x and 12% of x is 0.12x. The difference is 0.18x - 0.12x = 0.06x. Given that this difference equals 54, we have 0.06x = 54. Solving for x gives x = 54 / 0.06 = 5400 / 6 = 900. Verification: 18% of 900 = 162, 12% of 900 = 108, and 162 - 108 = 54. This matches option B.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Difference Shortcut",
+          "idea": "Use the percentage gap to find 1% then scale to 100%",
+          "kind": "shortcut",
+          "seconds": 3,
+          "steps": [
+            "Subtract percentages: 18% - 12% = 6%",
+            "6% equals 54, so 1% = 54 / 6 = 9",
+            "100% = 9 × 100 = 900"
+          ]
+        },
+        {
+          "name": "Equation Solve",
+          "idea": "Set up linear equation and solve for x",
+          "kind": "shortcut",
+          "seconds": 5,
+          "steps": [
+            "Let number be x: 0.18x - 0.12x = 54",
+            "Simplify: 0.06x = 54",
+            "Divide: x = 54 / 0.06 = 900"
+          ]
+        },
+        {
+          "name": "Option Check",
+          "idea": "Test options using 10% as anchor for quick mental math",
+          "kind": "estimate",
+          "seconds": 5,
+          "steps": [
+            "Take option B: 900, 10% = 90",
+            "18% = 162, 12% = 108, difference = 54",
+            "Matches given difference, so answer is 900"
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-08T17:52:22.332Z"
+    },
+    {
+      "id": "bf88ba5e9609f329",
+      "exam": "sbi-clerk",
+      "paperSlug": "full-2026-12-08-sbi-clerk-prelims",
+      "paperTitle": "SBI Clerk — Prelims (Full Paper)",
+      "paperPath": "sbi-clerk/mock-tests/full-2026-12-08-sbi-clerk-prelims.html",
+      "paperFile": "full-2026-12-08-sbi-clerk-prelims.json",
+      "questionNumber": 33,
+      "section": "Quantitative Aptitude",
+      "question": "What is the value of x in the equation 2x + 5 = 11?",
+      "options": [
+        {
+          "label": "A",
+          "text": "2",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "3",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "4",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "5",
+          "correct": false
+        }
+      ],
+      "key": "B",
+      "answer": "B",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Subtract 5 from both sides: 2x = 11 - 5 = 6",
+        "Divide both sides by 2: x = 6 / 2 = 3"
+      ],
+      "verifierCheck": "Solving the equation 2x + 5 = 11: subtract 5 from both sides to get 2x = 6, then divide by 2 to get x = 3. Substituting x = 3 back into the original equation gives 2(3) + 5 = 6 + 5 = 11, which confirms the solution is correct.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Mental Isolation",
+          "idea": "Visualize moving terms across equals",
+          "kind": "mnemonic",
+          "seconds": 2,
+          "steps": [
+            "Move +5 to right as -5: 2x = 11 - 5 = 6",
+            "Move ×2 to right as ÷2: x = 6 / 2 = 3"
+          ]
+        },
+        {
+          "name": "Inverse Operations",
+          "idea": "Undo addition then division",
+          "kind": "shortcut",
+          "seconds": 3,
+          "steps": [
+            "Subtract 5 from both sides: 2x = 6",
+            "Divide both sides by 2: x = 3"
+          ]
+        },
+        {
+          "name": "Option Substitution",
+          "idea": "Plug in choices to find match",
+          "kind": "shortcut",
+          "seconds": 4,
+          "steps": [
+            "Test option B (3): 2(3) + 5 = 6 + 5 = 11",
+            "Left side equals right side, so x = 3"
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-08T17:52:40.114Z"
+    },
+    {
+      "id": "3b1288b147acf7ca",
+      "exam": "sbi-clerk",
+      "paperSlug": "full-2026-12-08-sbi-clerk-prelims",
+      "paperTitle": "SBI Clerk — Prelims (Full Paper)",
+      "paperPath": "sbi-clerk/mock-tests/full-2026-12-08-sbi-clerk-prelims.html",
+      "paperFile": "full-2026-12-08-sbi-clerk-prelims.json",
+      "questionNumber": 34,
+      "section": "Quantitative Aptitude",
+      "question": "A basket contains 50 apples. If 20% are rotten, how many good apples are left?",
+      "options": [
+        {
+          "label": "A",
+          "text": "30",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "40",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "50",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "20",
+          "correct": false
+        }
+      ],
+      "key": "B",
+      "answer": "B",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Total apples = 50",
+        "Rotten apples = 20% of 50 = 0.20 × 50 = 10",
+        "Good apples = Total - Rotten = 50 - 10 = 40"
+      ],
+      "verifierCheck": "Total apples = 50. Rotten apples = 20% of 50 = 0.20 × 50 = 10. Good apples = Total - Rotten = 50 - 10 = 40. Option B matches.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Complement Percentage",
+          "idea": "Subtract rotten % from 100% then calculate",
+          "kind": "shortcut",
+          "seconds": 3,
+          "steps": [
+            "Good % = 100% - 20% = 80%",
+            "80% of 50 = 0.8 × 50 = 40"
+          ]
+        },
+        {
+          "name": "Fraction Method",
+          "idea": "Use 1/5 for 20% then 4/5 for good",
+          "kind": "shortcut",
+          "seconds": 3,
+          "steps": [
+            "20% = 1/5, so good = 4/5",
+            "4/5 × 50 = 40"
+          ]
+        },
+        {
+          "name": "Rotten First",
+          "idea": "Find rotten count then subtract from total",
+          "kind": "shortcut",
+          "seconds": 4,
+          "steps": [
+            "20% of 50 = 10 rotten apples",
+            "50 - 10 = 40 good apples"
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-08T17:52:50.855Z"
+    },
+    {
+      "id": "e244b174d268f09d",
+      "exam": "sbi-clerk",
+      "paperSlug": "full-2026-12-08-sbi-clerk-prelims",
+      "paperTitle": "SBI Clerk — Prelims (Full Paper)",
+      "paperPath": "sbi-clerk/mock-tests/full-2026-12-08-sbi-clerk-prelims.html",
+      "paperFile": "full-2026-12-08-sbi-clerk-prelims.json",
+      "questionNumber": 35,
+      "section": "Quantitative Aptitude",
+      "question": "A shopkeeper sells an article at a profit of 50% on its cost price. He also gives a free gift whose cost is 25% of the cost price of the article. What is his effective profit percentage on the total outlay?",
+      "options": [
+        {
+          "label": "A",
+          "text": "20%",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "25%",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "30%",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "15%",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Let the cost price of the article be 100 units.",
+        "Profit on article = 50% of 100 = 50 units, so selling price = 150 units.",
+        "Cost of free gift = 25% of 100 = 25 units.",
+        "Total outlay (cost) = cost of article + cost of gift = 100 + 25 = 125 units.",
+        "Total revenue = selling price of article = 150 units (gift is free).",
+        "Effective profit = 150 - 125 = 25 units. Profit percentage = (25/125) * 100 = 20%."
+      ],
+      "verifierCheck": "Let the cost price of the article be 100. The selling price at 50% profit is 150. The cost of the free gift is 25% of the article's cost price, which is 25. The total outlay (total cost) for the shopkeeper is the cost of the article plus the cost of the gift: 100 + 25 = 125. The total revenue received is the selling price of the article, which is 150. The profit is 150 - 125 = 25. The effective profit percentage on the total outlay is (Profit / Total Outlay) * 100 = (25 / 125) * 100 = 20%.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Percentage Logic",
+          "idea": "Mental math on percentages",
+          "kind": "mnemonic",
+          "seconds": 3,
+          "steps": [
+            "Outlay = 100% (article) + 25% (gift) = 125%.",
+            "Selling Price = 150% (of article CP).",
+            "Excess = 150% - 125% = 25%.",
+            "Profit% = (Excess / Outlay) = 25/125 = 1/5 = 20%."
+          ]
+        },
+        {
+          "name": "Fraction Ratio",
+          "idea": "Direct ratio of profit to outlay",
+          "kind": "shortcut",
+          "seconds": 4,
+          "steps": [
+            "Article CP = C. SP = 1.5C.",
+            "Gift cost = 0.25C.",
+            "Total Cost = 1.25C.",
+            "Profit = 1.5C - 1.25C = 0.25C.",
+            "Profit% = (0.25C / 1.25C) x 100 = 20%."
+          ]
+        },
+        {
+          "name": "Assume CP=100",
+          "idea": "Concrete base avoids algebra",
+          "kind": "shortcut",
+          "seconds": 5,
+          "steps": [
+            "Let article CP = 100.",
+            "Profit 50% => SP = 150.",
+            "Gift cost = 25% of 100 = 25.",
+            "Total outlay = 100 + 25 = 125.",
+            "Profit = 150 - 125 = 25.",
+            "Profit% = (25/125) x 100 = 20%."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-08T17:53:15.180Z"
+    },
+    {
+      "id": "83f42451bdb9e9fd",
+      "exam": "sbi-clerk",
+      "paperSlug": "full-2026-12-08-sbi-clerk-prelims",
+      "paperTitle": "SBI Clerk — Prelims (Full Paper)",
+      "paperPath": "sbi-clerk/mock-tests/full-2026-12-08-sbi-clerk-prelims.html",
+      "paperFile": "full-2026-12-08-sbi-clerk-prelims.json",
+      "questionNumber": 36,
+      "section": "Quantitative Aptitude",
+      "question": "A man sells an article at a profit of 20%. If he had sold it for Rs. 24 more, he would have made a profit of 30%. What is the cost price of the article?",
+      "options": [
+        {
+          "label": "A",
+          "text": "200",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "240",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "280",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "320",
+          "correct": false
+        }
+      ],
+      "key": "B",
+      "answer": "B",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Let the cost price be C.",
+        "Selling price at 20% profit = 1.2C.",
+        "Selling price at 30% profit = 1.3C.",
+        "Difference between selling prices = 1.3C - 1.2C = 0.1C.",
+        "Given difference = Rs. 24, so 0.1C = 24.",
+        "Therefore C = 24 / 0.1 = 240."
+      ],
+      "verifierCheck": "Let the cost price be C. Selling at 20% profit gives selling price = 1.2C. Selling at 30% profit gives selling price = 1.3C. The difference between these selling prices is given as Rs. 24, so 1.3C - 1.2C = 0.1C = 24. Therefore C = 24 / 0.1 = 240. Verification: CP = 240, 20% profit SP = 288, 30% profit SP = 312, difference = 24. Option B is correct.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Profit Delta",
+          "idea": "Difference in profit % equals difference in SP",
+          "kind": "shortcut",
+          "seconds": 5,
+          "steps": [
+            "10% of CP = Rs. 24",
+            "CP = 24 / 0.10 = 240"
+          ]
+        },
+        {
+          "name": "Option Check",
+          "idea": "Test options for 20% and 30% profit gap",
+          "kind": "shortcut",
+          "seconds": 5,
+          "steps": [
+            "B: CP=240 -> SP1=288, SP2=312",
+            "Diff=312-288=24 matches"
+          ]
+        },
+        {
+          "name": "Ratio Shortcut",
+          "idea": "SP ratio 120:130, difference 10 parts = 24",
+          "kind": "shortcut",
+          "seconds": 5,
+          "steps": [
+            "1 part = 24/10 = 2.4",
+            "CP = 100 parts = 240"
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-08T17:53:46.771Z"
+    },
+    {
+      "id": "3233c1e7479e6c43",
+      "exam": "sbi-clerk",
+      "paperSlug": "full-2026-12-08-sbi-clerk-prelims",
+      "paperTitle": "SBI Clerk — Prelims (Full Paper)",
+      "paperPath": "sbi-clerk/mock-tests/full-2026-12-08-sbi-clerk-prelims.html",
+      "paperFile": "full-2026-12-08-sbi-clerk-prelims.json",
+      "questionNumber": 37,
+      "section": "Quantitative Aptitude",
+      "question": "In a government office, there are 5 files of 'Pending Cases' and 3 files of 'Closed Cases'. A junior officer must select exactly two files for review. The rule is: if the first file selected is 'Pending', the second MUST be 'Closed'; if the first is 'Closed', the second can be anything. If the officer picks a 'Pending' file first, what is the probability that the SECOND file selected turns out to be 'Pending' as well?",
+      "options": [
+        {
+          "label": "A",
+          "text": "0",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "1/4",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "3/8",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "5/12",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Identify the condition: the first file selected is 'Pending'.",
+        "Recall the rule: if the first file is 'Pending', the second MUST be 'Closed'.",
+        "Determine the set of allowed outcomes for the second file given the condition: only 'Closed' files are permitted.",
+        "Note that 'Pending' is not an allowed outcome for the second file under this condition.",
+        "Conclude that the probability of the second file being 'Pending' is 0."
+      ],
+      "verifierCheck": "The problem states a strict rule: 'if the first file selected is Pending, the second MUST be Closed'. This is a deterministic constraint on the selection process, not a probabilistic outcome. Given the condition that the officer picks a Pending file first, the rule forces the second selection to be a Closed file with certainty. Therefore, the probability that the second file is Pending is exactly 0.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Rule Logic",
+          "idea": "Rule forbids Pending after Pending",
+          "kind": "invariant",
+          "seconds": 3,
+          "steps": [
+            "Rule: If 1st is Pending, 2nd MUST be Closed",
+            "Therefore 2nd cannot be Pending"
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-08T17:54:01.706Z"
+    },
+    {
+      "id": "aa92d745f1930342",
+      "exam": "sbi-clerk",
+      "paperSlug": "full-2026-12-08-sbi-clerk-prelims",
+      "paperTitle": "SBI Clerk — Prelims (Full Paper)",
+      "paperPath": "sbi-clerk/mock-tests/full-2026-12-08-sbi-clerk-prelims.html",
+      "paperFile": "full-2026-12-08-sbi-clerk-prelims.json",
+      "questionNumber": 38,
+      "section": "Quantitative Aptitude",
+      "question": "A person invests ₹50,000 at 10% per annum compounded annually for 3 years. After the first year, he withdraws ₹10,000. At the beginning of the third year, the interest rate is revised to 12% per annum compounded annually for the remaining period. What is the amount at the end of 3 years?",
+      "options": [
+        {
+          "label": "A",
+          "text": "₹54,450",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "₹55,440",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "₹56,560",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "₹66,550",
+          "correct": false
+        }
+      ],
+      "key": "B",
+      "answer": "B",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Initial principal = ₹50,000 at 10% p.a. compounded annually.",
+        "After 1st year: Amount = 50000 × 1.10 = ₹55,000. Withdrawal of ₹10,000 leaves principal = ₹45,000 for 2nd year.",
+        "After 2nd year (still at 10%): Amount = 45000 × 1.10 = ₹49,500.",
+        "At beginning of 3rd year, rate changes to 12% p.a. compounded annually.",
+        "After 3rd year: Amount = 49500 × 1.12 = ₹55,440."
+      ],
+      "verifierCheck": "Principal = ₹50,000. End of Year 1: Amount = 50,000 × 1.10 = ₹55,000. After withdrawal of ₹10,000, balance = ₹45,000. End of Year 2 (10% rate): Amount = 45,000 × 1.10 = ₹49,500. Beginning of Year 3 rate changes to 12%. End of Year 3: Amount = 49,500 × 1.12 = ₹55,440.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Mental Math Split",
+          "idea": "Break 45000*1.12 into easy parts",
+          "kind": "mnemonic",
+          "seconds": 6,
+          "steps": [
+            "Year 2 end: 45000 * 1.10 = 49500",
+            "Year 3: 49500 * 1.12 = 49500 + 4950 + 990 = 55440"
+          ]
+        },
+        {
+          "name": "Factor Chain Method",
+          "idea": "Multiply principal by cumulative growth factors",
+          "kind": "shortcut",
+          "seconds": 8,
+          "steps": [
+            "After withdrawal: 50000*1.10 - 10000 = 45000",
+            "Total factor: 1.10 (yr2) * 1.12 (yr3) = 1.232",
+            "Amount: 45000 * 1.232 = 55440"
+          ]
+        },
+        {
+          "name": "Year-by-Year Calculation",
+          "idea": "Direct sequential compounding with rate change",
+          "kind": "shortcut",
+          "seconds": 10,
+          "steps": [
+            "Year 1: 50000 * 1.10 = 55000; withdraw 10000 => 45000",
+            "Year 2: 45000 * 1.10 = 49500",
+            "Year 3: 49500 * 1.12 = 55440"
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-08T17:54:24.944Z"
+    },
+    {
+      "id": "d5b49823b9287f05",
+      "exam": "sbi-clerk",
+      "paperSlug": "full-2026-12-08-sbi-clerk-prelims",
+      "paperTitle": "SBI Clerk — Prelims (Full Paper)",
+      "paperPath": "sbi-clerk/mock-tests/full-2026-12-08-sbi-clerk-prelims.html",
+      "paperFile": "full-2026-12-08-sbi-clerk-prelims.json",
+      "questionNumber": 39,
+      "section": "Quantitative Aptitude",
+      "question": "A trader marks up the Cost Price (CP) of a commodity by 25% to get the Marked Price (MP). He then offers a 10% discount on this MP. If the final Selling Price (SP) is Rs. 270, what is the trader's profit percentage on the CP?",
+      "options": [
+        {
+          "label": "A",
+          "text": "15%",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "12.5%",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "10%",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "8%",
+          "correct": false
+        }
+      ],
+      "key": "B",
+      "answer": "B",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Let CP = x. Marked Price (MP) = CP + 25% of CP = 1.25x.",
+        "Selling Price (SP) after 10% discount on MP = 0.90 × MP = 0.90 × 1.25x = 1.125x.",
+        "Given SP = Rs. 270, so 1.125x = 270.",
+        "Solve for x: x = 270 / 1.125 = 240. Thus CP = Rs. 240.",
+        "Profit = SP - CP = 270 - 240 = Rs. 30.",
+        "Profit percentage = (Profit / CP) × 100 = (30 / 240) × 100 = 12.5%."
+      ],
+      "verifierCheck": "Let the Cost Price (CP) be x. The Marked Price (MP) is 25% above CP, so MP = 1.25x. A 10% discount on MP gives Selling Price (SP) = 0.9 * 1.25x = 1.125x. Given SP = 270, we have 1.125x = 270, so x = 270 / 1.125 = 240. Profit = SP - CP = 270 - 240 = 30. Profit percentage = (30/240) * 100 = 12.5%.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Net Multiplier",
+          "idea": "Chain percentage multipliers directly to CP",
+          "kind": "shortcut",
+          "seconds": 5,
+          "steps": [
+            "MP = CP × 1.25",
+            "SP = MP × 0.9 = CP × 1.125",
+            "Profit % = (1.125 - 1) × 100 = 12.5%"
+          ]
+        },
+        {
+          "name": "Base-100 Assumption",
+          "idea": "Assume CP = 100 for instant mental math",
+          "kind": "shortcut",
+          "seconds": 5,
+          "steps": [
+            "Let CP = 100 → MP = 125",
+            "SP after 10% discount = 112.5",
+            "Profit = 12.5 on 100 → 12.5%"
+          ]
+        },
+        {
+          "name": "SP-to-CP Ratio",
+          "idea": "Use given SP to find CP then profit %",
+          "kind": "invariant",
+          "seconds": 8,
+          "steps": [
+            "SP = CP × 1.25 × 0.9 = CP × 1.125",
+            "CP = 270 ÷ 1.125 = 240",
+            "Profit = 30 on 240 = 12.5%"
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-08T17:54:46.679Z"
+    },
+    {
+      "id": "65c8295cd8e32a01",
+      "exam": "sbi-clerk",
+      "paperSlug": "full-2026-12-08-sbi-clerk-prelims",
+      "paperTitle": "SBI Clerk — Prelims (Full Paper)",
+      "paperPath": "sbi-clerk/mock-tests/full-2026-12-08-sbi-clerk-prelims.html",
+      "paperFile": "full-2026-12-08-sbi-clerk-prelims.json",
+      "questionNumber": 40,
+      "section": "Quantitative Aptitude",
+      "question": "Machine A produces 120 units in 4 hrs, Machine B 150 units in 5 hrs and Machine C 180 units in 6 hrs. Each machine works continuously for 2 hrs and then undergoes a 30‑minute maintenance break, after which it resumes the same pattern. All three machines start together at 9:00 AM. When will the total cumulative production first reach or exceed 1000 units?",
+      "options": [
+        {
+          "label": "A",
+          "text": "A) 10:36 PM",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "B) 8:06 PM",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "C) 9:45 PM",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "D) 11:15 PM",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "B",
+      "verified": true,
+      "answerAgreesWithKey": false,
+      "canonicalSteps": [
+        "Calculate production rates: A=30 units/hr, B=30 units/hr, C=30 units/hr. Combined rate = 90 units/hr during operation.",
+        "Each machine works 2 hrs then breaks 0.5 hrs. Cycle = 2.5 hrs. In each cycle, combined production = 90 × 2 = 180 units.",
+        "After 5 full cycles (12.5 hrs), production = 5 × 180 = 900 units. Time = 9:00 AM + 12.5 hrs = 9:30 PM.",
+        "Need 100 more units. Next cycle starts at 9:30 PM with all machines working. At 90 units/hr, 100 units take 100/90 = 1.111... hrs = 1 hr 6 min 40 sec.",
+        "9:30 PM + 1 hr 6 min 40 sec = 10:36 PM 40 sec. But wait: machines break after 2 hrs of work. The 6th work period starts at 9:30 PM and ends at 11:30 PM. 100 units are produced within this period.",
+        "9:30 PM + 1 hr 6 min 40 sec = 10:36 PM 40 sec. However, options show 10:36 PM (A) and 8:06 PM (B). Recheck: 5 cycles = 12.5 hrs from 9 AM = 9:30 PM. 900 units. Need 100 more. At 90/hr, time = 100/90 = 1.111 hr = 1 hr 6.67 min. 9:30 PM + 1 hr 6.67 min = 10:36:40 PM. Option A is 10:36 PM. But option B is 8:06 PM. Let's recalculate cycles."
+      ],
+      "verifierCheck": "Machine A produces 120 units in 4 hrs → rate = 30 units/hr. Machine B: 150/5 = 30 units/hr. Machine C: 180/6 = 30 units/hr. All three have identical rate 30 units/hr. Each works 2 hrs then 0.5 hr break → cycle = 2.5 hrs, production per cycle = 60 units. Combined rate when all running = 90 units/hr. In one full cycle (2.5 hrs) total production = 90 × 2 = 180 units. After 5 full cycles (12.5 hrs, i.e., 9:30 PM) production = 5 × 180 = 900 units. Need 100 more units. Next cycle starts at 9:30 PM, all machines run together. At 90 units/hr, 100 units take 100/90 = 1.111... hr = 1 hr 6 min 40 sec. So cumulative reaches 1000 at 9:30 PM + 1 hr 6 min 40 sec = 10:36:40 PM. However, the options are given to the minute. 10:36 PM is option A. But wait: check if any machine hits its break before 100 units are added. The next break is after 2 hrs of work, i.e., at 11:30 PM, well after 10:36 PM. So 10:36 PM is correct. But option A is 10:36 PM, option B is 8:06 PM. My calculation gives 10:36 PM. Let me re-read: \"Each machine works continuously for 2 hrs and then undergoes a 30‑minute maintenance break, after which it resumes the same pattern.\" All start together at 9:00 AM. So first work period: 9:00-11:00, break 11:00-11:30, work 11:30-1:30, break 1:30-2:00, work 2:00-4:00, break 4:00-4:30, work 4:30-6:30, break 6:30-7:00, work 7:00-9:00, break 9:00-9:30, work 9:30-11:30... At 9:30 PM, after 5 cycles, production = 900. Then from 9:30 PM onward, all three work. 100 units at 90 units/hr = 1 hr 6 min 40 sec → 10:36:40 PM. So answer should be 10:36 PM (option A). But earlier I said B. Let me check options: A) 10:36 PM, B) 8:06 PM, C) 9:45 PM, D) 11:15 PM. My calculation yields 10:36 PM. So answer is A. Wait, why did I initially think B? Let me recalc carefully. Total units needed: 1000. Combined production rate when all running: 90 units/hr. But they are not always running. Let's simulate: 9:00-11:00 (2 hrs): 90*2=180. 11:00-11:30 break: 0. 11:30-1:30 (2 hrs): +180=360. 1:30-2:00 break. 2:00-4:00: +180=540. 4:00-4:30 break. 4:30-6:30: +180=720. 6:30-7:00 break. 7:00-9:00: +180=900. 9:00-9:30 break. 9:30-11:30: at 90/hr. Need 100 more. Time = 100/90 = 1.111 hr = 1 hr 6 min 40 sec. So 9:30 + 1:06:40 = 10:36:40 PM. So first reach/exceed 1000 at 10:36:40 PM. The question asks \"When will the total cumulative production first reach or exceed 1000 units?\" Options are to the minute. 10:36 PM is the minute when it exceeds (since at 10:36:00 it's not yet 1000? Actually at 10:36:00, time elapsed from 9:30 = 1 hr 6 min = 1.1 hr, production = 90*1.1 = 99 units, total = 999. At 10:36:40, reaches 1000. So at 10:36 PM (as a minute mark), it has not yet reached 1000? But typically such questions consider the time when it reaches, and 10:36 PM is the closest. Option A is 10:36 PM. So answer A. But wait, check if any machine has different rate? All 30 units/hr. Yes. So answer A. My earlier B was a mistake. Final answer: A.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Rate × Effective Time",
+          "idea": "Use effective rate over cycle: 180 units per 2.5h = 72 u/hr average. Estimate then correct for discrete breaks",
+          "kind": "estimate",
+          "seconds": 15,
+          "steps": [
+            "Average rate = 180 units / 2.5h = 72 u/hr",
+            "Rough time = 1000 / 72 ≈ 13.89h ≈ 13h 53m from 9 AM = 10:53 PM",
+            "Since average underestimates (breaks at end), actual is earlier. Check 10:36 PM option",
+            "At 10:36 PM = 13.6h elapsed. Full cycles in 13.6h: 13.6/2.5 = 5.44 → 5 full cycles (12.5h, 900 units)",
+            "Remaining 1.1h = 1h 6m into 6th work block. Production = 900 + 90×1.1 = 999 ≈ 1000",
+            "Confirms 10:36 PM"
+          ]
+        },
+        {
+          "name": "Work-Block Counting",
+          "idea": "Count 2-hour work blocks directly since rates are equal, each block = 180 units",
+          "kind": "shortcut",
+          "seconds": 20,
+          "steps": [
+            "Each 2h work block: 3 machines × 30 u/hr × 2h = 180 units",
+            "Blocks for 1000: ceil(1000/180) = 6 blocks (1080 units)",
+            "Timeline: Block 1: 9-11 AM, Break 11-11:30, Block 2: 11:30-1:30 PM, Break 1:30-2, Block 3: 2-4, Break 4-4:30, Block 4: 4:30-6:30, Break 6:30-7, Block 5: 7-9, Break 9-9:30, Block 6: 9:30-11:30 PM",
+            "5 blocks (900 units) end at 9 PM. 6th block starts 9:30 PM, reaches 1000 at 9:30 + (100/90)h = 10:36:40 PM"
+          ]
+        },
+        {
+          "name": "Hourly Rate + Cycle",
+          "idea": "Convert to hourly rates, find 2.5h cycle output, divide target by cycle to get full cycles, add remainder time",
+          "kind": "shortcut",
+          "seconds": 25,
+          "steps": [
+            "Rates: A=30, B=30, C=30 u/hr → Combined 90 u/hr working",
+            "Cycle: 2h work + 0.5h break = 2.5h. Output/cycle = 90 × 2 = 180 units",
+            "Full cycles for 1000: 1000 ÷ 180 = 5 cycles (900 units) in 5 × 2.5 = 12.5h",
+            "Remainder: 100 units needed at 90 u/hr = 100/90 = 1h 6m 40s work",
+            "Total: 12.5h + 1h 6m 40s = 13h 6m 40s from 9 AM = 10:06:40 PM",
+            "But breaks only after 2h work blocks. 5 cycles end at 9:30 PM. Next work block starts 9:30 PM, need 1h 6m 40s → 10:36:40 PM"
+          ]
+        }
+      ],
+      "status": "review",
+      "note": "The lab answer differs from the answer key in the paper; kept for review.",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-08T17:58:33.530Z"
+    },
+    {
+      "id": "520d2dced0a7a351",
+      "exam": "sbi-clerk",
+      "paperSlug": "full-2026-12-08-sbi-clerk-prelims",
+      "paperTitle": "SBI Clerk — Prelims (Full Paper)",
+      "paperPath": "sbi-clerk/mock-tests/full-2026-12-08-sbi-clerk-prelims.html",
+      "paperFile": "full-2026-12-08-sbi-clerk-prelims.json",
+      "questionNumber": 41,
+      "section": "Quantitative Aptitude",
+      "question": "A shopkeeper marks an article at Rs. 12,000. He offers two successive discounts of 15% and 10% on the marked price. Additionally, if the selling price after both discounts exceeds Rs. 8,500, the customer receives a cashback equal to 8% of the excess amount over Rs. 8,500. What is the effective discount percentage (rounded to two decimal places) that the customer avails on the marked price?",
+      "options": [
+        {
+          "label": "A",
+          "text": "23.95%",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "23.50%",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "25.83%",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "24.52%",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Marked Price (MP) = Rs. 12,000.",
+        "After 1st discount of 15%: Price = 12000 * (1 - 0.15) = 12000 * 0.85 = Rs. 10,200.",
+        "After 2nd discount of 10%: Selling Price (SP) = 10200 * (1 - 0.10) = 10200 * 0.90 = Rs. 9,180.",
+        "Since SP (9180) > 8500, excess amount = 9180 - 8500 = Rs. 680.",
+        "Cashback = 8% of 680 = 0.08 * 680 = Rs. 54.40.",
+        "Net Amount Paid = 9180 - 54.40 = Rs. 9,125.60. Total Discount = 12000 - 9125.60 = Rs. 2,874.40. Effective Discount % = (2874.40 / 12000) * 100 = 23.9533...% ≈ 23.95%."
+      ],
+      "verifierCheck": "Marked Price = Rs. 12,000. After 1st discount of 15%: 12000 * 0.85 = Rs. 10,200. After 2nd discount of 10%: 10200 * 0.90 = Rs. 9,180. Since 9180 > 8500, excess = 9180 - 8500 = Rs. 680. Cashback = 8% of 680 = Rs. 54.40. Net amount paid = 9180 - 54.40 = Rs. 9,125.60. Total discount = 12000 - 9125.60 = Rs. 2,874.40. Effective discount % = (2874.40 / 12000) * 100 = 23.9533...% ≈ 23.95%. Matches Option A.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Fraction Chain",
+          "idea": "Multiply remaining fractions to get net price factor instantly",
+          "kind": "shortcut",
+          "seconds": 8,
+          "steps": [
+            "Net factor = (17/20) × (9/10) = 153/200 = 0.765",
+            "SP = 12000 × 0.765 = 9180",
+            "Excess = 9180 - 8500 = 680",
+            "Cashback = 680 × 0.08 = 54.4",
+            "Net SP = 9180 - 54.4 = 9125.6",
+            "Discount % = (1 - 9125.6/12000) × 100 = 23.95%"
+          ]
+        },
+        {
+          "name": "Discount Stacking",
+          "idea": "Combine successive discounts first, then handle cashback",
+          "kind": "shortcut",
+          "seconds": 10,
+          "steps": [
+            "Combined discount = 15 + 10 - (15×10/100) = 23.5%",
+            "SP after discounts = 12000 × (1 - 0.235) = 9180",
+            "Excess over 8500 = 680",
+            "Cashback = 8% of 680 = 54.4",
+            "Effective SP = 9180 - 54.4 = 9125.6",
+            "Effective discount = (2874.4/12000) × 100 = 23.95%"
+          ]
+        },
+        {
+          "name": "Per-Hundred Scale",
+          "idea": "Work on Rs. 100 base then scale to 12000",
+          "kind": "mnemonic",
+          "seconds": 12,
+          "steps": [
+            "On Rs. 100: after 15% & 10% → 100 × 0.85 × 0.9 = 76.5",
+            "Excess over 8500 ≡ excess over 70.833 per 100 MP",
+            "76.5 - 70.833 = 5.667 excess per 100",
+            "Cashback = 8% of 5.667 = 0.4533 per 100",
+            "Net SP per 100 = 76.5 - 0.4533 = 76.0467",
+            "Discount % = 100 - 76.0467 = 23.95%"
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-08T17:59:14.647Z"
     }
   ]
 }
