@@ -1,17 +1,27 @@
 {
  "meta": {
-  "generatedAt": "2026-12-07T10:32:37.932Z",
+  "generatedAt": "2026-12-08T12:23:03.595Z",
   "model": "qwen3.5:9b",
   "note": "Unreviewed improvement suggestions written by the site's own runner model. The owner approves by filing one as a GitHub issue — nothing is implemented automatically.",
   "count": 60,
   "lastAttempt": {
-   "at": "2026-12-07T10:32:37.932Z",
+   "at": "2026-12-08T12:23:03.595Z",
    "ok": true,
-   "count": 2,
-   "dropped": 3
+   "count": 1,
+   "dropped": 4
   }
  },
  "proposals": [
+  {
+   "id": "prp-mxeo6u97-1",
+   "at": "2026-12-08T12:23:03.595Z",
+   "title": "Seed Mains bank from Invented pool to reduce staleness",
+   "why": "The Mains page has only 19 hand-authored + 167 frozen AI questions (last writer attempt 31 days ago), while the Invented pool has 809 fresh questions across difficulty levels that could feed it.",
+   "idea": "Create a weekly GitHub Action that samples 20-30 high-quality questions from the Invented pool (filtered by difficulty, topic tags, and review status) and appends them to the Mains bank JSON, tagged as 'auto-promoted' with date. Keep the 'unreviewed practice material' label intact.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
   {
    "id": "prp-mxd4sz70-1",
    "at": "2026-12-07T10:32:37.932Z",
@@ -598,16 +608,6 @@
    "title": "Fill low-coverage corpus categories",
    "why": "The fault board flags 'Indian Aviation & Shipping' as critical (90 questions) and 'Engineering & Technical'/'Indian Literature' as warn-level low coverage.",
    "idea": "Configure the GitHub Actions workflow to trigger a specific generation job for these three categories when they drop below thresholds, using the local Ollama model to batch-generate content specifically for these gaps.",
-   "effort": "medium",
-   "risk": "low",
-   "status": "new"
-  },
-  {
-   "id": "prp-mvkuer8v-1",
-   "at": "2026-10-23T10:44:23.023Z",
-   "title": "Fix Tutor Questions Lane Generation Count",
-   "why": "Recent failures show the tutor-questions lane generating only 2 valid questions instead of the required 3, and sometimes failing to output a JSON array entirely.",
-   "idea": "Update the Node.js script for the 'tutor-questions' lane to wrap the LLM response in a strict template that guarantees at least 3 items, adding a fallback loop that retries generation until the count threshold is met or a max retry limit is reached.",
    "effort": "medium",
    "risk": "low",
    "status": "new"
