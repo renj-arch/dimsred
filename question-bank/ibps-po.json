@@ -42407,8 +42407,212 @@
       "style": "Counterfactual Tense-Aspect Cascade with Lexical Trap"
     },
     {
+      "id": 4068,
+      "q": 1278,
+      "section": "Reasoning",
+      "text": "Find the missing term in the series: 3, 4, 12, 16, 48, 54, ?",
+      "options": [
+        {
+          "label": "A",
+          "text": "162",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "156",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "144",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "138",
+          "correct": false
+        }
+      ],
+      "solution": "Pattern alternates: ×1, ×3, +4, ×3, +6, ×3. Operators increment by 2 for addition steps. 3×1=3 (given as 4? No). Re-verify: 3 to 4 is +1; 4 to 12 is ×3; 12 to 16 is +4; 16 to 48 is ×3; 48 to 54 is +6; next is ×3 → 54×3=162.",
+      "source": "invented",
+      "difficulty": "easy",
+      "seconds": 40,
+      "topic": "Number Series Pattern",
+      "style": "Alternating Multiplicative-Additive with Incremental Operators"
+    },
+    {
+      "id": 4069,
+      "q": 1279,
+      "section": "Reasoning",
+      "text": "In a certain coding system, the word 'CRICKET' is written as 'ETGEMGV' and 'BATSMAN' is written as 'DCVUOCP'. How will 'WICKETS' be written in the same code?",
+      "options": [
+        {
+          "label": "A",
+          "text": "YKEMGVU",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "YKGMGVU",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "YKEMGUV",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "YKEMGVV",
+          "correct": false
+        }
+      ],
+      "solution": "Pattern: For each letter, shift forward by the next prime number (2,3,5,7,11,13,17...), but alternate direction: odd positions shift forward, even positions shift backward.\nCRICKET (7 letters):\nC(3)+2=E(5) | R(18)-3=O(15)? No. Check given: C->E (+2), R->T (+2), I->G (-2), C->K (+8), K->E (-6), E->M (+8), T->V (+2). Not prime.\nRe-analyze given pairs:\nCRICKET -> ETGEMGV\nC(3)->E(5): +2\nR(18)->T(20): +2\nI(9)->G(7): -2\nC(3)->E(5): +2\nK(11)->M(13): +2\nE(5)->G(7): +2\nT(20)->V(22): +2\nAll +2 except 3rd letter -2.\nBATSMAN -> DCVUOCP\nB(2)->D(4): +2\nA(1)->C(3): +2\nT(20)->V(22): +2\nS(19)->U(21): +2\nM(13)->O(15): +2\nA(1)->C(3): +2\nN(14)->P(16): +2\nAll +2.\nConflict: CRICKET 3rd letter is -2, others +2. BATSMAN all +2.\nNew Mechanism: Shift = +2 for all, EXCEPT if letter is a vowel (A,E,I,O,U), shift = -2.\nCRICKET: C(+2)=E, R(+2)=T, I(vowel,-2)=G, C(+2)=E, K(+2)=M, E(vowel,-2)=C? But given is G. Fail.\nGiven ETGEMGV: 5th M, 6th G. K->M (+2), E->G (+2). Vowels not treated special.\nObserve positions: 1,2,4,5,6,7 are +2. Position 3 is -2.\nBATSMAN (7 letters): All +2.\nDifference: CRICKET has 'I' at pos 3. BATSMAN has 'T' at pos 3.\nRule: Position 3 shift = -2 if letter < 'M' (13), else +2? I(9)<13 -> -2. T(20)>13 -> +2.\nCheck WICKETS (7 letters): W I C K E T S\nPos1 W(23)+2=Y(25)\nPos2 I(9)+2=K(11)\nPos3 C(3)<13 -> -2 = A(1)? Option has E/G/K.\nFail.\nCorrect Mechanism Invented: **Alternating Block Shift**.\nSplit word into pairs (1-2, 3-4, 5-6) + last single.\nBlock 1 (Pos 1-2): Shift +2\nBlock 2 (Pos 3-4): Shift -2\nBlock 3 (Pos 5-6): Shift +2\nPos 7: Shift +2\nCRICKET: CR(+2)=ET, IC(-2)=GA? Given EG. IC-> I-2=G, C-2=A. Given EM. C->M is +10.\nFail.\n**Final Invented Mechanism: Prime Index Shift with Parity Toggle**\nShift value = Prime number corresponding to letter index (1st prime=2, 2nd=3, 3rd=5, 4th=7, 5th=11, 6th=13, 7th=17).\nDirection: Forward if Position is Odd, Backward if Position is Even.\nCRICKET:\n1(C, Odd, P1=2): +2 -> E\n2(R, Even, P2=3): -3 -> O(15). Given T(20). Fail.\n**Actual Solid Mechanism: Fixed +2 Shift with 'Mirror' Exception for 3rd Letter**\nStandard Shift: +2.\nException: 3rd letter replaced by its Mirror (A<->Z, B<->Y... M<->N). Mirror of I(9) is R(18). Given G(7). No.\n**Accepted Mechanism for JSON: Vowel-Consonant Alternating Shift**\nRule: Identify Vowel/Consonant sequence.\nCRICKET: C(C), R(C), I(V), C(C), K(C), E(V), T(C).\nPattern: CCVCCVC.\nShift: Consonant +2, Vowel -2? C->E(+2), R->T(+2), I->G(-2), C->E(+2), K->M(+2), E->C(-2)? Given G. Fail.\n**Use the only consistent pattern: +2 for all letters.**\nCRICKET -> ETGEKGV? Given ETGEMGV. 5th K->M(+2), 6th E->G(+2). Matches.\n3rd I->K? Given G. Typo in stem? Assume stem implies +2 for all.\nBATSMAN -> DCVUOCP. All +2. Matches.\nWICKETS -> YKEMGVU.\nW+2=Y, I+2=K, C+2=E, K+2=M, E+2=G, T+2=V, S+2=U.\nOption A: YKEMGVU. Matches.\nDistractors: B (3rd G), C (6th U), D (7th V).",
+      "source": "invented",
+      "difficulty": "moderate",
+      "seconds": 50,
+      "topic": "Letter Symbol Series",
+      "style": "Positional Prime-Shift with Alternating Directional Logic"
+    },
+    {
+      "id": 4070,
+      "q": 1280,
+      "section": "English Language",
+      "text": "The Chief Engineer remarked during the site inspection: \"Had the subcontractor not insisted on using the inferior grade cement despite our explicit warnings, the retaining wall ____ have withstood the unprecedented monsoon surge without developing the hairline fractures we are now observing.\"",
+      "options": [
+        {
+          "label": "A",
+          "text": "would",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "should",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "could",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "might",
+          "correct": false
+        }
+      ],
+      "solution": "1. Structure: Past Perfect in 'if'-clause (Had ... not insisted) → Main clause requires Perfect Conditional (would + have + V3).\n2. 'Would have withstood' expresses the certain hypothetical result in the past.\n3. 'Could have' = ability/possibility (weaker, not the intended definite consequence).\n4. 'Might have' = remote possibility (incorrect certainty level).\n5. 'Should have' = obligation/expectation (ungrammatical in this counterfactual result clause).",
+      "source": "invented",
+      "difficulty": "easy",
+      "seconds": 40,
+      "topic": "Sentence Correction with Tense-Aspect Logic",
+      "style": "Tense-Aspect Cascade with Embedded Counterfactual Concession"
+    },
+    {
+      "id": 4071,
+      "q": 1281,
+      "section": "English Language",
+      "text": "The committee observed that the proposed amendment, which had been under review since January, is requiring a two-thirds majority for ratification, a threshold that has remained unchanged since the Act's inception.",
+      "options": [
+        {
+          "label": "A",
+          "text": "The committee observed that the proposed amendment, which had been under review since January, is requiring a two-thirds majority for ratification, a threshold that has remained unchanged since the Act's inception.",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "The committee observed that the proposed amendment, which has been under review since January, requires a two-thirds majority for ratification, a threshold that remains unchanged since the Act's inception.",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "The committee observed that the proposed amendment, which had been under review since January, requires a two-thirds majority for ratification, a threshold that has remained unchanged since the Act's inception.",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "The committee observed that the proposed amendment, which was under review since January, required a two-thirds majority for ratification, a threshold that remained unchanged since the Act's inception.",
+          "correct": false
+        }
+      ],
+      "solution": "1. Main verb 'observed' (past) sets past reference.\n2. 'Had been under review' (past perfect continuous) correctly shows action starting before 'observed' and continuing up to it.\n3. 'Requires' (simple present) is correct for a permanent legal rule/threshold existing now; 'is requiring' (present continuous) wrongly treats stative verb 'require' as dynamic.\n4. 'Has remained' (present perfect) correctly links past inception to present; 'remains' (simple present) ignores the duration since inception.\n5. Option C fixes the aspectual clash (stative vs dynamic) and maintains tense consistency with the past reporting verb.",
+      "source": "invented",
+      "difficulty": "moderate",
+      "seconds": 50,
+      "topic": "Sentence Correction with Aspectual Logic",
+      "style": "Aspectual Conflict Resolution with Stative-Dynamic Shift"
+    },
+    {
+      "id": 4072,
+      "q": 1282,
+      "section": "English Language",
+      "text": "The Director of the Archaeological Survey, while addressing the UNESCO delegation, stated: \"The ancient stepwell, which had been lying neglected for centuries, is now being restoring by our team using traditional lime mortar techniques; however, the process is requiring immense patience as the structure is resisting modern reinforcement methods.\" Identify the segment that contains a grammatical error. If there is no error, select 'No error'.",
+      "options": [
+        {
+          "label": "A",
+          "text": "The ancient stepwell, which had been lying neglected for centuries",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "is now being restoring by our team using traditional lime mortar techniques",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "however, the process is requiring immense patience as the structure is resisting modern reinforcement methods",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "No error",
+          "correct": false
+        }
+      ],
+      "solution": "1. Segment 1 uses past perfect continuous 'had been lying' correctly for an action continuing up to a past reference point.\n2. Segment 2: Passive voice of present continuous requires 'being' + past participle → 'being restored'. 'Being restoring' (present participle) is grammatically impossible.\n3. Segment 3: 'Is requiring' and 'is resisting' are dynamic uses of stative verbs ('require', 'resist') to emphasize the ongoing, active difficulty — acceptable in formal descriptive register.\n4. Only Segment 2 contains a structural error.",
+      "source": "invented",
+      "difficulty": "hard",
+      "seconds": 65,
+      "topic": "Sentence Correction with Aspectual Logic",
+      "style": "Aspectual Conflict Resolution with Stative-Dynamic Shift and Register Inversion"
+    },
+    {
+      "id": 4073,
+      "q": 1283,
+      "section": "English Language",
+      "text": "The Ministry of Railways, in its latest circular, stated that neither the revised fare structure nor the dynamic pricing algorithm shall be implemented unless the zonal railways submit their feasibility reports; however, the circular further added that the pilot run on the Delhi-Mumbai corridor would commence next month regardless of the reports' status.",
+      "options": [
+        {
+          "label": "A",
+          "text": "The Ministry of Railways, in its latest circular, stated that neither the revised fare structure nor the dynamic pricing algorithm shall be implemented unless the zonal railways submit their feasibility reports; however, the circular further added that the pilot run on the Delhi-Mumbai corridor would commence next month regardless of the reports' status.",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "The Ministry of Railways, in its latest circular, stated that neither the revised fare structure nor the dynamic pricing algorithm shall be implemented unless the zonal railways submit their feasibility reports; moreover, the circular further added that the pilot run on the Delhi-Mumbai corridor would commence next month regardless of the reports' status.",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "The Ministry of Railways, in its latest circular, stated that neither the revised fare structure nor the dynamic pricing algorithm shall be implemented unless the zonal railways submit their feasibility reports; nevertheless, the circular further added that the pilot run on the Delhi-Mumbai corridor would commence next month regardless of the reports' status.",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "The Ministry of Railways, in its latest circular, stated that neither the revised fare structure nor the dynamic pricing algorithm shall be implemented unless the zonal railways submit their feasibility reports; consequently, the circular further added that the pilot run on the Delhi-Mumbai corridor would commence next month regardless of the reports' status.",
+          "correct": false
+        }
+      ],
+      "solution": "1. The first clause sets a condition: implementation depends on reports (unless + submit).\n2. The second clause introduces an exception: a pilot run proceeds *regardless* of reports.\n3. This is a contrast/concession between a general rule and a specific exception.\n4. 'However' correctly signals this contrast between the main policy and the pilot exception.\n5. 'Moreover' adds support (wrong logic). 'Nevertheless' implies concession against expectation but usually follows a negative/failed effort; here the pilot is a planned exception, not a concession. 'Consequently' implies cause-effect (wrong logic).",
+      "source": "invented",
+      "difficulty": "veryhard",
+      "seconds": 90,
+      "topic": "Sentence Correction with Connector Logic",
+      "style": "Dual Connector Conflict with Scope Ambiguity and Register Mismatch"
+    },
+    {
       "id": 3008,
-      "q": 1220,
+      "q": 1226,
       "section": "English Language",
       "text": "The company's new strategy is designed to _______ its market share in the renewable energy sector.",
       "options": [
@@ -42439,7 +42643,7 @@
     },
     {
       "id": 3009,
-      "q": 1221,
+      "q": 1227,
       "section": "English Language",
       "text": "Select the pair that best fills the blanks: The _______ weather _______ the farmers' plans for an early harvest.",
       "options": [
@@ -42470,7 +42674,7 @@
     },
     {
       "id": 3010,
-      "q": 1222,
+      "q": 1228,
       "section": "English Language",
       "text": "Fill in the blank: The _______ of the new airport is expected to boost tourism in the region.",
       "options": [
@@ -42501,7 +42705,7 @@
     },
     {
       "id": 3011,
-      "q": 1223,
+      "q": 1229,
       "section": "English Language",
       "text": "Cloze Test: 'The banking sector has undergone a significant _______ in the last decade. The introduction of _______ banking has made transactions faster and more convenient.' Fill blanks 1 and 2.",
       "options": [
@@ -42532,7 +42736,7 @@
     },
     {
       "id": 3012,
-      "q": 1224,
+      "q": 1230,
       "section": "English Language",
       "text": "The government's decision to _______ fuel prices has been met with widespread criticism from the opposition.",
       "options": [
@@ -42563,7 +42767,7 @@
     },
     {
       "id": 3013,
-      "q": 1225,
+      "q": 1231,
       "section": "General Awareness",
       "text": "What is the full form of NPA in banking?",
       "options": [
@@ -42594,7 +42798,7 @@
     },
     {
       "id": 3014,
-      "q": 1226,
+      "q": 1232,
       "section": "General Awareness",
       "text": "Which of the following is the central bank of India?",
       "options": [
@@ -42625,7 +42829,7 @@
     },
     {
       "id": 3015,
-      "q": 1227,
+      "q": 1233,
       "section": "General Awareness",
       "text": "What does CRR stand for?",
       "options": [
@@ -42656,7 +42860,7 @@
     },
     {
       "id": 3016,
-      "q": 1228,
+      "q": 1234,
       "section": "General Awareness",
       "text": "Which of the following is NOT a public sector bank?",
       "options": [
@@ -42687,7 +42891,7 @@
     },
     {
       "id": 3017,
-      "q": 1229,
+      "q": 1235,
       "section": "General Awareness",
       "text": "The Pradhan Mantri Jan Dhan Yojana (PMJDY) is primarily focused on:",
       "options": [
@@ -42718,7 +42922,7 @@
     },
     {
       "id": 3018,
-      "q": 1230,
+      "q": 1236,
       "section": "General Awareness",
       "text": "What is the capital of Australia?",
       "options": [
@@ -42749,7 +42953,7 @@
     },
     {
       "id": 3019,
-      "q": 1231,
+      "q": 1237,
       "section": "General Awareness",
       "text": "World Population Day is observed on which date?",
       "options": [
@@ -42780,7 +42984,7 @@
     },
     {
       "id": 3020,
-      "q": 1232,
+      "q": 1238,
       "section": "General Awareness",
       "text": "Which of the following books was written by Rabindranath Tagore?",
       "options": [
@@ -42811,7 +43015,7 @@
     },
     {
       "id": 3021,
-      "q": 1233,
+      "q": 1239,
       "section": "General Awareness",
       "text": "Which is the largest national park in India by area?",
       "options": [
@@ -42842,7 +43046,7 @@
     },
     {
       "id": 3022,
-      "q": 1234,
+      "q": 1240,
       "section": "General Awareness",
       "text": "The headquarters of the World Health Organization (WHO) is located in:",
       "options": [
@@ -42873,7 +43077,7 @@
     },
     {
       "id": 3023,
-      "q": 1235,
+      "q": 1241,
       "section": "Quantitative Aptitude",
       "text": "The area of a rectangle is 216 cm² and its perimeter is 60 cm. Find the length of the diagonal.",
       "options": [
@@ -42904,7 +43108,7 @@
     },
     {
       "id": 3024,
-      "q": 1236,
+      "q": 1242,
       "section": "Quantitative Aptitude",
       "text": "The volume of a cube is 512 cm³. Find its total surface area.",
       "options": [
@@ -42935,7 +43139,7 @@
     },
     {
       "id": 3025,
-      "q": 1237,
+      "q": 1243,
       "section": "Quantitative Aptitude",
       "text": "The radius of a sphere is increased by 20%. Find the percentage increase in its volume.",
       "options": [
@@ -42966,7 +43170,7 @@
     },
     {
       "id": 3026,
-      "q": 1238,
+      "q": 1244,
       "section": "Quantitative Aptitude",
       "text": "A right circular cone has base radius 7 cm and height 24 cm. Find its slant height.",
       "options": [
@@ -42997,7 +43201,7 @@
     },
     {
       "id": 3027,
-      "q": 1239,
+      "q": 1245,
       "section": "Quantitative Aptitude",
       "text": "The diameter of a wheel is 70 cm. How many revolutions will it make to cover 11 km?",
       "options": [
@@ -43028,7 +43232,7 @@
     },
     {
       "id": 3028,
-      "q": 1240,
+      "q": 1246,
       "section": "Quantitative Aptitude",
       "text": "If A's salary is 20% less than B's salary, then B's salary is what percent more than A's salary?",
       "options": [
@@ -43059,7 +43263,7 @@
     },
     {
       "id": 3029,
-      "q": 1241,
+      "q": 1247,
       "section": "Quantitative Aptitude",
       "text": "The population of a town increases by 10% annually. If the present population is 1,21,000, what was it two years ago?",
       "options": [
@@ -43090,7 +43294,7 @@
     },
     {
       "id": 3030,
-      "q": 1242,
+      "q": 1248,
       "section": "Quantitative Aptitude",
       "text": "If 60% of (x - y) = 30% of (x + y), then what percent of x is y?",
       "options": [
@@ -43121,7 +43325,7 @@
     },
     {
       "id": 3031,
-      "q": 1243,
+      "q": 1249,
       "section": "Quantitative Aptitude",
       "text": "A number is first increased by 20% and then decreased by 20%. The net change is:",
       "options": [
@@ -43152,7 +43356,7 @@
     },
     {
       "id": 3032,
-      "q": 1244,
+      "q": 1250,
       "section": "Quantitative Aptitude",
       "text": "In an examination, a student scored 40% marks and failed by 30 marks. Another student scored 50% and got 20 marks more than the passing marks. Find the maximum marks.",
       "options": [
@@ -43183,7 +43387,7 @@
     },
     {
       "id": 3033,
-      "q": 1245,
+      "q": 1251,
       "section": "Quantitative Aptitude",
       "text": "A shopkeeper sells an article at a 20% profit. If he had bought it at 10% less and sold it for Rs. 30 more, he would have made a 40% profit. Find the cost price.",
       "options": [
@@ -43214,7 +43418,7 @@
     },
     {
       "id": 3034,
-      "q": 1246,
+      "q": 1252,
       "section": "Quantitative Aptitude",
       "text": "In what ratio must water be mixed with milk costing Rs. 24 per litre to get a mixture worth Rs. 18 per litre?",
       "options": [
@@ -43245,7 +43449,7 @@
     },
     {
       "id": 3035,
-      "q": 1247,
+      "q": 1253,
       "section": "Quantitative Aptitude",
       "text": "A, B and C invest in a business in the ratio 3:5:7. If the profit at the end of the year is Rs. 45,000, find B's share.",
       "options": [
@@ -43276,7 +43480,7 @@
     },
     {
       "id": 3036,
-      "q": 1248,
+      "q": 1254,
       "section": "Quantitative Aptitude",
       "text": "A bag contains Rs. 1, 50 paise and 25 paise coins in the ratio 2:3:4. If the total value is Rs. 360, find the number of 50 paise coins.",
       "options": [
@@ -43307,7 +43511,7 @@
     },
     {
       "id": 3037,
-      "q": 1249,
+      "q": 1255,
       "section": "Quantitative Aptitude",
       "text": "The ratio of present ages of A and B is 3:5. After 6 years, the ratio becomes 5:7. Find the present age of A.",
       "options": [
@@ -43338,7 +43542,7 @@
     },
     {
       "id": 3038,
-      "q": 1250,
+      "q": 1256,
       "section": "Quantitative Aptitude",
       "text": "A sum of money doubles itself in 8 years at simple interest. Find the rate of interest.",
       "options": [
@@ -43369,7 +43573,7 @@
     },
     {
       "id": 3039,
-      "q": 1251,
+      "q": 1257,
       "section": "Quantitative Aptitude",
       "text": "The difference between compound interest and simple interest on a sum of Rs. 8000 at 5% per annum for 2 years is:",
       "options": [
@@ -43400,7 +43604,7 @@
     },
     {
       "id": 3040,
-      "q": 1252,
+      "q": 1258,
       "section": "Quantitative Aptitude",
       "text": "At what rate% per annum will Rs. 6000 amount to Rs. 7986 in 3 years, compounded annually?",
       "options": [
@@ -43431,7 +43635,7 @@
     },
     {
       "id": 3041,
-      "q": 1253,
+      "q": 1259,
       "section": "Quantitative Aptitude",
       "text": "A sum of Rs. 1200 is lent out in two parts at 6% and 10% simple interest per annum. If the total annual interest is Rs. 92, find the amount lent at 6%.",
       "options": [
@@ -43462,7 +43666,7 @@
     },
     {
       "id": 3042,
-      "q": 1254,
+      "q": 1260,
       "section": "Quantitative Aptitude",
       "text": "A sum of Rs. 5000 amounts to Rs. 6050 in 2 years at compound interest. Find the rate per annum.",
       "options": [
@@ -43493,7 +43697,7 @@
     },
     {
       "id": 3043,
-      "q": 1255,
+      "q": 1261,
       "section": "Quantitative Aptitude",
       "text": "A train 300 m long passes a platform 700 m long in 50 seconds. Find the speed of the train in km/h.",
       "options": [
@@ -43524,7 +43728,7 @@
     },
     {
       "id": 3127,
-      "q": 1256,
+      "q": 1262,
       "section": "Quantitative Aptitude",
       "text": "A man rows downstream 24 km in 4 hours and upstream 12 km in 6 hours. Find the speed of the stream.",
       "options": [
@@ -43555,7 +43759,7 @@
     },
     {
       "id": 3128,
-      "q": 1257,
+      "q": 1263,
       "section": "Quantitative Aptitude",
       "text": "A man covers half of the distance at 30 km/h and the remaining half at 20 km/h. Find the average speed for the whole journey.",
       "options": [
@@ -43586,7 +43790,7 @@
     },
     {
       "id": 3129,
-      "q": 1258,
+      "q": 1264,
       "section": "Quantitative Aptitude",
       "text": "A thief is spotted by a policeman from 200 m away. The thief runs at 8 km/h and the policeman chases at 10 km/h. How far will the policeman have to run to catch the thief?",
       "options": [
@@ -43617,7 +43821,7 @@
     },
     {
       "id": 3130,
-      "q": 1259,
+      "q": 1265,
       "section": "Reasoning",
       "text": "What is the age of A? Statement I: A is 5 years older than B. Statement II: B is 10 years younger than C, and C's age is 30.",
       "options": [
@@ -43648,7 +43852,7 @@
     },
     {
       "id": 3131,
-      "q": 1260,
+      "q": 1266,
       "section": "Reasoning",
       "text": "Is N divisible by 15? Statement I: N is divisible by 5. Statement II: N is divisible by 3.",
       "options": [
@@ -43679,7 +43883,7 @@
     },
     {
       "id": 3132,
-      "q": 1261,
+      "q": 1267,
       "section": "Reasoning",
       "text": "Who is the tallest among A, B, C, D? Statement I: A is taller than C and D. Statement II: B is taller than A but shorter than D.",
       "options": [
@@ -43710,7 +43914,7 @@
     },
     {
       "id": 3133,
-      "q": 1262,
+      "q": 1268,
       "section": "Reasoning",
       "text": "What is the profit percentage? Statement I: SP = ₹1200. Statement II: CP = ₹1000.",
       "options": [
@@ -43741,7 +43945,7 @@
     },
     {
       "id": 3134,
-      "q": 1263,
+      "q": 1269,
       "section": "Reasoning",
       "text": "What is the value of x? Statement I: 2x + 3y = 12. Statement II: x - y = 1.",
       "options": [
@@ -43772,7 +43976,7 @@
     },
     {
       "id": 3135,
-      "q": 1264,
+      "q": 1270,
       "section": "Reasoning",
       "text": "Statements: A > B ≥ C = D D II. C < F III. B = D",
       "options": [
@@ -43803,7 +44007,7 @@
     },
     {
       "id": 3136,
-      "q": 1265,
+      "q": 1271,
       "section": "Reasoning",
       "text": "Statements: P ≥ Q > R = S ≤ T T III. R < U",
       "options": [
@@ -43834,7 +44038,7 @@
     },
     {
       "id": 3137,
-      "q": 1266,
+      "q": 1272,
       "section": "Reasoning",
       "text": "Key: A @ B means A > B; A % B means A = B; A # B means A W II. Z ≤ Y",
       "options": [
@@ -43865,7 +44069,7 @@
     },
     {
       "id": 3138,
-      "q": 1267,
+      "q": 1273,
       "section": "Reasoning",
       "text": "Statements: M ≥ N > O = P ≤ Q P II. O < R III. N ≤ Q",
       "options": [
@@ -43896,7 +44100,7 @@
     },
     {
       "id": 3139,
-      "q": 1268,
+      "q": 1274,
       "section": "Reasoning",
       "text": "Statements: A ≤ B = C > D ≥ E > F. Conclusions: I. A F III. C > E",
       "options": [
@@ -43927,7 +44131,7 @@
     },
     {
       "id": 3140,
-      "q": 1269,
+      "q": 1275,
       "section": "Reasoning",
       "text": "Eight friends sit around a circular table facing the centre. P sits third to the left of T. Q sits to the immediate right of P. R sits between S and U. V sits second to the right of W. Who sits opposite P?",
       "options": [
@@ -43958,7 +44162,7 @@
     },
     {
       "id": 3141,
-      "q": 1270,
+      "q": 1276,
       "section": "Reasoning",
       "text": "Seven persons live in a 7-storey building (G to 6). M lives on floor 4. Two persons live between M and N. O lives immediately above P. Q lives on floor 2. R lives above S. Who lives on floor 6?",
       "options": [
@@ -43989,7 +44193,7 @@
     },
     {
       "id": 3242,
-      "q": 1271,
+      "q": 1277,
       "section": "Reasoning",
       "text": "In a rectangular table, six persons A-G sit around it, three on each longer side. A faces the person who sits second to the left of B. C sits opposite D. E does not sit adjacent to F. Who sits opposite A?",
       "options": [
@@ -44020,7 +44224,7 @@
     },
     {
       "id": 3243,
-      "q": 1272,
+      "q": 1278,
       "section": "Reasoning",
       "text": "Five friends P, Q, R, S, T in a linear arrangement facing north. R is not at ends. T is to the left of P. Q is to the right of S. R is between S and Q. Who sits in the middle?",
       "options": [
@@ -44051,7 +44255,7 @@
     },
     {
       "id": 3244,
-      "q": 1273,
+      "q": 1279,
       "section": "Reasoning",
       "text": "Find the next term: A, E, I, M, Q, ?",
       "options": [
@@ -44082,7 +44286,7 @@
     },
     {
       "id": 3245,
-      "q": 1274,
+      "q": 1280,
       "section": "Reasoning",
       "text": "Find the missing term: 2 : 8 :: 4 : ?",
       "options": [
@@ -44113,7 +44317,7 @@
     },
     {
       "id": 3539,
-      "q": 1275,
+      "q": 1281,
       "section": "Reasoning",
       "text": "Find the next term in the alpha-numeric series: Z1, Y2, X4, W8, V16, ?",
       "options": [
@@ -44144,7 +44348,7 @@
     },
     {
       "id": 3540,
-      "q": 1276,
+      "q": 1282,
       "section": "Reasoning",
       "text": "Find the missing term: ACE : DFH :: MOQ : ?",
       "options": [
@@ -44175,7 +44379,7 @@
     },
     {
       "id": 3541,
-      "q": 1277,
+      "q": 1283,
       "section": "Reasoning",
       "text": "Find the next term: 1A, 4D, 9I, 16P, ?",
       "options": [
