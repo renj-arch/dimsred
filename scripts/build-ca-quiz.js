@@ -80,6 +80,9 @@ const sources = [
 for (const f of ['economy.json', 'environment.json', 'governance.json', 'international-relations.json', 'polity.json', 'world-history.json', 'current-affairs.json']) {
   sources.push(path.join(ROOT, 'data', 'questions', 'rewritten', f));
 }
+// The model's own dated daily questions (generate-daily-ca.js). Separate from
+// the rewritten store, which the archive-rewrite lane owns.
+sources.push(path.join(ROOT, 'data', 'questions', 'generated', 'daily-ca.json'));
 
 const seen = new Set();
 const rows = [];
