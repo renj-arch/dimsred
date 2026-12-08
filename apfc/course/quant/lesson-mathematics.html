@@ -427,7 +427,212 @@
         }catch(e){}})();
         </script>
                 </div>
-                <h3 style="margin-top:24px;margin-bottom:12px;font-size:1.1em">Practice Questions</h3>
+                
+<!-- deep-rewrite 2026-12-08 -->
+<h2 id="deep-1">Number Theory: Divisibility, HCF, LCM and Their Applications</h2>
+<h3>Advanced Divisibility Rules and Modular Arithmetic Foundations</h3>
+<p>While basic divisibility tests (by 2, 3, 4, 5, 8, 9, 10, 11) are standard, UPSC CSAT and optional papers frequently test divisibility by primes like 7, 13, 17, and 19 using the <strong>osculation method</strong> (positive and negative osculators). For a divisor <em>D</em> ending in 1, 3, 7, or 9, find an integer <em>k</em> such that <em>Dk</em> ends in 1 or 9. If <em>Dk</em> = 10<em>m</em> - 1, the positive osculator is <em>m</em>; if <em>Dk</em> = 10<em>m</em> + 1, the negative osculator is <em>m</em>.</p>
+<div class="example-box">
+<h4>Worked Example: Divisibility by 17</h4>
+<p>Find if 95,623 is divisible by 17.</p>
+<ol>
+<li>17 × 3 = 51 = 10(5) + 1 → Negative Osculator = 5.</li>
+<li>Algorithm: Chop the unit digit, multiply by osculator (5), subtract from truncated number.</li>
+<li>Step 1: 9562 - (3 × 5) = 9562 - 15 = 9547.</li>
+<li>Step 2: 954 - (7 × 5) = 954 - 35 = 919.</li>
+<li>Step 3: 91 - (9 × 5) = 91 - 45 = 46.</li>
+<li>46 is not divisible by 17. Hence, 95,623 is not divisible by 17.</li>
+</ol>
+</div>
+<h3>HCF and LCM: Models and Application Traps</h3>
+<p>Beyond standard computation, three application models dominate UPSC questions:</p>
+<ul>
+<li><strong>Model 1 (Remainder Constant):</strong> Find greatest number dividing <em>a, b, c</em> leaving same remainder <em>r</em>. Answer = HCF(<em>a-r, b-r, c-r</em>). If <em>r</em> not given, Answer = HCF(|<em>a-b</em>|, |<em>b-c</em>|, |<em>c-a</em>|).</li>
+<li><strong>Model 2 (Remainder Different):</strong> Find greatest number dividing <em>a, b, c</em> leaving remainders <em>r₁, r₂, r₃</em>. Answer = HCF(<em>a-r₁, b-r₂, c-r₃</em>).</li>
+<li><strong>Model 3 (LCM with Remainders):</strong> Find least number leaving remainders <em>r₁, r₂, r₃</em> when divided by <em>a, b, c</em>.
+<ul>
+<li>If (<em>a - r₁</em>) = (<em>b - r₂</em>) = (<em>c - r₃</em>) = <em>k</em> (constant difference), Answer = LCM(<em>a, b, c</em>) - <em>k</em>.</li>
+<li>If differences not constant, solve using Chinese Remainder Theorem (CRT) or iterative search.</li>
+</ul>
+</li>
+</ul>
+<div class="tip-box">
+<h4>Examiner Trap: "Greatest" vs "Least" with Remainders</h4>
+<p>Questions often ask: "Find the <strong>greatest</strong> 4-digit number which when divided by 12, 15, 20 leaves remainder 5." Students compute LCM(12,15,20)=60, then find largest multiple of 60 < 10000 (9960), add 5 → 9965. <strong>Trap:</strong> If the question asks for the <strong>least</strong> 4-digit number, the answer is 10000 + (60 - 40) + 5 = 10025 (since 10000 mod 60 = 40). Always verify the boundary condition (largest <em>n</em>-digit vs smallest <em>n</em>-digit).</p>
+</div>
+<h3>HCF/LCM of Fractions, Decimals and Polynomials</h3>
+<ul>
+<li><strong>Fractions:</strong> HCF = HCF(Numerators) / LCM(Denominators); LCM = LCM(Numerators) / HCF(Denominators).</li>
+<li><strong>Decimals:</strong> Make same decimal places (annex zeros), remove decimals, find HCF/LCM of integers, restore decimal places in result.</li>
+<li><strong>Polynomials:</strong> Factorize. HCF = Product of common factors with lowest powers. LCM = Product of all factors with highest powers. Identity: <em>f(x) × g(x)</em> = HCF × LCM (holds for polynomials, not necessarily for >2 numbers).</li>
+</ul>
+<table>
+<thead>
+<tr><th>Problem Type</th><th>Standard Formula / Approach</th><th>Common Pitfall</th></tr>
+</thead>
+<tbody>
+<tr><td>Bells tolling / Runners on circular track</td><td>LCM of times (meeting at start); LCM of relative times (meeting anywhere)</td><td>Confusing "meeting at starting point" (LCM) with "meeting for first time anywhere" (Relative Speed/Time)</td></tr>
+<tr><td>Cutting rods / Tiling floor</td><td>HCF of lengths (max piece size / tile size)</td><td>Forgetting to convert units to same base (m vs cm) before HCF</td></tr>
+<tr><td>Finding <em>n</em> given HCF & LCM</td><td>Product = HCF × LCM (only for 2 numbers)</td><td>Applying product rule for 3 or more numbers</td></tr>
+</tbody>
+</table>
+<h3>Factorial Applications: Exponents of Primes in <em>n!</em></h3>
+<p>Legendre's Formula: Exponent of prime <em>p</em> in <em>n!</em> = <span style="font-family: monospace;">⌊n/p⌋ + ⌊n/p²⌋ + ⌊n/p³⌋ + ...</span></p>
+<div class="example-box">
+<h4>Worked Example: Trailing Zeroes and Prime Powers</h4>
+<p>Find the highest power of 12 dividing 50!.</p>
+<ol>
+<li>12 = 2² × 3. Need exponent of 2 and 3 in 50!.</li>
+<li>Exp(2) = 25 + 12 + 6 + 3 + 1 = 47.</li>
+<li>Exp(3) = 16 + 5 + 1 = 22.</li>
+<li>For 12 = 2² × 3, we need pairs of (2², 3). Available pairs of 2² = ⌊47/2⌋ = 23. Available 3s = 22.</li>
+<li>Limiting factor is 3. Highest power of 12 = 22.</li>
+</ol>
+</div>
+<h3>Euler's Totient Function (φ) and Fermat/Euler Theorems</h3>
+<p>φ(<em>n</em>) = Count of integers in [1, <em>n</em>] coprime to <em>n</em>. If <em>n</em> = <em>p₁ᵏ¹ p₂ᵏ² ...</em>, φ(<em>n</em>) = <em>n</em> (1 - 1/<em>p₁</em>)(1 - 1/<em>p₂</em>)....</p>
+<ul>
+<li><strong>Fermat's Little Theorem:</strong> If <em>p</em> prime, <em>a</em> not divisible by <em>p</em>, <em>a<sup>p-1</sup> ≡ 1 (mod p)</em>.</li>
+<li><strong>Euler's Theorem:</strong> If gcd(<em>a, n</em>) = 1, <em>a<sup>φ(n)</sup> ≡ 1 (mod n)</em>.</li>
+<li><strong>Application:</strong> Finding remainders of large powers. Reduce exponent modulo φ(<em>n</em>) (or <em>p-1</em> for prime modulus) only if base and modulus are coprime.</li>
+</ul>
+<div class="example-box">
+<h4>Worked Example: Remainder of Large Power</h4>
+<p>Find remainder when 7<sup>100</sup> is divided by 24.</p>
+<ol>
+<li>gcd(7, 24) = 1. φ(24) = 24(1-1/2)(1-1/3) = 8.</li>
+<li>By Euler: 7<sup>8</sup> ≡ 1 (mod 24).</li>
+<li>100 = 8 × 12 + 4.</li>
+<li>7<sup>100</sup> = (7<sup>8</sup>)<sup>12</sup> × 7<sup>4</sup> ≡ 1 × 7<sup>4</sup> (mod 24).</li>
+<li>7<sup>2</sup> = 49 ≡ 1 (mod 24). 7<sup>4</sup> ≡ 1 (mod 24).</li>
+<li>Remainder = 1.</li>
+</ol>
+</div>
+
+<h2 id="deep-2">Permutations, Combinations and Probability Fundamentals</h2>
+<h3>De-arrangements (Derangements) and Principle of Inclusion-Exclusion (PIE)</h3>
+<p>Number of ways to arrange <em>n</em> distinct items such that <strong>none</strong> occupies its original position:</p>
+<p><em>D<sub>n</sub></em> = <em>n!</em> [1 - 1/1! + 1/2! - 1/3! + ... + (-1)<sup>n</sup>/<em>n!</sup>].</p>
+<p>Values: <em>D₁</em>=0, <em>D₂</em>=1, <em>D₃</em>=2, <em>D₄</em>=9, <em>D₅</em>=44, <em>D₆</em>=265.</p>
+<div class="tip-box">
+<h4>Examiner Trap: "Exactly <em>r</em> matches" vs "At least <em>r</em> matches"</h4>
+<p>Number of permutations of <em>n</em> items with <strong>exactly <em>r</em></strong> fixed points = <sup>n</sup>C<sub>r</sub> × <em>D<sub>n-r</sub></em>.<br>
+Number with <strong>at least <em>r</em></strong> fixed points = Σ<sub>k=r</sub><sup>n</sup> <sup>n</sup>C<sub>k</sub> × <em>D<sub>n-k</sub></em>.<br>
+CSAT often asks: "Letters placed in envelopes randomly. Probability exactly 3 correct?" Use <sup>n</sup>C<sub>3</sub> × <em>D<sub>n-3</sub></em> / <em>n!</em>.</p>
+</div>
+<h3>Distribution of Identical Objects (Stars and Bars)</h3>
+<ul>
+<li><strong>Non-negative solutions</strong> to <em>x₁ + x₂ + ... + x<sub>r</sub></em> = <em>n</em>: <sup>n+r-1</sup>C<sub>r-1</sub>.</li>
+<li><strong>Positive solutions</strong> (≥1): <sup>n-1</sup>C<sub>r-1</sub>.</li>
+<li><strong>Constrained solutions</strong> (e.g., <em>a ≤ x ≤ b</em>): Use substitution <em>y = x - a</em> then apply upper bound via PIE or Generating Functions.</li>
+</ul>
+<div class="example-box">
+<h4>Worked Example: Constrained Distribution</h4>
+<p>Number of ways to distribute 20 identical toys among 4 children such that each gets at least 2 and at most 8 toys.</p>
+<ol>
+<li>Give 2 to each: 20 - 8 = 12 toys left. Max additional per child = 6.</li>
+<li>Find non-neg solutions to <em>y₁+y₂+y₃+y₄=12</em> with <em>yᵢ ≤ 6</em>.</li>
+<li>Total unrestricted: <sup>15</sup>C<sub>3</sub> = 455.</li>
+<li>Subtract cases where one <em>yᵢ ≥ 7</em>. Give 7 to one: <em>z₁+...+z₄=5</em>. Ways: <sup>4</sup>C<sub>1</sub> × <sup>8</sup>C<sub>3</sub> = 4 × 56 = 224.</li>
+<li>Add back cases where two <em>yᵢ ≥ 7</em> (impossible as 14 > 12).</li>
+<li>Answer = 455 - 224 = 231.</li>
+</ol>
+</div>
+<h3>Circular Permutations and Necklace/Garland Problems</h3>
+<ul>
+<li><strong>Distinct objects, clockwise ≠ anticlockwise:</strong> (<em>n-1</em>)!.</li>
+<li><strong>Distinct objects, clockwise = anticlockwise (Necklace/Garland):</strong> (<em>n-1</em>)! / 2 (for <em>n ≥ 3</em>).</li>
+<li><strong>Identical objects (Beads):</strong> Use Polya's Enumeration Theorem / Burnside's Lemma (rare in CSAT, common in Optional). For <em>n</em> beads, <em>k</em> colors: (1/<em>n</em>) Σ φ(<em>d</em>) <em>k<sup>n/d</sup></em> (rotations only) or dihedral group for reflections.</li>
+</ul>
+<h3>Conditional Probability and Bayes' Theorem</h3>
+<p><em>P(A|B)</em> = <em>P(A ∩ B)</em> / <em>P(B)</em>. <strong>Bayes' Theorem:</strong> <em>P(Eᵢ|A)</em> = [<em>P(Eᵢ) P(A|Eᵢ)</em>] / [Σ <em>P(Eⱼ) P(A|Eⱼ)</em>].</p>
+<div class="example-box">
+<h4>Worked Example: Medical Testing (Classic Bayes Trap)</h4>
+<p>A disease affects 1% of population. Test is 99% accurate (Sensitivity = 99%, Specificity = 99%). Person tests positive. Probability they actually have disease?</p>
+<ol>
+<li>P(Disease) = 0.01. P(No Disease) = 0.99.</li>
+<li>P(Pos|Dis) = 0.99. P(Pos|No Dis) = 0.01 (False Positive Rate).</li>
+<li>P(Pos) = (0.01 × 0.99) + (0.99 × 0.01) = 0.0198.</li>
+<li>P(Dis|Pos) = (0.01 × 0.99) / 0.0198 = 0.5 = <strong>50%</strong>.</li>
+</ol>
+<p><strong>Insight:</strong> Low prevalence dominates. Even with 99% accurate test, positive predictive value is only 50%. UPSC tests this conceptual understanding.</p>
+</div>
+<h3>Geometric Probability</h3>
+<p>Probability = (Favorable Measure) / (Total Measure). Measures: Length, Area, Volume.</p>
+<ul>
+<li><strong>Line segment:</strong> Point chosen on [0, L]. P(point in [a, b]) = (b-a)/L.</li>
+<li><strong>Circle/Rectangle:</strong> Point chosen uniformly. P(in region R) = Area(R) / Area(Total).</li>
+<li><strong>Classic Problem:</strong> Two points chosen randomly on stick length 1. Probability 3 pieces form triangle? Condition: No piece > 1/2. Answer = 1/4.</li>
+</ul>
+
+<h2 id="deep-3">Advanced Mensuration: Frustums, Spheres and Composite Solids</h2>
+<h3>Frustum of a Right Circular Cone</h3>
+<p>Generated by cutting a cone with a plane parallel to base. Let <em>R</em> = lower radius, <em>r</em> = upper radius, <em>h</em> = vertical height, <em>l</em> = slant height.</p>
+<ul>
+<li><strong>Slant Height:</strong> <em>l</em> = √[<em>h² + (R - r)²</em>].</li>
+<li><strong>Curved Surface Area (CSA):</strong> π<em>l</em>(<em>R + r</em>).</li>
+<li><strong>Total Surface Area (TSA):</strong> π[<em>l</em>(<em>R + r</em>) + <em>R² + r²</em>].</li>
+<li><strong>Volume:</strong> (π<em>h</em>/3)(<em>R² + r² + Rr</em>).</li>
+</ul>
+<div class="tip-box">
+<h4>Examiner Trap: Frustum vs Truncated Cone vs Bucket</h4>
+<p>"Bucket" usually implies open top (no upper circle area in TSA). "Frustum" implies solid (both circles included in TSA). "Lamphade" implies only CSA. Read "Total Surface Area" vs "Curved Surface Area" vs "Area of metal sheet used" carefully.</p>
+</div>
+<h3>Sphere, Hemisphere and Spherical Shell</h3>
+<ul>
+<li><strong>Sphere:</strong> SA = 4π<em>r²</em>, Vol = (4/3)π<em>r³</em>.</li>
+<li><strong>Hemisphere (Solid):</strong> CSA = 2π<em>r²</em>, TSA = 3π<em>r²</em> (includes base), Vol = (2/3)π<em>r³</em>.</li>
+<li><strong>Hemispherical Shell (Bowl):</strong> Thickness <em>t</em>. Outer <em>R</em>, Inner <em>r</em>. Volume of material = (2/3)π(<em>R³ - r³</em>). TSA (if open) = 2π(<em>R² + r²</em>) + π(<em>R² - r²</em>) = 3π<em>R²</em> + π<em>r²</em>.</li>
+<li><strong>Spherical Shell:</strong> Vol material = (4/3)π(<em>R³ - r³</em>).</li>
+</ul>
+<h3>Composite Solids: Combination and Conversion</h3>
+<p>Standard combinations: Cylinder + Hemisphere (Capsule), Cone + Hemisphere (Top), Cylinder + Cone (Rocket), Cube + Hemisphere scooped out.</p>
+<div class="example-box">
+<h4>Worked Example: Cone carved from Cylinder</h4>
+<p>From a solid cylinder of height 10 cm and radius 6 cm, a right circular cone of same height and base is removed. Find total surface area of remaining solid.</p>
+<ol>
+<li>Remaining solid = Cylinder with conical cavity.</li>
+<li>TSA = CSA<sub>cyl</sub> + Base Area<sub>cyl</sub> + CSA<sub>cone</sub>.</li>
+<li>CSA<sub>cyl</sub> = 2πrh = 2π(6)(10) = 120π.</li>
+<li>Base Area = πr² = 36π.</li>
+<li>Slant height cone <em>l</em> = √(6²+10²) = √136 = 2√34.</li>
+<li>CSA<sub>cone</sub> = πrl = π(6)(2√34) = 12π√34.</li>
+<li>TSA = π(120 + 36 + 12√34) = 12π(13 + √34) cm².</li>
+</ol>
+</div>
+<h3>Pappus Centroid Theorems (Theorem of Pappus-Guldin)</h3>
+<p>For a plane figure rotated about an external axis in its plane:</p>
+<ol>
+<li><strong>Surface Area of Revolution:</strong> <em>A = s × d</em>, where <em>s</em> = arc length of generating curve, <em>d</em> = distance travelled by centroid of curve (2π × distance from centroid to axis).</li>
+<li><strong>Volume of Revolution:</strong> <em>V = A × d</em>, where <em>A</em> = area of generating lamina, <em>d</em> = distance travelled by centroid of area.</li>
+</ol>
+<div class="example-box">
+<h4>Worked Example: Volume of Torus</h4>
+<p>Circle radius <em>r</em> rotated about axis distance <em>R</em> from center (<em>R > r</em>).</p>
+<ol>
+<li>Generating Area = π<em>r²</em>. Centroid = Center of circle. Distance travelled = 2π<em>R</em>.</li>
+<li>Volume = (π<em>r²</em>) × (2π<em>R</em>) = 2π²<em>Rr²</em>.</li>
+</ol>
+</div>
+<h3>Prismoidal Formula (Simpson's Rule for Volumes)</h3>
+<p>For a solid with parallel ends of areas <em>A₁</em>, <em>A₂</em> and mid-section area <em>A<sub>m</sub></em>, height <em>h</em>:</p>
+<p><em>V = (h/6)</em> (<em>A₁ + A₂ + 4A<sub>m</sub></em>).</p>
+<p>Exact for solids bounded by quadratic surfaces (cones, spheres, paraboloids, prismoids). Used in Earthwork calculations (Civil Engineering/Geography optional overlap).</p>
+
+<h2 id="deep-4">Functions, Inequalities and Logarithmic Manipulations</h2>
+<h3>Function Types, Domain/Range and Graph Transformations</h3>
+<ul>
+<li><strong>Modulus Function:</strong> |<em>x</em>| = <em>x</em> if <em>x ≥ 0</em>, -<em>x</em> if <em>x < 0</em>. Graph: V-shape. |<em>f(x)</em>| reflects negative part up. <em>f</em>(|<em>x</em>|) mirrors right half to left (even function).</li>
+<li><strong>Greatest Integer Function (GIF) / Floor:</strong> [<em>x</em>] = greatest integer ≤ <em>x</em>. Fractional part {<em>x</em>} = <em>x</em> - [<em>x</em>]. Properties: [<em>x</em>] + [-<em>x</em>] = -1 (if <em>x</em> ∉ ℤ), 0 (if <em>x</em> ∈ ℤ).</li>
+<li><strong>Signum Function:</strong> sgn(<em>x</em>) = 1, 0, -1.</li>
+</ul>
+<div class="tip-box">
+<h4>Examiner Trap: Solving Equations with GIF/Modulus</h4>
+<p>Equation: |<em>x</em> - 2| + |<em>x</em> + 3| = 7.<br>
+<strong>Method:</strong> Critical points: 2, -3. Intervals: (-∞, -3], [-3, 2], [2, ∞).<br>
+1. <em>x ≤ -3</em>: -(<em>x</em>-2) - (<em>x</em>+3) = 7 → -2<em>x</em> -1 =
+
+<h3 style="margin-top:24px;margin-bottom:12px;font-size:1.1em">Practice Questions</h3>
                 <div id="practice-qs"></div>
                 <div style="display:flex;gap:10px;margin-top:10px">
                     <button onclick="resetPractice()" class="btn btn-primary">Reset</button>
