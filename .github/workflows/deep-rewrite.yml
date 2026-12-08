@@ -46,6 +46,7 @@ jobs:
           sparse-checkout: |
             scripts
             upsc/course
+            apfc/course
             data/deep-rewrite-queue.json
             data/handwritten-lessons.json
           sparse-checkout-cone-mode: false
@@ -89,4 +90,5 @@ jobs:
           git reset HEAD -- . 2>/dev/null || true
           git add -f data/deep-rewrite-queue.json 2>/dev/null || true
           git add upsc/course 2>/dev/null || true
+          git add -f apfc/course 2>/dev/null || true
           bash scripts/ci-push.sh "deep-rewrite: hosted model deepened queued lessons (run #${{ github.run_number }})"
