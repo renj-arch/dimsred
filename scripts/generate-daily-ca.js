@@ -29,7 +29,10 @@ const { isMetaQuestion, hasLeakedReasoning } = require('./lib/question-quality')
 
 const ROOT = path.resolve(__dirname, '..');
 const FEED = path.join(ROOT, 'data', 'pib-feed.json');
-const OUT_Q = path.join(ROOT, 'data', 'questions', 'rewritten', 'current-affairs.json');
+// Its OWN file: data/questions/rewritten/current-affairs.json is the
+// archive-rewrite lane's output, and that lane overwrote the daily questions
+// when they shared a path.
+const OUT_Q = path.join(ROOT, 'data', 'questions', 'generated', 'daily-ca.json');
 const OUT_OL = path.join(ROOT, 'data', 'ca-oneliners.json');
 const STATE = path.join(ROOT, 'data', 'ca-daily-state.json');
 
