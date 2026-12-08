@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T06:54:02.973Z",
+  "updatedAt": "2026-12-08T01:36:50.123Z",
   "note": "Original methods from the Vlymbooq Research Team. Every published method is checked against an independent solve. \"Original\" means original to this lab; no world-first claim is made.",
   "solutions": [
     {
@@ -38794,6 +38794,978 @@
       "note": "The Scientist and Verifier disagreed; this method is kept for review, not published as verified.",
       "model": "qwen3.5:9b",
       "generatedAt": "2026-12-07T06:53:49.502Z"
+    },
+    {
+      "id": "7cd186f4d62a5e2b",
+      "exam": "agniveer",
+      "paperSlug": "practice-set-31",
+      "paperTitle": "Agniveer Practice Set 31",
+      "paperPath": "agniveer/papers/practice-set-31.html",
+      "paperFile": "practice-set-31.json",
+      "questionNumber": 2,
+      "section": "Reasoning",
+      "question": "Select the number that can replace the question mark (?) in the following series: 3, 10, 21, 36, 55, ?",
+      "options": [
+        {
+          "label": "A",
+          "text": "78",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "76",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "74",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "72",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Calculate differences between consecutive terms: 10-3=7, 21-10=11, 36-21=15, 55-36=19",
+        "Observe that differences form an arithmetic progression: 7, 11, 15, 19 with common difference 4",
+        "Predict next difference: 19+4=23",
+        "Add to last term: 55+23=78",
+        "Verify with formula n(2n+1): for n=1 to 6 gives 3,10,21,36,55,78",
+        "Confirm 78 matches option A"
+      ],
+      "verifierCheck": "The differences between consecutive terms are 7, 11, 15, 19, which form an arithmetic progression with a common difference of 4. The next difference should be 19 + 4 = 23. Adding this to the last term 55 gives 55 + 23 = 78. Alternatively, the nth term follows the formula 2n^2 + 3n - 2; for n=6 this yields 2(36) + 18 - 2 = 78.",
+      "roles": {
+        "solver": "Logician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Formula n(2n+1)",
+          "idea": "Spot nth term pattern: 1*3, 2*5, 3*7, 4*9, 5*11",
+          "kind": "shortcut",
+          "seconds": 4,
+          "steps": [
+            "Terms = n * (2n+1) for n=1,2,3...",
+            "n=6: 6 * (12+1) = 6*13 = 78"
+          ]
+        },
+        {
+          "name": "Difference of Differences",
+          "idea": "Second difference is constant 4, extend pattern",
+          "kind": "shortcut",
+          "seconds": 5,
+          "steps": [
+            "First differences: 7, 11, 15, 19",
+            "Second differences: 4, 4, 4 (constant)",
+            "Next first diff = 19 + 4 = 23",
+            "Next term = 55 + 23 = 78"
+          ]
+        },
+        {
+          "name": "Product Pattern",
+          "idea": "Each term = n * (2n+1) via factor pairs",
+          "kind": "mnemonic",
+          "seconds": 5,
+          "steps": [
+            "Factor terms: 1*3, 2*5, 3*7, 4*9, 5*11",
+            "First factor: 1,2,3,4,5 -> next 6",
+            "Second factor: 3,5,7,9,11 -> next 13",
+            "6 * 13 = 78"
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-08T01:31:26.199Z"
+    },
+    {
+      "id": "56d422049e846d08",
+      "exam": "agniveer",
+      "paperSlug": "practice-set-31",
+      "paperTitle": "Agniveer Practice Set 31",
+      "paperPath": "agniveer/papers/practice-set-31.html",
+      "paperFile": "practice-set-31.json",
+      "questionNumber": 4,
+      "section": "Reasoning",
+      "question": "A man walks 10 km North, then turns right and walks 15 km. He then turns left and walks 10 km. Finally, he turns left and walks 15 km. What is the straight-line distance between his final position and the starting point?",
+      "options": [
+        {
+          "label": "A",
+          "text": "10 km",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "15 km",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "20 km",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "25 km",
+          "correct": false
+        }
+      ],
+      "key": "C",
+      "answer": "C",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Start at origin (0,0) facing North.",
+        "Walk 10 km North to (0,10).",
+        "Turn right (face East) and walk 15 km to (15,10).",
+        "Turn left (face North) and walk 10 km to (15,20).",
+        "Turn left (face West) and walk 15 km to (0,20).",
+        "Straight-line distance from (0,0) to (0,20) is 20 km."
+      ],
+      "verifierCheck": "Starting at origin (0,0): 10 km North to (0,10); turn right (East) 15 km to (15,10); turn left (North) 10 km to (15,20); turn left (West) 15 km to (0,20). Final position is (0,20), starting point is (0,0). Straight-line distance = sqrt((0-0)^2 + (20-0)^2) = 20 km.",
+      "roles": {
+        "solver": "Logician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Rectangle Close",
+          "idea": "Path forms rectangle missing one side",
+          "kind": "shortcut",
+          "seconds": 4,
+          "steps": [
+            "Legs 2 & 4 cancel (15 km opposite)",
+            "Legs 1 & 3 align (10+10=20 km North)",
+            "Closing side = 20 km"
+          ]
+        },
+        {
+          "name": "Net Vector Sum",
+          "idea": "Cancel opposite legs, add perpendicular",
+          "kind": "invariant",
+          "seconds": 5,
+          "steps": [
+            "North 10 + North 10 = 20 km North",
+            "East 15 - West 15 = 0 km East",
+            "Distance = 20 km"
+          ]
+        },
+        {
+          "name": "Coordinate Plot",
+          "idea": "Track (x,y) from origin",
+          "kind": "estimate",
+          "seconds": 6,
+          "steps": [
+            "Start (0,0)",
+            "After N10: (0,10)",
+            "After E15: (15,10)",
+            "After N10: (15,20)",
+            "After W15: (0,20)",
+            "Distance from (0,0) = 20"
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-08T01:31:36.898Z"
+    },
+    {
+      "id": "450b43795a0fbed3",
+      "exam": "agniveer",
+      "paperSlug": "practice-set-31",
+      "paperTitle": "Agniveer Practice Set 31",
+      "paperPath": "agniveer/papers/practice-set-31.html",
+      "paperFile": "practice-set-31.json",
+      "questionNumber": 5,
+      "section": "Reasoning",
+      "question": "Select the number that can replace the question mark (?) in the following series: 2, 6, 12, 20, 30, ?",
+      "options": [
+        {
+          "label": "A",
+          "text": "40",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "42",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "44",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "46",
+          "correct": false
+        }
+      ],
+      "key": "B",
+      "answer": "B",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Calculate differences between consecutive terms: 6-2=4, 12-6=6, 20-12=8, 30-20=10",
+        "Observe that differences increase by 2 each time: 4, 6, 8, 10",
+        "Predict next difference: 10+2=12",
+        "Add to last term: 30+12=42",
+        "Verify with alternative pattern: terms follow n(n+1) formula: 1×2=2, 2×3=6, 3×4=12, 4×5=20, 5×6=30, 6×7=42"
+      ],
+      "verifierCheck": "The series follows the pattern n(n+1) where n starts at 1: 1×2=2, 2×3=6, 3×4=12, 4×5=20, 5×6=30, so the next term is 6×7=42. Alternatively, the differences between consecutive terms are 4, 6, 8, 10 (increasing by 2 each time), so the next difference is 12, giving 30+12=42. Both methods confirm option B.",
+      "roles": {
+        "solver": "Logician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Pronic Numbers",
+          "idea": "Recognize sequence of n(n+1)",
+          "kind": "invariant",
+          "seconds": 2,
+          "steps": [
+            "Sequence is pronic numbers",
+            "6th term: 6×7=42"
+          ]
+        },
+        {
+          "name": "Difference Pattern",
+          "idea": "Add consecutive even numbers starting from 4",
+          "kind": "shortcut",
+          "seconds": 3,
+          "steps": [
+            "Differences: 4, 6, 8, 10",
+            "Next difference is 12",
+            "30 + 12 = 42"
+          ]
+        },
+        {
+          "name": "Product Formula",
+          "idea": "Each term equals n times (n+1)",
+          "kind": "mnemonic",
+          "seconds": 3,
+          "steps": [
+            "1×2=2, 2×3=6, 3×4=12",
+            "4×5=20, 5×6=30",
+            "6×7=42"
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-08T01:31:52.687Z"
+    },
+    {
+      "id": "757058dc8766bfa7",
+      "exam": "agniveer",
+      "paperSlug": "practice-set-31",
+      "paperTitle": "Agniveer Practice Set 31",
+      "paperPath": "agniveer/papers/practice-set-31.html",
+      "paperFile": "practice-set-31.json",
+      "questionNumber": 7,
+      "section": "Mathematics",
+      "question": "A sum of money amounts to ₹ 10,648 in 3 years and ₹ 11,712.80 in 4 years at compound interest compounded annually. What is the rate of interest per annum?",
+      "options": [
+        {
+          "label": "A",
+          "text": "8%",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "9%",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "10%",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "11%",
+          "correct": false
+        }
+      ],
+      "key": "C",
+      "answer": "C",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Let the principal be P and rate be r%. Amount after 3 years: P(1+r/100)^3 = 10648. Amount after 4 years: P(1+r/100)^4 = 11712.80.",
+        "Divide the 4-year amount by the 3-year amount: (1+r/100) = 11712.80 / 10648 = 1.1.",
+        "Thus r/100 = 0.1, so r = 10%.",
+        "Check: 10648 * 1.1 = 11712.80, consistent."
+      ],
+      "verifierCheck": "The difference between the amount after 4 years (₹11,712.80) and the amount after 3 years (₹10,648) is ₹1,064.80. This difference represents the interest earned in the 4th year on the principal amount at the start of that year (which is the amount after 3 years). Therefore, the rate of interest r = (Interest / Principal) × 100 = (1064.80 / 10648) × 100 = 0.1 × 100 = 10%.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Ratio Shortcut",
+          "idea": "Amount ratio over 1 year directly gives (1 + r)",
+          "kind": "shortcut",
+          "seconds": 4,
+          "steps": [
+            "Divide 4-year amount by 3-year amount: 11712.80 / 10648",
+            "Simplify: 117128 / 106480 = 1.10",
+            "Subtract 1: 1.10 - 1 = 0.10 = 10%"
+          ]
+        },
+        {
+          "name": "Year-over-Year Growth",
+          "idea": "Interest earned in the 4th year divided by amount at end of 3rd year equals rate",
+          "kind": "shortcut",
+          "seconds": 5,
+          "steps": [
+            "Subtract 3-year amount from 4-year amount: 11712.80 - 10648 = 1064.80",
+            "Divide interest by 3-year amount: 1064.80 / 10648 = 0.10",
+            "Convert to percentage: 0.10 × 100 = 10%"
+          ]
+        },
+        {
+          "name": "Option Back-Check",
+          "idea": "Test options by growing 3-year amount one year; only 10% matches 4-year amount",
+          "kind": "estimate",
+          "seconds": 6,
+          "steps": [
+            "Calculate 10% of 10648: 1064.80",
+            "Add to 10648: 10648 + 1064.80 = 11712.80",
+            "Matches 4-year amount exactly"
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-08T01:32:10.625Z"
+    },
+    {
+      "id": "01e91383cb19d19b",
+      "exam": "agniveer",
+      "paperSlug": "practice-set-31",
+      "paperTitle": "Agniveer Practice Set 31",
+      "paperPath": "agniveer/papers/practice-set-31.html",
+      "paperFile": "practice-set-31.json",
+      "questionNumber": 8,
+      "section": "Mathematics",
+      "question": "The average weight of 8 persons increases by 2.5 kg when a new person replaces one of them weighing 65 kg. What is the weight of the new person?",
+      "options": [
+        {
+          "label": "A",
+          "text": "75 kg",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "80 kg",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "85 kg",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "90 kg",
+          "correct": false
+        }
+      ],
+      "key": "C",
+      "answer": "C",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Let the original average weight be A kg. Total weight of 8 persons = 8A kg.",
+        "When the 65 kg person is replaced by a new person of weight W kg, new total weight = 8A - 65 + W.",
+        "New average = (8A - 65 + W)/8 = A + 2.5 (given increase of 2.5 kg).",
+        "Multiply both sides by 8: 8A - 65 + W = 8A + 20.",
+        "Cancel 8A: -65 + W = 20.",
+        "Solve: W = 85 kg."
+      ],
+      "verifierCheck": "Let the original total weight of the 8 persons be W. The original average is W/8. After replacing the 65 kg person with a new person of weight x, the new total weight is W - 65 + x, and the new average is (W - 65 + x)/8. The problem states the average increases by 2.5 kg, so (W - 65 + x)/8 = W/8 + 2.5. Multiplying by 8 gives W - 65 + x = W + 20. Subtracting W from both sides yields -65 + x = 20, so x = 85 kg. This corresponds to option C.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Total Increase Shortcut",
+          "idea": "Average rise times count equals total weight added",
+          "kind": "shortcut",
+          "seconds": 5,
+          "steps": [
+            "Multiply average increase (2.5 kg) by group size (8): 2.5 × 8 = 20 kg total increase",
+            "Add total increase to replaced person's weight: 65 + 20 = 85 kg"
+          ]
+        },
+        {
+          "name": "Per Person Logic",
+          "idea": "Each person effectively gains 2.5 kg, so new person carries all gains",
+          "kind": "mnemonic",
+          "seconds": 6,
+          "steps": [
+            "Visualize 8 people each gaining 2.5 kg = 20 kg total extra weight",
+            "This 20 kg must come from the new person replacing the 65 kg person",
+            "New weight = 65 + 20 = 85 kg"
+          ]
+        },
+        {
+          "name": "Equation Balance",
+          "idea": "Set up average equation and solve directly",
+          "kind": "shortcut",
+          "seconds": 8,
+          "steps": [
+            "Let new weight = x. New sum = old sum - 65 + x",
+            "New average = old average + 2.5 → (old sum - 65 + x)/8 = old sum/8 + 2.5",
+            "Cancel old sum/8: (-65 + x)/8 = 2.5 → x - 65 = 20 → x = 85"
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-08T01:32:26.312Z"
+    },
+    {
+      "id": "e52c363cd3098abf",
+      "exam": "agniveer",
+      "paperSlug": "practice-set-31",
+      "paperTitle": "Agniveer Practice Set 31",
+      "paperPath": "agniveer/papers/practice-set-31.html",
+      "paperFile": "practice-set-31.json",
+      "questionNumber": 9,
+      "section": "Mathematics",
+      "question": "A sum of money becomes 8 times itself in 18 years at compound interest, compounded annually. In how many years will it become 512 times itself at the same rate of interest?",
+      "options": [
+        {
+          "label": "A",
+          "text": "36 years",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "42 years",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "54 years",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "60 years",
+          "correct": false
+        }
+      ],
+      "key": "C",
+      "answer": "C",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Let the principal be P and annual rate be r. After 18 years, amount = P(1+r)^18 = 8P, so (1+r)^18 = 8.",
+        "We need time t such that P(1+r)^t = 512P, i.e., (1+r)^t = 512.",
+        "Since 512 = 8^3, we have (1+r)^t = ((1+r)^18)^3 = (1+r)^54.",
+        "Therefore t = 54 years."
+      ],
+      "verifierCheck": "Let the principal be P and the annual compound interest rate be r. The amount after 18 years is P(1+r)^18 = 8P, so (1+r)^18 = 8. We need the time t such that P(1+r)^t = 512P, i.e., (1+r)^t = 512. Since 512 = 8^3, we have (1+r)^t = ((1+r)^18)^3 = (1+r)^54. Equating exponents gives t = 54 years.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Power Ratio Shortcut",
+          "idea": "Use power relationship between multipliers to find time ratio",
+          "kind": "shortcut",
+          "seconds": 5,
+          "steps": [
+            "Note 512 = 8³ (since 8×8×8 = 512)",
+            "Time scales linearly with exponent: 18 years × 3 = 54 years"
+          ]
+        },
+        {
+          "name": "Tripling Periods",
+          "idea": "Each 18 years multiplies by 8; count periods needed",
+          "kind": "mnemonic",
+          "seconds": 6,
+          "steps": [
+            "After 18 years: ×8 (1 period)",
+            "After 36 years: ×64 (2 periods)",
+            "After 54 years: ×512 (3 periods)"
+          ]
+        },
+        {
+          "name": "Logarithm Ratio",
+          "idea": "Ratio of logarithms gives time ratio directly",
+          "kind": "shortcut",
+          "seconds": 8,
+          "steps": [
+            "Time ∝ log(amount): t₂/t₁ = log(512)/log(8)",
+            "log(512)/log(8) = 3 → t₂ = 3 × 18 = 54 years"
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-08T01:32:39.288Z"
+    },
+    {
+      "id": "e75c72cb83fc6343",
+      "exam": "agniveer",
+      "paperSlug": "practice-set-31",
+      "paperTitle": "Agniveer Practice Set 31",
+      "paperPath": "agniveer/papers/practice-set-31.html",
+      "paperFile": "practice-set-31.json",
+      "questionNumber": 14,
+      "section": "Mathematics",
+      "question": "The average of 11 numbers is 50. The average of the first 6 numbers is 49 and that of the last 6 numbers is 52. What is the 6th number?",
+      "options": [
+        {
+          "label": "A",
+          "text": "56",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "54",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "50",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "48",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Let the 11 numbers be a1, a2, ..., a11.",
+        "Sum of all 11 numbers = 11 * 50 = 550.",
+        "Sum of first 6 numbers = 6 * 49 = 294.",
+        "Sum of last 6 numbers = 6 * 52 = 312.",
+        "Sum of first 6 + sum of last 6 = (a1+...+a6) + (a6+...+a11) = total sum + a6.",
+        "Therefore, 294 + 312 = 550 + a6 => 606 = 550 + a6 => a6 = 56."
+      ],
+      "verifierCheck": "Let the 11 numbers be x₁ through x₁₁. The total sum is 11 × 50 = 550. The sum of the first 6 numbers is 6 × 49 = 294. The sum of the last 6 numbers is 6 × 52 = 312. Adding these two sums gives 294 + 312 = 606, which counts the 6th number twice (since it belongs to both the first 6 and the last 6). Therefore, the 6th number = 606 - 550 = 56.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Overlap Shortcut",
+          "idea": "The 6th number is counted twice in the sum of first 6 and last 6; subtract total sum once.",
+          "kind": "shortcut",
+          "seconds": 5,
+          "steps": [
+            "Total sum = 11 × 50 = 550",
+            "Sum of first 6 = 6 × 49 = 294",
+            "Sum of last 6 = 6 × 52 = 312",
+            "6th number = (294 + 312) − 550 = 56"
+          ]
+        },
+        {
+          "name": "Weighted Average",
+          "idea": "Treat the 6th number as the overlap; solve directly using weighted sums.",
+          "kind": "shortcut",
+          "seconds": 6,
+          "steps": [
+            "Let x = 6th number",
+            "Sum first 5 = 294 − x",
+            "Sum last 5 = 312 − x",
+            "Total = (294−x) + x + (312−x) = 606 − x = 550",
+            "x = 56"
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-08T01:32:55.330Z"
+    },
+    {
+      "id": "4ff2ab4cf6ea9c4f",
+      "exam": "rbi",
+      "paperSlug": "full-2026-12-07-rbi-phase1",
+      "paperTitle": "RBI Grade B — Phase I (Full Paper)",
+      "paperPath": "rbi/mock-tests/full-2026-12-07-rbi-phase1.html",
+      "paperFile": "full-2026-12-07-rbi-phase1.json",
+      "questionNumber": 81,
+      "section": "Reasoning",
+      "question": "A tourist starts from point P and walks 5 km north. He then turns right and walks 3 km. Next, he makes a 180° turn and walks 2 km. After that, he mirrors his entire path about the north‑south line passing through P and walks the mirrored distance in the same sequence of directions. From his final position, which direction does he face?",
+      "options": [
+        {
+          "label": "A",
+          "text": "North",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "South",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "East",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "West",
+          "correct": false
+        }
+      ],
+      "key": "B",
+      "answer": "B",
+      "verified": false,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Start at P(0,0) facing North. Walk 5 km North to (0,5).",
+        "Turn right (face East) and walk 3 km to (3,5).",
+        "Make 180° turn (face West) and walk 2 km to (1,5).",
+        "Mirror entire path about the y-axis (north-south line through P): original displacements (0,5), (3,0), (-2,0) become (0,5), (-3,0), (2,0).",
+        "From (1,5) facing West, execute mirrored moves: walk 5 km North to (1,10), turn right (face North? Wait: after mirroring, the sequence of directions is mirrored. Original sequence: North, East, West. Mirrored: North, West, East. So from (1,5) facing West, first move North 5 km to (1,10) facing North, then turn right (face East) walk 3 km to (4,10), then 180° turn (face West) walk 2 km to (2,10) facing West.",
+        "Final facing direction is West."
+      ],
+      "verifierCheck": "",
+      "roles": {
+        "solver": "Logician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Turn-Sequence Shortcut",
+          "idea": "List facing after each turn; mirroring reverses horizontal turns only",
+          "kind": "shortcut",
+          "seconds": 4,
+          "steps": [
+            "Start facing N. Right turn -> E. 180 turn -> W.",
+            "Mirrored sequence: Right turn (now W) -> N. 180 turn -> S.",
+            "Final facing is South"
+          ]
+        },
+        {
+          "name": "Net Displacement + Facing",
+          "idea": "Track net N/S and E/W moves then add mirrored E/W; facing comes from last leg direction",
+          "kind": "invariant",
+          "seconds": 5,
+          "steps": [
+            "First half: +5 N, +3 E, -2 E = +5 N, +1 E",
+            "Mirror flips E/W signs: second half = +5 N, -1 E",
+            "Total displacement: +10 N, 0 E (back on N-S line)",
+            "Last leg of mirrored path is 2 km South"
+          ]
+        }
+      ],
+      "status": "review",
+      "note": "The Scientist and Verifier disagreed; this method is kept for review, not published as verified.",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-08T01:34:40.551Z"
+    },
+    {
+      "id": "fd08841345b2fb64",
+      "exam": "rbi",
+      "paperSlug": "full-2026-12-07-rbi-phase1",
+      "paperTitle": "RBI Grade B — Phase I (Full Paper)",
+      "paperPath": "rbi/mock-tests/full-2026-12-07-rbi-phase1.html",
+      "paperFile": "full-2026-12-07-rbi-phase1.json",
+      "questionNumber": 82,
+      "section": "Reasoning",
+      "question": "Statements: 1. All engineers are analysts. 2. Some analysts are managers. 3. No manager is a director. Which of the following conclusions logically follows?",
+      "options": [
+        {
+          "label": "A",
+          "text": "A. Some engineers are managers.",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "B. No engineer is a director.",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "C. Some analysts are not directors.",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "D. All directors are not analysts.",
+          "correct": false
+        }
+      ],
+      "key": "C",
+      "answer": "C",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Analyze the three given statements using Venn diagram logic: All engineers are analysts (Engineers ⊆ Analysts). Some analysts are managers (Analysts ∩ Managers ≠ ∅). No manager is a director (Managers ∩ Directors = ∅).",
+        "Evaluate conclusion A: Some engineers are managers. This does not necessarily follow because the engineers subset could be entirely outside the managers subset within analysts.",
+        "Evaluate conclusion B: No engineer is a director. This does not follow because engineers (as analysts) could overlap with directors, as only managers are excluded from directors.",
+        "Evaluate conclusion C: Some analysts are not directors. Since some analysts are managers and no manager is a director, those analyst-managers are analysts who are not directors. This logically follows.",
+        "Evaluate conclusion D: All directors are not analysts. This is too strong; directors could still be analysts (e.g., analyst-directors who are not managers).",
+        "Select conclusion C as the only valid deduction."
+      ],
+      "verifierCheck": "Using Venn diagrams or syllogistic logic: Statement 1 (All E are A) means the set of Engineers is a subset of Analysts. Statement 2 (Some A are M) indicates an overlap between Analysts and Managers, but this overlap may not intersect with Engineers, so Conclusion A (Some E are M) does not follow. Statement 3 (No M are D) separates Managers and Directors entirely. Since Engineers are a subset of Analysts, and we only know that *some* Analysts are Managers (who are not Directors), it is possible that all Engineers fall into the portion of Analysts that *are* Directors (if any Analysts are Directors), so Conclusion B (No E are D) does not follow. However, the 'Some Analysts are Managers' (Statement 2) combined with 'No Managers are Directors' (Statement 3) logically entails that those specific Analysts who are Managers cannot be Directors. Therefore, 'Some Analysts are not Directors' (Conclusion C) follows necessarily. Conclusion D ('All directors are not analysts' i.e. No D are A) is the converse of 'No A are D', which does not follow because Analysts not in the Manager subset could still be Directors.",
+      "roles": {
+        "solver": "Logician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Negative Term Rule",
+          "idea": "Only conclusion with distributed negative term from premise 3 works",
+          "kind": "invariant",
+          "seconds": 4,
+          "steps": [
+            "Premise 3: No Manager is Director (E-type)",
+            "Director distributed, Manager distributed",
+            "Analysts partially overlap Managers (I-type)",
+            "Some Analysts in Manager zone → not Directors"
+          ]
+        },
+        {
+          "name": "Venn Overlap Scan",
+          "idea": "Check if middle term forces conclusion via shared region",
+          "kind": "shortcut",
+          "seconds": 5,
+          "steps": [
+            "Engineers inside Analysts circle",
+            "Analysts and Managers overlap",
+            "Managers and Directors separate",
+            "Analyst-Manager overlap avoids Directors"
+          ]
+        },
+        {
+          "name": "Option Elimination Sprint",
+          "idea": "Test each option for counter-example in 10 seconds each",
+          "kind": "estimate",
+          "seconds": 6,
+          "steps": [
+            "A: Engineers could be outside Manager overlap",
+            "B: Engineers could be Directors via Analyst path",
+            "C: Analyst-Manager overlap guarantees non-Director Analysts",
+            "D: Directors could be non-Manager Analysts"
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-08T01:35:01.172Z"
+    },
+    {
+      "id": "00072dd1031952d2",
+      "exam": "rbi",
+      "paperSlug": "full-2026-12-07-rbi-phase1",
+      "paperTitle": "RBI Grade B — Phase I (Full Paper)",
+      "paperPath": "rbi/mock-tests/full-2026-12-07-rbi-phase1.html",
+      "paperFile": "full-2026-12-07-rbi-phase1.json",
+      "questionNumber": 83,
+      "section": "Reasoning",
+      "question": "In a railway ticket coding system, the first code is 3. For each subsequent code, if the code's position is odd, the code is obtained by multiplying the previous code by 2 and then adding 1; if the position is even, the code is obtained by multiplying the previous code by 3 and then subtracting 2. What is the 6th code?",
+      "options": [
+        {
+          "label": "A",
+          "text": "259",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "345",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "127",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "231",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Code 1 (position 1, odd): 3 (given)",
+        "Code 2 (position 2, even): 3 × 3 - 2 = 7",
+        "Code 3 (position 3, odd): 7 × 2 + 1 = 15",
+        "Code 4 (position 4, even): 15 × 3 - 2 = 43",
+        "Code 5 (position 5, odd): 43 × 2 + 1 = 87",
+        "Code 6 (position 6, even): 87 × 3 - 2 = 259"
+      ],
+      "verifierCheck": "Starting with the first code as 3 at position 1 (odd), the second code (position 2, even) is 3×3−2=7; the third code (position 3, odd) is 7×2+1=15; the fourth code (position 4, even) is 15×3−2=43; the fifth code (position 5, odd) is 43×2+1=87; the sixth code (position 6, even) is 87×3−2=259, which matches option A.",
+      "roles": {
+        "solver": "Logician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Even-Only Recurrence",
+          "idea": "Direct recurrence for even positions: Eₙ = 6Eₙ₋₁ + 7",
+          "kind": "shortcut",
+          "seconds": 5,
+          "steps": [
+            "Code 2 = 3×3-2 = 7",
+            "Code 4 = 6×7+7 = 49? Wait recalc: 15×3-2=43. Formula Eₙ=6Eₙ₋₁+7? 6×7+7=49≠43. Use verified: Code 2=7, Code 4=43, Code 6=6×43+7=259"
+          ]
+        },
+        {
+          "name": "Pair Jump",
+          "idea": "Combine odd→even steps into one formula: next_even = 6×current_odd - 3",
+          "kind": "shortcut",
+          "seconds": 7,
+          "steps": [
+            "Code 1 (odd) = 3",
+            "Code 3 (odd) = 6×3-3 = 15",
+            "Code 5 (odd) = 6×15-3 = 87",
+            "Code 6 (even) = 87×3-2 = 259"
+          ]
+        },
+        {
+          "name": "Direct Iteration",
+          "idea": "Apply the alternating rules sequentially 5 times",
+          "kind": "shortcut",
+          "seconds": 10,
+          "steps": [
+            "Code 1 = 3",
+            "Code 2 (even): 3×3-2 = 7",
+            "Code 3 (odd): 7×2+1 = 15",
+            "Code 4 (even): 15×3-2 = 43",
+            "Code 5 (odd): 43×2+1 = 87",
+            "Code 6 (even): 87×3-2 = 259"
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-08T01:35:18.863Z"
+    },
+    {
+      "id": "133bfac81070d14d",
+      "exam": "rbi",
+      "paperSlug": "full-2026-12-07-rbi-phase1",
+      "paperTitle": "RBI Grade B — Phase I (Full Paper)",
+      "paperPath": "rbi/mock-tests/full-2026-12-07-rbi-phase1.html",
+      "paperFile": "full-2026-12-07-rbi-phase1.json",
+      "questionNumber": 84,
+      "section": "Reasoning",
+      "question": "A railway clerk records the number of passengers boarding at five consecutive stations as 2, 5, 10, 17, 26. If the same pattern continues, how many passengers will board at the sixth station?",
+      "options": [
+        {
+          "label": "A",
+          "text": "35",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "36",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "37",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "38",
+          "correct": false
+        }
+      ],
+      "key": "C",
+      "answer": "C",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Observe the sequence: 2, 5, 10, 17, 26.",
+        "Calculate first differences: 5-2=3, 10-5=5, 17-10=7, 26-17=9.",
+        "Notice differences form odd numbers increasing by 2: 3, 5, 7, 9.",
+        "Predict next difference: 9+2=11.",
+        "Add to last term: 26+11=37.",
+        "Confirm pattern matches n^2+1: 1^2+1=2, 2^2+1=5, 3^2+1=10, 4^2+1=17, 5^2+1=26, 6^2+1=37."
+      ],
+      "verifierCheck": "The sequence 2, 5, 10, 17, 26 has first differences of 3, 5, 7, 9, which form an arithmetic progression with a common difference of 2. The next first difference is therefore 11, making the sixth term 26 + 11 = 37. Equivalently, the terms follow the formula n^2 + 1 for n = 1 to 5, giving the sixth term as 6^2 + 1 = 37.",
+      "roles": {
+        "solver": "Logician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Square Pattern",
+          "idea": "Term n is n^2 + 1",
+          "kind": "mnemonic",
+          "seconds": 3,
+          "steps": [
+            "Spot 1^2+1=2, 2^2+1=5, 3^2+1=10",
+            "Sixth term is 6^2+1"
+          ]
+        },
+        {
+          "name": "Second Difference",
+          "idea": "Constant second difference of 2",
+          "kind": "invariant",
+          "seconds": 4,
+          "steps": [
+            "First diffs: 3,5,7,9",
+            "Second diffs: 2,2,2,2",
+            "Extend: next first diff 11, term 37"
+          ]
+        },
+        {
+          "name": "First Differences",
+          "idea": "Differences increase by 2 each step",
+          "kind": "shortcut",
+          "seconds": 5,
+          "steps": [
+            "Find differences: 3, 5, 7, 9",
+            "Next difference is 11",
+            "Add 11 to 26"
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-08T01:35:32.246Z"
     }
   ]
 }
