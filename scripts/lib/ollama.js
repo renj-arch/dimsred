@@ -125,16 +125,28 @@ function callRefuseless(messages, opts) {
 // must be the full chat-completions endpoint (…/v1/chat/completions).
 const TOKENHARBOR = process.env.TOKENHARBOR === '1';
 const TOKENHARBOR_KEY = process.env.TOKENHARBOR_API_KEY || '';
+// Several keys may live in the one secret (comma / semicolon / whitespace
+// separated). Rotate across them so one exhausted key does not stop the lane.
+const TOKENHARBOR_KEYS = String(TOKENHARBOR_KEY).split(/[,;\s]+/).map(function (s) { return s.trim(); }).filter(Boolean);
 const TOKENHARBOR_MODEL = process.env.TOKENHARBOR_MODEL || 'deepseek-v4.1-flash';
 const TOKENHARBOR_URL = process.env.TOKENHARBOR_URL || '';
 const TOKENHARBOR_MAX_TOKENS = parseInt(process.env.TOKENHARBOR_MAX_TOKENS || '14000', 10);
-function callTokenHarbor(messages, opts) {
+async function callTokenHarbor(messages, opts) {
   // deepseek-v4.1-flash is a reasoning model: a small max_tokens is spent
   // entirely on hidden reasoning and returns no answer, which fails the call
   // (correctly) and pushes the lane onto the next backend. Give it a floor big
   // enough to reason AND answer, so an enabled route actually serves.
   const o = Object.assign({}, opts, { numPredict: Math.max((opts && opts.numPredict) || 0, TOKENHARBOR_MAX_TOKENS) });
-  return callOpenAICompatible('TokenHarbor', TOKENHARBOR_URL, TOKENHARBOR_KEY, TOKENHARBOR_MODEL, messages, o, null, null);
+  let lastErr = null;
+  for (let i = 0; i < TOKENHARBOR_KEYS.length; i++) {
+    try {
+      return await callOpenAICompatible('TokenHarbor', TOKENHARBOR_URL, TOKENHARBOR_KEYS[i], TOKENHARBOR_MODEL, messages, o, null, null);
+    } catch (e) {
+      lastErr = e;
+      log('TokenHarbor key #' + (i + 1) + '/' + TOKENHARBOR_KEYS.length + ' failed (' + e.message + ')');
+    }
+  }
+  throw lastErr || new Error('TokenHarbor: no usable key');
 }
 
 function log(msg) { console.log('[model] ' + msg); }
@@ -430,7 +442,7 @@ async function callLLMOnce(messages, opts) {
     }
   }
   // Token Harbor (free DeepSeek V4.1 Flash), when the URL and key are provided.
-  if (TOKENHARBOR && TOKENHARBOR_KEY && TOKENHARBOR_URL) {
+  if (TOKENHARBOR && TOKENHARBOR_KEYS.length && TOKENHARBOR_URL) {
     try {
       const th = await callTokenHarbor(messages, opts);
       LAST_SERVED = 'TokenHarbor ' + TOKENHARBOR_MODEL;
