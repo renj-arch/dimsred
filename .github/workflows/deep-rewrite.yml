@@ -78,6 +78,11 @@ jobs:
           NODE_OPTIONS: '--max-old-space-size=2048'
         run: node scripts/deep-rewrite.js
 
+      - name: Re-arm the queue with still-thin APFC lessons
+        if: always()
+        timeout-minutes: 5
+        run: node scripts/requeue-deep-rewrite.js --dirs apfc/course --target 45000 --max 8 || true
+
       - name: Publish lessons and queue
         if: always()
         timeout-minutes: 10
