@@ -14,7 +14,7 @@
 // through on failure, so this module never needs the keys.
 const router = require('./ollama');
 
-const FLAGS = ['NVAPI', 'GROQ', 'OPENROUTER', 'GH_MODELS', 'OPENCODE_ZEN', 'GEMINI'];
+const FLAGS = ['NVAPI', 'GROQ', 'OPENROUTER', 'GH_MODELS', 'OPENCODE_ZEN', 'GEMINI', 'TOKENHARBOR'];
 
 function enabled() {
   for (const k of FLAGS) {

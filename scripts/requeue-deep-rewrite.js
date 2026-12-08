@@ -18,7 +18,10 @@ const ROOT = path.resolve(__dirname, '..');
 const QUEUE = path.join(ROOT, 'data', 'deep-rewrite-queue.json');
 function arg(n, d) { const i = process.argv.indexOf('--' + n); return i >= 0 && i + 1 < process.argv.length ? process.argv[i + 1] : d; }
 const DIRS = String(arg('dirs', 'apfc/course')).split(',').map((s) => s.trim()).filter(Boolean);
-const TARGET = parseInt(arg('target', '20000'), 10) || 20000;
+// Continuous mode (default for the lanes): no word target — every lesson is
+// always a candidate, thinnest first. We cannot predict how much is enough.
+const CONTINUOUS = process.argv.includes('--continuous');
+const TARGET = CONTINUOUS ? Infinity : (parseInt(arg('target', '20000'), 10) || 20000);
 const MAX = parseInt(arg('max', '10'), 10) || 10;
 
 function walk(dir, out) {
