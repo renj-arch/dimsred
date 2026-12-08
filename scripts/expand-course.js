@@ -76,9 +76,14 @@ var DEEPEN = /^(1|true|yes)$/i.test(process.env.EXPAND_DEEPEN || '');
 // stopped forever. So the lane now measures the lesson and keeps returning to it
 // on later scheduled runs until it reaches the target. DEPTH_PASS_MAX is only a
 // backstop for a page that can never converge.
-var DEPTH_TARGET_WORDS = Math.max(1000, parseInt(process.env.EXPAND_DEPTH_TARGET_WORDS || '20000', 10));
-var DEPTH_TARGET_WORDS_BUILT = Math.max(1000, parseInt(process.env.EXPAND_DEPTH_TARGET_WORDS_BUILT || '45000', 10));
-var DEPTH_PASS_MAX = Math.max(1, parseInt(process.env.EXPAND_DEPTH_PASS_MAX || '60', 10));
+// Depth convergence is CONTINUOUS by default (EXPAND_DEPTH_CONTINUOUS=1): a
+// lesson is never "done" because we cannot predict what a question will ask or
+// where it comes from. The word targets are only used when continuous mode is
+// explicitly turned off; otherwise the lane keeps returning to every lesson.
+var CONTINUOUS = !/^(0|false|no)$/i.test(process.env.EXPAND_DEPTH_CONTINUOUS || '');
+var DEPTH_TARGET_WORDS = CONTINUOUS ? Infinity : Math.max(1000, parseInt(process.env.EXPAND_DEPTH_TARGET_WORDS || '20000', 10));
+var DEPTH_TARGET_WORDS_BUILT = CONTINUOUS ? Infinity : Math.max(1000, parseInt(process.env.EXPAND_DEPTH_TARGET_WORDS_BUILT || '45000', 10));
+var DEPTH_PASS_MAX = CONTINUOUS ? Number.MAX_SAFE_INTEGER : Math.max(1, parseInt(process.env.EXPAND_DEPTH_PASS_MAX || '60', 10));
 var DEPTH_FILE = path.join(__dirname, 'course-depth.json');
 // The addenda live in scripts/course-addons/ shards: one 100 MB file exceeded
 // GitHub's per-file limit and blocked every publish. See lib/course-addons.js.
@@ -887,11 +892,11 @@ function deepenPrompt(gap) {
       ? ('REFRESH PASS: this lesson already meets the depth floor (' + gap.words + ' words, last deepened ' +
          (gap.lastAt ? gap.lastAt.slice(0, 10) : 'never') + '). Do NOT repeat anything above. Add what has changed or what the lesson still lacks: ' +
          'newer developments, updated figures/data, recent judgments or schemes, and any syllabus sub-topic the headings above do not yet cover.')
-      : (gap.targetWords
+      : (Number.isFinite(gap.targetWords)
         ? ('Progress: the lesson currently has about ' + gap.words + ' words of prose; the depth target is ' +
            gap.targetWords + ' (' + gap.deficit + ' words still to come across future passes). This pass still has to ' +
            'stand on its own as a complete, exam-ready set of sections.')
-        : ''),
+        : 'This lesson keeps growing on every pass — there is no word target; add genuinely new, exam-relevant depth.'),
     'Write 4-5 NEW advanced sections that a serious aspirant needs but the list above does not cover (at least 3 if a later one would repeat an existing heading):',
     '- go deeper than the basics: mechanisms, exceptions, comparisons, landmark cases/data where textbook-standard, applied scenarios, chronology, cause and effect, and how the examiner twists the concept',
     '- each section starts with an <h3> title that is clearly different from every existing heading',
