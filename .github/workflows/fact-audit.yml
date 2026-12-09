@@ -72,6 +72,7 @@ jobs:
         run: node scripts/check-canonical-facts.js
 
       - name: Read the lessons for wrong claims
+        timeout-minutes: 65
         env:
           NVAPI: '1'
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
@@ -87,9 +88,10 @@ jobs:
           APPLY: ${{ github.event.inputs.apply || 'true' }}
           FILE: ${{ github.event.inputs.file || '' }}
           AUDIT_PRIORITY: ${{ github.event.inputs.priority || '' }}
-          AUDIT_DEADLINE_MIN: '45'
-          AUDIT_WORKERS: '6'
+          AUDIT_DEADLINE_MIN: '50'
+          AUDIT_WORKERS: '8'
           AUDIT_PASSES: '3'
+          AUDIT_LESSON_TIMEOUT_SEC: '120'
         run: |
           ARGS="--report data/fact-audit.json"
           if [ -n "$FILE" ]; then ARGS="$ARGS --file $FILE"; else ARGS="$ARGS --all --limit $LIMIT"; fi
@@ -97,6 +99,7 @@ jobs:
           node scripts/audit-lesson-facts.js $ARGS
 
       - name: Publish the audit
+        if: always()
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
