@@ -79,68 +79,82 @@ async function main() {
 
   const dates = {};
   for (const it of feed.items) { const d = String(it.pubDate || '').slice(0, 10); if (/^\d{4}-\d{2}-\d{2}$/.test(d)) (dates[d] = dates[d] || []).push(it); }
-  const target = WANT_DATE || Object.keys(dates).sort().reverse()[0];
-  if (!target || !dates[target]) { console.error('no items for date ' + target); process.exitCode = 1; return; }
+  // Recent-window backfill: with no explicit --date, walk the newest day first
+  // and then any day within BACKFILL_DAYS that still has unprocessed items, so a
+  // missed recent day is filled while it is still in the feed. Bounded by COUNT
+  // items, so it never burns the whole run on the archive.
+  const anchor = Object.keys(dates).sort().reverse()[0];
+  let targets;
+  if (WANT_DATE) {
+    targets = [WANT_DATE];
+  } else {
+    const BACKFILL_DAYS = Math.max(0, parseInt(arg('backfill', '21'), 10) || 21);
+    const cut = Date.parse(anchor) - BACKFILL_DAYS * 86400000;
+    targets = Object.keys(dates).filter(function (d) { return Date.parse(d) >= cut; }).sort().reverse();
+  }
+  if (!targets.length) { console.error('no dated items in the feed'); process.exitCode = 1; return; }
 
   const state = readJson(STATE, { items: {} }); state.items = state.items || {};
   const store = readJson(OUT_Q, { questions: [] }); if (!Array.isArray(store.questions)) store.questions = [];
   const ol = readJson(OUT_OL, { days: {} }); ol.days = ol.days || {};
   const seenQ = new Set(store.questions.map((q) => clean(q.question).toLowerCase().slice(0, 120)));
 
-  const todo = dates[target]
-    .filter((it) => it && it.title && !state.items[hash(it.link || it.title)]);
-  if (!todo.length) { console.log('nothing new for ' + target); console.log('LANE_DONE=0'); return; }
+  let added = 0, dup = 0, weak = 0, calls = 0, budgetLeft = COUNT;
+  const touched = [];
+  for (const target of targets) {
+    if (budgetLeft <= 0) break;
+    const todo = dates[target].filter((it) => it && it.title && !state.items[hash(it.link || it.title)]);
+    if (!todo.length) continue;
+    const olSeen = new Set((ol.days[target] || []).map((l) => clean(l.en).toLowerCase()));
+    ol.days[target] = ol.days[target] || [];
+    const lim = Math.min(todo.length, budgetLeft);
 
-  const olSeen = new Set((ol.days[target] || []).map((l) => clean(l.en).toLowerCase()));
-  ol.days[target] = ol.days[target] || [];
-  let added = 0, dup = 0, weak = 0;
+    // FULL COVERAGE: walk the day's unprocessed items in small batches, asking
+    // for ONE grounded question per item, until they are exhausted (or the
+    // shared budget is hit). A single big call used to truncate a busy day.
+    for (let start = 0; start < lim; start += BATCH) {
+      const slice = todo.slice(start, Math.min(start + BATCH, lim));
+      const items = slice.map((it) => ({ title: clean(it.title), description: clean(it.description || it.summary || '').slice(0, 500), category: clean(it.category || 'Current Affairs'), raw: it }));
+      let res;
+      try { res = await generate(items); }
+      catch (e) { console.error('model failed (batch ' + calls + ', ' + target + '): ' + e.message); continue; }
+      calls++;
+      const qs = (res && Array.isArray(res.questions)) ? res.questions : [];
+      const skip = new Set(((res && res.skip) || []).map(Number));
 
-  // FULL COVERAGE: walk the day's unprocessed items in small batches, asking for
-  // ONE grounded question per item, until they are exhausted (or COUNT is hit).
-  // A single big call used to be capped at 14 items and silently truncated, so a
-  // busy day (e.g. 54 PIB items) produced only a handful of questions.
-  const lim = Math.min(todo.length, COUNT);
-  let calls = 0;
-  for (let start = 0; start < lim; start += BATCH) {
-    const slice = todo.slice(start, Math.min(start + BATCH, lim));
-    const items = slice.map((it) => ({ title: clean(it.title), description: clean(it.description || it.summary || '').slice(0, 500), category: clean(it.category || 'Current Affairs'), raw: it }));
-    let res;
-    try { res = await generate(items); }
-    catch (e) { console.error('model failed (batch ' + calls + '): ' + e.message); continue; }
-    calls++;
-    const qs = (res && Array.isArray(res.questions)) ? res.questions : [];
-    const skip = new Set(((res && res.skip) || []).map(Number));
-
-    for (const q of qs) {
-      const n = Number(q && q.n); if (!(n >= 1 && n <= items.length)) continue;
-      const it = items[n - 1];
-      const question = clean(q.question); const opts = Array.isArray(q.options) ? q.options.map(clean) : [];
-      const ans = Number(q.answer); const expl = clean(q.explanation);
-      if (!question || question.length < 20 || opts.length !== 4 || !(ans >= 0 && ans <= 3) || expl.length < 10) { weak++; continue; }
-      if (new Set(opts.map((o) => o.toLowerCase())).size !== 4) { weak++; continue; }
-      if (isMetaQuestion(question) || hasLeakedReasoning(expl)) { weak++; continue; }
-      const key = question.toLowerCase().slice(0, 120);
-      if (seenQ.has(key)) { dup++; continue; }
-      seenQ.add(key);
-      store.questions.push({
-        id: 'pib-' + hash(it.raw.link || it.raw.title + '|' + question),
-        question,
-        answer: opts[ans],
-        options: opts,
-        pubDate: target,
-        fact: expl,
-        category: it.category,
-        hint: '',
-        source: 'PIB',
-        lesson: '',
-      });
-      state.items[hash(it.raw.link || it.raw.title)] = target;
-      added++;
-      const en = clean(q.oneline_en) || expl;
-      const hi = clean(q.oneline_hi);
-      if (en && !olSeen.has(en.toLowerCase())) { olSeen.add(en.toLowerCase()); ol.days[target].push({ en, hi, cat: it.category }); }
+      for (const q of qs) {
+        const n = Number(q && q.n); if (!(n >= 1 && n <= items.length)) continue;
+        const it = items[n - 1];
+        const question = clean(q.question); const opts = Array.isArray(q.options) ? q.options.map(clean) : [];
+        const ans = Number(q.answer); const expl = clean(q.explanation);
+        if (!question || question.length < 20 || opts.length !== 4 || !(ans >= 0 && ans <= 3) || expl.length < 10) { weak++; continue; }
+        if (new Set(opts.map((o) => o.toLowerCase())).size !== 4) { weak++; continue; }
+        if (isMetaQuestion(question) || hasLeakedReasoning(expl)) { weak++; continue; }
+        const key = question.toLowerCase().slice(0, 120);
+        if (seenQ.has(key)) { dup++; continue; }
+        seenQ.add(key);
+        store.questions.push({
+          id: 'pib-' + hash(it.raw.link || it.raw.title + '|' + question),
+          question,
+          answer: opts[ans],
+          options: opts,
+          pubDate: target,
+          fact: expl,
+          category: it.category,
+          hint: '',
+          source: 'PIB',
+          lesson: '',
+        });
+        state.items[hash(it.raw.link || it.raw.title)] = target;
+        added++;
+        const en = clean(q.oneline_en) || expl;
+        const hi = clean(q.oneline_hi);
+        if (en && !olSeen.has(en.toLowerCase())) { olSeen.add(en.toLowerCase()); ol.days[target].push({ en, hi, cat: it.category }); }
+      }
+      for (const it of items) { const n = items.indexOf(it) + 1; if (skip.has(n)) state.items[hash(it.raw.link || it.raw.title)] = target; }
     }
-    for (const it of items) { const n = items.indexOf(it) + 1; if (skip.has(n)) state.items[hash(it.raw.link || it.raw.title)] = target; }
+    budgetLeft -= lim;
+    touched.push(target + '=' + lim);
   }
 
   fs.mkdirSync(path.dirname(OUT_Q), { recursive: true });
@@ -148,7 +162,7 @@ async function main() {
   fs.writeFileSync(OUT_Q, JSON.stringify(store), 'utf8');
   fs.writeFileSync(OUT_OL, JSON.stringify(ol), 'utf8');
   fs.writeFileSync(STATE, JSON.stringify(state), 'utf8');
-  console.log('daily-ca ' + target + ': ' + lim + ' item(s) in ' + calls + ' batch(es) -> ' + added + ' question(s), ' + dup + ' dup, ' + weak + ' weak/skipped');
+  console.log('daily-ca: ' + (touched.join(' ') || 'nothing new') + ' -> ' + added + ' question(s), ' + dup + ' dup, ' + weak + ' weak/skipped');
   console.log('LANE_DONE=' + added);
 }
 
