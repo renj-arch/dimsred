@@ -27,6 +27,21 @@ const ROOT = path.resolve(__dirname, '..');
 const BANK_DIR = path.join(ROOT, 'question-bank');
 const COLORS = ['#a855f7', '#60a5fa', '#34d399', '#fbbf24', '#f472b6', '#22d3ee', '#f87171', '#a3e635'];
 
+// Real published-PYQ variant mix per exam (data/pyq-patterns.json). Feeding it
+// into the prompt keeps generated papers matching the real format instead of
+// drifting into whatever the model feels like asking.
+const PYQ = readJson(path.join(ROOT, 'data', 'pyq-patterns.json'), { exams: {} });
+let CURRENT_GROUNDING = '';
+function groundingFor(examKey) {
+  const ex = (PYQ && PYQ.exams) || {};
+  const ek = String(examKey || '').toLowerCase();
+  const k = Object.keys(ex).find(function (key) { return key.toLowerCase().indexOf(ek) >= 0; });
+  if (!k) return '';
+  const e = ex[k];
+  const ins = (e.insights || []).slice(0, 3).join(' | ');
+  return (e.name || k) + (e.window ? ' (' + e.window + ')' : '') + (ins ? ' — ' + ins : '');
+}
+
 function args(argv) {
   const out = { _: [] };
   argv.forEach(function (a) {
@@ -150,6 +165,8 @@ function promptFor(section, count, examName, paperName, seeds) {
     'You are a senior ' + examName + ' paper setter. Paper: ' + paperName + '.',
     'Write ' + count + ' NEW multiple-choice questions for the section "' + section + '".',
     'They must match the real exam standard: single correct answer, four plausible options, no ambiguity.',
+    'Match the REAL paper format: deliberately mix question TYPES the way the actual paper does — statement-based ("which of the statements are correct"), assertion–reason, match-the-pairs, chronology/arrange, "how many of the above are correct", odd-one-out, and direct recall. Tag each item with its "variant".',
+    (CURRENT_GROUNDING ? 'Real past-paper grounding (use this mix): ' + CURRENT_GROUNDING : ''),
     'Use only standard syllabus facts you are certain of. Never invent a scheme, date, person, formula or statistic.',
     'Do not copy, paraphrase or re-test a fact from the seed questions. Each question must cover a different fact.',
     '',
@@ -157,16 +174,17 @@ function promptFor(section, count, examName, paperName, seeds) {
     seeds.length ? seeds.slice(-40).map(function (s) { return '- ' + s; }).join('\n') : '(none)',
     '',
     'Return STRICT JSON array only, no markdown. Each element:',
-    '{"text":"question stem","options":["A text","B text","C text","D text"],"correct":0,"solution":"2-4 sentences","topic":"sub-topic","difficulty":"easy|medium|hard","imageUrl":"https://...png","tableData":{"headers":["A","B"],"rows":[["x","1"]]}","chartData":{"type":"bar","labels":["x"],"datasets":[{"label":"y","data":[1]}]}}',
+    '{"text":"question stem","variant":"statement|assertion-reason|match|chronology|how-many|odd-one|direct","options":["A text","B text","C text","D text"],"correct":0,"solution":"...","topic":"sub-topic","difficulty":"easy|medium|hard","imageUrl":"https://...png","tableData":{"headers":["A","B"],"rows":[["x","1"]]}","chartData":{"type":"bar","labels":["x"],"datasets":[{"label":"y","data":[1]}]}}',
     '',
     'Rules:',
     '- "correct" is the 0-based index of the right option: valid values are 0, 1, 2, 3 ONLY. Do not use 1-4 or letters.',
     '- The solution must be self-contained and must not mention "the model", "the prompt" or rewriting.',
+    '- Begin EVERY solution with "⚡ Fastest method: <the quickest route — eliminate an option, approximate, anchor a known pair, or read the Reason first>" and then give the short worked reasoning. The fast method must really be faster than solving it fully.',
     '- Vary the correct index across items; do not always use 0.',
     '- Every question must be answerable from the stem and options alone.',
     '- Do not repeat a fact already tested by any seed, even with different wording or quotes.',
     '- For Data Interpretation sections: every question MUST include an imageUrl (bar chart / pie chart / line graph) OR tableData (headers + rows). The stem must reference the image/table (e.g. "As per the chart...").',
-    '- SHORTCUT RULES: Every question must test a shortcut-eligible concept (ratio elimination, percentage shortcuts, approximation, option-elimination, unit-digit patterns, divisibility rules, etc.).',
+    '- SHORTCUT RULES: Every question must test a shortcut-eligible concept (ratio elimination, percentage shortcuts, approximation, option-elimination, unit-digit patterns, divisibility rules, absolutes, pair-anchoring, etc.).',
     '- Every solution MUST include: (a) a short exam-time shortcut/trick method, AND (b) a full step-by-step worked solution. Never just "calculate normally" without showing a faster method.',
     '- Quantitative: show percentage shortcuts, ratio elimination, unit-digit tricks, approximation methods.',
     '- Reasoning: show pattern-recognition shortcuts (letter positions, mirror positions, coded relationships).',
@@ -226,6 +244,7 @@ async function generateSection(section, sectionDef, need, examName, paperName, b
         solution: llm.clean(item.solution || item.s || item.explanation || item.a),
         topic: llm.clean(item.topic) || section,
         difficulty: llm.clean(item.difficulty) || 'medium',
+        variant: llm.clean(item.variant) || 'direct',
         source: 'model',
         model: modelLabel(),
         generatedAt: new Date().toISOString(),
@@ -250,6 +269,7 @@ async function fillExam(examKey, opts) {
   opts = opts || {};
   const blueprint = bp.load(ROOT);
   const examDef = bp.exam(blueprint, examKey);
+  CURRENT_GROUNDING = groundingFor(examKey);
   const meta = readJson(path.join(BANK_DIR, examKey + '-meta.json'), {});
   const nextSet = (meta.lastSetNumber || 0) + 1;
   const paper = opts.paper ? bp.paper(blueprint, examKey, opts.paper) : bp.paperForDaily(blueprint, examKey, nextSet);
