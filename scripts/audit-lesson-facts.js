@@ -56,6 +56,10 @@ const PARAS_PER_CALL = parseInt(arg('chunk', '20'), 10) || 20;
 // wrote its report only after every lesson, so a 90-minute cancellation threw
 // away the entire run - which is why the corpus never advanced past one file.
 const DEADLINE_MIN = parseInt(process.env.AUDIT_DEADLINE_MIN || '75', 10) || 75;
+// A single lesson must not block a worker forever: a hung model call used to
+// push the whole job past its timeout, so the run was cancelled BEFORE it could
+// publish (the report and the re-queue step never ran). Cap each lesson.
+const LESSON_TIMEOUT_MS = Math.max(60000, (parseInt(process.env.AUDIT_LESSON_TIMEOUT_SEC || '150', 10) || 150) * 1000);
 const STATE = arg('state', 'data/fact-audit-state.json');
 // AUDIT_PRIORITY: an optional regex on the lesson path. Matching lessons are
 // audited first (e.g. the space/defence/science pages, which invent the most
@@ -602,7 +606,14 @@ async function main() {
         return;
       }
       const file = files[next++];
-      await auditOne(file);
+      try {
+        await Promise.race([
+          auditOne(file),
+          new Promise(function (_, rej) { setTimeout(function () { rej(new Error('lesson timeout after ' + (LESSON_TIMEOUT_MS / 1000) + 's')); }, LESSON_TIMEOUT_MS); })
+        ]);
+      } catch (e) {
+        console.error('  ' + file + ': ' + e.message);
+      }
     }
   }
 

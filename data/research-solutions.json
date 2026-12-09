@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T03:35:56.197Z",
+  "updatedAt": "2026-12-09T20:18:06.253Z",
   "note": "Original methods from the Vlymbooq Research Team. Every published method is checked against an independent solve. \"Original\" means original to this lab; no world-first claim is made.",
   "solutions": [
     {
@@ -41695,6 +41695,1803 @@
       "note": "",
       "model": "qwen3.5:9b",
       "generatedAt": "2026-12-09T03:35:56.190Z"
+    },
+    {
+      "id": "50ae218c84eb8407",
+      "exam": "jee",
+      "paperSlug": "full-2026-12-09-jee-paper2b",
+      "paperTitle": "JEE Main — Paper 2B (B.Planning) (Full Paper)",
+      "paperPath": "jee/mock-tests/full-2026-12-09-jee-paper2b.html",
+      "paperFile": "full-2026-12-09-jee-paper2b.json",
+      "questionNumber": 1,
+      "section": "Mathematics",
+      "question": "The maximum volume of a rectangular box inscribed in the ellipsoid x^2/9 + y^2/16 + z^2/25 = 1 is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "160√3/3",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "80√3/3",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "160/3",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "80/3",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": false,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Let the box have dimensions 2x, 2y, 2z with x,y,z > 0. The volume is V = 8xyz.",
+        "Constraint: x^2/9 + y^2/16 + z^2/25 = 1.",
+        "Maximize f = xyz subject to constraint using Lagrange multipliers: ∇f = λ∇g.",
+        "Equations: yz = 2λx/9, xz = 2λy/16, xy = 2λz/25.",
+        "Multiply each by respective variable: xyz = 2λx^2/9 = 2λy^2/16 = 2λz^2/25.",
+        "Thus x^2/9 = y^2/16 = z^2/25 = 1/3 (since sum = 1). So x=√3, y=4/√3, z=5/√3. Volume = 8*(√3)*(4/√3)*(5/√3) = 160/√3 = 160√3/3."
+      ],
+      "verifierCheck": "",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Option Magnitude Check",
+          "idea": "Estimate volume using loose box bound; only option A fits plausible range.",
+          "kind": "estimate",
+          "seconds": 10,
+          "steps": [
+            "Semi-axes: 3, 4, 5. Full box diagonal ≤ 2√(3²+4²+5²)=2√50≈14.14.",
+            "Loose upper bound: cube of side 14.14/√3≈8.16 → vol≈543.",
+            "Tight bound: 8·3·4·5=480 (axes-aligned box touching ellipsoid at axes).",
+            "Actual max < 480. Options: A≈92.4, B≈46.2, C≈53.3, D≈26.7.",
+            "Only A is a substantial fraction (~19%) of 480; others too small."
+          ]
+        },
+        {
+          "name": "Scaling to Sphere",
+          "idea": "Transform ellipsoid to unit sphere; box becomes rectangular box with max volume 8/(3√3); scale back by semi-axes product.",
+          "kind": "insight",
+          "seconds": 15,
+          "steps": [
+            "Set X=x/3, Y=y/4, Z=z/5 → unit sphere X²+Y²+Z²=1.",
+            "Max volume box in unit sphere has side 2/√3, volume 8/(3√3).",
+            "Original box volume V = 8xyz = 8·(3X)(4Y)(5Z) = 480·XYZ.",
+            "Substitute max XYZ = 1/(3√3) → V = 480/(3√3) = 160/√3 = 160√3/3."
+          ]
+        },
+        {
+          "name": "AM-GM on Constraint",
+          "idea": "Apply AM-GM to ellipsoid terms; equality gives coordinates directly.",
+          "kind": "shortcut",
+          "seconds": 20,
+          "steps": [
+            "Let u=x²/9, v=y²/16, w=z²/25; constraint: u+v+w=1.",
+            "Volume V=8xyz=8·3√u·4√v·5√w=480√(uvw).",
+            "AM-GM: (u+v+w)/3 ≥ (uvw)^(1/3) → uvw ≤ 1/27.",
+            "Max V = 480·√(1/27) = 480/(3√3) = 160√3/3."
+          ]
+        }
+      ],
+      "status": "review",
+      "note": "The Scientist and Verifier disagreed; this method is kept for review, not published as verified.",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-09T12:17:22.677Z"
+    },
+    {
+      "id": "e8b682678298da2a",
+      "exam": "jee",
+      "paperSlug": "full-2026-12-09-jee-paper2b",
+      "paperTitle": "JEE Main — Paper 2B (B.Planning) (Full Paper)",
+      "paperPath": "jee/mock-tests/full-2026-12-09-jee-paper2b.html",
+      "paperFile": "full-2026-12-09-jee-paper2b.json",
+      "questionNumber": 2,
+      "section": "Mathematics",
+      "question": "The principal square root of the matrix [[5,4],[4,5]] is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "[[2,1],[1,2]]",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "[[3,0],[0,1]]",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "[[1,2],[2,1]]",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "[[2,2],[2,2]]",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Find eigenvalues of [[5,4],[4,5]]: λ=1 and λ=9.",
+        "Find corresponding eigenvectors: [1,-1]^T for λ=1, [1,1]^T for λ=9.",
+        "Diagonalize A = PDP^{-1} with D=diag(1,9), P=[[1,1],[-1,1]].",
+        "Compute principal square root as P diag(√1,√3) P^{-1} = P diag(1,3) P^{-1}.",
+        "Multiply to obtain [[2,1],[1,2]].",
+        "Verify that [[2,1],[1,2]]^2 = [[5,4],[4,5]] and that it is positive definite (eigenvalues 1 and 3)."
+      ],
+      "verifierCheck": "The matrix A = [[5,4],[4,5]] has eigenvalues 1 and 9 with eigenvectors [1,-1] and [1,1]. Diagonalizing as A = PDP^{-1} with P = [[1,1],[-1,1]], D = diag(1,9), P^{-1} = (1/2)[[1,-1],[1,1]], the principal square root is P diag(1,3) P^{-1} = (1/2)[[1,3],[-1,3]] [[1,-1],[1,1]] = (1/2)[[4,2],[2,4]] = [[2,1],[1,2]], which squares to A.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Trace & Determinant Filter",
+          "idea": "sqrt(det)=3 and trace=4 uniquely identify Option A",
+          "kind": "invariant",
+          "seconds": 8,
+          "steps": [
+            "Original det=9 -> sqrt det=3; trace=10 -> sqrt trace=4",
+            "Check options: A det=3 trace=4 matches",
+            "B det=3 trace=4 but not symmetric sqrt",
+            "C det=-3, D det=0 eliminated"
+          ]
+        },
+        {
+          "name": "Eigenvalue Insight",
+          "idea": "Diagonalize via symmetry; square roots of eigenvalues give matrix root",
+          "kind": "insight",
+          "seconds": 10,
+          "steps": [
+            "Matrix has form aI + bJ (J=all-ones); eigenvalues a+b and a-b",
+            "Here a=5,b=4 -> eigenvalues 9 and 1",
+            "Principal sqrt has eigenvalues 3 and 1",
+            "Reconstruct: (3+1)/2=2 on diag, (3-1)/2=1 off-diag"
+          ]
+        },
+        {
+          "name": "Direct Square Check",
+          "idea": "Square each option; only one yields original matrix",
+          "kind": "shortcut",
+          "seconds": 15,
+          "steps": [
+            "Square Option A: [[2,1],[1,2]]^2 = [[5,4],[4,5]]",
+            "Verify: 2*2+1*1=5, 2*1+1*2=4",
+            "Other options fail diagonal or off-diagonal match"
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-09T12:19:38.409Z"
+    },
+    {
+      "id": "fdfa02bbf029baf0",
+      "exam": "jee",
+      "paperSlug": "full-2026-12-09-jee-paper2b",
+      "paperTitle": "JEE Main — Paper 2B (B.Planning) (Full Paper)",
+      "paperPath": "jee/mock-tests/full-2026-12-09-jee-paper2b.html",
+      "paperFile": "full-2026-12-09-jee-paper2b.json",
+      "questionNumber": 3,
+      "section": "Mathematics",
+      "question": "The value of log2 32 is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "4",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "5",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "6",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "3",
+          "correct": false
+        }
+      ],
+      "key": "B",
+      "answer": "B",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "log2 32 asks for the exponent x such that 2^x = 32",
+        "2^5 = 32",
+        "Therefore log2 32 = 5"
+      ],
+      "verifierCheck": "The expression log₂ 32 asks for the exponent to which the base 2 must be raised to obtain 32. Since 2⁵ = 2 × 2 × 2 × 2 × 2 = 32, the value of the logarithm is exactly 5.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Power Recognition",
+          "idea": "Spot 32 as a power of 2",
+          "kind": "insight",
+          "seconds": 3,
+          "steps": [
+            "Know 2^5 = 32 by memory",
+            "log2(32) asks: 2 to what power gives 32?",
+            "Answer is the exponent 5"
+          ]
+        },
+        {
+          "name": "Log Rule",
+          "idea": "Use log_a(a^n) = n",
+          "kind": "mnemonic",
+          "seconds": 4,
+          "steps": [
+            "Write 32 = 2^5",
+            "Apply log2(2^5) = 5",
+            "Direct formula application"
+          ]
+        },
+        {
+          "name": "Doubling Count",
+          "idea": "Count doublings from 1 to 32",
+          "kind": "shortcut",
+          "seconds": 5,
+          "steps": [
+            "Start at 1 (2^0)",
+            "Double: 2, 4, 8, 16, 32",
+            "Count steps: 5 doublings"
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-09T12:20:17.147Z"
+    },
+    {
+      "id": "b4a69ba126e64423",
+      "exam": "jee",
+      "paperSlug": "full-2026-12-09-jee-paper2b",
+      "paperTitle": "JEE Main — Paper 2B (B.Planning) (Full Paper)",
+      "paperPath": "jee/mock-tests/full-2026-12-09-jee-paper2b.html",
+      "paperFile": "full-2026-12-09-jee-paper2b.json",
+      "questionNumber": 4,
+      "section": "Mathematics",
+      "question": "For f(x) = sin(x^2) on R, which pair of sequences (x_n), (y_n) demonstrates that f is not uniformly continuous via the sequential criterion?",
+      "options": [
+        {
+          "label": "A",
+          "text": "x_n = n, y_n = n + 1/n",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "x_n = sqrt(2π n), y_n = sqrt(2π n + π/2)",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "x_n = 1/n, y_n = 1/(n+1)",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "x_n = n, y_n = n + 1",
+          "correct": false
+        }
+      ],
+      "key": "B",
+      "answer": "B",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Recall the sequential criterion for uniform continuity: f is uniformly continuous on R iff for all sequences (x_n), (y_n) with |x_n - y_n| -> 0, we have |f(x_n) - f(y_n)| -> 0. To show f is NOT uniformly continuous, we need sequences with |x_n - y_n| -> 0 but |f(x_n) - f(y_n)| does NOT tend to 0.",
+        "For f(x) = sin(x^2), consider x_n = sqrt(2π n) and y_n = sqrt(2π n + π/2). Then f(x_n) = sin(2π n) = 0 and f(y_n) = sin(2π n + π/2) = 1, so |f(x_n) - f(y_n)| = 1 for all n.",
+        "Compute |x_n - y_n| = sqrt(2π n + π/2) - sqrt(2π n) = (π/2) / (sqrt(2π n + π/2) + sqrt(2π n)) -> 0 as n -> ∞.",
+        "Thus |x_n - y_n| -> 0 but |f(x_n) - f(y_n)| = 1 does not tend to 0, violating the sequential criterion.",
+        "Check other options: A gives |x_n - y_n| = 1/n -> 0 but f(x_n) = sin(n^2), f(y_n) = sin(n^2 + 2 + 1/n^2); difference does not obviously stay away from 0. C gives sequences tending to 0 where f is uniformly continuous on bounded intervals. D gives |x_n - y_n| = 1 not tending to 0.",
+        "Therefore option B correctly demonstrates non-uniform continuity."
+      ],
+      "verifierCheck": "For f(x)=sin(x^2), uniform continuity fails if there exist sequences with |x_n-y_n|→0 but |f(x_n)-f(y_n)|↛0. Option B: x_n=√(2πn), y_n=√(2πn+π/2). Then f(x_n)=sin(2πn)=0, f(y_n)=sin(2πn+π/2)=1, so |f(x_n)-f(y_n)|=1. Meanwhile y_n-x_n = √(2πn+π/2)-√(2πn) = (π/2)/(√(2πn+π/2)+√(2πn)) → 0. Thus the sequential criterion for non-uniform continuity is satisfied. Option A: |x_n-y_n|=1/n→0 but |sin(n^2)-sin((n+1/n)^2)| does not stay bounded away from 0 (it oscillates). Option C: both sequences →0, so by continuity at 0 the difference →0. Option D: |x_n-y_n|=1↛0.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Zeros vs Peaks construction",
+          "idea": "Pick sequences where sine is 0 and 1 simultaneously at nearby large x.",
+          "kind": "insight",
+          "seconds": 5,
+          "steps": [
+            "Need x_n^2 = 2πk (zero) and y_n^2 = 2πk + π/2 (peak).",
+            "Option B sets x_n = √(2πn), y_n = √(2πn + π/2). Perfect match.",
+            "Difference y_n - x_n ≈ (π/2)/(2√(2πn)) -> 0. Satisfies criterion."
+          ]
+        },
+        {
+          "name": "Check |x_n - y_n| -> 0",
+          "idea": "Sequential criterion requires distance between points to vanish.",
+          "kind": "shortcut",
+          "seconds": 10,
+          "steps": [
+            "Compute difference: A: 1/n -> 0, B: ~π/(4√(2πn)) -> 0, C: ~1/n^2 -> 0, D: 1 (constant).",
+            "Eliminate D immediately: distance does not tend to zero."
+          ]
+        },
+        {
+          "name": "Check |f(x_n)-f(y_n)| >= epsilon",
+          "idea": "Function values must stay separated while inputs get close.",
+          "kind": "estimate",
+          "seconds": 15,
+          "steps": [
+            "A: sin(n^2) vs sin((n+1/n)^2). Arguments differ by ~2, values oscillate randomly, no fixed gap.",
+            "B: f(x_n)=sin(2πn)=0. f(y_n)=sin(2πn+π/2)=1. Difference is exactly 1.",
+            "C: x_n,y_n -> 0. f(x) ~ x^2. Difference ~ 1/n^2 -> 0.",
+            "Only B guarantees |f(x_n)-f(y_n)| = 1 for all n."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-09T12:21:37.709Z"
+    },
+    {
+      "id": "833c7459ba9b8f74",
+      "exam": "jee",
+      "paperSlug": "full-2026-12-09-jee-paper2b",
+      "paperTitle": "JEE Main — Paper 2B (B.Planning) (Full Paper)",
+      "paperPath": "jee/mock-tests/full-2026-12-09-jee-paper2b.html",
+      "paperFile": "full-2026-12-09-jee-paper2b.json",
+      "questionNumber": 6,
+      "section": "Mathematics",
+      "question": "Three planes are given by x + y + z = 6, 2x - y + 3z = 14, 3x + 2y - z = 2. Their intersection is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "A unique point",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "No common intersection",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "Infinite points forming a line",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "Infinite points forming a plane",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Write the system of equations in matrix form AX = B where A is the coefficient matrix.",
+        "Calculate the determinant of A: det(A) = 1*((-1)*(-1) - 3*2) - 1*(2*(-1) - 3*3) + 1*(2*2 - (-1)*3) = 1*(1-6) - 1*(-2-9) + 1*(4+3) = -5 + 11 + 7 = 13.",
+        "Since det(A) = 13 ≠ 0, the coefficient matrix is invertible.",
+        "By Cramer's rule / Invertible Matrix Theorem, the system has a unique solution.",
+        "Solve the system to verify: x=1, y=2, z=3 satisfies all three equations.",
+        "The three planes intersect at exactly one point."
+      ],
+      "verifierCheck": "Solving the system via Gaussian elimination: subtract 2 times first equation from second to get -3y+z=2, subtract 3 times first from third to get -y-4z=-16; solving yields z=50/13, y=8/13, x=20/13, a unique solution, so the planes intersect at a single point.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Plane Geometry Insight",
+          "idea": "Three non-parallel planes with linearly independent normals meet at one point.",
+          "kind": "insight",
+          "seconds": 10,
+          "steps": [
+            "Extract normal vectors: n₁=(1,1,1), n₂=(2,-1,3), n₃=(3,2,-1).",
+            "Check linear independence: no scalar multiples, no coplanar combination.",
+            "Independent normals ⇒ planes not parallel, not sharing a line ⇒ unique intersection."
+          ]
+        },
+        {
+          "name": "Determinant Non-Zero",
+          "idea": "Coefficient matrix determinant ≠ 0 ⇒ unique solution.",
+          "kind": "shortcut",
+          "seconds": 15,
+          "steps": [
+            "Form 3x3 matrix from coefficients: [[1,1,1],[2,-1,3],[3,2,-1]].",
+            "Compute det = 1(1-6) - 1(-2-9) + 1(4+3) = -5 + 11 + 7 = 13.",
+            "Determinant 13 ≠ 0, so planes intersect at a unique point."
+          ]
+        },
+        {
+          "name": "Row Echelon Check",
+          "idea": "Gaussian elimination reveals rank 3 = 3 variables.",
+          "kind": "shortcut",
+          "seconds": 20,
+          "steps": [
+            "Write augmented matrix, eliminate x from R2, R3 using R1.",
+            "R2→R2-2R1: [0, -3, 1 | 2]; R3→R3-3R1: [0, -1, -4 | -16].",
+            "Eliminate y from R3 using R2: R3→3R3-R2: [0, 0, -13 | -50].",
+            "Three non-zero rows ⇒ rank 3 = variables ⇒ unique point."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-09T12:22:48.282Z"
+    },
+    {
+      "id": "264761d5cc603899",
+      "exam": "jee",
+      "paperSlug": "full-2026-12-09-jee-paper2b",
+      "paperTitle": "JEE Main — Paper 2B (B.Planning) (Full Paper)",
+      "paperPath": "jee/mock-tests/full-2026-12-09-jee-paper2b.html",
+      "paperFile": "full-2026-12-09-jee-paper2b.json",
+      "questionNumber": 8,
+      "section": "Mathematics",
+      "question": "The sphere |r| = 5 intersects the plane r·(i+2j+2k) = 9. The radius of the circle of intersection is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "3",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "4",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "5",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "2",
+          "correct": false
+        }
+      ],
+      "key": "B",
+      "answer": "B",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Sphere radius R = 5, center at origin.",
+        "Plane: r·(1,2,2) = 9. Normal magnitude = √(1²+2²+2²) = 3.",
+        "Distance from origin to plane d = |9|/3 = 3.",
+        "Circle radius r = √(R² - d²) = √(25 - 9) = √16 = 4.",
+        "Option B corresponds to 4."
+      ],
+      "verifierCheck": "The sphere has center at the origin and radius R = 5. The plane equation is r·(i+2j+2k) = 9, where the normal vector n = (1,2,2) has magnitude |n| = √(1²+2²+2²) = 3. The perpendicular distance from the origin to the plane is d = |9|/|n| = 9/3 = 3. Since d < R, the intersection is a circle with radius r = √(R² - d²) = √(25 - 9) = √16 = 4.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "3-4-5 Insight",
+          "idea": "Distance 3 and sphere radius 5 form a 3-4-5 right triangle, so circle radius is 4.",
+          "kind": "insight",
+          "seconds": 5,
+          "steps": [
+            "Compute plane distance: |9|/√(1²+2²+2²)=9/3=3.",
+            "Recognize 3, ?, 5 as Pythagorean triple → missing leg is 4."
+          ]
+        },
+        {
+          "name": "Invariant Formula",
+          "idea": "Use the invariant r² = R² - d² for sphere-plane intersection.",
+          "kind": "invariant",
+          "seconds": 8,
+          "steps": [
+            "Sphere radius R = 5.",
+            "Plane distance d = 9/|(1,2,2)| = 3.",
+            "r = √(25 - 9) = 4."
+          ]
+        },
+        {
+          "name": "Distance Shortcut",
+          "idea": "Quickly apply distance from origin to plane and Pythagoras.",
+          "kind": "shortcut",
+          "seconds": 10,
+          "steps": [
+            "Normal magnitude = √(1+4+4)=3.",
+            "Distance d = 9/3 = 3.",
+            "Circle radius = √(5² - 3²) = √16 = 4."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-09T12:24:19.984Z"
+    },
+    {
+      "id": "6afdb9c043036241",
+      "exam": "jee",
+      "paperSlug": "full-2026-12-09-jee-paper2b",
+      "paperTitle": "JEE Main — Paper 2B (B.Planning) (Full Paper)",
+      "paperPath": "jee/mock-tests/full-2026-12-09-jee-paper2b.html",
+      "paperFile": "full-2026-12-09-jee-paper2b.json",
+      "questionNumber": 9,
+      "section": "Mathematics",
+      "question": "In a random walk on a regular graph with degree d, the second moment method shows that the probability that the walk returns to the starting vertex after 2 steps is at least:",
+      "options": [
+        {
+          "label": "A",
+          "text": "1/d^2",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "1/d",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "2/d",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "1/(2d)",
+          "correct": false
+        }
+      ],
+      "key": "B",
+      "answer": "B",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Let G be a d-regular graph and X_0, X_1, X_2 be the random walk starting at vertex v.",
+        "The probability of returning to v after 2 steps is P(X_2 = v) = sum_{u ~ v} P(X_1 = u) P(X_2 = v | X_1 = u).",
+        "Since the graph is d-regular, P(X_1 = u) = 1/d for each neighbor u of v, and P(X_2 = v | X_1 = u) = 1/d because u has degree d.",
+        "Thus P(X_2 = v) = sum_{u ~ v} (1/d)(1/d) = d * (1/d^2) = 1/d.",
+        "This is an exact equality, so the probability is exactly 1/d, which is trivially at least 1/d."
+      ],
+      "verifierCheck": "In a random walk on a d-regular graph, the probability of returning to the starting vertex after exactly 2 steps is calculated by summing over all possible intermediate vertices. From the starting vertex v, the walk moves to one of d neighbors with probability 1/d each. From a neighbor u, the probability of returning to v in the next step is 1/d (since u has degree d and v is one of its neighbors). The probability of the path v → u → v is (1/d) * (1/d) = 1/d². Since there are d distinct neighbors u, and these paths are mutually exclusive, the total return probability is d * (1/d²) = 1/d. This holds for any d-regular graph without self-loops. The second moment method is not strictly needed for this exact calculation, but it would yield the same lower bound.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Degree Sum Rule",
+          "idea": "Sum of transition probs to neighbors equals 1/d per neighbor",
+          "kind": "insight",
+          "seconds": 3,
+          "steps": [
+            "Start at vertex v (degree d).",
+            "Step 1: Must move to a neighbor u (prob 1/d each).",
+            "Step 2: From u, prob to return to v is 1/d.",
+            "Total prob = d * (1/d)*(1/d) = 1/d."
+          ]
+        },
+        {
+          "name": "Path Counting",
+          "idea": "Count 2-step return paths vs total paths",
+          "kind": "shortcut",
+          "seconds": 4,
+          "steps": [
+            "Total 2-step paths from v: d * d = d^2.",
+            "Return paths: v->u->v for each neighbor u.",
+            "Number of return paths = d.",
+            "Probability = d / d^2 = 1/d."
+          ]
+        },
+        {
+          "name": "Neighbor Symmetry",
+          "idea": "Each neighbor contributes equally to return prob",
+          "kind": "estimate",
+          "seconds": 5,
+          "steps": [
+            "Probability to go to specific neighbor = 1/d.",
+            "Probability to return from that neighbor = 1/d.",
+            "Contribution per neighbor = 1/d^2.",
+            "Sum over d neighbors = d * (1/d^2) = 1/d."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-09T12:25:36.292Z"
+    },
+    {
+      "id": "cae3e36518f6ce69",
+      "exam": "jee",
+      "paperSlug": "full-2026-12-09-jee-paper2b",
+      "paperTitle": "JEE Main — Paper 2B (B.Planning) (Full Paper)",
+      "paperPath": "jee/mock-tests/full-2026-12-09-jee-paper2b.html",
+      "paperFile": "full-2026-12-09-jee-paper2b.json",
+      "questionNumber": 10,
+      "section": "Mathematics",
+      "question": "For a non-zero complex number z, the identity (zʷ)ᵛ = zʷᵛ holds:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Always, for any complex w and v.",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "Only if w and v are integers.",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "Only if w is an integer.",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "Only modulo the multi-valued nature, requiring consistent branch selection.",
+          "correct": true
+        }
+      ],
+      "key": "D",
+      "answer": "D",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Define complex exponentiation: z^w = exp(w log z) where log z is multi-valued: log z = ln|z| + i(arg z + 2πk) for k ∈ ℤ.",
+        "Compute (z^w)^v = exp(v log(z^w)) = exp(v (w log z + 2πi m)) for some m ∈ ℤ due to multi-valued log.",
+        "Compute z^{wv} = exp(wv log z).",
+        "Compare: (z^w)^v = exp(wv log z + 2πi v m) = z^{wv} exp(2πi v m).",
+        "Equality holds iff exp(2πi v m) = 1 for all relevant m, which requires v ∈ ℤ. However, even if v ∉ ℤ, equality can hold for specific branch choices (consistent branch selection).",
+        "The identity holds only modulo the multi-valued nature, requiring consistent branch selection."
+      ],
+      "verifierCheck": "The identity (z^w)^v = z^{wv} fails in general for complex numbers due to the multi-valued nature of complex exponentiation. For z = e^{iθ}, w = 1/2, v = 2, the principal branch gives (z^{1/2})^2 = (e^{iθ/2})^2 = e^{iθ} = z, but z^{(1/2)·2} = z^1 = z, which accidentally agrees. However, for z = -1, w = 2, v = 1/2: ((-1)^2)^{1/2} = 1^{1/2} = 1 (principal), while (-1)^{2·1/2} = (-1)^1 = -1. The discrepancy arises because (z^w)^v = exp(v Log(exp(w Log z))) = exp(v(w Log z + 2πi k)) = z^{wv} exp(2πi v k), while z^{wv} = exp(wv Log z + 2πi m). Equality requires exp(2πi v k) = exp(2πi m) for some integers k,m, which holds only when v is an integer or with consistent branch choices. Thus the identity holds only modulo multi-valuedness with consistent branch selection.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Option Elimination",
+          "idea": "Use single counterexample to eliminate A,B,C instantly",
+          "kind": "estimate",
+          "seconds": 3,
+          "steps": [
+            "z=-1, w=2, v=1/2 breaks identity",
+            "A (always) is false",
+            "B (only integers) false since w=2,v=1/2 not both integers",
+            "C (only w integer) false since w=2 integer but fails",
+            "Only D remains: multi-valued consistency needed"
+          ]
+        },
+        {
+          "name": "Branch Cut Test",
+          "idea": "Test with z=-1, w=2, v=1/2 to expose multi-valued failure",
+          "kind": "insight",
+          "seconds": 5,
+          "steps": [
+            "Pick z=-1 (non-zero)",
+            "Set w=2, v=1/2",
+            "Compute LHS: ((-1)^2)^(1/2) = 1^(1/2) = 1",
+            "Compute RHS: (-1)^(2*1/2) = (-1)^1 = -1",
+            "LHS ≠ RHS, identity fails generally"
+          ]
+        },
+        {
+          "name": "Integer Exponent Check",
+          "idea": "Verify identity holds when exponents are integers",
+          "kind": "shortcut",
+          "seconds": 8,
+          "steps": [
+            "If w,v integers, z^w single-valued",
+            "(z^w)^v = z^(wv) by repeated multiplication",
+            "No branch ambiguity for integer powers",
+            "Options A,B,C claim always/only integers",
+            "Counterexample above disproves A,B,C"
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-09T12:26:23.006Z"
+    },
+    {
+      "id": "eb4b4fd69a995bae",
+      "exam": "jee",
+      "paperSlug": "full-2026-12-09-jee-paper2b",
+      "paperTitle": "JEE Main — Paper 2B (B.Planning) (Full Paper)",
+      "paperPath": "jee/mock-tests/full-2026-12-09-jee-paper2b.html",
+      "paperFile": "full-2026-12-09-jee-paper2b.json",
+      "questionNumber": 2,
+      "section": "Mathematics",
+      "question": "Consider the series ∑_{n=1}^{∞} x^n / n^2 on the interval [−1, 1]. Which of the following statements is true?",
+      "options": [
+        {
+          "label": "A",
+          "text": "The series converges pointwise but not uniformly on [−1, 1].",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "The series converges uniformly on [−1, 1] and its sum is continuous there.",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "Termwise differentiation of the series is valid on (−1, 1) because the original series converges uniformly.",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "The Weierstrass M‑test fails because ∑ 1/n^2 diverges.",
+          "correct": false
+        }
+      ],
+      "key": "B",
+      "answer": "B",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "For all x in [-1,1], |x^n/n^2| ≤ 1/n^2.",
+        "The series ∑ 1/n^2 converges.",
+        "By the Weierstrass M-test, the given series converges uniformly on [-1,1].",
+        "Uniform convergence of continuous terms implies the sum is continuous on [-1,1]."
+      ],
+      "verifierCheck": "For all x in [-1,1], |x^n/n^2| ≤ 1/n^2, and ∑_{n=1}^∞ 1/n^2 converges. Thus the Weierstrass M-test gives uniform convergence on [-1,1]. Since each partial sum is continuous and the convergence is uniform, the sum is continuous there. Therefore B is true.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "M-test bound",
+          "idea": "A constant p-series bound kills all x-dependence, so uniform convergence is immediate.",
+          "kind": "insight",
+          "seconds": 7,
+          "steps": [
+            "On [-1,1], |x| <= 1, so |x^n/n^2| <= 1/n^2 for every x.",
+            "The comparison series sum 1/n^2 converges since p=2>1.",
+            "Weierstrass M-test gives uniform convergence on the whole interval.",
+            "Each term is continuous; a uniform limit of continuous functions is continuous."
+          ]
+        },
+        {
+          "name": "Endpoint dominance",
+          "idea": "If the endpoint absolute series converges, the same bound works inside, giving uniform convergence.",
+          "kind": "shortcut",
+          "seconds": 10,
+          "steps": [
+            "At x=1, the series is sum 1/n^2, absolutely convergent.",
+            "At x=-1, terms are (-1)^n/n^2, also absolutely convergent.",
+            "For |x| <= 1, |x^n/n^2| <= 1/n^2; endpoint convergence dominates the interval.",
+            "So convergence is uniform and the sum is continuous; choose B."
+          ]
+        },
+        {
+          "name": "Eliminate distractors",
+          "idea": "Two options contain obvious false reasons; then B is the surviving true statement.",
+          "kind": "shortcut",
+          "seconds": 12,
+          "steps": [
+            "D says sum 1/n^2 diverges, but p=2>1 means it converges; D is false.",
+            "C gives a wrong justification: uniform convergence of the original series alone is not the right reason for termwise differentiation.",
+            "A contradicts the M-test bound |x^n/n^2| <= 1/n^2; A is false.",
+            "Thus B is the only true option."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-09T20:12:33.735Z"
+    },
+    {
+      "id": "fd4af84edc14cb5a",
+      "exam": "jee",
+      "paperSlug": "full-2026-12-09-jee-paper2b",
+      "paperTitle": "JEE Main — Paper 2B (B.Planning) (Full Paper)",
+      "paperPath": "jee/mock-tests/full-2026-12-09-jee-paper2b.html",
+      "paperFile": "full-2026-12-09-jee-paper2b.json",
+      "questionNumber": 4,
+      "section": "Mathematics",
+      "question": "A 10 m ladder rests against a vertical wall. The foot of the ladder is pulled away from the wall at 1 m/s. How fast is the top descending when the foot is 6 m from the wall?",
+      "options": [
+        {
+          "label": "A",
+          "text": "-0.75 m/s",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "-0.5 m/s",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "-1 m/s",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "-0.6 m/s",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Let x be the distance of the foot from the wall and y be the height of the top: x^2 + y^2 = 10^2.",
+        "Differentiate with respect to time: 2x(dx/dt) + 2y(dy/dt) = 0.",
+        "Given x = 6, dx/dt = 1 m/s, and y = sqrt(100 - 36) = 8 m.",
+        "So dy/dt = -(x/y)(dx/dt) = -(6/8)(1) = -0.75 m/s."
+      ],
+      "verifierCheck": "Using x^2 + y^2 = 10^2, at x = 6 m the height is y = sqrt(100 - 36) = 8 m. Differentiating gives 2x(dx/dt) + 2y(dy/dt) = 0, so dy/dt = -(x/y)(dx/dt) = -(6/8)(1) = -0.75 m/s. Thus the top descends at 0.75 m/s, which is option A.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "6-8-10 Ratio",
+          "idea": "The ladder gives a 6-8-10 triangle, so the top's speed is just the foot's speed scaled by the side ratio 6:8.",
+          "kind": "insight",
+          "seconds": 5,
+          "steps": [
+            "At x=6, the height is 8, so the triangle is 6-8-10.",
+            "The top's vertical speed fraction is horizontal side / vertical side = 6/8 = 3/4.",
+            "Foot speed is 1 m/s, so top descends at 0.75 m/s, i.e. -0.75 m/s."
+          ]
+        },
+        {
+          "name": "Sign and Scale",
+          "idea": "Sign plus side ratio eliminates the wrong magnitudes instantly.",
+          "kind": "estimate",
+          "seconds": 8,
+          "steps": [
+            "Foot moving away means the top moves downward, so the answer must be negative.",
+            "At x=6, height is 8, so the speed scale is 6/8 = 3/4.",
+            "Thus magnitude is 0.75 m/s; only option A fits."
+          ]
+        },
+        {
+          "name": "Triangle Similarity",
+          "idea": "Fixed ladder length makes the velocity components follow the same side ratio as the right triangle.",
+          "kind": "shortcut",
+          "seconds": 10,
+          "steps": [
+            "The 6-8-10 triangle has horizontal:vertical = 6:8 = 3:4.",
+            "Foot's horizontal speed is 1, so top's vertical speed is 3/4 of that.",
+            "Direction is downward, giving -0.75 m/s."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-09T20:13:15.614Z"
+    },
+    {
+      "id": "8e77e04b34036b7c",
+      "exam": "jee",
+      "paperSlug": "full-2026-12-09-jee-paper2b",
+      "paperTitle": "JEE Main — Paper 2B (B.Planning) (Full Paper)",
+      "paperPath": "jee/mock-tests/full-2026-12-09-jee-paper2b.html",
+      "paperFile": "full-2026-12-09-jee-paper2b.json",
+      "questionNumber": 5,
+      "section": "Mathematics",
+      "question": "Given an approximate solution x̂ for the linear system A x = b, the normwise backward error η is calculated as:",
+      "options": [
+        {
+          "label": "A",
+          "text": "‖r‖ / (‖A‖ ‖x̂‖ + ‖b‖) where r = b − A x̂",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "‖r‖ / (‖A‖ ‖b‖ + ‖x̂‖) where r = b − A x̂",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "‖r‖ / (‖A‖ ‖x̂‖) where r = b − A x̂",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "‖r‖ / ‖b‖ where r = b − A x̂",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Compute residual r = b − A x̂.",
+        "For normwise backward error, measure perturbation needed in both A and b relative to data scale.",
+        "The standard formula is η = ‖r‖ / (‖A‖ ‖x̂‖ + ‖b‖)."
+      ],
+      "verifierCheck": "The normwise backward error for an approximate solution x̂ of A x = b is defined by the smallest perturbations ΔA and Δb such that (A+ΔA)x̂ = b+Δb, measured normwise. The standard bound is η = ||r|| / (||A|| ||x̂|| + ||b||), where r = b − A x̂. This matches option A. Options B, C, and D use incorrect denominator terms or omit the perturbation allowance for A.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "A-x-plus-b Mnemonic",
+          "idea": "Remember denominator as 'norm A times norm x plus norm b'.",
+          "kind": "mnemonic",
+          "seconds": 5,
+          "steps": [
+            "Numerator is always residual r = b − A x̂.",
+            "Denominator for backward error: ‖A‖‖x̂‖ + ‖b‖.",
+            "Match option A."
+          ]
+        },
+        {
+          "name": "Dimension Check",
+          "idea": "Only one option keeps the denominator as A-acting-on-x plus b, both same type as b.",
+          "kind": "shortcut",
+          "seconds": 8,
+          "steps": [
+            "A x̂ has the same dimensions/type as b, so ‖A‖‖x̂‖ and ‖b‖ can be added.",
+            "Options B, C, D either mix incompatible terms or omit a perturbation.",
+            "Choose A."
+          ]
+        },
+        {
+          "name": "Perturbation Balance",
+          "idea": "Backward error measures smallest changes to A and b that make x exact; both terms must appear in the denominator.",
+          "kind": "insight",
+          "seconds": 10,
+          "steps": [
+            "Ask: how much can A and b be perturbed so x becomes exact?",
+            "Residual r is bounded by η(‖A‖‖x̂‖ + ‖b‖).",
+            "Solve for η: denominator is the sum of A-part and b-part.",
+            "Option A matches: ‖r‖/(‖A‖‖x̂‖ + ‖b‖)."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-09T20:13:47.718Z"
+    },
+    {
+      "id": "3f1dab0b8ec8beb6",
+      "exam": "jee",
+      "paperSlug": "full-2026-12-09-jee-paper2b",
+      "paperTitle": "JEE Main — Paper 2B (B.Planning) (Full Paper)",
+      "paperPath": "jee/mock-tests/full-2026-12-09-jee-paper2b.html",
+      "paperFile": "full-2026-12-09-jee-paper2b.json",
+      "questionNumber": 6,
+      "section": "Mathematics",
+      "question": "For the quadratic form Q(x,y)=3x²+4xy+2y², what is its signature (p,q,r) according to Sylvester's law of inertia?",
+      "options": [
+        {
+          "label": "A",
+          "text": "(2,0,0)",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "(0,2,0)",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "(1,1,0)",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(1,0,1)",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Write the symmetric matrix of Q: [[3,2],[2,2]].",
+        "Check leading principal minors: Δ1=3>0 and Δ2=6-4=2>0.",
+        "By Sylvester's criterion, both eigenvalues are positive.",
+        "Thus the signature is (p,q,r)=(2,0,0)."
+      ],
+      "verifierCheck": "The symmetric matrix of Q is A = [[3,2],[2,2]], since 4xy contributes off-diagonal entries 2 and 2. Its determinant is 3*2 - 2*2 = 2 > 0, and its trace is 3+2 = 5 > 0. Therefore both eigenvalues are positive, so the form is positive definite. By Sylvester’s law of inertia, the signature is (p,q,r) = (2,0,0), corresponding to option A.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Trace-det signs",
+          "idea": "For a 2x2 symmetric matrix, det sign plus trace sign fixes both eigenvalue signs.",
+          "kind": "insight",
+          "seconds": 6,
+          "steps": [
+            "Matrix M = [[3,2],[2,2]].",
+            "det M = 6 - 4 = 2 > 0, so eigenvalues have the same sign.",
+            "trace M = 3 + 2 = 5 > 0, so that common sign is positive.",
+            "Hence both eigenvalues are positive: signature (2,0,0)."
+          ]
+        },
+        {
+          "name": "Leading minors",
+          "idea": "Check the 2x2 symmetric matrix's principal minors; both positive means positive definite.",
+          "kind": "shortcut",
+          "seconds": 12,
+          "steps": [
+            "Matrix: diagonal entries 3 and 2; off-diagonal is half of 4xy, so 2.",
+            "First principal minor = 3 > 0.",
+            "Second principal minor/determinant = 3*2 - 2^2 = 2 > 0.",
+            "Positive definite gives two positive eigenvalues, so signature (2,0,0)."
+          ]
+        },
+        {
+          "name": "Complete square",
+          "idea": "Rewrite the form as a sum of positive squares, revealing both signs at once.",
+          "kind": "shortcut",
+          "seconds": 20,
+          "steps": [
+            "3x^2+4xy = 3(x+2y/3)^2 - 4y^2/3.",
+            "Add 2y^2: Q = 3(x+2y/3)^2 + (2 - 4/3)y^2.",
+            "So Q = 3(x+2y/3)^2 + (2/3)y^2.",
+            "Both squared terms have positive coefficients, so signature is (2,0,0)."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-09T20:14:19.433Z"
+    },
+    {
+      "id": "266ae9a2be48815f",
+      "exam": "jee",
+      "paperSlug": "full-2026-12-09-jee-paper2b",
+      "paperTitle": "JEE Main — Paper 2B (B.Planning) (Full Paper)",
+      "paperPath": "jee/mock-tests/full-2026-12-09-jee-paper2b.html",
+      "paperFile": "full-2026-12-09-jee-paper2b.json",
+      "questionNumber": 8,
+      "section": "Mathematics",
+      "question": "A sequence is defined by a cubic polynomial f(n) with f(0)=2, f(1)=5, f(2)=12, f(3)=23. Using Newton's forward interpolation formula, the value of f(5) is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "57",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "48",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "62",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "51",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Compute first differences: 3, 7, 11.",
+        "Compute second differences: 4, 4.",
+        "The second difference is constant, so next first difference is 15, then 19.",
+        "Thus f(4)=23+15=38 and f(5)=38+19=57."
+      ],
+      "verifierCheck": "Finite differences are f: 2, 5, 12, 23; first differences: 3, 7, 11; second differences: 4, 4; third difference: 0. Extending the constant second difference 4 gives next first differences 15 and 19, so f(4)=23+15=38 and f(5)=38+19=57. Equivalently, the polynomial is f(n)=2n^2+n+2, so f(5)=50+5+2=57.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Difference Ladder",
+          "idea": "Continue the visible finite-difference pattern quickly.",
+          "kind": "shortcut",
+          "seconds": 8,
+          "steps": [
+            "Terms: 2, 5, 12, 23.",
+            "First differences: 3, 7, 11; they rise by 4.",
+            "Next first differences: 15, 19.",
+            "f(4)=23+15=38; f(5)=38+19=57."
+          ]
+        },
+        {
+          "name": "Pattern Shift",
+          "idea": "Subtract 2 to reveal n(2n+1).",
+          "kind": "insight",
+          "seconds": 12,
+          "steps": [
+            "Values minus 2: 0, 3, 10, 21.",
+            "These fit n(2n+1): 1x3, 2x5, 3x7.",
+            "For n=5, 5x11=55.",
+            "Add back 2: 55+2=57."
+          ]
+        },
+        {
+          "name": "Newton Mini Formula",
+          "idea": "Use Newton forward terms; third difference is zero.",
+          "kind": "shortcut",
+          "seconds": 18,
+          "steps": [
+            "Differences: f0=2, delta f0=3, delta^2 f0=4, delta^3 f0=0.",
+            "f(5)=2+5(3)+C(5,2)(4)+C(5,3)(0).",
+            "=2+15+40=57."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-09T20:14:53.643Z"
+    },
+    {
+      "id": "6ce0c60e6b395d07",
+      "exam": "jee",
+      "paperSlug": "full-2026-12-09-jee-paper2b",
+      "paperTitle": "JEE Main — Paper 2B (B.Planning) (Full Paper)",
+      "paperPath": "jee/mock-tests/full-2026-12-09-jee-paper2b.html",
+      "paperFile": "full-2026-12-09-jee-paper2b.json",
+      "questionNumber": 9,
+      "section": "Mathematics",
+      "question": "The reduction of a dense n×n matrix to Hessenberg form requires (10/3)n³ floating point operations. For n = 150, the approximate number of flops is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "1.13×10⁷",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "1.13×10⁸",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "1.13×10⁶",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "1.13×10⁹",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Compute n³ for n = 150: 150³ = 3,375,000.",
+        "Multiply by 10/3: (10/3) × 3,375,000 = 11,250,000.",
+        "Express in scientific notation: 11,250,000 ≈ 1.13×10⁷."
+      ],
+      "verifierCheck": "Compute n^3 for n=150: 150^3 = 3,375,000. Multiply by 10/3: (10/3)(3,375,000) = 10 × 1,125,000 = 11,250,000. This is approximately 1.13×10^7, matching option A.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Cancel the 3",
+          "idea": "The 10/3 cancels one factor of 3 inside 150³, leaving a quick multiplication.",
+          "kind": "insight",
+          "seconds": 5,
+          "steps": [
+            "Write (10/3)×150³ = 10×(150³/3).",
+            "Since 150/3=50, get 10×50×150².",
+            "150²=22,500, so 10×50×22,500=11,250,000.",
+            "This is about 1.13×10⁷."
+          ]
+        },
+        {
+          "name": "Front digits",
+          "idea": "Use 15³ and powers of ten to avoid full 150³ arithmetic.",
+          "kind": "shortcut",
+          "seconds": 6,
+          "steps": [
+            "Ignore zeros: 15³ = 3,375.",
+            "150³ = 3.375×10⁶.",
+            "Multiply by 10/3: 3.375×3.333 ≈ 11.25.",
+            "Thus 1.125×10⁷ ≈ 1.13×10⁷, option A."
+          ]
+        },
+        {
+          "name": "Magnitude check",
+          "idea": "Estimate n³ in millions, then scale by about 3.3; options span very different powers of 10.",
+          "kind": "estimate",
+          "seconds": 8,
+          "steps": [
+            "150³ ≈ 3.375×10⁶.",
+            "(10/3) ≈ 3.33.",
+            "3.375×3.33 ≈ 11.25.",
+            "So result ≈ 11.25×10⁶ = 1.125×10⁷, matching A."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-09T20:15:09.729Z"
+    },
+    {
+      "id": "59ada852c28c55a2",
+      "exam": "jee",
+      "paperSlug": "full-2026-12-09-jee-paper2b",
+      "paperTitle": "JEE Main — Paper 2B (B.Planning) (Full Paper)",
+      "paperPath": "jee/mock-tests/full-2026-12-09-jee-paper2b.html",
+      "paperFile": "full-2026-12-09-jee-paper2b.json",
+      "questionNumber": 10,
+      "section": "Mathematics",
+      "question": "The Jarzynski equality ⟨exp(-W/k_BT)⟩ = exp(-ΔF/k_BT) allows estimation of equilibrium free-energy difference ΔF from non-equilibrium work measurements. A major practical difficulty in applying this equality is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "The exponential average is dominated by rare low-work events and converges slowly",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "It only applies to systems at constant volume",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "The work W must be measured in the reversible limit",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "It requires knowledge of the transmission coefficient κ",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Recall Jarzynski equality uses average of exp(-W/kBT).",
+        "Exponential weighting makes low-work trajectories contribute most.",
+        "Such rare events are sampled infrequently in finite non-equilibrium measurements.",
+        "Therefore convergence is slow and practical estimation is difficult."
+      ],
+      "verifierCheck": "The Jarzynski equality involves ⟨e^{-W/k_BT}⟩, an exponential average. Since e^{-W/k_BT} grows rapidly as W becomes small or negative, the average is dominated by rare trajectories with low work, while typical trajectories contribute little. Therefore direct estimation requires sampling these rare events, causing slow convergence in practice. The other options are not general limitations: the equality is not restricted to constant volume, does not require reversible work, and does not require a transmission coefficient.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Rare low-work weighting",
+          "idea": "The exponential weights rare low-work trajectories so heavily that they decide the average.",
+          "kind": "insight",
+          "seconds": 5,
+          "steps": [
+            "exp(-W/kBT) is largest when W is unusually low.",
+            "Ordinary trajectories contribute little to the exponential average.",
+            "Thus convergence depends on rare events, exactly option A."
+          ]
+        },
+        {
+          "name": "Exponential cue",
+          "idea": "The exp inside an average is the red flag for rare-event domination.",
+          "kind": "shortcut",
+          "seconds": 8,
+          "steps": [
+            "Spot ⟨exp(-W/kBT)⟩: exponential inside an average, not a simple mean.",
+            "Recall such averages are controlled by rare low-W tails, so sampling converges slowly.",
+            "Match to option A."
+          ]
+        },
+        {
+          "name": "Eliminate false extras",
+          "idea": "Check options B-D for unstated conditions; none are part of Jarzynski.",
+          "kind": "estimate",
+          "seconds": 10,
+          "steps": [
+            "B requires constant volume; Jarzynski is not limited that way.",
+            "C requires reversible W; the equality is for non-equilibrium work.",
+            "D needs κ; not present in the equality.",
+            "Only A remains."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-09T20:15:37.752Z"
+    },
+    {
+      "id": "a0842de966f49b90",
+      "exam": "jee",
+      "paperSlug": "full-2026-12-09-jee-paper2b",
+      "paperTitle": "JEE Main — Paper 2B (B.Planning) (Full Paper)",
+      "paperPath": "jee/mock-tests/full-2026-12-09-jee-paper2b.html",
+      "paperFile": "full-2026-12-09-jee-paper2b.json",
+      "questionNumber": 13,
+      "section": "Mathematics",
+      "question": "The expression of cos^5 θ as a linear combination of cos θ, cos 3θ, cos 5θ is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "(10 cos θ + 5 cos 3θ + cos 5θ)/16",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "(5 cos θ + 10 cos 3θ + cos 5θ)/16",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "(cos θ + 5 cos 3θ + 10 cos 5θ)/16",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(10 cos θ + cos 3θ + 5 cos 5θ)/16",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Use Euler's formula: cos θ = (e^{iθ}+e^{-iθ})/2.",
+        "Expand cos^5 θ and pair conjugate exponentials to get cos θ, cos 3θ, cos 5θ terms.",
+        "Coefficients become (10 cos θ + 5 cos 3θ + cos 5θ)/16."
+      ],
+      "verifierCheck": "Using Euler's formula, cos^5θ = ((e^{iθ}+e^{-iθ})/2)^5 = (1/32)(e^{5iθ}+5e^{3iθ}+10e^{iθ}+10e^{-iθ}+5e^{-3iθ}+e^{-5iθ}) = (1/32)(2cos5θ+10cos3θ+20cosθ) = (10cosθ+5cos3θ+cos5θ)/16, which is option A.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Binomial Pattern",
+          "idea": "Odd power cos^5 keeps odd harmonics, and binomial row 5 supplies the coefficients 10,5,1 in that order.",
+          "kind": "insight",
+          "seconds": 7,
+          "steps": [
+            "cos^5θ expands only into odd harmonics: cosθ, cos3θ, cos5θ.",
+            "Use binomial row 5: coefficients C(5,2)=10, C(5,1)=5, C(5,0)=1.",
+            "Assign 10 to cosθ, 5 to cos3θ, and 1 to cos5θ.",
+            "So cos^5θ=(10 cosθ+5 cos3θ+cos5θ)/16."
+          ]
+        },
+        {
+          "name": "One Angle Test",
+          "idea": "At θ=π/6, only option A matches the exact value of cos^5θ.",
+          "kind": "estimate",
+          "seconds": 18,
+          "steps": [
+            "At θ=π/6: cosθ=√3/2, cos3θ=0, cos5θ=-√3/2.",
+            "LHS cos^5θ=(√3/2)^5=9√3/32.",
+            "A gives (10√3/2-√3/2)/16=9√3/32.",
+            "B gives √3/8, C gives -9√3/32, D gives 5√3/32; none match.",
+            "Therefore A."
+          ]
+        },
+        {
+          "name": "Highest Harmonic",
+          "idea": "Fix the cos5θ coefficient from the leading exponential term, then test one angle to break the tie.",
+          "kind": "shortcut",
+          "seconds": 28,
+          "steps": [
+            "In (a cosθ+b cos3θ+c cos5θ)/16, the e^{i5θ} coefficient is c/32.",
+            "In cos^5θ, the leading e^{i5θ} coefficient is (1/2)^5=1/32, so c=1.",
+            "Only A and B have numerator cos5θ coefficient c=1.",
+            "Test θ=π/3: LHS=(1/2)^5=1/32.",
+            "A gives (5-5+1/2)/16=1/32; B gives (5/2-10+1/2)/16≠1/32.",
+            "Hence A."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-09T20:16:30.579Z"
+    },
+    {
+      "id": "62f065216318572f",
+      "exam": "jee",
+      "paperSlug": "full-2026-12-09-jee-paper2b",
+      "paperTitle": "JEE Main — Paper 2B (B.Planning) (Full Paper)",
+      "paperPath": "jee/mock-tests/full-2026-12-09-jee-paper2b.html",
+      "paperFile": "full-2026-12-09-jee-paper2b.json",
+      "questionNumber": 15,
+      "section": "Mathematics",
+      "question": "In the binomial expansion of (cos θ + i sin θ)^n, which statement about the terms is correct?",
+      "options": [
+        {
+          "label": "A",
+          "text": "All terms are real for any complex base.",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "Cancellation due to i² = –1 often occurs in complex expansions.",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "Symmetry of binomial coefficients is lost for complex coefficients.",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "Real‑coefficient expansions always have conjugate pairing.",
+          "correct": false
+        }
+      ],
+      "key": "B",
+      "answer": "B",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Use De Moivre: (cos θ + i sin θ)^n = cos(nθ)+i sin(nθ).",
+        "In the binomial expansion, powers of i arise, and using i² = –1 combines terms and produces cancellations/sign changes.",
+        "Binomial coefficients remain symmetric, and not all terms are real, so option B is correct."
+      ],
+      "verifierCheck": "Expanding (cos θ + i sin θ)^n as Σ_{k=0}^n C(n,k)(cos θ)^{n-k}(i sin θ)^k produces factors i^k. Since i² = –1, i³ = –i, i⁴ = 1, etc., the terms alternate between real and imaginary parts and acquire alternating signs. For example, n=2 gives cos²θ + 2i cosθ sinθ − sin²θ = (cos²θ − sin²θ) + i(2 sinθ cosθ), exactly cos 2θ + i sin 2θ. Thus cancellation/rearrangement due to i² = –1 is the correct feature; A, C, and D are false or irrelevant here.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "i² cancellation",
+          "idea": "Seeing i in the binomial base signals alternating powers of i, so i² = -1 must simplify/cancel terms.",
+          "kind": "insight",
+          "seconds": 4,
+          "steps": [
+            "Expand (a+ib)^n: each term has C(n,k)a^(n-k)(ib)^k.",
+            "Powers of i cycle 1, i, -1, -i; i² = -1 mixes real and imaginary parts.",
+            "Option B directly names this cancellation phenomenon."
+          ]
+        },
+        {
+          "name": "Powers of i",
+          "idea": "Recall the i-power cycle and connect it to complex binomial simplification.",
+          "kind": "mnemonic",
+          "seconds": 6,
+          "steps": [
+            "In the expansion, each k-th term carries a factor i^k.",
+            "Even k gives real ± terms; odd k gives imaginary ±i terms.",
+            "The i² = -1 step causes cancellations during expansion.",
+            "This matches option B."
+          ]
+        },
+        {
+          "name": "Option scan",
+          "idea": "Eliminate overbroad options by checking whether they can hold for all cases.",
+          "kind": "shortcut",
+          "seconds": 8,
+          "steps": [
+            "A says all terms are real for any complex base: false when odd powers of i appear.",
+            "C says binomial coefficient symmetry is lost: C(n,k)=C(n,n-k) still holds.",
+            "D claims always conjugate pairing, which is not the key guaranteed fact here.",
+            "Only B remains as the safe, general statement."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-09T20:17:01.352Z"
+    },
+    {
+      "id": "0b894435d146baca",
+      "exam": "jee",
+      "paperSlug": "full-2026-12-09-jee-paper2b",
+      "paperTitle": "JEE Main — Paper 2B (B.Planning) (Full Paper)",
+      "paperPath": "jee/mock-tests/full-2026-12-09-jee-paper2b.html",
+      "paperFile": "full-2026-12-09-jee-paper2b.json",
+      "questionNumber": 18,
+      "section": "Mathematics",
+      "question": "Let z = 16(cos π/3 + i sin π/3). The four 4th roots of z form a square on the Argand plane. What is the side length of this square?",
+      "options": [
+        {
+          "label": "A",
+          "text": "2√2",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "4",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "2",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "4√2",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Find modulus of z: |z| = 16, so each 4th root has modulus 16^(1/4) = 2.",
+        "The four roots are equally spaced in argument by 2π/4 = π/2, so they form a square inscribed in a circle of radius 2.",
+        "For a square with circumradius R, side length s = R√2.",
+        "Thus s = 2√2."
+      ],
+      "verifierCheck": "The fourth roots all have modulus 16^(1/4)=2, and their arguments are spaced by 2π/4=π/2 apart. Thus they are four points on a circle of radius 2 separated by central angle π/2, forming a square. The side length is the chord length for angle π/2: 2(2)sin(π/4)=4(√2/2)=2√2, so the correct option is A.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Diagonal equals diameter",
+          "idea": "Equally spaced roots make a square whose diagonal is the root-circle diameter.",
+          "kind": "insight",
+          "seconds": 4,
+          "steps": [
+            "Fourth roots have equal modulus, so they lie on a circle.",
+            "Consecutive root angles differ by 90°, so the four points are square vertices.",
+            "The square's diagonal is the circle diameter: 2×2=4.",
+            "Side = diagonal/√2 = 4/√2 = 2√2."
+          ]
+        },
+        {
+          "name": "Modulus in circle",
+          "idea": "All fourth roots share radius 2, so only angle spacing matters.",
+          "kind": "shortcut",
+          "seconds": 6,
+          "steps": [
+            "Fourth-root modulus: 16^(1/4)=2; every root lies on circle radius 2.",
+            "Their arguments are spaced by 2π/4=π/2, so they are four equally spaced points on that circle.",
+            "A square inscribed in a circle of radius 2 has side 2√2."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-09T20:17:19.329Z"
+    },
+    {
+      "id": "d13a26303f074610",
+      "exam": "jee",
+      "paperSlug": "full-2026-12-09-jee-paper2b",
+      "paperTitle": "JEE Main — Paper 2B (B.Planning) (Full Paper)",
+      "paperPath": "jee/mock-tests/full-2026-12-09-jee-paper2b.html",
+      "paperFile": "full-2026-12-09-jee-paper2b.json",
+      "questionNumber": 22,
+      "section": "Mathematics",
+      "question": "Let N be a geometric random variable with success probability 0.2 (support {1,2,…}) independent of i.i.d. variables X_i with mean 5. The expected value of Σ_{i=1}^N X_i is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "20",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "25",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "30",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "15",
+          "correct": false
+        }
+      ],
+      "key": "B",
+      "answer": "B",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Identify N as geometric with success probability p=0.2 on {1,2,...}, so E[N]=1/p=5.",
+        "Given X_i are i.i.d. with mean 5, independent of N.",
+        "Use Wald's equation: E[Σ_{i=1}^N X_i] = E[N]·E[X_1].",
+        "Compute 5 × 5 = 25."
+      ],
+      "verifierCheck": "For a geometric random variable with success probability p = 0.2 and support {1,2,...}, the mean is E[N] = 1/p = 5. Since N is independent of the i.i.d. X_i and each X_i has mean 5, Wald's equation or conditioning gives E[Σ_{i=1}^N X_i] = E[N]·E[X_i] = 5·5 = 25. Thus the correct option is B.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Random count insight",
+          "idea": "A random number of draws multiplies the count average by the per-draw average.",
+          "kind": "insight",
+          "seconds": 6,
+          "steps": [
+            "20% success means about 1 success in 5 trials, so N averages 5.",
+            "Each X value averages 5.",
+            "Independent draws make the total average simply 5 × 5 = 25."
+          ]
+        },
+        {
+          "name": "Wald product shortcut",
+          "idea": "Use Wald's equation: expected random sum equals expected count times expected term.",
+          "kind": "shortcut",
+          "seconds": 8,
+          "steps": [
+            "For geometric N with success probability 0.2, E[N] = 1/0.2 = 5.",
+            "Each Xi has mean 5.",
+            "Then E[Σ Xi] = E[N] × E[Xi] = 5 × 5 = 25."
+          ]
+        },
+        {
+          "name": "Option range filter",
+          "idea": "Estimate the two averages first, then match the only product near them.",
+          "kind": "estimate",
+          "seconds": 12,
+          "steps": [
+            "E[N] is roughly 5 because success rate is 0.2.",
+            "Xi mean is given as 5.",
+            "So total expected value is around 25, matching option B."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-09T20:17:36.732Z"
+    },
+    {
+      "id": "d2f3b24f48a2aba8",
+      "exam": "jee",
+      "paperSlug": "full-2026-12-09-jee-paper2b",
+      "paperTitle": "JEE Main — Paper 2B (B.Planning) (Full Paper)",
+      "paperPath": "jee/mock-tests/full-2026-12-09-jee-paper2b.html",
+      "paperFile": "full-2026-12-09-jee-paper2b.json",
+      "questionNumber": 23,
+      "section": "Mathematics",
+      "question": "For an eigenvalue λ, the nullities of (A−λI)^m are n₁=2, n₂=3, n₃=4, n₄=4. The algebraic multiplicity is 4. How many Jordan blocks of size exactly 2 are there?",
+      "options": [
+        {
+          "label": "A",
+          "text": "0",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "1",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "2",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "3",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Compute increments: d1=n1=2, d2=n2-n1=1, d3=n3-n2=1, d4=n4-n3=0.",
+        "d_k equals the number of Jordan blocks of size at least k.",
+        "Thus there are 2 total blocks: one block of size at least 3, none of size at least 4, so one block has size exactly 3.",
+        "The remaining block has size 1, so there are 0 Jordan blocks of size exactly 2."
+      ],
+      "verifierCheck": "Let n_k = nullity((A−λI)^k), with n_0=0. The number of Jordan blocks of size at least k is n_k − n_{k−1}. Thus total blocks = n1−n0 = 2; blocks of size ≥2 = n2−n1 = 3−2 = 1; blocks of size ≥3 = n3−n2 = 4−3 = 1; blocks of size ≥4 = n4−n3 = 4−4 = 0. So there is exactly one block of size at least 3, but none of size at least 4, hence exactly one size-3 block. Since the algebraic multiplicity is 4 and there are two total blocks, the other block has size 1. Therefore there are 0 Jordan blocks of size exactly 2.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Mismatch test",
+          "idea": "A size-2 block would stop growing after the second nullity jump; here it keeps growing.",
+          "kind": "insight",
+          "seconds": 8,
+          "steps": [
+            "n1=2 gives two Jordan blocks total.",
+            "n2-n1=1 means one block reaches size at least 2.",
+            "n3-n2=1 means one block also reaches size at least 3, so the same block continues beyond size 2.",
+            "n4-n3=0 confirms no block reaches size 4. Thus no block stops exactly at size 2."
+          ]
+        },
+        {
+          "name": "Jump-count",
+          "idea": "Use nullity jumps to count blocks by threshold size directly.",
+          "kind": "shortcut",
+          "seconds": 12,
+          "steps": [
+            "For Jordan blocks, n_k - n_{k-1} = number of blocks of size at least k.",
+            "Exactly size 2 = (# at least 2) - (# at least 3) = (n2-n1) - (n3-n2).",
+            "Substitute: (3-2) - (4-3) = 1 - 1 = 0.",
+            "So there are no Jordan blocks of size exactly 2."
+          ]
+        },
+        {
+          "name": "Partition check",
+          "idea": "Total blocks and total size leave only two possible block-size partitions.",
+          "kind": "invariant",
+          "seconds": 22,
+          "steps": [
+            "n1=2 means there are exactly 2 Jordan blocks.",
+            "Algebraic multiplicity 4 means their sizes sum to 4.",
+            "With 2 blocks, only partitions are (3,1) or (2,2).",
+            "Partition (2,2) would give n2=4, but n2=3.",
+            "So sizes are (3,1); count of size exactly 2 is 0."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-09T20:18:06.246Z"
     }
   ]
 }

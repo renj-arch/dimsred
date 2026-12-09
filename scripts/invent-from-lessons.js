@@ -108,8 +108,11 @@ const SYSTEM = 'You are a question setter for an Indian civil-services / governm
   'Given ONE paragraph from a lesson, write a NEW multiple-choice question whose correct answer is stated in that paragraph. ' +
   'The student must be able to answer from the passage alone. Test understanding (why, which, what follows, correct pairing), ' +
   'not a verbatim word-match. Four options, exactly one correct, the other three plausible but wrong according to the passage. ' +
+  'Vary the FORM like the real papers: statement-based ("which of the statements are correct"), match-the-pairs, ' +
+  'assertion-reason, chronology/arrange, "how many are correct", odd-one-out, or a direct question. ' +
   'Do not ask about the exam, the lesson, or how to study. ' +
-  'Reply with JSON only: {"question":"...","options":["A","B","C","D"],"answer":0,"solution":"2-4 sentences citing the passage"}.';
+  'Tag every item: relevance to the exam (high | medium | low), and the exam(s) it suits as a comma list (e.g. UPSC,APFC,SSC,RRB,NEET,JEE,CDS,NDA,CTET,CLAT). ' +
+  'Reply with JSON only: {"question":"...","variant":"statement|match|assertion-reason|chronology|how-many|odd-one|direct","options":["A","B","C","D"],"answer":0,"relevance":"high|medium|low","exams":"UPSC,APFC","solution":"2-4 sentences citing the passage"}.';
 
 const VERIFY = 'You are an independent verifier. You get a passage, a question, four options and the proposed correct index. ' +
   'Decide ONLY from the passage: is exactly one option supported, and is it the proposed index? ' +
@@ -134,7 +137,12 @@ async function propose(passage, section) {
   const ans = Number(j.answer);
   if (!(ans >= 0 && ans <= 3)) return null;
   if (isMetaQuestion(j.question) || hasLeakedReasoning(j.solution)) return null;
-  return { question: clean(j.question), options: opts, answer: ans, solution: clean(j.solution) };
+  return {
+    question: clean(j.question), options: opts, answer: ans, solution: clean(j.solution),
+    variant: clean(j.variant) || 'direct',
+    relevance: /^(high|medium|low)$/i.test(String(j.relevance || '')) ? String(j.relevance).toLowerCase() : 'medium',
+    exams: clean(j.exams)
+  };
 }
 
 async function verify(passage, cand) {
@@ -219,6 +227,9 @@ async function main() {
       solution: cand.solution,
       passage: c.p,
       section: c.section,
+      variant: cand.variant,
+      relevance: cand.relevance,
+      exams: cand.exams,
       verified: true,
       generatedAt: new Date().toISOString(),
       model: process.env.LESSON_INVENT_MODEL || 'hosted'
