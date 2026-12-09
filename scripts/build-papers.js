@@ -193,6 +193,9 @@ function run() {
     var file = files[i];
     var data = JSON.parse(fs.readFileSync(path.join(dataDir, file), 'utf-8'));
     if (data.kind === 'full') continue; // full papers are built by build-full-papers.js
+    // Some ingested files (the RRB NTPC sets) carry no folder/slug, so path.join
+    // below threw and killed the whole build. Skip them instead of dying.
+    if (!data.folder || !data.slug) { console.warn('  skip (no folder/slug): ' + file); continue; }
     if (onlySlug && data.slug !== onlySlug) continue;
     var folder = data.folder;
     var slug = data.slug;
