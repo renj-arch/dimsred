@@ -248,15 +248,40 @@ const SYSTEM = 'You are a rigorous fact-checker for an Indian civil-services exa
   '<=120 chars>","problem":"<what is wrong or unverifiable>","correction":"<corrected phrase, or empty>",' +
   '"kind":"wrong|unsupported","confidence":"high|medium"}]} If there are none, answer {"problems":[]}.';
 
+// A single detect pass misses errors: the reader found real mistakes (a wrong
+// year, an invented specification) that one read of the prose walked past. So
+// each lesson is read several times with different sampling and the findings
+// are UNIONED before verification - independent reads catch different slips.
+// AUDIT_PASSES=1 restores the old single-pass behaviour.
+const AUDIT_PASSES = Math.max(1, parseInt(process.env.AUDIT_PASSES || '3', 10) || 3);
+function problemKey(p) {
+  return String((p && p.quote) || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().slice(0, 140);
+}
 async function auditParagraphs(paras) {
   const user = paras.map((p, i) => '(' + (i + 1) + ') ' + p).join('\n\n');
   // The default hosted model is a reasoning model: at 2,500 tokens the hidden
   // deliberation consumed the whole budget and every call failed with
   // finish_reason=length, which is why the lane stalled on one lesson. 8,000
   // leaves room for the reasoning plus the small JSON answer.
-  const text = await hosted.chat(SYSTEM, user, { numPredict: 8000, temperature: 0.1 });
-  const json = extractJson(text);
-  return json && Array.isArray(json.problems) ? json.problems : [];
+  const seen = new Set();
+  const union = [];
+  for (let pass = 0; pass < AUDIT_PASSES; pass++) {
+    let problems = [];
+    try {
+      const text = await hosted.chat(SYSTEM, user, { numPredict: 8000, temperature: pass === 0 ? 0.1 : 0.4 });
+      const json = extractJson(text);
+      problems = json && Array.isArray(json.problems) ? json.problems : [];
+    } catch (e) {
+      continue; // one bad pass must not lose the passes that did return
+    }
+    for (const p of problems) {
+      const k = problemKey(p);
+      if (!k || seen.has(k)) continue;
+      seen.add(k);
+      union.push(p);
+    }
+  }
+  return union;
 }
 
 // A single model pass is not evidence. It called the Ken-Betwa link
