@@ -61,6 +61,9 @@ const NVIDIA_MODEL = _nvModel.id;
 const NVIDIA_MODEL_TIER = _nvModel.tier;
 let LAST_MODEL_ID = NVIDIA_MODEL;
 const NVIDIA_KEY = process.env.NVIDIA_API_KEY || '';
+// Several NVIDIA keys may live in the one secret; rotate so one rate-limited
+// key does not stop the lane.
+const NVIDIA_KEYS = String(NVIDIA_KEY).split(/[,;\s]+/).map(function (s) { return s.trim(); }).filter(Boolean);
 const NVIDIA_URL = process.env.NVIDIA_URL || 'https://integrate.api.nvidia.com/v1/chat/completions';
 const NVIDIA_MAX_TOKENS = 16384;
 let warnedUnknownNvidia = false;
@@ -131,6 +134,9 @@ const TOKENHARBOR_KEYS = String(TOKENHARBOR_KEY).split(/[,;\s]+/).map(function (
 const TOKENHARBOR_MODEL = process.env.TOKENHARBOR_MODEL || 'deepseek-v4.1-flash';
 const TOKENHARBOR_URL = process.env.TOKENHARBOR_URL || '';
 const TOKENHARBOR_MAX_TOKENS = parseInt(process.env.TOKENHARBOR_MAX_TOKENS || '14000', 10);
+// Round-robin start key: with several live keys we must not send every call to
+// the first working one (it would hit its per-period cap while the rest idle).
+let _thRR = 0;
 async function callTokenHarbor(messages, opts) {
   // deepseek-v4.1-flash is a reasoning model: a small max_tokens is spent
   // entirely on hidden reasoning and returns no answer, which fails the call
@@ -138,12 +144,15 @@ async function callTokenHarbor(messages, opts) {
   // enough to reason AND answer, so an enabled route actually serves.
   const o = Object.assign({}, opts, { numPredict: Math.max((opts && opts.numPredict) || 0, TOKENHARBOR_MAX_TOKENS) });
   let lastErr = null;
-  for (let i = 0; i < TOKENHARBOR_KEYS.length; i++) {
+  const n = TOKENHARBOR_KEYS.length;
+  const start = n ? (_thRR++ % n) : 0;
+  for (let k = 0; k < n; k++) {
+    const i = (start + k) % n;
     try {
       return await callOpenAICompatible('TokenHarbor', TOKENHARBOR_URL, TOKENHARBOR_KEYS[i], TOKENHARBOR_MODEL, messages, o, null, null);
     } catch (e) {
       lastErr = e;
-      log('TokenHarbor key #' + (i + 1) + '/' + TOKENHARBOR_KEYS.length + ' failed (' + e.message + ')');
+      log('TokenHarbor key #' + (i + 1) + '/' + n + ' failed (' + e.message + ')');
     }
   }
   throw lastErr || new Error('TokenHarbor: no usable key');
@@ -274,60 +283,70 @@ async function callNvidia(messages, opts) {
   const modelId = (wanted && wanted.id) ? wanted.id : NVIDIA_MODEL;
   LAST_MODEL_ID = modelId;
   const budget = Math.min(opts.numPredict || 2400, NVIDIA_MAX_TOKENS);
-  // First try the requested budget; if the model still spends it all on
-  // reasoning (finish_reason=length with empty content), one retry with the
-  // full budget. That is the same failure that emptied the storyboard author.
-  for (let attempt = 0; attempt < 2; attempt++) {
-    const ctrl = new AbortController();
-    const timer = setTimeout(function () { ctrl.abort(); }, opts.timeoutMs || 240000);
-    try {
-      const res = await fetch(NVIDIA_URL, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json',
-          'Authorization': 'Bearer ' + NVIDIA_KEY
-        },
-        body: JSON.stringify({
-          model: modelId,
-          messages: messages,
-          temperature: opts.temperature == null ? 0.4 : opts.temperature,
-          max_tokens: attempt === 0 ? budget : NVIDIA_MAX_TOKENS,
-          // Nemotron is a reasoning model. Without this, a question batch spends
-          // its whole max_tokens on private reasoning and returns empty content
-          // with finish_reason=length. reasoning_effort alone was not enough:
-          // the 550B still ran to `length`, so also ask the chat template to skip
-          // the thinking channel outright.
-          reasoning_effort: opts.reasoningEffort || 'none',
-          chat_template_kwargs: { thinking: false },
-          stream: false
-        }),
-        signal: ctrl.signal
-      });
-      if (!res.ok) {
-        const detail = await res.text().catch(function () { return ''; });
-        // A 404 here almost always means NVIDIA has the model in playground but
-        // not behind the API. Say so instead of letting it look like a bad key.
-        const hint = res.status === 404 || res.status === 403
-          ? ' (model may be playground-only on build.nvidia.com - check NVIDIA_MODEL)'
-          : '';
-        throw new Error('NVIDIA NIM HTTP ' + res.status + hint + ' ' + detail.slice(0, 200));
-      }
-      const j = await res.json();
+  const keys = NVIDIA_KEYS.length ? NVIDIA_KEYS : [''];
+  let lastErr = null;
+  for (let ki = 0; ki < keys.length; ki++) {
+    // First try the requested budget; if the model still spends it all on
+    // reasoning (finish_reason=length with empty content), one retry with the
+    // full budget. That is the same failure that emptied the storyboard author.
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(function () { ctrl.abort(); }, opts.timeoutMs || 240000);
       try {
-        return { text: answerText(j, 'NVIDIA NIM'), httpCode: '200', doneReason: 'stop' };
-      } catch (e) {
-        // Only the "ran out of budget thinking" case is worth a second call.
-        if (attempt === 0 && /budget on reasoning/.test(String(e.message))) {
-          log('NVIDIA NIM ran to length on reasoning; retrying with the full token budget');
-          continue;
+        const res = await fetch(NVIDIA_URL, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+            'Authorization': 'Bearer ' + keys[ki]
+          },
+          body: JSON.stringify({
+            model: modelId,
+            messages: messages,
+            temperature: opts.temperature == null ? 0.4 : opts.temperature,
+            max_tokens: attempt === 0 ? budget : NVIDIA_MAX_TOKENS,
+            // Nemotron is a reasoning model. Without this, a question batch spends
+            // its whole max_tokens on private reasoning and returns empty content
+            // with finish_reason=length. reasoning_effort alone was not enough:
+            // the 550B still ran to `length`, so also ask the chat template to skip
+            // the thinking channel outright.
+            reasoning_effort: opts.reasoningEffort || 'none',
+            chat_template_kwargs: { thinking: false },
+            stream: false
+          }),
+          signal: ctrl.signal
+        });
+        if (!res.ok) {
+          const detail = await res.text().catch(function () { return ''; });
+          // A 404 here almost always means NVIDIA has the model in playground but
+          // not behind the API. Say so instead of letting it look like a bad key.
+          const hint = res.status === 404 || res.status === 403
+            ? ' (model may be playground-only on build.nvidia.com - check NVIDIA_MODEL)'
+            : '';
+          throw new Error('NVIDIA NIM HTTP ' + res.status + hint + ' ' + detail.slice(0, 200));
         }
-        throw e;
+        const j = await res.json();
+        try {
+          return { text: answerText(j, 'NVIDIA NIM'), httpCode: '200', doneReason: 'stop' };
+        } catch (e) {
+          // Only the "ran out of budget thinking" case is worth a second call.
+          if (attempt === 0 && /budget on reasoning/.test(String(e.message))) {
+            log('NVIDIA NIM ran to length on reasoning; retrying with the full token budget');
+            continue;
+          }
+          lastErr = e;
+          break;
+        }
+      } catch (e) {
+        lastErr = e;
+        if (keys.length > 1) log('NVIDIA NIM key #' + (ki + 1) + '/' + keys.length + ' failed (' + e.message + ')');
+        break; // try the next key
+      } finally {
+        clearTimeout(timer);
       }
-    } finally {
-      clearTimeout(timer);
     }
   }
+  throw lastErr || new Error('NVIDIA: no usable key');
 }
 
 // One OpenAI-compatible chat call, used by the Groq and OpenRouter backends.
