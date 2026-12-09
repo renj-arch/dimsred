@@ -45,7 +45,16 @@
     if (/data interpretation|chart|graph|pie|bar|table/.test(s)) return 'Read the axis units first; the answer is usually a clean round figure — reject odd ones.';
     if (/probability|chance/.test(s)) return 'Probability = favourable ÷ total; eliminate options above 1 or outside the obvious range.';
     if (/area|perimeter|volume|radius|diameter/.test(s)) return 'Write the formula, keep units consistent, and sanity-check the magnitude (areas scale as the square).';
-    return 'Estimate first, then eliminate options far from your estimate; the paper rarely hides the answer in a messy number.';
+    // non-quant variants: give every paper type its own fastest method
+    if (/assertion|reason\s*\(r\)|both a and r|a\) and \(r\)/.test(s)) return 'Read the Reason first: if (R) is false the answer is not "both true"; if (R) is true but does not explain (A), choose the "true but not the explanation" option.';
+    if (/match the following|match (list|column)|list i with list ii|column i with/.test(s)) return 'Anchor the one pair you are sure of, then strike out every option that breaks it — that usually kills two options at once.';
+    if (/chronolog|arrange.*order|correct (sequence|order)|sequence of events|earliest/.test(s)) return 'Fix the earliest and the latest item; only an option that starts with the earliest (and ends with the latest) can be right — eliminate the rest.';
+    if (/how many of the (above|following)|how many statements|number of correct|number of incorrect/.test(s)) return 'Find the one statement whose truth you are sure of; it cuts the "how many" choices roughly in half, then test only the borderline one.';
+    if (/consider the following statements|which of the (above|following) statements|statements? (is|are) (correct|incorrect)/.test(s)) return 'Judge the single most doubtful statement first; if it is false, every option that includes it drops away — often only one survives.';
+    if (/odd one|does not belong|different from the others/.test(s)) return 'Name the common trait shared by three options; the one lacking that trait is the answer.';
+    if (/correctly matched|correct pair|correctly paired/.test(s)) return 'Test each option against the one pair you know is solid; reject any option that contains a pair you know is wrong.';
+    if (/always|never|first ever|largest|highest|all of the above|none of the above/.test(s)) return 'Absolute words (always/never/only/first) are usually wrong unless certain; "all/none of the above" is right only when every middle option is confirmed.';
+    return 'Eliminate absurd or absolute claims first, then pick the most specific survivor; if it is a number, estimate the magnitude and drop options far from it.';
   }
 
 
