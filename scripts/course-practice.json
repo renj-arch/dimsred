@@ -313896,6 +313896,33 @@
         }
       ],
       "sol": "For i.i.d. Uniform[0,1] variables, the range R = X_{(n)} - X_{(1)} has expectation E[R] = (n-1)/(n+1). With n = 5, E[R] = (5-1)/(5+1) = 4/6 = 2/3."
+    },
+    {
+      "id": 114,
+      "text": "Consider a simple symmetric random walk Sₙ starting at S₀ = 0. Let τ be the first hitting time of level 1, i.e., τ = min{n ≥ 1 : Sₙ = 1}. A student claims E[S_τ] = E[S₀] = 0 by the optional stopping theorem (OST) applied to the martingale Sₙ. Why is this application of OST invalid?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Sₙ is not a martingale",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "τ is not a stopping time",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "τ is not bounded and |S_{n+1} - Sₙ| is not bounded by an integrable variable",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "E[τ] = ∞ violates the condition E[τ] < ∞ and |S_{n+1} - Sₙ| ≤ K for OST",
+          "c": true
+        }
+      ],
+      "sol": "For simple symmetric random walk, Sₙ is a martingale and τ is a stopping time. However, τ is almost surely finite but E[τ] = ∞. The optional stopping theorem requires either τ bounded, or E[τ] < ∞ with bounded increments |S_{n+1} - Sₙ| ≤ K. Here increments are bounded by 1, but E[τ] = ∞, so the condition fails. The conclusion E[S_τ] = 0 is false since S_τ = 1 almost surely, giving E[S_τ] = 1. This is a classic counterexample."
     }
   ],
   "ga/accountancy": [
