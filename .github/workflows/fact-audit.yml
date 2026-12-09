@@ -89,6 +89,7 @@ jobs:
           AUDIT_PRIORITY: ${{ github.event.inputs.priority || '' }}
           AUDIT_DEADLINE_MIN: '45'
           AUDIT_WORKERS: '6'
+          AUDIT_PASSES: '3'
         run: |
           ARGS="--report data/fact-audit.json"
           if [ -n "$FILE" ]; then ARGS="$ARGS --file $FILE"; else ARGS="$ARGS --all --limit $LIMIT"; fi
