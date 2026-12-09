@@ -3,8 +3,8 @@
 // Grouped the way a student revises: subject first (Mathematics, Reasoning &
 // General Intelligence, English Language, General Studies), then topic inside
 // it (Simple Interest, Compound Interest, Time and Work ...). Methods come from
-// two stores: data/research-solutions.json (paper questions) and
-// data/research-invented.json (invented questions, keyed by question text).
+// data/research-solutions.json (real previous-year / paper questions). The
+// invented-question pool is no longer rendered.
 const fs = require('fs');
 const path = require('path');
 const store = require('./lib/research-store');
@@ -93,28 +93,9 @@ function buildEntries() {
       });
     });
 
-  const inv = loadJson('data/research-invented.json', { methods: {} });
-  const pool = loadJson('data/invented/questions.json', { questions: [] }).questions || [];
-  const byStem = {};
-  pool.forEach(function (q) { if (q && q.stem) byStem[keyOf(q.stem)] = q; });
-  Object.keys(inv.methods || {}).forEach(function (k) {
-    const m = inv.methods[k];
-    if (!m || !m.steps || !m.steps.length) return;
-    const q = byStem[k];
-    const section = (q && q.section) || 'quant';
-    const topic = (q && (q.topic || q.mentalTopic)) || section;
-    entries.push({
-      group: groupOf(section + ' ' + topic),
-      topic: topic,
-      exam: '',
-      question: q ? q.stem : k,
-      answer: m.answer || (q && q.answer) || '',
-      options: q ? (q.options || []).map(function (o) { return { label: '', text: o }; }) : null,
-      methods: [{ name: m.name, seconds: m.seconds, steps: m.steps, kind: 'alternative' }],
-      verified: true,
-      generatedAt: m.generatedAt
-    });
-  });
+  // The invented-question pool is deliberately NOT rendered: the research team
+  // now works on real previous-year / paper questions only, and an invented
+  // problem teaches nothing about the long, time-pressured real paper.
   return entries;
 }
 
@@ -199,5 +180,6 @@ function page() {
 }
 
 fs.writeFileSync(path.join(ROOT, 'research-team.html'), page(), 'utf-8');
-const inv = loadJson('data/research-invented.json', { methods: {} });
-console.log('research-team.html · papers + ' + Object.keys(inv.methods || {}).length + ' invented methods');
+const built = buildEntries();
+console.log('research-team.html · ' + built.length + ' real questions, ' +
+  built.reduce(function (n, e) { return n + (e.methods ? e.methods.length : 0); }, 0) + ' methods');
