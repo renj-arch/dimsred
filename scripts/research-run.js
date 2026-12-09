@@ -151,19 +151,21 @@ function scientistPrompt(q) {
 
 function inventorPrompt(q, answer) {
   return [
-    'You are the Inventor on the Vlymbooq Research Team.',
-    'A student must reach the answer in seconds under exam pressure.',
-    'Find the fastest correct method. You may combine known techniques in a new way or invent a shortcut,',
-    'but it must be valid and reproducible from the information in the question.',
+    'You are the Inventor on the Vlymbooq Research Team, writing for RRB/SSC-grade papers.',
+    'The questions are LONG and the clock is real: a student cannot afford the full formula route.',
+    'Find the smartest way to the answer by intuition and elimination - read the options, spot the range,',
+    'units, last digit or a single plausible value, and cut through the length. A formula only counts if it',
+    'is genuinely the fastest step here. The method must be valid and reproducible from the question.',
     '',
     questionBlock(q),
     'VERIFIED ANSWER: ' + answer,
     '',
     'Return STRICT JSON only:',
-    '{"methods":[{"name":"short 2-4 word name","idea":"what makes it fast","kind":"shortcut|mnemonic|estimate|invariant","seconds":5,"steps":["step 1","step 2"],"final":"the answer this method gives"}]}',
+    '{"methods":[{"name":"short 2-4 word name","idea":"what makes it fast","kind":"shortcut|mnemonic|estimate|invariant|insight","seconds":5,"steps":["step 1","step 2"],"final":"the answer this method gives"}]}',
     'Rules:',
     '- At most 3 methods. Each method has 2-6 steps, each step under 200 characters.',
-    '- "seconds" is an integer 1-60: how long a prepared student needs.',
+    '- Include exactly ONE method with "kind":"insight": the elegant reason the trick works - the pattern, symmetry or number-play that makes the answer obvious, not a longer calculation.',
+    '- "seconds" is a realistic integer 1-60: how long a prepared student really needs. Do not give every method the same value.',
     '- Every method must end at the verified answer above; "final" must be that option letter.',
     '- Do NOT claim a method is world-first, never known, unprecedented or patented.',
     '- Do not invent facts, formulas or numbers that the question does not support.'
@@ -187,11 +189,13 @@ function cleanMethod(m, answer) {
   if (!m || typeof m !== 'object') return null;
   const name = llm.clean(m.name);
   const idea = llm.clean(m.idea);
-  const kind = /^(shortcut|mnemonic|estimate|invariant)$/.test(String(m.kind || '')) ? String(m.kind) : 'shortcut';
-  let seconds = parseInt(m.seconds, 10);
-  if (!(seconds >= 1 && seconds <= 60)) seconds = 10;
+  const kind = /^(shortcut|mnemonic|estimate|invariant|insight)$/.test(String(m.kind || '')) ? String(m.kind) : 'shortcut';
   const steps = (Array.isArray(m.steps) ? m.steps : []).map(function (s) { return llm.clean(s); })
     .filter(function (s) { return s.length >= 3; });
+  // Honest timing: keep the model's estimate only when it is sane; otherwise
+  // derive it from the step count instead of stamping a flat 10s on everything.
+  let seconds = parseInt(m.seconds, 10);
+  if (!(seconds >= 1 && seconds <= 60)) seconds = Math.min(45, 5 + steps.length * 6);
   if (name.length < 3 || name.length > 80) return null;
   if (idea.length < 10 || idea.length > 400) return null;
   if (steps.length < 2 || steps.length > 6) return null;
