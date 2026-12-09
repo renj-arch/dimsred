@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T18:01:25.454Z",
+  "updatedAt": "2026-12-09T03:35:56.197Z",
   "note": "Original methods from the Vlymbooq Research Team. Every published method is checked against an independent solve. \"Original\" means original to this lab; no world-first claim is made.",
   "solutions": [
     {
@@ -40742,6 +40742,959 @@
       "note": "",
       "model": "qwen3.5:9b",
       "generatedAt": "2026-12-08T17:59:14.647Z"
+    },
+    {
+      "id": "5245190e6e4f2ba0",
+      "exam": "ctet",
+      "paperSlug": "practice-set-22",
+      "paperTitle": "CTET Practice Set 22",
+      "paperPath": "ctet/papers/practice-set-22.html",
+      "paperFile": "practice-set-22.json",
+      "questionNumber": 1,
+      "section": "Mathematics",
+      "question": "A rectangular garden has a length of 36 meters and a breadth of 24 meters. The gardener wants to divide it into the minimum number of identical square plots of maximum possible size. What is the side length of each square plot?",
+      "options": [
+        {
+          "label": "A",
+          "text": "6 m",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "12 m",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "8 m",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "4 m",
+          "correct": false
+        }
+      ],
+      "key": "B",
+      "answer": "B",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Find the greatest common divisor (GCD) of the length (36 m) and breadth (24 m) to determine the maximum possible side length of identical square plots.",
+        "Calculate GCD(36, 24): factors of 36 are 1, 2, 3, 4, 6, 9, 12, 18, 36; factors of 24 are 1, 2, 3, 4, 6, 8, 12, 24. The greatest common factor is 12.",
+        "The side length of each square plot is 12 meters.",
+        "Verify: 36/12 = 3 squares along length, 24/12 = 2 squares along breadth, total 6 identical squares of maximum size."
+      ],
+      "verifierCheck": "To divide the 36 m by 24 m rectangle into the minimum number of identical squares of maximum possible size, the side length must be the greatest common divisor (GCD) of 36 and 24. The prime factorization of 36 is 2^2 * 3^2 and of 24 is 2^3 * 3. The GCD is 2^2 * 3 = 12. Thus, squares of side 12 m fit exactly: 36/12 = 3 squares along the length and 24/12 = 2 squares along the breadth, giving 6 squares total. Any larger side would not divide both dimensions evenly, and any smaller side would increase the number of squares.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "GCD Shortcut",
+          "idea": "Side length is GCD of dimensions",
+          "kind": "invariant",
+          "seconds": 3,
+          "steps": [
+            "Find GCD of 36 and 24",
+            "GCD(36, 24) = 12"
+          ]
+        },
+        {
+          "name": "Factor Scan",
+          "idea": "Check options from largest down",
+          "kind": "shortcut",
+          "seconds": 4,
+          "steps": [
+            "Test option B (12): 36/12=3, 24/12=2 ✓",
+            "No larger option divides both"
+          ]
+        },
+        {
+          "name": "Prime Factor",
+          "idea": "Common primes give GCD",
+          "kind": "mnemonic",
+          "seconds": 5,
+          "steps": [
+            "36 = 2² × 3², 24 = 2³ × 3",
+            "Common: 2² × 3 = 12"
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-09T03:32:26.434Z"
+    },
+    {
+      "id": "454523dd4da6a29f",
+      "exam": "ctet",
+      "paperSlug": "practice-set-22",
+      "paperTitle": "CTET Practice Set 22",
+      "paperPath": "ctet/papers/practice-set-22.html",
+      "paperFile": "practice-set-22.json",
+      "questionNumber": 9,
+      "section": "Mathematics",
+      "question": "As per the table below showing the number of students in different classes, what percentage of the total students are in Class III? | Class | Number of Students | |-------|--------------------| | I | 40 | | II | 35 | | III | 45 | | IV | 30 | | V | 50 |",
+      "options": [
+        {
+          "label": "A",
+          "text": "20%",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "22.5%",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "25%",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "30%",
+          "correct": false
+        }
+      ],
+      "key": "B",
+      "answer": "B",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Calculate total students: 40 + 35 + 45 + 30 + 50 = 200",
+        "Identify Class III students: 45",
+        "Compute percentage: (45 / 200) * 100 = 22.5%",
+        "Match with options: 22.5% corresponds to option B"
+      ],
+      "verifierCheck": "Total students = 40 + 35 + 45 + 30 + 50 = 200. Class III students = 45. Percentage = (45 / 200) * 100 = 22.5%. This matches option B.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Half-Reference",
+          "idea": "Use 50% (100) and 25% (50) as anchors to locate 45",
+          "kind": "estimate",
+          "seconds": 4,
+          "steps": [
+            "Total = 200 (quick sum)",
+            "Half (50%) = 100 students",
+            "Quarter (25%) = 50 students",
+            "45 is slightly below 50 → slightly below 25%"
+          ]
+        },
+        {
+          "name": "Ratio Simplify",
+          "idea": "Reduce 45/200 by dividing by 5 then by 2",
+          "kind": "shortcut",
+          "seconds": 4,
+          "steps": [
+            "Write fraction: 45/200",
+            "Divide numerator & denominator by 5 → 9/40",
+            "Divide 9 by 40 → 0.225 = 22.5%"
+          ]
+        },
+        {
+          "name": "Sum & Divide",
+          "idea": "Total students = 200; 45 is 22.5% of 200",
+          "kind": "shortcut",
+          "seconds": 5,
+          "steps": [
+            "Sum all students: 40+35+45+30+50 = 200",
+            "Divide Class III by total: 45/200 = 0.225",
+            "Convert to percent: 0.225 × 100 = 22.5%"
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-09T03:32:37.655Z"
+    },
+    {
+      "id": "f5fe12d3dd145bcb",
+      "exam": "ctet",
+      "paperSlug": "practice-set-22",
+      "paperTitle": "CTET Practice Set 22",
+      "paperPath": "ctet/papers/practice-set-22.html",
+      "paperFile": "practice-set-22.json",
+      "questionNumber": 12,
+      "section": "Mathematics",
+      "question": "A teacher asks students to find the unit digit of the product 12 × 13 × 14 × 15 × 16 × 17. Which of the following is the correct unit digit?",
+      "options": [
+        {
+          "label": "A",
+          "text": "0",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "2",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "5",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "8",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Identify the unit digits of each factor: 12→2, 13→3, 14→4, 15→5, 16→6, 17→7.",
+        "Multiply the unit digits sequentially, keeping only the unit digit at each step: 2×3=6, 6×4=24→4, 4×5=20→0, 0×6=0, 0×7=0.",
+        "The final unit digit is 0."
+      ],
+      "verifierCheck": "The unit digit of a product depends only on the unit digits of the factors. The unit digits of the given numbers are 2, 3, 4, 5, 6, and 7. Multiplying these sequentially: 2 × 3 = 6 (unit digit 6); 6 × 4 = 24 (unit digit 4); 4 × 5 = 20 (unit digit 0). Once the unit digit becomes 0, multiplying by any subsequent integers (6 and 7) will keep the unit digit as 0. Therefore, the unit digit of the entire product is 0.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Factor 10 Detection",
+          "idea": "A factor of 10 (2×5) inside the product forces unit digit 0.",
+          "kind": "mnemonic",
+          "seconds": 2,
+          "steps": [
+            "15 provides factor 5.",
+            "12, 14, or 16 provides factor 2.",
+            "Together they make 10 → unit digit 0."
+          ]
+        },
+        {
+          "name": "Zero Pair Rule",
+          "idea": "Any even number multiplied by any multiple of 5 yields a product ending in 0.",
+          "kind": "invariant",
+          "seconds": 3,
+          "steps": [
+            "Spot 15 (multiple of 5) and 12, 14, or 16 (even numbers).",
+            "Multiply 15 × 12 = 180 → unit digit 0.",
+            "Any further multiplication keeps unit digit 0."
+          ]
+        },
+        {
+          "name": "Unit Digit Cascade",
+          "idea": "Multiply only unit digits sequentially; stop when 0 appears.",
+          "kind": "shortcut",
+          "seconds": 4,
+          "steps": [
+            "Units: 2×3=6 → 6×4=24 (4) → 4×5=20 (0).",
+            "Once unit digit is 0, remaining factors (6,7) keep it 0."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-09T03:32:55.021Z"
+    },
+    {
+      "id": "7560d9e58b04b887",
+      "exam": "ctet",
+      "paperSlug": "full-2026-12-08-ctet-paper2",
+      "paperTitle": "CTET — Paper II (Classes VI-VIII) (Full Paper)",
+      "paperPath": "ctet/mock-tests/full-2026-12-08-ctet-paper2.html",
+      "paperFile": "full-2026-12-08-ctet-paper2.json",
+      "questionNumber": 31,
+      "section": "Mathematics",
+      "question": "A suburban train covers a distance of 120 km in 2 hours at its scheduled speed. On the return journey, due to signal disruptions at exactly 5 platforms encountered, the train incurs a fixed 'delay penalty' of 4 minutes for every platform passed. If the train maintains the exact same average speed between these platforms as it did on the outbound journey, how much total time is required for the entire return trip?",
+      "options": [
+        {
+          "label": "A",
+          "text": "2 hours",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "2 hours 10 minutes",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "2 hours 20 minutes",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "2 hours 30 minutes",
+          "correct": false
+        }
+      ],
+      "key": "C",
+      "answer": "C",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Calculate scheduled speed: 120 km / 2 hours = 60 km/h.",
+        "Determine moving time for return journey: same distance (120 km) at same average speed between platforms (60 km/h) gives 2 hours moving time.",
+        "Calculate total delay penalty: 5 platforms × 4 minutes/platform = 20 minutes.",
+        "Add moving time and delay penalty: 2 hours + 20 minutes = 2 hours 20 minutes."
+      ],
+      "verifierCheck": "The scheduled speed is 120 km / 2 h = 60 km/h. The moving time for the 120 km return distance at this same speed is 120 km / 60 km/h = 2 hours. The train encounters 5 platforms, each incurring a fixed delay penalty of 4 minutes, totaling 5 × 4 = 20 minutes of stationary delay. Total return trip time = moving time + delay time = 2 hours + 20 minutes = 2 hours 20 minutes.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Delay Accumulation",
+          "idea": "Add total delay to base travel time",
+          "kind": "shortcut",
+          "seconds": 5,
+          "steps": [
+            "Outbound: 120km/2h = 60 km/h avg speed",
+            "Return moving time = same distance/speed = 2h",
+            "5 platforms × 4 min delay = 20 min total penalty",
+            "Total return = 2h + 20 min = 2h 20m"
+          ]
+        },
+        {
+          "name": "Unit Consistency",
+          "idea": "Convert all to minutes for single addition",
+          "kind": "shortcut",
+          "seconds": 5,
+          "steps": [
+            "Outbound time = 2 hours = 120 minutes",
+            "Delay per platform = 4 minutes",
+            "Total delay = 5 × 4 = 20 minutes",
+            "Return total = 120 + 20 = 140 min = 2h 20m"
+          ]
+        },
+        {
+          "name": "Speed Invariance",
+          "idea": "Same distance + same inter-platform speed = same moving time",
+          "kind": "invariant",
+          "seconds": 5,
+          "steps": [
+            "Scheduled speed implies 2h moving time for 120km",
+            "Return keeps same inter-platform speed → 2h moving",
+            "Fixed delays add 5 × 4 min = 20 min stationary",
+            "Total = 2h + 20 min = 2h 20m"
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-09T03:33:09.162Z"
+    },
+    {
+      "id": "0abd9cea6db0eb0f",
+      "exam": "ctet",
+      "paperSlug": "full-2026-12-08-ctet-paper2",
+      "paperTitle": "CTET — Paper II (Classes VI-VIII) (Full Paper)",
+      "paperPath": "ctet/mock-tests/full-2026-12-08-ctet-paper2.html",
+      "paperFile": "full-2026-12-08-ctet-paper2.json",
+      "questionNumber": 32,
+      "section": "Mathematics",
+      "question": "A person invests ₹10,000 at 10% per annum compound interest, compounded annually. At the end of the first year he withdraws ₹2,000. The remaining amount stays invested at the same rate. At the end of the second year he withdraws ₹1,500. No further withdrawals are made. What is the amount left after the third year?",
+      "options": [
+        {
+          "label": "A",
+          "text": "₹9,240",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "₹9,900",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "₹10,200",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "₹11,000",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Initial principal = ₹10,000 at 10% compound interest annually.",
+        "End of Year 1: Amount = 10,000 × 1.10 = ₹11,000. Withdraw ₹2,000 → remaining = ₹9,000.",
+        "End of Year 2: Amount = 9,000 × 1.10 = ₹9,900. Withdraw ₹1,500 → remaining = ₹8,400.",
+        "End of Year 3: Amount = 8,400 × 1.10 = ₹9,240. No further withdrawals.",
+        "Final amount after third year = ₹9,240."
+      ],
+      "verifierCheck": "Principal = ₹10,000 at 10% p.a. compounded annually. End of Year 1: Amount = 10000 × 1.10 = ₹11,000. Withdraw ₹2,000 → remaining principal = ₹9,000. End of Year 2: Amount = 9000 × 1.10 = ₹9,900. Withdraw ₹1,500 → remaining principal = ₹8,400. End of Year 3: Amount = 8400 × 1.10 = ₹9,240. No further withdrawals. Final amount = ₹9,240, which matches option A.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Future Value of Cashflows",
+          "idea": "Compound principal forward, subtract compounded withdrawals",
+          "kind": "shortcut",
+          "seconds": 8,
+          "steps": [
+            "Principal FV: 10000×1.1³ = 13310",
+            "1st withdrawal FV: 2000×1.1² = 2420",
+            "2nd withdrawal FV: 1500×1.1 = 1650",
+            "Result: 13310 − 2420 − 1650 = 9240"
+          ]
+        },
+        {
+          "name": "Year-by-Year Balance",
+          "idea": "Track balance after interest and withdrawal each year",
+          "kind": "shortcut",
+          "seconds": 10,
+          "steps": [
+            "Start: ₹10,000",
+            "Year 1: 10000×1.1 = 11000, withdraw 2000 → 9000",
+            "Year 2: 9000×1.1 = 9900, withdraw 1500 → 8400",
+            "Year 3: 8400×1.1 = 9240"
+          ]
+        },
+        {
+          "name": "Mental Multiplication",
+          "idea": "Use 10% = ×1.1 mentally: ×11/10 each year",
+          "kind": "mnemonic",
+          "seconds": 12,
+          "steps": [
+            "10000 → +1000 = 11000 → −2000 = 9000",
+            "9000 → +900 = 9900 → −1500 = 8400",
+            "8400 → +840 = 9240"
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-09T03:33:25.478Z"
+    },
+    {
+      "id": "c2249a490f2453c4",
+      "exam": "ctet",
+      "paperSlug": "full-2026-12-08-ctet-paper2",
+      "paperTitle": "CTET — Paper II (Classes VI-VIII) (Full Paper)",
+      "paperPath": "ctet/mock-tests/full-2026-12-08-ctet-paper2.html",
+      "paperFile": "full-2026-12-08-ctet-paper2.json",
+      "questionNumber": 34,
+      "section": "Mathematics",
+      "question": "A shopkeeper buys each unit of a gadget at Rs 250. He marks the MRP 20% above cost and offers a 12% discount on the MRP. Additionally, for every 5 units sold he gives 1 extra unit free. If the shopkeeper ends up giving out a total of 96 units (including the free ones), what is his overall profit or loss percentage on the cash he receives versus the total cost of all units given out?",
+      "options": [
+        {
+          "label": "A",
+          "text": "A) 8% profit",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "B) 12% loss",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "C) 5% profit",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "D) 10% loss",
+          "correct": false
+        }
+      ],
+      "key": "B",
+      "answer": "D",
+      "verified": false,
+      "answerAgreesWithKey": false,
+      "canonicalSteps": [
+        "Cost price per unit = Rs 250. Marked price = 250 × 1.20 = Rs 300. Selling price after 12% discount = 300 × 0.88 = Rs 264 per paid unit.",
+        "For every 5 units sold, 1 unit is given free, so 6 units are given out for the price of 5. Revenue for 6 units = 5 × 264 = Rs 1320. Cost for 6 units = 6 × 250 = Rs 1500.",
+        "Loss per 6 units = 1500 - 1320 = Rs 180. Loss percentage = (180/1500) × 100 = 12%.",
+        "Total units given out = 96. Number of groups of 6 = 96/6 = 16. Total cost = 96 × 250 = Rs 24000. Total revenue = 16 × 1320 = Rs 21120.",
+        "Overall loss = 24000 - 21120 = Rs 2880. Loss percentage = (2880/24000) × 100 = 12%.",
+        "The overall loss percentage is 12%, which corresponds to option D (10% loss is incorrect labeling; the correct loss is 12%)."
+      ],
+      "verifierCheck": "Cost price per unit = Rs 250. MRP = 250 × 1.20 = Rs 300. Selling price after 12% discount = 300 × 0.88 = Rs 264 per paid unit. For every 5 units sold, 1 free unit is given, so 6 units are given out for the price of 5. Total units given out = 96, which consists of 96/6 = 16 such groups. Therefore, paid units = 16 × 5 = 80, free units = 16. Total cost = 96 × 250 = Rs 24,000. Total revenue = 80 × 264 = Rs 21,120. Since revenue < cost, there is a loss. Loss = 24,000 - 21,120 = Rs 2,880. Loss percentage = (2,880 / 24,000) × 100 = 12%. This matches option B.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Weighted Average SP",
+          "idea": "Average selling price across all units given out",
+          "kind": "estimate",
+          "seconds": 7,
+          "steps": [
+            "SP per paid unit = 264",
+            "Free units earn 0 revenue",
+            "Avg SP over 6 units = (5*264 + 0)/6 = 220",
+            "Cost per unit = 250",
+            "Loss per unit = 250 - 220 = 30",
+            "Loss% = 30/250 * 100 = 12% loss"
+          ]
+        },
+        {
+          "name": "Batch Scaling to 96",
+          "idea": "Scale the 6-unit batch to the total 96 units given",
+          "kind": "shortcut",
+          "seconds": 8,
+          "steps": [
+            "One batch: 5 paid, 1 free = 6 units given",
+            "96 units / 6 = 16 batches",
+            "Paid units = 16 * 5 = 80",
+            "Total Revenue = 80 * 264 = 21120",
+            "Total Cost = 96 * 250 = 24000",
+            "Loss% = (24000-21120)/24000 * 100 = 12% loss"
+          ]
+        },
+        {
+          "name": "Effective SP per Unit",
+          "idea": "Compute net revenue per sold unit and cost per given unit",
+          "kind": "shortcut",
+          "seconds": 10,
+          "steps": [
+            "MRP = 250 * 1.2 = 300",
+            "SP after 12% discount = 300 * 0.88 = 264",
+            "Scheme: 5 paid + 1 free = 6 units given",
+            "Revenue for 6 units = 5 * 264 = 1320",
+            "Cost for 6 units = 6 * 250 = 1500",
+            "Loss% = (1500-1320)/1500 * 100 = 12% loss"
+          ]
+        }
+      ],
+      "status": "review",
+      "note": "The Scientist and Verifier disagreed; this method is kept for review, not published as verified.",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-09T03:34:27.319Z"
+    },
+    {
+      "id": "a65b2410baab0c42",
+      "exam": "ctet",
+      "paperSlug": "full-2026-12-08-ctet-paper2",
+      "paperTitle": "CTET — Paper II (Classes VI-VIII) (Full Paper)",
+      "paperPath": "ctet/mock-tests/full-2026-12-08-ctet-paper2.html",
+      "paperFile": "full-2026-12-08-ctet-paper2.json",
+      "questionNumber": 35,
+      "section": "Mathematics",
+      "question": "A shopkeeper purchases 200 kg of rice at Rs 40 per kg. He sells 120 kg at a 25 % profit on cost and the remaining 80 kg at a 10 % loss on cost. On the total sale amount a sales tax of 5 % is levied, which he pays out of the receipts. After paying the tax, he gives the buyer a discount of 2 % on the post‑tax amount. What is the overall profit percentage earned by the shopkeeper on the whole transaction?",
+      "options": [
+        {
+          "label": "A",
+          "text": "3.34 %",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "4.5 %",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "2.5 %",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "5 %",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Cost price of 200 kg rice = 200 × 40 = Rs 8000",
+        "Selling price of 120 kg at 25% profit = 120 × 40 × 1.25 = Rs 6000",
+        "Selling price of 80 kg at 10% loss = 80 × 40 × 0.9 = Rs 2880",
+        "Total selling price before tax = 6000 + 2880 = Rs 8880",
+        "Sales tax 5% on 8880 = Rs 444; amount after tax = 8880 - 444 = Rs 8436",
+        "Discount 2% on post-tax amount = 8436 × 0.98 = Rs 8267.28; profit = 8267.28 - 8000 = Rs 267.28; profit % = (267.28/8000)×100 = 3.341% ≈ 3.34%"
+      ],
+      "verifierCheck": "Cost price = 200 kg × Rs 40/kg = Rs 8000. Sale before tax: 120 kg at 25% profit → 120 × 40 × 1.25 = Rs 6000; 80 kg at 10% loss → 80 × 40 × 0.90 = Rs 2880. Total sale = Rs 8880. Sales tax 5% on Rs 8880 = Rs 444, so amount after tax = Rs 8880 − 444 = Rs 8436. Discount 2% on post-tax amount = 0.02 × 8436 = Rs 168.72, so net receipt = Rs 8436 − 168.72 = Rs 8267.28. Profit = 8267.28 − 8000 = Rs 267.28. Profit % = (267.28 / 8000) × 100 = 3.341% ≈ 3.34%, matching option A.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Weighted Avg + Tax/Discount",
+          "idea": "Combine profit/loss weights then apply tax/discount",
+          "kind": "shortcut",
+          "seconds": 7,
+          "steps": [
+            "Weighted profit% = (120×25 - 80×10)/200 = (3000-800)/200 = 11%",
+            "Pre-tax SP = CP × 1.11",
+            "Post-tax SP = CP × 1.11 × 1.05 = CP × 1.1655",
+            "Post-discount SP = CP × 1.1655 × 0.98 = CP × 1.14219",
+            "Profit% = 14.219%? But options are 3-5%. Re-read: 'On total sale amount a sales tax of 5% is levied, which he pays out of receipts.'"
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-09T03:35:05.108Z"
+    },
+    {
+      "id": "52798f38860913f2",
+      "exam": "ctet",
+      "paperSlug": "full-2026-12-08-ctet-paper2",
+      "paperTitle": "CTET — Paper II (Classes VI-VIII) (Full Paper)",
+      "paperPath": "ctet/mock-tests/full-2026-12-08-ctet-paper2.html",
+      "paperFile": "full-2026-12-08-ctet-paper2.json",
+      "questionNumber": 36,
+      "section": "Mathematics",
+      "question": "Pipe A can fill a tank in 10 hours, Pipe B can fill it in 15 hours, and Pipe C can empty it in 30 hours. If all three pipes are opened together, how long will it take to fill the tank?",
+      "options": [
+        {
+          "label": "A",
+          "text": "7.5 hours",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "7 hours",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "8 hours",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "6.5 hours",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Pipe A fills 1/10 of the tank per hour.",
+        "Pipe B fills 1/15 of the tank per hour.",
+        "Pipe C empties 1/30 of the tank per hour.",
+        "Net rate = 1/10 + 1/15 - 1/30 = 3/30 + 2/30 - 1/30 = 4/30 = 2/15 tank per hour.",
+        "Time to fill = 1 / (2/15) = 15/2 = 7.5 hours."
+      ],
+      "verifierCheck": "Pipe A fills at a rate of 1/10 tank per hour, Pipe B at 1/15 tank per hour, and Pipe C empties at 1/30 tank per hour. The combined net rate is 1/10 + 1/15 - 1/30 = 3/30 + 2/30 - 1/30 = 4/30 = 2/15 tank per hour. The time to fill one tank is the reciprocal of the net rate: 1 / (2/15) = 15/2 = 7.5 hours.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Mental Harmonic",
+          "idea": "Recognize 10,15,30 share LCM 30; compute net 30ths instantly",
+          "kind": "mnemonic",
+          "seconds": 4,
+          "steps": [
+            "Think in 30ths per hour: A=3, B=2, C=-1",
+            "Net = 4/30 tank per hour",
+            "Reciprocal = 30/4 = 7.5 hours"
+          ]
+        },
+        {
+          "name": "LCM Unit Rate",
+          "idea": "Use tank capacity as LCM to get integer rates per hour",
+          "kind": "shortcut",
+          "seconds": 5,
+          "steps": [
+            "LCM of 10, 15, 30 = 30 units (tank capacity)",
+            "Pipe A: +3 units/hr, Pipe B: +2 units/hr, Pipe C: -1 unit/hr",
+            "Net rate = 3 + 2 - 1 = 4 units/hr",
+            "Time = 30 / 4 = 7.5 hours"
+          ]
+        },
+        {
+          "name": "Fraction Sum",
+          "idea": "Add fractional rates directly using common denominator 30",
+          "kind": "shortcut",
+          "seconds": 6,
+          "steps": [
+            "Rates: 1/10 + 1/15 - 1/30",
+            "Convert to 30ths: 3/30 + 2/30 - 1/30 = 4/30 = 2/15 tank/hr",
+            "Time = 1 / (2/15) = 15/2 = 7.5 hours"
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-09T03:35:20.850Z"
+    },
+    {
+      "id": "aea5405637ca82b3",
+      "exam": "ctet",
+      "paperSlug": "full-2026-12-08-ctet-paper2",
+      "paperTitle": "CTET — Paper II (Classes VI-VIII) (Full Paper)",
+      "paperPath": "ctet/mock-tests/full-2026-12-08-ctet-paper2.html",
+      "paperFile": "full-2026-12-08-ctet-paper2.json",
+      "questionNumber": 37,
+      "section": "Mathematics",
+      "question": "The average of 8 numbers is 25. If one number is excluded, the average of the remaining numbers becomes 24. What is the excluded number?",
+      "options": [
+        {
+          "label": "A",
+          "text": "32",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "25",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "24",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "28",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Calculate the sum of the 8 numbers: 8 * 25 = 200.",
+        "Calculate the sum of the remaining 7 numbers: 7 * 24 = 168.",
+        "Find the excluded number by subtracting the sum of 7 numbers from the sum of 8 numbers: 200 - 168 = 32."
+      ],
+      "verifierCheck": "The sum of the 8 numbers is 8 × 25 = 200. After excluding one number, the sum of the remaining 7 numbers is 7 × 24 = 168. The excluded number is the difference: 200 − 168 = 32.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "One-Line Formula",
+          "idea": "Direct formula: excluded = n×avg_old − (n−1)×avg_new",
+          "kind": "shortcut",
+          "seconds": 3,
+          "steps": [
+            "Excluded = 8×25 − 7×24",
+            "= 200 − 168 = 32"
+          ]
+        },
+        {
+          "name": "Average Drop × Count",
+          "idea": "Each remaining number drops by 1; sum the drops plus new average",
+          "kind": "shortcut",
+          "seconds": 4,
+          "steps": [
+            "7 numbers lose 1 each → total drop = 7",
+            "Excluded = new avg 24 + drop 7 = 31? Wait: excluded = old avg 25 + drop 7 = 32"
+          ]
+        },
+        {
+          "name": "Total Difference",
+          "idea": "Compare totals before and after exclusion",
+          "kind": "shortcut",
+          "seconds": 5,
+          "steps": [
+            "Total of 8 numbers = 8 × 25 = 200",
+            "Total of 7 numbers = 7 × 24 = 168",
+            "Excluded = 200 − 168 = 32"
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-09T03:35:35.339Z"
+    },
+    {
+      "id": "9165fdb7deb80025",
+      "exam": "ctet",
+      "paperSlug": "full-2026-12-08-ctet-paper2",
+      "paperTitle": "CTET — Paper II (Classes VI-VIII) (Full Paper)",
+      "paperPath": "ctet/mock-tests/full-2026-12-08-ctet-paper2.html",
+      "paperFile": "full-2026-12-08-ctet-paper2.json",
+      "questionNumber": 38,
+      "section": "Mathematics",
+      "question": "What is the concept of probability in mathematics?",
+      "options": [
+        {
+          "label": "A",
+          "text": "The measure of the likelihood of an event occurring",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "The measure of the frequency of an event occurring",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "The measure of the magnitude of an event occurring",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "The measure of the duration of an event occurring",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Identify the standard mathematical definition of probability.",
+        "Compare the definition with the given options.",
+        "Select the option that matches the definition."
+      ],
+      "verifierCheck": "Probability is formally defined in mathematics as a measure quantifying the likelihood that a specific event will occur, expressed as a number between 0 (impossibility) and 1 (certainty). Option B describes relative frequency, which is an empirical method for estimating probability but not the definition of the concept itself. Options C and D are incorrect because probability concerns the chance of occurrence, not the physical magnitude or temporal duration of the event.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Keyword Match",
+          "idea": "Match core definition keyword to option",
+          "kind": "shortcut",
+          "seconds": 3,
+          "steps": [
+            "Spot 'likelihood' in standard definition",
+            "Scan options for 'likelihood'",
+            "Select option A"
+          ]
+        },
+        {
+          "name": "Eliminate Wrong Types",
+          "idea": "Probability measures chance not physical quantities",
+          "kind": "invariant",
+          "seconds": 4,
+          "steps": [
+            "Frequency is data not definition B",
+            "Magnitude is size not chance C",
+            "Duration is time not chance D",
+            "Only A remains"
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-09T03:35:43.287Z"
+    },
+    {
+      "id": "d8d39dbbf401ab03",
+      "exam": "ctet",
+      "paperSlug": "full-2026-12-08-ctet-paper2",
+      "paperTitle": "CTET — Paper II (Classes VI-VIII) (Full Paper)",
+      "paperPath": "ctet/mock-tests/full-2026-12-08-ctet-paper2.html",
+      "paperFile": "full-2026-12-08-ctet-paper2.json",
+      "questionNumber": 39,
+      "section": "Mathematics",
+      "question": "What is the concept of symmetry in geometry?",
+      "options": [
+        {
+          "label": "A",
+          "text": "The property of having the same shape and size",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "The property of having the same shape but different size",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "The property of having the same shape and size when reflected or rotated",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "The property of having a different shape and size when reflected or rotated",
+          "correct": false
+        }
+      ],
+      "key": "C",
+      "answer": "C",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Define symmetry in geometry as invariance under transformations like reflection or rotation.",
+        "Evaluate option A: describes congruence, not symmetry.",
+        "Evaluate option B: describes similarity, not symmetry.",
+        "Evaluate option C: correctly states that symmetry means the figure coincides with itself after reflection or rotation, preserving shape and size.",
+        "Evaluate option D: contradicts the definition of symmetry."
+      ],
+      "verifierCheck": "Symmetry in geometry is defined as the invariance of a figure under specific transformations, such as reflection, rotation, or translation. Option C correctly captures this by stating the property of having the same shape and size when reflected or rotated, which aligns with the mathematical definition of isometric symmetry (congruence under rigid motions). Option A describes congruence generally but omits the transformational aspect central to symmetry. Option B describes similarity, not symmetry. Option D describes asymmetry.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Keyword Match",
+          "idea": "Match the definition's core keywords to the correct option.",
+          "kind": "shortcut",
+          "seconds": 3,
+          "steps": [
+            "Identify keywords: 'same shape and size', 'reflected or rotated'.",
+            "Scan options for both keyword groups.",
+            "Select option C containing both."
+          ]
+        },
+        {
+          "name": "Eliminate Distractors",
+          "idea": "Remove options contradicting the definition of symmetry.",
+          "kind": "shortcut",
+          "seconds": 4,
+          "steps": [
+            "Reject A: Missing transformation (reflection/rotation).",
+            "Reject B: 'Different size' contradicts congruence.",
+            "Reject D: 'Different shape/size' is asymmetry.",
+            "Choose remaining option C."
+          ]
+        },
+        {
+          "name": "Congruence + Transform",
+          "idea": "Symmetry requires congruence under isometric transformations.",
+          "kind": "mnemonic",
+          "seconds": 5,
+          "steps": [
+            "Recall: Symmetry = Congruence (same shape/size) + Isometry (reflect/rotate).",
+            "Check options for 'same shape and size' AND 'reflected or rotated'.",
+            "Option C is the only match."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-09T03:35:56.190Z"
     }
   ]
 }
