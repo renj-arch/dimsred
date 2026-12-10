@@ -81,7 +81,6 @@ concurrency:
 
 permissions:
   contents: write
-  workflows: write
 
 env:
   CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -319,6 +318,10 @@ jobs:
           node scripts/apply-question-fixes.js .
           git add -f data/course-questions.json 2>/dev/null || true
           git add -A -- '*.html' 2>/dev/null || true
+          # GITHUB_TOKEN is forbidden from creating/updating .github/workflows, so
+          # a deploy tree that carries .github makes the live push fail every run.
+          # The site never needs it -- drop .github from the deploy tree.
+          git rm -r -q --cached --sparse --ignore-unmatch -- .github 2>/dev/null || true
 
           TREE=$(git write-tree)
 
