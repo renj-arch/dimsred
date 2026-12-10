@@ -293,9 +293,6 @@
 
 <h2>6. Integrated Problems and Conceptual Links</h2>
 
-<h3>6.1 Combining Ohm’s Law with Kirchhoff’s Rules</h3>
-<p>In many circuit problems, the first step is to assign symbolic currents to each branch and then apply KVL around each independent loop. Ohm’s law is used to replace each voltage drop with I R, converting the loop equations into linear algebraic equations in the unknown currents. Solving the system yields the complete current distribution, after which individual voltage drops and power dissipations follow directly.</p>
-
 <h3>6.2 Using Potentiometer Data to Verify EMF Measurements</h3>
 <p>A common experimental verification involves measuring the EMF of a cell with a potentiometer and then independently determining the same EMF using a Wheatstone bridge where the cell’s EMF replaces one of the known resistors. Consistency between the two methods confirms the reliability of the measurements and highlights the advantage of null‑balance techniques.</p>
 
@@ -366,40 +363,6 @@
 <h4>Small‑Signal Linearisation</h4>
 <p>Around a chosen bias point, a non‑linear device can be approximated by a dynamic (incremental) resistance <strong>r<sub>d</sub> = dV/dI</strong> evaluated at that point. For a forward‑biased silicon diode at 0.7 V and 1 mA, <strong>r<sub>d</sub> ≈ 25 mV / 1 mA = 25 Ω</strong>. This linearised model permits the use of superposition and Thevenin/Norton theorems for AC small‑signal analysis while the DC bias is handled separately. The concept of dynamic resistance is essential for designing low‑noise amplifiers and for understanding the behaviour of sensors such as photodiodes and thermocouples.</p>
 
-<h3>Bridge Sensitivity, Error Propagation, and Practical Limits</h3>
-<p>The Wheatstone bridge’s ability to resolve small resistance changes depends on its sensitivity, defined as the galvanometer current per unit fractional change in the unknown resistance. For a bridge with arms R₁, R₂, R₃, Rₓ and a galvanometer of resistance R<sub>g</sub> connected between the mid‑points, the bridge voltage (open‑circuit) is <strong>V<sub>g</sub> = V<sub>s</sub> (Rₓ/(R₃+Rₓ) – R₂/(R₁+R₂))</strong>. Near balance, a small imbalance ΔRₓ produces a galvanometer current <strong>I<sub>g</sub> ≈ (V<sub>s</sub> R₁ R₃ / (R₁+R₂)² (R₃+Rₓ)²) ΔRₓ / R<sub>g</sub></strong> (assuming R<sub>g</sub> ≪ other resistances). Maximum sensitivity occurs when the four arms are of comparable magnitude and the bridge is powered by a stable, low‑noise source.</p>
-<h4>Error Sources and Propagation</h4>
-<ul>
-<li><strong>Ratio‑arm tolerance:</strong> If R₁ and R₂ have relative uncertainties δ₁, δ₂, the balance condition Rₓ = R₃ R₂ / R₁ yields a relative error in Rₓ of √(δ₁² + δ₂² + δ₃²). Using precision resistors (0.01 % or better) limits this contribution.</li>
-<li><strong>Lead and contact resistance:</strong> In a four‑wire (Kelvin) connection the unknown resistor’s leads carry no measurement current, eliminating lead‑resistance error. Two‑wire measurements add the lead resistance directly to Rₓ.</li>
-<li><strong>Thermal EMFs:</strong> Dissimilar metal junctions in the bridge generate thermoelectric voltages that add to or subtract from the bridge imbalance. Reversing the supply polarity and averaging the two readings cancels this effect.</li>
-<li><strong>Galvanometer loading:</strong> A finite R<sub>g</sub> shunts the bridge diagonal, slightly altering the balance condition. Using a high‑impedance detector (electronic null detector) reduces this error to negligible levels.</li>
-</ul>
-<h4>Practical Limits</h4>
-<p>For resistances below 1 Ω, the Kelvin double bridge (a modified Wheatstone bridge with a second ratio arm) is employed to eliminate lead resistance. For resistances above 10 MΩ, leakage currents across insulators dominate; a guarded Wheatstone bridge with a driven guard ring suppresses surface leakage. The ultimate resolution of a laboratory Wheatstone bridge is about 1 ppm (part per million) when all error sources are controlled.</p>
-
-<h3>Potentiometer Calibration Using Standard Cells and Temperature Compensation</h3>
-<p>A potentiometer measures an unknown EMF by balancing it against a known voltage drop along a uniform resistance wire. The accuracy of the measurement hinges on the stability of the reference voltage <strong>V<sub>ref</sub></strong> across the wire. In precision work, <strong>V<sub>ref</sub></strong> is derived from a standard cell (e.g., a Weston cadmium cell with EMF 1.0183 V at 20 °C) or a calibrated Zener reference. The standard cell’s EMF varies with temperature according to <strong>ε(T) = ε₀ [1 + α (T – T₀) + β (T – T₀)²]</strong>, where α ≈ –40 µV/°C and β ≈ –0.1 µV/°C² for the Weston cell. To achieve 10 ppm accuracy, the cell temperature must be held within ±0.01 °C, typically by immersing the cell in an oil bath with a thermostat.</p>
-<h4>Calibration Procedure</h4>
-<ol>
-<li>Connect the standard cell in opposition to a portion of the potentiometer wire; adjust the sliding contact until the galvanometer shows null.</li>
-<li>Record the balance length ℓ<sub>s</sub>. The potential gradient along the wire is <strong>k = ε<sub>std</sub> / ℓ<sub>s</sub></strong>.</li>
-<li>Replace the standard cell with the unknown EMF ε<sub>x</sub>; find the new balance length ℓ<sub>x</sub>.</li>
-<li>Compute <strong>ε<sub>x</sub> = k ℓ<sub>x</sub> = ε<sub>std</sub> (ℓ<sub>x</sub> / ℓ<sub>s</sub>)</strong>.</li>
-</ol>
-<p>Because the ratio ℓ<sub>x</sub>/ℓ<sub>s</sub> is dimensionless, errors in the wire’s total resistance or the driver‑cell voltage cancel out, provided the wire is uniform and the current through it remains constant between the two measurements. A stable constant‑current source (often a regulated current supply with a series resistor of high stability) is essential.</p>
-<h4>Temperature Compensation of the Wire</h4>
-<p>The resistance of the potentiometer wire changes with temperature (temperature coefficient of resistivity α<sub>wire</sub> ≈ 3.9 × 10⁻³ /°C for copper). If the wire temperature drifts, the potential gradient k changes proportionally. Two common compensation techniques are: (1) use a wire material with low α (e.g., manganin, α ≈ 2 × 10⁻⁵ /°C) and maintain the wire in a temperature‑controlled enclosure; (2) employ a second, identical wire in a dummy circuit carrying the same current, and measure the voltage across a known fraction of it to monitor k in real time. Modern digital potentiometers replace the wire with a precision resistor ladder and a microprocessor‑controlled switch, achieving sub‑ppm linearity without thermal drift.</p>
-
-<ul>
-<li>Assuming the Thevenin resistance equals the load resistance without verifying linearity of the network.</li>
-<li>Neglecting the temperature coefficient of standard cells when calibrating a potentiometer for high‑precision work.</li>
-<li>Using a two‑wire connection for low‑resistance measurements on a Wheatstone bridge, thereby adding lead resistance to the unknown.</li>
-<li>Forgetting that the maximum power transfer condition yields only 50 % efficiency, which is undesirable in power‑distribution applications.</li>
-<li>Applying the small‑signal dynamic resistance of a diode outside its valid bias range, leading to large errors in AC analysis.</li>
-<li>Treating a non‑ohmic device’s I‑V curve as linear when constructing a load line, which misplaces the operating point.</li>
-<li>Remember to review these traps before the exam.</li>
-</ul>
 <h3>Star‑Delta and Delta‑Star Transformations for Resistive Networks</h3>
 <p>Practical networks often contain three resistors in a star (Y) or delta (Δ) configuration. Series‑parallel reduction fails when the three resistors form a closed loop with no series or parallel path. The star‑delta transformation provides an exact equivalence: a Y network (R₁, R₂, R₃ meeting at a common node) can be replaced by a Δ network (R₁₂, R₂₃, R₃₁ connecting the same three terminals), and vice‑versa. The conversion formulas are derived by equating the resistance measured between any pair of terminals with the third terminal open‑circuited.</p>
 <p>For a Y → Δ conversion:</p>
@@ -449,22 +412,6 @@
 <h4>Design Considerations</h4>
 <p>For measuring a 0.1 Ω shunt resistor with 0.01 % accuracy, choose R₁ = R₂ = 100 Ω, r₁ = r₂ = 10 Ω, and a standard Rₛ = 0.1 Ω. The measurement current is typically 1 A to produce a measurable voltage drop (0.1 V) while keeping self‑heating low. The power dissipated in Rₓ is I²Rₓ = 0.1 W, acceptable for a precision shunt. The bridge supply must be a low‑noise DC source; a battery with a series regulator is common. The galvanometer sensitivity should be at least 10 nA per division to resolve 0.01 % imbalance.</p>
 
-<h3>Potentiometer Applications Beyond EMF Determination</h3>
-<p>While the potentiometer is best known for measuring EMF without drawing source current, its null‑measurement principle extends to other high‑precision tasks. (1) Current measurement: a standard low‑value resistor (shunt) is placed in series with the unknown current. The voltage drop across the shunt is balanced on the potentiometer wire. Since the shunt value is known to high accuracy, the current follows from I = V_shunt / R_shunt. This method avoids the loading error of an ammeter and can achieve 0.001 % accuracy with a 0.01 Ω manganin shunt. (2) Resistance comparison: two resistors R₁ and R₂ are connected in series and the same current is passed through them. The potentiometer measures the voltage across each; the ratio of balance lengths gives R₁/R₂ directly, independent of the current magnitude. (3) Calibration of voltmeters: a calibrated voltage divider (Kelvin‑Varley divider) provides a known voltage which is compared with the voltmeter reading using the potentiometer as a null detector. (4) Thermocouple EMF measurement: the small thermoelectric voltage (microvolts to millivolts) is balanced against the potentiometer wire, allowing temperature determination with 0.01 °C resolution when combined with standard reference tables.</p>
-<p>All these applications rely on the same core requirement: a stable, uniform potential gradient along the wire (or resistor ladder) and a sensitive null detector. The driver cell must supply a constant current; any drift changes the gradient and introduces proportional error. Modern digital potentiometers replace the wire with a precision resistor array and a microprocessor‑controlled switch, achieving sub‑ppm linearity and automatic temperature compensation, but the fundamental null principle remains unchanged.</p>
-<h4>Error Budget for Current Measurement</h4>
-<p>Suppose a 0.01 Ω manganin shunt (α = 2×10⁻⁵/°C) carries an unknown current. The potentiometer wire is 10 m of manganin with total resistance 10 Ω, driven by a 2 V stable source, giving a gradient of 0.2 V/m. The balance length for a 1 A current (0.01 V drop) is ℓ = 0.01/0.2 = 0.05 m = 5 cm. If the length can be read to 0.1 mm, the relative error in ℓ is 0.001/5 = 0.02 %. The shunt’s temperature coefficient contributes an error of αΔT; for ΔT = 0.5 °C, this is 1×10⁻⁵ = 0.001 %. The dominant error is usually the length reading, so a vernier or digital encoder is employed for high‑precision work.</p>
-
-<ul>
-<li>Assuming reciprocity holds in a network that contains a dependent source; it does not.</li>
-<li>Applying the compensation theorem without first determining the original branch current I₀; the equivalent voltage source magnitude depends on I₀.</li>
-<li>Using a two‑wire connection for the unknown resistor in a Kelvin double bridge, which re‑introduces lead resistance.</li>
-<li>Neglecting the requirement that the two ratio pairs in a Kelvin bridge must track each other (r₁/r₂ = R₁/R₂); mismatch directly corrupts the balance condition.</li>
-<li>Treating the potentiometer wire gradient as constant when the driver‑cell current drifts; always verify current stability before each measurement.</li>
-<li>Confusing the superposition theorem’s applicability to power calculations; power is not a linear function and cannot be superposed.</li>
-<li>Forgetting that the star‑delta transformation is invalid if the three terminals are not the only connections to the rest of the network (i.e., extra components attached to the star point).</li>
-</ul>
-<p>These advanced network theorems and precision measurement techniques form the core of high‑accuracy DC circuit analysis and are essential for solving the most demanding problems in competitive examinations.</p>
 <h3>Transient Analysis of RC and RL Circuits</h3>
 <p>When a DC source is suddenly applied to or removed from a circuit containing capacitors or inductors, the voltages and currents do not change instantaneously. The governing differential equations are first‑order linear equations whose solutions are exponentials characterised by a single time constant. For a series RC circuit connected to a step voltage V₀ at t = 0, the capacitor voltage vC(t) satisfies C dvC/dt + vC/R = V₀/R. The solution is vC(t) = V₀ (1 − e^(−t/RC)) for charging, and vC(t) = V₀ e^(−t/RC) for discharging through the resistor alone. The time constant τ = RC determines the rate: after one τ the voltage reaches about 63 % of its final value during charging, or falls to 37 % during discharging.</p>
 <p>For a series RL circuit with a step voltage, the inductor current iL(t) obeys L diL/dt + RiL = V₀. The solution is iL(t) = (V₀/R)(1 − e^(−t/τ)) with τ = L/R. The inductor voltage vL(t) = V₀ e^(−t/τ) decays exponentially. In both cases the initial condition (capacitor voltage or inductor current at t = 0⁻) sets the constant of integration. If the circuit contains multiple resistors, the Thevenin equivalent seen by the energy‑storage element gives the effective R for τ. The same exponential form appears in more complex networks provided only one independent energy‑storage element is present; otherwise a sum of exponentials with distinct time constants results.</p>
