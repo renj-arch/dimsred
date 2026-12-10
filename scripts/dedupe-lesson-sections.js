@@ -38,6 +38,27 @@ function normHeading(t) {
   return stripTags(t).replace(/^\d+\.\s*/, '');
 }
 
+// Near-duplicate detection. Exact heading+body matching misses the case the
+// reader reported: two sections that state the same facts in different words
+// (two SEWA paragraphs, two Seshan paragraphs). Compare 4-word shingles and
+// treat a later section as a duplicate when its content is largely contained
+// in an earlier one.
+function contentShingles(text) {
+  var toks = String(text).split(/\s+/).filter(function (t) { return t.length >= 3; });
+  var set = new Set();
+  for (var i = 0; i + 3 < toks.length; i++) set.add(toks.slice(i, i + 4).join(' '));
+  return set;
+}
+function containment(a, b) {
+  if (!a.size || !b.size) return 0;
+  var small = a.size <= b.size ? a : b;
+  var big = a.size <= b.size ? b : a;
+  var inter = 0;
+  small.forEach(function (x) { if (big.has(x)) inter++; });
+  return inter / small.size;
+}
+var NEAR_DUP = parseFloat(process.env.LESSON_NEAR_DUP || '0.62');
+
 function processFile(fp) {
   var html = fs.readFileSync(fp, 'utf8');
   if (html.indexOf('<!-- lesson-toc -->') === -1 && html.indexOf('lesson-body') === -1) return 'skip';
@@ -64,6 +85,7 @@ function processFile(fp) {
   if (marks.length < 2) { fs.writeFileSync(fp, head + scope + tail, 'utf8'); return 'no-sections'; }
 
   var seen = {};
+  var seenShingles = [];
   var drop = [];
   for (var i = 0; i < marks.length; i++) {
     var s = marks[i];
@@ -72,8 +94,16 @@ function processFile(fp) {
     var body = stripTags(scope.slice(s.end, e));
     if (!heading || heading === 'learning objectives' || heading === 'key concepts') continue;
     var key = heading + '|' + body.slice(0, 400);
-    if (seen[key]) drop.push([s.start, e]);
-    else seen[key] = 1;
+    if (seen[key]) { drop.push([s.start, e]); continue; }
+    seen[key] = 1;
+    // Reworded near-duplicate of an earlier section? Drop the later one.
+    var sh = contentShingles(body);
+    if (sh.size >= 8) {
+      var near = false;
+      for (var p = 0; p < seenShingles.length; p++) { if (containment(sh, seenShingles[p]) >= NEAR_DUP) { near = true; break; } }
+      if (near) { drop.push([s.start, e]); continue; }
+      seenShingles.push(sh);
+    }
   }
   if (!drop.length) { fs.writeFileSync(fp, head + scope + tail, 'utf8'); return 'clean'; }
 

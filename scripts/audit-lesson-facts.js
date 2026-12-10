@@ -629,6 +629,10 @@ async function main() {
     console.error('FAIL every model call failed - check the hosted route before trusting this report');
     process.exitCode = 1;
   }
+  // Abandoned model calls (from the per-lesson timeout) keep the event loop
+  // alive, so the process used to hang until the 65-minute step timeout. The
+  // report and state are already saved, so exit now.
+  process.exit(process.exitCode || 0);
 }
 
 main().catch((e) => { console.error('FAIL ' + e.message); process.exitCode = 1; });
