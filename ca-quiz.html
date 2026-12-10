@@ -67,6 +67,7 @@ a.back-link:hover{text-decoration:underline}
       <button class="range-btn" data-range="alldates">Latest day</button>
       <button id="olToggle" style="padding:7px 14px;border-radius:20px;border:1px solid var(--accent2);background:transparent;color:var(--accent2);font-size:13px;cursor:pointer;margin-left:auto">📝 One-liners</button>
       <button id="lessonToggle" style="padding:7px 14px;border-radius:20px;border:1px solid var(--accent);background:transparent;color:var(--accent);font-size:13px;cursor:pointer">🧠 From lessons</button>
+      <button id="langToggle" style="padding:7px 14px;border-radius:20px;border:1px solid var(--border);background:transparent;color:var(--muted);font-size:13px;cursor:pointer" title="English / हिंदी">EN / हिंदी</button>
     </div>
     <div class="row">
       <select id="dateSelect" title="Pick a specific date"></select>
@@ -83,6 +84,7 @@ a.back-link:hover{text-decoration:underline}
     <button class="btn-submit" id="submitBtn">Submit Answer</button>
     <div class="q-explain" id="quizExplain"></div>
     <button class="btn-next" id="nextBtn" style="display:none">Next Question →</button>
+    <div id="autoNote" style="display:none;text-align:center;font-size:12px;color:var(--muted);margin-top:8px;cursor:pointer"></div>
   </div>
 
   <div class="result-banner" id="resultBanner"></div>
@@ -106,6 +108,8 @@ a.back-link:hover{text-decoration:underline}
   var currentIndex = 0;
   var score = 0;
   var answered = false;
+  var LANG = 'en';        // 'en' | 'hi' — bilingual question view
+  var autoTimer = null;   // 3-second auto-advance after answering
 
   function norm(d){
     var raw = (d && d.questions) || [];
@@ -120,6 +124,9 @@ a.back-link:hover{text-decoration:underline}
         options: opts,
         correct: correct,
         explanation: q.explanation || q.solution || q.fact || '',
+        question_hi: String(q.question_hi || ''),
+        options_hi: Array.isArray(q.options_hi) ? q.options_hi.map(function(o){ return String(o); }) : [],
+        explanation_hi: q.explanation_hi || '',
         topic: q.topic || q.subject || q.category || 'Current Affairs',
         source: q.source || 'PIB'
       };
@@ -196,12 +203,16 @@ a.back-link:hover{text-decoration:underline}
   function renderQuestion(){
     var q = session[currentIndex];
     if(!q) return;
-    document.getElementById('quizDate').textContent = q.date + ' · Question ' + (currentIndex+1) + ' of ' + session.length;
+    clearAuto();
+    var an = document.getElementById('autoNote'); an.style.display = 'none'; an.textContent = '';
+    var qtext = (LANG === 'hi' && q.question_hi) ? q.question_hi : q.question;
+    var qopts = (LANG === 'hi' && q.options_hi && q.options_hi.length === q.options.length) ? q.options_hi : q.options;
+    document.getElementById('quizDate').textContent = q.date + ' · Question ' + (currentIndex+1) + ' of ' + session.length + (LANG === 'hi' ? ' · हिंदी' : '');
     document.getElementById('quizTopic').textContent = q.topic + ' · ' + q.source;
-    document.getElementById('quizQuestion').textContent = (currentIndex+1) + '. ' + q.question;
+    document.getElementById('quizQuestion').textContent = (currentIndex+1) + '. ' + qtext;
     var optsEl = document.getElementById('quizOptions');
     optsEl.innerHTML = '';
-    q.options.forEach(function(opt, i){
+    qopts.forEach(function(opt, i){
       var label = document.createElement('label');
       label.className = 'q-opt';
       var radio = document.createElement('input');
@@ -235,9 +246,10 @@ a.back-link:hover{text-decoration:underline}
       if(i === q.correct) l.classList.add('correct');
       else if(i === optIndex) l.classList.add('wrong');
     });
+    var qexpl = (LANG === 'hi' && q.explanation_hi) ? q.explanation_hi : q.explanation;
     var explain = document.getElementById('quizExplain');
     explain.className = 'q-explain show';
-    explain.innerHTML = '<span class="q-sol-label">💡 Explanation:</span> ' + q.explanation;
+    explain.innerHTML = '<span class="q-sol-label">💡 ' + (LANG === 'hi' ? 'व्याख्या' : 'Explanation') + ':</span> ' + qexpl;
     var banner = document.getElementById('resultBanner');
     banner.className = 'result-banner show';
     var pct = Math.round((score/(currentIndex+1))*100);
@@ -248,9 +260,27 @@ a.back-link:hover{text-decoration:underline}
     document.getElementById('submitBtn').style.display = 'none';
     document.getElementById('nextBtn').style.display = 'inline-block';
     try { localStorage.setItem('caq_progress', JSON.stringify({ score: score, total: currentIndex + 1, lastDate: q.date })); } catch(e){}
+    startAuto();
+  }
+
+  function clearAuto(){ if(autoTimer){ clearInterval(autoTimer); autoTimer = null; } }
+  function startAuto(){
+    clearAuto();
+    var note = document.getElementById('autoNote');
+    var left = 3;
+    note.style.display = 'block';
+    note.textContent = '\u23ED Next in ' + left + 's \u2014 click to pause';
+    autoTimer = setInterval(function(){
+      left--;
+      if(left <= 0){ clearAuto(); note.style.display = 'none'; note.textContent = ''; nextQuestion(); return; }
+      note.textContent = '\u23ED Next in ' + left + 's \u2014 click to pause';
+    }, 1000);
+    note.onclick = function(){ clearAuto(); note.textContent = '\u23F8 Paused \u2014 press Next when ready'; };
   }
 
   function nextQuestion(){
+    clearAuto();
+    document.getElementById('autoNote').style.display = 'none';
     currentIndex++;
     if(currentIndex >= session.length){
       document.getElementById('quizOptions').innerHTML = '';
@@ -351,6 +381,12 @@ a.back-link:hover{text-decoration:underline}
     el.style.display = open ? 'none' : 'block';
     document.querySelector('.quiz-card').style.display = open ? '' : 'none';
     if (!open) renderLessonQuiz();
+  });
+  document.getElementById('langToggle').addEventListener('click', function(){
+    LANG = (LANG === 'en') ? 'hi' : 'en';
+    this.style.color = (LANG === 'hi') ? 'var(--accent)' : 'var(--muted)';
+    this.textContent = (LANG === 'hi') ? '\u0939\u093F\u0902\u0926\u0940 \u2713' : 'EN / \u0939\u093F\u0902\u0926\u0940';
+    if (session.length) renderQuestion();
   });
   document.getElementById('submitBtn').addEventListener('click', submitAnswer);
   document.getElementById('nextBtn').addEventListener('click', nextQuestion);
