@@ -38519,13 +38519,598 @@
       "solution": "Correct answer: 77.14.",
       "source": "course",
       "lesson": "nda/course/maths/lesson-vector-statistics.html"
+    },
+    {
+      "section": "Mathematics",
+      "text": "A factory has two machines M1 and M2. M1 produces 60% of items with 2% defect rate. M2 produces 40% with 5% defect rate. An item is picked at random and found defective. The probability it was produced by M1 is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "A. 0.375",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "B. 0.400",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "C. 0.600",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "D. 0.625",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Use ratio of (Prior × Likelihood). M1: 0.6 × 0.02 = 0.012. M2: 0.4 × 0.05 = 0.020. Total = 0.032. P(M1|Def) = 0.012 / 0.032 = 12/32 = 3/8 = 0.375. Option A. Full solution: Let E1 = item from M1, E2 = item from M2. P(E1)=0.6, P(E2)=0.4. P(D|E1)=0.02, P(D|E2)=0.05. By Bayes' theorem, P(E1|D) = P(E1)P(D|E1) / [P(E1)P(D|E1) + P(E2)P(D|E2)] = (0.6×0.02) / (0.6×0.02 + 0.4×0.05) = 0.012 / (0.012 + 0.020) = 0.012/0.032 = 12/32 = 3/8 = 0.375.",
+      "topic": "Probability (Bayes' Theorem)",
+      "difficulty": "easy",
+      "variant": "direct",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-10T06:16:41.127Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 1159,
+      "q": 1090
+    },
+    {
+      "section": "Mathematics",
+      "text": "Assertion (A): The vectors a = i + 2j + 3k, b = 2i + 4j + 6k, c = 3i + 6j + 9k are coplanar. Reason (R): Three vectors are coplanar if their scalar triple product is zero.",
+      "options": [
+        {
+          "label": "A",
+          "text": "A. Both A and R are true and R is the correct explanation of A",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "B. Both A and R are true but R is NOT the correct explanation of A",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "C. A is true but R is false",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "D. A is false but R is true",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Observe b = 2a, c = 3a. All vectors are collinear (parallel). Collinear vectors are always coplanar. Scalar triple product [a b c] = 0 because two vectors are proportional (rows/cols dependent). R is the standard condition and directly explains A. Option A. Full solution: Vectors a, b, c. b = 2a, c = 3a. Since b and c are scalar multiples of a, all three vectors lie on the same line. Any set of collinear vectors is coplanar. Hence A is true. Scalar triple product [a b c] = a · (b × c). Since b and c are parallel, b × c = 0, so scalar triple product = 0. The condition in R is the necessary and sufficient condition for coplanarity of three vectors. Thus R is true and correctly explains A.",
+      "topic": "Vector Algebra",
+      "difficulty": "easy",
+      "variant": "assertion-reason",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-10T06:16:50.973Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 1160,
+      "q": 1091
+    },
+    {
+      "section": "Mathematics",
+      "text": "Match the following differential equations in Column I with their solution types in Column II. Column I (P) dy/dx + y = e^x (Q) dy/dx = y^2 (R) x dy/dx + y = x^2 (S) dy/dx = (x + y + 1)/(x + y - 1) Column II (1) Variable Separable (2) Linear Integrating Factor (3) Homogeneous / Substitution v = x+y (4) Exact / Reducible to Exact",
+      "options": [
+        {
+          "label": "A",
+          "text": "A. P-2, Q-1, R-2, S-3",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "B. P-2, Q-1, R-4, S-3",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "C. P-1, Q-2, R-2, S-4",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "D. P-4, Q-3, R-1, S-2",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Identify standard forms. P: Linear 1st order (dy/dx + Py = Q) → IF method (2). Q: dy/dx = y^2 → dy/y^2 = dx → Variable Separable (1). R: x dy/dx + y = d(xy)/dx = x^2 → Exact derivative / Linear in y → IF method (2) or Exact (4). Standard form: dy/dx + (1/x)y = x → Linear IF (2). S: dy/dx = f(x+y) → Substitution v = x+y (3). Match: P-2, Q-1, R-2, S-3. Option A. Full solution: (P) dy/dx + y = e^x. Standard linear form dy/dx + P(x)y = Q(x). Solved by Integrating Factor (2). (Q) dy/dx = y^2 ⇒ dy/y^2 = dx. Variables separated. Solved by Variable Separable method (1). (R) x dy/dx + y = x^2 ⇒ d(xy)/dx = x^2. Can be integrated directly (Exact derivative) or written as dy/dx + (1/x)y = x (Linear IF). Most direct classification: Linear Integrating Factor (2). (S) dy/dx = (x+y+1)/(x+y-1). RHS is function of (x+y). Substitute v = x+y ⇒ dv/dx = 1 + dy/dx. Solved by Substitution v=x+y (3). Correct matching: P-2, Q-1, R-2, S-3.",
+      "topic": "Differential Equations",
+      "difficulty": "medium",
+      "variant": "match",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-10T06:16:55.969Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 1161,
+      "q": 1092
+    },
+    {
+      "section": "Mathematics",
+      "text": "How many of the following statements are correct? I. The function f(x) = |x - 2| + |x + 3| is differentiable at x = 2. II. The function g(x) = x^3 - 3x is strictly increasing on the interval (-∞, -1). III. The equation x^3 - 3x + 1 = 0 has exactly one real root in the interval (0, 1). IV. The area bounded by the curve y = x^2, the x-axis, and the lines x = -1, x = 2 is 3 square units.",
+      "options": [
+        {
+          "label": "A",
+          "text": "One",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "Two",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "Three",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "Four",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Test differentiability at the 'corner' x=2 for I (LHD ≠ RHD → False). Check derivative sign for II (g'(x)=3(x^2-1)>0 for x<-1 → True). Use IVT for III (f(0)=1, f(1)=-1, f' <0 in (0,1) → exactly one root → True). Compute area for IV (integral = 3 → True). Count = 3.",
+      "topic": "Calculus (Continuity, Monotonicity, Roots, Definite Integral)",
+      "difficulty": "medium",
+      "variant": "how-many",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-10T06:19:03.451Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 1162,
+      "q": 1093
+    },
+    {
+      "section": "Mathematics",
+      "text": "Match the differential equations in Column I with the nature of their solutions / integrating factors in Column II. Column I (P) dy/dx + y tan x = sin 2x (Q) dy/dx = (x + y + 1)/(x + y - 1) (R) x dy/dx - y = x^2 sin x (S) (x^2 + y^2) dx - 2xy dy = 0 Column II (1) Linear, Integrating Factor = sec x (2) Homogeneous / Substitution y = vx (3) Substitution v = x + y (4) Linear, Integrating Factor = 1/x",
+      "options": [
+        {
+          "label": "A",
+          "text": "P-1, Q-3, R-4, S-2",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "P-1, Q-2, R-4, S-3",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "P-4, Q-3, R-1, S-2",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "P-1, Q-3, R-2, S-4",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Identify standard forms instantly. P: Linear, P(x)=tan x → IF = e^{∫tan x} = sec x → (1). Q: Form dy/dx = f(x+y) → Sub v=x+y → (3). R: Linear in y, rewrite as dy/dx - y/x = x sin x → P(x)=-1/x → IF = e^{-∫dx/x} = 1/x → (4). S: Homogeneous (deg 2) → Sub y=vx → (2). Match: P-1, Q-3, R-4, S-2.",
+      "topic": "Differential Equations (Classification & Solution Methods)",
+      "difficulty": "medium",
+      "variant": "match",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-10T06:19:12.797Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 1163,
+      "q": 1094
+    },
+    {
+      "section": "Mathematics",
+      "text": "Which of the following statements is/are correct regarding the system of linear equations: x + y + z = 6 x + 2y + 3z = 14 x + 4y + kz = 30 I. The system has a unique solution for k = 7. II. The system has infinitely many solutions for k = 7. III. The system has no solution for k = 9. IV. The system is consistent for all real values of k.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Only I",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "Only II",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "Only III",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "I and IV",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Compute determinant D of coefficient matrix. D = 1(2k-12) -1(k-3) +1(4-2) = 2k-12 -k+3 +2 = k-7. For unique solution, D≠0 → k≠7. So I (k=7) is False. For k=7, D=0. Check consistency: Augmented matrix rank. Eq3 - 2×Eq2 + Eq1 gives 0 = 30 - 28 + 6 = 8 ≠ 0 (inconsistent). So II (infinite solutions) is False. For k=9, D=2≠0 → Unique solution exists. III (no solution) is False. IV (consistent for all k) is False (fails at k=7). Wait — recheck k=7 consistency. Eq1: x+y+z=6. Eq2: x+2y+3z=14. Eq3: x+4y+7z=30. Subtract Eq2 from Eq3: 2y+4z=16 → y+2z=8. Subtract Eq1 from Eq2: y+2z=8. Consistent! Infinite solutions for k=7. So II is True. For k=9, D=2≠0 → Unique solution. III False. IV False. Only II is correct.",
+      "topic": "Matrices & Determinants (System of Linear Equations)",
+      "difficulty": "medium",
+      "variant": "statement",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-10T06:19:16.601Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 1164,
+      "q": 1095
+    },
+    {
+      "section": "Mathematics",
+      "text": "Assertion (A): The function f(x) = x^3 - 3x^2 + 4 has a local maximum at x = 0. Reason (R): For a function f(x), if f'(c) = 0 and f''(c) < 0, then f has a local maximum at x = c.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both A and R are true and R is the correct explanation of A",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "Both A and R are true but R is NOT the correct explanation of A",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "A is true but R is false",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "A is false but R is true",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Check A quickly: f'(x)=3x^2-6x, f'(0)=0. f''(x)=6x-6, f''(0)=-6 < 0. So max at x=0. R states the standard second derivative test. R explains A directly. Option A. Full solution: f(x) = x^3 - 3x^2 + 4. f'(x) = 3x^2 - 6x. f'(0) = 0. f''(x) = 6x - 6. f''(0) = -6 < 0. By second derivative test, f has local maximum at x=0. Assertion is true. Reason states the standard sufficient condition for local maximum (second derivative test), which is exactly what was applied. Hence R is true and correctly explains A.",
+      "topic": "Differential Calculus (Maxima/Minima)",
+      "difficulty": "easy",
+      "variant": "assertion-reason",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-10T06:20:58.194Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 1165,
+      "q": 1096
+    },
+    {
+      "section": "Mathematics",
+      "text": "Match the following integrals in Column I with their values in Column II. Column I (P) ∫_0^{π/2} sin^2 x dx (Q) ∫_0^{π/2} cos^2 x dx (R) ∫_0^{π/2} sin x cos x dx (S) ∫_0^{π/2} (sin x + cos x) dx Column II (1) 1 (2) π/4 (3) 2 (4) 1/2",
+      "options": [
+        {
+          "label": "A",
+          "text": "P-2, Q-2, R-4, S-3",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "P-2, Q-2, R-1, S-3",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "P-4, Q-4, R-2, S-1",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "P-1, Q-1, R-4, S-2",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Use symmetry: ∫sin² = ∫cos² = π/4 on [0, π/2]. So P, Q → 2. ∫sin x cos x = 1/2 ∫sin 2x = 1/2 [-cos 2x/2]_0^{π/2} = 1/2. So R → 4. ∫(sin+cos) = [-cos x + sin x]_0^{π/2} = (0+1) - (-1+0) = 2. So S → 3. Match: P-2, Q-2, R-4, S-3. Option A. Full solution: (P) ∫_0^{π/2} sin^2 x dx = ∫_0^{π/2} (1-cos2x)/2 dx = [x/2 - sin2x/4]_0^{π/2} = π/4. (Q) ∫_0^{π/2} cos^2 x dx = π/4 (by symmetry or same calc). (R) ∫_0^{π/2} sin x cos x dx = 1/2 ∫_0^{π/2} sin 2x dx = 1/2 [-cos 2x/2]_0^{π/2} = 1/4 [ -(-1) + 1 ] = 1/2. (S) ∫_0^{π/2} (sin x + cos x) dx = [-cos x + sin x]_0^{π/2} = (0+1) - (-1+0) = 2. Mapping: P→2, Q→2, R→4, S→3.",
+      "topic": "Integral Calculus (Definite Integrals)",
+      "difficulty": "medium",
+      "variant": "match",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-10T06:21:01.448Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 1166,
+      "q": 1097
+    },
+    {
+      "section": "Mathematics",
+      "text": "How many of the following statements are correct? I. The vectors a = 2i + 3j + 4k and b = 4i + 6j + 8k are orthogonal. II. The projection of vector a = i + j + k on b = i - j + k is 1/√3. III. If |a| = 3, |b| = 4 and a·b = 6, then the angle between a and b is 60°. IV. The scalar triple product of vectors i + j, j + k, k + i is 2.",
+      "options": [
+        {
+          "label": "A",
+          "text": "1",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "2",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "3",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "4",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: I. b=2a → parallel, not orthogonal (dot ≠ 0). False. II. a·b = 1-1+1=1, |b|=√3. Proj = (a·b)/|b| = 1/√3. True. III. cosθ = 6/(3*4) = 1/2 → θ=60°. True. IV. Det [[1,1,0],[0,1,1],[1,0,1]] = 1(1-0) -1(0-1) + 0 = 1+1=2. True. Three correct (II, III, IV). Option B (value 2 means '2'? Wait: options are counts: 1, 2, 3, 4. Three statements correct → answer '3'. Option C (index 2). Full solution: I. a = (2,3,4), b = (4,6,8) = 2a. Vectors are parallel. Dot product = 2*4+3*6+4*8 = 8+18+32=58 ≠ 0. Not orthogonal. False. II. a = (1,1,1), b = (1,-1,1). a·b = 1-1+1 = 1. |b| = √(1+1+1) = √3. Projection of a on b = (a·b)/|b| = 1/√3. True. III. a·b = |a||b|cosθ → 6 = 3*4*cosθ → cosθ = 1/2 → θ = 60°. True. IV. Vectors: (1,1,0), (0,1,1), (1,0,1). Scalar triple product = determinant = 1*(1*1 - 1*0) - 1*(0*1 - 1*1) + 0 = 1 - 1*(-1) = 2. True. Correct statements: II, III, IV → 3 statements. Option C (index 2).",
+      "topic": "Vector Algebra",
+      "difficulty": "medium",
+      "variant": "how-many",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-10T06:21:06.318Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 1167,
+      "q": 1098
+    },
+    {
+      "section": "Mathematics",
+      "text": "The equation of the plane passing through the point (1, -2, 3) and parallel to the lines (x-1)/2 = (y+1)/3 = z/4 and (x+2)/1 = (y-2)/2 = (z+1)/3 is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "x - 2y + z = 8",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "x + 2y - z = -7",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "x - 2y - z = -3",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "2x - y + z = 7",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Normal vector n = d1 × d2. d1 = (2,3,4), d2 = (1,2,3). n = (3*3 - 4*2, 4*1 - 2*3, 2*2 - 3*1) = (9-8, 4-6, 4-3) = (1, -2, 1). Plane: 1(x-1) -2(y+2) + 1(z-3) = 0 → x - 1 - 2y - 4 + z - 3 = 0 → x - 2y + z = 8. Option A. Full solution: Direction ratios of line 1: (2, 3, 4). Direction ratios of line 2: (1, 2, 3). Since plane is parallel to both lines, its normal vector n is perpendicular to both direction vectors. n = (2,3,4) × (1,2,3) = i(9-8) - j(6-4) + k(4-3) = i - 2j + k. So normal ratios (1, -2, 1). Plane passes through (1, -2, 3). Equation: 1(x-1) - 2(y+2) + 1(z-3) = 0 → x - 1 - 2y - 4 + z - 3 = 0 → x - 2y + z = 8.",
+      "topic": "3D Geometry (Planes)",
+      "difficulty": "medium",
+      "variant": "direct",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-10T06:21:11.130Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 1168,
+      "q": 1099
+    },
+    {
+      "section": "Mathematics",
+      "text": "How many of the following statements are correct? I. The value of ∫_{-π/2}^{π/2} (x^3 + sin x) dx is 0. II. The function f(x) = [x] (greatest integer function) is continuous at x = 2. III. The area bounded by the curve y = |x|, x-axis and lines x = -1, x = 2 is 2.5 square units. IV. If ∫_0^a (3x^2 + 2x + 1) dx = 14, then a = 2.",
+      "options": [
+        {
+          "label": "A",
+          "text": "One",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "Two",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "Three",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "Four",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Evaluate each statement in 10 seconds using parity, definition, geometry, and quick integration. I. x^3 and sin x are odd functions. Integral over symmetric limits [-a, a] is 0. TRUE. II. Greatest integer function [x] has jump discontinuity at all integers. At x=2, LHL=1, RHL=2. FALSE. III. Area = ∫_{-1}^2 |x| dx = ∫_{-1}^0 -x dx + ∫_0^2 x dx = [ -x^2/2 ]_{-1}^0 + [ x^2/2 ]_0^2 = 1/2 + 2 = 2.5. TRUE. IV. ∫(3x^2+2x+1)dx = x^3 + x^2 + x. At a=2: 8+4+2=14. TRUE. Three statements (I, III, IV) are correct. Option C (Three).",
+      "topic": "Integral Calculus & Functions",
+      "difficulty": "easy",
+      "variant": "how-many",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-10T06:22:34.607Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 1169,
+      "q": 1100
+    },
+    {
+      "section": "Mathematics",
+      "text": "How many of the following statements are correct? I. The function f(x) = x|x| is differentiable at x = 0. II. The function g(x) = sin(1/x) has a limit as x → 0. III. The function h(x) = x^2 sin(1/x) for x ≠ 0 and h(0) = 0 is differentiable at x = 0. IV. The function k(x) = |x| + |x - 1| is not differentiable at x = 0 and x = 1.",
+      "options": [
+        {
+          "label": "A",
+          "text": "1",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "2",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "3",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "4",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Anchor on Statement II (obviously false — oscillates) and Statement IV (standard absolute value sum — non-diff at kinks 0 and 1 are TRUE). That gives at least 2 correct. Check I: f(x)=x|x| ⇒ f'(0)=0 exists (TRUE). Check III: h'(0)=lim_{h→0} h sin(1/h)=0 exists (TRUE). So I, III, IV are correct → 3 statements. Full Solution: I. f(x) = x|x|. For x>0, f(x)=x^2, f'(x)=2x. For x<0, f(x)=-x^2, f'(x)=-2x. f'(0)=lim_{h→0} h|h|/h = lim |h| = 0. Differentiable. ✅ II. g(x)=sin(1/x). As x→0, 1/x→∞, sin oscillates between -1 and 1. Limit does not exist. ❌ III. h(x)=x^2 sin(1/x), h(0)=0. h'(0)=lim_{h→0} (h^2 sin(1/h))/h = lim h sin(1/h) = 0 (Sandwich). Differentiable. ✅ IV. k(x)=|x|+|x-1|. Sum of absolute functions. Non-differentiable at points where arguments are zero: x=0 and x=1. ✅ Correct: I, III, IV → 3 statements.",
+      "topic": "Continuity and Differentiability",
+      "difficulty": "medium",
+      "variant": "how-many",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-10T06:23:39.619Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 1170,
+      "q": 1101
+    },
+    {
+      "section": "Mathematics",
+      "text": "Assertion (A): The area bounded by the curve y = x^3, the x-axis, and the ordinates x = -1 and x = 1 is 0 square units. Reason (R): The function y = x^3 is an odd function and the limits of integration are symmetric about the origin.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both A and R are true and R is the correct explanation of A.",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "Both A and R are true but R is NOT the correct explanation of A.",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "A is true but R is false.",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "A is false but R is true.",
+          "correct": true
+        }
+      ],
+      "solution": "⚡ Fastest method: Read Assertion first. 'Area bounded by curve and x-axis' is ALWAYS non-negative (geometric area). ∫_{-1}^{1} x^3 dx = 0 (signed area), but geometric area = 2∫_0^1 x^3 dx = 1/2 ≠ 0. So A is false. R is a true property of odd functions. Option D. Full Solution: Assertion (A): Area = ∫_{-1}^{1} |x^3| dx = 2 ∫_0^1 x^3 dx = 2 [x^4/4]_0^1 = 1/2 sq units. The statement claims area is 0. ❌ False. Reason (R): f(x)=x^3 ⇒ f(-x)=-f(x), odd function. ∫_{-a}^{a} f(x) dx = 0 for odd functions. ✅ True. Since A is false and R is true, the correct choice is: A is false but R is true.",
+      "topic": "Application of Integrals",
+      "difficulty": "easy",
+      "variant": "assertion-reason",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-10T06:23:44.105Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 1171,
+      "q": 1102
+    },
+    {
+      "section": "Mathematics",
+      "text": "The equation of the plane passing through the line of intersection of the planes x + y + z = 1 and 2x + 3y + 4z = 5, and perpendicular to the plane x - y + z = 0 is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "x - z + 2 = 0",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "x + z - 2 = 0",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "x - y + 2 = 0",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "y - z + 2 = 0",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Family of planes: (x+y+z-1) + λ(2x+3y+4z-5)=0. Normal vector n = (1+2λ, 1+3λ, 1+4λ). Perpendicular to x-y+z=0 ⇒ n·(1,-1,1)=0. (1+2λ) - (1+3λ) + (1+4λ) = 0 ⇒ 1 + 3λ = 0 ⇒ λ = -1/3. Substitute: (x+y+z-1) - 1/3(2x+3y+4z-5)=0 ⇒ Multiply 3: 3x+3y+3z-3 -2x-3y-4z+5=0 ⇒ x - z + 2 = 0. Option A. Full Solution: Equation of plane through intersection of P1: x+y+z-1=0 and P2: 2x+3y+4z-5=0 is P1 + λP2 = 0. (x+y+z-1) + λ(2x+3y+4z-5) = 0 ⇒ (1+2λ)x + (1+3λ)y + (1+4λ)z - (1+5λ) = 0. Normal vector of this plane: n = (1+2λ, 1+3λ, 1+4λ). Given plane is perpendicular to P3: x - y + z = 0. Normal of P3: n3 = (1, -1, 1). Condition for perpendicular planes: n · n3 = 0. (1+2λ)(1) + (1+3λ)(-1) + (1+4λ)(1) = 0 1+2λ -1 -3λ +1+4λ = 0 1 + 3λ = 0 ⇒ λ = -1/3. Substitute λ in family equation: (x+y+z-1) - 1/3(2x+3y+4z-5) = 0 Multiply by 3: 3x+3y+3z-3 -2x-3y-4z+5 = 0 x - z + 2 = 0.",
+      "topic": "Three Dimensional Geometry",
+      "difficulty": "medium",
+      "variant": "direct",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-10T06:23:53.796Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 1172,
+      "q": 1103
+    },
+    {
+      "section": "Mathematics",
+      "text": "How many of the following statements are correct? I. The function f(x) = x² sin(1/x) for x ≠ 0 and f(0) = 0 is differentiable at x = 0 and its derivative f'(x) is continuous at x = 0. II. The function g(x) = x|x| is twice differentiable at x = 0. III. The function h(x) = |x|³ is twice differentiable at x = 0. IV. If a function is differentiable at a point, then its derivative must be continuous at that point.",
+      "options": [
+        {
+          "label": "A",
+          "text": "0",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "1",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "2",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "3",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Use the classic counterexample hierarchy. Statement IV is a famous false theorem (differentiability ⇏ continuous derivative), so IV is false. Statement I describes the classic x²sin(1/x) function which IS differentiable at 0 but has a DISCONTINUOUS derivative (oscillates), so I is false. Statement II: g(x)=x|x| has g''(0) undefined (left derivative -2, right +2), so II is false. Statement III: h(x)=|x|³ = x³ for x≥0, -x³ for x<0. h'(x)=3x² (smooth), h''(x)=6|x| (continuous, value 0). So III is TRUE. Only 1 statement correct. Full solution: I. f'(0) = lim(h→0) h sin(1/h) = 0 (exists). But for x≠0, f'(x) = 2x sin(1/x) - cos(1/x). As x→0, 2x sin(1/x)→0 but cos(1/x) oscillates between -1 and 1. Hence f'(x) has no limit at 0 → derivative discontinuous. Statement I claims continuity → FALSE. II. g(x) = x² (x≥0), -x² (x<0). g'(x) = 2|x|. g''(x) = 2 (x>0), -2 (x<0). Left/right limits of g'' at 0 differ → g''(0) does not exist → FALSE. III. h(x) = |x|³. h'(x) = 3x|x|. h''(x) = 6|x|. h''(0) = 0 and lim(x→0) 6|x| = 0 → continuous second derivative → TRUE. IV. Standard counterexample: f(x)=x²sin(1/x), f(0)=0 is differentiable everywhere but f' is discontinuous at 0 → FALSE. Only Statement III is correct. Count = 1.",
+      "topic": "Differential Calculus - Differentiability & Continuity of Derivatives",
+      "difficulty": "hard",
+      "variant": "how-many",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-10T06:25:37.529Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 1173,
+      "q": 1104
     }
   ],
   "generatedPapers": [],
   "modelFill": {
-    "lastRun": "2026-12-09T01:55:42.649Z",
+    "lastRun": "2026-12-10T06:25:37.529Z",
     "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
-    "added": 14
+    "added": 15
   },
   "dedupe": {
     "lastRun": "2026-11-08T06:03:48.805Z",
