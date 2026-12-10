@@ -16,7 +16,7 @@ on:
       count:
         description: 'Questions to invent this run'
         required: false
-        default: '4'
+        default: '30'
 
 permissions:
   contents: write
@@ -50,8 +50,8 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GH_MODELS: '1'
           GH_MODELS_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          LESSON_INVENT_COUNT: ${{ github.event.inputs.count || '4' }}
-          LESSON_INVENT_DEADLINE_MIN: '20'
+          LESSON_INVENT_COUNT: ${{ github.event.inputs.count || '30' }}
+          LESSON_INVENT_DEADLINE_MIN: '45'
           LESSON_INVENT_CALL_MS: '180000'
         run: node scripts/invent-from-lessons.js
 
