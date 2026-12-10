@@ -156,10 +156,15 @@ if (PARAM_PAPER) {
       var slug = String(p.sourceFile || p.slug || p.id || '').replace(/\.json$/i, '');
       var href = 'mock-test.html?exam=' + encodeURIComponent(p.examKey || '') + '&paper=' + encodeURIComponent(slug);
       var qc = (p.questions && p.questions.length) || p.totalQuestions || p.totalQ || '';
+      // The generated date lives in the slug/id (…-2026-12-10-…). Surface it so a
+      // reader can tell which tests are today's, and make it searchable.
+      var dm = (String(p.sourceFile || '') + ' ' + String(p.paper || '') + ' ' + String(p.id || '') + ' ' + String(p.year || '')).match(/(\d{4}-\d{2}-\d{2})/);
+      var date = dm ? dm[1] : '';
       var title = esc((p.exam || '') + ' ' + (p.year || '') + ' ' + (p.type || '') + (p.subject ? ' — ' + p.subject : ''));
-      return '<div class="pk-card" data-q="' + esc(((p.exam || '') + ' ' + (p.year || '') + ' ' + (p.type || '') + ' ' + (p.subject || '')).toLowerCase()) + '">' +
+      var qstr = ((p.exam || '') + ' ' + (p.year || '') + ' ' + (p.type || '') + ' ' + (p.subject || '') + ' ' + date).toLowerCase();
+      return '<div class="pk-card" data-q="' + esc(qstr) + '">' +
         '<div><div class="pk-title">' + title + '</div>' +
-        '<div class="pk-meta">' + (qc ? qc + ' questions' : 'Full paper') + (p.cutoff ? ' · Cutoff ' + esc(String(p.cutoff)) : '') + '</div></div>' +
+        '<div class="pk-meta">' + (qc ? qc + ' questions' : 'Full paper') + (date ? ' · 📅 ' + esc(date) : '') + (p.cutoff ? ' · Cutoff ' + esc(String(p.cutoff)) : '') + '</div></div>' +
         '<div class="pk-actions">' +
         '<a class="pk-btn pk-primary" href="' + href + '">▶ Take test</a>' +
         '<a class="pk-btn pk-ghost" href="' + href + '&answers=1">👁 With answers</a>' +
