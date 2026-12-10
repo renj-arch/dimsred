@@ -64,8 +64,10 @@ const SYSTEM = 'You are a current-affairs question setter for an Indian civil-se
   'specific is a failure. If an item has no testable/factual content, list its number under "skip" rather than ' +
   'inventing one. Do not ask about the exam or how to study. ' +
   'Also give natural Hindi (Devanagari) versions: question_hi, options_hi (four, same order as options), explanation_hi. ' +
+  'Also give a short "topic" label and 2-4 digest bullets (parallel bullets_en / bullets_hi) for the item. ' +
   'Reply with JSON only: {"questions":[{"n":<item number>,"question":"...","question_hi":"...","options":["...","...","...","..."],' +
-  '"options_hi":["...","...","...","..."],"answer":<0-3>,"explanation":"...","explanation_hi":"...","oneline_en":"...","oneline_hi":"..."}],"skip":[<item numbers>]}';
+  '"options_hi":["...","...","...","..."],"answer":<0-3>,"explanation":"...","explanation_hi":"...","oneline_en":"...","oneline_hi":"...",' +
+  '"topic":"short topic label","bullets_en":["...","..."],"bullets_hi":["...","..."]}],"skip":[<item numbers>]}';
 
 async function generate(items) {
   const user = items.map((it, i) => (i + 1) + '. TITLE: ' + it.title + '\n   DESCRIPTION: ' + it.description).join('\n\n');
@@ -153,7 +155,11 @@ async function main() {
         added++;
         const en = clean(q.oneline_en) || expl;
         const hi = clean(q.oneline_hi);
-        if (en && !olSeen.has(en.toLowerCase())) { olSeen.add(en.toLowerCase()); ol.days[target].push({ en, hi, cat: it.category }); }
+        const topic = clean(q.topic) || '';
+        const bEn = Array.isArray(q.bullets_en) ? q.bullets_en.map(clean).filter(Boolean) : [];
+        const bHi = Array.isArray(q.bullets_hi) ? q.bullets_hi.map(clean) : [];
+        const bullets = bEn.map(function (e, k) { return { en: e, hi: bHi[k] || '' }; });
+        if (en && !olSeen.has(en.toLowerCase())) { olSeen.add(en.toLowerCase()); ol.days[target].push({ en, hi, cat: it.category, topic, bullets }); }
       }
       for (const it of items) { const n = items.indexOf(it) + 1; if (skip.has(n)) state.items[hash(it.raw.link || it.raw.title)] = target; }
     }
