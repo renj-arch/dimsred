@@ -68,6 +68,7 @@ a.back-link:hover{text-decoration:underline}
       <button id="olToggle" style="padding:7px 14px;border-radius:20px;border:1px solid var(--accent2);background:transparent;color:var(--accent2);font-size:13px;cursor:pointer;margin-left:auto">📝 One-liners</button>
       <button id="lessonToggle" style="padding:7px 14px;border-radius:20px;border:1px solid var(--accent);background:transparent;color:var(--accent);font-size:13px;cursor:pointer">🧠 From lessons</button>
       <button id="langToggle" style="padding:7px 14px;border-radius:20px;border:1px solid var(--border);background:transparent;color:var(--muted);font-size:13px;cursor:pointer" title="English / हिंदी">EN / हिंदी</button>
+      <button id="showAllToggle" style="padding:7px 14px;border-radius:20px;border:1px solid var(--green);background:transparent;color:var(--green);font-size:13px;cursor:pointer">📖 Show all</button>
     </div>
     <div class="row">
       <select id="dateSelect" title="Pick a specific date"></select>
@@ -92,6 +93,8 @@ a.back-link:hover{text-decoration:underline}
   <div id="onelinerPanel" style="display:none;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;margin-top:16px"></div>
 
   <div id="lessonPanel" style="display:none;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;margin-top:16px"></div>
+
+  <div id="showAllPanel" style="display:none;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;margin-top:16px"></div>
 
   <div style="margin-top:20px;text-align:center">
     <a href="performance.html" style="text-decoration:none">View Performance Dashboard →</a>
@@ -189,7 +192,7 @@ a.back-link:hover{text-decoration:underline}
     document.getElementById('pickerNote').textContent = note;
     if (olOpen) renderOneLiners();
     if (!session.length){ document.getElementById('quizQuestion').textContent = 'No questions for this selection.'; document.getElementById('quizOptions').innerHTML=''; document.getElementById('submitBtn').style.display='none'; document.getElementById('nextBtn').style.display='none'; document.getElementById('quizDate').textContent=''; return; }
-    document.getElementById('submitBtn').style.display = 'inline-block';
+    document.getElementById('submitBtn').style.display = 'none';
     renderQuestion();
   }
 
@@ -220,10 +223,11 @@ a.back-link:hover{text-decoration:underline}
       var span = document.createElement('span');
       span.textContent = String.fromCharCode(65+i) + ') ' + opt;
       label.appendChild(radio); label.appendChild(span);
+      label.addEventListener('click', function(ev){ if(!answered){ ev.preventDefault(); submitAnswer(i); } });
       optsEl.appendChild(label);
     });
     answered = false;
-    document.getElementById('submitBtn').style.display = 'inline-block';
+    document.getElementById('submitBtn').style.display = 'none';
     document.getElementById('nextBtn').style.display = 'none';
     document.getElementById('quizExplain').className = 'q-explain';
     document.getElementById('quizExplain').innerHTML = '';
@@ -231,12 +235,12 @@ a.back-link:hover{text-decoration:underline}
     document.getElementById('resultBanner').style.display = 'none';
   }
 
-  function submitAnswer(){
+  function submitAnswer(forced){
     if(answered) return;
     var q = session[currentIndex];
     var selected = document.querySelector('input[name="caq"]:checked');
-    if(!selected){ alert('Please select an option.'); return; }
-    var optIndex = parseInt(selected.value);
+    var optIndex = (typeof forced === 'number') ? forced : (selected ? parseInt(selected.value) : -1);
+    if(optIndex < 0){ return; }
     answered = true;
     var isCorrect = optIndex === q.correct;
     if(isCorrect) score++;
@@ -323,11 +327,17 @@ a.back-link:hover{text-decoration:underline}
     var h = '<h2 style="font-size:18px;margin-bottom:4px">📝 Current-affairs one-liners</h2>' +
       '<p style="color:var(--muted);font-size:12px;margin-bottom:8px">English line from the dated bank; Hindi is a translation of the same line.</p>';
     dates.forEach(function(d){
-      h += '<div style="margin:16px 0 6px;font-weight:700;color:var(--accent)">'+esc(d)+'</div>';
-      OL.days[d].forEach(function(l){
-        h += '<div style="padding:8px 0;border-bottom:1px solid var(--border)">'+
-          '<div style="font-size:14px">'+esc(l.en)+'</div>'+
-          '<div style="font-size:14px;color:var(--muted)">'+esc(l.hi)+'</div></div>';
+      h += '<div style="margin:16px 0 6px;font-weight:700;color:var(--accent)">\uD83D\uDCC5 '+esc(d)+'</div>';
+      var byCat = {};
+      OL.days[d].forEach(function(l){ var c = l.cat || 'General'; (byCat[c] = byCat[c] || []).push(l); });
+      Object.keys(byCat).sort().forEach(function(c){
+        h += '<div style="margin:10px 0 4px;font-weight:700;color:var(--text)">\uD83D\uDD06 '+esc(c)+'</div>';
+        byCat[c].forEach(function(l){
+          h += '<div style="padding:4px 0">' +
+            '<div style="font-size:14px">\uD83D\uDFE2 '+esc(l.en)+'</div>' +
+            (l.hi ? '<div style="font-size:13px;color:var(--muted);margin-left:18px">'+esc(l.hi)+'</div>' : '') +
+            '</div>';
+        });
       });
     });
     el.innerHTML = h;
@@ -361,6 +371,7 @@ a.back-link:hover{text-decoration:underline}
         '<div style="font-size:14px;font-weight:600;margin-bottom:6px">'+(i+1)+'. '+esc(q.q)+'</div>' +
         '<div style="font-size:13px">'+opts+'</div>' +
         (q.solution?'<div style="font-size:12px;color:var(--muted);margin-top:6px">\uD83D\uDCA1 '+esc(q.solution)+'</div>':'') +
+        (q.lesson?'<div style="margin-top:6px"><a href="/'+esc(q.lesson)+'" style="color:var(--accent);font-size:12px">\uD83D\uDCD6 Read the lesson \u2192</a></div>':'') +
         '</div>';
     });
     el.innerHTML = h;
@@ -387,6 +398,32 @@ a.back-link:hover{text-decoration:underline}
     this.style.color = (LANG === 'hi') ? 'var(--accent)' : 'var(--muted)';
     this.textContent = (LANG === 'hi') ? '\u0939\u093F\u0902\u0926\u0940 \u2713' : 'EN / \u0939\u093F\u0902\u0926\u0940';
     if (session.length) renderQuestion();
+  });
+  function renderAll(){
+    var el = document.getElementById('showAllPanel');
+    if(!session.length){ el.innerHTML = '<div class="empty">No questions in this selection.</div>'; return; }
+    var h = '<h2 style="font-size:18px;margin-bottom:4px">\uD83D\uDCD6 All questions with answers</h2>' +
+      '<p style="color:var(--muted);font-size:12px;margin-bottom:10px">'+session.length+' question(s) \u2014 '+(LANG==='hi'?'\u0939\u093F\u0902\u0926\u0940':'English')+'. Correct option marked \u2713.</p>';
+    session.forEach(function(q,i){
+      var qtext = (LANG === 'hi' && q.question_hi) ? q.question_hi : q.question;
+      var qopts = (LANG === 'hi' && q.options_hi && q.options_hi.length === q.options.length) ? q.options_hi : q.options;
+      var qexpl = (LANG === 'hi' && q.explanation_hi) ? q.explanation_hi : q.explanation;
+      var opts = qopts.map(function(o,j){ var ok=(j===q.correct); return '<div style="padding:3px 0;'+(ok?'color:var(--green);font-weight:600':'')+'">'+String.fromCharCode(65+j)+') '+esc(o)+(ok?' \u2713':'')+'</div>'; }).join('');
+      h += '<div style="padding:12px 0;border-bottom:1px solid var(--border)">' +
+        '<div style="font-size:14px;font-weight:600;margin-bottom:6px">'+(i+1)+'. '+esc(qtext)+'</div>' +
+        '<div style="font-size:13px">'+opts+'</div>' +
+        (qexpl?'<div style="font-size:12px;color:var(--muted);margin-top:6px">\uD83D\uDCA1 '+esc(qexpl)+'</div>':'') +
+        '<div style="font-size:11px;color:var(--muted);margin-top:4px">'+esc(q.date)+' \u00b7 '+esc(q.topic)+'</div>' +
+      '</div>';
+    });
+    el.innerHTML = h;
+  }
+  document.getElementById('showAllToggle').addEventListener('click', function(){
+    var el = document.getElementById('showAllPanel');
+    var open = el.style.display !== 'none';
+    el.style.display = open ? 'none' : 'block';
+    document.querySelector('.quiz-card').style.display = open ? '' : 'none';
+    if (!open) renderAll();
   });
   document.getElementById('submitBtn').addEventListener('click', submitAnswer);
   document.getElementById('nextBtn').addEventListener('click', nextQuestion);

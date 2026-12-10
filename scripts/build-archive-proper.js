@@ -64,6 +64,10 @@ try {
   }
 } catch { /* none yet */ }
 
+// Merged MCQs fused from the raw archive corpus (archive-merge-mcq.js): 5-6 raw
+// facts -> one grounded MCQ, in the same shape as the curated/rewritten stores.
+counted += addAll(merged, readJson(path.join(ROOT, 'data', 'archive-merged-mcq.json'), null), 'merged');
+
 fs.writeFileSync(OUT, JSON.stringify(merged));
 
 // Index in the shape archive.html already renders: one entry, one file.
