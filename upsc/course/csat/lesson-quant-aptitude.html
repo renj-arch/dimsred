@@ -2877,6 +2877,69 @@ The advanced sections above equip you with the mechanisms, exceptions, and exami
 <p>A quadratic residue modulo an odd prime <em>p</em> is an integer <em>a</em> such that the congruence <em>x</em>² ≡ <em>a</em> (mod <em>p</em>) has a solution. The Legendre symbol ( <em>a</em> | <em>p</em> ) is defined as 1 if <em>a</em> is a quadratic residue and <em>a</em> ≢ 0 (mod <em>p</em>), −1 if <em>a</em> is a non‑residue, and 0 if <em>p</em> divides <em>a</em>. Its fundamental properties are multiplicativity ( <em>ab</em> | <em>p</em> ) = ( <em>a</em> | <em>p</em> )( <em>b</em> | <em>p</em> ), Euler’s criterion ( <em>a</em> | <em>p</em> ) ≡ <em>a</em>^((<em>p</em>−1)/2) (mod <em>p</em>), and the law of quadratic reciprocity: for distinct odd primes <em>p</em>, <em>q</em>, ( <em>p</em> | <em>q</em> )( <em>q</em> | <em>p</em> ) = (−1)^((<em>p</em>−1)(<em>q</em>−1)/4). Supplementary laws give ( −1 | <em>p</em> ) = (−1)^((<em>p</em>−1)/2) and ( 2 | <em>p</em> ) = (−1)^((<em>p</em>²−1)/8). These tools let us decide solvability of <em>x</em>² ≡ <em>a</em> (mod <em>p</em>) without trial, and they underpin primality tests such as Solovay–Strassen, where the Jacobi symbol (a generalisation to composite moduli) replaces the Legendre symbol. In examinations, a typical twist is to ask for the value of ( <em>a</em> | <em>p</em> ) for a large <em>a</em> by reducing <em>a</em> modulo <em>p</em> first, then applying reciprocity repeatedly. Another common trap is to treat the Jacobi symbol as a true indicator of quadratic residuosity when the modulus is composite; the Jacobi symbol can be 1 even if <em>a</em> is a non‑residue modulo a composite number.</p>
 
 <h3>Arithmetico‑Geometric Series and Telescoping Sums</h3>
+<!-- passage-cartoon:718876cf61fc -->
+<figure class="passage-cartoon" data-cartoon="718876cf61fc">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
+  <g stroke="#1f2937" stroke-width="3" fill="none">
+    <!-- Central Telescoping Tube -->
+    <path d="M280 60 L280 220" stroke-width="4"/>
+    <ellipse cx="280" cy="60" rx="50" ry="15" stroke-width="3"/>
+    <ellipse cx="280" cy="220" rx="30" ry="10" stroke-width="3"/>
+    <path d="M230 60 Q250 50 280 60 Q310 50 330 60" stroke-width="2.5" stroke-dasharray="5,3"/>
+    <path d="M250 220 Q265 210 280 220 Q295 210 310 220" stroke-width="2.5" stroke-dasharray="5,3"/>
+
+    <!-- Collapsing Rings (Telescoping) -->
+    <g stroke-width="2.5">
+      <ellipse cx="280" cy="85" rx="45" ry="8"/>
+      <ellipse cx="280" cy="110" rx="40" ry="7"/>
+      <ellipse cx="280" cy="135" rx="35" ry="6"/>
+      <ellipse cx="280" cy="160" rx="30" ry="5"/>
+      <ellipse cx="280" cy="185" rx="25" ry="4"/>
+    </g>
+
+    <!-- Arrows showing collapse -->
+    <path d="M330 85 L360 85" marker-end="url(#arrow)"/>
+    <path d="M330 110 L360 110" marker-end="url(#arrow)"/>
+    <path d="M330 135 L360 135" marker-end="url(#arrow)"/>
+    <path d="M330 160 L360 160" marker-end="url(#arrow)"/>
+    <path d="M330 185 L360 185" marker-end="url(#arrow)"/>
+
+    <!-- Left: AG Series Formula -->
+    <text x="60" y="80" font-size="13" text-anchor="middle" fill="#1f2937">AG Series</text>
+    <path d="M40 90 L80 90" stroke-width="2"/>
+    <text x="60" y="110" font-size="11" text-anchor="middle" fill="#1f2937">a + kd</text>
+    <text x="60" y="130" font-size="11" text-anchor="middle" fill="#1f2937">r^k</text>
+
+    <!-- Right: Telescoping Terms -->
+    <text x="460" y="80" font-size="13" text-anchor="middle" fill="#1f2937">Telescoping</text>
+    <path d="M440 90 L480 90" stroke-width="2"/>
+    <text x="460" y="110" font-size="11" text-anchor="middle" fill="#1f2937">v_{k+1}</text>
+    <text x="460" y="130" font-size="11" text-anchor="middle" fill="#1f2937">v_k</text>
+    <text x="460" y="150" font-size="11" text-anchor="middle" fill="#1f2937">Sum = v_{n+1} - v_m</text>
+
+    <!-- Top: Growing Annuity -->
+    <rect x="180" y="14" width="200" height="30" rx="5" stroke-width="2"/>
+    <text x="280" y="35" font-size="13" text-anchor="middle" fill="#1f2937">Growing Annuity</text>
+
+    <!-- Bottom: Exam Strategy -->
+    <rect x="180" y="276" width="200" height="30" rx="5" stroke-width="2"/>
+    <text x="280" y="297" font-size="13" text-anchor="middle" fill="#1f2937">Identify r, Apply Formula</text>
+  </g>
+
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,7 L7,3.5 Z" fill="#1f2937"/>
+    </marker>
+  </defs>
+
+  <!-- Caption Strip -->
+  
+  
+</svg></div>
+  <figcaption>Arithmetico‑Geometric Series and Telescoping Sums</figcaption>
+</figure>
+
 <!-- passage-cartoon:898711099fa0 -->
 <figure class="passage-cartoon" data-cartoon="898711099fa0">
   <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
