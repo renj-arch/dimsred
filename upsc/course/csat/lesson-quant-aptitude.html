@@ -2915,6 +2915,57 @@ The advanced sections above equip you with the mechanisms, exceptions, and exami
 <p>A quadratic residue modulo an odd prime <em>p</em> is an integer <em>a</em> such that the congruence <em>x</em>² ≡ <em>a</em> (mod <em>p</em>) has a solution. The Legendre symbol ( <em>a</em> | <em>p</em> ) is defined as 1 if <em>a</em> is a quadratic residue and <em>a</em> ≢ 0 (mod <em>p</em>), −1 if <em>a</em> is a non‑residue, and 0 if <em>p</em> divides <em>a</em>. Its fundamental properties are multiplicativity ( <em>ab</em> | <em>p</em> ) = ( <em>a</em> | <em>p</em> )( <em>b</em> | <em>p</em> ), Euler’s criterion ( <em>a</em> | <em>p</em> ) ≡ <em>a</em>^((<em>p</em>−1)/2) (mod <em>p</em>), and the law of quadratic reciprocity: for distinct odd primes <em>p</em>, <em>q</em>, ( <em>p</em> | <em>q</em> )( <em>q</em> | <em>p</em> ) = (−1)^((<em>p</em>−1)(<em>q</em>−1)/4). Supplementary laws give ( −1 | <em>p</em> ) = (−1)^((<em>p</em>−1)/2) and ( 2 | <em>p</em> ) = (−1)^((<em>p</em>²−1)/8). These tools let us decide solvability of <em>x</em>² ≡ <em>a</em> (mod <em>p</em>) without trial, and they underpin primality tests such as Solovay–Strassen, where the Jacobi symbol (a generalisation to composite moduli) replaces the Legendre symbol. In examinations, a typical twist is to ask for the value of ( <em>a</em> | <em>p</em> ) for a large <em>a</em> by reducing <em>a</em> modulo <em>p</em> first, then applying reciprocity repeatedly. Another common trap is to treat the Jacobi symbol as a true indicator of quadratic residuosity when the modulus is composite; the Jacobi symbol can be 1 even if <em>a</em> is a non‑residue modulo a composite number.</p>
 
 <h3>Arithmetico‑Geometric Series and Telescoping Sums</h3>
+<!-- passage-cartoon:ad8d6447e24e -->
+<figure class="passage-cartoon" data-cartoon="ad8d6447e24e">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
+  <g stroke="#1f2937" stroke-width="3" fill="none">
+    <path d="M80 200 L480 200" stroke-width="4"/>
+    <path d="M80 200 L120 160 L160 190 L200 140 L240 180 L280 120 L320 160 L360 90 L400 130 L440 60 L480 100" stroke-width="3" fill="none" stroke-dasharray="8,4"/>
+    <path d="M80 200 L120 160 L160 190 L200 140 L240 180 L280 120 L320 160 L360 90 L400 130 L440 60 L480 100" stroke-width="3" fill="none"/>
+    <circle cx="80" cy="200" r="6" fill="#1f2937"/>
+    <circle cx="120" cy="160" r="6" fill="#1f2937"/>
+    <circle cx="160" cy="190" r="6" fill="#1f2937"/>
+    <circle cx="200" cy="140" r="6" fill="#1f2937"/>
+    <circle cx="240" cy="180" r="6" fill="#1f2937"/>
+    <circle cx="280" cy="120" r="6" fill="#1f2937"/>
+    <circle cx="320" cy="160" r="6" fill="#1f2937"/>
+    <circle cx="360" cy="90" r="6" fill="#1f2937"/>
+    <circle cx="400" cy="130" r="6" fill="#1f2937"/>
+    <circle cx="440" cy="60" r="6" fill="#1f2937"/>
+    <circle cx="480" cy="100" r="6" fill="#1f2937"/>
+    <path d="M80 200 L80 240" stroke-width="2" stroke-dasharray="4,4"/>
+    <path d="M480 100 L480 240" stroke-width="2" stroke-dasharray="4,4"/>
+    <path d="M80 240 L480 240" stroke-width="2" stroke-dasharray="4,4"/>
+    <path d="M80 200 L80 240" stroke-width="2" stroke-dasharray="4,4"/>
+    <path d="M480 100 L480 240" stroke-width="2" stroke-dasharray="4,4"/>
+    <path d="M80 240 L480 240" stroke-width="2" stroke-dasharray="4,4"/>
+    <path d="M120 160 L120 240" stroke-width="1.5" stroke-dasharray="2,2" opacity="0.5"/>
+    <path d="M200 140 L200 240" stroke-width="1.5" stroke-dasharray="2,2" opacity="0.5"/>
+    <path d="M280 120 L280 240" stroke-width="1.5" stroke-dasharray="2,2" opacity="0.5"/>
+    <path d="M360 90 L360 240" stroke-width="1.5" stroke-dasharray="2,2" opacity="0.5"/>
+    <path d="M440 60 L440 240" stroke-width="1.5" stroke-dasharray="2,2" opacity="0.5"/>
+    <rect x="100" y="250" width="360" height="40" rx="5" stroke="#1f2937" stroke-width="2" fill="none"/>
+    <path d="M130 270 L160 270" stroke-width="3"/>
+    <path d="M190 270 L220 270" stroke-width="3"/>
+    <path d="M250 270 L280 270" stroke-width="3"/>
+    <path d="M310 270 L340 270" stroke-width="3"/>
+    <path d="M370 270 L400 270" stroke-width="3"/>
+    <path d="M430 270 L460 270" stroke-width="3"/>
+  </g>
+  <g font-family="Georgia, serif" font-size="14" fill="#1f2937" text-anchor="middle">
+    <text x="280" y="35">Arithmetico-Geometric Series</text>
+    <text x="80" y="150">a, a+d, a+2d</text>
+    <text x="480" y="50">r, r², r³</text>
+    <text x="280" y="245">Telescoping Cancellation</text>
+    
+  </g>
+  <rect x="14" y="290" width="532" height="20" fill="#1f2937"/>
+  <text x="280" y="284" font-family="Georgia, serif" font-size="12" fill="#fbf7ec" text-anchor="middle">Arithmetico‑Geometric Series and Telescoping Sums</text>
+</svg></div>
+  <figcaption>Arithmetico‑Geometric Series and Telescoping Sums</figcaption>
+</figure>
+
 <!-- passage-cartoon:1fa0f3b79351 -->
 <figure class="passage-cartoon" data-cartoon="1fa0f3b79351">
   <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
