@@ -177,8 +177,7 @@
 
                     
 
-<!-- lesson-toc --><style>.lesson-toc{background:var(--card2,#111);border:1px solid var(--border,rgba(255,255,255,.08));border-radius:12px;padding:14px 18px;margin:14px 0}.lesson-toc .t{font-weight:700;font-size:.9em;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted,#71717a);margin-bottom:8px}.lesson-toc ol{margin:0;padding-left:20px}.lesson-toc li{font-size:.9em;line-height:1.9}.lesson-toc a{color:var(--purple,#a78bfa);text-decoration:none}.lesson-toc a:hover{text-decoration:underline}</style><nav class="lesson-toc"><div class="t">Contents</div><ol><li><a href="#ls-1">Order and Degree — The DE's ID Card</a></li><li><a href="#ls-2">General Solution vs Particular Solution</a></li><li><a href="#ls-3">Worked Example: Variable Separable</a></li><li><a href="#ls-4">Worked Example: Homogeneous DE</a></li><li><a href="#ls-5">Worked Example: Linear DE — Newton's Cooling</a></li><li><a href="#ls-6">Example 1: Bernoulli's Equation</a></li><li><a href="#ls-7">Example 2: Orthogonal Trajectories</a></li><li><a href="#ls-8">Example 3: Growth/Decay Application</a></li></ol></nav>
-<h3 id="ls-1">1. Order and Degree — The DE's ID Card</h3>
+<h3>Order and Degree — The DE's ID Card</h3>
                     <p><strong>Order</strong> = the highest derivative in the equation. <strong>Degree</strong> = the power of that highest derivative (after removing radicals and fractions).</p>
 
                     <div class="diagram-box">
@@ -209,7 +208,7 @@
                         <div class="diagram-caption"><strong>Order</strong> = how many times you differentiate (the number of dashes). <strong>Degree</strong> = the exponent on the highest derivative. If the DE has sin(dy/dx), e^(dy/dx), or √(dy/dx), its degree is not defined (non-polynomial in derivatives).</div>
                     </div>
 
-                    <h3 id="ls-2">2. General Solution vs Particular Solution</h3>
+                    <h3>General Solution vs Particular Solution</h3>
 <!-- course-figure:differential-equations-figure -->
 <figure class="lesson-figure" data-figure="differential-equations-figure" style="margin:18px 0 22px;padding:14px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.03)">
   <div style="background:#fbf7ec;border-radius:8px;padding:10px;overflow-x:auto">
@@ -260,7 +259,7 @@
                         <div class="story-moral">💡 "Separate and integrate" — if you can split x's and y's, the DE is solved. This is the most common JEE Main DE type!</div>
                     </div>
 
-                    <h3 id="ls-3">3. Worked Example: Variable Separable</h3>
+                    <h3>Worked Example: Variable Separable</h3>
                     <p>Solve dy/dx = 1 + y² given y(0) = 1. Find y(π/4).</p>
 
                     <div class="step-reveal">
@@ -317,7 +316,7 @@
                         <div class="story-moral">💡 Homogeneous DE → substitute y = vx. The substitution converts it into a separable equation. v + x·dv/dx = F(v) is the key equation!</div>
                     </div>
 
-                    <h3 id="ls-4">4. Worked Example: Homogeneous DE</h3>
+                    <h3>Worked Example: Homogeneous DE</h3>
                     <p>Solve (x² − y²)dx + xy·dy = 0.</p>
 
                     <div class="step-reveal">
@@ -396,170 +395,7 @@
                         <div class="story-moral">💡 IF = e^(∫P dx) transforms the LHS into a perfect derivative. Then it's just integrate-and-multiply. This is the single most important method for first-order DEs.</div>
                     </div>
 
-                    <h3 id="ls-5">5. Worked Example: Linear DE — Newton's Cooling</h3>
-                    <p>A cup of coffee at 90°C is placed in a room at 20°C. After 5 minutes, it's 60°C. Newton's law: dT/dt = −k(T − 20). Find when it reaches 40°C.</p>
-
-                    <div class="step-reveal">
-                        <div class="step-header" onclick="toggleStep(this)">
-                            <span class="step-number">1</span>
-                            <span><strong>Set up and solve the DE</strong></span>
-                            <span class="arrow">▶</span>
-                        </div>
-                        <div class="step-content">
-                            dT/dt = −k(T − 20). Let's rewrite: dT/dt + kT = 20k.<br>
-                            This is linear with P = k, Q = 20k.<br>
-                            IF = e^(∫k dt) = e^(kt).<br>
-                            T·e^(kt) = ∫ 20k·e^(kt) dt = 20e^(kt) + C.<br>
-                            T = 20 + C·e^(−kt).<br><br>
-                            At t = 0, T = 90: 90 = 20 + C → C = 70.<br>
-                            So T(t) = 20 + 70·e^(−kt).
-                        </div>
-                    </div>
-
-                    <div class="step-reveal">
-                        <div class="step-header" onclick="toggleStep(this)">
-                            <span class="step-number">2</span>
-                            <span><strong>Find k and solve for the target time</strong></span>
-                            <span class="arrow">▶</span>
-                        </div>
-                        <div class="step-content">
-                            At t = 5, T = 60: 60 = 20 + 70·e^(−5k)<br>
-                            40 = 70·e^(−5k)<br>
-                            e^(−5k) = 4/7 → −5k = ln(4/7) → k = −ln(4/7)/5 ≈ 0.1119.<br><br>
-                            Find t when T = 40: 40 = 20 + 70·e^(−kt)<br>
-                            20 = 70·e^(−kt) → e^(−kt) = 2/7<br>
-                            −kt = ln(2/7) → t = −ln(2/7)/k ≈ 11.2 minutes.<br><br>
-                            <div class="math-block">The coffee reaches 40°C after about 11.2 minutes.</div>
-                        </div>
-                    </div>
-
-                    <div class="insight-box">
-                        <div class="insight-label">🌟 DE Solution Flowchart</div>
-                        <div class="insight-text">Step 1: Can you separate? → Variable separable. Step 2: Is it dy/dx = F(y/x)? → Homogeneous (y = vx). Step 3: Is it dy/dx + Py = Q? → Linear (IF method).</div>
-                        <div class="insight-sub">If none of these, it may be Bernoulli (dy/dx + Py = Q·yⁿ) — transform into linear by letting v = y^(1−n).</div>
-                    </div>
-
-                    <div class="section-divider"></div>
-
-                    <!-- ============================================================ -->
-                    <!-- COMMON MISTAKES -->
-                    <!-- ============================================================ -->
-                    <span class="section-label part1">⚠️ Common Mistakes (Don't Fall For These!)</span>
-                    <!-- course-figure:differential-equations-figure-2 -->
-<figure class="lesson-figure" data-figure="differential-equations-figure-2" style="margin:18px 0 22px;padding:14px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.03)">
-  <div style="background:#fbf7ec;border-radius:8px;padding:10px;overflow-x:auto">
-    <svg viewBox="0 0 760 420" role="img" aria-label="Differential Equations Concept Map Methods Traps Strategies Practice"><defs><marker id="arrowhead-lesson-differential-equations-figure-2" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#1f2937"/></marker></defs><rect x="0" y="0" width="100%" height="100%" fill="#fffdf7"/><g><rect x="30" y="80" width="180" height="50" rx="3" fill="none" stroke="#1f2937" stroke-width="2"/><text x="120" y="105" text-anchor="middle" font-size="13" font-weight="650" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="120" dy="0">DE Describes Change</tspan></text><rect x="240" y="80" width="180" height="50" rx="3" fill="none" stroke="#1f2937" stroke-width="2"/><text x="330" y="96.875" text-anchor="middle" font-size="13" font-weight="650" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="330" dy="0">Separate &amp;</tspan><tspan x="330" dy="16.25">Integrate</tspan></text><rect x="450" y="80" width="180" height="50" rx="3" fill="none" stroke="#1f2937" stroke-width="2"/><text x="540" y="96.875" text-anchor="middle" font-size="13" font-weight="650" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="540" dy="0">Homogeneous</tspan><tspan x="540" dy="16.25">Substitution</tspan></text><rect x="30" y="180" width="180" height="50" rx="3" fill="none" stroke="#1f2937" stroke-width="2"/><text x="120" y="205" text-anchor="middle" font-size="13" font-weight="650" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="120" dy="0">Integrating Factor</tspan></text><rect x="240" y="180" width="180" height="50" rx="3" fill="none" stroke="#1f2937" stroke-width="2"/><text x="330" y="205" text-anchor="middle" font-size="13" font-weight="650" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="330" dy="0">Traps &amp; Strategies</tspan></text><rect x="450" y="180" width="180" height="50" rx="3" fill="none" stroke="#1f2937" stroke-width="2"/><text x="540" y="205" text-anchor="middle" font-size="13" font-weight="650" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="540" dy="0">Multi‑Step Problems</tspan></text><rect x="240" y="280" width="180" height="50" rx="3" fill="none" stroke="#1f2937" stroke-width="2"/><text x="330" y="305" text-anchor="middle" font-size="13" font-weight="650" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="330" dy="0">Practice Zone</tspan></text><path d="M 210 105 L 240 105" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrowhead-lesson-differential-equations-figure-2)"/><path d="M 420 105 L 450 105" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrowhead-lesson-differential-equations-figure-2)"/><path d="M 120 130 L 120 180" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrowhead-lesson-differential-equations-figure-2)"/><path d="M 210 205 L 240 205" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrowhead-lesson-differential-equations-figure-2)"/><path d="M 420 205 L 450 205" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrowhead-lesson-differential-equations-figure-2)"/><path d="M 330 230 L 330 280" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrowhead-lesson-differential-equations-figure-2)"/></g><g><text x="225" y="100" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="225" dy="0">→</tspan></text><text x="435" y="100" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="435" dy="0">→</tspan></text><text x="115" y="155" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="115" dy="0">↓</tspan></text><text x="225" y="200" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="225" dy="0">→</tspan></text><text x="435" y="200" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="435" dy="0">→</tspan></text><text x="325" y="255" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="325" dy="0">↓</tspan></text><text x="30" y="30" text-anchor="middle" font-size="11" font-weight="600" fill="#334155" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="30" dy="0">Integrating Factor: IF = e^{∫P dx}</tspan></text><text x="30" y="380" text-anchor="middle" font-size="11" font-weight="600" fill="#334155" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="30" dy="0">Separation: ∫dy/g(y)=∫f(x)dx</tspan></text></g></svg>
-  </div>
-  <figcaption style="margin-top:10px;font-size:.9em;color:var(--text-sec,#c8ccd2)">
-    <strong>Differential Equations Concept Map Methods Traps Strategies Practice</strong> — Shows the logical progression from basic DE definition through solution methods to exam‑focused practice.
-    &middot; <a href="../../../figures/svg-differential-equations-figure-2.html" style="color:var(--emerald,#34d399)">Open the full diagram &rarr;</a>
-  </figcaption>
-</figure>
-<h2>These Traps Trip Up Even Top Students</h2>
-
-                    <div class="story-card">
-                        <div class="story-label">⚠️ Mistake 1</div>
-                        <div class="story-title">Forgetting the + C When Integrating</div>
-                        <div class="story-text">
-                            <strong>Wrong:</strong> ∫ dy/y = ∫ 2x dx → ln|y| = x² → y = e^(x²) ❌<br>
-                            <strong>Right:</strong> ∫ dy/y = ∫ 2x dx → ln|y| = x² <strong>+ C</strong> → y = ±e^C·e^(x²) = A·e^(x²) ✅<br><br>
-                            The constant of integration is ABSOLUTELY CRITICAL in DEs. Without it, you lose the entire family of solutions. The general solution MUST have constants equal to the order of the DE.
-                        </div>
-                        <div class="story-moral">⚠️ Never omit + C when integrating a DE. The constant represents which specific curve you're talking about!</div>
-                    </div>
-
-                    <div class="story-card">
-                        <div class="story-label">⚠️ Mistake 2</div>
-                        <div class="story-title">Confusing Degree and Order</div>
-                        <div class="story-text">
-                            <strong>Wrong:</strong> (d²y/dx²)³ + dy/dx = 0 → Order 3, Degree 2 ❌<br>
-                            <strong>Right:</strong> The highest derivative is d²y/dx² (order 2). The power of the highest derivative is 3. So <strong>Order = 2, Degree = 3</strong> ✅.<br><br>
-                            Order always = the <strong>number of dashes</strong> on y (or the highest derivative). Degree = the exponent on that highest derivative (after removing radicals and fractions).
-                        </div>
-                        <div class="story-moral">⚠️ Order = highest derivative (count the dashes). Degree = exponent on that derivative (after cleaning radicals). Don't swap them!</div>
-                    </div>
-
-                    <div class="story-card">
-                        <div class="story-label">⚠️ Mistake 3</div>
-                        <div class="story-title">Forgetting the Absolute Value in ln|y|</div>
-                        <div class="story-text">
-                            <strong>Wrong:</strong> ∫ dy/y = ∫ dx → ln(y) = x + C → y = e^(x+C) ❌<br>
-                            <strong>Right:</strong> ∫ dy/y = ∫ dx → ln<strong>|y|</strong> = x + C → |y| = e^(x+C) → y = ±e^C·e^x = A·e^x ✅<br><br>
-                            The absolute value matters because y could be negative. The constant A = ±e^C absorbs both the sign and the magnitude.
-                        </div>
-                        <div class="story-moral">⚠️ ∫ dy/y = ln|y| + C, not ln(y) + C. The absolute value handles negative solutions correctly.</div>
-                    </div>
-
-                    <div class="section-divider"></div>
-
-                    <!-- ============================================================ -->
-                    <!-- PROBLEM-SOLVING TOOLKIT -->
-                    <!-- ============================================================ -->
-                    <span class="section-label part2">🧠 Differential Equations Toolkit</span>
-                    <h2>5 Strategies That Crack Almost Any Problem</h2>
-
-                    <div class="story-card">
-                        <div class="story-label">🧠 Strategy 1</div>
-                        <div class="story-title">"Identify the Type First" — The DE Classification Flowchart</div>
-                        <div class="story-text">
-                            Before doing ANY algebra, look at the DE and ask:<br><br>
-                            1. <strong>Can I separate?</strong> → dy/dx = f(x)g(y)? → Separate and integrate.<br>
-                            2. <strong>Is it dy/dx = F(y/x)?</strong> → Homogeneous. Substitute y = vx.<br>
-                            3. <strong>Is it dy/dx + P(x)·y = Q(x)?</strong> → Linear. Find IF = e^(∫P dx).<br>
-                            4. <strong>Is it dy/dx + P·y = Q·yⁿ?</strong> → Bernoulli. Let v = y^(1−n) to make it linear.<br>
-                            5. <strong>None of the above?</strong> → Try an exact DE or look for a substitution.<br><br>
-                            <strong>Pro tip:</strong> Most JEE DE problems are designed to be one of these types. Identify the type first, then apply the standard method.
-                        </div>
-                        <div class="story-moral">💡 90% of JEE DE problems are one of: separable, homogeneous, or linear. Identify the type, apply the method, get the answer.</div>
-                    </div>
-
-                    <div class="story-card">
-                        <div class="story-label">🧠 Strategy 2</div>
-                        <div class="story-title">"Check the Form Before Rearranging"</div>
-                        <div class="story-text">
-                            Don't blindly rearrange terms. First check if the DE is already in a standard form:<br><br>
-                            • <strong>dx/dy form:</strong> Sometimes the equation is easier if you treat x as a function of y. dx/dy + P(y)·x = Q(y) → linear in x!<br>
-                            • <strong>Symmetric form:</strong> M(x,y)dx + N(x,y)dy = 0. Check if it's homogeneous by looking at the degrees of M and N.<br><br>
-                            <strong>Example:</strong> (x² + y²)dx + xy·dy = 0. This is in symmetric form. The degree of each term is 2 → homogeneous.
-                        </div>
-                        <div class="story-moral">💡 Sometimes treating x as the dependent variable (dx/dy instead of dy/dx) makes a non-linear DE become linear. Always check both orientations!</div>
-                    </div>
-
-                    <div class="story-card">
-                        <div class="story-label">🧠 Strategy 3</div>
-                        <div class="story-title">"Verify Your Solution by Substituting Back"</div>
-                        <div class="story-text">
-                            The fastest way to check your answer: <strong>plug the solution back into the original DE</strong> and verify it works.<br><br>
-                            If you got y = A·e^(x²) from dy/dx = 2xy:<br>
-                            dy/dx = 2x·A·e^(x²) = 2xy. ✅ Works!<br><br>
-                            This catches differentiation errors, sign errors, and integration constant mistakes. Always do this check in exams if you have time.
-                        </div>
-                        <div class="story-moral">💡 Substituting back is the ultimate proof. If your solution satisfies the original DE, it's correct. Period.</div>
-                    </div>
-
-                    <div class="story-card">
-                        <div class="story-label">🧠 Strategy 4</div>
-                        <div class="story-title">"Don't Fear Initial Conditions — They Just Find the Constant"</div>
-                        <div class="story-text">
-                            Many students find DEs hard because they don't know what to do with y(0) = 5 or y'(0) = 2.<br><br>
-                            <strong>It's simple:</strong> First find the general solution (with constant C). Then plug in the initial condition to find C.<br><br>
-                            <strong>Example:</strong> dy/dx = 2xy, y(0) = 5.<br>
-                            General: y = A·e^(x²).<br>
-                            Plug x = 0, y = 5: 5 = A·e⁰ = A. So y = 5·e^(x²).<br><br>
-                            That's it! The initial condition just pinpoints which curve from the family you want.
-                        </div>
-                        <div class="story-moral">💡 Initial conditions come LAST. Solve the DE generally first, then use the initial conditions to find the constants.</div>
-                    </div>
-
-                    <div class="section-divider"></div>
-
-                    <!-- ============================================================ -->
-                    <!-- ADVANCED WORKED EXAMPLES -->
-                    <!-- ============================================================ -->
-                    <span class="section-label part3">🔥 Advanced Worked Examples (JEE Level)</span>
-                    <h2>Multi-Step Problems That Combine Multiple Concepts</h2>
-
-                    <h3 id="ls-6">6. Example 1: Bernoulli's Equation</h3>
+                    <h3>Example 1: Bernoulli's Equation</h3>
                     <p>Solve dy/dx + y/x = y².</p>
 
                     <div class="step-reveal">
@@ -607,7 +443,7 @@
                         </div>
                     </div>
 
-                    <h3 id="ls-7">7. Example 2: Orthogonal Trajectories</h3>
+                    <h3>Example 2: Orthogonal Trajectories</h3>
                     <p>Find the orthogonal trajectories of the family of parabolas y = ax².</p>
 
                     <div class="step-reveal">
@@ -639,7 +475,7 @@
                         </div>
                     </div>
 
-                    <h3 id="ls-8">8. Example 3: Growth/Decay Application</h3>
+                    <h3>Example 3: Growth/Decay Application</h3>
                     <p>The rate at which a substance decays is proportional to the amount present. If half of a 100g sample decays in 10 years, how much remains after 25 years?</p>
 
                     <div class="step-reveal">

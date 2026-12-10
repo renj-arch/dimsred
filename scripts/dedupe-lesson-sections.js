@@ -58,6 +58,19 @@ function containment(a, b) {
   return inter / small.size;
 }
 var NEAR_DUP = parseFloat(process.env.LESSON_NEAR_DUP || '0.62');
+// Shingles catch copy/paste; they miss a section restated in different words
+// (the reader's Japan pair: same SCAP/MacArthur/1945/Tokyo-Trials/Article-9
+// facts, reworded). Compare the SET of significant words too, so a paraphrase
+// that reuses the same names, years and terms is caught.
+var STOP = new Set('the a an and or of to in on for with as by from at is are was were be been being this that these those their its it he she they his her them we you not no but if then than so such also which who whom whose what when where why how into over under between among during after before while about against because would could should may might must can will shall'.split(' '));
+function keywords(text) {
+  var toks = String(text).toLowerCase().replace(/[^a-z0-9\s]/g, ' ').split(/\s+/)
+    .filter(function (t) { return (t.length >= 4 || /^\d{3,4}$/.test(t)) && !STOP.has(t); });
+  return new Set(toks);
+}
+var NEAR_KW = parseFloat(process.env.LESSON_NEAR_KW || '0.7');
+var NEAR_HEAD = parseFloat(process.env.LESSON_NEAR_HEAD || '0.5');
+var NEAR_KW_TOPIC = parseFloat(process.env.LESSON_NEAR_KW_TOPIC || '0.5');
 
 function processFile(fp) {
   var html = fs.readFileSync(fp, 'utf8');
@@ -86,6 +99,8 @@ function processFile(fp) {
 
   var seen = {};
   var seenShingles = [];
+  var seenKeywords = [];
+  var seenHeadingKw = [];
   var drop = [];
   for (var i = 0; i < marks.length; i++) {
     var s = marks[i];
@@ -98,12 +113,22 @@ function processFile(fp) {
     seen[key] = 1;
     // Reworded near-duplicate of an earlier section? Drop the later one.
     var sh = contentShingles(body);
-    if (sh.size >= 8) {
-      var near = false;
-      for (var p = 0; p < seenShingles.length; p++) { if (containment(sh, seenShingles[p]) >= NEAR_DUP) { near = true; break; } }
-      if (near) { drop.push([s.start, e]); continue; }
-      seenShingles.push(sh);
+    var kw = keywords(body);
+    var hkw = keywords(heading);
+    var near = false;
+    if (sh.size >= 8) { for (var p = 0; p < seenShingles.length; p++) { if (containment(sh, seenShingles[p]) >= NEAR_DUP) { near = true; break; } } }
+    if (!near && kw.size >= 15) { for (var q = 0; q < seenKeywords.length; q++) { if (containment(kw, seenKeywords[q]) >= NEAR_KW) { near = true; break; } } }
+    // Same-topic heading + moderate body overlap is a strong duplicate signal
+    // (the Khayal pair: near-identical heading, body overlap ~0.56).
+    if (!near && kw.size >= 15 && hkw.size >= 2) {
+      for (var r = 0; r < seenKeywords.length; r++) {
+        if (seenHeadingKw[r] && containment(hkw, seenHeadingKw[r]) >= NEAR_HEAD && containment(kw, seenKeywords[r]) >= NEAR_KW_TOPIC) { near = true; break; }
+      }
     }
+    if (near) { drop.push([s.start, e]); continue; }
+    if (sh.size >= 8) seenShingles.push(sh);
+    if (kw.size >= 15) seenKeywords.push(kw);
+    if (hkw.size >= 2) seenHeadingKw.push(hkw);
   }
   if (!drop.length) { fs.writeFileSync(fp, head + scope + tail, 'utf8'); return 'clean'; }
 

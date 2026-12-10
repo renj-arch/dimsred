@@ -1286,48 +1286,6 @@ The advanced sections above provide the depth and problem‑solving techniques r
 <div class="tip-text">When a question asks for the topological entanglement entropy, write the Kitaev–Preskill or Levin–Wen combination explicitly; the algebraic cancellation of the area‑law term is the key step. Memorise γ = ln 2 for Z<sub>2</sub> and γ = ln √2 for the Ising anyon model (total quantum dimension D = √2).</div>
 </div>
 
-<h3>Non‑Equilibrium Quantum Transport: Keldysh Formalism and the Meir–Wingreen Formula</h3>
-<!-- passage-cartoon:b88318776abd -->
-<figure class="passage-cartoon" data-cartoon="b88318776abd">
-  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
-  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
-  <!-- Central metaphor: Keldysh contour as a looped wire with quantum dot at center -->
-  <path d="M140 160 C140 80 420 80 420 160 C420 240 140 240 140 160" stroke="#1f2937" stroke-width="1.4" fill="none"/>
-  <path d="M140 160 L120 160" stroke="#1f2937" stroke-width="1.4" fill="none" marker-end="url(#arrow)"/>
-  <path d="M420 160 L440 160" stroke="#1f2937" stroke-width="1.4" fill="none" marker-end="url(#arrow)"/>
-  <defs>
-    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
-      <path d="M0,0 L0,6 L9,3 z" fill="#1f2937"/>
-    </marker>
-  </defs>
-  <!-- Quantum dot at center -->
-  <circle cx="280" cy="160" r="35" stroke="#1f2937" stroke-width="1.4" fill="none"/>
-  <text x="280" y="165" text-anchor="middle" font-size="17" font-family="sans-serif" fill="#1f2937">QD</text>
-  <text x="280" y="115" text-anchor="middle" font-size="15" font-family="sans-serif" fill="#1f2937">Keldysh Contour</text>
-  <!-- Left lead -->
-  <rect x="40" y="130" width="50" height="60" stroke="#1f2937" stroke-width="1.2" fill="none"/>
-  <text x="65" y="115" text-anchor="middle" font-size="15" font-family="sans-serif" fill="#1f2937">Left Lead μL</text>
-  <path d="M90 160 L110 160" stroke="#1f2937" stroke-width="1.2" fill="none" marker-end="url(#arrow)"/>
-  <!-- Right lead -->
-  <rect x="470" y="130" width="50" height="60" stroke="#1f2937" stroke-width="1.2" fill="none"/>
-  <text x="495" y="115" text-anchor="middle" font-size="15" font-family="sans-serif" fill="#1f2937">Right Lead μR</text>
-  <path d="M430 160 L470 160" stroke="#1f2937" stroke-width="1.2" fill="none" marker-end="url(#arrow)"/>
-  <!-- Self-energy Σ symbol near dot -->
-  <text x="280" y="215" text-anchor="middle" font-size="17" font-family="sans-serif" fill="#1f2937">Σ</text>
-  <text x="280" y="235" text-anchor="middle" font-size="14" font-family="sans-serif" fill="#1f2937">Self-energy</text>
-  <!-- Meir-Wingreen formula label below -->
-  <text x="280" y="270" text-anchor="middle" font-size="16" font-family="sans-serif" fill="#1f2937">Meir–Wingreen Current</text>
-  <!-- Bottom caption strip -->
-  <rect x="14" y="290" width="532" height="26" fill="#1f2937"/>
-  <text x="280" y="283.8" text-anchor="middle" font-size="16" font-family="sans-serif" fill="#fbf7ec">Non‑Equilibrium Quantum Transport: Keldysh Formalism &amp; Meir–Wingreen Formula</text>
-</svg></div>
-  <figcaption>Non‑Equilibrium Quantum Transport: Keldysh Formalism and the Meir–Wingreen Formula</figcaption>
-</figure>
-
-<p>The Keldysh non‑equilibrium Green’s function (NEGF) technique provides a systematic framework for steady‑state and time‑dependent transport through interacting nanostructures. The central objects are the contour‑ordered Green’s functions <em>G(τ,τ′)</em> defined on the Keldysh contour running from −∞ to +∞ and back. By projecting onto the forward and backward branches one obtains the retarded <em>G<sup>R</sup></em>, advanced <em>G<sup>A</sup></em>, and lesser <em>G<sup>&lt;</sup></em> components. The Dyson equation on the contour reads <em>G = G<sub>0</sub> + G<sub>0</sub> Σ G</em>, where the self‑energy Σ encodes interactions and coupling to leads.</p>
-<p>For a single‑level quantum dot coupled to two non‑interacting reservoirs at chemical potentials μ<sub>L</sub>, μ<sub>R</sub> and temperature T, the steady‑state current is given by the Meir–Wingreen formula <em>I = (e/ħ) ∫ dω Tr[Γ<sub>L</sub>(ω) G<sup>&lt;</sup>(ω) − Γ<sub>R</sub>(ω) G<sup>&lt;</sup>(ω)]</em>. In the wide‑band limit with energy‑independent hybridisations Γ<sub>L,R</sub>, and for a non‑interacting dot, the lesser Green’s function simplifies to <em>G<sup>&lt;</sup>(ω) = i G<sup>R</sup>(ω) [Γ<sub>L</sub> f<sub>L</sub>(ω) + Γ<sub>R</sub> f<sub>R</sub>(ω)] G<sup>A</sup>(ω)</em>, reproducing the Landauer formula <em>I = (e/h) ∫ dω T(ω)[f<sub>L</sub>(ω)−f<sub>R</sub>(ω)]</em> with transmission <em>T(ω) = Tr[Γ<sub>L</sub> G<sup>R</sup> Γ<sub>R</sub> G<sup>A</sup>]</em>. For interacting dots (e.g. Anderson impurity) the self‑energy must be approximated (Hartree‑Fock, second‑order perturbation, NRG, or QMC), and the current formula retains the same structure with the full interacting <em>G<sup>&lt;</sup></em>.</p>
-<p>The Keldysh rotation to the classical/quantum basis (G<sup>cl</sup>, G<sup>q</sup>) yields a compact action suitable for functional‑integral treatments and for deriving kinetic equations. The fluctuation‑dissipation theorem is violated in non‑equilibrium; the ratio <em>G<sup>&lt;</sup>/G<sup>R</sup></em> defines an effective distribution function that can be highly non‑thermal. Typical UPSC problems ask to (i) write the Keldysh Dyson equation for a dot with on‑site Coulomb repulsion U, (ii) derive the Meir–Wingreen current expression from the equation of motion for the dot occupation, or (iii) discuss the conditions under which the Landauer formula remains valid in the presence of interactions.</p>
-
 <h3>Quantum Simulation of Lattice Gauge Theories with Ultracold Atoms</h3>
 <!-- passage-cartoon:a2551ead6f49 -->
 <figure class="passage-cartoon" data-cartoon="a2551ead6f49">
