@@ -197,8 +197,7 @@
 
                     
 
-<!-- lesson-toc --><style>.lesson-toc{background:var(--card2,#111);border:1px solid var(--border,rgba(255,255,255,.08));border-radius:12px;padding:14px 18px;margin:14px 0}.lesson-toc .t{font-weight:700;font-size:.9em;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted,#71717a);margin-bottom:8px}.lesson-toc ol{margin:0;padding-left:20px}.lesson-toc li{font-size:.9em;line-height:1.9}.lesson-toc a{color:var(--purple,#a78bfa);text-decoration:none}.lesson-toc a:hover{text-decoration:underline}</style><nav class="lesson-toc"><div class="t">Contents</div><ol><li><a href="#ls-1">Compound Statements — Connecting Simple Statements</a></li><li><a href="#ls-2">Negation (¬) — The NOT Operator</a></li><li><a href="#ls-3">The Tricky One: Implication (p → q)</a></li><li><a href="#ls-4">Contrapositive, Converse, Inverse</a></li><li><a href="#ls-5">Worked Example: Checking a Tautology</a></li><li><a href="#ls-6">Worked Example: Checking Argument Validity</a></li><li><a href="#ls-7">Example 1: Tautology Check Using Equivalence</a></li><li><a href="#ls-8">Example 2: Checking Argument Validity</a></li><li><a href="#ls-9">Example 3: Negating Quantified Statements</a></li></ol></nav>
-<h3 id="ls-1">1. Compound Statements — Connecting Simple Statements</h3>
+<h3>Compound Statements — Connecting Simple Statements</h3>
                     <p>Simple statements like "It is raining" can be combined with <strong>logical connectives</strong> to form compound statements like "It is raining AND it is cold."</p>
 
                     <div class="diagram-box">
@@ -232,7 +231,7 @@
 
                     <p>Each logical connective has a precise meaning defined by its <strong>truth table</strong> — a table that shows the truth value of the compound for every combination of input truth values.</p>
 
-                    <h3 id="ls-2">2. Negation (¬) — The NOT Operator</h3>
+                    <h3>Negation (¬) — The NOT Operator</h3>
                     <p>¬p simply flips the truth value. If p is true, ¬p is false. If p is false, ¬p is true.</p>
 
                     <div class="diagram-box">
@@ -325,7 +324,7 @@
                         <div class="diagram-caption"><strong>The five truth tables:</strong> ¬p flips. p∧q is T only when both are T. p∨q is T when at least one is T. p→q (implication) is F only when T implies F. p↔q is T when both have the same truth value.</div>
                     </div>
 
-                    <h3 id="ls-3">3. The Tricky One: Implication (p → q)</h3>
+                    <h3>The Tricky One: Implication (p → q)</h3>
                     <p>The implication "if p then q" is the most misunderstood connective. It's false ONLY when p is true and q is false. In all other cases — even when p is false — the implication is considered TRUE.</p>
 
                     <div class="story-card">
@@ -342,7 +341,7 @@
                         <div class="story-moral">💡 p → q is false ONLY when p is true and q is false. "False implies anything" is vacuously true.</div>
                     </div>
 
-                    <h3 id="ls-4">4. Contrapositive, Converse, Inverse</h3>
+                    <h3>Contrapositive, Converse, Inverse</h3>
                     <p>For any implication p → q, we can form three related statements. The <strong>contrapositive</strong> is logically equivalent to the original.</p>
 
                     <div class="diagram-box">
@@ -396,7 +395,7 @@
                         <div class="story-moral">💡 Tautology = always T (like p ∨ ¬p). Contradiction = always F (like p ∧ ¬p). Contingency = sometimes T, sometimes F.</div>
                     </div>
 
-                    <h3 id="ls-5">5. Worked Example: Checking a Tautology</h3>
+                    <h3>Worked Example: Checking a Tautology</h3>
                     <p>Show that (p → q) ∨ (q → p) is a tautology.</p>
 
                     <div class="step-reveal">
@@ -453,162 +452,7 @@
                         <div class="story-moral">💡 Valid argument = when premises are true, conclusion MUST be true. Invalid = fallacy. Modus ponens and tollens are the two workhorses of logical proof.</div>
                     </div>
 
-                    <h3 id="ls-6">6. Worked Example: Checking Argument Validity</h3>
-                    <p>Check if the following argument is valid: "If I study, I pass. I pass. Therefore, I studied."</p>
-
-                    <div class="step-reveal">
-                        <div class="step-header" onclick="toggleStep(this)">
-                            <span class="step-number">1</span>
-                            <span><strong>Translate to symbols and check</strong></span>
-                            <span class="arrow">▶</span>
-                        </div>
-                        <div class="step-content">
-                            Let p = "I study", q = "I pass."<br>
-                            Premise 1: p → q<br>
-                            Premise 2: q<br>
-                            Conclusion: ∴ p<br><br>
-                            This is the <strong>fallacy of the converse</strong>! From p → q and q, we CANNOT conclude p.<br><br>
-                            <strong>Why?</strong> What if I passed because the test was easy? I could pass without studying. The premises don't rule out other ways to pass. So the argument is <strong>INVALID</strong>.<br><br>
-                            <strong>Truth table check:</strong> Is there a case where premises are T but conclusion is F?<br>
-                            p = F, q = T: p→q = T (F→T = T), q = T, but p = F. Yes! This row shows the argument is invalid.
-                        </div>
-                    </div>
-
-                    <div class="insight-box">
-                        <div class="insight-label">🌟 Argument Validity Cheat Sheet</div>
-                        <div class="insight-text">Valid: Modus Ponens (p→q, p ⊢ q) &nbsp;|&nbsp; Modus Tollens (p→q, ¬q ⊢ ¬p) &nbsp;|&nbsp; Syllogism (p→q, q→r ⊢ p→r)</div>
-                        <div class="insight-sub">Invalid: Converse fallacy (p→q, q ⊢ p) ❌ &nbsp;|&nbsp; Inverse fallacy (p→q, ¬p ⊢ ¬q) ❌</div>
-                    </div>
-
-                    <div class="section-divider"></div>
-
-                    <!-- ============================================================ -->
-                    <!-- COMMON MISTAKES -->
-                    <!-- ============================================================ -->
-                    <span class="section-label part1">⚠️ Common Mistakes (Don't Fall For These!)</span>
-                    <!-- course-figure:mathematical-reasoning-figure-2 -->
-<figure class="lesson-figure" data-figure="mathematical-reasoning-figure-2" style="margin:18px 0 22px;padding:14px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.03)">
-  <div style="background:#fbf7ec;border-radius:8px;padding:10px;overflow-x:auto">
-    <svg viewBox="0 0 760 420" role="img" aria-label="Logical Grammar Flow for Competitive Exam Revision Guide"><defs><marker id="arrowhead-lesson-mathematical-reasoning-figure-2" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#1f2937"/></marker></defs><rect x="0" y="0" width="100%" height="100%" fill="#fffdf7"/><g><rect x="15" y="30" width="130" height="50" rx="3" fill="none" stroke="#1f2937" stroke-width="2"/><text x="80" y="46.875" text-anchor="middle" font-size="13" font-weight="650" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="80" dy="0">Statement</tspan><tspan x="80" dy="16.25">Definition</tspan></text><rect x="165" y="30" width="130" height="50" rx="3" fill="none" stroke="#1f2937" stroke-width="2"/><text x="230" y="55" text-anchor="middle" font-size="13" font-weight="650" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="230" dy="0">Five Connectives</tspan></text><rect x="315" y="30" width="130" height="50" rx="3" fill="none" stroke="#1f2937" stroke-width="2"/><text x="380" y="55" text-anchor="middle" font-size="13" font-weight="650" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="380" dy="0">Truth Tables</tspan></text><rect x="465" y="30" width="130" height="50" rx="3" fill="none" stroke="#1f2937" stroke-width="2"/><text x="530" y="55" text-anchor="middle" font-size="13" font-weight="650" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="530" dy="0">Tautology Types</tspan></text><rect x="615" y="30" width="130" height="50" rx="3" fill="none" stroke="#1f2937" stroke-width="2"/><text x="680" y="55" text-anchor="middle" font-size="13" font-weight="650" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="680" dy="0">Valid Argument</tspan></text><path d="M 145 55 L 165 55" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrowhead-lesson-mathematical-reasoning-figure-2)"/><path d="M 295 55 L 315 55" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrowhead-lesson-mathematical-reasoning-figure-2)"/><path d="M 445 55 L 465 55" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrowhead-lesson-mathematical-reasoning-figure-2)"/><path d="M 595 55 L 615 55" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrowhead-lesson-mathematical-reasoning-figure-2)"/></g><g><text x="155" y="50" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="155" dy="0">next</tspan></text><text x="305" y="50" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="305" dy="0">next</tspan></text><text x="455" y="50" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="455" dy="0">next</tspan></text><text x="605" y="50" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="605" dy="0">next</tspan></text><text x="20" y="380" text-anchor="middle" font-size="11" font-weight="600" fill="#334155" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="20" dy="0">Definition: Statement = declarative sentence with truth value</tspan></text><text x="20" y="400" text-anchor="middle" font-size="11" font-weight="600" fill="#334155" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="20" dy="0">Mechanism: Argument valid iff no counterexample exists</tspan></text></g></svg>
-  </div>
-  <figcaption style="margin-top:10px;font-size:.9em;color:var(--text-sec,#c8ccd2)">
-    <strong>Logical Grammar Flow for Competitive Exam Revision Guide</strong> — Shows how statements, connectives, truth tables, and validity link to form sound arguments.
-    &middot; <a href="../../../figures/svg-mathematical-reasoning-figure-2.html" style="color:var(--emerald,#34d399)">Open the full diagram &rarr;</a>
-  </figcaption>
-</figure>
-<h2>These Traps Trip Up Even Top Students</h2>
-
-                    <div class="story-card">
-                        <div class="story-label">⚠️ Mistake 1</div>
-                        <div class="story-title">Confusing OR (∨) in Logic with "Either...Or" in English</div>
-                        <div class="story-text">
-                            <strong>Wrong:</strong> p ∨ q means "p or q but not both" ❌<br>
-                            <strong>Right:</strong> In logic, p ∨ q is <strong>inclusive OR</strong> — at least one is true (could be both).<br><br>
-                            The "exclusive or" (either p or q but not both) is a different connective called XOR (⊻).<br><br>
-                            <strong>Example:</strong> "I will have tea OR coffee" in everyday English usually means one OR the other but not both. But in logic, p ∨ q includes the possibility of both! If you want exactly one, use XOR.
-                        </div>
-                        <div class="story-moral">⚠️ ∨ = inclusive OR (at least one). English "or" is often exclusive. In JEE, ∨ is ALWAYS inclusive unless specified as "either...or...but not both."</div>
-                    </div>
-
-                    <div class="story-card">
-                        <div class="story-label">⚠️ Mistake 2</div>
-                        <div class="story-title">Thinking "If p then q" Means the Same as "p Causes q"</div>
-                        <div class="story-text">
-                            <strong>Wrong:</strong> p → q means p causes q ❌<br>
-                            <strong>Right:</strong> p → q is about truth values, not causation. "If 2+2=4, then Paris is the capital of France" is TRUE (both true). "If 2+2=5, then I'm the Pope" is TRUE (false → anything is true).<br><br>
-                            The implication only says: "It is NOT the case that p is true and q is false simultaneously." It has nothing to do with causality, time, or relevance!
-                        </div>
-                        <div class="story-moral">⚠️ p → q is a truth-functional connective, not a causal statement. It's only about combinations of truth values, not about whether p actually "causes" q.</div>
-                    </div>
-
-                    <div class="story-card">
-                        <div class="story-label">⚠️ Mistake 3</div>
-                        <div class="story-title">Confusing the Converse with the Contrapositive</div>
-                        <div class="story-text">
-                            <strong>Wrong:</strong> p → q ≡ q → p ❌<br>
-                            <strong>Right:</strong> p → q ≡ ¬q → ¬p (contrapositive). The converse q → p is NOT equivalent!<br><br>
-                            <strong>Example:</strong> "If it's a dog, it's an animal" (p → q) is true.<br>
-                            • Contrapositive: "If it's NOT an animal, it's NOT a dog." (¬q → ¬p) ✅ Also true.<br>
-                            • Converse: "If it's an animal, it's a dog." (q → p) ❌ False! (Could be a cat.)<br><br>
-                            Learning to distinguish the contrapositive (equivalent) from the converse (not equivalent) is crucial for JEE.
-                        </div>
-                        <div class="story-moral">⚠️ Contrapositive = ¬q → ¬p (equivalent to original). Converse = q → p (NOT equivalent). Don't swap them!</div>
-                    </div>
-
-                    <div class="section-divider"></div>
-
-                    <!-- ============================================================ -->
-                    <!-- PROBLEM-SOLVING TOOLKIT -->
-                    <!-- ============================================================ -->
-                    <span class="section-label part2">🧠 Mathematical Reasoning Toolkit</span>
-                    <h2>4 Strategies That Crack Almost Any Problem</h2>
-
-                    <div class="story-card">
-                        <div class="story-label">🧠 Strategy 1</div>
-                        <div class="story-title">"Build the Truth Table" — The Universal Method</div>
-                        <div class="story-text">
-                            When in doubt, <strong>build a truth table</strong>. For n statements, you need 2ⁿ rows. For JEE, n is almost always 2 (4 rows) or sometimes 3 (8 rows).<br><br>
-                            <strong>Steps:</strong><br>
-                            1. List all combinations of T/F for the atomic statements.<br>
-                            2. Compute intermediate columns for sub-statements.<br>
-                            3. Compute the final column.<br>
-                            4. Analyze: all T = tautology, all F = contradiction, mixed = contingency.<br><br>
-                            <strong>Pro tip:</strong> For tautology checking, you can also use the <strong>method of contradiction</strong> — assume the statement is false and check if that leads to a contradiction.
-                        </div>
-                        <div class="story-moral">💡 Truth tables are the universal tool. For 2 statements (4 rows), you can always build the truth table within a minute.</div>
-                    </div>
-
-                    <div class="story-card">
-                        <div class="story-label">🧠 Strategy 2</div>
-                        <div class="story-title">"Use Known Equivalences" Instead of Full Truth Tables</div>
-                        <div class="story-text">
-                            For speed, memorize these logical equivalences:<br><br>
-                            • <strong>De Morgan's Laws:</strong> ¬(p ∧ q) ≡ ¬p ∨ ¬q and ¬(p ∨ q) ≡ ¬p ∧ ¬q<br>
-                            • <strong>Implication:</strong> p → q ≡ ¬p ∨ q (very useful for simplifying!)<br>
-                            • <strong>Contrapositive:</strong> p → q ≡ ¬q → ¬p<br>
-                            • <strong>Double negation:</strong> ¬(¬p) ≡ p<br>
-                            • <strong>Distributive:</strong> p ∨ (q ∧ r) ≡ (p ∨ q) ∧ (p ∨ r)<br><br>
-                            These let you transform compound statements into simpler equivalent forms without building truth tables.
-                        </div>
-                        <div class="story-moral">💡 p → q ≡ ¬p ∨ q is the single most useful equivalence. It rewrites implication as OR, which is often easier to work with.</div>
-                    </div>
-
-                    <div class="story-card">
-                        <div class="story-label">🧠 Strategy 3</div>
-                        <div class="story-title">"For Valid Arguments, Look for the Counterexample"</div>
-                        <div class="story-text">
-                            To check if an argument is valid, try to find a <strong>counterexample</strong> — a situation where all premises are true but the conclusion is false.<br><br>
-                            If you can find one, the argument is invalid. If no such situation exists, it's valid.<br><br>
-                            <strong>Example:</strong> "If it's a square (p), it has 4 sides (q). This shape has 4 sides. Therefore it's a square."<br>
-                            Counterexample: A rectangle has 4 sides but isn't necessarily a square. Premises T, conclusion F → invalid.
-                        </div>
-                        <div class="story-moral">💡 Invalid argument = there exists at least one case where premises are T but conclusion is F. Find that case, and you've disproven the argument.</div>
-                    </div>
-
-                    <div class="story-card">
-                        <div class="story-label">🧠 Strategy 4</div>
-                        <div class="story-title">"Quantified Statements — Watch the Order"</div>
-                        <div class="story-text">
-                            For JEE Main, you may encounter statements with <strong>quantifiers</strong>:<br><br>
-                            • ∀ (for all): "∀x &gt; 0, x² &gt; 0" → true<br>
-                            • ∃ (there exists): "∃x &gt; 0, x² = 2" → true (x = √2)<br><br>
-                            <strong>Negation of quantifiers:</strong><br>
-                            • ¬(∀x P(x)) ≡ ∃x ¬P(x) — "Not all birds fly" ≡ "There exists a bird that doesn't fly"<br>
-                            • ¬(∃x P(x)) ≡ ∀x ¬P(x) — "There is no unicorn" ≡ "Everything is not a unicorn"<br><br>
-                            <strong>Key trick:</strong> To negate a quantified statement: flip ∀ ↔ ∃ and negate the predicate.
-                        </div>
-                        <div class="story-moral">💡 ¬(∀x P(x)) = ∃x ¬P(x). ¬(∃x P(x)) = ∀x ¬P(x). Flip the quantifier and negate the predicate.</div>
-                    </div>
-
-                    <div class="section-divider"></div>
-
-                    <!-- ============================================================ -->
-                    <!-- ADVANCED WORKED EXAMPLES -->
-                    <!-- ============================================================ -->
-                    <span class="section-label part3">🔥 Advanced Worked Examples (JEE Level)</span>
-                    <h2>Multi-Step Problems That Combine Multiple Concepts</h2>
-
-                    <h3 id="ls-7">7. Example 1: Tautology Check Using Equivalence</h3>
+                    <h3>Example 1: Tautology Check Using Equivalence</h3>
                     <p>Show that (p → q) ∧ (p → ¬q) → ¬p is a tautology.</p>
 
                     <div class="step-reveal">
@@ -640,7 +484,7 @@
                         </div>
                     </div>
 
-                    <h3 id="ls-8">8. Example 2: Checking Argument Validity</h3>
+                    <h3>Example 2: Checking Argument Validity</h3>
                     <p>Check the validity: "If I go to the gym (G), I feel healthy (H). If I eat well (E), I feel healthy. I don't feel healthy. Therefore, I didn't go to the gym AND I didn't eat well."</p>
 
                     <div class="step-reveal">
@@ -663,7 +507,7 @@
                         </div>
                     </div>
 
-                    <h3 id="ls-9">9. Example 3: Negating Quantified Statements</h3>
+                    <h3>Example 3: Negating Quantified Statements</h3>
                     <p>Write the negation of: "∀x ∈ ℝ, (x² &gt; 0) ∨ (x² = 0)".</p>
 
                     <div class="step-reveal">
