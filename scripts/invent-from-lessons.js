@@ -60,7 +60,12 @@ function walk(dir, out) {
     if (e.name === '.git' || e.name === 'node_modules' || e.name === 'data' || e.name === 'scripts') continue;
     const full = path.join(dir, e.name);
     if (e.isDirectory()) walk(full, out);
-    else if (/\/course\/.*\/lesson-.*\.html$/.test(full.replace(/\\/g, '/'))) out.push(full);
+    else {
+        var rr = full.replace(/\\/g, '/');
+        // Course lessons (upsc/course/... etc.) AND the root science lessons
+        // (lesson-atomic-physics.html, ...) so the Science Lab content feeds quizzes.
+        if (/\/course\/.*\/lesson-.*\.html$/.test(rr) || /\/lesson-[A-Za-z0-9_-]+\.html$/.test(rr)) out.push(full);
+      }
   }
   return out;
 }
