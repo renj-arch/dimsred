@@ -1,0 +1,96 @@
+name: Model Dedupe Lessons
+
+# Find REWORDED duplicate sections inside lessons (a scheme/event explained
+# several times under different headings) with the model, and drop the repeats.
+# The heuristic pass (dedupe-lesson-sections) only catches exact/near-exact
+# overlap; this lane reads the section headings + bodies and judges semantic
+# duplication. Continuous: each run queues the next.
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+    inputs:
+      dir:
+        description: 'Course dir to process (default: all course dirs)'
+        required: false
+        default: ''
+      limit:
+        description: 'Lessons to process this run'
+        required: false
+        default: '30'
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: model-dedupe
+  cancel-in-progress: false
+
+jobs:
+  dedupe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: |
+            /*
+            !/data/questions
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Find and drop reworded duplicate sections
+        env:
+          NVAPI: '1'
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          TOKENHARBOR: '1'
+          TOKENHARBOR_API_KEY: ${{ secrets.TOKENHARBOR_API_KEY }}
+          TOKENHARBOR_URL: ${{ vars.TOKENHARBOR_URL }}
+          TOKENHARBOR_MODEL: ${{ vars.TOKENHARBOR_MODEL }}
+          GROQ: '1'
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GH_MODELS: '1'
+          GH_MODELS_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          LIMIT="${{ github.event.inputs.limit || '30' }}"
+          DIR="${{ github.event.inputs.dir || '' }}"
+          if [ -n "$DIR" ]; then
+            node scripts/model-dedupe-lessons.js --dir "$DIR" --limit "$LIMIT" || true
+          else
+            # every exam dir with a course/ folder, plus upsc/course
+            for d in $(node -e "const fs=require('fs');fs.readdirSync('.').filter(x=>{try{return fs.statSync(x).isDirectory()&&fs.existsSync(x+'/course')}catch(e){return false}}).forEach(x=>console.log(x+'/course'))"); do
+              echo "== $d =="
+              node scripts/model-dedupe-lessons.js --dir "$d" --limit "$LIMIT" || true
+            done
+          fi
+
+      - name: Publish
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          rm -f .git/config.lock .git/index.lock .git/HEAD.lock
+          git config user.name "dimsred-bot"
+          git config user.email "bot@vlymbooq.qzz.io"
+          git add -- '*/course' 2>/dev/null || true
+          git add upsc/course 2>/dev/null || true
+          if git diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
+          bash scripts/ci-push.sh "model-dedupe: drop reworded duplicate sections in lessons"
+
+      - name: Queue the next run
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for i in 1 2 3; do
+            if gh workflow run model-dedupe.yml --ref main -f limit=30; then echo "queued next"; exit 0; fi
+            sleep $((5 + RANDOM % 10))
+          done
+          echo "::warning::could not queue the next model-dedupe run"
