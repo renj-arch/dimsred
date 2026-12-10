@@ -63,8 +63,9 @@ const SYSTEM = 'You are a current-affairs question setter for an Indian civil-se
   'designation or statistic the item does not contain. This is the rule that matters most: a plausible invented ' +
   'specific is a failure. If an item has no testable/factual content, list its number under "skip" rather than ' +
   'inventing one. Do not ask about the exam or how to study. ' +
-  'Reply with JSON only: {"questions":[{"n":<item number>,"question":"...","options":["...","...","...","..."],' +
-  '"answer":<0-3>,"explanation":"...","oneline_en":"...","oneline_hi":"..."}],"skip":[<item numbers>]}';
+  'Also give natural Hindi (Devanagari) versions: question_hi, options_hi (four, same order as options), explanation_hi. ' +
+  'Reply with JSON only: {"questions":[{"n":<item number>,"question":"...","question_hi":"...","options":["...","...","...","..."],' +
+  '"options_hi":["...","...","...","..."],"answer":<0-3>,"explanation":"...","explanation_hi":"...","oneline_en":"...","oneline_hi":"..."}],"skip":[<item numbers>]}';
 
 async function generate(items) {
   const user = items.map((it, i) => (i + 1) + '. TITLE: ' + it.title + '\n   DESCRIPTION: ' + it.description).join('\n\n');
@@ -136,10 +137,13 @@ async function main() {
         store.questions.push({
           id: 'pib-' + hash(it.raw.link || it.raw.title + '|' + question),
           question,
+          question_hi: clean(q.question_hi),
           answer: opts[ans],
           options: opts,
+          options_hi: Array.isArray(q.options_hi) ? q.options_hi.map(clean) : [],
           pubDate: target,
           fact: expl,
+          explanation_hi: clean(q.explanation_hi),
           category: it.category,
           hint: '',
           source: 'PIB',
