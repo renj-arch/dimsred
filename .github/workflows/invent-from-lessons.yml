@@ -20,6 +20,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: invent-from-lessons
@@ -73,3 +74,14 @@ jobs:
           git add -f data/lesson-invented.json
           if git diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
           bash scripts/ci-push.sh "lessons: invent questions from the paragraphs being read"
+
+      - name: Queue the next run
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for i in 1 2 3; do
+            if gh workflow run invent-from-lessons.yml --ref main -f count=30; then echo "queued next invent-from-lessons run"; exit 0; fi
+            sleep $((5 + RANDOM % 10))
+          done
+          echo "::warning::could not queue the next invent-from-lessons run"
