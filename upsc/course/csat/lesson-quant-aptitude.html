@@ -2737,6 +2737,46 @@ The advanced sections above equip you with the mechanisms, exceptions, and exami
 <p>A quadratic residue modulo an odd prime <em>p</em> is an integer <em>a</em> such that the congruence <em>x</em>² ≡ <em>a</em> (mod <em>p</em>) has a solution. The Legendre symbol ( <em>a</em> | <em>p</em> ) is defined as 1 if <em>a</em> is a quadratic residue and <em>a</em> ≢ 0 (mod <em>p</em>), −1 if <em>a</em> is a non‑residue, and 0 if <em>p</em> divides <em>a</em>. Its fundamental properties are multiplicativity ( <em>ab</em> | <em>p</em> ) = ( <em>a</em> | <em>p</em> )( <em>b</em> | <em>p</em> ), Euler’s criterion ( <em>a</em> | <em>p</em> ) ≡ <em>a</em>^((<em>p</em>−1)/2) (mod <em>p</em>), and the law of quadratic reciprocity: for distinct odd primes <em>p</em>, <em>q</em>, ( <em>p</em> | <em>q</em> )( <em>q</em> | <em>p</em> ) = (−1)^((<em>p</em>−1)(<em>q</em>−1)/4). Supplementary laws give ( −1 | <em>p</em> ) = (−1)^((<em>p</em>−1)/2) and ( 2 | <em>p</em> ) = (−1)^((<em>p</em>²−1)/8). These tools let us decide solvability of <em>x</em>² ≡ <em>a</em> (mod <em>p</em>) without trial, and they underpin primality tests such as Solovay–Strassen, where the Jacobi symbol (a generalisation to composite moduli) replaces the Legendre symbol. In examinations, a typical twist is to ask for the value of ( <em>a</em> | <em>p</em> ) for a large <em>a</em> by reducing <em>a</em> modulo <em>p</em> first, then applying reciprocity repeatedly. Another common trap is to treat the Jacobi symbol as a true indicator of quadratic residuosity when the modulus is composite; the Jacobi symbol can be 1 even if <em>a</em> is a non‑residue modulo a composite number.</p>
 
 <h3>Arithmetico‑Geometric Series and Telescoping Sums</h3>
+<!-- passage-cartoon:ad8d6447e24e -->
+<figure class="passage-cartoon" data-cartoon="ad8d6447e24e">
+  <div class="pc-frame"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 320" width="560" height="320">
+  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
+
+  <!-- top-left: arithmetic progression ruler -->
+  <path d="M30,52 H170 V74 H30 Z M58,52 V74 M86,52 V74 M114,52 V74 M142,52 V74" fill="none" stroke="#1f2937" stroke-width="2.6" stroke-linejoin="round"/>
+
+  <!-- top-right: geometric progression shrinking squares -->
+  <path d="M418,46 h36 v36 h-36 z M462,56 h24 v24 h-24 z M494,62 h16 v16 h-16 z M518,66 h11 v11 h-11 z" fill="none" stroke="#1f2937" stroke-width="2.6" stroke-linejoin="round"/>
+
+  <!-- centre: collapsing telescope -->
+  <path d="M170,130 H232 V190 H170 Z M322,148 H354 V172 H322 Z M356,152 H378 V168 H356 Z" fill="none" stroke="#1f2937" stroke-width="3.2" stroke-linejoin="round"/>
+  <path d="M234,136 H280 V184 H234 Z M282,142 H320 V178 H282 Z" fill="none" stroke="#1f2937" stroke-width="3" stroke-dasharray="7 5" stroke-linejoin="round"/>
+
+  <!-- inward collapse arrows -->
+  <path d="M236,122 H268 M262,116 L270,122 L262,128 M320,122 H288 M294,116 L286,122 L294,128" fill="none" stroke="#1f2937" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- bottom-left: closed form board -->
+  <path d="M30,230 H180 V276 H30 Z M44,244 H166 M44,256 H140 M44,268 H158" fill="none" stroke="#1f2937" stroke-width="2.6" stroke-linejoin="round"/>
+
+  <!-- bottom-right: growing annuity bars -->
+  <path d="M392,262 h26 v14 h-26 z M424,254 h26 v22 h-26 z M456,244 h26 v32 h-26 z M488,232 h26 v44 h-26 z" fill="none" stroke="#1f2937" stroke-width="2.6" stroke-linejoin="round"/>
+  <line x1="386" y1="276" x2="526" y2="276" stroke="#1f2937" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- labels -->
+  <text x="30" y="40" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#1f2937">Arithmetic progression</text>
+  <text x="392" y="40" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#1f2937">Geometric progression</text>
+  <text x="196" y="104" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#1f2937">Telescoping sum</text>
+  <text x="418" y="104" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#1f2937">Common ratio r</text>
+  <text x="30" y="216" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#1f2937">Closed form</text>
+  <text x="392" y="216" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#1f2937">Growing annuity</text>
+
+  <!-- caption strip -->
+  <rect x="14" y="284" width="532" height="22" fill="#fbf7ec" stroke="#1f2937" stroke-width="2"/>
+  <text x="280" y="277.8" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#1f2937">Arithmetico-Geometric Series and Telescoping Sums</text>
+</svg></div>
+  <figcaption>Arithmetico‑Geometric Series and Telescoping Sums</figcaption>
+</figure>
+
 <!-- passage-cartoon:1fa0f3b79351 -->
 <figure class="passage-cartoon" data-cartoon="1fa0f3b79351">
   <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
