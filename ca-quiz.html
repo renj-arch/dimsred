@@ -333,10 +333,20 @@ a.back-link:hover{text-decoration:underline}
       Object.keys(byCat).sort().forEach(function(c){
         h += '<div style="margin:10px 0 4px;font-weight:700;color:var(--text)">\uD83D\uDD06 '+esc(c)+'</div>';
         byCat[c].forEach(function(l){
-          h += '<div style="padding:4px 0">' +
-            '<div style="font-size:14px">\uD83D\uDFE2 '+esc(l.en)+'</div>' +
-            (l.hi ? '<div style="font-size:13px;color:var(--muted);margin-left:18px">'+esc(l.hi)+'</div>' : '') +
-            '</div>';
+          if (l.bullets && l.bullets.length) {
+            if (l.topic) h += '<div style="font-weight:600;margin:8px 0 2px">\uD83D\uDCCD '+esc(l.topic)+'</div>';
+            l.bullets.forEach(function(b){
+              h += '<div style="padding:2px 0 2px 12px">' +
+                '<div style="font-size:14px">\uD83D\uDFE2 '+esc(b.en)+'</div>' +
+                (b.hi ? '<div style="font-size:13px;color:var(--muted);margin-left:16px">'+esc(b.hi)+'</div>' : '') +
+                '</div>';
+            });
+          } else {
+            h += '<div style="padding:4px 0">' +
+              '<div style="font-size:14px">\uD83D\uDFE2 '+esc(l.en)+'</div>' +
+              (l.hi ? '<div style="font-size:13px;color:var(--muted);margin-left:18px">'+esc(l.hi)+'</div>' : '') +
+              '</div>';
+          }
         });
       });
     });
