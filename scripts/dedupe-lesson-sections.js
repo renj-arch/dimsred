@@ -101,6 +101,7 @@ function processFile(fp) {
   var seenShingles = [];
   var seenKeywords = [];
   var seenHeadingKw = [];
+  var keptSections = [];
   var drop = [];
   for (var i = 0; i < marks.length; i++) {
     var s = marks[i];
@@ -129,7 +130,19 @@ function processFile(fp) {
     if (sh.size >= 8) seenShingles.push(sh);
     if (kw.size >= 15) seenKeywords.push(kw);
     if (hkw.size >= 2) seenHeadingKw.push(hkw);
+    keptSections.push({ heading: heading, body: body, start: s.start, end: e });
   }
+  // Same heading appearing more than once is confusing even when the wording
+  // differs (the reader's "Aptitude for Ethical Leadership" triple). Keep the
+  // fullest section under each repeated heading and drop the rest.
+  var byHead = {};
+  keptSections.forEach(function (sec) { (byHead[sec.heading] = byHead[sec.heading] || []).push(sec); });
+  Object.keys(byHead).forEach(function (hk) {
+    var g = byHead[hk];
+    if (g.length < 2) return;
+    g.sort(function (a, b) { return b.body.length - a.body.length; });
+    for (var z = 1; z < g.length; z++) drop.push([g[z].start, g[z].end]);
+  });
   if (!drop.length) { fs.writeFileSync(fp, head + scope + tail, 'utf8'); return 'clean'; }
 
   // 3. remove dropped ranges (back to front).
