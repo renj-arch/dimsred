@@ -59,6 +59,11 @@ function normQuestion(q) {
   if (!text || text.length < 15) return null;
   let options = Array.isArray(q.options) ? q.options.slice(0, 4) : (Array.isArray(q.opts) ? q.opts.slice(0, 4) : null);
   if (options) options = options.map((o) => String((o && (o.t || o.text)) || o));
+  // Only real MCQs belong in the quiz bank. The current-affairs store also holds
+  // fill-in-the-blank / Q&A rows (type:"fill_blank") with NO options; including
+  // them put empty-option rows in the bank that the quiz page's own filter then
+  // dropped, so a whole day showed as empty. Require >= 3 options.
+  if (!options || options.length < 3) return null;
   let answer = String(q.answer || q.a || '').trim();
   if (options && typeof q.answer === 'number') answer = options[q.answer] || '';
   if (options && !answer) answer = options.find((o, i) => (q.options[i] || {}).correct) || '';
