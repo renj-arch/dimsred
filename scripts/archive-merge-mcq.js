@@ -31,6 +31,12 @@ const DEADLINE_MIN = parseInt(process.env.ARCHIVE_MERGE_DEADLINE_MIN || '40', 10
 const CALL_MS = parseInt(process.env.ARCHIVE_MERGE_CALL_MS || '180000', 10) || 180000;
 const BATCH = 5; // raw facts per merged question
 
+// Near-duplicate guard: skip a fused MCQ whose wording largely restates one
+// already in the store (merging the same cluster of facts twice).
+const STOP = new Set('the a an and or of to in on for with as by from at is are was were be been being this that these those their its it he she they his her them we you not no but if then than so such also which who whom whose what when where why how into over under between among during after before while about against because would could should may might must can will shall'.split(' '));
+function keywords(t) { return new Set(String(t || '').toLowerCase().replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter((s) => (s.length >= 4 || /^\d{3,4}$/.test(s)) && !STOP.has(s))); }
+function containment(a, b) { if (!a.size || !b.size) return 0; const small = a.size <= b.size ? a : b, big = a.size <= b.size ? b : a; let n = 0; small.forEach((x) => { if (big.has(x)) n++; }); return n / small.size; }
+
 const clean = (s) => String(s == null ? '' : s).replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ').replace(/\s+/g, ' ').trim();
 const hash = (s) => crypto.createHash('sha1').update(String(s)).digest('hex').slice(0, 16);
 const readJson = (p, fb) => { try { return JSON.parse(fs.readFileSync(p, 'utf8').replace(/^\uFEFF/, '')); } catch (e) { return fb; } };
@@ -69,6 +75,8 @@ async function main() {
   if (!cats.length) { console.error('no archive-cat-index.json'); process.exitCode = 1; return; }
   const state = readJson(STATE, { groups: {} }); state.groups = state.groups || {};
   const store = readJson(OUT, {});
+  const existingKw = [];
+  Object.keys(store).forEach(function (subj) { var ss = (store[subj] && store[subj].subSubjects) || {}; Object.keys(ss).forEach(function (k) { (ss[k] || []).forEach(function (q) { if (q && q.question) existingKw.push(keywords(q.question)); }); }); });
 
   const startedAt = Date.now();
   let made = 0, skipped = 0, failed = 0, groups = 0;
@@ -96,6 +104,9 @@ async function main() {
           if (res.err) { failed++; continue; }
           state.groups[key] = 'done';
           if (res.skip) { skipped++; continue; }
+          var kwNew = keywords(res.question);
+          if (kwNew.size >= 10 && existingKw.some(function (k) { return containment(kwNew, k) >= 0.7; })) { state.groups[key] = 'dup'; skipped++; continue; }
+          existingKw.push(kwNew);
           const item = {
             id: 'am-' + key, type: 'mcq', category: subject, region: '', source: 'merged', pubDate: new Date().toISOString(),
             subject: subject, subSubject: sub, emoji: '', question: res.question, answer: res.answer,
