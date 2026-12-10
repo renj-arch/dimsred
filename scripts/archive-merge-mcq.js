@@ -41,7 +41,8 @@ const SYSTEM = 'You fuse raw encyclopaedia facts into ONE exam-style multiple-ch
   'You receive several factual statements. Write a single 4-option MCQ whose correct answer is directly supported by these facts; ' +
   'the three wrong options must be plausible but not supported. Ground STRICTLY in the statements — never add a name, date, number ' +
   'or scheme they do not contain. If the statements do not combine into one clear testable question, return {"skip":true}. ' +
-  'Reply JSON only: {"question":"...","options":["...","...","...","..."],"correct":<0-3>,"explanation":"one or two sentences citing the facts"}';
+  'Reply JSON only: {"question":"...","options":["...","...","...","..."],"correct":<0-3>,"explanation":"one or two sentences citing the facts",' +
+  '"relevance":"high|medium|low","exams":"UPSC,APFC"} — relevance is how likely an Indian civil-services/competitive exam asks this (low if it suits none); exams lists the exams it suits, or "none".';
 
 async function mergeGroup(subject, sub, facts) {
   const body = facts.map((f, i) => '(' + (i + 1) + ') ' + f.q + ' => ' + f.a).join('\n');
@@ -54,7 +55,11 @@ async function mergeGroup(subject, sub, facts) {
   if (new Set(opts.map((o) => o.toLowerCase())).size !== 4) return { skip: true };
   if (opts.some((o) => !o || o.length > 220)) return { skip: true };
   if (isMetaQuestion(question) || hasLeakedReasoning(expl)) return { skip: true };
-  return { question, opts, answer: opts[ci], fact: expl };
+  return {
+    question, opts, answer: opts[ci], fact: expl,
+    relevance: /^(high|medium|low)$/i.test(String(json.relevance || '')) ? String(json.relevance).toLowerCase() : 'medium',
+    exams: clean(json.exams) || 'none'
+  };
 }
 
 async function main() {
@@ -95,6 +100,7 @@ async function main() {
             id: 'am-' + key, type: 'mcq', category: subject, region: '', source: 'merged', pubDate: new Date().toISOString(),
             subject: subject, subSubject: sub, emoji: '', question: res.question, answer: res.answer,
             hint: '', fact: res.fact, opts: res.opts, lesson: '', set: 'merged',
+            relevance: res.relevance, exams: res.exams,
             mergedFrom: grp.map((g) => g.id),
           };
           (store[subject] = store[subject] || { subSubjects: {} });
