@@ -1,18 +1,6 @@
 {
  "runs": [
   {
-   "at": "2026-12-10T14:20:36.072Z",
-   "model": "qwen3.5:9b",
-   "totalFixes": 0,
-   "byAgent": [
-    {
-     "agent": "mainsfresh",
-     "count": 0
-    }
-   ],
-   "details": []
-  },
-  {
    "at": "2026-12-10T14:34:05.192Z",
    "model": "qwen3.5:9b",
    "totalFixes": 0,
@@ -179,8 +167,38 @@
     }
    ],
    "details": []
+  },
+  {
+   "at": "2026-12-10T16:00:03.249Z",
+   "model": "qwen3.5:9b",
+   "totalFixes": 2,
+   "byAgent": [
+    {
+     "agent": "proposals",
+     "count": 2
+    }
+   ],
+   "details": [
+    {
+     "agent": "proposals",
+     "fixes": [
+      {
+       "kind": "proposal",
+       "fix": "Fix TTS lane edge-tts 403 authentication failures",
+       "detail": "TTS lane failed twice on 2026-11-17 with 'WSServerHandshakeError: 403 Invalid response' from edge-tts CLI — indicates authentication/voice access issue.",
+       "text": "Add voice availability check before synthesis: run `edge-tts --list-voices` in workflow, filter to working voices, fallback to known-good voice (e.g., 'en-US-AriaNeural'). Wrap TTS call in retry with exponential backoff (max 3 attempts) and log voice used per request."
+      },
+      {
+       "kind": "proposal",
+       "fix": "Add retry logic with backoff to all on-demand lanes",
+       "detail": "Multiple lanes show failures: lyrics (3/5), tts (2/3), mental-batch (1/3), tutor-questions (2/10), mains-fresh (1/7) — transient failures not retried.",
+       "text": "Wrap each on-demand lane handler in retry wrapper: max 3 attempts, 30s/60s/120s backoff, catch JSON parse errors, network errors, model timeouts. Log attempt number and error type. Only mark lane as failed after all retries exhausted."
+      }
+     ]
+    }
+   ]
   }
  ],
- "lastRun": "2026-12-10T15:57:05.417Z",
+ "lastRun": "2026-12-10T16:00:03.249Z",
  "model": "qwen3.5:9b"
 }
