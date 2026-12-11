@@ -83,6 +83,11 @@ jobs:
         timeout-minutes: 5
         run: node scripts/requeue-deep-rewrite.js --dirs apfc/course --continuous --max 8 || true
 
+      - name: Re-arm stale lessons (all courses)
+        if: always()
+        timeout-minutes: 5
+        run: node scripts/requeue-stale-lessons.js --days 3 --max 40 || true
+
       - name: Publish lessons and queue
         if: always()
         timeout-minutes: 10
