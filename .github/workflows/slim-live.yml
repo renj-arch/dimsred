@@ -319,6 +319,9 @@ jobs:
           # Flatten corrupted nested .model-fix spans (old fact-audit double-wrap
           # leaked correction text as visible repetition) on the deploy tree.
           node scripts/repair-model-fix.js || true
+          # New/expanded lessons sometimes call selectOpt/selOpt without loading
+          # the shared handler; repair before the deploy regression suite runs.
+          node scripts/fix-static-quiz-handlers.js || true
           git add -f data/course-questions.json 2>/dev/null || true
           git add -A -- '*.html' 2>/dev/null || true
 
