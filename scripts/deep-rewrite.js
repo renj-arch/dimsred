@@ -51,6 +51,7 @@ function buildPrompt(info, focus, startId) {
     existing || '(none listed)',
     '',
     'Write ' + MAX_SECTIONS + ' NEW sections that add genuine depth: more detail, worked examples, data, constitutional provisions, schemes, committees, maps-to-remember, or examiner traps - whichever fits the topic.',
+    'Explain for a BEGINNER: define each new term in plain words the first time it appears and give one everyday analogy for each hard idea, THEN the exam-level detail. A newcomer must be able to follow the section on its own (that is the biology-lesson standard).',
     'Rules:',
     '- Output ONLY HTML fragments: <h2 id="deep-N">...</h2> followed by <h3>, <p>, <ul><li>, <table>, and optionally <div class="example-box"> or <div class="tip-box"> blocks.',
     '- Give each <h2> an id continuing the lesson style: deep-' + startId + ', deep-' + (startId + 1) + ', ... The id is for links only.',
