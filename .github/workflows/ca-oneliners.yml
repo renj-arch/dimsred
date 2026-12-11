@@ -81,6 +81,13 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          # Only keep chaining while this run actually added a new day. Once the
+          # recent window is covered, added=0 and the old code re-queued forever
+          # (~every 3 min) -- a big share of the main push storm. Stop then; the
+          # daily cron restarts it when new days appear.
+          DONE=$(grep -oE 'oneliners: [0-9]+ new day' /tmp/oneliner.log 2>/dev/null | tail -1 | grep -oE '[0-9]+' | head -1)
+          if [ "${DONE:-0}" -le 0 ]; then echo "no new days this run - stopping the chain; the daily cron restarts it"; exit 0; fi
+          sleep 60
           for i in 1 2 3; do
             if gh workflow run ca-oneliners.yml --ref main; then
               echo "Queued the next CA One-liners run"; exit 0
