@@ -46,6 +46,9 @@ jobs:
       - name: Remove invalid / incomplete practice questions
         run: node scripts/clean-course-practice.js || true
 
+      - name: Repair corrupted green correction spans
+        run: node scripts/repair-model-fix.js || true
+
       - name: Drop duplicate lesson sections (exact + reworded)
         run: node scripts/dedupe-lesson-sections.js || true
 
@@ -97,6 +100,7 @@ jobs:
           git add upsc/course 2>/dev/null || true
           git add -- 'lesson-*.html' 2>/dev/null || true
           if git diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
+          echo "HADWORK=1" >> "$GITHUB_ENV"
           bash scripts/ci-push.sh "lesson-quality: remove invalid/filler questions and duplicate sections"
 
       - name: Queue the next run
@@ -104,6 +108,8 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          if [ "${HADWORK:-0}" != "1" ]; then echo "no lesson changes this run - stopping the chain; cron restarts it"; exit 0; fi
+          sleep 60
           for i in 1 2 3; do
             if gh workflow run lesson-quality.yml --ref main -f model=true; then echo "queued next"; exit 0; fi
             sleep $((5 + RANDOM % 10))

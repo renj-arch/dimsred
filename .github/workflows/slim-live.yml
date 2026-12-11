@@ -134,6 +134,11 @@ jobs:
           # well; it is idempotent and only drops stale items.
           node scripts/prune-news.js
 
+      - name: Repair generated pages before the deploy checks
+        run: |
+          node scripts/fix-static-quiz-handlers.js || true
+          node scripts/repair-model-fix.js || true
+
       - name: Page data and UI regression suites
         run: |
           set -euo pipefail
@@ -316,12 +321,14 @@ jobs:
           # into a page (see data/fact-corrections.json).
           node scripts/apply-fact-corrections.js .
           node scripts/apply-question-fixes.js .
+          # Flatten corrupted nested .model-fix spans (old fact-audit double-wrap
+          # leaked correction text as visible repetition) on the deploy tree.
+          node scripts/repair-model-fix.js || true
+          # New/expanded lessons sometimes call selectOpt/selOpt without loading
+          # the shared handler; repair before the deploy regression suite runs.
+          node scripts/fix-static-quiz-handlers.js || true
           git add -f data/course-questions.json 2>/dev/null || true
           git add -A -- '*.html' 2>/dev/null || true
-          # GITHUB_TOKEN is forbidden from creating/updating .github/workflows, so
-          # a deploy tree that carries .github makes the live push fail every run.
-          # The site never needs it -- drop .github from the deploy tree.
-          git rm -r -q --cached --sparse --ignore-unmatch -- .github 2>/dev/null || true
 
           TREE=$(git write-tree)
 
