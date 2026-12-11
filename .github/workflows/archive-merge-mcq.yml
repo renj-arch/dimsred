@@ -57,7 +57,7 @@ jobs:
           GH_MODELS: '1'
           GH_MODELS_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ARCHIVE_MERGE_DEADLINE_MIN: '40'
-        run: node scripts/archive-merge-mcq.js --limit "${{ github.event.inputs.limit || '12' }}" || true
+        run: node scripts/archive-merge-mcq.js --limit "${{ github.event.inputs.limit || '12' }}" 2>&1 | tee /tmp/am.log || true
 
       - name: Rebuild the archive proper index
         if: always()
@@ -82,6 +82,9 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          DONE=$(grep -oE 'LANE_DONE=[0-9]+' /tmp/am.log 2>/dev/null | tail -1 | cut -d= -f2)
+          if [ "${DONE:-0}" -le 0 ]; then echo "no new MCQs this run - stopping the chain; cron restarts it"; exit 0; fi
+          sleep 30
           for i in 1 2 3; do
             if gh workflow run archive-merge-mcq.yml --ref main -f limit=12; then echo "queued next"; exit 0; fi
             sleep $((5 + RANDOM % 10))
