@@ -82,6 +82,7 @@ jobs:
           git add -- '*/course' 2>/dev/null || true
           git add upsc/course 2>/dev/null || true
           if git diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
+          echo "HADWORK=1" >> "$GITHUB_ENV"
           bash scripts/ci-push.sh "model-dedupe: drop reworded duplicate sections in lessons"
 
       - name: Queue the next run
@@ -89,6 +90,8 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          if [ "${HADWORK:-0}" != "1" ]; then echo "no dedupe changes this run - stopping the chain; cron restarts it"; exit 0; fi
+          sleep 60
           for i in 1 2 3; do
             if gh workflow run model-dedupe.yml --ref main -f limit=30; then echo "queued next"; exit 0; fi
             sleep $((5 + RANDOM % 10))
