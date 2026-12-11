@@ -120,7 +120,7 @@ jobs:
       # still gets its partial output published.
       - name: Publish agent fixes (checkpoint)
         if: always()
-        timeout-minutes: 10
+        timeout-minutes: 25
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -175,7 +175,7 @@ jobs:
       # commits and pushes everything already produced.
       - name: Publish question fixes
         if: always()
-        timeout-minutes: 10
+        timeout-minutes: 25
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
