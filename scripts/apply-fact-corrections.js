@@ -38,11 +38,34 @@ for (const c of list) {
   // Already corrected (the audit edited the page, or a previous deploy did).
   if (html.indexOf(c.correction) !== -1) { present++; continue; }
   if (html.indexOf(c.quote) === -1) { quoteGone++; continue; }
-  const title = String(c.problem || 'Corrected after a fact check').replace(/"/g, '&quot;');
+  // Keep the reason and the corrected text PLAIN (no markup). A correction that
+  // carried a nested <span> — or whose quote sat inside an <svg> — used to be
+  // spliced into figures, spilling the correction text all over the diagram
+  // (repeated "Original Article 81…" inside the Parliament SVG). Strip tags and
+  // never touch text inside an <svg>…</svg>.
+  const safeCorrection = String(c.correction).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+  if (!safeCorrection) { quoteGone++; continue; }
+  const title = String(c.problem || 'Corrected after a fact check').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').replace(/"/g, '&quot;').trim();
   const marked = '<span class="model-fix" style="color:#34d399;border-bottom:1px dotted #34d399" ' +
-    'title="' + title + '">' + c.correction + '</span>';
-  fs.writeFileSync(p, html.split(c.quote).join(marked), 'utf8');
+    'title="' + title + '">' + safeCorrection + '</span>';
+  const next = replaceOutsideSvg(html, c.quote, marked);
+  if (next === html) { quoteGone++; continue; } // quote only matched inside an SVG
+  fs.writeFileSync(p, next, 'utf8');
   applied++;
+}
+
+function replaceOutsideSvg(html, quote, marked) {
+  let out = '', i = 0;
+  for (;;) {
+    const s = html.indexOf('<svg', i);
+    if (s < 0) { out += html.slice(i).split(quote).join(marked); break; }
+    const e = html.indexOf('</svg>', s);
+    if (e < 0) { out += html.slice(i).split(quote).join(marked); break; }
+    out += html.slice(i, s).split(quote).join(marked); // non-SVG before
+    out += html.slice(s, e + 6);                       // SVG untouched
+    i = e + 6;
+  }
+  return out;
 }
 
 console.log('apply-fact-corrections: ' + list.length + ' recorded, ' + applied + ' applied, ' +
