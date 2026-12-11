@@ -43,6 +43,27 @@ function spanEnd(out, openEnd) {
   }
   return -1;
 }
+function balanceSpans(html) {
+  // Drop stray </span> (no matching open) and close any unclosed <span> before
+  // </body>, so an unwrap can never leave the layout mangled.
+  var re = /<\/?span\b[^>]*>/gi, out = '', last = 0, stack = 0, m, changed = false;
+  while ((m = re.exec(html)) !== null) {
+    var tag = m[0];
+    out += html.slice(last, m.index);
+    if (tag.charAt(1) === '/') {
+      if (stack > 0) { stack--; out += tag; } else { changed = true; }
+    } else { stack++; out += tag; }
+    last = m.index + tag.length;
+  }
+  out += html.slice(last);
+  if (stack > 0) {
+    var body = out.lastIndexOf('</body>');
+    var closes = new Array(stack + 1).join('</span>');
+    out = body >= 0 ? out.slice(0, body) + closes + out.slice(body) : out + closes;
+    changed = true;
+  }
+  return { html: out, changed: changed };
+}
 function repair(html) {
   var out = html, from = 0, changed = false, guard = 0;
   while (guard++ < 800) {
@@ -71,6 +92,8 @@ function repair(html) {
   // Final sweep: any leftover `.">` tails from the old malformed titles.
   var swept = out.replace(/\.">\s*(?=[A-Z(])/g, '. ').replace(/\.">/g, ' ');
   if (swept !== out) { out = swept; changed = true; }
+  var bal = balanceSpans(out);
+  if (bal.changed) { out = bal.html; changed = true; }
   return { html: out, changed: changed };
 }
 
