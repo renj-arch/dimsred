@@ -1,17 +1,37 @@
 {
  "meta": {
-  "generatedAt": "2026-12-10T16:00:03.249Z",
+  "generatedAt": "2026-12-11T17:28:25.242Z",
   "model": "qwen3.5:9b",
   "note": "Unreviewed improvement suggestions written by the site's own runner model. The owner approves by filing one as a GitHub issue — nothing is implemented automatically.",
   "count": 60,
   "lastAttempt": {
-   "at": "2026-12-10T16:00:03.249Z",
+   "at": "2026-12-11T17:28:25.242Z",
    "ok": true,
    "count": 2,
    "dropped": 3
   }
  },
  "proposals": [
+  {
+   "id": "prp-mxj9f3bu-1",
+   "at": "2026-12-11T17:28:25.242Z",
+   "title": "Fix JSON parsing failures in lyrics and TTS on-demand lanes",
+   "why": "The digest shows 3 lyrics failures and 2 TTS failures in the last 48 hours, all due to JSON parsing errors (unterminated strings, invalid JSON structure) and edge-tts 403 errors.",
+   "idea": "Add input validation and sanitization before JSON.parse() in the lyrics and TTS lane handlers. Wrap edge-tts calls in try-catch with retry logic and fallback to a local TTS alternative (e.g., espeak-ng) if edge-tts fails with 403. Log raw payloads on failure for debugging.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mxj9f3bu-2",
+   "at": "2026-12-11T17:28:25.242Z",
+   "title": "Fix missing Next button in quiz flows on Homepage and Ask Engine",
+   "why": "Browser test shows 'flow-skipped' on Homepage and Ask Engine due to 'no visible Next button', preventing quiz flow exercise. This affects user interaction on two key pages.",
+   "idea": "Add a visible, accessible 'Next' button to the quiz flow component used on Homepage and Ask Engine. Ensure it appears after question render, is keyboard-focusable, and triggers the existing next-question logic. Test with Playwright in CI.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
   {
    "id": "prp-mxhqtlm9-1",
    "at": "2026-12-10T16:00:03.249Z",
@@ -589,26 +609,6 @@
    "why": "The main page relies on a frozen batch of 9 items, while the 'Invented' pool contains 69 questions across difficulty levels.",
    "idea": "Modify the static HTML loader to automatically pull the top 10-15 questions from data/invented.json and inject them into the main bank container if the hand-authored count is low, ensuring fresh content appears without manual intervention.",
    "effort": "small",
-   "risk": "low",
-   "status": "new"
-  },
-  {
-   "id": "prp-mvnh9yph-2",
-   "at": "2026-10-25T07:00:02.933Z",
-   "title": "Robust Tutor Lane Output Parser",
-   "why": "The digest shows recent failures where the model output lacked a JSON array or generated fewer than 3 valid questions, causing lane breaks.",
-   "idea": "Update the Node.js script in the GitHub Actions workflow to wrap the LLM call response in a strict try-catch block that attempts to extract the first valid JSON object from unstructured text before failing, and retries the generation with a system prompt fix if the count is under 3.",
-   "effort": "medium",
-   "risk": "low",
-   "status": "new"
-  },
-  {
-   "id": "prp-mvnh9yph-3",
-   "at": "2026-10-25T07:00:02.933Z",
-   "title": "Activate Daily Wiki Fill Pipeline",
-   "why": "The fault board lists 'Corpus fill run in progress' for daily-wiki-fill tasks, indicating the automated content generation pipeline is stalled or not running.",
-   "idea": "Add a GitHub Actions cron job that triggers the Node script to fetch new topics from an RSS feed or predefined list and calls the local Ollama model to generate questions, writing results directly to data/wiki.json.",
-   "effort": "medium",
    "risk": "low",
    "status": "new"
   }
