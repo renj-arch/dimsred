@@ -1,7 +1,7 @@
 {
  "runs": [
   {
-   "at": "2026-12-11T13:57:37.674Z",
+   "at": "2026-12-11T16:09:51.389Z",
    "model": "qwen3.5:9b",
    "totalFixes": 0,
    "byAgent": [
@@ -13,7 +13,7 @@
    "details": []
   },
   {
-   "at": "2026-12-11T14:00:20.068Z",
+   "at": "2026-12-11T16:13:18.584Z",
    "model": "qwen3.5:9b",
    "totalFixes": 0,
    "byAgent": [
@@ -25,7 +25,7 @@
    "details": []
   },
   {
-   "at": "2026-12-11T14:03:26.937Z",
+   "at": "2026-12-11T16:17:19.536Z",
    "model": "qwen3.5:9b",
    "totalFixes": 0,
    "byAgent": [
@@ -37,7 +37,7 @@
    "details": []
   },
   {
-   "at": "2026-12-11T14:07:58.399Z",
+   "at": "2026-12-11T16:20:27.509Z",
    "model": "qwen3.5:9b",
    "totalFixes": 0,
    "byAgent": [
@@ -49,7 +49,7 @@
    "details": []
   },
   {
-   "at": "2026-12-11T14:10:19.347Z",
+   "at": "2026-12-11T16:22:51.507Z",
    "model": "qwen3.5:9b",
    "totalFixes": 0,
    "byAgent": [
@@ -61,7 +61,7 @@
    "details": []
   },
   {
-   "at": "2026-12-11T14:13:17.334Z",
+   "at": "2026-12-11T16:28:13.064Z",
    "model": "qwen3.5:9b",
    "totalFixes": 0,
    "byAgent": [
@@ -73,7 +73,7 @@
    "details": []
   },
   {
-   "at": "2026-12-11T14:19:55.601Z",
+   "at": "2026-12-11T16:32:35.510Z",
    "model": "qwen3.5:9b",
    "totalFixes": 0,
    "byAgent": [
@@ -85,7 +85,7 @@
    "details": []
   },
   {
-   "at": "2026-12-11T14:23:27.603Z",
+   "at": "2026-12-11T16:35:20.609Z",
    "model": "qwen3.5:9b",
    "totalFixes": 0,
    "byAgent": [
@@ -97,7 +97,7 @@
    "details": []
   },
   {
-   "at": "2026-12-11T14:26:23.746Z",
+   "at": "2026-12-11T16:38:06.863Z",
    "model": "qwen3.5:9b",
    "totalFixes": 0,
    "byAgent": [
@@ -109,7 +109,7 @@
    "details": []
   },
   {
-   "at": "2026-12-11T14:29:19.694Z",
+   "at": "2026-12-11T16:39:27.556Z",
    "model": "qwen3.5:9b",
    "totalFixes": 0,
    "byAgent": [
@@ -121,7 +121,7 @@
    "details": []
   },
   {
-   "at": "2026-12-11T14:32:24.699Z",
+   "at": "2026-12-11T16:42:21.568Z",
    "model": "qwen3.5:9b",
    "totalFixes": 0,
    "byAgent": [
@@ -133,7 +133,7 @@
    "details": []
   },
   {
-   "at": "2026-12-11T14:36:44.815Z",
+   "at": "2026-12-11T16:45:42.941Z",
    "model": "qwen3.5:9b",
    "totalFixes": 0,
    "byAgent": [
@@ -145,7 +145,7 @@
    "details": []
   },
   {
-   "at": "2026-12-11T14:39:38.437Z",
+   "at": "2026-12-11T16:49:33.087Z",
    "model": "qwen3.5:9b",
    "totalFixes": 0,
    "byAgent": [
@@ -157,19 +157,37 @@
    "details": []
   },
   {
-   "at": "2026-12-11T14:42:43.130Z",
+   "at": "2026-12-11T17:28:25.242Z",
    "model": "qwen3.5:9b",
-   "totalFixes": 0,
+   "totalFixes": 2,
    "byAgent": [
     {
-     "agent": "mainsfresh",
-     "count": 0
+     "agent": "proposals",
+     "count": 2
     }
    ],
-   "details": []
+   "details": [
+    {
+     "agent": "proposals",
+     "fixes": [
+      {
+       "kind": "proposal",
+       "fix": "Fix JSON parsing failures in lyrics and TTS on-demand lanes",
+       "detail": "The digest shows 3 lyrics failures and 2 TTS failures in the last 48 hours, all due to JSON parsing errors (unterminated strings, invalid JSON structure) and edge-tts 403 errors.",
+       "text": "Add input validation and sanitization before JSON.parse() in the lyrics and TTS lane handlers. Wrap edge-tts calls in try-catch with retry logic and fallback to a local TTS alternative (e.g., espeak-ng) if edge-tts fails with 403. Log raw payloads on failure for debugging."
+      },
+      {
+       "kind": "proposal",
+       "fix": "Fix missing Next button in quiz flows on Homepage and Ask Engine",
+       "detail": "Browser test shows 'flow-skipped' on Homepage and Ask Engine due to 'no visible Next button', preventing quiz flow exercise. This affects user interaction on two key pages.",
+       "text": "Add a visible, accessible 'Next' button to the quiz flow component used on Homepage and Ask Engine. Ensure it appears after question render, is keyboard-focusable, and triggers the existing next-question logic. Test with Playwright in CI."
+      }
+     ]
+    }
+   ]
   },
   {
-   "at": "2026-12-11T14:50:17.787Z",
+   "at": "2026-12-11T17:55:10.791Z",
    "model": "qwen3.5:9b",
    "totalFixes": 0,
    "byAgent": [
@@ -181,6 +199,6 @@
    "details": []
   }
  ],
- "lastRun": "2026-12-11T14:50:17.787Z",
+ "lastRun": "2026-12-11T17:55:10.791Z",
  "model": "qwen3.5:9b"
 }

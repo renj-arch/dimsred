@@ -80,11 +80,15 @@ TARGETS.forEach(function (rel) {
   });
   const missing = names.filter(function (name) { return !hasDefinition(html, name); });
 
-  if (missing.length) {
-    const helper = path.relative(path.dirname(file), path.join(ROOT, 'js/quiz-static.js')).replace(/\\/g, '/');
+  const helper = path.relative(path.dirname(file), path.join(ROOT, 'js/quiz-static.js')).replace(/\\/g, '/');
+  // A page can reference QuizStatic without a broken handler (so `missing` is
+  // empty) yet never load the library -> the deploy regression flags it. Add the
+  // script tag in that case too.
+  const needsScript = /QuizStatic/.test(html) && html.indexOf('quiz-static.js') === -1;
+  if (missing.length || needsScript) {
     const block = MARKER + '\n' +
       '<script src="' + helper + '"></script>\n' +
-      '<script>\n' + missing.map(aliasFor).join('\n') + '\n</script>\n' +
+      (missing.length ? '<script>\n' + missing.map(aliasFor).join('\n') + '\n</script>\n' : '') +
       MARKER_END + '\n';
     const body = html.lastIndexOf('</body>');
     if (body === -1) throw new Error(rel + ': no </body>');
