@@ -131,6 +131,8 @@ function validItem(item, bank, batch, section) {
   // and every deploy stays red until a human rewrites it.
   const solutionLeak = solutionGuard.leakReason(solution);
   if (solutionLeak) return 'solution ' + solutionLeak;
+  var cons = solutionGuard.consistencyReason(solution, opts[correct]);
+  if (cons) return 'answer/output disagreement: ' + cons;
   if (/\b(?:lorem ipsum|placeholder|TODO|TBD)\b/i.test(text + ' ' + solution)) return 'placeholder text';
   // Reject a duplicate or paraphrase of any question already in the bank or
   // in this run. Exact matching alone was too weak: the model reused the same

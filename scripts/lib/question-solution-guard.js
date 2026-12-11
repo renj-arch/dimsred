@@ -35,4 +35,27 @@ function leakReason(text) {
   return '';
 }
 
-module.exports = { LEAK, leakReason };
+// Answer/explanation consistency: a solution that concludes "Only one" while the
+// key says "Only two" is a wrong answer printed as truth. Extract the categorical
+// conclusion (statement-count / all-none / option letter) from BOTH the solution
+// and the correct option, and report a contradiction when they disagree.
+var CATEGORIES = [
+  [/\bonly\s*(?:one|1|i)\b/i, 'one'],
+  [/\bonly\s*(?:two|2|ii)\b/i, 'two'],
+  [/\bonly\s*(?:three|3|iii)\b/i, 'three'],
+  [/\ball\s*(?:three|3|of\s*the\s*above)\b/i, 'three'],
+  [/\bnone\s*(?:of\s*the\s*above)?\b/i, 'none'],
+  [/\bonly\s*(?:four|4|iv)\b/i, 'four']
+];
+function categoryOf(text) {
+  var s = String(text == null ? '' : text);
+  for (var i = 0; i < CATEGORIES.length; i++) { if (CATEGORIES[i][0].test(s)) return CATEGORIES[i][1]; }
+  return '';
+}
+function consistencyReason(solution, answer) {
+  var sc = categoryOf(solution), ac = categoryOf(answer);
+  if (sc && ac && sc !== ac) return 'solution concludes "' + sc + '" but the key is "' + ac + '"';
+  return '';
+}
+
+module.exports = { LEAK, leakReason, consistencyReason, categoryOf };
