@@ -109,6 +109,11 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          # Only chain while this run actually produced new questions; otherwise
+          # it would loop every few minutes doing nothing (main push storm).
+          DONE=$(grep -oE 'LANE_DONE=[0-9]+' /tmp/daily-ca.log 2>/dev/null | tail -1 | cut -d= -f2)
+          if [ "${DONE:-0}" -le 0 ]; then echo "no new questions this run - stopping the chain; cron restarts it"; exit 0; fi
+          sleep 30
           for i in 1 2 3; do
             if gh workflow run daily-ca-generate.yml --ref main; then echo "queued next daily-ca run"; exit 0; fi
             sleep $((5 + RANDOM % 10))
