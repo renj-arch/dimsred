@@ -580,6 +580,17 @@ footer a:hover{color:var(--amber)}
     card.appendChild(h);
 
     if (item.summary && item.summary.length > 20) card.appendChild(summaryNode(item));
+    if (item.body && item.body.length) {
+      var fr = document.createElement('details');
+      fr.style.marginTop = '8px';
+      var frs = document.createElement('summary');
+      frs.style.cssText = 'cursor:pointer;font-size:.8em;font-weight:700;color:var(--accent,#8ab4f8)';
+      frs.textContent = '\uD83D\uDCC4 Full report';
+      fr.appendChild(frs);
+      if (item.standfirst) { var sf = document.createElement('p'); sf.textContent = item.standfirst; sf.style.cssText = 'font-weight:600;margin:8px 0 6px;font-size:.92em'; fr.appendChild(sf); }
+      item.body.forEach(function (para) { var pp = document.createElement('p'); pp.textContent = para; pp.style.cssText = 'font-size:.9em;color:var(--muted);margin:6px 0;line-height:1.55'; fr.appendChild(pp); });
+      card.appendChild(fr);
+    }
     var notes = notesNode(item);
     if (notes) card.appendChild(notes);
 
