@@ -49,6 +49,9 @@ jobs:
       - name: Repair corrupted green correction spans
         run: node scripts/repair-model-fix.js || true
 
+      - name: Strip leaked model reasoning/instructions
+        run: node scripts/strip-model-leak.js || true
+
       - name: Drop duplicate lesson sections (exact + reworded)
         run: node scripts/dedupe-lesson-sections.js || true
 
