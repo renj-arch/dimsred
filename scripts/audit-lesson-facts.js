@@ -373,9 +373,15 @@ function applyCorrection(file, quote, correction, problem) {
   // A correction made by the model is marked on the page in green, with the
   // reason on hover, so a reader can see what changed and why. Silently
   // rewriting a lesson would make the site's own text unauditable.
-  const safeTitle = String(problem || 'Corrected after a fact check').replace(/"/g, '&quot;');
+  // Strip any HTML from the reason and the corrected text. The model can return
+  // markup (and a quote may already sit inside a model-fix span), which produced
+  // NESTED green spans and a title="…<span…" quoting disaster that leaked the
+  // correction text onto the page as visible repetition. Keep them plain text.
+  const safeTitle = String(problem || 'Corrected after a fact check').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').replace(/"/g, '&quot;').trim();
+  const safeCorrection = String(correction || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+  if (!safeCorrection) return false;
   const marked = '<span class="model-fix" style="color:#34d399;border-bottom:1px dotted #34d399" ' +
-    'title="' + safeTitle + '">' + correction + '</span>';
+    'title="' + safeTitle + '">' + safeCorrection + '</span>';
   fs.writeFileSync(file, html.split(quote).join(marked), 'utf8');
   applyToSource(quote, marked);
   // Source stores still get regenerated: a later expand pass can rebuild the

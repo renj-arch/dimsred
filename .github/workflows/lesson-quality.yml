@@ -46,6 +46,9 @@ jobs:
       - name: Remove invalid / incomplete practice questions
         run: node scripts/clean-course-practice.js || true
 
+      - name: Repair corrupted green correction spans
+        run: node scripts/repair-model-fix.js || true
+
       - name: Drop duplicate lesson sections (exact + reworded)
         run: node scripts/dedupe-lesson-sections.js || true
 
