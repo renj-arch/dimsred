@@ -1,4 +1,4 @@
-name: News Articles (detailed reports)
+﻿name: News Articles (detailed reports)
 
 # The model writes a detailed, grounded report (standfirst + paragraphs) for each
 # wire item, added to data/news.json as `standfirst`/`body`. Kept separate from
@@ -12,7 +12,7 @@ on:
       limit:
         description: 'Reports to write this run'
         required: false
-        default: '6'
+        default: '15'
 
 permissions:
   contents: write
@@ -55,7 +55,7 @@ jobs:
           GH_MODELS: '1'
           GH_MODELS_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NEWS_ARTICLES_DEADLINE_MIN: '30'
-        run: node scripts/write-news-articles.js --limit "${{ github.event.inputs.limit || '6' }}" 2>&1 | tee /tmp/na.log
+        run: node scripts/write-news-articles.js --limit "${{ github.event.inputs.limit || '15' }}" 2>&1 | tee /tmp/na.log
 
       - name: Publish
         if: always()
@@ -78,7 +78,7 @@ jobs:
           if [ "${DONE:-0}" -le 0 ]; then echo "no new reports this run - stopping the chain; cron restarts it"; exit 0; fi
           sleep 30
           for i in 1 2 3; do
-            if gh workflow run news-articles.yml --ref main -f limit=6; then echo "queued next"; exit 0; fi
+            if gh workflow run news-articles.yml --ref main -f limit=15; then echo "queued next"; exit 0; fi
             sleep $((5 + RANDOM % 10))
           done
           echo "::warning::could not queue the next news-articles run"
