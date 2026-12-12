@@ -55,6 +55,9 @@ jobs:
       - name: Remove leaked model self-talk from lessons (text + attributes)
         run: node scripts/cleanup-leak-phrases.js || true
 
+      - name: Prevent collapsed multi-column lesson layout
+        run: node scripts/fix-flex-css.js || true
+
       - name: Drop duplicate lesson sections (exact + reworded)
         run: node scripts/dedupe-lesson-sections.js || true
 
