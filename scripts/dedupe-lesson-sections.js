@@ -145,6 +145,18 @@ function processFile(fp) {
   });
   if (!drop.length) { fs.writeFileSync(fp, head + scope + tail, 'utf8'); return 'clean'; }
 
+  // Safety guard: a legitimate dedupe never removes most of a lesson. Exam
+  // pages share so much vocabulary that the near-duplicate thresholds can
+  // match almost every section and gut the page (observed 2026-12-12:
+  // indian-economy 493KB -> 23KB, world-history 967KB -> 33KB). If the planned
+  // removal exceeds 30% of the editable body, refuse and leave the page intact.
+  var removedBytes = 0;
+  drop.forEach(function (d) { removedBytes += (d[1] - d[0]); });
+  if (scope.length && removedBytes > scope.length * 0.30) {
+    fs.writeFileSync(fp, head + scope + tail, 'utf8');
+    return 'refused-guard';
+  }
+
   // 3. remove dropped ranges (back to front).
   drop.sort(function (a, b) { return b[0] - a[0]; });
   for (var d = 0; d < drop.length; d++) scope = scope.slice(0, drop[d][0]) + scope.slice(drop[d][1]);

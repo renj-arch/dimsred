@@ -63,6 +63,10 @@ async function dedupeFile(fp) {
   if (!drop.length) return 'clean';
   drop.sort((a, b) => b[0] - a[0]);
   let sc = scope; drop.forEach((d) => { sc = sc.slice(0, d[0]) + sc.slice(d[1]); });
+  // Safety guard: never let a model over-drop. If the plan removes more than
+  // 30% of the editable body, refuse and leave the page intact.
+  const removedBytes = scope.length - sc.length;
+  if (scope.length && removedBytes > scope.length * 0.30) return 'refused-guard';
   if (!DRY) fs.writeFileSync(fp, head + sc + tail, 'utf8');
   return 'deduped(' + drop.length + ')';
 }
