@@ -127,14 +127,37 @@ function walk(dir, out) {
 }
 
 var list = FILES.length ? FILES.map((f) => path.resolve(ROOT, f)) : walk(ROOT, []);
-var fixed = 0;
+var fixed = 0, refused = 0;
+function countStructure(s) { return (s.match(/<h[1-6]\b/g) || []).length + (s.match(/<p\b/g) || []).length; }
 list.forEach(function (f) {
   var html; try { html = fs.readFileSync(f, 'utf8'); } catch (e) { return; }
   if (html.indexOf('class="model-fix"') === -1) return;
   var r = repair(html);
   if (!r.changed) return;
+  // Structural safety guard. A single corrupted/unclosed .model-fix span can
+  // make the repair swallow a whole lesson: observed 2026-12-12 on
+  // lesson-world-history (81 <h3> + 289 <p> -> 2 + 8) and onboarding four other
+  // GS lessons. If the repair would strip most of a page's headings/paragraphs,
+  // refuse and leave the page intact rather than publish a gutted lesson.
+  var before = countStructure(html), after = countStructure(r.html);
+  if (before > 20 && after < before * 0.6) {
+    refused++;
+    console.log('  refused-guard (structure ' + after + ' < ' + before + ')  ' + path.relative(ROOT, f).replace(/\\/g, '/'));
+    return;
+  }
+  // Anchor guard: never drop a section id. The deploy guard and the lesson TOC
+  // depend on ids like id="national-income"; repair() strips markup inside a
+  // corrupted span and silently removes them. If any id disappears, refuse.
+  var idsBefore = html.match(/id="[^"]+"/g) || [];
+  var idsAfter = new Set(r.html.match(/id="[^"]+"/g) || []);
+  var lostId = idsBefore.filter(function (x) { return !idsAfter.has(x); })[0];
+  if (lostId) {
+    refused++;
+    console.log('  refused-guard (would lose anchor ' + lostId + ')  ' + path.relative(ROOT, f).replace(/\\/g, '/'));
+    return;
+  }
   if (!DRY) fs.writeFileSync(f, r.html, 'utf8');
   fixed++;
   if (DRY) console.log('  would repair ' + path.relative(ROOT, f).replace(/\\/g, '/'));
 });
-console.log('repair-model-fix: ' + fixed + ' file(s)' + (DRY ? ' (dry)' : ''));
+console.log('repair-model-fix: ' + fixed + ' file(s)' + (refused ? ', ' + refused + ' refused by guard' : '') + (DRY ? ' (dry)' : ''));

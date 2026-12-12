@@ -52,6 +52,9 @@ jobs:
       - name: Strip leaked model reasoning/instructions
         run: node scripts/strip-model-leak.js || true
 
+      - name: Remove leaked model self-talk from lessons (text + attributes)
+        run: node scripts/cleanup-leak-phrases.js || true
+
       - name: Drop duplicate lesson sections (exact + reworded)
         run: node scripts/dedupe-lesson-sections.js || true
 
