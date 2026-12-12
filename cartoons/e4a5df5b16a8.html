@@ -22,44 +22,55 @@ h1{font-size:1.5em;margin:0 0 6px}
 <p class="meta">World Physical Geography: Landforms, Climate and Oceans · <a href="/upsc/course/mains-gs1/lesson-geography-world-physical">Read the lesson →</a></p>
 <div class="hero"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
   <rect width="560" height="320" fill="#fbf7ec"/>
-  <!-- Central: coastline cross-section showing sea level rise -->
-  <path d="M70 200 L120 180 L180 150 L240 140 L300 135 L360 130 L420 125 L490 120" stroke="#1f2937" stroke-width="3" fill="none"/>
-  <path d="M70 170 L120 150 L180 120 L240 110 L300 105 L360 100 L420 95 L490 90" stroke="#1f2937" stroke-width="3" fill="none" stroke-dasharray="8,4"/>
-  <path d="M70 200 L70 280" stroke="#1f2937" stroke-width="3"/>
-  <path d="M490 120 L490 280" stroke="#1f2937" stroke-width="3"/>
-  <path d="M70 280 L490 280" stroke="#1f2937" stroke-width="3"/>
-  <!-- Water fill (current) -->
-  <path d="M72 200 L120 180 L180 150 L240 140 L300 135 L360 130 L420 125 L490 120 L490 278 L72 278 Z" fill="#1f2937" fill-opacity="0.15"/>
-  <!-- Water fill (rising) -->
-  <path d="M72 170 L120 150 L180 120 L240 110 L300 105 L360 100 L420 95 L490 90 L490 118 L420 123 L360 128 L300 133 L240 138 L180 148 L120 178 L72 200 Z" fill="#1f2937" fill-opacity="0.1"/>
-  <!-- Arrow showing rise -->
-  <path d="M500 150 L500 100" stroke="#1f2937" stroke-width="3" marker-end="url(#arrow)"/>
-  <defs>
-    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
-      <path d="M0,0 L0,6 L9,3 Z" fill="#1f2937"/>
-    </marker>
-  </defs>
-  <!-- Ice sheet (source) -->
-  <ellipse cx="100" cy="60" rx="50" ry="30" stroke="#1f2937" stroke-width="3" fill="none"/>
-  <path d="M80 55 Q100 40 120 55" stroke="#1f2937" stroke-width="2" fill="none"/>
-  <path d="M85 65 Q100 50 115 65" stroke="#1f2937" stroke-width="1.5" fill="none"/>
-  <!-- Delta / low-lying land -->
-  <path d="M300 135 L320 160 L340 135 L360 160 L380 135" stroke="#1f2937" stroke-width="3" fill="none"/>
-  <circle cx="330" cy="155" r="8" stroke="#1f2937" stroke-width="2" fill="none"/>
-  <!-- Saltwater intrusion arrow -->
-  <path d="M380 180 L380 220" stroke="#1f2937" stroke-width="2" marker-end="url(#arrow)"/>
-  <!-- Storm surge waves -->
-  <path d="M420 125 Q430 110 440 125 Q450 140 460 125" stroke="#1f2937" stroke-width="2.5" fill="none"/>
-  <path d="M440 115 Q450 100 460 115 Q470 130 480 115" stroke="#1f2937" stroke-width="2" fill="none"/>
+  <!-- Central metaphor: coastal cross-section showing sea level rise impacts -->
+  <g stroke="#1f2937" stroke-width="3" fill="none">
+    <!-- Original coastline (dashed) -->
+    <path d="M80,160 Q140,140 200,150 Q260,160 320,145 Q380,130 440,140" stroke-dasharray="8,4"/>
+    <!-- Current sea level -->
+    <path d="M80,180 Q140,170 200,175 Q260,180 320,170 Q380,160 440,165" stroke-width="4"/>
+    <!-- Rising sea level (higher) -->
+    <path d="M80,210 Q140,200 200,205 Q260,210 320,200 Q380,190 440,195" stroke-width="3" opacity="0.7"/>
+    <!-- Land mass -->
+    <path d="M80,160 L80,280 L440,280 L440,140 Q380,130 320,145 Q260,160 200,150 Q140,140 80,160" fill="#e8e0d0" stroke-width="2"/>
+    <!-- Ice sheet (source of eustatic change) -->
+    <ellipse cx="480" cy="60" rx="50" ry="30" fill="#ffffff" stroke-width="2"/>
+    <path d="M450,50 Q480,40 510,50" stroke-width="2"/>
+    <path d="M450,65 Q480,55 510,65" stroke-width="2"/>
+    <!-- Thermal expansion arrow -->
+    <path d="M480,180 Q510,180 510,200" stroke-width="2.5" marker-end="url(#arrow)"/>
+    <defs>
+      <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+        <path d="M0,0 L6,3 L0,6 Z" fill="#1f2937"/>
+      </marker>
+    </defs>
+    <!-- Saltwater intrusion -->
+    <path d="M200,220 Q220,230 240,240 Q260,250 280,260" stroke-width="2" stroke-dasharray="4,3" opacity="0.8"/>
+    <circle cx="220" cy="235" r="3" fill="#1f2937" opacity="0.6"/>
+    <circle cx="250" cy="250" r="2" fill="#1f2937" opacity="0.6"/>
+    <circle cx="270" cy="258" r="2" fill="#1f2937" opacity="0.6"/>
+    <!-- Storm surge waves -->
+    <path d="M340,165 Q350,155 360,165 Q370,175 380,165" stroke-width="2.5" fill="none"/>
+    <path d="M360,170 Q370,160 380,170 Q390,180 400,170" stroke-width="2" fill="none" opacity="0.7"/>
+    <!-- Coastal erosion (cliff retreat) -->
+    <path d="M140,160 L130,180 L150,200" stroke-width="3"/>
+    <path d="M140,160 L135,190 L155,210" stroke-width="2" opacity="0.6"/>
+    <!-- Isostatic adjustment arrows (vertical land movement) -->
+    <path d="M100,280 L100,250" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M400,280 L400,250" stroke-width="2" marker-end="url(#arrow)"/>
+    <!-- Low-lying delta -->
+    <path d="M280,165 L300,185 L260,185 Z" fill="#d4c8b0" stroke-width="2"/>
+    <!-- Small island -->
+    <ellipse cx="420" cy="165" rx="15" ry="8" fill="#d4c8b0" stroke-width="2"/>
+  </g>
   <!-- Labels -->
-  <text x="100" y="30" text-anchor="middle" font-size="13" font-family="Georgia, serif" fill="#1f2937">Continental ice sheets</text>
-  <text x="280" y="80" text-anchor="middle" font-size="14" font-family="Georgia, serif" fill="#1f2937">Eustatic sea level rise</text>
-  <text x="340" y="190" text-anchor="middle" font-size="12" font-family="Georgia, serif" fill="#1f2937">Low-lying deltas</text>
-  <text x="380" y="240" text-anchor="middle" font-size="12" font-family="Georgia, serif" fill="#1f2937">Saltwater intrusion</text>
-  <text x="460" y="90" text-anchor="middle" font-size="12" font-family="Georgia, serif" fill="#1f2937">Storm-surge flooding</text>
-  <text x="497.9" y="125" text-anchor="middle" font-size="12" font-family="Georgia, serif" fill="#1f2937">Thermal expansion</text>
+  <text x="50" y="50" font-size="14" font-family="Georgia, serif" fill="#1f2937" text-anchor="middle">Ice sheets</text>
+  <text x="480" y="130" font-size="13" font-family="Georgia, serif" fill="#1f2937" text-anchor="middle">Eustatic change</text>
+  <text x="441.8" y="195" font-size="12" font-family="Georgia, serif" fill="#1f2937" text-anchor="start">Thermal expansion</text>
+  <text x="100" y="240" font-size="12" font-family="Georgia, serif" fill="#1f2937" text-anchor="middle">Isostatic adjustment</text>
+  <text x="280" y="200" font-size="12" font-family="Georgia, serif" fill="#1f2937" text-anchor="middle">Saltwater intrusion</text>
+  <text x="360" y="145" font-size="12" font-family="Georgia, serif" fill="#1f2937" text-anchor="middle">Storm surge</text>
   <!-- Bottom caption strip -->
-  <rect x="14" y="290" width="532" height="26" fill="#1f2937"/>
-  <text x="280" y="283.8" text-anchor="middle" font-size="13" font-family="Georgia, serif" fill="#fbf7ec">4.4 Sea Level Change and Coastal Impacts</text>
+  <rect x="14" y="286" width="532" height="30" fill="#1f2937"/>
+  <text x="280" y="279.5" font-size="14" font-family="Georgia, serif" fill="#fbf7ec" text-anchor="middle">4.4 Sea Level Change and Coastal Impacts</text>
 </svg></div>
 <p class="meta">4.4 Sea Level Change and Coastal Impacts</p></div></body></html>
