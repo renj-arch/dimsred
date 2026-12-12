@@ -23,18 +23,26 @@ const files = walk(ROOT, []);
 let changed = 0, hits = 0;
 for (const f of files) {
   let html; try { html = fs.readFileSync(f, 'utf8'); } catch (e) { continue; }
-  // Preserve script/style regions untouched.
-  const parts = html.split(/(<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>)/i);
+  // These exact sentences are model self-talk and never legitimate anywhere
+  // (text, attributes, or inline script). Remove them from the whole file.
   let c = 0;
-  for (let i = 0; i < parts.length; i++) {
-    if (i % 2 === 1) continue; // script/style
-    const before = parts[i];
-    for (const re of PHRASES) parts[i] = parts[i].replace(re, () => { c++; return ''; });
-  }
+  let out = html;
+  for (const re of PHRASES) out = out.replace(re, () => { c++; return ''; });
   if (c > 0) {
-    fs.writeFileSync(f, parts.join(''), 'utf8');
+    fs.writeFileSync(f, out, 'utf8');
     changed++; hits += c;
     console.log('cleaned ' + c + '  ' + path.relative(ROOT, f).replace(/\\/g, '/'));
   }
 }
 console.log('cleanup-leaks: ' + changed + ' file(s), ' + hits + ' phrase(s) removed');
+
+// Also clean the generator source: lessons are re-rendered from course-data.json,
+// so leaks there reappear on every build even after the HTML is cleaned.
+try {
+  const cdPath = path.join(ROOT, 'scripts', 'course-data.json');
+  let cd = fs.readFileSync(cdPath, 'utf8');
+  let cc = 0;
+  for (const re of PHRASES) cd = cd.replace(re, () => { cc++; return ''; });
+  if (cc > 0) { fs.writeFileSync(cdPath, cd, 'utf8'); console.log('cleaned course-data.json: ' + cc + ' phrase(s)'); }
+  else console.log('course-data.json: clean');
+} catch (e) { console.log('course-data.json: ' + e.message); }
