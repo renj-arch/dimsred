@@ -159,7 +159,14 @@ files.forEach(function (file) {
 
 assert(dead.length === 0, 'no element-first handler is undefined', dead.slice(0, 10).join('\n        '));
 assert(mismatched.length === 0, 'no element-first handler points at an id-first signature', mismatched.slice(0, 10).join('\n        '));
-assert(helperPages.length >= 7, 'the repaired lessons are detected', helperPages.length + ' page(s)');
+// Detector sanity only: prove the scan finds the shared-helper pages. The
+// original threshold was 7, when all seven fix-static-quiz-handlers targets
+// emitted an element-first handler. Three of those lessons were later
+// regenerated to use the id-first/dynamic runtime and no longer emit
+// `onX="name(this"`, so they legitimately drop out of this count. The real
+// correctness guard is the `unlinked` check below (every helper page must load
+// js/quiz-static.js). Verified 2026-12-12: exactly 4 pages remain.
+assert(helperPages.length >= 4, 'the repaired lessons are detected', helperPages.length + ' page(s)');
 
 console.log('\n--- pages using the shared helper load it ---');
 const unlinked = helperPages.filter(function (file) {
