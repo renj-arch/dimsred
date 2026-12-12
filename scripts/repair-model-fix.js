@@ -145,6 +145,17 @@ list.forEach(function (f) {
     console.log('  refused-guard (structure ' + after + ' < ' + before + ')  ' + path.relative(ROOT, f).replace(/\\/g, '/'));
     return;
   }
+  // Anchor guard: never drop a section id. The deploy guard and the lesson TOC
+  // depend on ids like id="national-income"; repair() strips markup inside a
+  // corrupted span and silently removes them. If any id disappears, refuse.
+  var idsBefore = html.match(/id="[^"]+"/g) || [];
+  var idsAfter = new Set(r.html.match(/id="[^"]+"/g) || []);
+  var lostId = idsBefore.filter(function (x) { return !idsAfter.has(x); })[0];
+  if (lostId) {
+    refused++;
+    console.log('  refused-guard (would lose anchor ' + lostId + ')  ' + path.relative(ROOT, f).replace(/\\/g, '/'));
+    return;
+  }
   if (!DRY) fs.writeFileSync(f, r.html, 'utf8');
   fixed++;
   if (DRY) console.log('  would repair ' + path.relative(ROOT, f).replace(/\\/g, '/'));
