@@ -1,0 +1,491 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel='stylesheet' href='../../../css/style.css'>
+    <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Derivations Session 2 — NEET Physics | vlymbooq</title>
+    <meta name="description" content="NEET Physics derivations: Mirror Formula, Lens Maker's, Drift Velocity, Biot-Savart, Bohr's Model, Photoelectric Effect. Beginner-friendly step-by-step.">
+    <meta property="og:image" content="https://vlymbooq.qzz.io/logo.png">
+    <link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+    <link rel="icon" type="image/png" href="/logo.png">
+    <link rel="canonical" href="https://vlymbooq.qzz.io/neet/course/physics/lesson-derivations-2.html">
+    <style>
+        @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
+        *{margin:0;padding:0;box-sizing:border-box}
+        :root{--bg:#09090b;--bg-card:#111113;--bg-elevated:#0c0c0f;--border:rgba(255,255,255,.06);--text:#fafafa;--text-sec:#a1a1aa;--text-muted:#52525b;--emerald:#34d399;--radius:12px}
+        body{font-family:Inter,-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+        .nav{position:sticky;top:0;z-index:100;padding:14px 24px;background:rgba(9,9,11,.85);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+        .nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+        .brand{display:flex;align-items:center;gap:8px}
+        .brand-icon{width:28px;height:28px;border-radius:6px;flex-shrink:0}
+        .brand-text{font-weight:800;font-size:1.05em;background:linear-gradient(135deg,#6366f1,var(--emerald));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+        .nav-links{display:flex;gap:2px;align-items:center;flex-wrap:wrap}
+        .nav-links a{padding:7px 14px;border-radius:100px;font-size:.9em;font-weight:500;color:#a1a1aa;transition:all .2s;white-space:nowrap}
+        .nav-links a:hover{color:var(--text);background:rgba(255,255,255,.04)}
+        .nav-links a.active{color:var(--text);background:rgba(255,255,255,.06)}
+        .container{max-width:1000px;margin:0 auto;padding:24px}
+        .lesson-body{padding:20px 0}
+        .lesson-body h2{font-size:1.3em;font-weight:700;margin:20px 0 10px;color:#34d399}
+        .lesson-body h3{font-size:1.05em;font-weight:600;margin:16px 0 8px;color:var(--emerald)}
+        .lesson-body h4{font-size:.95em;font-weight:600;margin:12px 0 6px;color:var(--purple,#a78bfa)}
+        .lesson-body p{color:var(--text-sec);font-size:1.02em;line-height:1.7;margin-bottom:10px}
+        .lesson-body ul{padding-left:20px;color:var(--text-sec);font-size:1.02em;line-height:1.8;margin-bottom:12px}
+        .formula-box{background:rgba(52,211,153,.04);border:1px solid rgba(52,211,153,.15);border-radius:var(--radius);padding:12px 16px;margin:10px 0;text-align:center;font-size:.92em;color:var(--text);font-weight:500;font-family:'Courier New',monospace}
+        .deriv-box{background:rgba(167,139,250,.03);border:1px solid var(--border);border-radius:var(--radius);padding:16px 20px;margin:12px 0}
+        .deriv-box .step{display:flex;gap:12px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.03)}
+        .deriv-box .step:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+        .deriv-box .step-num{width:24px;height:24px;border-radius:50%;background:rgba(167,139,250,.15);color:var(--purple,#a78bfa);display:flex;align-items:center;justify-content:center;font-size:.75em;font-weight:700;flex-shrink:0;margin-top:2px}
+        .deriv-box .step-text{font-size:.9em;color:var(--text-sec);line-height:1.6;flex:1}
+        .deriv-box .step-text .math{color:var(--text);font-weight:500;font-family:'Courier New',monospace;background:rgba(255,255,255,.03);padding:2px 6px;border-radius:4px;font-size:.95em}
+        .example-box{background:rgba(96,165,250,.04);border-left:3px solid var(--purple,#a78bfa);padding:14px 16px;margin:12px 0;border-radius:0 8px 8px 0}
+        .example-box .ex-title{font-weight:600;font-size:.9em;color:var(--pureple,#a78bfa);margin-bottom:4px}
+        .example-box .ex-text{font-size:.9em;color:var(--text-sec);line-height:1.6}
+        .example-box .ex-soln{font-size:.9em;color:var(--emerald);margin-top:6px;font-weight:500}
+        .tip-box{background:rgba(52,211,153,.04);border:1px solid rgba(52,211,153,.1);border-radius:var(--radius);padding:14px 16px;margin:14px 0}
+        .tip-box .tip-title{font-weight:600;font-size:.9em;color:var(--emerald);margin-bottom:4px}
+        .tip-box .tip-text{font-size:.9em;color:var(--text-sec);line-height:1.5}
+        .neet-box{background:rgba(239,68,68,.03);border:1px solid rgba(239,68,68,.1);border-radius:var(--radius);padding:14px 16px;margin:14px 0}
+        .neet-box .neet-title{font-weight:600;font-size:.9em;color:#f87171;margin-bottom:4px}
+        .neet-box .neet-text{font-size:.9em;color:var(--text-sec);line-height:1.5}
+        .sidebar-nav{position:sticky;top:72px}
+        .sidebar-nav a{display:block;padding:6px 10px;font-size:.9em;color:var(--text-sec);border-radius:6px;margin-bottom:2px}
+        .sidebar-nav a:hover,.sidebar-nav a.active{background:rgba(255,255,255,.04);color:var(--text)}
+        .btn{padding:8px 20px;border-radius:100px;font-weight:600;font-size:.9em;border:none;cursor:pointer}
+        .flex-row{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
+        .flex-row .main{grid-column:2;min-width:0}
+        .flex-row .side{grid-column:1;width:220px}.flex-row>*:not(.side):not(.main){grid-column:1 / -1;min-width:0}
+        @media(max-width:768px){.flex-row{grid-template-columns:1fr}.flex-row .side{width:100%}}
+        .diagram-box{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin:16px 0;text-align:center}
+        .diagram-box svg{max-width:100%;height:auto}
+        .diagram-box .diagram-caption{font-size:.9em;color:var(--text-muted);margin-top:8px}
+        .download-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 18px;border-radius:100px;font-weight:600;font-size:.9em;border:1px solid var(--border);cursor:pointer;background:var(--bg-card);color:var(--text-sec);transition:all .2s}
+        .download-btn:hover{background:rgba(255,255,255,.06);color:var(--text)}
+        
+        /* -- Animations -- */
+        @keyframes pulse {0%,100%{opacity:.4}50%{opacity:1}}
+        @keyframes pulseGlow {0%,100%{opacity:.3;filter:drop-shadow(0 0 2px rgba(52,211,153,0))}50%{opacity:1;filter:drop-shadow(0 0 8px rgba(52,211,153,.7))}}
+        @keyframes bob {0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+        @keyframes spin {0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+        @keyframes fadeIn {0%{opacity:0}100%{opacity:1}}
+        .anim-pulse{animation:pulse 2s ease-in-out infinite}
+        .anim-glow{animation:pulseGlow 2s ease-in-out infinite}
+        .anim-spin{transform-origin:center;animation:spin 3s linear infinite}
+        .anim-bob{animation:bob 1.5s ease-in-out infinite}
+        .anim-fade{animation:fadeIn 2s ease-out}
+        .speaker-btn{display:inline-flex;align-items:center;gap:4px;padding:4px 12px;border-radius:100px;font-size:.75em;font-weight:600;border:1px solid rgba(52,211,153,.2);cursor:pointer;background:rgba(52,211,153,.06);color:var(--emerald);transition:all .2s;vertical-align:middle;margin-left:8px}
+        .speaker-btn:hover{background:rgba(52,211,153,.15)}
+        .speaker-btn.speaking{background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.3);color:#f87171;animation:pulse 1s ease-in-out infinite}
+        .anim-group{transition:opacity .7s ease,transform .7s ease}
+        .anim-hidden{opacity:0!important;pointer-events:none}
+        .anim-highlight{filter:drop-shadow(0 0 10px rgba(52,211,153,.6))}
+        .audio-progress{position:fixed;bottom:0;left:0;right:0;z-index:1000;background:rgba(9,9,11,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--border);padding:10px 24px;font-size:.9em;animation:fadeIn .3s ease}
+        .progress-info{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;max-width:1000px;margin-left:auto;margin-right:auto}
+        .progress-label{font-weight:600;color:var(--emerald);text-transform:capitalize}
+        .progress-words{color:var(--text-muted);font-size:.9em}
+        .progress-track{height:4px;background:rgba(255,255,255,.08);border-radius:2px;cursor:pointer;position:relative;max-width:1000px;margin:0 auto}
+        .progress-fill{height:100%;background:linear-gradient(90deg,var(--emerald),#6366f1);border-radius:2px;position:absolute;top:0;left:0;transition:width .1s linear}
+        .progress-thumb{width:14px;height:14px;border-radius:50%;background:var(--emerald);position:absolute;top:50%;transform:translate(-50%,-50%);box-shadow:0 0 12px rgba(52,211,153,.5);transition:left .1s linear}
+        @media print{.nav,.sidebar-nav,.download-btn,.audio-progress{display:none!important}.container{padding:0}.deriv-box{break-inside:avoid}.diagram-box{break-inside:avoid}}
+    </style>
+    <script>
+
+        const LECT={
+ mirror:`Welcome young learner. Today we are going to understand the mirror formula and magnification. This is about how mirrors create images. You look in a mirror every day. You see your own face. That is an image. But how does the mirror create that image. Where is the image located. Is it real or just an illusion. These are the questions we will answer. First, let us understand what a mirror is. A mirror is a smooth surface that reflects light. Most mirrors are made of glass with a shiny coating on the back. When light hits the mirror, it bounces off. This is called reflection. The law of reflection says the angle of incidence equals the angle of reflection. The incoming ray and the outgoing ray make equal angles with the normal, which is an imaginary line perpendicular to the mirror surface. There are two main types of spherical mirrors. Concave and convex. Concave mirrors curve inward, like the inside of a bowl. Convex mirrors curve outward, like the outside of a ball. These shapes determine how the mirror forms images. Let us understand concave mirrors first. A concave mirror is like a cave. The reflecting surface is on the inside of the curve. Imagine a spoon. The inside of the spoon is concave. When you look into a concave mirror, your face can appear larger. This is why concave mirrors are used in makeup mirrors and by dentists to see teeth more clearly. A concave mirror can also focus light. If you point a concave mirror at the Sun, it will focus the sunlight to a point. That point gets very hot. You can even start a fire with a concave mirror. That is because parallel rays of light come from the Sun, and the concave mirror brings them all together at one point. That point is called the focus. The distance from the mirror to the focus is called the focal length. We write it as f. The center of the spherical mirror is called the center of curvature, written as C. The distance from the mirror to the center of curvature is the radius of curvature, written as...`,
+
+ lens:`Welcome young learner. Today we are going to understand the lens maker's formula. This formula is used by people who make lenses. It tells them exactly what shape to grind a lens to get the desired focal length. Lenses are everywhere. In your phone camera. In your glasses if you wear them. In microscopes and telescopes. In projectors. Understanding how lenses work is essential. Let us start with what a lens is. A lens is a piece of transparent material, usually glass or plastic, with curved surfaces. When light passes through a lens, it bends. This bending is called refraction. Refraction happens because light travels at different speeds in different materials. Light travels slower in glass than in air. When light enters glass at an angle, it bends. When it leaves glass, it bends again. By carefully shaping the surfaces, we can make light converge to a point or diverge from a point. There are two main types of lenses. Converging lenses and diverging lenses. A converging lens is thicker in the middle than at the edges. It brings parallel rays of light together at a point called the focus. This is also called a convex lens. A diverging lens is thinner in the middle than at the edges. It spreads parallel rays apart so they appear to come from a point behind the lens. This is also called a concave lens. For a converging lens, the focal length is positive. For a diverging lens, the focal length is negative. The lens maker's formula connects the focal length to the shape of the lens and the material. The formula is one over f equals n minus 1 times one over R1 minus one over R2. Here f is the focal length. n is the refractive index of the lens material relative to the surrounding medium. If the lens is in air, n is just the refractive index of glass, about 1 point 5. R1 is the radius of curvature of the first surface. R2 is the radius of curvature of the second surface. The sign of R1 and R2 depends on the curvature. By convention, if the surface is convex toward t...`,
+
+ drift:`Welcome young learner. Today we are going to understand drift velocity. This is about how electricity flows through wires. Have you ever wondered what happens inside a wire when you switch on a light. How does the electricity travel from the switch to the bulb. It seems instantaneous. But what is actually moving. The answer is electrons. Tiny negatively charged particles inside the metal wire. But here is the surprising part. The electrons do not zip through the wire at the speed of light. They actually move very slowly. Only about 1 millimeter per second. That is slower than a snail. Then why does the light turn on instantly. That is a great question. The answer is that the signal travels fast even though the electrons move slowly. Think of a pipe full of water. When you turn on the faucet, water comes out almost immediately. But the water molecules themselves did not travel from the source to the faucet instantly. They just pushed against each other, and the pressure wave traveled quickly. Similarly, electrons in a wire are already everywhere in the wire. When you flip the switch, the electric field pushes all the electrons slightly. The push travels through the wire at nearly the speed of light. The electrons themselves barely move. But their push is felt everywhere instantly. This slow movement of electrons is called drift velocity. Let us understand it properly. In a metal, atoms are arranged in a regular pattern. Each atom gives up one or more electrons. These electrons are free to move around. They are called free electrons or conduction electrons. They are not attached to any particular atom. They wander randomly through the metal. They move at very high speeds, about 10 to the power 6 meters per second. That is a million meters per second. But they move in random directions. So there is no net flow in any direction. They are like a swarm of bees flying around randomly. The swarm as a whole is not going anywhere. Now, if we apply a voltage across the...`,
+
+ biotsavart:`Welcome young learner. Today we are going to understand the Biot Savart law. This law tells us how electric currents create magnetic fields. Magnetism and electricity are deeply connected. A current flowing through a wire creates a magnetic field around it. This is how electromagnets work. This is how electric motors work. This is how transformers work. Understanding the Biot Savart law is the foundation of all these technologies. First, let us understand what a magnetic field is. A magnetic field is a region where magnetic forces act. You have seen a magnet. It attracts iron. The region around the magnet where this attraction happens is the magnetic field. Magnetic fields are invisible. But we can visualize them using iron filings. If you sprinkle iron filings around a magnet, they arrange themselves in patterns. These patterns show the magnetic field lines. Magnetic field lines go from the north pole to the south pole outside the magnet. Inside the magnet, they go from south to north. They form closed loops. Now, a current carrying wire also creates a magnetic field. This was discovered by Hans Christian Oersted in 1820. He noticed that a compass needle near a wire deflected when current flowed through the wire. This showed that electricity and magnetism are related. The magnetic field around a current carrying wire forms concentric circles. The direction of the magnetic field is given by the right hand rule. If you point your right thumb in the direction of the current, your fingers curl in the direction of the magnetic field. This is a useful rule to remember. Now let us understand the Biot Savart law. It is named after two French physicists, Jean Baptiste Biot and Felix Savart. They studied the magnetic field created by currents. The law gives the magnetic field at a point due to a small segment of current carrying wire. Consider a small segment of wire of length dL carrying current I. This small segment creates a small magnetic field dB at a point...`,
+
+ bohr:`Welcome young learner. Today we are going to understand the Bohr model of the atom. This model changed how we think about atoms. Before Bohr, people thought electrons could orbit the nucleus in any path, just like planets around the Sun. But Bohr made a revolutionary proposal. He said electrons can only orbit in specific paths called orbits or shells. Each orbit has a specific energy. Electrons can jump between orbits but cannot stay in between. This is called quantization. Energy is quantized. It comes in discrete packets. Let us start with the problem that Bohr was trying to solve. Scientists in the early 1900s knew that atoms emit light. When you heat a gas, it glows with specific colors. For example, hydrogen glows red, blue, and violet. These colors are not random. They form a pattern called a spectrum. The hydrogen spectrum has specific lines at specific wavelengths. No one could explain why these specific wavelengths appeared. Classical physics predicted that electrons should spiral into the nucleus and emit a continuous spectrum. But that is not what happens. Atoms are stable. And they emit only specific colors. Bohr solved this puzzle with his model. He started with the planetary model of the atom. The nucleus is at the center. It is tiny but contains almost all the mass. The electrons orbit the nucleus like planets around the Sun. The electrostatic attraction between the positive nucleus and negative electron provides the centripetal force for circular motion. So the Coulomb force equals the centripetal force. K e squared over r squared equals m v squared over r. Here k is Coulomb's constant, e is electron charge, r is orbit radius, m is electron mass, v is orbital speed. From this, we can find the speed and radius. But this allows any radius. And an accelerating electron should radiate energy and spiral in. Bohr made two bold postulates. First postulate. Electrons can only orbit in specific orbits where the angular momentum is quantized. Angular mo...`,
+
+ photoelectric:`Welcome young learner. Today we are going to understand the photoelectric effect. This is one of the most important discoveries in physics. It showed that light can behave like a particle. Before this, everyone thought light was a wave. But the photoelectric effect proved that light also behaves like a stream of particles called photons. This wave particle duality is a fundamental concept of quantum mechanics. Let us understand what the photoelectric effect is. Imagine you have a metal surface. You shine light on it. If the light has the right color, electrons come flying out of the metal. These electrons are called photoelectrons. This is the photoelectric effect. It is used in many devices. Solar panels use the photoelectric effect to convert light into electricity. Light sensors and photodiodes also work on this principle. Even the sensors in digital cameras use a related effect. Now let us set up the experiment. We have a metal plate inside a vacuum tube. We shine light on the plate. Electrons are ejected. We collect these electrons with another plate called the collector. We can measure the current. This is called photocurrent. We can also apply a voltage between the plates. If we make the collector negative relative to the emitter, we repel the electrons. This is called a stopping potential. At a certain voltage, no electrons reach the collector. The current becomes zero. This voltage is called the stopping potential V naught. The stopping potential tells us the maximum kinetic energy of the ejected electrons. The maximum kinetic energy is e times V naught, where e is the electron charge. Now let us see what classical physics predicted. Classical wave theory said that light is a wave. The energy of a wave depends on its intensity. Brighter light should give more energy to the electrons. So electrons should be ejected with more kinetic energy when the light is brighter. Also, any color of light should eventually eject electrons if it is bright e...`
+ };
+        /* -- Animation timelines synchronized with lecture speech -- */
+        const ANIM_TIMELINES = {
+            mirror: [
+                { word: 0,    show: ['mir-axes'] },
+                { word: 40,   show: ['mir-axes','mir-object'] },
+                { word: 120,  show: ['mir-axes','mir-ray1'] },
+                { word: 250,  show: ['mir-axes','mir-ray2'] },
+                { word: 400,  show: ['mir-axes','mir-image'] },
+                { word: 600,  show: ['mir-axes','mir-formulas'] },
+                { word: 800,  show: ['mir-axes','mir-summary'] }
+            ],
+            lens: [
+                { word: 0,    show: ['lns-axes'] },
+                { word: 40,   show: ['lns-axes','lns-foci'] },
+                { word: 150,  show: ['lns-axes','lns-rays'] },
+                { word: 300,  show: ['lns-axes','lns-radii'] },
+                { word: 500,  show: ['lns-axes','lns-formula'] },
+                { word: 700,  show: ['lns-axes','lns-summary'] }
+            ],
+            drift: [
+                { word: 0,    show: ['drf-axes'] },
+                { word: 50,   show: ['drf-axes','drf-atoms'] },
+                { word: 150,  show: ['drf-axes','drf-electrons'] },
+                { word: 300,  show: ['drf-axes','drf-drift'] },
+                { word: 500,  show: ['drf-axes','drf-formula'] },
+                { word: 700,  show: ['drf-axes','drf-summary'] }
+            ],
+            biotsavart: [
+                { word: 0,    show: ['bsv-axes'] },
+                { word: 40,   show: ['bsv-axes','bsv-current'] },
+                { word: 120,  show: ['bsv-axes','bsv-field'] },
+                { word: 280,  show: ['bsv-axes','bsv-righthand'] },
+                { word: 450,  show: ['bsv-axes','bsv-formula'] },
+                { word: 650,  show: ['bsv-axes','bsv-summary'] }
+            ],
+            bohr: [
+                { word: 0,    show: ['boh-axes'] },
+                { word: 40,   show: ['boh-axes','boh-orbits'] },
+                { word: 150,  show: ['boh-axes','boh-electrons'] },
+                { word: 300,  show: ['boh-axes','boh-energy'] },
+                { word: 500,  show: ['boh-axes','boh-formulas'] },
+                { word: 700,  show: ['boh-axes','boh-summary'] }
+            ],
+            photoelectric: [
+                { word: 0,    show: ['pe-axes'] },
+                { word: 40,   show: ['pe-axes','pe-photons'] },
+                { word: 150,  show: ['pe-axes','pe-electrons'] },
+                { word: 300,  show: ['pe-axes','pe-graph'] },
+                { word: 500,  show: ['pe-axes','pe-formula'] },
+                { word: 700,  show: ['pe-axes','pe-summary'] }
+            ]
+        };
+        const SVGPREFIX = { mirror:'mir', lens:'lns', drift:'drf', biotsavart:'bsv', bohr:'boh', photoelectric:'pe' };
+        const LECT_NAMES = { mirror:'Mirror Formula', lens:"Lens Maker's Formula", drift:'Drift Velocity', biotsavart:"Biot-Savart Law", bohr:"Bohr's Model", photoelectric:'Photoelectric Effect' };
+        let animState = { wordCount: 0, stepIndex: 0, activeKey: null };
+        function applyAnimStep(key) {
+            const steps = ANIM_TIMELINES[key];
+            if (!steps) return;
+            while (animState.stepIndex < steps.length && animState.wordCount >= steps[animState.stepIndex].word) {
+                const s = steps[animState.stepIndex];
+                document.querySelectorAll('#svg-' + key + ' .anim-group').forEach(g => g.classList.add('anim-hidden'));
+                s.show.forEach(id => document.getElementById(id)?.classList.remove('anim-hidden'));
+                animState.stepIndex++;
+            }
+        }
+        function resetAnim(key) {
+            if (!key) return;
+            document.querySelectorAll('#svg-' + key + ' .anim-group').forEach(g => g.classList.add('anim-hidden'));
+            const pfx = SVGPREFIX[key] || key.substring(0,3);
+            document.getElementById(pfx + '-axes')?.classList.remove('anim-hidden');
+            animState.wordCount = 0;
+            animState.stepIndex = 0;
+            animState.activeKey = null;
+        }
+        let synth = window.speechSynthesis;
+        let currentUtter = null;
+        let currentBtn = null;
+        let currentKey = null;
+        let seekTotalWords = 0;
+        function speakText(btn, text) {
+            if (!synth) return;
+            if (currentUtter) {
+                synth.cancel();
+                document.querySelectorAll('.speaker-btn').forEach(b => b.classList.remove('speaking'));
+                if (animState.activeKey) resetAnim(animState.activeKey);
+                currentUtter = null; currentBtn = null; currentKey = null;
+                hideProgress();
+                return;
+            }
+            currentBtn = btn;
+            currentKey = text;
+            _speak(text, 0);
+        }
+        function _speak(key, startWord) {
+            const fullText = LECT[key] || key;
+            const isLectKey = !!LECT[key];
+            const words = fullText.match(/\S+/g) || [];
+            const totalWords = words.length;
+            const remaining = words.slice(startWord).join(' ');
+            if (isLectKey && ANIM_TIMELINES[key]) {
+                resetAnim(key);
+                animState.activeKey = key;
+                animState.wordCount = startWord;
+                animState.stepIndex = 0;
+                applyAnimStep(key);
+            }
+            if (currentBtn) currentBtn.classList.add('speaking');
+            let u = new SpeechSynthesisUtterance(remaining);
+            u.rate = 0.9; u.pitch = 1; u.volume = 1;
+            let relIdx = 0;
+            u.onboundary = function(e) {
+                if (e.name === 'word') {
+                    relIdx++;
+                    const absWord = startWord + relIdx;
+                    if (animState.activeKey && isLectKey) {
+                        animState.wordCount = absWord;
+                        applyAnimStep(animState.activeKey);
+                    }
+                    if (isLectKey) updateTimeProgress(totalWords, e.elapsedTime || 0);
+                }
+            };
+            u.onend = () => {
+                if (currentBtn) currentBtn.classList.remove('speaking');
+                if (animState.activeKey) resetAnim(animState.activeKey);
+                currentUtter = null; currentBtn = null; currentKey = null;
+                hideProgress();
+            };
+            u.onerror = () => {
+                if (currentBtn) currentBtn.classList.remove('speaking');
+                if (animState.activeKey) resetAnim(animState.activeKey);
+                currentUtter = null; currentBtn = null; currentKey = null;
+                hideProgress();
+            };
+            currentUtter = u;
+            seekTotalWords = totalWords;
+            if (isLectKey) showTimeProgress(key, totalWords, startWord);
+            synth.speak(u);
+        }
+        function seekAudio(e) {
+            const track = document.getElementById('progTrack');
+            if (!track || !currentUtter || !currentKey || !LECT[currentKey]) return;
+            const rect = track.getBoundingClientRect();
+            const pct = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+            const targetWord = Math.floor(pct * seekTotalWords);
+            if (targetWord >= seekTotalWords) return;
+            const key = currentKey;
+            const btn = currentBtn;
+            if (currentUtter) { currentUtter.onend = null; currentUtter.onerror = null; currentUtter.onboundary = null; }
+            synth.cancel();
+            currentUtter = null; currentBtn = btn; currentKey = key;
+            hideProgress();
+            _speak(key, targetWord);
+        }
+        function fmtTime(s) {
+            const m = Math.floor(s / 60);
+            const sec = Math.floor(s % 60);
+            return m + ':' + (sec < 10 ? '0' : '') + sec;
+        }
+        function showTimeProgress(key, total, start) {
+            const bar = document.getElementById('audioProgress');
+            if (!bar) return;
+            bar.style.display = 'block';
+            const label = document.getElementById('progLabel');
+            const w = document.getElementById('progWords');
+            if (label) label.textContent = LECT_NAMES[key] || key;
+            const estTotal = total * 0.4;
+            const estStart = start * 0.4;
+            if (w) w.textContent = fmtTime(estStart) + ' / ' + fmtTime(estTotal);
+            const pct = estTotal > 0 ? Math.min(100, estStart/estTotal*100) : 0;
+            const fill = document.getElementById('progFill');
+            const thumb = document.getElementById('progThumb');
+            if (fill) fill.style.width = pct + '%';
+            if (thumb) thumb.style.left = pct + '%';
+        }
+        function updateTimeProgress(total, elapsed) {
+            const estTotal = total * 0.4;
+            const pct = estTotal > 0 ? Math.min(100, elapsed/estTotal*100) : 0;
+            const fill = document.getElementById('progFill');
+            const thumb = document.getElementById('progThumb');
+            const w = document.getElementById('progWords');
+            if (fill) fill.style.width = pct + '%';
+            if (thumb) thumb.style.left = pct + '%';
+            if (w) w.textContent = fmtTime(elapsed) + ' / ' + fmtTime(estTotal);
+        }
+        function hideProgress() {
+            const bar = document.getElementById('audioProgress');
+            if (bar) bar.style.display = 'none';
+        }
+        function stopSpeech() {
+            if (synth) synth.cancel();
+            document.querySelectorAll('.speaker-btn').forEach(b => b.classList.remove('speaking'));
+            if (animState.activeKey) resetAnim(animState.activeKey);
+            currentUtter = null; currentBtn = null; currentKey = null;
+            hideProgress();
+        }
+        document.addEventListener('click', function(e) { if (!e.target.closest('.speaker-btn') && !e.target.closest('.audio-progress')) stopSpeech(); });
+    </script>
+</head>
+<body>
+    <nav class="nav"><div class="nav-inner"><a href="../../../index.html" class="brand"><img src="../../../logo.png" alt="" class="brand-icon"><span class="brand-text">vlymbooq</span></a><div class="nav-links"><a href="../../../index.html">Home</a><a href="../../../dashboard.html">Dashboard</a><a href="../../../dashboard.html">Community</a><a href="/neet/">NEET</a><a href="../index.html" class="active">Course</a></div></div></nav>
+    <div class="container">
+        <div class="flex-row">
+            <div class="side">
+                <div class="sidebar-nav">
+                    <div style="font-size:.75em;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px;padding-left:10px">Physics</div>
+                    <a href="lesson-mechanics.html">Mechanics</a>
+                    <a href="lesson-derivations.html">Derivations S1</a>
+                    <a href="lesson-derivations-2.html" class="active">Derivations S2</a>
+                    <a href="lesson-derivations-3.html">Derivations S3</a>
+                    <a href="lesson-derivations-4.html">Derivations S4</a>
+                    <a href="lesson-thermodynamics.html">Thermodynamics</a>
+                    <a href="lesson-optics.html">Optics</a>
+                    <a href="lesson-electrostatics.html">Electrostatics & Current</a>
+                    <a href="lesson-magnetism.html">Magnetism & EMI</a>
+                    <a href="lesson-modern-physics.html">Modern Physics</a>
+                </div>
+            </div>
+            <div class="main">
+                <div style="margin-bottom:16px">
+                    <div style="font-size:.75em;font-weight:600;color:var(--text-muted);margin-bottom:4px">Derivation Series &middot; Session 2 &middot; NEET Physics</div>
+                    <h1 style="font-size:1.5em;font-weight:900">Optics, Current, Magnetism & Modern Physics</h1>
+<!-- lesson-freshness --><div style="margin:6px 0 18px;font-size:.76em;letter-spacing:.04em;color:var(--muted,#9aa0a6)">Updated 30 Nov 2026 &#183; 1,037 words &#183; 2 sections &#183; illustrated</div>
+                    <div style="color:var(--text-sec);font-size:.9em;margin-top:4px">Mirror/Lens &middot; Drift Velocity &middot; Biot-Savart &middot; Bohr &middot; Photoelectric</div>
+                    <div style="display:flex;gap:8px;margin-top:10px">
+                        <button onclick="window.print()" class="download-btn">📄 Download PDF</button>
+                        <a href="../../mock-tests/index.html" class="download-btn">🎯 Take Mock Test</a>
+                    </div>
+                </div>
+                <div class="lesson-body">
+<!-- course-figure:modern-physics-figure -->
+<figure class="lesson-figure" data-figure="modern-physics-figure" style="margin:18px 0 22px;padding:14px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.03)">
+  <div style="background:#fbf7ec;border-radius:8px;padding:10px;overflow-x:auto">
+    <svg viewBox="0 0 760 420" role="img" aria-label="Modern Physics Concept Flow for NEET Exam Revision"><defs><marker id="arrowhead-lesson-modern-physics-figure" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#1f2937"/></marker></defs><rect x="0" y="0" width="100%" height="100%" fill="#fffdf7"/><g><rect x="20" y="20" width="130" height="60" rx="3" fill="none" stroke="#1f2937" stroke-width="2"/><text x="85" y="50" text-anchor="middle" font-size="13" font-weight="650" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="85" dy="0">Dual Nature</tspan></text><rect x="170" y="20" width="130" height="60" rx="3" fill="none" stroke="#1f2937" stroke-width="2"/><text x="235" y="50" text-anchor="middle" font-size="13" font-weight="650" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="235" dy="0">Atomic Models</tspan></text><rect x="320" y="20" width="130" height="60" rx="3" fill="none" stroke="#1f2937" stroke-width="2"/><text x="385" y="50" text-anchor="middle" font-size="13" font-weight="650" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="385" dy="0">Nuclear Physics</tspan></text><rect x="470" y="20" width="130" height="60" rx="3" fill="none" stroke="#1f2937" stroke-width="2"/><text x="535" y="50" text-anchor="middle" font-size="13" font-weight="650" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="535" dy="0">Semiconductors</tspan></text><rect x="620" y="20" width="130" height="60" rx="3" fill="none" stroke="#1f2937" stroke-width="2"/><text x="685" y="50" text-anchor="middle" font-size="13" font-weight="650" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="685" dy="0">Formula Sheet</tspan></text><path d="M 150 50 L 170 50" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrowhead-lesson-modern-physics-figure)"/><path d="M 300 50 L 320 50" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrowhead-lesson-modern-physics-figure)"/><path d="M 450 50 L 470 50" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrowhead-lesson-modern-physics-figure)"/></g><g><text x="160" y="45" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="160" dy="0">→</tspan></text><text x="310" y="45" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="310" dy="0">→</tspan></text><text x="460" y="45" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="460" dy="0">→</tspan></text><text x="20" y="380" text-anchor="middle" font-size="11" font-weight="600" fill="#334155" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="20" dy="0">Photoelectric effect: E = hν</tspan></text><text x="500" y="380" text-anchor="middle" font-size="11" font-weight="600" fill="#334155" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="500" dy="0">NEET: 2–3 questions per unit</tspan></text></g><text class="vlymbooq-svg" x="752" y="414" text-anchor="end" font-size="9" fill="#1f2937" fill-opacity="0.42" font-family="'Segoe Print','Bradley Hand',cursive">vlymbooq</text></svg>
+  </div>
+  <figcaption style="margin-top:10px;font-size:.9em;color:var(--text-sec,#c8ccd2)">
+    <strong>Modern Physics Concept Flow for NEET Exam Revision</strong> — Shows the logical progression from wave‑particle duality through atomic and nuclear models to semiconductor devices, with key formulas and NEET pitfalls.
+    &middot; <a href="../../../figures/svg-modern-physics-figure.html" style="color:var(--emerald,#34d399)">Open the full diagram &rarr;</a>
+  </figcaption>
+</figure>
+
+<!-- ============================================================ -->
+<h2 id="mirror">1. Mirror Formula & Magnification <button class="speaker-btn" onclick="speakText(this,'mirror')">🔊 Listen</button></h2>
+
+
+
+<h3>🧠 The Big Idea — In Plain Words</h3>
+<p>Electrons in a metal move randomly in all directions at huge speeds (~10⁶ m/s) due to thermal energy. When you apply a voltage, it creates an electric field that <em>drifts</em> the electrons slowly (about 1 mm/s!) in one direction. This <strong>drift velocity v_d</strong> is very small. But because there are so many electrons, the total current is substantial. The formula I = nAev_d connects the current to the number of electrons (n), wire area (A), and drift velocity (v_d).</p>
+<p>Ohm's law (V = IR) is a macroscopic law. The microscopic version shows that <strong>resistivity ρ</strong> depends on the electron density, charge, and how often they collide with atoms (relaxation time τ). This explains why conductors have low resistivity and insulators high resistivity.</p>
+<p><strong>Key variables:</strong> n = free electron density (m⁻³), A = cross-section (m²), e = 1.6×10⁻¹⁹ C, v_d = drift velocity (m/s), τ = relaxation time (s), σ = conductivity (Ω⁻¹m⁻¹), ρ = resistivity (Ω·m)</p>
+
+<h4>🔍 Step-by-Step: Current in terms of Drift Velocity</h4>
+<div class="deriv-box">
+    <div class="step">
+        <span class="step-num">1</span>
+        <div class="step-text"><strong>Picture a wire with cross-section A.</strong> When an electric field E is applied, electrons drift with velocity v_d along the wire. In time Δt, an electron moves a distance v_d·Δt. So the volume of wire from which electrons exit in Δt = A × v_d·Δt.</div>
+    </div>
+    <div class="step">
+        <span class="step-num">2</span>
+        <div class="step-text"><strong>Number of electrons in this volume = n × Volume = n·A·v_d·Δt.</strong> Each electron carries charge e. Total charge flowing in Δt: <span class="math">Q = n·A·v_d·Δt·e</span></div>
+    </div>
+    <div class="step">
+        <span class="step-num">3</span>
+        <div class="step-text"><strong>Current I = Q/Δt = n·A·v_d·e.</strong> <span class="math">I = nAev_d</span>. This tells us: for a given current, if the wire is thicker (A↑) or has more free electrons (n↑), the drift velocity is smaller.</div>
+    </div>
+</div>
+<div class="formula-box">I = nAev_d &nbsp;&nbsp; Drift velocity: v_d = I/(nAe)</div>
+
+<h4>🔍 Step-by-Step: Deriving Ohm's Law Microscopically</h4>
+<div class="deriv-box">
+    <div class="step">
+        <span class="step-num">1</span>
+        <div class="step-text"><strong>An electron in an electric field E experiences force F = eE.</strong> This accelerates it: a = eE/m. But before it speeds up too much, it crashes into an atom (collision). The <strong>relaxation time τ</strong> is the average time between collisions.</div>
+    </div>
+    <div class="step">
+        <span class="step-num">2</span>
+        <div class="step-text"><strong>Drift velocity = acceleration × average time between collisions.</strong> The electron accelerates from 0 after each collision. Average velocity during one free run = ½·a·τ. But more precisely: <span class="math">v_d = (eE/m)·τ</span> (the factor of ½ is absorbed into a more detailed calculation).</div>
+    </div>
+    <div class="step">
+        <span class="step-num">3</span>
+        <div class="step-text"><strong>Substitute v_d into I = nAev_d.</strong> <span class="math">I = nAe·(eEτ/m) = (nAe²τ/m)·E</span></div>
+    </div>
+    <div class="step">
+        <span class="step-num">4</span>
+        <div class="step-text"><strong>Express E in terms of V and L: E = V/L (potential difference divided by length).</strong> <span class="math">I = (nAe²τ/m)·(V/L) → V = I·(mL)/(nAe²τ)</span></div>
+    </div>
+    <div class="step">
+        <span class="step-num">5</span>
+        <div class="step-text"><strong>Compare with V = IR to identify resistance R.</strong> <span class="math">R = mL/(nAe²τ) = ρ·L/A</span>, where <span class="math">ρ = m/(ne²τ)</span> is the <strong>resistivity</strong>. This microscopic model shows that resistivity depends on the electron density n and the relaxation time τ (which decreases with temperature → ρ increases with temperature in conductors).</div>
+    </div>
+</div>
+<div class="formula-box">R = ρL/A &nbsp;&nbsp; ρ = m/(ne²τ) &nbsp;&nbsp; σ = 1/ρ = ne²τ/m</div>
+
+<div class="tip-box">
+    <div class="tip-title">🔍 Common Mistake</div>
+    <div class="tip-text">Students think drift velocity is the speed of electrons. It's not! Electrons move randomly at ~10⁶ m/s, but their net drift is only ~10⁻⁴ m/s. Also: Ohm's law (V = IR) is not a universal law — it only holds for <strong>ohmic conductors</strong> at constant temperature. Semiconductors, electrolytes, and gases do NOT follow Ohm's law.</div>
+</div>
+
+<div class="neet-box">
+    <div class="neet-title">🎯 NEET Pattern — Drift Velocity</div>
+    <div class="neet-text">
+        • "A wire of length L, area A has n free electrons per m³. Find drift velocity for current I." → v_d = I/(nAe).<br>
+        • As temperature increases, τ decreases (more collisions) → ρ increases → R increases for conductors.<br>
+        • For insulators: n is very small (few free electrons) → ρ is huge.<br>
+        • NEET common: "Two wires of same material, one twice as thick. Same current → drift velocity in thinner wire is ___" → 4 times larger (since v_d ∝ 1/A ∝ 1/r²).
+    </div>
+</div>
+
+<div class="example-box">
+    <div class="ex-title">Example 3: Drift Velocity</div>
+    <div class="ex-text">A copper wire of cross-section 1 mm² carries a current of 1 A. If the free electron density in copper is 8.5×10²⁸ m⁻³, find the drift velocity. (e = 1.6×10⁻¹⁹ C)<br><br>a) 0.074 mm/s &nbsp; b) 0.74 mm/s &nbsp; c) 7.4 mm/s &nbsp; d) 74 mm/s</div>
+    <div class="ex-soln"><strong>Solution:</strong> v_d = I/(nAe) = 1/(8.5×10²⁸ × 10⁻⁶ × 1.6×10⁻¹⁹) = 1/(8.5×1.6×10³) = 1/(13600) = 7.35×10⁻⁵ m/s ≈ 0.074 mm/s. Option (a).</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- course-figure:derivations-chemistry-figure -->
+<figure class="lesson-figure" data-figure="derivations-chemistry-figure" style="margin:18px 0 22px;padding:14px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.03)">
+  <div style="background:#fbf7ec;border-radius:8px;padding:10px;overflow-x:auto">
+    <svg viewBox="0 0 760 420" role="img" aria-label="Key Chemical Equations and Periodic Table Concepts for NEET"><defs><marker id="arrowhead-lesson-derivations-chemistry-figure" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#1f2937"/></marker></defs><rect x="0" y="0" width="100%" height="100%" fill="#fffdf7"/><g><rect x="50" y="50" width="180" height="40" rx="3" fill="none" stroke="#1f2937" stroke-width="2"/><text x="140" y="70" text-anchor="middle" font-size="13" font-weight="650" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="140" dy="0">Ideal Gas Equation</tspan></text><rect x="50" y="110" width="180" height="40" rx="3" fill="none" stroke="#1f2937" stroke-width="2"/><text x="140" y="130" text-anchor="middle" font-size="13" font-weight="650" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="140" dy="0">Nernst Equation</tspan></text><rect x="50" y="170" width="180" height="40" rx="3" fill="none" stroke="#1f2937" stroke-width="2"/><text x="140" y="190" text-anchor="middle" font-size="13" font-weight="650" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="140" dy="0">Arrhenius Equation</tspan></text><rect x="500" y="50" width="200" height="40" rx="3" fill="none" stroke="#1f2937" stroke-width="2"/><text x="600" y="61.875" text-anchor="middle" font-size="13" font-weight="650" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="600" dy="0">Modern Periodic</tspan><tspan x="600" dy="16.25">Table</tspan></text><rect x="500" y="110" width="200" height="40" rx="3" fill="none" stroke="#1f2937" stroke-width="2"/><text x="600" y="130" text-anchor="middle" font-size="13" font-weight="650" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="600" dy="0">Periodic Trends</tspan></text><rect x="500" y="170" width="200" height="40" rx="3" fill="none" stroke="#1f2937" stroke-width="2"/><text x="600" y="181.875" text-anchor="middle" font-size="13" font-weight="650" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="600" dy="0">Block</tspan><tspan x="600" dy="16.25">Characteristics</tspan></text><path d="M 140 90 L 140 110" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrowhead-lesson-derivations-chemistry-figure)"/><path d="M 140 150 L 140 170" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrowhead-lesson-derivations-chemistry-figure)"/><path d="M 600 90 L 600 110" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrowhead-lesson-derivations-chemistry-figure)"/><path d="M 600 150 L 600 170" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrowhead-lesson-derivations-chemistry-figure)"/></g><g><text x="140" y="100" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="140" dy="0">derives</tspan></text><text x="140" y="160" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="140" dy="0">derives</tspan></text><text x="600" y="100" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="600" dy="0">leads to</tspan></text><text x="600" y="160" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="600" dy="0">leads to</tspan></text><text x="50" y="250" text-anchor="middle" font-size="11" font-weight="600" fill="#334155" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="50" dy="0">Core equations linking state, potential &amp; rate</tspan></text><text x="500" y="250" text-anchor="middle" font-size="11" font-weight="600" fill="#334155" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="500" dy="0">Periodic table logic for property trends</tspan></text></g><text class="vlymbooq-svg" x="752" y="414" text-anchor="end" font-size="9" fill="#1f2937" fill-opacity="0.42" font-family="'Segoe Print','Bradley Hand',cursive">vlymbooq</text></svg>
+  </div>
+  <figcaption style="margin-top:10px;font-size:.9em;color:var(--text-sec,#c8ccd2)">
+    <strong>Key Chemical Equations and Periodic Table Concepts for NEET</strong> — Shows how fundamental equations connect thermodynamics, electrochemistry, kinetics and how periodic‑table structure drives property trends for NEET.
+    &middot; <a href="../../../figures/svg-derivations-chemistry-figure.html" style="color:var(--emerald,#34d399)">Open the full diagram &rarr;</a>
+  </figcaption>
+</figure>
+<h2 id="biot-savart">4. Biot-Savart Law & Its Applications <button class="speaker-btn" onclick="speakText(this,'biotsavart')">🔊 Listen</button></h2>
+
+<h3>💡 Why this matters in real life</h3>
+<p>Bohr's model was the first successful explanation of why atoms emit light at specific colours (like hydrogen's spectral lines)</span>. It introduced the revolutionary idea that electrons can only exist in certain allowed orbits — <strong>quantisation of angular momentum</strong>. This was the first step toward quantum mechanics, which underlies all of modern electronics, lasers, and even how we understand the chemical properties of elements.</p>
+
+<div class="diagram-box">
+    <svg viewBox="0 0 420 240" xmlns="http://www.w3.org/2000/svg" id="svg-bohr">
+        <rect x="10" y="10" width="400" height="220" rx="8" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="1"/>
+        <g id="boh-axes" class="anim-group">
+            <text x="210" y="26" text-anchor="middle" fill="#a1a1aa" font-size="11">Bohr's Model — synchronized with lecture</text>
+            <circle cx="200" cy="115" r="10" fill="#f87171" opacity=".85"/>
+            <text x="200" y="119" text-anchor="middle" fill="#fafafa" font-size="8" font-weight="600">+e</text>
+            <text x="200" y="215" text-anchor="middle" fill="rgba(255,255,255,.2)" font-size="9">Nucleus (protons + neutrons)</text>
+        </g>
+        <g id="boh-orbits" class="anim-group anim-hidden">
+            <circle cx="200" cy="115" r="35" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="1"/>
+            <circle cx="200" cy="115" r="65" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
+            <circle cx="200" cy="115" r="95" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
+            <text x="240" y="78" fill="rgba(255,255,255,.25)" font-size="9">n=1 (K)</text>
+            <text x="270" y="48" fill="rgba(255,255,255,.25)" font-size="9">n=2 (L)</text>
+            <text x="300" y="18" fill="rgba(255,255,255,.25)" font-size="9">n=3 (M)</text>
+            <text x="200" y="203" text-anchor="middle" fill="rgba(255,255,255,.2)" font-size="8">Quantised orbits — only discrete radii allowed</text>
+        </g>
+        <g id="boh-electrons" class="anim-group anim-hidden">
+            <g><animateTransform attributeName="transform" type="rotate" from="0 200 115" to="360 200 115" dur="1.5s" repeatCount="indefinite"/><circle cx="235" cy="115" r="6" fill="#34d399" opacity=".9"/></g>
+            <g><animateTransform attributeName="transform" type="rotate" from="0 200 115" to="-360 200 115" dur="2.5s" repeatCount="indefinite"/><circle cx="265" cy="115" r="6" fill="#60a5fa" opacity=".7"/></g>
+            <g><animateTransform attributeName="transform" type="rotate" from="0 200 115" to="360 200 115" dur="4s" repeatCount="indefinite"/><circle cx="295" cy="115" r="6" fill="#fbbf24" opacity=".5"/></g>
+            <text x="200" y="225" text-anchor="middle" fill="rgba(255,255,255,.15)" font-size="8">Inner orbit: faster (n=1), Outer orbit: slower (n=3)</text>
+        </g>
+        <g id="boh-energy" class="anim-group anim-hidden">
+            <text x="210" y="55" text-anchor="middle" fill="#fbbf24" font-size="12">Energy Levels</text>
+            <rect x="130" y="62" width="160" height="14" rx="3" fill="rgba(251,191,36,.08)"/>
+            <text x="210" y="73" text-anchor="middle" fill="#fbbf24" font-size="10">E₃ = −1.51 eV &nbsp;(n=3)</text>
+            <rect x="130" y="80" width="160" height="14" rx="3" fill="rgba(96,165,250,.08)"/>
+            <text x="210" y="91" text-anchor="middle" fill="#60a5fa" font-size="10">E₂ = −3.40 eV &nbsp;(n=2)</text>
+            <rect x="130" y="98" width="160" height="14" rx="3" fill="rgba(52,211,153,.08)"/>
+            <text x="210" y="109" text-anchor="middle" fill="#34d399" font-size="10">E₁ = −13.6 eV (n=1)</text>
+            <line x1="275" y1="69" x2="275" y2="94" stroke="#fbbf24" stroke-width="1.5" marker-end="url(#bohPhoton)"/>
+            <text x="285" y="85" fill="#fbbf24" font-size="8">hf = E₃−E₂</text>
+        </g>
+        <g id="boh-formulas" class="anim-group anim-hidden">
+            <text x="210" y="60" text-anchor="middle" fill="#fbbf24" font-size="13" font-weight="700">r_n = n²·a₀</text>
+            <text x="210" y="75" text-anchor="middle" fill="rgba(255,255,255,.35)" font-size="9">a₀ = 0.529 Å (Bohr radius)</text>
+            <text x="210" y="100" text-anchor="middle" fill="#34d399" font-size="13">E_n = −13.6/n² eV</text>
+            <text x="210" y="115" text-anchor="middle" fill="rgba(255,255,255,.35)" font-size="9">Ground state: −13.6 eV</text>
+            <text x="210" y="145" text-anchor="middle" fill="#60a5fa" font-size="12">1/λ = R(1/n² − 1/m²)</text>
+            <text x="210" y="160" text-anchor="middle" fill="rgba(255,255,255,.35)" font-size="9">R = 1.097×10⁷ m⁻¹ (Rydberg constant)</text>
+        </g>
+        <g id="boh-summary" class="anim-group anim-hidden">
+            <rect x="70" y="65" width="280" height="100" rx="6" fill="rgba(52,211,153,.04)" stroke="rgba(52,211,153,.15)" stroke-width="1"/>
+            <text x="210" y="83" text-anchor="middle" fill="#fbbf24" font-size="12" font-weight="700">Bohr Model Summary</text>
+            <text x="210" y="101" text-anchor="middle" fill="#34d399" font-size="10">L = n·h/2π (quantised angular momentum)</text>
+            <text x="210" y="117" text-anchor="middle" fill="#34d399" font-size="10">r_n = n²·a₀, &nbsp; E_n = −13.6/n² eV</text>
+            <text x="210" y="133" text-anchor="middle" fill="#34d399" font-size="10">hf = E_m − E_n (emission/absorption)</text>
+            <text x="210" y="153" text-anchor="middle" fill="rgba(255,255,255,.3)" font-size="9">Only works for single-electron atoms</text>
+        </g>
+        <defs><marker id="bohPhoton" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3" markerHeight="3" orient="auto"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#fbbf24"/></marker></defs>
+    </svg>
+    <div class="diagram-caption">Fig 5.1: Bohr model — synchronized. Animation advances through orbits, electrons, energy levels, formulas, and summary.</div>
+</div>
+
+<!-- vlymbooq-watermark --><style>#vlymbooq-mark{position:fixed;right:12px;bottom:10px;z-index:60;font:600 11px/1 Inter,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:rgba(242,230,208,.34);text-shadow:0 1px 2px rgba(0,0,0,.6);pointer-events:none;user-select:none}</style><div id="vlymbooq-mark" aria-hidden="true">vlymbooq</div>

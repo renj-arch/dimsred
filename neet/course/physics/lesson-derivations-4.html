@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel='stylesheet' href='../../../css/style.css'>
+    <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Derivations Session 4 — NEET Physics | vlymbooq</title>
+    <meta name="description" content="NEET Physics derivations: Centre of Mass, Rotational Motion, Elasticity, Viscosity, Wave Optics, AC Circuits. Beginner-friendly step-by-step.">
+    <meta property="og:image" content="https://vlymbooq.qzz.io/logo.png">
+    <link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+    <link rel="icon" type="image/png" href="/logo.png">
+    <link rel="canonical" href="https://vlymbooq.qzz.io/neet/course/physics/lesson-derivations-4.html">
+    <style>
+        @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
+        *{margin:0;padding:0;box-sizing:border-box}
+        :root{--bg:#09090b;--bg-card:#111113;--bg-elevated:#0c0c0f;--border:rgba(255,255,255,.06);--text:#fafafa;--text-sec:#a1a1aa;--text-muted:#52525b;--emerald:#34d399;--radius:12px}
+        body{font-family:Inter,-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+        .nav{position:sticky;top:0;z-index:100;padding:14px 24px;background:rgba(9,9,11,.85);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+        .nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+        .brand{display:flex;align-items:center;gap:8px}
+        .brand-icon{width:28px;height:28px;border-radius:6px;flex-shrink:0}
+        .brand-text{font-weight:800;font-size:1.05em;background:linear-gradient(135deg,#6366f1,var(--emerald));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+        .nav-links{display:flex;gap:2px;align-items:center;flex-wrap:wrap}
+        .nav-links a{padding:7px 14px;border-radius:100px;font-size:.9em;font-weight:500;color:#a1a1aa;transition:all .2s;white-space:nowrap}
+        .nav-links a:hover{color:var(--text);background:rgba(255,255,255,.04)}
+        .nav-links a.active{color:var(--text);background:rgba(255,255,255,.06)}
+        .container{max-width:1000px;margin:0 auto;padding:24px}
+        .lesson-body{padding:20px 0}
+        .lesson-body h2{font-size:1.3em;font-weight:700;margin:20px 0 10px;color:#34d399}
+        .lesson-body h3{font-size:1.05em;font-weight:600;margin:16px 0 8px;color:var(--emerald)}
+        .lesson-body h4{font-size:.95em;font-weight:600;margin:12px 0 6px;color:var(--purple,#a78bfa)}
+        .lesson-body p{color:var(--text-sec);font-size:1.02em;line-height:1.7;margin-bottom:10px}
+        .lesson-body ul{padding-left:20px;color:var(--text-sec);font-size:1.02em;line-height:1.8;margin-bottom:12px}
+        .formula-box{background:rgba(52,211,153,.04);border:1px solid rgba(52,211,153,.15);border-radius:var(--radius);padding:12px 16px;margin:10px 0;text-align:center;font-size:.92em;color:var(--text);font-weight:500;font-family:'Courier New',monospace}
+        .deriv-box{background:rgba(167,139,250,.03);border:1px solid var(--border);border-radius:var(--radius);padding:16px 20px;margin:12px 0}
+        .deriv-box .step{display:flex;gap:12px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.03)}
+        .deriv-box .step:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+        .deriv-box .step-num{width:24px;height:24px;border-radius:50%;background:rgba(167,139,250,.15);color:var(--purple,#a78bfa);display:flex;align-items:center;justify-content:center;font-size:.75em;font-weight:700;flex-shrink:0;margin-top:2px}
+        .deriv-box .step-text{font-size:.9em;color:var(--text-sec);line-height:1.6;flex:1}
+        .deriv-box .step-text .math{color:var(--text);font-weight:500;font-family:'Courier New',monospace;background:rgba(255,255,255,.03);padding:2px 6px;border-radius:4px;font-size:.95em}
+        .example-box{background:rgba(96,165,250,.04);border-left:3px solid var(--purple,#a78bfa);padding:14px 16px;margin:12px 0;border-radius:0 8px 8px 0}
+        .example-box .ex-title{font-weight:600;font-size:.9em;color:var(--pureple,#a78bfa);margin-bottom:4px}
+        .example-box .ex-text{font-size:.9em;color:var(--text-sec);line-height:1.6}
+        .example-box .ex-soln{font-size:.9em;color:var(--emerald);margin-top:6px;font-weight:500}
+        .tip-box{background:rgba(52,211,153,.04);border:1px solid rgba(52,211,153,.1);border-radius:var(--radius);padding:14px 16px;margin:14px 0}
+        .tip-box .tip-title{font-weight:600;font-size:.9em;color:var(--emerald);margin-bottom:4px}
+        .tip-box .tip-text{font-size:.9em;color:var(--text-sec);line-height:1.5}
+        .neet-box{background:rgba(239,68,68,.03);border:1px solid rgba(239,68,68,.1);border-radius:var(--radius);padding:14px 16px;margin:14px 0}
+        .neet-box .neet-title{font-weight:600;font-size:.9em;color:#f87171;margin-bottom:4px}
+        .neet-box .neet-text{font-size:.9em;color:var(--text-sec);line-height:1.5}
+        .sidebar-nav{position:sticky;top:72px}
+        .sidebar-nav a{display:block;padding:6px 10px;font-size:.9em;color:var(--text-sec);border-radius:6px;margin-bottom:2px}
+        .sidebar-nav a:hover,.sidebar-nav a.active{background:rgba(255,255,255,.04);color:var(--text)}
+        .btn{padding:8px 20px;border-radius:100px;font-weight:600;font-size:.9em;border:none;cursor:pointer}
+        .flex-row{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
+        .flex-row .main{grid-column:2;min-width:0}
+        .flex-row .side{grid-column:1;width:220px}.flex-row>*:not(.side):not(.main){grid-column:1 / -1;min-width:0}
+        @media(max-width:768px){.flex-row{grid-template-columns:1fr}.flex-row .side{width:100%}}
+        .diagram-box{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin:16px 0;text-align:center}
+        .diagram-box svg{max-width:100%;height:auto}
+        .diagram-box .diagram-caption{font-size:.9em;color:var(--text-muted);margin-top:8px}
+        .download-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 18px;border-radius:100px;font-weight:600;font-size:.9em;border:1px solid var(--border);cursor:pointer;background:var(--bg-card);color:var(--text-sec);transition:all .2s}
+        .download-btn:hover{background:rgba(255,255,255,.06);color:var(--text)}
+        .intro-box{background:linear-gradient(135deg,rgba(99,102,241,.05),rgba(52,211,153,.05));border:1px solid rgba(255,255,255,.06);border-radius:var(--radius);padding:16px 20px;margin:14px 0}
+        .intro-box .intro-icon{font-size:1.2em;margin-right:6px}
+        .intro-box .intro-text{font-size:.9em;color:var(--text-sec);line-height:1.7}
+        /* ── Animations ── */
+        @keyframes pulse {0%,100%{opacity:.4}50%{opacity:1}}
+        @keyframes pulseGlow {0%,100%{opacity:.3;filter:drop-shadow(0 0 2px rgba(52,211,153,0))}50%{opacity:1;filter:drop-shadow(0 0 8px rgba(52,211,153,.7))}}
+        @keyframes moveRight {0%{transform:translateX(0)}100%{transform:translateX(200px)}}
+        @keyframes moveLeft {0%{transform:translateX(0)}100%{transform:translateX(-200px)}}
+        @keyframes moveDown {0%{transform:translateY(-60px)}100%{transform:translateY(60px)}}
+        @keyframes spin {0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+        @keyframes bob {0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+        @keyframes fadeIn {0%{opacity:0}100%{opacity:1}}
+        @keyframes waveMove {0%{transform:translateX(0)}100%{transform:translateX(-40px)}}
+        @keyframes stretch {0%{transform:scaleY(1)}50%{transform:scaleY(1.08)}100%{transform:scaleY(1)}}
+        @keyframes arrowPulse {0%,100%{opacity:.6}50%{opacity:1}}
+        @keyframes trailFade {0%{opacity:.6;r:4}100%{opacity:0;r:1}}
+        @keyframes chargeFlow {0%{stroke-dashoffset:24}100%{stroke-dashoffset:0}}
+        @keyframes ripple {0%{r:2;opacity:.8}100%{r:20;opacity:0}}
+        @keyframes slideCollide {0%{transform:translateX(-120px)}50%{transform:translateX(0)}100%{transform:translateX(120px)}}
+        .anim-pulse{animation:pulse 2s ease-in-out infinite}
+        .anim-glow{animation:pulseGlow 2s ease-in-out infinite}
+        .anim-spin{transform-origin:center;animation:spin 3s linear infinite}
+        .anim-bob{animation:bob 1.5s ease-in-out infinite}
+        .anim-move-right{animation:moveRight 3s ease-in-out infinite alternate}
+        .anim-move-left{animation:moveLeft 3s ease-in-out infinite alternate}
+        .anim-move-down{animation:moveDown 3s ease-in-out infinite alternate}
+        .anim-stretch{transform-origin:center top;animation:stretch 1.8s ease-in-out infinite}
+        .anim-wave{animation:waveMove 1.5s linear infinite}
+        .anim-fade{animation:fadeIn 2s ease-out}
+        .anim-delay-1{animation-delay:0.5s}
+        .anim-delay-2{animation-delay:1s}
+        .anim-delay-3{animation-delay:1.5s}
+        @keyframes flowParticle {0%{opacity:0;transform:translateX(0)}20%{opacity:1}80%{opacity:1}100%{opacity:0;transform:translateX(280px)}}
+        .flow-particle{animation:flowParticle 3s ease-in-out infinite}
+        .flow-p2{animation-delay:1s}
+        .flow-p3{animation-delay:2s}
+        .speaker-btn{display:inline-flex;align-items:center;gap:4px;padding:4px 12px;border-radius:100px;font-size:.75em;font-weight:600;border:1px solid rgba(52,211,153,.2);cursor:pointer;background:rgba(52,211,153,.06);color:var(--emerald);transition:all .2s;vertical-align:middle;margin-left:8px}
+        .speaker-btn:hover{background:rgba(52,211,153,.15)}
+        .speaker-btn.speaking{background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.3);color:#f87171;animation:pulse 1s ease-in-out infinite}
+        @media print{.nav,.sidebar-nav,.download-btn,.speaker-btn{display:none!important}.container{padding:0}.deriv-box{break-inside:avoid}.diagram-box{break-inside:avoid}}
+    </style>
+    <script>
+        const LECT = {
+            com:`Welcome to Centre of Mass and Collisions. Imagine two friends on a seesaw. If one is heavier, the seesaw tilts toward them. The centre of mass is the balance point of any system. For multiple objects, Xcm equals sum of m i x i divided by sum of m i. Heavier objects pull the centre of mass closer. In any collision, total momentum is conserved. m1 u1 plus m2 u2 equals m1 v1 plus m2 v2. In an elastic collision, kinetic energy is also conserved. In an inelastic collision, objects stick together. The centre of mass continues moving at constant velocity because no external force acts. This simplifies many NEET problems.`,
+            rotation:`Welcome to Rotational Motion. Moment of inertia is the rotational equivalent of mass. It depends on how far mass is from the axis. I equals sum of m i r i squared. For a ring, I equals M R squared. For a disc, I equals half M R squared. For a solid sphere, I equals two fifths M R squared. Torque equals force times perpendicular distance. Newton's second law for rotation says torque equals I times alpha. Angular momentum L equals I omega. If no external torque acts, angular momentum is conserved. This is why an ice skater spins faster when she pulls her arms in.`,
+            elasticity:`Welcome to Elasticity. Stress is force per unit area. Strain is fractional change in dimensions. Hooke's law says stress is proportional to strain within the elastic limit. Young's Modulus Y equals longitudinal stress divided by longitudinal strain. It measures stiffness. Steel has high Y, about 200 GigaPascals. Rubber has low Y. Bulk Modulus K equals volumetric stress over volumetric strain. Shear Modulus G equals shear stress over shear strain. For NEET, Young's Modulus is most tested. Remember Y equals F L over A delta L.`,
+            viscosity:`Welcome to Viscosity. Viscosity is internal friction of a fluid. Honey has high viscosity, water has low viscosity. Stokes Law gives drag force on a sphere: F equals 6 pi eta r v. When a sphere falls, three forces act. Weight mg pulls down. Buoyancy pushes up. Viscous drag opposes motion. At terminal velocity, net force is zero. mg minus buoyant force minus 6 pi eta r v t equals zero. Solving gives v t equals 2 r squared times rho minus sigma times g over 9 eta. Terminal velocity depends on r squared. Larger spheres fall much faster.`,
+            waveOptics:`Welcome to Young's Double Slit Experiment. Light is a wave. When light passes through two slits, two sets of waves overlap. Where crest meets crest, we get constructive interference and a bright fringe. Where crest meets trough, we get destructive interference and a dark fringe. Path difference is d sin theta. For constructive, path difference equals n lambda. For destructive, it equals n plus half lambda. Fringe width beta equals lambda D over d. If immersed in water, wavelength decreases, so fringes become closer. Young's experiment proved light behaves as a wave.`,
+            ac:`Welcome to Alternating Current. In AC circuits, inductors and capacitors oppose current. Inductive reactance X L equals omega L and increases with frequency. Capacitive reactance X C equals 1 over omega C and decreases with frequency. Impedance Z equals square root of R squared plus X L minus X C squared. At resonance, X L equals X C, impedance is minimum, current is maximum. Power equals V rms I rms cos phi, where cos phi is the power factor. Transformers use mutual induction. For an ideal transformer, V s over V p equals N s over N p. Power in equals power out, so V p I p equals V s I s.`
+        };
+        let synth = window.speechSynthesis;
+        let currentUtter = null;
+        function speakLecture(btn, id) {
+            if (!synth || !LECT[id]) return;
+            if (currentUtter) { synth.cancel(); document.querySelectorAll('.speaker-btn').forEach(b => b.classList.remove('speaking')); currentUtter = null; return; }
+            let u = new SpeechSynthesisUtterance(LECT[id]);
+            u.rate = 0.88; u.pitch = 1; u.volume = 1;
+            u.onend = () => { btn.classList.remove('speaking'); currentUtter = null; };
+            u.onerror = () => { btn.classList.remove('speaking'); currentUtter = null; };
+            currentUtter = u; btn.classList.add('speaking');
+            synth.speak(u);
+        }
+        function stopSpeech() { if (synth) synth.cancel(); document.querySelectorAll('.speaker-btn').forEach(b => b.classList.remove('speaking')); currentUtter = null; }
+        document.addEventListener('click', function(e) { if (!e.target.closest('.speaker-btn')) stopSpeech(); });
+    </script>
+</head>
+<body>
+    <nav class="nav"><div class="nav-inner"><a href="../../../index.html" class="brand"><img src="../../../logo.png" alt="" class="brand-icon"><span class="brand-text">vlymbooq</span></a><div class="nav-links"><a href="../../../index.html">Home</a><a href="../../../dashboard.html">Dashboard</a><a href="../../../dashboard.html">Community</a><a href="/neet/">NEET</a><a href="../index.html" class="active">Course</a></div></div></nav>
+    <div class="container">
+        <div class="flex-row">
+            <div class="side">
+                <div class="sidebar-nav">
+                    <div style="font-size:.75em;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px;padding-left:10px">Physics</div>
+                    <a href="lesson-mechanics.html">Mechanics</a>
+                    <a href="lesson-derivations.html">Derivations S1</a>
+                    <a href="lesson-derivations-2.html">Derivations S2</a>
+                    <a href="lesson-derivations-3.html">Derivations S3</a>
+                    <a href="lesson-derivations-4.html" class="active">Derivations S4</a>
+                    <a href="lesson-thermodynamics.html">Thermodynamics</a>
+                    <a href="lesson-optics.html">Optics</a>
+                    <a href="lesson-electrostatics.html">Electrostatics & Current</a>
+                    <a href="lesson-magnetism.html">Magnetism & EMI</a>
+                    <a href="lesson-modern-physics.html">Modern Physics</a>
+                </div>
+            </div>
+            <div class="main">
+                <div style="margin-bottom:16px">
+                    <div style="font-size:.75em;font-weight:600;color:var(--text-muted);margin-bottom:4px">Derivation Series &middot; Session 4 &middot; NEET Physics</div>
+                    <h1 style="font-size:1.5em;font-weight:900">Centre of Mass, Rotation, Waves & More</h1>
+<!-- lesson-freshness --><div style="margin:6px 0 18px;font-size:.76em;letter-spacing:.04em;color:var(--muted,#9aa0a6)">Updated 29 Nov 2026 &#183; 1,327 words &#183; 2 sections &#183; illustrated</div>
+                    <div style="color:var(--text-sec);font-size:.9em;margin-top:4px">COM & Collisions &middot; Rotational Motion &middot; Elasticity &middot; Viscosity &middot; Wave Optics &middot; AC Circuits</div>
+                    <div style="display:flex;gap:8px;margin-top:10px">
+                        <button onclick="window.print()" class="download-btn">📄 Download PDF</button>
+                        <a href="../../mock-tests/index.html" class="download-btn">🎯 Take Mock Test</a>
+                    </div>
+                </div>
+                <div class="lesson-body">
+<!-- course-figure:modern-physics-figure -->
+<figure class="lesson-figure" data-figure="modern-physics-figure" style="margin:18px 0 22px;padding:14px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.03)">
+  <div style="background:#fbf7ec;border-radius:8px;padding:10px;overflow-x:auto">
+    <svg viewBox="0 0 760 420" role="img" aria-label="Modern Physics Concept Flow for NEET Exam Revision"><defs><marker id="arrowhead-lesson-modern-physics-figure" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#1f2937"/></marker></defs><rect x="0" y="0" width="100%" height="100%" fill="#fffdf7"/><g><rect x="20" y="20" width="130" height="60" rx="3" fill="none" stroke="#1f2937" stroke-width="2"/><text x="85" y="50" text-anchor="middle" font-size="13" font-weight="650" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="85" dy="0">Dual Nature</tspan></text><rect x="170" y="20" width="130" height="60" rx="3" fill="none" stroke="#1f2937" stroke-width="2"/><text x="235" y="50" text-anchor="middle" font-size="13" font-weight="650" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="235" dy="0">Atomic Models</tspan></text><rect x="320" y="20" width="130" height="60" rx="3" fill="none" stroke="#1f2937" stroke-width="2"/><text x="385" y="50" text-anchor="middle" font-size="13" font-weight="650" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="385" dy="0">Nuclear Physics</tspan></text><rect x="470" y="20" width="130" height="60" rx="3" fill="none" stroke="#1f2937" stroke-width="2"/><text x="535" y="50" text-anchor="middle" font-size="13" font-weight="650" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="535" dy="0">Semiconductors</tspan></text><rect x="620" y="20" width="130" height="60" rx="3" fill="none" stroke="#1f2937" stroke-width="2"/><text x="685" y="50" text-anchor="middle" font-size="13" font-weight="650" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="685" dy="0">Formula Sheet</tspan></text><path d="M 150 50 L 170 50" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrowhead-lesson-modern-physics-figure)"/><path d="M 300 50 L 320 50" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrowhead-lesson-modern-physics-figure)"/><path d="M 450 50 L 470 50" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrowhead-lesson-modern-physics-figure)"/></g><g><text x="160" y="45" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="160" dy="0">→</tspan></text><text x="310" y="45" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="310" dy="0">→</tspan></text><text x="460" y="45" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="460" dy="0">→</tspan></text><text x="20" y="380" text-anchor="middle" font-size="11" font-weight="600" fill="#334155" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="20" dy="0">Photoelectric effect: E = hν</tspan></text><text x="500" y="380" text-anchor="middle" font-size="11" font-weight="600" fill="#334155" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="500" dy="0">NEET: 2–3 questions per unit</tspan></text></g><text class="vlymbooq-svg" x="752" y="414" text-anchor="end" font-size="9" fill="#1f2937" fill-opacity="0.42" font-family="'Segoe Print','Bradley Hand',cursive">vlymbooq</text></svg>
+  </div>
+  <figcaption style="margin-top:10px;font-size:.9em;color:var(--text-sec,#c8ccd2)">
+    <strong>Modern Physics Concept Flow for NEET Exam Revision</strong> — Shows the logical progression from wave‑particle duality through atomic and nuclear models to semiconductor devices, with key formulas and NEET pitfalls.
+    &middot; <a href="../../../figures/svg-modern-physics-figure.html" style="color:var(--emerald,#34d399)">Open the full diagram &rarr;</a>
+  </figcaption>
+</figure>
+
+<!-- ============================================================ -->
+<h2 id="com">1. Centre of Mass & Collisions <button class="speaker-btn" onclick="speakLecture(this,'com')">🔊 Listen</button></h2>
+
+
+
+<h3>🧠 The Big Idea — In Plain Words</h3>
+<p>Think of the centre of mass as the "average position" of all the mass in a system. For a system of particles, it's like calculating the weighted average of their positions — heavier particles pull the COM closer to them. For collisions, the <strong>total momentum before = total momentum after</strong> (momentum conservation) is the master key. Whether kinetic energy is also conserved depends on the type of collision.</p>
+<p><strong>Key variables:</strong> m = mass (kg), v = velocity (m/s), x = position (m), e = coefficient of restitution (bounciness factor)</p>
+
+<div class="diagram-box">
+    <svg viewBox="0 0 420 200" xmlns="http://www.w3.org/2000/svg">
+        <rect x="10" y="10" width="400" height="180" rx="8" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="1"/>
+        <text x="210" y="26" text-anchor="middle" fill="#a1a1aa" font-size="11">Two masses m₁, m₂ and their centre of mass (animated)</text>
+        <!-- Mass 1 (moves toward COM) -->
+        <circle cx="100" cy="90" r="20" fill="rgba(96,165,250,.15)" stroke="#60a5fa" stroke-width="1.5">
+            <animate attributeName="cx" values="100;80;120;100" dur="5s" repeatCount="indefinite"/>
+        </circle>
+        <text x="100" y="86" text-anchor="middle" fill="#60a5fa" font-size="10">m₁</text>
+        <text x="100" y="110" text-anchor="middle" fill="#a1a1aa" font-size="9">x₁</text>
+        <!-- Mass 2 (moves toward COM, bigger = closer) -->
+        <circle cx="300" cy="90" r="28" fill="rgba(251,191,36,.12)" stroke="#fbbf24" stroke-width="1.5">
+            <animate attributeName="cx" values="300;280;320;300" dur="5s" repeatCount="indefinite"/>
+        </circle>
+        <text x="300" y="86" text-anchor="middle" fill="#fbbf24" font-size="10">m₂</text>
+        <text x="300" y="112" text-anchor="middle" fill="#a1a1aa" font-size="9">x₂</text>
+        <!-- COM (pulsing glow) -->
+        <circle cx="200" cy="90" r="6" fill="#34d399" stroke="rgba(52,211,153,.3)" stroke-width="2">
+            <animate attributeName="r" values="6;8;6" dur="1.5s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values=".6;1;.6" dur="1.5s" repeatCount="indefinite"/>
+        </circle>
+        <text x="200" y="64" text-anchor="middle" fill="#34d399" font-size="11" font-weight="600">COM</text>
+        <text x="200" y="124" text-anchor="middle" fill="#a1a1aa" font-size="9">X = (m₁x₁ + m₂x₂)/(m₁+m₂)</text>
+        <!-- Dashed lines (animated dash) -->
+        <line x1="120" y1="90" x2="194" y2="90" stroke="rgba(255,255,255,.1)" stroke-width="1" stroke-dasharray="3 3"/>
+        <line x1="272" y1="90" x2="206" y2="90" stroke="rgba(255,255,255,.1)" stroke-width="1" stroke-dasharray="3 3"/>
+        <!-- Ruler base -->
+        <rect x="40" y="148" width="320" height="4" rx="2" fill="rgba(255,255,255,.06)"/>
+        <!-- Animated flow arrows showing COM shift -->
+        <polygon points="110,60 115,55 115,65" fill="#34d399" opacity=".5">
+            <animate attributeName="opacity" values="0;.7;0" dur="2s" repeatCount="indefinite"/>
+        </polygon>
+    </svg>
+    <div class="diagram-caption">Fig 1.1: The COM is closer to the heavier mass. Masses oscillate slightly — COM stays balanced at the weighted average.</div>
+</div>
+
+<h4>🔍 Step-by-Step: Centre of Mass of a Two-Particle System</h4>
+<div class="deriv-box">
+    <div class="step">
+        <span class="step-num">1</span>
+        <div class="step-text">
+            <strong>Imagine two masses on a line.</strong> Suppose m₁ sits at position x₁ and m₂ sits at position x₂. The COM is like the "balance point" of a seesaw. A heavier child needs to sit closer to the pivot to balance a lighter child farther away. Mathematically, the COM is the <strong>weighted average</strong> of positions, where masses are the weights.<br>
+            <span class="math">X = (m₁x₁ + m₂x₂) / (m₁ + m₂)</span><br>
+            <span style="color:var(--text-muted);font-size:.9em">Why: Think of it like calculating your final grade — if one exam is worth more (heavier), it pulls your average toward its score. Here, heavier masses pull the COM toward themselves.</span>
+        </div>
+    </div>
+    <div class="step">
+        <span class="step-num">2</span>
+        <div class="step-text">
+            <strong>For a system of many particles in 2D or 3D.</strong> The formula extends naturally — we do the same weighted average for x, y, and z coordinates separately.<br>
+            <span class="math">X = (Σmᵢxᵢ)/M, &nbsp; Y = (Σmᵢyᵢ)/M, &nbsp; Z = (Σmᵢzᵢ)/M</span> where <span class="math">M = Σmᵢ</span> is the total mass.<br>
+            <span style="color:var(--text-muted);font-size:.9em">Why: Σ (sigma) means "sum of". We add up all (mass × position) for every particle, then divide by total mass. Each coordinate is independent.</span>
+        </div>
+    </div>
+    <div class="step">
+        <span class="step-num">3</span>
+        <div class="step-text">
+            <strong>Velocity of COM.</strong> If the particles are moving, the COM moves too. Differentiate the position formula with respect to time:<br>
+            <span class="math">V_COM = (m₁v₁ + m₂v₂ + ...) / (m₁ + m₂ + ...)</span><br>
+            <span style="color:var(--text-muted);font-size:.9em">Why: This is the "average velocity" weighted by mass. The numerator Σ(mv) is the total momentum of the system.</span>
+        </div>
+    </div>
+    <div class="step">
+        <span class="step-num">4</span>
+        <div class="step-text">
+            <strong>Key consequence — momentum of COM.</strong> Total momentum P_total = M × V_COM. This means: <strong>if no external force acts, V_COM stays constant</strong> (momentum conservation). This is why an exploding fireworks shell's shrapnel goes everywhere, but the COM continues along the original parabolic path!<br>
+            <span class="math">P_total = MV_COM = constant (if F_ext = 0)</span>
+        </div>
+    </div>
+</div>
+
+<div class="formula-box">COM position: X = Σmᵢxᵢ / Σmᵢ &nbsp;&nbsp; COM velocity: V_COM = Σmᵢvᵢ / Σmᵢ</div>
+
+<div class="tip-box">
+    <div class="tip-title">🔍 Common Mistake</div>
+    <div class="tip-text">Students often forget that COM can be <strong>outside the object</strong>. Example: a ring's COM is at its centre (empty space), not on the ring itself. For symmetric objects (sphere, cube, disc), COM is at the geometric centre.</div>
+</div>
+
+<div class="diagram-box">
+    <svg viewBox="0 0 420 140" xmlns="http://www.w3.org/2000/svg">
+        <rect x="10" y="10" width="400" height="120" rx="8" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="1"/>
+        <text x="210" y="26" text-anchor="middle" fill="#a1a1aa" font-size="11">Elastic collision — equal masses exchange velocities (animated)</text>
+        <!-- Ball 1 -->
+        <circle cx="120" cy="70" r="18" fill="rgba(96,165,250,.15)" stroke="#60a5fa" stroke-width="1.5">
+            <animate attributeName="cx" values="90;240;90" dur="4s" repeatCount="indefinite"/>
+        </circle>
+        <text x="120" y="74" text-anchor="middle" fill="#60a5fa" font-size="9" font-weight="600">m₁</text>
+        <!-- Ball 2 -->
+        <circle cx="280" cy="70" r="18" fill="rgba(251,191,36,.12)" stroke="#fbbf24" stroke-width="1.5">
+            <animate attributeName="cx" values="320;170;320" dur="4s" repeatCount="indefinite"/>
+        </circle>
+        <text x="280" y="74" text-anchor="middle" fill="#fbbf24" font-size="9" font-weight="600">m₂</text>
+        <!-- Velocity arrows -->
+        <line x1="100" y1="70" x2="75" y2="70" stroke="#34d399" stroke-width="1.5" marker-end="url(#collArr)">
+            <animate attributeName="opacity" values="1;0;0" dur="4s" repeatCount="indefinite"/>
+        </line>
+        <line x1="300" y1="70" x2="325" y2="70" stroke="#34d399" stroke-width="1.5" marker-end="url(#collArr)">
+            <animate attributeName="opacity" values="0;0;1" dur="4s" repeatCount="indefinite"/>
+        </line>
+        <!-- Impact flash -->
+        <circle cx="200" cy="70" r="0" fill="rgba(251,191,36,.6)">
+            <animate attributeName="r" values="0;18;0" dur="4s" repeatCount="indefinite" keyTimes="0;0.48;0.52"/>
+            <animate attributeName="opacity" values="0;0.8;0" dur="4s" repeatCount="indefinite" keyTimes="0;0.48;0.52"/>
+        </circle>
+        <defs><marker id="collArr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#34d399"/></marker></defs>
+        <!-- Labels -->
+        <text x="68" y="42" fill="#34d399" font-size="8">u₁ →</text>
+        <text x="322" y="42" fill="#34d399" font-size="8">← u₂</text>
+        <text x="190" y="112" text-anchor="middle" fill="rgba(255,255,255,.3)" font-size="8">Impact — momentum conserved</text>
+    </svg>
+    <div class="diagram-caption">Fig 1.2: Equal masses collide elastically — they exchange velocities. Watch the balls approach, collide, and bounce.</div>
+</div>
+
+<h4>🔍 Step-by-Step: Elastic and Inelastic Collisions</h4>
+<div class="deriv-box">
+    <div class="step">
+        <span class="step-num">1</span>
+        <div class="step-text">
+            <strong>What is a collision?</strong> Two objects hit each other and exchange momentum. The total momentum <strong>always</strong> stays the same (Newton's third law — equal and opposite forces). But kinetic energy may or may not be conserved.<br>
+            <span class="math">m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂</span> (momentum conservation, ALWAYS holds)<br>
+            <span style="color:var(--text-muted);font-size:.9em">Where u = initial velocities, v = final velocities. This is our starting equation for any collision.</span>
+        </div>
+    </div>
+    <div class="step">
+        <span class="step-num">2</span>
+        <div class="step-text">
+            <strong>Elastic collision — energy is also conserved.</strong> Think of two pool balls colliding — they bounce off without losing energy as heat or sound. We add one more equation:<br>
+            <span class="math">½m₁u₁² + ½m₂u₂² = ½m₁v₁² + ½m₂v₂²</span><br>
+            <span style="color:var(--text-muted);font-size:.9em">Why: "Elastic" means no energy lost. The total kinetic energy before and after is the same.</span>
+        </div>
+    </div>
+    <div class="step">
+        <span class="step-num">3</span>
+        <div class="step-text">
+            <strong>Solve for final velocities.</strong> From the two equations above, we can derive neat formulas for v₁ and v₂. First, rewrite momentum and energy equations, divide the energy equation by the momentum equation:<br>
+            <span class="math">v₁ = [(m₁ - m₂)/(m₁ + m₂)]u₁ + [2m₂/(m₁ + m₂)]u₂</span><br>
+            <span class="math">v₂ = [2m₁/(m₁ + m₂)]u₁ + [(m₂ - m₁)/(m₁ + m₂)]u₂</span><br>
+            <span style="color:var(--text-muted);font-size:.9em">Don't memorise these — remember two special cases instead (next step).</span>
+        </div>
+    </div>
+    <div class="step">
+        <span class="step-num">4</span>
+        <div class="step-text">
+            <strong>Special cases you MUST know for NEET.</strong><br>
+            <strong>Case 1 — Equal masses (m₁ = m₂):</strong> They simply exchange velocities. v₁ = u₂, v₂ = u₁. Like two identical pool balls — the first one stops, the second one moves with the first one's speed.<br>
+            <strong>Case 2 — One body is stationary (u₂ = 0):</strong> v₁ = (m₁ - m₂)u₁/(m₁ + m₂), v₂ = 2m₁u₁/(m₁ + m₂). If m₁ >> m₂ (truck hits a ball), the truck barely slows down and the ball flies off at ~2× the truck's speed.<br>
+            <strong>Case 3 — Perfectly inelastic (they stick):</strong> Both move with same velocity after collision: <span class="math">v = (m₁u₁ + m₂u₂)/(m₁ + m₂)</span>
+        </div>
+    </div>
+    <div class="step">
+        <span class="step-num">5</span>
+        <div class="step-text">
+            <strong>Coefficient of restitution (e).</strong> This single number tells you how bouncy the collision is:<br>
+            <span class="math">e = (v₂ - v₁) / (u₁ - u₂) = relative speed after / relative speed before</span><br>
+            <span style="color:var(--text-muted);font-size:.9em">e = 1 → perfectly elastic (super-bouncy), e = 0 → perfectly inelastic (they stick), 0 < e < 1 → real-world collisions.</span>
+        </div>
+    </div>
+</div>
+
+<div class="formula-box">Momentum: m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂ &nbsp;&nbsp; | &nbsp;&nbsp; Restitution: e = (v₂ - v₁)/(u₁ - u₂)</div>
+
+<div class="neet-box">
+    <div class="neet-title">🎯 NEET Pattern — Collisions</div>
+    <div class="neet-text">
+        • NEET often gives two masses colliding and asks for final velocities or fraction of KE lost.<br>
+        • <strong>KE lost in inelastic collision:</strong> ΔK = ½μ(u₁ - u₂)²(1 - e²) where μ = m₁m₂/(m₁+m₂) is reduced mass.<br>
+        • For perfectly inelastic (e=0), ΔK = ½μ(u₁ - u₂)² — the maximum possible KE loss.<br>
+        • Typical question: "A 2 kg block moving at 4 m/s collides with a stationary 6 kg block. If they stick together, find the common velocity and energy lost."
+    </div>
+</div>
+
+<div class="example-box">
+    <div class="ex-title">Example 1: COM + Collision</div>
+    <div class="ex-text">A 2 kg mass at x = 1 m and a 3 kg mass at x = 6 m lie on a frictionless surface. Find their COM. If the 2 kg mass moves right at 5 m/s toward the stationary 3 kg mass and they stick together, find the final speed.<br><br>a) COM = 3 m, v = 2 m/s &nbsp; b) COM = 4 m, v = 2.5 m/s &nbsp; c) COM = 3.5 m, v = 3 m/s &nbsp; d) COM = 4.5 m, v = 2 m/s</div>
+    <div class="ex-soln"><strong>Solution:</strong> COM = (2×1 + 3×6)/(2+3) = (2+18)/5 = 20/5 = 4 m. After collision (sticking), v = (2×5 + 3×0)/(2+3) = 10/5 = 2 m/s. Option (b).</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- course-figure:derivations-chemistry-figure -->
+<figure class="lesson-figure" data-figure="derivations-chemistry-figure" style="margin:18px 0 22px;padding:14px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.03)">
+  <div style="background:#fbf7ec;border-radius:8px;padding:10px;overflow-x:auto">
+    <svg viewBox="0 0 760 420" role="img" aria-label="Key Chemical Equations and Periodic Table Concepts for NEET"><defs><marker id="arrowhead-lesson-derivations-chemistry-figure" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#1f2937"/></marker></defs><rect x="0" y="0" width="100%" height="100%" fill="#fffdf7"/><g><rect x="50" y="50" width="180" height="40" rx="3" fill="none" stroke="#1f2937" stroke-width="2"/><text x="140" y="70" text-anchor="middle" font-size="13" font-weight="650" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="140" dy="0">Ideal Gas Equation</tspan></text><rect x="50" y="110" width="180" height="40" rx="3" fill="none" stroke="#1f2937" stroke-width="2"/><text x="140" y="130" text-anchor="middle" font-size="13" font-weight="650" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="140" dy="0">Nernst Equation</tspan></text><rect x="50" y="170" width="180" height="40" rx="3" fill="none" stroke="#1f2937" stroke-width="2"/><text x="140" y="190" text-anchor="middle" font-size="13" font-weight="650" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="140" dy="0">Arrhenius Equation</tspan></text><rect x="500" y="50" width="200" height="40" rx="3" fill="none" stroke="#1f2937" stroke-width="2"/><text x="600" y="61.875" text-anchor="middle" font-size="13" font-weight="650" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="600" dy="0">Modern Periodic</tspan><tspan x="600" dy="16.25">Table</tspan></text><rect x="500" y="110" width="200" height="40" rx="3" fill="none" stroke="#1f2937" stroke-width="2"/><text x="600" y="130" text-anchor="middle" font-size="13" font-weight="650" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="600" dy="0">Periodic Trends</tspan></text><rect x="500" y="170" width="200" height="40" rx="3" fill="none" stroke="#1f2937" stroke-width="2"/><text x="600" y="181.875" text-anchor="middle" font-size="13" font-weight="650" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="600" dy="0">Block</tspan><tspan x="600" dy="16.25">Characteristics</tspan></text><path d="M 140 90 L 140 110" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrowhead-lesson-derivations-chemistry-figure)"/><path d="M 140 150 L 140 170" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrowhead-lesson-derivations-chemistry-figure)"/><path d="M 600 90 L 600 110" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrowhead-lesson-derivations-chemistry-figure)"/><path d="M 600 150 L 600 170" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrowhead-lesson-derivations-chemistry-figure)"/></g><g><text x="140" y="100" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="140" dy="0">derives</tspan></text><text x="140" y="160" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="140" dy="0">derives</tspan></text><text x="600" y="100" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="600" dy="0">leads to</tspan></text><text x="600" y="160" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="600" dy="0">leads to</tspan></text><text x="150.73999999999998" y="250" text-anchor="middle" font-size="11" font-weight="600" fill="#334155" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="150.73999999999998" dy="0">Core equations linking state, potential &amp; rate</tspan></text><text x="500" y="250" text-anchor="middle" font-size="11" font-weight="600" fill="#334155" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="500" dy="0">Periodic table logic for property trends</tspan></text></g><text class="vlymbooq-svg" x="752" y="414" text-anchor="end" font-size="9" fill="#1f2937" fill-opacity="0.42" font-family="'Segoe Print','Bradley Hand',cursive">vlymbooq</text></svg>
+  </div>
+  <figcaption style="margin-top:10px;font-size:.9em;color:var(--text-sec,#c8ccd2)">
+    <strong>Key Chemical Equations and Periodic Table Concepts for NEET</strong> — Shows how fundamental equations connect thermodynamics, electrochemistry, kinetics and how periodic‑table structure drives property trends for NEET.
+    &middot; <a href="../../../figures/svg-derivations-chemistry-figure.html" style="color:var(--emerald,#34d399)">Open the full diagram &rarr;</a>
+  </figcaption>
+</figure>
+<h2 id="rotation">2. Rotational Motion — Moment of Inertia & Torque <button class="speaker-btn" onclick="speakLecture(this,'rotation')">🔊 Listen</button></h2>
+
+<h3>💡 Why this matters in real life</h3>
+<p>When you plug a device into a wall socket, you're using <strong>alternating current (AC)</strong> — the current alternates at 50 or 60 Hz (changes direction 100 or 120 times per second)</span>. Almost all electricity in homes and industries is AC because it's easy to step voltage up and down using <strong>transformers</strong>. Without AC, transmitting electricity over long distances would be hugely inefficient. This derivation covers how inductors, capacitors, and resistors behave in AC circuits, and how transformers work.</p>
+
+<!-- vlymbooq-watermark --><style>#vlymbooq-mark{position:fixed;right:12px;bottom:10px;z-index:60;font:600 11px/1 Inter,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:rgba(242,230,208,.34);text-shadow:0 1px 2px rgba(0,0,0,.6);pointer-events:none;user-select:none}</style><div id="vlymbooq-mark" aria-hidden="true">vlymbooq</div>

@@ -1,0 +1,100 @@
+name: CA One-liners (bilingual)
+
+# Builds the day's current-affairs one-liners (English from the dated bank, Hindi
+# a translation of the same line -- the model may not add, drop or change a fact)
+# into data/ca-oneliners.json, which ca-quiz.html shows for the selected day.
+
+on:
+  schedule:
+    - cron: '40 1 * * *'
+  workflow_dispatch:
+    inputs:
+      days:
+        description: 'How many recent days to build'
+        required: false
+        default: '30'
+      force:
+        description: 'Rebuild days already present'
+        required: false
+        default: 'false'
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: ca-oneliners
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            /*
+            !/data/questions/
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Build the bilingual one-liners
+        env:
+          NVAPI: '1'
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          TOKENHARBOR: '1'
+          TOKENHARBOR_API_KEY: ${{ secrets.TOKENHARBOR_API_KEY }}
+          TOKENHARBOR_URL: ${{ vars.TOKENHARBOR_URL }}
+          TOKENHARBOR_MODEL: ${{ vars.TOKENHARBOR_MODEL }}
+          GROQ: '1'
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER: '1'
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          FASTROUTER_API_KEY: ${{ secrets.FASTROUTER_API_KEY }}
+          BAZAARLINK_API_KEY: ${{ secrets.BAZAARLINK_API_KEY }}
+          ABLITERATION_API_KEY: ${{ secrets.ABLITERATION_API_KEY }}
+          GH_MODELS: '1'
+          GH_MODELS_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GEMINI: '1'
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          set -o pipefail
+          ARGS="--days ${{ github.event.inputs.days || '30' }}"
+          if [ "${{ github.event.inputs.force || 'false' }}" = "true" ]; then ARGS="$ARGS --force"; fi
+          node scripts/build-ca-oneliners.js $ARGS 2>&1 | tee /tmp/oneliner.log
+
+      - name: Publish
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          rm -f .git/config.lock .git/index.lock .git/HEAD.lock
+          git config user.name "dimsred-bot"
+          git config user.email "bot@vlymbooq.qzz.io"
+          git add -f data/ca-oneliners.json 2>/dev/null || true
+          if git diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
+          bash scripts/ci-push.sh "ca-oneliners: bilingual current-affairs lines"
+
+      - name: Queue the next run
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # Only keep chaining while this run actually added a new day. Once the
+          # recent window is covered, added=0 and the old code re-queued forever
+          # (~every 3 min) -- a big share of the main push storm. Stop then; the
+          # daily cron restarts it when new days appear.
+          DONE=$(grep -oE 'oneliners: [0-9]+ new day' /tmp/oneliner.log 2>/dev/null | tail -1 | grep -oE '[0-9]+' | head -1)
+          if [ "${DONE:-0}" -le 0 ]; then echo "no new days this run - stopping the chain; the daily cron restarts it"; exit 0; fi
+          sleep 60
+          for i in 1 2 3; do
+            if gh workflow run ca-oneliners.yml --ref main; then
+              echo "Queued the next CA One-liners run"; exit 0
+            fi
+            echo "dispatch attempt $i failed, retrying..."; sleep $((5 + RANDOM % 10))
+          done
+          echo "::warning::could not queue the next run; the daily cron will restart it"

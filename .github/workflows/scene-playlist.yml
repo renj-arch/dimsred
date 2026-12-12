@@ -1,0 +1,250 @@
+name: Scene playlist
+
+# Renders 2D hand-drawn lesson videos, part by part, and chains itself.
+#
+# Modes:
+#   auto        -> pick the next unrendered UPSC lesson, render it, chain onward
+#   lesson      -> render one named lesson
+#   plan+render -> the model writes the scenes from a topic/prompt, then renders
+#   render      -> render an existing spec
+#
+# Every part: media/scenes/<id>/part-NN.mp4. The continuous film is
+# media/scenes/<id>.mp4. data/scenes/<id>.playlist.json lists the parts, and
+# videos.html (the live page) is rebuilt from all playlists after each run.
+#
+#   gh workflow run scene-playlist.yml -f mode=auto
+#   gh workflow run scene-playlist.yml -f mode=lesson -f lesson=upsc/course/.../lesson-x.html
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'auto | lesson | plan+render | render'
+        required: true
+        default: 'render'
+        type: choice
+        options: [auto, lesson, plan+render, render]
+      spec:
+        description: 'Scene spec path (render mode)'
+        required: false
+        default: 'data/scenes/puranas.json'
+      topic:
+        description: 'Documentary brief (plan mode)'
+        required: false
+        default: ''
+      prompt_file:
+        description: 'Brief as a file (plan mode)'
+        required: false
+        default: ''
+      id:
+        description: 'Slug for the output'
+        required: false
+        default: ''
+      lesson:
+        description: 'Lesson path (lesson mode)'
+        required: false
+        default: ''
+      parts:
+        description: 'Max parts in lesson/auto mode; 0 = every part'
+        required: false
+        default: '0'
+      audit:
+        description: 'Run the fact audit on the lesson first'
+        required: false
+        default: 'true'
+      scenes:
+        description: 'Number of scenes (plan mode)'
+        required: false
+        default: '12'
+      voice:
+        description: 'Piper voice'
+        required: false
+        default: 'en_US-lessac-medium'
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: scene-playlist
+  cancel-in-progress: false
+
+jobs:
+  playlist:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      PIPER_VOICE: ${{ inputs.voice || 'en_US-lessac-medium' }}
+      PIPER_DATA_DIR: .cache/piper
+      PYTHON: python3
+      # Model router: NVIDIA Nemotron first, then the fallbacks. The id is a repo
+      # variable so it can be changed without editing this file.
+      NVAPI: '1'
+      NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+      TOKENHARBOR: '1'
+      TOKENHARBOR_API_KEY: ${{ secrets.TOKENHARBOR_API_KEY }}
+      TOKENHARBOR_URL: ${{ vars.TOKENHARBOR_URL }}
+      TOKENHARBOR_MODEL: ${{ vars.TOKENHARBOR_MODEL }}
+      NVIDIA_MODEL: ${{ vars.NVIDIA_MODEL || 'nvidia/nemotron-3-super-vl-120b-a12b' }}
+      GROQ: '1'
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      OPENROUTER: '1'
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      FASTROUTER_API_KEY: ${{ secrets.FASTROUTER_API_KEY }}
+      BAZAARLINK_API_KEY: ${{ secrets.BAZAARLINK_API_KEY }}
+      ABLITERATION_API_KEY: ${{ secrets.ABLITERATION_API_KEY }}
+      GEMINI: '1'
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GH_MODELS: '1'
+      GH_MODELS_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install ffmpeg, Python and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-liberation python3 python3-pip
+
+      - name: Install Node dependencies
+        run: npm ci
+
+      - name: Install Chromium for frame capture
+        run: npx playwright install --with-deps chromium
+
+      - name: Install Piper
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install piper-tts==1.8.0
+
+      - name: Cache the Piper voice
+        uses: actions/cache@v4
+        with:
+          path: .cache/piper
+          key: scene-piper-${{ inputs.voice || 'en_US-lessac-medium' }}
+
+      - name: Pick the next lesson (auto)
+        id: next
+        if: ${{ inputs.mode == 'auto' }}
+        run: |
+          set -euo pipefail
+          OUT=$(node scripts/scene/next-lesson.js | tee /dev/stderr)
+          LESSON=$(echo "$OUT" | sed -n 's/^LESSON=//p')
+          ID=$(echo "$OUT" | sed -n 's/^ID=//p')
+          REM=$(echo "$OUT" | sed -n 's/^REMAINING=//p')
+          echo "lesson=$LESSON" >> "$GITHUB_OUTPUT"
+          echo "id=$ID" >> "$GITHUB_OUTPUT"
+          echo "remaining=${REM:-0}" >> "$GITHUB_OUTPUT"
+          echo "next lesson: ${LESSON:-none} (remaining ${REM:-0})"
+
+      - name: Split the lesson into parts (facts first)
+        id: split
+        if: ${{ inputs.mode == 'lesson' || inputs.mode == 'auto' }}
+        run: |
+          set -euo pipefail
+          LESSON="${{ inputs.lesson }}"
+          ID="${{ inputs.id }}"
+          if [ "${{ inputs.mode }}" = "auto" ]; then LESSON="${{ steps.next.outputs.lesson }}"; ID="${{ steps.next.outputs.id }}"; fi
+          if [ -z "$LESSON" ]; then echo "queue empty — nothing to split"; exit 0; fi
+          if [ -z "$ID" ]; then ID=$(echo "$LESSON" | sed 's#^upsc/course/##; s#\.html$##; s#/#-#g' | tr 'A-Z' 'a-z'); fi
+          echo "id=$ID" >> "$GITHUB_OUTPUT"
+          echo "lesson=$LESSON" >> "$GITHUB_OUTPUT"
+          node scripts/scene/lesson-scenes.js \
+            --lesson "$LESSON" --id "$ID" \
+            --parts "${{ inputs.parts || '0' }}" \
+            --out "data/scenes/$ID.json" \
+            ${{ (inputs.audit || 'true') == 'true' && '--audit' || '' }}
+
+      - name: Depict the narration (model)
+        if: ${{ (inputs.mode == 'auto' || inputs.mode == 'lesson') && steps.split.outputs.id != '' }}
+        run: |
+          set -euo pipefail
+          # Split each part's narration into beats and let the model draw what is
+          # being said (person/dateline/callout/motion, word-cued). Best-effort:
+          # on any failure the deterministic spec from the split step is rendered.
+          node scripts/scene/plan-lesson-scenes.js --spec "data/scenes/${{ steps.split.outputs.id }}.json" || \
+            echo "::warning::scene depiction failed; rendering the deterministic spec"
+
+      - name: Plan the scenes (model)
+        if: ${{ inputs.mode == 'plan+render' }}
+        run: |
+          set -euo pipefail
+          if [ -n "${{ inputs.prompt_file }}" ]; then
+            node scripts/scene/plan-scenes.js --prompt-file "${{ inputs.prompt_file }}" \
+              --id "${{ inputs.id || 'scene' }}" --scenes "${{ inputs.scenes || '12' }}" \
+              --out "data/scenes/${{ inputs.id || 'scene' }}.json"
+          else
+            node scripts/scene/plan-scenes.js --topic "${{ inputs.topic }}" \
+              --id "${{ inputs.id || 'scene' }}" --scenes "${{ inputs.scenes || '12' }}" \
+              --out "data/scenes/${{ inputs.id || 'scene' }}.json"
+          fi
+
+      - name: Render the playlist (part by part)
+        id: render
+        run: |
+          set -euo pipefail
+          SPEC="${{ inputs.spec }}"
+          if [ "${{ inputs.mode }}" = "plan+render" ]; then SPEC="data/scenes/${{ inputs.id || 'scene' }}.json"; fi
+          if [ "${{ inputs.mode }}" = "lesson" ] || [ "${{ inputs.mode }}" = "auto" ]; then SPEC="data/scenes/${{ steps.split.outputs.id }}.json"; fi
+          if [ ! -f "$SPEC" ]; then echo "no spec at $SPEC — skipping (lesson likely skipped by the fact gate)"; echo "id=" >> "$GITHUB_OUTPUT"; exit 0; fi
+          ID=$(basename "$SPEC" .json)
+          echo "id=$ID" >> "$GITHUB_OUTPUT"
+          node scripts/scene/build-playlist.js --spec "$SPEC" --tts piper --voice "$PIPER_VOICE"
+
+      - name: Rebuild the videos page
+        if: ${{ steps.render.outputs.id != '' }}
+        run: node scripts/scene/build-videos-page.js
+
+      - name: Upload the parts
+        if: ${{ steps.render.outputs.id != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: scene-playlist-${{ steps.render.outputs.id }}
+          if-no-files-found: error
+          retention-days: 14
+          path: |
+            media/scenes/${{ steps.render.outputs.id }}
+            media/scenes/${{ steps.render.outputs.id }}.mp4
+            data/scenes/${{ steps.render.outputs.id }}.json
+            data/scenes/${{ steps.render.outputs.id }}.playlist.json
+
+      - name: Publish the playlist to the site
+        if: ${{ steps.render.outputs.id != '' }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          ID="${{ steps.render.outputs.id }}"
+          git config user.name "vlymbooq-bot"
+          git config user.email "bot@vlymbooq.qzz.io"
+          # Add each path SEPARATELY: `git add a b c` is atomic, so one path
+          # that does not exist (e.g. _skipped.json before any skip) fails the
+          # whole add and the run silently publishes nothing. That is exactly
+          # what stranded every lesson render on the runner.
+          for f in "media/scenes/$ID" "media/scenes/$ID.mp4" \
+                   "data/scenes/$ID.json" "data/scenes/$ID.playlist.json" videos.html; do
+            git add -f -- "$f" 2>/dev/null || true
+          done
+          [ -f data/scenes/_skipped.json ] && { git add -f -- data/scenes/_skipped.json 2>/dev/null || true; }
+          if git diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
+          bash scripts/ci-push.sh "scene: playlist for $ID (2D lesson video, piper)"
+
+      - name: Chain to the next lesson
+        if: ${{ always() && inputs.mode == 'auto' && steps.next.outputs.lesson != '' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # One lesson per run; the next run picks the next unrendered lesson
+          # and stops itself when the queue is empty. Chain even when THIS
+          # lesson was skipped by the fact gate (render id empty) — otherwise a
+          # single skipped lesson stranded the whole queue.
+          gh workflow run scene-playlist.yml --ref "${{ github.ref_name }}" -f mode=auto || \
+            echo "::warning::could not re-dispatch the next lesson"

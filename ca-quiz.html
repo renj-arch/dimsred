@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Current Affairs Quiz — vlymbooq</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+:root{--bg:#0a0e17;--card:#111827;--border:#1e293b;--accent:#3b82f6;--accent2:#8b5cf6;--text:#e2e8f0;--muted:#64748b;--green:#10b981;--red:#ef4444;--yellow:#f59e0b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+.container{max-width:760px;margin:32px auto;padding:16px}
+.page-header{text-align:center;margin-bottom:18px}
+.picker{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:16px}
+.picker .ranges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.range-btn{padding:7px 14px;border-radius:20px;border:1px solid var(--border);background:transparent;color:var(--muted);font-size:13px;cursor:pointer}
+.range-btn:hover{color:var(--text);border-color:var(--accent)}
+.range-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.picker .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.picker select,.picker input[type=date]{padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:rgba(255,255,255,.03);color:var(--text);font-size:13px}
+.picker .note{font-size:12px;color:var(--muted);margin-top:8px}
+.quiz-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px;min-height:360px}
+.q-date{font-size:12px;color:var(--muted);margin-bottom:8px}
+.q-topic{display:inline-block;background:rgba(139,92,246,.15);color:var(--accent2);padding:4px 10px;border-radius:20px;font-size:11px;margin-bottom:12px}
+.q-text{font-size:17px;line-height:1.7;margin-bottom:20px;font-weight:600}
+.q-options{display:flex;flex-direction:column;gap:10px}
+.q-opt{padding:12px 16px;border:2px solid var(--border);border-radius:10px;background:rgba(255,255,255,.03);cursor:pointer;transition:all .15s;font-size:15px;display:flex;align-items:center}
+.q-opt input{margin-right:12px;accent-color:var(--accent)}
+.q-opt:hover{border-color:var(--accent);background:rgba(59,130,246,.08)}
+.q-opt.selected{border-color:var(--accent);background:rgba(59,130,246,.15)}
+.q-opt.correct{border-color:var(--green);background:rgba(16,185,129,.15);color:var(--green)}
+.q-opt.wrong{border-color:var(--red);background:rgba(239,68,68,.15);color:var(--red)}
+.q-explain{margin-top:16px;padding:14px;background:rgba(255,255,255,.02);border-radius:8px;display:none}
+.q-explain.show{display:block}
+.q-sol-label{font-size:12px;font-weight:700;color:var(--green);margin-bottom:6px;display:block}
+.btn-submit{background:var(--accent);color:#fff;border:none;padding:12px 28px;border-radius:8px;font-weight:700;font-size:15px;width:100%;margin-top:16px}
+.btn-submit:hover{opacity:.9}
+.btn-next{background:transparent;border:1px solid var(--border);color:var(--text);padding:10px 24px;border-radius:8px;cursor:pointer;margin-top:12px;width:100%}
+.btn-next:hover{border-color:var(--accent);color:var(--accent)}
+.result-banner{padding:16px;border-radius:10px;margin-top:16px;text-align:center;display:none}
+.result-banner.show{display:block}
+.result-score{font-size:28px;font-weight:800}
+.empty{padding:60px 20px;text-align:center;color:var(--muted)}
+a.back-link{color:var(--accent);text-decoration:none;font-weight:600}
+a.back-link:hover{text-decoration:underline}
+.score-good{color:var(--green)}.score-avg{color:var(--yellow)}.score-bad{color:var(--red)}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="page-header">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div>
+        <h1>📰 Daily Current Affairs Quiz</h1>
+        <p style="color:var(--muted);font-size:13px">Every dated current-affairs question, from PIB and official sources. Pick a day, a range, or a custom date.</p>
+      </div>
+      <a href="index.html" class="back-link">← Home</a>
+    </div>
+  </div>
+
+  <div class="picker">
+    <div class="ranges">
+      <button class="range-btn active" data-range="today">Today</button>
+      <button class="range-btn" data-range="week">7 days</button>
+      <button class="range-btn" data-range="month">1 Month</button>
+      <button class="range-btn" data-range="6month">6 Months</button>
+      <button class="range-btn" data-range="alldates">Latest day</button>
+      <button id="olToggle" style="padding:7px 14px;border-radius:20px;border:1px solid var(--accent2);background:transparent;color:var(--accent2);font-size:13px;cursor:pointer;margin-left:auto">📝 One-liners</button>
+      <button id="lessonToggle" style="padding:7px 14px;border-radius:20px;border:1px solid var(--accent);background:transparent;color:var(--accent);font-size:13px;cursor:pointer">🧠 From lessons</button>
+      <button id="langToggle" style="padding:7px 14px;border-radius:20px;border:1px solid var(--border);background:transparent;color:var(--muted);font-size:13px;cursor:pointer" title="English / हिंदी">EN / हिंदी</button>
+      <button id="showAllToggle" style="padding:7px 14px;border-radius:20px;border:1px solid var(--green);background:transparent;color:var(--green);font-size:13px;cursor:pointer">📖 Show all</button>
+    </div>
+    <div class="row">
+      <select id="dateSelect" title="Pick a specific date"></select>
+      <input type="date" id="customDate" title="Custom date">
+    </div>
+    <div class="note" id="pickerNote">Loading…</div>
+  </div>
+
+  <div class="quiz-card">
+    <div class="q-date" id="quizDate"></div>
+    <div class="q-topic" id="quizTopic">Topic</div>
+    <div class="q-text" id="quizQuestion">Loading question...</div>
+    <div class="q-options" id="quizOptions"></div>
+    <button class="btn-submit" id="submitBtn">Submit Answer</button>
+    <div class="q-explain" id="quizExplain"></div>
+    <button class="btn-next" id="nextBtn" style="display:none">Next Question →</button>
+    <div id="autoNote" style="display:none;text-align:center;font-size:12px;color:var(--muted);margin-top:8px;cursor:pointer"></div>
+  </div>
+
+  <div class="result-banner" id="resultBanner"></div>
+
+  <div id="onelinerPanel" style="display:none;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;margin-top:16px"></div>
+
+  <div id="lessonPanel" style="display:none;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;margin-top:16px"></div>
+
+  <div id="showAllPanel" style="display:none;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;margin-top:16px"></div>
+
+  <div style="margin-top:20px;text-align:center">
+    <a href="performance.html" style="text-decoration:none">View Performance Dashboard →</a>
+  </div>
+</div>
+
+<script>
+(function(){
+  var ALL = [];          // every question: {date, question, options, correct, explanation, topic, source}
+  var session = [];      // the current selection
+  var OL = null;         // bilingual one-liners: { days: { date: [{en,hi,cat}] } }
+  var LAST_DATES = [];   // dates in the current selection
+  var olOpen = false;
+  var currentIndex = 0;
+  var score = 0;
+  var answered = false;
+  var LANG = 'en';        // 'en' | 'hi' — bilingual question view
+  var autoTimer = null;   // 3-second auto-advance after answering
+
+  function norm(d){
+    var raw = (d && d.questions) || [];
+    return raw.map(function(q){
+      var opts = Array.isArray(q.options) ? q.options.map(function(o){ return String(o); }) : [];
+      var correct = -1;
+      if (q.correct != null) correct = q.correct;
+      else if (q.answer != null) correct = opts.findIndex(function(o){ return o.trim().toLowerCase() === String(q.answer).trim().toLowerCase(); });
+      return {
+        date: String(q.date || q.pubDate || '').slice(0, 10),
+        question: String(q.question || q.q || ''),
+        options: opts,
+        correct: correct,
+        explanation: q.explanation || q.solution || q.fact || '',
+        question_hi: String(q.question_hi || ''),
+        options_hi: Array.isArray(q.options_hi) ? q.options_hi.map(function(o){ return String(o); }) : [],
+        explanation_hi: q.explanation_hi || '',
+        topic: q.topic || q.subject || q.category || 'Current Affairs',
+        source: q.source || 'PIB'
+      };
+    }).filter(function(q){
+      if (q.question.length < 25) return false;
+      if (/\.\.\.\s*$/.test(q.question)) return false;
+      if (q.options.length < 3 || q.correct < 0) return false;
+      var keys = q.options.map(function(o){ return String(o).trim().toLowerCase().replace(/\b(st|nd|rd|th)\b/g, '').replace(/[^a-z0-9]/g, ''); });
+      if (new Set(keys).size !== keys.length) return false;
+      if (keys.every(function(k){ return /^\d{1,6}$/.test(k); })) return false;
+      if (/_____/.test(q.question) && keys.every(function(k){ return /^\d{1,6}$/.test(k); })) return false;
+      return true;
+    });
+  }
+
+  function loadQuiz(){
+    // Prefer the dated, committed bank; data/quiz.json is the live PIB lane and
+    // is often an empty sharded pointer, so it is the fallback, not the source.
+    return fetch('data/current-affairs-quiz.json?' + Date.now())
+      .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+      .then(function(d){ ALL = norm(d); if(!ALL.length) throw 0; })
+      .catch(function(){
+        return fetch('data/quiz.json?' + Date.now()).then(function(r){ return r.json(); }).then(function(d){ ALL = norm(d); });
+      })
+      .catch(function(e){ document.getElementById('quizQuestion').textContent = 'Could not load quiz data.'; console.error(e); });
+  }
+
+  var DAY = 86400000;
+  function uniqDates(){
+    var set = {};
+    ALL.forEach(function(q){ if(q.date) set[q.date] = (set[q.date]||0)+1; });
+    return Object.keys(set).sort().reverse().map(function(d){ return { date: d, count: set[d] }; });
+  }
+  var DATES = [];
+  var ANCHOR = '';   // newest date in the data
+
+  function dayDiff(a, b){ return Math.round((Date.parse(a) - Date.parse(b)) / DAY); }
+
+  function select(range, chosenDate){
+    if (chosenDate){ session = ALL.filter(function(q){ return q.date === chosenDate; }); }
+    else if (range === 'today'){ session = ALL.filter(function(q){ return q.date === ANCHOR; }); }
+    else if (range === 'week'){ session = within(7); }
+    else if (range === 'month'){ session = within(30); }
+    else if (range === '6month'){ session = within(182); }
+    else { session = ALL.slice(); }
+    LAST_DATES = Array.from(new Set(session.map(function(q){ return q.date; }).filter(Boolean)));
+    // A range shows everything in it (the reader asked for 6 months, not a
+    // sample). Shuffle so it isn't one date after another.
+    shuffle(session);
+    currentIndex = 0; score = 0; answered = false;
+    // The anchor day may lag the real today; say which day "Today" means.
+    var note = session.length + ' question' + (session.length === 1 ? '' : 's');
+    if (range === 'today' && ANCHOR) note += ' for ' + ANCHOR + (ANCHOR !== todayStr() ? ' (latest available day)' : '');
+    document.getElementById('pickerNote').textContent = note;
+    if (olOpen) renderOneLiners();
+    if (!session.length){ document.getElementById('quizQuestion').textContent = 'No questions for this selection.'; document.getElementById('quizOptions').innerHTML=''; document.getElementById('submitBtn').style.display='none'; document.getElementById('nextBtn').style.display='none'; document.getElementById('quizDate').textContent=''; return; }
+    document.getElementById('submitBtn').style.display = 'none';
+    renderQuestion();
+  }
+
+  function within(days){
+    var cut = Date.parse(ANCHOR) - days * DAY;
+    return ALL.filter(function(q){ return q.date && Date.parse(q.date) >= cut; });
+  }
+  function todayStr(){ return new Date().toISOString().slice(0,10); }
+  function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } }
+
+  function renderQuestion(){
+    var q = session[currentIndex];
+    if(!q) return;
+    clearAuto();
+    var an = document.getElementById('autoNote'); an.style.display = 'none'; an.textContent = '';
+    var qtext = (LANG === 'hi' && q.question_hi) ? q.question_hi : q.question;
+    var qopts = (LANG === 'hi' && q.options_hi && q.options_hi.length === q.options.length) ? q.options_hi : q.options;
+    document.getElementById('quizDate').textContent = q.date + ' · Question ' + (currentIndex+1) + ' of ' + session.length + (LANG === 'hi' ? ' · हिंदी' : '');
+    document.getElementById('quizTopic').textContent = q.topic + ' · ' + q.source;
+    document.getElementById('quizQuestion').textContent = (currentIndex+1) + '. ' + qtext;
+    var optsEl = document.getElementById('quizOptions');
+    optsEl.innerHTML = '';
+    qopts.forEach(function(opt, i){
+      var label = document.createElement('label');
+      label.className = 'q-opt';
+      var radio = document.createElement('input');
+      radio.type = 'radio'; radio.name = 'caq'; radio.value = i;
+      var span = document.createElement('span');
+      span.textContent = String.fromCharCode(65+i) + ') ' + opt;
+      label.appendChild(radio); label.appendChild(span);
+      label.addEventListener('click', function(ev){ if(!answered){ ev.preventDefault(); submitAnswer(i); } });
+      optsEl.appendChild(label);
+    });
+    answered = false;
+    document.getElementById('submitBtn').style.display = 'none';
+    document.getElementById('nextBtn').style.display = 'none';
+    document.getElementById('quizExplain').className = 'q-explain';
+    document.getElementById('quizExplain').innerHTML = '';
+    document.getElementById('resultBanner').className = 'result-banner';
+    document.getElementById('resultBanner').style.display = 'none';
+  }
+
+  function submitAnswer(forced){
+    if(answered) return;
+    var q = session[currentIndex];
+    var selected = document.querySelector('input[name="caq"]:checked');
+    var optIndex = (typeof forced === 'number') ? forced : (selected ? parseInt(selected.value) : -1);
+    if(optIndex < 0){ return; }
+    answered = true;
+    var isCorrect = optIndex === q.correct;
+    if(isCorrect) score++;
+    var labels = document.querySelectorAll('.q-opt');
+    labels.forEach(function(l, i){
+      l.classList.remove('selected');
+      if(i === q.correct) l.classList.add('correct');
+      else if(i === optIndex) l.classList.add('wrong');
+    });
+    var qexpl = (LANG === 'hi' && q.explanation_hi) ? q.explanation_hi : q.explanation;
+    var explain = document.getElementById('quizExplain');
+    explain.className = 'q-explain show';
+    explain.innerHTML = '<span class="q-sol-label">💡 ' + (LANG === 'hi' ? 'व्याख्या' : 'Explanation') + ':</span> ' + qexpl;
+    var banner = document.getElementById('resultBanner');
+    banner.className = 'result-banner show';
+    var pct = Math.round((score/(currentIndex+1))*100);
+    var cls = pct >= 70 ? 'score-good' : pct >= 40 ? 'score-avg' : 'score-bad';
+    banner.innerHTML = '<div style="font-size:13px;color:var(--muted);margin-bottom:6px">Score so far</div>' +
+      '<div class="result-score '+cls+'">'+score+' / '+(currentIndex+1)+'</div>' +
+      '<div style="font-size:12px;color:var(--muted);margin-top:4px">'+pct+'%</div>';
+    document.getElementById('submitBtn').style.display = 'none';
+    document.getElementById('nextBtn').style.display = 'inline-block';
+    try { localStorage.setItem('caq_progress', JSON.stringify({ score: score, total: currentIndex + 1, lastDate: q.date })); } catch(e){}
+    startAuto();
+  }
+
+  function clearAuto(){ if(autoTimer){ clearInterval(autoTimer); autoTimer = null; } }
+  function startAuto(){
+    clearAuto();
+    var note = document.getElementById('autoNote');
+    var left = 3;
+    note.style.display = 'block';
+    note.textContent = '\u23ED Next in ' + left + 's \u2014 click to pause';
+    autoTimer = setInterval(function(){
+      left--;
+      if(left <= 0){ clearAuto(); note.style.display = 'none'; note.textContent = ''; nextQuestion(); return; }
+      note.textContent = '\u23ED Next in ' + left + 's \u2014 click to pause';
+    }, 1000);
+    note.onclick = function(){ clearAuto(); note.textContent = '\u23F8 Paused \u2014 press Next when ready'; };
+  }
+
+  function nextQuestion(){
+    clearAuto();
+    document.getElementById('autoNote').style.display = 'none';
+    currentIndex++;
+    if(currentIndex >= session.length){
+      document.getElementById('quizOptions').innerHTML = '';
+      document.getElementById('submitBtn').style.display = 'none';
+      document.getElementById('nextBtn').style.display = 'none';
+      document.getElementById('quizQuestion').textContent = 'Quiz Complete!';
+      document.getElementById('quizExplain').innerHTML = '<div class="q-sol-label">Final Score:</div><div style="font-size:28px;font-weight:800">'+score+' / '+session.length+'</div>';
+      document.getElementById('quizExplain').className = 'q-explain show';
+      document.getElementById('resultBanner').innerHTML = '<div style="font-size:13px;color:var(--muted);margin-bottom:6px">Daily Quiz Complete</div>' +
+        '<div class="result-score">'+Math.round((score/session.length)*100)+'%</div>';
+      document.getElementById('resultBanner').className = 'result-banner show';
+      document.getElementById('resultBanner').style.display = 'block';
+      return;
+    }
+    renderQuestion();
+  }
+
+  function buildDateSelect(){
+    var sel = document.getElementById('dateSelect');
+    sel.innerHTML = '<option value="">Jump to a date…</option>' + DATES.map(function(d){
+      return '<option value="'+d.date+'">'+d.date+' ('+d.count+')</option>';
+    }).join('');
+    sel.addEventListener('change', function(){
+      if(sel.value){ setRange(''); select(null, sel.value); }
+    });
+    document.getElementById('customDate').addEventListener('change', function(e){
+      if(e.target.value){ setRange(''); select(null, e.target.value); }
+    });
+  }
+  function setRange(r){
+    document.querySelectorAll('.range-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.range === r); });
+  }
+
+  function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function renderOneLiners(){
+    var el = document.getElementById('onelinerPanel');
+    if(!OL || !OL.days){ el.innerHTML = '<div class="empty">No one-liners yet — the translation lane has not run.</div>'; return; }
+    var dates = LAST_DATES.filter(function(d){ return OL.days[d] && OL.days[d].length; }).sort().reverse();
+    if(!dates.length){ el.innerHTML = '<div class="empty">No one-liners for this selection.</div>'; return; }
+    var h = '<h2 style="font-size:18px;margin-bottom:4px">📝 Current-affairs one-liners</h2>' +
+      '<p style="color:var(--muted);font-size:12px;margin-bottom:8px">English line from the dated bank; Hindi is a translation of the same line.</p>';
+    dates.forEach(function(d){
+      h += '<div style="margin:16px 0 6px;font-weight:700;color:var(--accent)">\uD83D\uDCC5 '+esc(d)+'</div>';
+      var byCat = {};
+      OL.days[d].forEach(function(l){ var c = l.cat || 'General'; (byCat[c] = byCat[c] || []).push(l); });
+      Object.keys(byCat).sort().forEach(function(c){
+        h += '<div style="margin:10px 0 4px;font-weight:700;color:var(--text)">\uD83D\uDD06 '+esc(c)+'</div>';
+        byCat[c].forEach(function(l){
+          if (l.bullets && l.bullets.length) {
+            if (l.topic) h += '<div style="font-weight:600;margin:8px 0 2px">\uD83D\uDCCD '+esc(l.topic)+'</div>';
+            l.bullets.forEach(function(b){
+              h += '<div style="padding:2px 0 2px 12px">' +
+                '<div style="font-size:14px">\uD83D\uDFE2 '+esc(b.en)+'</div>' +
+                (b.hi ? '<div style="font-size:13px;color:var(--muted);margin-left:16px">'+esc(b.hi)+'</div>' : '') +
+                '</div>';
+            });
+          } else {
+            h += '<div style="padding:4px 0">' +
+              '<div style="font-size:14px">\uD83D\uDFE2 '+esc(l.en)+'</div>' +
+              (l.hi ? '<div style="font-size:13px;color:var(--muted);margin-left:18px">'+esc(l.hi)+'</div>' : '') +
+              '</div>';
+          }
+        });
+      });
+    });
+    el.innerHTML = h;
+  }
+  function loadOneLiners(){
+    return fetch('data/ca-oneliners.json?' + Date.now())
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(d){ OL = d; })
+      .catch(function(){ OL = null; });
+  }
+  var LESSON = null;
+  function loadLessonQuiz(){
+    return fetch('data/lesson-invented.json?' + Date.now())
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(d){ LESSON = d; })
+      .catch(function(){ LESSON = null; });
+  }
+  function renderLessonQuiz(){
+    var el = document.getElementById('lessonPanel');
+    var qs = (LESSON && LESSON.questions) || [];
+    if(!qs.length){ el.innerHTML = '<div class="empty">No lesson-made questions yet — the lane is still reading the courses.</div>'; return; }
+    var rank = { high:0, medium:1, low:2 };
+    qs = qs.slice().sort(function(a,b){ var ra = rank[a.relevance]; var rb = rank[b.relevance]; if(ra==null) ra=3; if(rb==null) rb=3; return ra-rb; });
+    function pill(t){ return '<span style="display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;border:1px solid var(--border);color:var(--muted);margin:0 6px 0 0">'+esc(t)+'</span>'; }
+    var h = '<h2 style="font-size:18px;margin-bottom:4px">\uD83E\uDDE0 From your course lessons</h2>' +
+      '<p style="color:var(--muted);font-size:12px;margin-bottom:10px">'+qs.length+' questions written from lesson paragraphs — each tagged by form, relevance and exam.</p>';
+    qs.slice(0,300).forEach(function(q,i){
+      var opts = (q.opts||[]).map(function(o,j){ var ok = (String(o).trim() === String(q.a||'').trim()); return '<div style="padding:4px 0;'+(ok?'color:var(--green);font-weight:600':'')+'">'+String.fromCharCode(65+j)+') '+esc(o)+(ok?' \u2713':'')+'</div>'; }).join('');
+      h += '<div style="padding:12px 0;border-bottom:1px solid var(--border)">' +
+        '<div style="margin-bottom:6px">' + (q.variant?pill(q.variant):'') + (q.relevance?pill('relevance: '+q.relevance):'') + (q.exams?pill('exam: '+q.exams):'') + '</div>' +
+        '<div style="font-size:14px;font-weight:600;margin-bottom:6px">'+(i+1)+'. '+esc(q.q)+'</div>' +
+        '<div style="font-size:13px">'+opts+'</div>' +
+        (q.solution?'<div style="font-size:12px;color:var(--muted);margin-top:6px">\uD83D\uDCA1 '+esc(q.solution)+'</div>':'') +
+        (q.lesson?'<div style="margin-top:6px"><a href="/'+esc(q.lesson)+'" style="color:var(--accent);font-size:12px">\uD83D\uDCD6 Read the lesson \u2192</a></div>':'') +
+        '</div>';
+    });
+    el.innerHTML = h;
+  }
+
+  document.querySelectorAll('.range-btn').forEach(function(b){
+    b.addEventListener('click', function(){ setRange(b.dataset.range); document.getElementById('dateSelect').value=''; document.getElementById('customDate').value=''; select(b.dataset.range, null); });
+  });
+  document.getElementById('olToggle').addEventListener('click', function(){
+    olOpen = !olOpen;
+    document.getElementById('onelinerPanel').style.display = olOpen ? 'block' : 'none';
+    document.querySelector('.quiz-card').style.display = olOpen ? 'none' : '';
+    if (olOpen) renderOneLiners();
+  });
+  document.getElementById('lessonToggle').addEventListener('click', function(){
+    var el = document.getElementById('lessonPanel');
+    var open = el.style.display !== 'none';
+    el.style.display = open ? 'none' : 'block';
+    document.querySelector('.quiz-card').style.display = open ? '' : 'none';
+    if (!open) renderLessonQuiz();
+  });
+  document.getElementById('langToggle').addEventListener('click', function(){
+    LANG = (LANG === 'en') ? 'hi' : 'en';
+    this.style.color = (LANG === 'hi') ? 'var(--accent)' : 'var(--muted)';
+    this.textContent = (LANG === 'hi') ? '\u0939\u093F\u0902\u0926\u0940 \u2713' : 'EN / \u0939\u093F\u0902\u0926\u0940';
+    if (session.length) renderQuestion();
+  });
+  var showAllShown = 0, SHOWALL_PAGE = 100;
+  function renderAll(reset){
+    var el = document.getElementById('showAllPanel');
+    if(reset) showAllShown = 0;
+    if(!session.length){ el.innerHTML = '<div class="empty">No questions in this selection.</div>'; return; }
+    // Paginate: never build thousands of DOM nodes at once (a one-year range
+    // would exhaust the browser tab). Render 100 at a time, with Load more.
+    showAllShown = Math.min(session.length, (showAllShown || 0) + SHOWALL_PAGE);
+    var h = '<h2 style="font-size:18px;margin-bottom:4px">\uD83D\uDCD6 All questions with answers</h2>' +
+      '<p style="color:var(--muted);font-size:12px;margin-bottom:10px">Showing '+showAllShown+' of '+session.length+' question(s) \u2014 '+(LANG==='hi'?'\u0939\u093F\u0902\u0926\u0940':'English')+'. Correct option marked \u2713.</p>';
+    session.slice(0, showAllShown).forEach(function(q,i){
+      var qtext = (LANG === 'hi' && q.question_hi) ? q.question_hi : q.question;
+      var qopts = (LANG === 'hi' && q.options_hi && q.options_hi.length === q.options.length) ? q.options_hi : q.options;
+      var qexpl = (LANG === 'hi' && q.explanation_hi) ? q.explanation_hi : q.explanation;
+      var opts = qopts.map(function(o,j){ var ok=(j===q.correct); return '<div style="padding:3px 0;'+(ok?'color:var(--green);font-weight:600':'')+'">'+String.fromCharCode(65+j)+') '+esc(o)+(ok?' \u2713':'')+'</div>'; }).join('');
+      h += '<div style="padding:12px 0;border-bottom:1px solid var(--border)">' +
+        '<div style="font-size:14px;font-weight:600;margin-bottom:6px">'+(i+1)+'. '+esc(qtext)+'</div>' +
+        '<div style="font-size:13px">'+opts+'</div>' +
+        (qexpl?'<div style="font-size:12px;color:var(--muted);margin-top:6px">\uD83D\uDCA1 '+esc(qexpl)+'</div>':'') +
+        '<div style="font-size:11px;color:var(--muted);margin-top:4px">'+esc(q.date)+' \u00b7 '+esc(q.topic)+'</div>' +
+      '</div>';
+    });
+    if(showAllShown < session.length){
+      h += '<button id="showAllMore" style="margin-top:14px;padding:10px 18px;border-radius:8px;border:none;background:var(--accent);color:#fff;font-weight:700;cursor:pointer">Load more ('+(session.length-showAllShown)+' left)</button>';
+    }
+    el.innerHTML = h;
+    var more = document.getElementById('showAllMore');
+    if(more) more.addEventListener('click', function(){ renderAll(false); });
+  }
+  document.getElementById('showAllToggle').addEventListener('click', function(){
+    var el = document.getElementById('showAllPanel');
+    var open = el.style.display !== 'none';
+    el.style.display = open ? 'none' : 'block';
+    document.querySelector('.quiz-card').style.display = open ? '' : 'none';
+    if (!open) renderAll(true);
+  });
+  document.getElementById('submitBtn').addEventListener('click', submitAnswer);
+  document.getElementById('nextBtn').addEventListener('click', nextQuestion);
+
+  Promise.all([loadQuiz(), loadOneLiners(), loadLessonQuiz()]).then(function(){
+    if(!ALL.length) return;
+    DATES = uniqDates();
+    ANCHOR = DATES.length ? DATES[0].date : todayStr();
+    buildDateSelect();
+    // Honour ?date=YYYY-MM-DD or ?range=today|week|month|6month from the home page.
+    var params = new URLSearchParams(location.search);
+    var pd = params.get('date');
+    var pr = params.get('range');
+    if (pd && /^\d{4}-\d{2}-\d{2}$/.test(pd)){ setRange(''); document.getElementById('dateSelect').value = pd; select(null, pd); }
+    else if (pr && ['today','week','month','6month','alldates'].indexOf(pr) !== -1){ setRange(pr); select(pr, null); }
+    else { select('today', null); }
+  });
+})();
+</script>
+<!-- vlymbooq-watermark --><style>#vlymbooq-mark{position:fixed;right:12px;bottom:10px;z-index:60;font:600 11px/1 Inter,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:rgba(242,230,208,.34);text-shadow:0 1px 2px rgba(0,0,0,.6);pointer-events:none;user-select:none}</style><div id="vlymbooq-mark" aria-hidden="true">vlymbooq</div></body>
+</html>
