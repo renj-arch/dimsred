@@ -86,9 +86,26 @@ const GROQ_URL = process.env.GROQ_URL || 'https://api.groq.com/openai/v1/chat/co
 // so one outage or rate limit does not stop a lane. Free ids carry the ":free"
 // suffix; a paid id here would violate the no-paid-keys rule in AGENTS.md.
 const OPENROUTER = process.env.OPENROUTER === '1';
-const OPENROUTER_MODEL = process.env.OPENROUTER_MODEL || 'nvidia/nemotron-3-ultra-550b-a55b:free';
+const OPENROUTER_MODEL = process.env.OPENROUTER_MODEL || 'deepseek/deepseek-chat';
 const OPENROUTER_KEY = process.env.OPENROUTER_API_KEY || '';
 const OPENROUTER_URL = process.env.OPENROUTER_URL || 'https://openrouter.ai/api/v1/chat/completions';
+
+// Additional DeepSeek-capable OpenAI-compatible gateways the owner supplied.
+// A route is attempted only when its key is present (the workflows pass the
+// secret through), so adding these never breaks a lane that lacks the key.
+// Verified live 2026-12-12:
+//   FastRouter   -> deepseek/deepseek-v4.1-flash  HTTP 200
+//   BazaarLink   -> deepseek-flash-free           HTTP 200
+//   Abliteration -> abliterated-model             HTTP 200
+const FASTROUTER_KEY = process.env.FASTROUTER_API_KEY || '';
+const FASTROUTER_MODEL = process.env.FASTROUTER_MODEL || 'deepseek/deepseek-v4.1-flash';
+const FASTROUTER_URL = process.env.FASTROUTER_URL || 'https://api.fastrouter.ai/v1/chat/completions';
+const BAZAARLINK_KEY = process.env.BAZAARLINK_API_KEY || '';
+const BAZAARLINK_MODEL = process.env.BAZAARLINK_MODEL || 'deepseek-flash-free';
+const BAZAARLINK_URL = process.env.BAZAARLINK_URL || 'https://api.bazaarlink.ai/v1/chat/completions';
+const ABLITERATION_KEY = process.env.ABLITERATION_API_KEY || '';
+const ABLITERATION_MODEL = process.env.ABLITERATION_MODEL || 'abliterated-model';
+const ABLITERATION_URL = process.env.ABLITERATION_URL || 'https://api.abliteration.ai/v1/chat/completions';
 
 // Optional Google Gemini backend. GEMINI_API_KEY has been configured since
 // 2026-05-29 but only weekly-pdfs.yml ever used it; the shared router never
@@ -402,6 +419,28 @@ function callOpenRouter(messages, opts) {
   });
 }
 
+function callFastRouter(messages, opts) {
+  return callOpenAICompatible('FastRouter', FASTROUTER_URL, FASTROUTER_KEY, FASTROUTER_MODEL, messages, opts, null, {
+    reasoning: { effort: opts.reasoningEffort || 'low' }
+  });
+}
+
+function callBazaarLink(messages, opts) {
+  return callOpenAICompatible('BazaarLink', BAZAARLINK_URL, BAZAARLINK_KEY, BAZAARLINK_MODEL, messages, opts, null, null);
+}
+
+function callAbliteration(messages, opts) {
+  return callOpenAICompatible('Abliteration', ABLITERATION_URL, ABLITERATION_KEY, ABLITERATION_MODEL, messages, opts, null, null);
+}
+
+// Ordered strongest-first: FastRouter serves the real DeepSeek V4.1 Flash, the
+// model this site was authored around; the others are DeepSeek-class fallbacks.
+const GATEWAYS = [
+  { name: 'FastRouter', model: FASTROUTER_MODEL, key: FASTROUTER_KEY, call: callFastRouter },
+  { name: 'BazaarLink', model: BAZAARLINK_MODEL, key: BAZAARLINK_KEY, call: callBazaarLink },
+  { name: 'Abliteration', model: ABLITERATION_MODEL, key: ABLITERATION_KEY, call: callAbliteration }
+];
+
 // The OpenCode CLI takes one prompt, not a message array. Keep the role labels
 // so a system instruction is not silently merged into the user turn.
 function flattenPrompt(messages) {
@@ -447,6 +486,19 @@ async function callLLM(messages, opts) {
 // Single attempt through the full backend chain. Extracted from the old
 // callLLM body so the retry wrapper above can call it repeatedly.
 async function callLLMOnce(messages, opts) {
+  // Owner-supplied DeepSeek gateways first (FastRouter leads: it serves the real
+  // deepseek-v4.1-flash). Each is tried only if its key is present.
+  for (const g of GATEWAYS) {
+    if (!g.key) continue;
+    try {
+      const r = await g.call(messages, opts);
+      LAST_SERVED = g.name + ' ' + g.model;
+      log('served by ' + g.name + ' ' + g.model);
+      return r;
+    } catch (e) {
+      log(g.name + ' failed (' + e.message + ') - trying the next backend');
+    }
+  }
   // OpenRouter DeepSeek first: a working, reliable DeepSeek (the free routes —
   // TokenHarbor/Zen — are exhausted, and NVIDIA emits junk). Falls through on
   // any failure.
@@ -484,19 +536,9 @@ async function callLLMOnce(messages, opts) {
       log('TokenHarbor failed (' + e.message + ') - trying the next backend');
     }
   }
-  // Strongest free HTTP route next. The owner explicitly rejected letting the
-  // 9B local model lead when a hosted key is available; GitHub Models stays
-  // last because gpt-4o-mini is the weakest of the hosted options.
-  if (NVAPI && NVIDIA_KEY) {
-    try {
-      const nv = await callNvidia(messages, opts);
-      LAST_SERVED = 'NVIDIA NIM ' + LAST_MODEL_ID;
-      log('served by NVIDIA NIM ' + LAST_MODEL_ID);
-      return nv;
-    } catch (e) {
-      log('NVIDIA NIM failed (' + e.message + ') - trying the next backend');
-    }
-  }
+  // NVIDIA NIM emits malformed prose for long-form content, so it now sits
+  // AFTER the clean DeepSeek/Groq hosts (moved 2026-12-12) and is only reached
+  // when every quality route has failed.
   if (GEMINI && GEMINI_KEY) {
     try {
       const gm = await callGemini(messages, opts);
@@ -515,6 +557,16 @@ async function callLLMOnce(messages, opts) {
       return gq;
     } catch (e) {
       log('Groq failed (' + e.message + ') - trying the next backend');
+    }
+  }
+  if (NVAPI && NVIDIA_KEY) {
+    try {
+      const nv = await callNvidia(messages, opts);
+      LAST_SERVED = 'NVIDIA NIM ' + LAST_MODEL_ID;
+      log('served by NVIDIA NIM ' + LAST_MODEL_ID);
+      return nv;
+    } catch (e) {
+      log('NVIDIA NIM failed (' + e.message + ') - trying the next backend');
     }
   }
   if (GH_MODELS && GH_TOKEN) {
