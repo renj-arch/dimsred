@@ -447,6 +447,19 @@ async function callLLM(messages, opts) {
 // Single attempt through the full backend chain. Extracted from the old
 // callLLM body so the retry wrapper above can call it repeatedly.
 async function callLLMOnce(messages, opts) {
+  // OpenRouter DeepSeek first: a working, reliable DeepSeek (the free routes —
+  // TokenHarbor/Zen — are exhausted, and NVIDIA emits junk). Falls through on
+  // any failure.
+  if (OPENROUTER && OPENROUTER_KEY) {
+    try {
+      const or = await callOpenRouter(messages, opts);
+      LAST_SERVED = 'OpenRouter ' + OPENROUTER_MODEL;
+      log('served by OpenRouter ' + OPENROUTER_MODEL);
+      return or;
+    } catch (e) {
+      log('OpenRouter failed (' + e.message + ') - trying the next backend');
+    }
+  }
   // The owner asked for the free DeepSeek route first. It runs through the
   // OpenCode CLI because Zen's raw API rejects free models with HTTP 429.
   // A missing CLI, exhausted free quota or any other failure falls through.
@@ -502,16 +515,6 @@ async function callLLMOnce(messages, opts) {
       return gq;
     } catch (e) {
       log('Groq failed (' + e.message + ') - trying the next backend');
-    }
-  }
-  if (OPENROUTER && OPENROUTER_KEY) {
-    try {
-      const or = await callOpenRouter(messages, opts);
-      LAST_SERVED = 'OpenRouter ' + OPENROUTER_MODEL;
-      log('served by OpenRouter ' + OPENROUTER_MODEL);
-      return or;
-    } catch (e) {
-      log('OpenRouter failed (' + e.message + ') - trying the next backend');
     }
   }
   if (GH_MODELS && GH_TOKEN) {

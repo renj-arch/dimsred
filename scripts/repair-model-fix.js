@@ -43,6 +43,18 @@ function spanEnd(out, openEnd) {
   }
   return -1;
 }
+function balanceTag(html, tag) {
+  var stripped = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ').replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ');
+  var re = new RegExp('<' + tag + '\\b|</' + tag + '>', 'gi'), open = 0, m;
+  while ((m = re.exec(stripped)) !== null) { if (m[0].charAt(1) === '/') { if (open > 0) open--; } else open++; }
+  if (open > 0) {
+    var body = html.lastIndexOf('</body>');
+    var closes = new Array(open + 1).join('</' + tag + '>');
+    html = body >= 0 ? html.slice(0, body) + closes + html.slice(body) : html + closes;
+    return { html: html, changed: true };
+  }
+  return { html: html, changed: false };
+}
 function balanceSpans(html) {
   // Drop stray </span> (no matching open) and close any unclosed <span> before
   // </body>, so an unwrap can never leave the layout mangled.
@@ -94,6 +106,13 @@ function repair(html) {
   if (swept !== out) { out = swept; changed = true; }
   var bal = balanceSpans(out);
   if (bal.changed) { out = bal.html; changed = true; }
+  // Structural tags: an unbalanced <div> is what makes a page's content leak and
+  // overlap. Append the missing closes just before </body>.
+  var TAGS = ['div', 'section', 'p', 'ul', 'ol', 'li', 'table', 'tr', 'td', 'th', 'details', 'strong', 'em', 'a'];
+  for (var ti = 0; ti < TAGS.length; ti++) {
+    var b = balanceTag(out, TAGS[ti]);
+    if (b.changed) { out = b.html; changed = true; }
+  }
   return { html: out, changed: changed };
 }
 
