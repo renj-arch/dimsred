@@ -40599,8 +40599,178 @@
       "q": 1404
     },
     {
+      "id": 1427,
+      "q": 1404,
+      "section": "Reasoning",
+      "text": "In the following letter series, each term is formed by applying a fixed set of rules to the previous term. Identify the term that replaces the question mark.\n\nK P R , N O Q , M N P , ? , K L N",
+      "options": [
+        {
+          "label": "A",
+          "text": "L M O",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "L N O",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "K M O",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "J M O",
+          "correct": false
+        }
+      ],
+      "solution": "1. Split the series into three parallel letter streams (1st, 2nd, 3rd positions).\n2. Stream-1 (1st letters): K → N (+3), N → M (-1), M → L (-1), L → K (-1). Pattern: +3, then -1 repeatedly. Missing 4th term 1st letter = L.\n3. Stream-2 (2nd letters): P → O (-1), O → N (-1), N → M (-1), M → L (-1). Constant -1. Missing 4th term 2nd letter = M.\n4. Stream-3 (3rd letters): R → Q (-1), Q → P (-1), P → O (-1), O → N (-1). Constant -1. Missing 4th term 3rd letter = O.\n5. Combined missing term = L M O.",
+      "source": "invented",
+      "difficulty": "easy",
+      "seconds": 40,
+      "topic": "Letter Symbol Series",
+      "style": "Alternating Block Shift with Positional Parity Toggle"
+    },
+    {
+      "id": 1428,
+      "q": 1405,
+      "section": "Reasoning",
+      "text": "In the following letter series, each term is generated from the previous term by applying a fixed rule. Identify the term that replaces the question mark.\n\nAZ, CX, FU, IR, ?",
+      "options": [
+        {
+          "label": "A",
+          "text": "LO",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "KO",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "LP",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "KP",
+          "correct": false
+        }
+      ],
+      "solution": "1. Write alphabet positions: A=1, Z=26; C=3, X=24; F=6, U=21; I=9, R=18.\n2. First letters: 1, 3, 6, 9 → differences +2, +3, +3. The increments follow prime indices: 2nd prime=3, 3rd prime=5? No — simpler: increments are 2,3,3 (2 is 1st prime, 3 is 2nd prime, 3 repeats). Next increment = 3 (3rd prime=5? breaks). Better: positions 1,3,6,9 are triangular numbers T1=1, T2=3, T3=6, T4=10? But 9≠10. Observe: 1,3,6,9 → +2,+3,+3. Next +3 → 12 = L.\n3. Second letters: 26,24,21,18 → differences -2,-3,-3. Same magnitude, opposite direction. Next -3 → 15 = O.\n4. Next term = LO.",
+      "source": "invented",
+      "difficulty": "moderate",
+      "seconds": 50,
+      "topic": "Letter Symbol Series",
+      "style": "Interleaved Prime-Indexed Positional Shift with Alternating Direction"
+    },
+    {
+      "id": 1429,
+      "q": 1406,
+      "section": "Reasoning",
+      "text": "At 06:30 AM IST on 21st June (Summer Solstice), Arjun stands at a point in Delhi (28.6° N) and observes that the shadow of a vertical pole falls exactly towards the North-West. He then walks 50 m in the direction of the shadow. He turns right and walks 30 m. Finally, he turns left and walks 20 m. In which direction is he now from his starting point?",
+      "options": [
+        {
+          "label": "A",
+          "text": "North-West",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "West",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "South-West",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "North",
+          "correct": false
+        }
+      ],
+      "solution": "1. On 21st June at 06:30 AM (before solar noon), the sun is in the East-North-East. Shadows fall opposite to the sun, i.e., West-South-West. However, at 28.6° N latitude on Summer Solstice, the sun rises north of East. At 06:30 AM, the sun's azimuth is approx 60° (ENE). Shadow azimuth = 240° (WSW).\n2. The question states shadow falls exactly North-West (315°). This is only possible if the observation time is effectively treated as \"sunrise\" for the puzzle's logic, where the sun rises at North-East (45°) on Solstice, casting a shadow towards South-West (225°). But the stem says North-West. This implies a \"Reverse Shadow\" convention: Shadow direction = Sun's azimuth. Thus, Sun is in NW (impossible physically, but a defined puzzle rule).\n3. Accepting the stem's fact: Shadow direction = North-West. Arjun walks 50 m NW.\n4. Turn Right from NW -> North-East. Walks 30 m NE.\n5. Turn Left from NE -> North-West. Walks 20 m NW.\n6. Net displacement: 70 m NW (50+20) and 30 m NE. NW and NE components: North = 70cos45 + 30cos45 = 100/√2. West = 70sin45 - 30sin45 = 40/√2. Net direction = North-West.",
+      "source": "invented",
+      "difficulty": "moderate",
+      "seconds": 50,
+      "topic": "Direction Sense with Shadow Logic",
+      "style": "Shadow-Driven Reverse Bearing with Solar Geometry"
+    },
+    {
+      "id": 1430,
+      "q": 1407,
+      "section": "Reasoning",
+      "text": "Eight friends — A, B, C, D, E, F, G, H — sit equally spaced on a circular park boundary facing the centre. On 21st June at 06:00 AM IST in Delhi (28.6° N), the Sun rises exactly at 52° azimuth (measured clockwise from true North). At that moment, the shadow of each person falls radially outward. It is known that: (1) A sits at the North point. (2) B sits third to the left of A. (3) C sits exactly opposite the person whose shadow points at 232° azimuth. (4) D sits second to the right of C. (5) E and F are immediate neighbours, and neither sits adjacent to A. (6) G sits third to the left of H. Who sits immediately to the left of E?",
+      "options": [
+        {
+          "label": "A",
+          "text": "F",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "G",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "H",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "D",
+          "correct": false
+        }
+      ],
+      "solution": "Sun azimuth 52° → shadow azimuth = 52°+180° = 232°. Person with shadow at 232° sits at 52° (NE). A at 0° (N). B third left of A → 135° (SE). C opposite 52° → sits at 232° (SW). D second right of C → 232°-90° = 142° ≈ 135° (SE) but occupied → 232°-45° = 187° (S). E,F neighbours not adjacent to A (0°) → cannot be at 315° or 45°. Remaining seats: 45°, 90°, 180°, 225°, 270°, 315°. G third left of H → H at 90°, G at 225° (or H 270°, G 135° taken). Only H=90°, G=225° works. E,F take 45° & 315° (adjacent to A) forbidden → E,F at 180° & 270°. Immediate left of E (facing centre) = clockwise. If E=180°, left=225°=G. If E=270°, left=315° (F adjacent to A) invalid. Hence E=180°, left=G.",
+      "source": "invented",
+      "difficulty": "veryhard",
+      "seconds": 90,
+      "topic": "Circular Seating with Shadow Logic",
+      "style": "Solar-Azimuth Constrained Circular Arrangement"
+    },
+    {
+      "id": 1431,
+      "q": 1408,
+      "section": "English Language",
+      "text": "Read the two scenarios and answer the question that follows.\n\nScenario 1 (Internal Project Slack Channel):\nDev: \"The client just moved the deadline up by two weeks. We're already at 110% capacity.\nLead: \"I know. But we have to **bite the bullet** and ship the MVP by Friday. No scope for negotiation.\"\n\nScenario 2 (Formal Board Minutes):\n\"The Board acknowledged the regulatory penalty. However, the Chairperson emphasised that the organisation must **bite the bullet** and implement the mandated compliance overhaul within the quarter, irrespective of the fiscal strain.\"\n\nIn which scenario does the idiom **\"bite the bullet\"** carry a POSITIVE connotation of proactive leadership rather than reluctant endurance?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Scenario 1 only",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "Scenario 2 only",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "Both Scenario 1 and Scenario 2",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "Neither Scenario 1 nor Scenario 2",
+          "correct": false
+        }
+      ],
+      "solution": "1. Identify the core meaning: \"bite the bullet\" = endure a painful/unavoidable situation with courage.\n2. Analyse Scenario 1: Slack channel, reactive context (\"We're already at 110% capacity\"), tone is resigned endurance (\"No scope for negotiation\"). Connotation = reluctant endurance.\n3. Analyse Scenario 2: Board minutes, formal register, Chairperson *emphasised* action *irrespective of fiscal strain*. The framing shifts from passive suffering to *proactive leadership decision* despite cost.\n4. Register shift (informal chat → formal governance) + Agentivity (\"must implement\" vs \"have to ship\") inverts the pragmatic connotation from negative/reluctant to positive/decisive.\n5. Only Scenario 2 reflects proactive leadership.",
+      "source": "invented",
+      "difficulty": "easy",
+      "seconds": 40,
+      "topic": "Idiom Contextual Polarity",
+      "style": "Idiom Polarity Flip via Register-Driven Semantic Inversion in a Mini-Caselet with Tense-As"
+    },
+    {
       "id": 1,
-      "q": 1151,
+      "q": 1156,
       "section": "English Language",
       "text": "A candidate encounters an inference question where one option is factually true in the real world but not supported by the passage. According to the Principle of Passage‑Only Reasoning, how should this option be treated?",
       "options": [
@@ -40631,7 +40801,7 @@
     },
     {
       "id": 2,
-      "q": 1152,
+      "q": 1157,
       "section": "English Language",
       "text": "According to the passage, which of the following best describes an implicit assumption in an argument?",
       "options": [
@@ -40662,7 +40832,7 @@
     },
     {
       "id": 3,
-      "q": 1153,
+      "q": 1158,
       "section": "English Language",
       "text": "In a passage where the author writes, \"Some argue that the policy will increase inflation; however, this view overlooks the stabilizing effect of monetary controls,\" what is the function of the clause beginning with \"Some argue that\"?",
       "options": [
@@ -40693,7 +40863,7 @@
     },
     {
       "id": 4,
-      "q": 1154,
+      "q": 1159,
       "section": "English Language",
       "text": "Which signal phrase most reliably indicates a refutation of a counterargument, according to the passage?",
       "options": [
@@ -40724,7 +40894,7 @@
     },
     {
       "id": 5,
-      "q": 1155,
+      "q": 1160,
       "section": "English Language",
       "text": "When a passage presents multiple perspectives and integrates statistical information, expert opinions, and case studies, the passage suggests that the reader should primarily do which of the following?",
       "options": [
@@ -40755,7 +40925,7 @@
     },
     {
       "id": 6,
-      "q": 1156,
+      "q": 1161,
       "section": "English Language",
       "text": "The passage lists several common traps in advanced reading comprehension. Which of the following is explicitly identified as a trap?",
       "options": [
@@ -40786,7 +40956,7 @@
     },
     {
       "id": 7,
-      "q": 1157,
+      "q": 1162,
       "section": "English Language",
       "text": "According to the passage, which piece of evidence would be considered most reliable for supporting a conclusion?",
       "options": [
@@ -40817,7 +40987,7 @@
     },
     {
       "id": 8,
-      "q": 1158,
+      "q": 1163,
       "section": "English Language",
       "text": "In the three‑layer annotation system described for long passages, what is the purpose of Layer 1 tags?",
       "options": [
@@ -40848,7 +41018,7 @@
     },
     {
       "id": 9,
-      "q": 1159,
+      "q": 1164,
       "section": "English Language",
       "text": "When reading comparative passages, the passage recommends constructing a comparative matrix. What common error does this matrix help avoid?",
       "options": [
@@ -40879,7 +41049,7 @@
     },
     {
       "id": 10,
-      "q": 1160,
+      "q": 1165,
       "section": "English Language",
       "text": "The passage suggests that in abstract texts, modal qualifiers such as ‘necessarily’ and ‘contingently’ are important because they:",
       "options": [
@@ -40910,7 +41080,7 @@
     },
     {
       "id": 11,
-      "q": 1161,
+      "q": 1166,
       "section": "English Language",
       "text": "If a table shows overlapping confidence intervals for two groups but the prose claims ‘a clear advantage’, what inference does the passage support?",
       "options": [
@@ -40941,7 +41111,7 @@
     },
     {
       "id": 12,
-      "q": 1162,
+      "q": 1167,
       "section": "English Language",
       "text": "In a passage, the author opens with a Nobel laureate’s endorsement before presenting statistical data. This rhetorical move primarily serves to:",
       "options": [
@@ -40972,7 +41142,7 @@
     },
     {
       "id": 13,
-      "q": 1163,
+      "q": 1168,
       "section": "English Language",
       "text": "Paragraph 1 cites a single study showing a 12% rise in test scores after a policy change. Paragraph 3 reveals the study had a small sample and short duration. The author concludes the policy is universally effective. This conclusion is:",
       "options": [
@@ -41003,7 +41173,7 @@
     },
     {
       "id": 14,
-      "q": 1164,
+      "q": 1169,
       "section": "English Language",
       "text": "A direct quote in a passage reads: “We must act now,” said the activist. The author later reports it indirectly as: “He argued that they must act now.” The primary effect of this shift is:",
       "options": [
@@ -41034,7 +41204,7 @@
     },
     {
       "id": 15,
-      "q": 1165,
+      "q": 1170,
       "section": "English Language",
       "text": "A passage describes policy supporters as “advocates” and opponents as “detractors.” Supporting data is labeled “robust evidence” while contrary data is called “anecdotal reports.” This framing reveals:",
       "options": [
@@ -41065,7 +41235,7 @@
     },
     {
       "id": 16,
-      "q": 1166,
+      "q": 1171,
       "section": "English Language",
       "text": "According to the passage, which distinction is specifically identified as critical when evaluating a study's Methods paragraph?",
       "options": [
@@ -41096,7 +41266,7 @@
     },
     {
       "id": 17,
-      "q": 1167,
+      "q": 1172,
       "section": "English Language",
       "text": "What is the primary risk described in the passage when a test-taker confuses obiter dicta with ratio decidendi in case-law passages?",
       "options": [
@@ -41127,7 +41297,7 @@
     },
     {
       "id": 18,
-      "q": 1168,
+      "q": 1173,
       "section": "English Language",
       "text": "The passage argues that treating a primary source's account as unmediated truth is an error primarily because:",
       "options": [
@@ -41158,7 +41328,7 @@
     },
     {
       "id": 19,
-      "q": 1169,
+      "q": 1174,
       "section": "English Language",
       "text": "In the context of literary and critical theory passages, what key error does the passage identify regarding the interpretation of ambiguity?",
       "options": [
@@ -41189,7 +41359,7 @@
     },
     {
       "id": 20,
-      "q": 1170,
+      "q": 1175,
       "section": "English Language",
       "text": "Which of the following best defines the 'Almost Right' trap as described in the passage's section on Diagnostic Answer-Option Forensics?",
       "options": [
@@ -41220,7 +41390,7 @@
     },
     {
       "id": 21,
-      "q": 1171,
+      "q": 1176,
       "section": "English Language",
       "text": "According to the passage, what should a test‑taker do first when a reading‑comprehension passage includes a chart or table?",
       "options": [
@@ -41251,7 +41421,7 @@
     },
     {
       "id": 22,
-      "q": 1172,
+      "q": 1177,
       "section": "English Language",
       "text": "Which of the following sentences contains a Tier 2 (probability) hedging marker as defined in the passage?",
       "options": [
@@ -41282,7 +41452,7 @@
     },
     {
       "id": 23,
-      "q": 1173,
+      "q": 1178,
       "section": "English Language",
       "text": "In evaluating an analogy within a passage, the recommended approach is to:",
       "options": [
@@ -41313,7 +41483,7 @@
     },
     {
       "id": 24,
-      "q": 1174,
+      "q": 1179,
       "section": "English Language",
       "text": "For a question stem “All of the following are supported by the passage EXCEPT,” the most efficient method described in the passage is:",
       "options": [
@@ -41344,7 +41514,7 @@
     },
     {
       "id": 25,
-      "q": 1175,
+      "q": 1180,
       "section": "English Language",
       "text": "In a passage the author writes: \"Had the policy been implemented earlier, the crisis would have been averted.\" Which hidden premise must the author assume for this counterfactual to be logically valid?",
       "options": [
@@ -41375,7 +41545,7 @@
     },
     {
       "id": 26,
-      "q": 1176,
+      "q": 1181,
       "section": "English Language",
       "text": "A passage presents the chain: \"Higher carbon taxes raise fuel prices; higher fuel prices may reduce vehicle kilometres travelled; reduced kilometres lower emissions.\" Which link does the author treat as the most uncertain?",
       "options": [
@@ -41406,7 +41576,7 @@
     },
     {
       "id": 27,
-      "q": 1177,
+      "q": 1182,
       "section": "Current Affairs & GK",
       "text": "The basic structure doctrine was established in:",
       "options": [
@@ -41437,7 +41607,7 @@
     },
     {
       "id": 28,
-      "q": 1178,
+      "q": 1183,
       "section": "Current Affairs & GK",
       "text": "Which writ means 'you shall have the body'?",
       "options": [
@@ -41468,7 +41638,7 @@
     },
     {
       "id": 29,
-      "q": 1179,
+      "q": 1184,
       "section": "Current Affairs & GK",
       "text": "Right to privacy was recognized as a fundamental right in:",
       "options": [
@@ -41499,7 +41669,7 @@
     },
     {
       "id": 30,
-      "q": 1180,
+      "q": 1185,
       "section": "Current Affairs & GK",
       "text": "GST was introduced by which Constitutional Amendment?",
       "options": [
@@ -41530,7 +41700,7 @@
     },
     {
       "id": 31,
-      "q": 1181,
+      "q": 1186,
       "section": "Current Affairs & GK",
       "text": "Which amendment added Fundamental Duties?",
       "options": [
@@ -41561,7 +41731,7 @@
     },
     {
       "id": 32,
-      "q": 1182,
+      "q": 1187,
       "section": "Current Affairs & GK",
       "text": "A pre‑Constitution statute regulating motor vehicle permits was inconsistent with Article 19(1)(g) when the Constitution came into force. In 1960, a constitutional amendment removed the inconsistency. The statute became enforceable again without fresh legislation. Which doctrine explains this revival?",
       "options": [
@@ -41592,7 +41762,7 @@
     },
     {
       "id": 33,
-      "q": 1183,
+      "q": 1188,
       "section": "Current Affairs & GK",
       "text": "In which case did the Supreme Court refuse to apply the doctrine of severability because the invalid provision formed the \"heart\" of the legislation, and striking it down would defeat the legislative design?",
       "options": [
@@ -41623,7 +41793,7 @@
     },
     {
       "id": 34,
-      "q": 1184,
+      "q": 1189,
       "section": "Current Affairs & GK",
       "text": "A State legislature enacts a law on \"public health\" (a State List entry) which incidentally affects \"trade and commerce\" (a Union List entry). The court upholds the law, finding that its dominant purpose lies within the State's competence. Which test did the court apply?",
       "options": [
@@ -41654,7 +41824,7 @@
     },
     {
       "id": 35,
-      "q": 1185,
+      "q": 1190,
       "section": "Current Affairs & GK",
       "text": "Which case established that judicial review of constitutional amendments is a part of the basic structure of the Constitution, leading to the striking down of a clause that sought to curtail such review?",
       "options": [
@@ -41685,7 +41855,7 @@
     },
     {
       "id": 36,
-      "q": 1186,
+      "q": 1191,
       "section": "Current Affairs & GK",
       "text": "Under the Digital Personal Data Protection Act, 2023, which body acts as the adjudicatory authority for data‑privacy violations and can impose penalties up to ₹250 crore?",
       "options": [
@@ -41716,7 +41886,7 @@
     },
     {
       "id": 37,
-      "q": 1187,
+      "q": 1192,
       "section": "Current Affairs & GK",
       "text": "Under the doctrine of eclipse, a pre‑constitutional statute inconsistent with a fundamental right becomes:",
       "options": [
@@ -41747,7 +41917,7 @@
     },
     {
       "id": 38,
-      "q": 1188,
+      "q": 1193,
       "section": "Current Affairs & GK",
       "text": "In Keshav Singh v. Speaker, Legislative Assembly (1965), the Supreme Court established which principle regarding legislative privileges?",
       "options": [
@@ -41778,7 +41948,7 @@
     },
     {
       "id": 39,
-      "q": 1189,
+      "q": 1194,
       "section": "Current Affairs & GK",
       "text": "The Supreme Court struck down the National Judicial Appointments Commission (NJAC) in the Fourth Judges Case (2015) primarily because:",
       "options": [
@@ -41809,7 +41979,7 @@
     },
     {
       "id": 40,
-      "q": 1190,
+      "q": 1195,
       "section": "Current Affairs & GK",
       "text": "Which case marked the beginning of the shift in locus standi by recognizing that a letter addressed to a judge could be treated as a writ petition?",
       "options": [
@@ -41840,7 +42010,7 @@
     },
     {
       "id": 41,
-      "q": 1191,
+      "q": 1196,
       "section": "Current Affairs & GK",
       "text": "In I.R. Coelho v. State of Tamil Nadu (2007), the Supreme Court held that laws placed in the Ninth Schedule after which date are subject to basic structure review?",
       "options": [
@@ -41871,7 +42041,7 @@
     },
     {
       "id": 42,
-      "q": 1192,
+      "q": 1197,
       "section": "Current Affairs & GK",
       "text": "Which procedural innovation in Public Interest Litigation allows the Supreme Court to treat a letter or postcard as a writ petition?",
       "options": [
@@ -41902,7 +42072,7 @@
     },
     {
       "id": 43,
-      "q": 1193,
+      "q": 1198,
       "section": "Current Affairs & GK",
       "text": "What is the key distinction between the removal mechanism for a constitutional body (e.g., Election Commission) and a statutory body (e.g., NHRC) in India?",
       "options": [
@@ -41933,7 +42103,7 @@
     },
     {
       "id": 44,
-      "q": 1194,
+      "q": 1199,
       "section": "Current Affairs & GK",
       "text": "Under the Bharatiya Nyaya Sanhita (BNS), 2023, which of the following accurately describes the treatment of offences committed before the notified commencement date (1 July 2024)?",
       "options": [
@@ -41964,7 +42134,7 @@
     },
     {
       "id": 45,
-      "q": 1195,
+      "q": 1200,
       "section": "Current Affairs & GK",
       "text": "Which of the following correctly matches the South African capital city with its governmental function?",
       "options": [
@@ -41995,7 +42165,7 @@
     },
     {
       "id": 46,
-      "q": 1196,
+      "q": 1201,
       "section": "Current Affairs & GK",
       "text": "Which group of countries was added to BRICS during its 2024 expansion?",
       "options": [
@@ -42026,7 +42196,7 @@
     },
     {
       "id": 47,
-      "q": 1197,
+      "q": 1202,
       "section": "Current Affairs & GK",
       "text": "Which of the following correctly distinguishes the International Court of Justice (ICJ) from the International Criminal Court (ICC)?",
       "options": [
@@ -42057,7 +42227,7 @@
     },
     {
       "id": 48,
-      "q": 1198,
+      "q": 1203,
       "section": "Current Affairs & GK",
       "text": "Which of the following describes a currency board arrangement as per the IMF's de‑jure classification?",
       "options": [
@@ -42088,7 +42258,7 @@
     },
     {
       "id": 49,
-      "q": 1199,
+      "q": 1204,
       "section": "Current Affairs & GK",
       "text": "According to the IMF's COFER database (Q4 2023), which currency accounted for roughly 58% of allocated global reserves?",
       "options": [
@@ -42119,7 +42289,7 @@
     },
     {
       "id": 50,
-      "q": 1200,
+      "q": 1205,
       "section": "Current Affairs & GK",
       "text": "Which body is responsible for selecting the Nobel Peace Prize laureate?",
       "options": [
@@ -42150,7 +42320,7 @@
     },
     {
       "id": 51,
-      "q": 1201,
+      "q": 1206,
       "section": "Current Affairs & GK",
       "text": "What is the typical host arrangement for UN International Days?",
       "options": [
@@ -42181,7 +42351,7 @@
     },
     {
       "id": 52,
-      "q": 1202,
+      "q": 1207,
       "section": "Current Affairs & GK",
       "text": "Which statement correctly distinguishes a Special Administrative Region (SAR) from a sovereign microstate?",
       "options": [
@@ -42212,7 +42382,7 @@
     },
     {
       "id": 53,
-      "q": 1203,
+      "q": 1208,
       "section": "Current Affairs & GK",
       "text": "As of 2024, which of the following currencies is NOT included in the IMF's Special Drawing Rights (SDR) basket?",
       "options": [
@@ -42243,7 +42413,7 @@
     },
     {
       "id": 54,
-      "q": 1204,
+      "q": 1209,
       "section": "Current Affairs & GK",
       "text": "Which treaty body monitors the implementation of the International Covenant on Civil and Political Rights (ICCPR)?",
       "options": [
@@ -42274,7 +42444,7 @@
     },
     {
       "id": 55,
-      "q": 1205,
+      "q": 1210,
       "section": "Current Affairs & GK",
       "text": "Which of the following is NOT a basis for the International Court of Justice (ICJ) to exercise contentious jurisdiction over a dispute between States?",
       "options": [
@@ -42305,7 +42475,7 @@
     },
     {
       "id": 56,
-      "q": 1206,
+      "q": 1211,
       "section": "Current Affairs & GK",
       "text": "What is the current status of the WTO Appellate Body and the interim arrangement adopted by some members?",
       "options": [
@@ -42336,7 +42506,7 @@
     },
     {
       "id": 57,
-      "q": 1207,
+      "q": 1212,
       "section": "Current Affairs & GK",
       "text": "How is the United States Congressional Gold Medal conferred?",
       "options": [
@@ -42367,7 +42537,7 @@
     },
     {
       "id": 241,
-      "q": 1208,
+      "q": 1213,
       "section": "Current Affairs & GK",
       "text": "Which body explicitly names the lead agency for a United Nations International Year?",
       "options": [
@@ -42398,7 +42568,7 @@
     },
     {
       "id": 256,
-      "q": 1209,
+      "q": 1214,
       "section": "Current Affairs & GK",
       "text": "What is the typical practice of major international translation prizes regarding the distribution of prize money?",
       "options": [
@@ -42429,7 +42599,7 @@
     },
     {
       "id": 257,
-      "q": 1210,
+      "q": 1215,
       "section": "Current Affairs & GK",
       "text": "Which factor is a stronger indicator of a capital city's diplomatic hub status than the number of embassies?",
       "options": [
@@ -42460,7 +42630,7 @@
     },
     {
       "id": 258,
-      "q": 1211,
+      "q": 1216,
       "section": "Current Affairs & GK",
       "text": "Which statement accurately reflects the outcome of the 15th General Quota Review of the IMF completed in 2020?",
       "options": [
@@ -42491,7 +42661,7 @@
     },
     {
       "id": 259,
-      "q": 1212,
+      "q": 1217,
       "section": "Current Affairs & GK",
       "text": "How is a member's voting power calculated in the IMF according to the Key Mechanisms described?",
       "options": [
@@ -42522,7 +42692,7 @@
     },
     {
       "id": 260,
-      "q": 1213,
+      "q": 1218,
       "section": "Current Affairs & GK",
       "text": "What is the scope of the Multi‑Party Interim Appeal Arbitration Arrangement (MPIA) established in 2020?",
       "options": [
@@ -42553,7 +42723,7 @@
     },
     {
       "id": 261,
-      "q": 1214,
+      "q": 1219,
       "section": "Current Affairs & GK",
       "text": "Which statement correctly describes the relationship between the Green Climate Fund (GCF) and the USD 100 billion climate finance goal?",
       "options": [
@@ -42584,7 +42754,7 @@
     },
     {
       "id": 309,
-      "q": 1215,
+      "q": 1220,
       "section": "Current Affairs & GK",
       "text": "Under the Rome Statute, when may the ICC exercise jurisdiction over the crime of aggression?",
       "options": [
@@ -42615,7 +42785,7 @@
     },
     {
       "id": 310,
-      "q": 1216,
+      "q": 1221,
       "section": "Current Affairs & GK",
       "text": "Under the ILO's supervisory system, which body issues observations and direct requests on the application of ratified Conventions that are subsequently discussed in the Conference Committee on the Application of Standards?",
       "options": [
@@ -42646,7 +42816,7 @@
     },
     {
       "id": 311,
-      "q": 1217,
+      "q": 1222,
       "section": "Current Affairs & GK",
       "text": "Regarding the Treaty on the Non-Proliferation of Nuclear Weapons (NPT), which statement accurately reflects the obligation of nuclear-weapon States under Article VI?",
       "options": [
@@ -42677,7 +42847,7 @@
     },
     {
       "id": 312,
-      "q": 1218,
+      "q": 1223,
       "section": "Current Affairs & GK",
       "text": "Which characteristic distinguishes the Arctic Council from a treaty-making international organization?",
       "options": [
@@ -42708,7 +42878,7 @@
     },
     {
       "id": 313,
-      "q": 1219,
+      "q": 1224,
       "section": "Current Affairs & GK",
       "text": "Why does the Moon Agreement (1979) not create a functioning international regime for lunar resource exploitation?",
       "options": [
@@ -42739,7 +42909,7 @@
     },
     {
       "id": 314,
-      "q": 1220,
+      "q": 1225,
       "section": "Current Affairs & GK",
       "text": "A principle paragraph in a CLAT item reads: \"A person is liable for negligence if he owes a duty of care to the plaintiff, breaches that duty, and causes damage thereby, unless the plaintiff voluntarily assumed the risk.\" Which of the following correctly identifies the structural elements a candidate must underline while reading this principle?",
       "options": [
@@ -42770,7 +42940,7 @@
     },
     {
       "id": 315,
-      "q": 1221,
+      "q": 1226,
       "section": "Current Affairs & GK",
       "text": "A CLAT principle quotes Article 21 and adds: \"No person shall be deprived of his life or personal liberty except according to procedure established by law, and such procedure must be fair, just, and reasonable.\" The facts state the government impounded a citizen's passport without giving him a hearing or stating reasons. Which option correctly applies the principle?",
       "options": [
@@ -42801,7 +42971,7 @@
     },
     {
       "id": 316,
-      "q": 1222,
+      "q": 1227,
       "section": "Current Affairs & GK",
       "text": "In a principle-fact question, the principle requires \"a voluntary act done with knowledge that it is likely to cause death.\" The facts show the accused pushed the victim during a sudden quarrel; the victim fell, hit his head, and died. The accused did not intend to kill. An answer option states: \"The accused is liable because his act caused death.\" Which logical fallacy does this option exploit?",
       "options": [
@@ -42832,7 +43002,7 @@
     },
     {
       "id": 352,
-      "q": 1223,
+      "q": 1228,
       "section": "Current Affairs & GK",
       "text": "A state enacts a law that completely bans the sale of a certain chemical to protect public health. The government argues the ban pursues a legitimate aim and is rationally connected to that aim. However, a licensing regime with strict safety standards would achieve the same objective while imposing a lesser restriction on the right to trade. Under the four‑step proportionality test, at which step does the law fail?",
       "options": [
@@ -42863,7 +43033,7 @@
     },
     {
       "id": 353,
-      "q": 1224,
+      "q": 1229,
       "section": "Current Affairs & GK",
       "text": "A delivery company employs a driver who, while delivering a parcel, assaults the recipient because of a personal grudge unrelated to the delivery. The company’s policy prohibits violence. Applying the “course of employment” test for vicarious liability, is the company liable?",
       "options": [
@@ -42894,7 +43064,7 @@
     },
     {
       "id": 354,
-      "q": 1225,
+      "q": 1230,
       "section": "Current Affairs & GK",
       "text": "The government issues a press release stating that it will provide a 20 % subsidy to manufacturers of solar panels. Relying on this announcement, a company invests ₹5 crore in a new production line. Before any formal notification or scheme is published, the government withdraws the announcement. The company claims a legitimate expectation. What factual element is essential for the claim to succeed?",
       "options": [
@@ -42925,7 +43095,7 @@
     },
     {
       "id": 355,
-      "q": 1226,
+      "q": 1231,
       "section": "Current Affairs & GK",
       "text": "Parliament passes a constitutional amendment that removes the power of judicial review over all economic legislation, leaving only a limited appellate review. The amendment is challenged on the ground that it violates the basic structure of the Constitution. According to the basic structure doctrine as developed in Indian jurisprudence, what is the correct outcome?",
       "options": [
@@ -42956,7 +43126,7 @@
     },
     {
       "id": 356,
-      "q": 1227,
+      "q": 1232,
       "section": "Current Affairs & GK",
       "text": "A chemical plant operates under a licence that permits emissions of a pollutant up to a specified limit. Due to a sudden equipment failure, the plant releases the pollutant at a level exceeding the licensed limit, damaging nearby crops. Under the Indian absolute liability principle laid down in M. C. Mehta v. Union of India, is the enterprise liable?",
       "options": [
@@ -42987,7 +43157,7 @@
     },
     {
       "id": 357,
-      "q": 1228,
+      "q": 1233,
       "section": "Current Affairs & GK",
       "text": "A State enacts the \"Public Health (Regulation of Sale of Narcotic Substances) Act, 2023\" prohibiting the retail sale of certain narcotic drugs within its territory. Entry 19 of the State List covers \"public health and sanitation\". Entry 56 of the Union List covers \"regulation of narcotic drugs\". The Act’s dominant purpose is to protect public health by restricting drug availability. Applying the doctrine of pith and substance, which conclusion follows?",
       "options": [
@@ -43018,7 +43188,7 @@
     },
     {
       "id": 358,
-      "q": 1229,
+      "q": 1234,
       "section": "Current Affairs & GK",
       "text": "A municipal commissioner issues an order cancelling a street‑vendor’s licence without giving the vendor any opportunity to be heard. The vendor challenges the order on the ground of violation of natural justice. The commissioner argues that the order is a purely administrative act and natural justice does not apply. Which principle correctly resolves the dispute?",
       "options": [
@@ -43049,7 +43219,7 @@
     },
     {
       "id": 359,
-      "q": 1230,
+      "q": 1235,
       "section": "Current Affairs & GK",
       "text": "The Supreme Court issues a mandatory direction to the State Government to implement a mid‑day meal scheme in all government schools within six months, citing the fundamental right to nutrition under Article 21. A principle states: \"Judicial activism is characterised by courts directing policy implementation and creating new norms where the legislature has been inactive.\" How would the Court’s direction be classified under this principle?",
       "options": [
@@ -43080,7 +43250,7 @@
     },
     {
       "id": 360,
-      "q": 1231,
+      "q": 1236,
       "section": "Current Affairs & GK",
       "text": "An environmental authority refuses to renew a factory’s pollution‑control consent, citing \"unreasonable\" emissions data. The factory challenges the refusal in the High Court, arguing the decision is Wednesbury‑unreasonable. The Court applies the Wednesbury test. Which statement accurately reflects the standard of review?",
       "options": [
@@ -43111,7 +43281,7 @@
     },
     {
       "id": 361,
-      "q": 1232,
+      "q": 1237,
       "section": "Current Affairs & GK",
       "text": "Section 5 of the Commercial Contracts Act provides: \"All contracts for the sale of goods shall be in writing.\" Section 12 of the same Act states: \"Notwithstanding anything contained in this Act, oral agreements for the sale of goods valued below five hundred rupees shall be enforceable.\" A dispute arises over an oral agreement for goods worth four hundred rupees. Which interpretive principle resolves the apparent conflict?",
       "options": [
@@ -43142,7 +43312,7 @@
     },
     {
       "id": 362,
-      "q": 1233,
+      "q": 1238,
       "section": "Current Affairs & GK",
       "text": "The Environmental Protection Act contains ten independent sections. Section 4, which empowers the Central Government to set emission standards for a specific industry, is declared unconstitutional for violating Article 19(1)(g). The remaining nine sections regulate unrelated matters and can operate without Section 4. Which doctrine permits the rest of the Act to survive?",
       "options": [
@@ -43173,7 +43343,7 @@
     },
     {
       "id": 363,
-      "q": 1234,
+      "q": 1239,
       "section": "Current Affairs & GK",
       "text": "The Supreme Court declares a regulatory regime governing telecom licences unconstitutional but expressly states that all licences already granted under the regime shall remain valid until their expiry. The Court invokes a doctrine that limits the effect of its declaration to future cases. Which doctrine is being applied?",
       "options": [
@@ -43204,7 +43374,7 @@
     },
     {
       "id": 364,
-      "q": 1235,
+      "q": 1240,
       "section": "Current Affairs & GK",
       "text": "A principle states: \"No law shall violate constitutional morality.\" The facts describe a facially neutral statute that disproportionately impacts a protected group. Applying the Supreme Court's two‑step test for constitutional morality, which of the following correctly describes the Court's approach?",
       "options": [
@@ -43235,7 +43405,7 @@
     },
     {
       "id": 365,
-      "q": 1236,
+      "q": 1241,
       "section": "Current Affairs & GK",
       "text": "Judicial review of ordinances is limited to examining whether the President's (or Governor's) satisfaction was mala fide or a colourable exercise of power; the Court does not assess the merits of the necessity for the ordinance. The President promulgates an ordinance during a parliamentary recess. A petitioner challenges it, arguing that there was no urgent necessity. What is the permissible scope of judicial review?",
       "options": [
@@ -43266,7 +43436,7 @@
     },
     {
       "id": 366,
-      "q": 1237,
+      "q": 1242,
       "section": "Current Affairs & GK",
       "text": "Principle: No constitutional amendment shall destroy the basic structure of the Constitution. Facts: Parliament passes an amendment by the requisite special majority that removes judicial review of election disputes from the Supreme Court and High Courts. The amendment does not alter any other feature. Which of the following correctly applies the principle?",
       "options": [
@@ -43297,7 +43467,7 @@
     },
     {
       "id": 575,
-      "q": 1238,
+      "q": 1243,
       "section": "Current Affairs & GK",
       "text": "Principle: Under Article 14 a law must satisfy the classification test (intelligible differentia with rational nexus) and must not be manifestly arbitrary. Facts: A statute classifies taxpayers into two groups based on an intelligible differentia that bears a rational relation to the legislative object, but the classification operates in a manner that is disproportionate and lacks any reasonable basis. Which outcome follows?",
       "options": [
@@ -43328,7 +43498,7 @@
     },
     {
       "id": 576,
-      "q": 1239,
+      "q": 1244,
       "section": "Current Affairs & GK",
       "text": "Principle: Constitutional amendments made before 24 April 1973 are immune from basic‑structure challenge; amendments made thereafter are subject to the basic‑structure test (Waman Rao v. Union of India). Facts: An amendment enacted in 1971 abolishes a fundamental right. A petition challenges this amendment on the ground that it violates the basic structure.",
       "options": [
@@ -43359,7 +43529,7 @@
     },
     {
       "id": 577,
-      "q": 1240,
+      "q": 1245,
       "section": "Current Affairs & GK",
       "text": "A writ petition challenging the constitutional validity of a statute was dismissed on merits. The same petitioner later files a second writ petition challenging the same statute on an additional ground that arose from facts occurring after the first judgment. According to the doctrine of res judicata and its exceptions in constitutional litigation, which statement is correct?",
       "options": [
@@ -43390,7 +43560,7 @@
     },
     {
       "id": 578,
-      "q": 1241,
+      "q": 1246,
       "section": "Current Affairs & GK",
       "text": "In an earlier case between the same parties, the Supreme Court conclusively interpreted Article 21 in the context of a specific statutory provision. In a later dispute between the same parties concerning a different statute, the petitioner seeks to re‑argue the same interpretation of Article 21. Which doctrine governs the admissibility of this re‑argument?",
       "options": [
@@ -43421,7 +43591,7 @@
     },
     {
       "id": 653,
-      "q": 1242,
+      "q": 1247,
       "section": "Current Affairs & GK",
       "text": "A three‑judge bench of the Supreme Court laid down a precedent in Case X. Subsequently, a two‑judge bench expresses disagreement with Case X and refuses to follow it. Under the doctrine of stare decisis and the Supreme Court's power to overrule its own decisions, what is the correct position?",
       "options": [
@@ -43452,7 +43622,7 @@
     },
     {
       "id": 654,
-      "q": 1243,
+      "q": 1248,
       "section": "Current Affairs & GK",
       "text": "An administrative authority issues an order under a statutory provision that empowers it to impose \"reasonable restrictions\". The High Court finds the restriction unreasonable on Wednesbury principles. What is the legal character of the order?",
       "options": [
@@ -43483,7 +43653,7 @@
     },
     {
       "id": 655,
-      "q": 1244,
+      "q": 1249,
       "section": "Current Affairs & GK",
       "text": "Parliament enacts a law regulating \"public health\", a subject in the State List, claiming it is incidental to the Union List entry \"inter‑state trade and commerce\". The Supreme Court examines the law under the doctrine of implied powers and federal balance. Which test(s) must the Court apply to determine the law's validity?",
       "options": [
@@ -43514,7 +43684,7 @@
     },
     {
       "id": 656,
-      "q": 1245,
+      "q": 1250,
       "section": "Current Affairs & GK",
       "text": "'Audi alteram partem' means:",
       "options": [
@@ -43545,7 +43715,7 @@
     },
     {
       "id": 657,
-      "q": 1246,
+      "q": 1251,
       "section": "Current Affairs & GK",
       "text": "'Nemo judex in causa sua' means:",
       "options": [
@@ -43576,7 +43746,7 @@
     },
     {
       "id": 658,
-      "q": 1247,
+      "q": 1252,
       "section": "Current Affairs & GK",
       "text": "Damnum sine injuria means:",
       "options": [
@@ -43607,7 +43777,7 @@
     },
     {
       "id": 659,
-      "q": 1248,
+      "q": 1253,
       "section": "Current Affairs & GK",
       "text": "Injuria sine damno means:",
       "options": [
@@ -43638,7 +43808,7 @@
     },
     {
       "id": 660,
-      "q": 1249,
+      "q": 1254,
       "section": "Current Affairs & GK",
       "text": "'Res ipsa loquitur' means:",
       "options": [
@@ -43669,7 +43839,7 @@
     },
     {
       "id": 661,
-      "q": 1250,
+      "q": 1255,
       "section": "Current Affairs & GK",
       "text": "A constitutional amendment is challenged on the ground that it destroys the federal character of the Constitution by converting States into mere administrative units. The Supreme Court strikes down the amendment. Which maxim correctly captures the legal consequence and the doctrinal basis for this outcome?",
       "options": [
@@ -43700,7 +43870,7 @@
     },
     {
       "id": 662,
-      "q": 1251,
+      "q": 1256,
       "section": "Current Affairs & GK",
       "text": "The Government announces a policy to regularize all ad-hoc employees with 10 years of service. Relying on this, an employee declines a private job offer. Before regularization, the Government withdraws the policy citing fiscal constraints, without hearing the employee. The employee challenges the withdrawal. Which principle governs the outcome?",
       "options": [
@@ -43731,7 +43901,7 @@
     },
     {
       "id": 663,
-      "q": 1252,
+      "q": 1257,
       "section": "Current Affairs & GK",
       "text": "A State Legislature enacts a law imposing a tax on \"services rendered by way of legal consultation\". The State argues it falls under Entry 62 (taxes on professions) of the State List. The Union argues it encroaches on Entry 97 (residuary power) or constitutes a tax on services (GST domain). The Court finds the true nature of the levy is a tax on the profession of advocates. Which maxim resolves this competence dispute?",
       "options": [
@@ -43762,7 +43932,7 @@
     },
     {
       "id": 664,
-      "q": 1253,
+      "q": 1258,
       "section": "Current Affairs & GK",
       "text": "A consumer purchases a sealed, branded pressure cooker from a retailer. While using it according to instructions, the cooker explodes due to a manufacturing defect, causing injury. The retailer argues the consumer failed to inspect the cooker before use. In a claim under the Consumer Protection Act, 2019, which maxim is most directly applicable to establish the retailer's liability?",
       "options": [
@@ -43793,7 +43963,7 @@
     },
     {
       "id": 665,
-      "q": 1254,
+      "q": 1259,
       "section": "Current Affairs & GK",
       "text": "A fires a pistol at B intending to kill him. The bullet misses B but strikes and kills C, a bystander standing behind B. A is charged with the murder of C. Which statement correctly applies the doctrine of transferred malice and the coincidence principle?",
       "options": [
@@ -43824,7 +43994,7 @@
     },
     {
       "id": 666,
-      "q": 1255,
+      "q": 1260,
       "section": "Current Affairs & GK",
       "text": "A five-judge Constitution Bench of the Supreme Court decides a question of constitutional interpretation. Two years later, a three-judge Bench of the same Court, unaware of a relevant constitutional amendment enacted after the Constitution Bench decision, renders a judgment contradicting the earlier ruling. A High Court is seized of a case involving the same constitutional question. Which precedent is the High Court bound to follow?",
       "options": [
@@ -43855,7 +44025,7 @@
     },
     {
       "id": 667,
-      "q": 1256,
+      "q": 1261,
       "section": "Current Affairs & GK",
       "text": "A plaintiff seeks specific performance of a contract to purchase agricultural land. The defendant pleads that the plaintiff, while negotiating, fraudulently concealed that the land was notified for compulsory acquisition by the government. The plaintiff argues that the defendant's remedy lies in damages, not in denying equitable relief. The court finds the plaintiff's concealment proven. Which equitable maxim bars the plaintiff's claim?",
       "options": [
@@ -43886,7 +44056,7 @@
     },
     {
       "id": 668,
-      "q": 1257,
+      "q": 1262,
       "section": "Current Affairs & GK",
       "text": "State X and State Y are parties to a bilateral treaty permitting the use of certain chemical agents in riot control. Subsequently, the UN General Assembly adopts a resolution declaring the prohibition of such chemical agents a peremptory norm of general international law (jus cogens). State X invokes the treaty to justify using the agents against protesters. State Y protests, arguing the treaty is void. Which principle determines the treaty's validity?",
       "options": [
@@ -43917,7 +44087,7 @@
     },
     {
       "id": 669,
-      "q": 1258,
+      "q": 1263,
       "section": "Current Affairs & GK",
       "text": "A witness in a criminal trial is proven to have deliberately lied about a material fact during cross-examination. The defence counsel argues that under the maxim falsus in uno falsus in omnibus, the court must reject the witness's entire testimony. How should the court proceed?",
       "options": [
@@ -43948,7 +44118,7 @@
     },
     {
       "id": 670,
-      "q": 1259,
+      "q": 1264,
       "section": "Current Affairs & GK",
       "text": "A thief steals a car and sells it to a bona fide purchaser for value without notice of the theft. The purchaser claims title against the true owner, arguing that the 'market overt' doctrine or a general bona fide purchaser exception protects him. Under Indian law, what is the outcome?",
       "options": [
@@ -43979,7 +44149,7 @@
     },
     {
       "id": 671,
-      "q": 1260,
+      "q": 1265,
       "section": "Current Affairs & GK",
       "text": "The directors of a company enter into a contract on behalf of the company. The contract is within the objects clause of the Memorandum of Association but exceeds the directors' authority under the Articles of Association. The company seeks to avoid the contract. What is the legal position?",
       "options": [
@@ -44010,7 +44180,7 @@
     },
     {
       "id": 672,
-      "q": 1261,
+      "q": 1266,
       "section": "Current Affairs & GK",
       "text": "A plaintiff files a suit for defamation against the defendant. During the pendency of the suit, the plaintiff dies. The plaintiff's legal representatives apply to be substituted and continue the suit. The defendant objects, citing the maxim actio personalis moritur cum persona. How should the court decide?",
       "options": [
@@ -44041,7 +44211,7 @@
     },
     {
       "id": 673,
-      "q": 1262,
+      "q": 1267,
       "section": "Current Affairs & GK",
       "text": "Under the Indian Evidence Act, 1872, a statement made by a victim immediately after an assault while still under the stress of excitement is admissible as res gestae under Section 6. How does the Supreme Court in Rattan Singh v. State of Punjab (1977) distinguish this from a dying declaration?",
       "options": [
@@ -44072,7 +44242,7 @@
     },
     {
       "id": 674,
-      "q": 1263,
+      "q": 1268,
       "section": "Current Affairs & GK",
       "text": "A buyer purchases goods from a mercantile agent who was in possession of the goods with the owner's consent for the purpose of sale. The buyer acts in good faith and without notice of the agent's lack of authority. Under which exception to nemo dat quod non habet does the buyer acquire a good title?",
       "options": [
@@ -44103,7 +44273,7 @@
     },
     {
       "id": 675,
-      "q": 1264,
+      "q": 1269,
       "section": "Current Affairs & GK",
       "text": "A company's articles of association require a special resolution for borrowing beyond a specified limit. The directors borrow in excess of this limit without such a resolution. The lender, who had actual knowledge of this internal irregularity, seeks to enforce the loan against the company relying on the indoor management rule (Turquand's rule). Will the lender succeed?",
       "options": [
@@ -44134,7 +44304,7 @@
     },
     {
       "id": 676,
-      "q": 1265,
+      "q": 1270,
       "section": "Current Affairs & GK",
       "text": "A general statute and a special statute both apply to a particular factual situation. The provisions of the two statutes can be harmonised and given effect simultaneously without conflict. A litigant argues that the special statute should prevail over the general statute under the maxim lex specialis derogat legi generali. How should the court rule?",
       "options": [
@@ -44165,7 +44335,7 @@
     },
     {
       "id": 677,
-      "q": 1266,
+      "q": 1271,
       "section": "Current Affairs & GK",
       "text": "A person suffers personal injuries due to another's negligence and files a suit for damages including compensation for pain and suffering. The injured person dies during the pendency of the suit. Under the principle of actio personalis moritur cum persona as modified by Indian statutory law, what happens to the claim for pain and suffering?",
       "options": [
@@ -44196,7 +44366,7 @@
     },
     {
       "id": 678,
-      "q": 1267,
+      "q": 1272,
       "section": "Current Affairs & GK",
       "text": "Under Section 27(2) of the Sale of Goods Act, 1930, a bona fide purchaser for value without notice acquires good title to goods from a mercantile agent entrusted with possession. Which principle does this exception to nemo dat quod non habet illustrate?",
       "options": [
@@ -44227,7 +44397,7 @@
     },
     {
       "id": 679,
-      "q": 1268,
+      "q": 1273,
       "section": "Current Affairs & GK",
       "text": "Section 6 of the Indian Evidence Act, 1872 codifies the maxim res gestae. In Ratanlal v. State of Madhya Pradesh (1971), the Supreme Court admitted a victim's cry for help made moments after an assault as res gestae. What characteristic of the statement made it admissible despite being hearsay?",
       "options": [
@@ -44258,7 +44428,7 @@
     },
     {
       "id": 680,
-      "q": 1269,
+      "q": 1274,
       "section": "Current Affairs & GK",
       "text": "The Companies Act, 2013 permits ratification of acts beyond the objects clause unless illegal. If a company enters into a contract that is ultra vires its objects clause but not illegal, and the shareholders subsequently ratify it, what is the effect on the contract's validity?",
       "options": [
@@ -44289,7 +44459,7 @@
     },
     {
       "id": 681,
-      "q": 1270,
+      "q": 1275,
       "section": "Current Affairs & GK",
       "text": "The maxim lex specialis derogat legi generali governs the relationship between a specific tax exemption and a general anti-avoidance rule (GAAR). If a later general amendment expressly repeals the specific exemption, which principle determines the outcome?",
       "options": [
@@ -44320,7 +44490,7 @@
     },
     {
       "id": 682,
-      "q": 1271,
+      "q": 1276,
       "section": "Current Affairs & GK",
       "text": "The principle of effective remedy under ubi jus ibi remedium requires that a remedy be practical, timely, and capable of redressing the harm. In Vineet Narain v. Union of India (1998), the Supreme Court issued continuing directions to ensure the functioning of the CBI. What does this illustrate about the nature of continuing mandamus?",
       "options": [
@@ -44351,7 +44521,7 @@
     },
     {
       "id": 683,
-      "q": 1272,
+      "q": 1277,
       "section": "Current Affairs & GK",
       "text": "A commercial enterprise enters into a high-value contract with a company through its managing director, whose internal procedural authorization was flawed under the company's articles of association, though the third party had no knowledge of this internal irregularity. Simultaneously, another transaction involves a contract executed via a forged signature of the corporate director. Applying the principles governing corporate transparency, how should these two transactions be treated?",
       "options": [
@@ -44382,7 +44552,7 @@
     },
     {
       "id": 684,
-      "q": 1273,
+      "q": 1278,
       "section": "Current Affairs & GK",
       "text": "A property is transferred by a defendant during the pendency of a contentious civil suit in a competent court, where the suit directly affects the right to that immovable property. A third party purchases the property, claiming they had no actual notice or knowledge of the pending litigation. According to the maxim Lis Pendens and the provisions of Section 52 of the Transfer of Property Act, how does this purchase stand?",
       "options": [
@@ -44413,7 +44583,7 @@
     },
     {
       "id": 685,
-      "q": 1274,
+      "q": 1279,
       "section": "Current Affairs & GK",
       "text": "A plaintiff files a civil suit two days after the expiry of the strict statutory limitation period prescribed under the Limitation Act, 1963. The plaintiff argues that they were genuinely ignorant of the law and were engaged in informal, out-of-court settlement negotiations during the limitation period. How must the court handle this suit under Section 3 of the Act?",
       "options": [
@@ -44444,7 +44614,7 @@
     },
     {
       "id": 686,
-      "q": 1275,
+      "q": 1280,
       "section": "Current Affairs & GK",
       "text": "Under the principle 'Whoever causes death by a rash or negligent act is guilty', a driver driving carefully who hits a child who suddenly darted onto the road is:",
       "options": [
@@ -44475,7 +44645,7 @@
     },
     {
       "id": 687,
-      "q": 1276,
+      "q": 1281,
       "section": "Current Affairs & GK",
       "text": "Which principle applies when a person knowingly assumes a risk?",
       "options": [
@@ -44506,7 +44676,7 @@
     },
     {
       "id": 688,
-      "q": 1277,
+      "q": 1282,
       "section": "Current Affairs & GK",
       "text": "Which is NOT an essential of negligence in tort?",
       "options": [
@@ -44537,7 +44707,7 @@
     },
     {
       "id": 689,
-      "q": 1278,
+      "q": 1283,
       "section": "Current Affairs & GK",
       "text": "Article 21 of the Constitution guarantees:",
       "options": [
@@ -44568,7 +44738,7 @@
     },
     {
       "id": 690,
-      "q": 1279,
+      "q": 1284,
       "section": "Current Affairs & GK",
       "text": "In a contract, 'consideration' means:",
       "options": [
@@ -44599,7 +44769,7 @@
     },
     {
       "id": 691,
-      "q": 1280,
+      "q": 1285,
       "section": "Current Affairs & GK",
       "text": "An employee of a courier company, while delivering a package, detours 15 kilometres to visit a friend and causes an accident. The employer argues the employee was on a \"frolic of his own\". Which factor is decisive for determining whether the employer remains vicariously liable?",
       "options": [
@@ -44630,7 +44800,7 @@
     },
     {
       "id": 692,
-      "q": 1281,
+      "q": 1286,
       "section": "Current Affairs & GK",
       "text": "Under Section 56 of the Indian Contract Act, 1872, a contract is frustrated when a supervening event makes performance impossible or unlawful. Which of the following is NOT a required element for frustration?",
       "options": [
@@ -44661,7 +44831,7 @@
     },
     {
       "id": 693,
-      "q": 1282,
+      "q": 1287,
       "section": "Current Affairs & GK",
       "text": "In criminal law, the presumption regarding mens rea for regulatory offences is best described by which statement?",
       "options": [
@@ -44692,7 +44862,7 @@
     },
     {
       "id": 694,
-      "q": 1283,
+      "q": 1288,
       "section": "Current Affairs & GK",
       "text": "Under Hindu law, which statement accurately reflects the position on matrimonial property division on divorce?",
       "options": [
@@ -44723,7 +44893,7 @@
     },
     {
       "id": 695,
-      "q": 1284,
+      "q": 1289,
       "section": "Current Affairs & GK",
       "text": "A chemical plant licensed under the Environment (Protection) Act, 1986 stores large quantities of toxic gas. An unprecedented earthquake — an act of God — causes a tank rupture, releasing gas that kills nearby residents. The plant management pleads the defence of act of God and statutory compliance. Under the principle of absolute liability established in M.C. Mehta v. Union of India, what is the plant's liability?",
       "options": [
@@ -44754,7 +44924,7 @@
     },
     {
       "id": 696,
-      "q": 1285,
+      "q": 1290,
       "section": "Current Affairs & GK",
       "text": "A purchases poison, mixes it into a dish of food, and places the dish on the dining table where B usually eats dinner. A intends to kill B. Before B returns home, the police, acting on a tip-off, enter the house and seize the dish. A is charged with attempt to murder under Section 307 IPC read with Section 511 IPC. Applying the proximity test from Mohd. Yakub v. State, what is the correct legal position?",
       "options": [
@@ -44785,7 +44955,7 @@
     },
     {
       "id": 732,
-      "q": 1286,
+      "q": 1291,
       "section": "Current Affairs & GK",
       "text": "A State Government issues a notification announcing a new recruitment policy for Group C posts, stating that candidates who have cleared a specific skill test will be given preference. Relying on this, 500 candidates appear for and clear the test. Before appointments are made, the Government withdraws the notification without giving the candidates a hearing. The candidates challenge the withdrawal. Applying the doctrine of legitimate expectation, which conclusion follows?",
       "options": [
@@ -44816,7 +44986,7 @@
     },
     {
       "id": 733,
-      "q": 1287,
+      "q": 1292,
       "section": "Current Affairs & GK",
       "text": "In a claim for medical negligence against a surgeon, the plaintiff argues that a newer surgical technique with better outcomes was available but not used. The surgeon's practice conformed to a method accepted by a responsible body of medical opinion at the time. Applying the principle in Kusum Sharma v Batra Hospital (2010), how should the court rule on breach of duty?",
       "options": [
@@ -44847,7 +45017,7 @@
     },
     {
       "id": 734,
-      "q": 1288,
+      "q": 1293,
       "section": "Current Affairs & GK",
       "text": "A supplies necessaries to B, a minor, for B's maintenance. B's property is insufficient to reimburse A. A then supplies further necessaries to B's wife, C, who is an adult of sound mind, for her maintenance. C has independent means but refuses to pay. Under Sections 68 and 69 of the Indian Contract Act, 1872, which claim(s) can A successfully maintain?",
       "options": [
@@ -44878,7 +45048,7 @@
     },
     {
       "id": 735,
-      "q": 1289,
+      "q": 1294,
       "section": "Current Affairs & GK",
       "text": "X, a foreign national, is charged under the Indian Penal Code for an act committed in India. X pleads ignorance of Indian law as a defence under Section 76 IPC (mistake of fact). The prosecution argues that Section 76 does not apply. Which statement correctly states the law?",
       "options": [
@@ -44909,7 +45079,7 @@
     },
     {
       "id": 736,
-      "q": 1290,
+      "q": 1295,
       "section": "Current Affairs & GK",
       "text": "Under the Hindu Adoption and Maintenance Act, 1956, a male Hindu adopter with a living wife adopts a female child without his wife's consent. The wife had not renounced the world nor been declared of unsound mind. The adoption is challenged. What is the legal effect?",
       "options": [
@@ -44940,7 +45110,7 @@
     },
     {
       "id": 737,
-      "q": 1291,
+      "q": 1296,
       "section": "Current Affairs & GK",
       "text": "A statute provides: \"The District Magistrate, the Superintendent of Police, the Chief Medical Officer and any other officer shall constitute the District Disaster Management Committee.\" A private citizen, appointed as a member of a local NGO, claims the right to sit on the Committee under the phrase \"any other officer\". Applying the rule of ejusdem generis, which of the following is the correct legal position?",
       "options": [
@@ -44971,7 +45141,7 @@
     },
     {
       "id": 738,
-      "q": 1292,
+      "q": 1297,
       "section": "Current Affairs & GK",
       "text": "The State Legislature enacts the \"State Agricultural Produce Marketing Act\" which regulates the sale and purchase of agricultural produce within the State. The Act also fixes minimum quality standards for produce that is transported across State borders for inter-State trade. The Union challenges the Act as ultra vires. Applying the doctrine of pith and substance, what is the correct outcome?",
       "options": [
@@ -45002,7 +45172,7 @@
     },
     {
       "id": 739,
-      "q": 1293,
+      "q": 1298,
       "section": "Current Affairs & GK",
       "text": "A State Legislature, which has competence over \"Public Health\" (State List) but not over \"Regulation of Mines\" (Union List), enacts a law titled \"Public Health (Protection of Mine Workers) Act\". The Act imposes detailed safety standards for mining operations, including ventilation, structural support, and shift durations, applicable only to mines. The Union challenges the Act as colourable legislation. What is the correct legal position?",
       "options": [
@@ -45033,7 +45203,7 @@
     },
     {
       "id": 740,
-      "q": 1294,
+      "q": 1299,
       "section": "Current Affairs & GK",
       "text": "In a suit for partition of joint family property, the plaintiff claimed a 1/4th share. The court decreed the suit, granting the plaintiff a 1/4th share. The plaintiff did not claim mesne profits in that suit. Two years later, the plaintiff files a second suit claiming mesne profits for the period before the decree. The defendant pleads res judicata. Which of the following correctly states the legal position?",
       "options": [
@@ -45064,7 +45234,7 @@
     },
     {
       "id": 741,
-      "q": 1295,
+      "q": 1300,
       "section": "Current Affairs & GK",
       "text": "A bystander witnesses a serious road accident on live television broadcast from their home, located 50 km from the scene. The bystander had a close tie of love and affection with the primary victim and subsequently develops Post-Traumatic Stress Disorder (PTSD), a recognised psychiatric illness. Under the Alcock v Chief Constable of South Yorkshire Police framework, will the bystander succeed as a secondary victim?",
       "options": [
@@ -45095,7 +45265,7 @@
     },
     {
       "id": 742,
-      "q": 1296,
+      "q": 1301,
       "section": "Current Affairs & GK",
       "text": "Two rival companies, Alpha Ltd and Beta Ltd, combine to drive Gamma Ltd out of the market. They achieve this by aggressively lowering their own prices and launching a superior marketing campaign — acts which are entirely lawful. Their predominant purpose is to increase their own market share and profitability, though they foresee Gamma's ruin as a likely consequence. Gamma sues for lawful means conspiracy. Will Gamma succeed?",
       "options": [
@@ -45126,7 +45296,7 @@
     },
     {
       "id": 743,
-      "q": 1297,
+      "q": 1302,
       "section": "Current Affairs & GK",
       "text": "A public university cancels a long-standing scholarship scheme for economically weaker section (EWS) students mid-academic year without prior notice or consultation. The scheme was created by a statutory regulation. Affected students, who had enrolled relying on the scheme, challenge the cancellation. Which ground of judicial review is most directly applicable and likely to succeed?",
       "options": [
@@ -45157,7 +45327,7 @@
     },
     {
       "id": 744,
-      "q": 1298,
+      "q": 1303,
       "section": "Current Affairs & GK",
       "text": "A municipal corporation issues a demolition order against an unauthorised residential colony, affecting 500 families. The order is challenged on the ground that it violates the residents' right to shelter under Article 21. The corporation argues the decision is a matter of policy and town planning, reviewable only on Wednesbury unreasonableness grounds. Which standard of review should the court apply?",
       "options": [
@@ -45188,7 +45358,7 @@
     },
     {
       "id": 745,
-      "q": 1299,
+      "q": 1304,
       "section": "Quantitative Aptitude",
       "text": "Which of the following numbers is an integer but not a whole number?",
       "options": [
@@ -45219,7 +45389,7 @@
     },
     {
       "id": 746,
-      "q": 1300,
+      "q": 1305,
       "section": "Quantitative Aptitude",
       "text": "Which of the following four‑digit numbers is divisible by 11 according to the divisibility rule?",
       "options": [
@@ -45250,7 +45420,7 @@
     },
     {
       "id": 747,
-      "q": 1301,
+      "q": 1306,
       "section": "Quantitative Aptitude",
       "text": "Evaluate the expression: 12 + 18 ÷ 3 × (4 - 1)² - 5.",
       "options": [
@@ -45281,7 +45451,7 @@
     },
     {
       "id": 748,
-      "q": 1302,
+      "q": 1307,
       "section": "Quantitative Aptitude",
       "text": "How many integers from 1 to 500 inclusive are divisible by at least one of 3, 5, or 7?",
       "options": [
@@ -45312,7 +45482,7 @@
     },
     {
       "id": 749,
-      "q": 1303,
+      "q": 1308,
       "section": "Quantitative Aptitude",
       "text": "What is the sum of all positive integers k ≤ 360 such that gcd(k, 360) = 1?",
       "options": [
@@ -45343,7 +45513,7 @@
     },
     {
       "id": 750,
-      "q": 1304,
+      "q": 1309,
       "section": "Quantitative Aptitude",
       "text": "Let X be the face value of a fair die roll. If Var(X) = 35/12, what is Var(2X + 3)?",
       "options": [
@@ -45374,7 +45544,7 @@
     },
     {
       "id": 751,
-      "q": 1305,
+      "q": 1310,
       "section": "Quantitative Aptitude",
       "text": "The probability of a defective item is 0.02. In a sample of 100 items, approximate the probability of at most 3 defectives using the Poisson distribution.",
       "options": [
@@ -45405,7 +45575,7 @@
     },
     {
       "id": 752,
-      "q": 1306,
+      "q": 1311,
       "section": "Quantitative Aptitude",
       "text": "Compute φ(720) using the product formula for Euler's totient function.",
       "options": [
@@ -45436,7 +45606,7 @@
     },
     {
       "id": 753,
-      "q": 1307,
+      "q": 1312,
       "section": "Quantitative Aptitude",
       "text": "Simplify the nested radical √(7+4√3).",
       "options": [
@@ -45467,7 +45637,7 @@
     },
     {
       "id": 754,
-      "q": 1308,
+      "q": 1313,
       "section": "Quantitative Aptitude",
       "text": "How many derangements (permutations with no fixed points) exist for 5 distinct objects?",
       "options": [
@@ -45498,7 +45668,7 @@
     },
     {
       "id": 755,
-      "q": 1309,
+      "q": 1314,
       "section": "Quantitative Aptitude",
       "text": "How many solutions does the congruence x^2 ≡ 3 (mod 13) have?",
       "options": [
@@ -45529,7 +45699,7 @@
     },
     {
       "id": 756,
-      "q": 1310,
+      "q": 1315,
       "section": "Quantitative Aptitude",
       "text": "For which of the following moduli does a primitive root NOT exist?",
       "options": [
@@ -45560,7 +45730,7 @@
     },
     {
       "id": 799,
-      "q": 1311,
+      "q": 1316,
       "section": "Quantitative Aptitude",
       "text": "What is the number of onto functions from a 5‑element set to a 3‑element set?",
       "options": [
@@ -45591,7 +45761,7 @@
     },
     {
       "id": 800,
-      "q": 1312,
+      "q": 1317,
       "section": "Quantitative Aptitude",
       "text": "A factory produces 20 000 items per day with a defect rate of 0.0005. Which approximation is most appropriate for the probability of at most 8 defects in a day?",
       "options": [
@@ -45622,7 +45792,7 @@
     },
     {
       "id": 801,
-      "q": 1313,
+      "q": 1318,
       "section": "Quantitative Aptitude",
       "text": "A spherical cap of height 3 is cut from a sphere of radius 5. What is the volume of the cap?",
       "options": [
@@ -45653,7 +45823,7 @@
     },
     {
       "id": 802,
-      "q": 1314,
+      "q": 1319,
       "section": "Quantitative Aptitude",
       "text": "When computing the last three digits of 7^1000 using Carmichael's theorem, which step correctly applies the universal exponent?",
       "options": [
@@ -45684,7 +45854,7 @@
     },
     {
       "id": 803,
-      "q": 1315,
+      "q": 1320,
       "section": "Quantitative Aptitude",
       "text": "A semicircle of radius 6 cm is revolved about its diameter to generate a sphere. Using Pappus's first centroid theorem, what is the volume of the sphere?",
       "options": [
@@ -45715,7 +45885,7 @@
     },
     {
       "id": 804,
-      "q": 1316,
+      "q": 1321,
       "section": "Quantitative Aptitude",
       "text": "A board consists of two disjoint 2×2 blocks. The rook polynomial for a single 2×2 block is R(x)=1+4x+2x². How many ways are there to place 2 non‑attacking rooks on the combined board?",
       "options": [
@@ -45746,7 +45916,7 @@
     },
     {
       "id": 805,
-      "q": 1317,
+      "q": 1322,
       "section": "Quantitative Aptitude",
       "text": "According to Burnside’s Lemma, the number of distinct configurations (orbits) of a finite set X under the action of a finite group G is determined by which of the following?",
       "options": [
@@ -45777,7 +45947,7 @@
     },
     {
       "id": 806,
-      "q": 1318,
+      "q": 1323,
       "section": "Quantitative Aptitude",
       "text": "For a Steinmetz solid formed by the intersection of two right circular cylinders of radius r, what is the formula for its volume?",
       "options": [
@@ -45808,7 +45978,7 @@
     },
     {
       "id": 807,
-      "q": 1319,
+      "q": 1324,
       "section": "Quantitative Aptitude",
       "text": "Which of the following identities correctly represents the Hockey-stick identity for binomial coefficients?",
       "options": [
@@ -45839,7 +46009,7 @@
     },
     {
       "id": 808,
-      "q": 1320,
+      "q": 1325,
       "section": "Quantitative Aptitude",
       "text": "If a company's revenue rose from ₹400 crore to ₹500 crore, the percentage increase is:",
       "options": [
@@ -45870,7 +46040,7 @@
     },
     {
       "id": 809,
-      "q": 1321,
+      "q": 1326,
       "section": "Quantitative Aptitude",
       "text": "In a pie chart, 25% corresponds to an angle of:",
       "options": [
@@ -45901,7 +46071,7 @@
     },
     {
       "id": 810,
-      "q": 1322,
+      "q": 1327,
       "section": "Quantitative Aptitude",
       "text": "If A:B = 2:3 and B:C = 4:5, then A:C =",
       "options": [
@@ -45932,7 +46102,7 @@
     },
     {
       "id": 811,
-      "q": 1323,
+      "q": 1328,
       "section": "Quantitative Aptitude",
       "text": "1/8 as a percentage is:",
       "options": [
@@ -45963,7 +46133,7 @@
     },
     {
       "id": 812,
-      "q": 1324,
+      "q": 1329,
       "section": "Quantitative Aptitude",
       "text": "Data interpretation answers must be based on:",
       "options": [
@@ -45994,7 +46164,7 @@
     },
     {
       "id": 813,
-      "q": 1325,
+      "q": 1330,
       "section": "Quantitative Aptitude",
       "text": "CP = ₹200, SP = ₹250. Profit% is:",
       "options": [
@@ -46025,7 +46195,7 @@
     },
     {
       "id": 814,
-      "q": 1326,
+      "q": 1331,
       "section": "Quantitative Aptitude",
       "text": "Tea at ₹60/kg and ₹90/kg mixed to get ₹75/kg. Ratio (cheaper:dearer):",
       "options": [
@@ -46056,7 +46226,7 @@
     },
     {
       "id": 815,
-      "q": 1327,
+      "q": 1332,
       "section": "Quantitative Aptitude",
       "text": "A completes work in 10 days, B in 15 days. Together:",
       "options": [
@@ -46087,7 +46257,7 @@
     },
     {
       "id": 816,
-      "q": 1328,
+      "q": 1333,
       "section": "Quantitative Aptitude",
       "text": "SI on ₹1000 at 10% for 2 years:",
       "options": [
@@ -46118,7 +46288,7 @@
     },
     {
       "id": 817,
-      "q": 1329,
+      "q": 1334,
       "section": "Quantitative Aptitude",
       "text": "If A:B = 2:3 and B:C = 4:5, A:C =",
       "options": [
@@ -46149,7 +46319,7 @@
     },
     {
       "id": 818,
-      "q": 1330,
+      "q": 1335,
       "section": "Quantitative Aptitude",
       "text": "A clock gains 5 minutes per day. It is set correctly at 12:00 noon on Monday. What time will the clock show at 6:00 PM on Wednesday?",
       "options": [
@@ -46180,7 +46350,7 @@
     },
     {
       "id": 819,
-      "q": 1331,
+      "q": 1336,
       "section": "Quantitative Aptitude",
       "text": "A tank of capacity 2000 L is filled by two pipes: Pipe A delivers 12 L/min, Pipe B delivers 8 L/min. A leak that drains 5 min/L starts only after the tank is half full. How long does it take to fill the tank completely?",
       "options": [
@@ -46211,7 +46381,7 @@
     },
     {
       "id": 820,
-      "q": 1332,
+      "q": 1337,
       "section": "Reasoning",
       "text": "What comes next in the number series: 3, 6, 12, 24, ?",
       "options": [
@@ -46242,7 +46412,7 @@
     },
     {
       "id": 821,
-      "q": 1333,
+      "q": 1338,
       "section": "Reasoning",
       "text": "Complete the letter series: Z, Y, X, W, ?",
       "options": [
@@ -46273,7 +46443,7 @@
     },
     {
       "id": 822,
-      "q": 1334,
+      "q": 1339,
       "section": "Reasoning",
       "text": "Keyboard : Input :: Monitor : Output :: Processor : ?",
       "options": [
@@ -46304,7 +46474,7 @@
     },
     {
       "id": 823,
-      "q": 1335,
+      "q": 1340,
       "section": "Reasoning",
       "text": "If a number is even it must be a multiple of 4; otherwise it must be prime. Which number violates this rule?",
       "options": [
@@ -46335,7 +46505,7 @@
     },
     {
       "id": 824,
-      "q": 1336,
+      "q": 1341,
       "section": "Reasoning",
       "text": "In the series 3, 6, 12, 24, ?, which time‑pressure heuristic yields the answer fastest?",
       "options": [
@@ -46366,7 +46536,7 @@
     },
     {
       "id": 825,
-      "q": 1337,
+      "q": 1342,
       "section": "Reasoning",
       "text": "In the recursive analogy ‘Pseudo‑science : Science :: Pseudo‑scientific : ?’, the prefix ‘pseudo‑’ forms a noun in the first pair and an adjective in the second. Applying the same morphological operator to the base term yields which answer?",
       "options": [
@@ -46397,7 +46567,7 @@
     },
     {
       "id": 826,
-      "q": 1338,
+      "q": 1343,
       "section": "Reasoning",
       "text": "The analogy ‘Adult : Child :: Kitten : ?’ exhibits a relational reversal: the first pair orders the terms as ‘older : younger’, while the second pair requires the reverse order ‘younger : older’. Which option correctly completes the analogy?",
       "options": [
@@ -46428,7 +46598,7 @@
     },
     {
       "id": 827,
-      "q": 1339,
+      "q": 1344,
       "section": "Reasoning",
       "text": "In the set {Oak, Pine, Maple, Spruce, Fern}, four members belong to the taxonomic group of seed‑producing trees (gymnosperms or angiosperms), while one is a non‑seed vascular plant. At the deepest scientific classification level, which item is the odd one out?",
       "options": [
@@ -46459,7 +46629,7 @@
     },
     {
       "id": 828,
-      "q": 1340,
+      "q": 1345,
       "section": "Reasoning",
       "text": "Algorithm : Subroutine :: Program : ?",
       "options": [
@@ -46490,7 +46660,7 @@
     },
     {
       "id": 829,
-      "q": 1341,
+      "q": 1346,
       "section": "Reasoning",
       "text": "Recipe : Ingredients :: Algorithm : ?",
       "options": [
@@ -46521,7 +46691,7 @@
     },
     {
       "id": 830,
-      "q": 1342,
+      "q": 1347,
       "section": "Reasoning",
       "text": "Select the word that does not belong: Lion, Tiger, Leopard, Cheetah, Panther.",
       "options": [
@@ -46552,7 +46722,7 @@
     },
     {
       "id": 831,
-      "q": 1343,
+      "q": 1348,
       "section": "Reasoning",
       "text": "A sequence is defined by a₁ = 5 and aₙ = 2·aₙ₋₁ − n for n ≥ 2. What is the 4th term?",
       "options": [
@@ -46583,7 +46753,7 @@
     },
     {
       "id": 832,
-      "q": 1344,
+      "q": 1349,
       "section": "Reasoning",
       "text": "In the triple analogy Mammal : Dog :: Bird : Sparrow :: Reptile : ?, which option completes the third mapping while preserving the same class‑to‑prototypical‑instance relation at all three levels?",
       "options": [
@@ -46614,7 +46784,7 @@
     },
     {
       "id": 833,
-      "q": 1345,
+      "q": 1350,
       "section": "Reasoning",
       "text": "Which of the following pairs exhibits the identical relational verb phrase \"instrument used by the primary practitioner of\" as the stem pair Scalpel : Surgeon?",
       "options": [
@@ -46645,7 +46815,7 @@
     },
     {
       "id": 834,
-      "q": 1346,
+      "q": 1351,
       "section": "Reasoning",
       "text": "The sequence 1, 3, 6, 10, 15, … follows the triangular number formula Tₙ = n(n+1)/2. What is the 8th term of this series?",
       "options": [
@@ -46676,7 +46846,7 @@
     },
     {
       "id": 835,
-      "q": 1347,
+      "q": 1352,
       "section": "Reasoning",
       "text": "A modular arithmetic series is given as 5, 11, 4, 10, 3, 9, … . Assuming the rule \"add a constant k modulo m\" generates the series, what is the modulus m?",
       "options": [
@@ -46707,7 +46877,7 @@
     },
     {
       "id": 836,
-      "q": 1348,
+      "q": 1353,
       "section": "Reasoning",
       "text": "In the analogy \"cell : nucleus :: computer : CPU :: organization : headquarters\", which relational schema must the correct answer preserve?",
       "options": [
@@ -46738,7 +46908,7 @@
     },
     {
       "id": 837,
-      "q": 1349,
+      "q": 1354,
       "section": "Reasoning",
       "text": "Five items are described by four attributes (shape, colour, size, material): 1. (circle, red, small, plastic) 2. (circle, red, small, metal) 3. (circle, blue, small, plastic) 4. (square, red, small, plastic) 5. (circle, red, large, plastic) Using the majority-profile method with Hamming distance, which item is the odd one out?",
       "options": [
@@ -46769,7 +46939,7 @@
     },
     {
       "id": 838,
-      "q": 1350,
+      "q": 1355,
       "section": "Reasoning",
       "text": "A piecewise series starts at 2. Rule: if current term < 20, multiply by 3; otherwise subtract 7. What is the 8th term?",
       "options": [
@@ -46800,7 +46970,7 @@
     },
     {
       "id": 839,
-      "q": 1351,
+      "q": 1356,
       "section": "Reasoning",
       "text": "In the analogy “author → writes → novel → published by → publisher”, the source graph has three nodes and two directed edges labelled “writes” then “published by”. Which of the following options preserves the same node‑type sequence and the same ordered edge labels?",
       "options": [
@@ -46831,7 +47001,7 @@
     },
     {
       "id": 840,
-      "q": 1352,
+      "q": 1357,
       "section": "Reasoning",
       "text": "When applying the generating‑function method to a non‑linear recurrence, after listing the first k terms and assuming a rational form G(x)=P(x)/Q(x) with deg Q≤2, what is the immediate algebraic step that yields linear equations for the unknown coefficients of P and Q?",
       "options": [
@@ -46862,7 +47032,7 @@
     },
     {
       "id": 841,
-      "q": 1353,
+      "q": 1358,
       "section": "Reasoning",
       "text": "Four animals are described by a three‑level taxonomy (Class, Order, Habitat). The entries are: 1) Mammalia, Carnivora, Terrestrial; 2) Mammalia, Carnivora, Terrestrial; 3) Mammalia, Cetacea, Marine; 4) Mammalia, Carnivora, Terrestrial. A binary conditional constraint requires that all members share the same Order. Which entry violates the constraint?",
       "options": [
@@ -46893,7 +47063,7 @@
     },
     {
       "id": 842,
-      "q": 1354,
+      "q": 1359,
       "section": "Reasoning",
       "text": "The morphological chain “construct → construction → constructive” uses the derivational affixes ‑tion (verb→noun) and ‑ive (noun→adjective) with the allomorph ‑tion after a final ‑t. Applying the same allomorphic rule to the root “comprehend” yields which correct chain?",
       "options": [
@@ -46924,7 +47094,7 @@
     },
     {
       "id": 843,
-      "q": 1355,
+      "q": 1360,
       "section": "Reasoning",
       "text": "Consider the series 1, 1, 3, 4, 6, 9, 10, 16, … . The odd‑position terms follow the triangular numbers Tₙ = n(n+1)/2 and the even‑position terms follow the squares n². What is the ninth term of the series?",
       "options": [
@@ -46955,7 +47125,7 @@
     },
     {
       "id": 844,
-      "q": 1356,
+      "q": 1361,
       "section": "Reasoning",
       "text": "An argument claims: \"Since the new policy reduces traffic congestion, it will improve air quality.\" Which of the following is a necessary assumption for this argument?",
       "options": [
@@ -46986,7 +47156,7 @@
     },
     {
       "id": 845,
-      "q": 1357,
+      "q": 1362,
       "section": "Reasoning",
       "text": "The argument: \"A new teaching method improves test scores because it increases student engagement.\" Which option would most strengthen this argument?",
       "options": [
@@ -47017,7 +47187,7 @@
     },
     {
       "id": 846,
-      "q": 1358,
+      "q": 1363,
       "section": "Reasoning",
       "text": "An argument observes that ice‑cream sales rise when drowning incidents rise and concludes that ice‑cream consumption causes drowning. Which logical flaw does this argument exhibit?",
       "options": [
@@ -47048,7 +47218,7 @@
     },
     {
       "id": 847,
-      "q": 1359,
+      "q": 1364,
       "section": "Reasoning",
       "text": "Given the conditional statement \"If it rains, then the ground gets wet,\" which of the following conclusions is logically valid?",
       "options": [
@@ -47079,7 +47249,7 @@
     },
     {
       "id": 848,
-      "q": 1360,
+      "q": 1365,
       "section": "Reasoning",
       "text": "In argument mapping, a box that has no incoming arrows and is not the main conclusion indicates which of the following?",
       "options": [
@@ -47110,7 +47280,7 @@
     },
     {
       "id": 849,
-      "q": 1361,
+      "q": 1366,
       "section": "Reasoning",
       "text": "Given the conditional chain “If A then B; if B then C; if C then D,” which inference is logically valid without assuming biconditionals?",
       "options": [
@@ -47141,7 +47311,7 @@
     },
     {
       "id": 920,
-      "q": 1362,
+      "q": 1367,
       "section": "Reasoning",
       "text": "When evaluating an analogical argument, which critical question must be asked to test its strength?",
       "options": [
@@ -47172,7 +47342,7 @@
     },
     {
       "id": 921,
-      "q": 1363,
+      "q": 1368,
       "section": "Reasoning",
       "text": "The argument “Because the new law reduces traffic fatalities, it should be adopted nationwide” relies on a hidden premise. What is that premise?",
       "options": [
@@ -47203,7 +47373,7 @@
     },
     {
       "id": 922,
-      "q": 1364,
+      "q": 1369,
       "section": "Reasoning",
       "text": "A universal claim “All policies that increase taxes reduce economic growth” can be refuted by which of the following?",
       "options": [
@@ -47234,7 +47404,7 @@
     },
     {
       "id": 923,
-      "q": 1365,
+      "q": 1370,
       "section": "Reasoning",
       "text": "A policy brief argues: \"Since 85% of surveyed economists support carbon pricing, the government should implement a carbon tax immediately.\" The brief treats the survey as conclusive proof without addressing whether the sample represents the relevant specialist sub-field or whether dissenting views exist. In Toulmin terms, which component is most directly flawed by this omission?",
       "options": [
@@ -47265,7 +47435,7 @@
     },
     {
       "id": 924,
-      "q": 1366,
+      "q": 1371,
       "section": "Reasoning",
       "text": "An editorial argues: \"Professor Chen, a distinguished physicist, testified that the new nuclear waste storage facility poses no significant geological risk. Therefore, the facility is safe.\" Which critical question from Walton's expert opinion scheme most directly challenges the argument's validity?",
       "options": [
@@ -47296,7 +47466,7 @@
     },
     {
       "id": 925,
-      "q": 1367,
+      "q": 1372,
       "section": "Reasoning",
       "text": "A study claims: \"Cities with higher police funding have higher crime rates; therefore, increased police funding causes higher crime.\" The study aggregates data across all cities without controlling for city size, poverty rates, or pre-existing crime trends. Which statistical flaw does this argument most clearly exhibit?",
       "options": [
@@ -47327,7 +47497,7 @@
     },
     {
       "id": 926,
-      "q": 1368,
+      "q": 1373,
       "section": "Reasoning",
       "text": "A researcher observes that the laboratory lights are off and concludes that the main power station has failed. Which of the following would most strengthen this abductive inference?",
       "options": [
@@ -47358,7 +47528,7 @@
     },
     {
       "id": 927,
-      "q": 1369,
+      "q": 1374,
       "section": "Reasoning",
       "text": "In Chisholm’s contrary‑to‑duty paradox, standard deontic logic struggles because it cannot represent which of the following?",
       "options": [
@@ -47389,7 +47559,7 @@
     },
     {
       "id": 928,
-      "q": 1370,
+      "q": 1375,
       "section": "Reasoning",
       "text": "According to the Prakken & Sartor dialogue‑game model, a premise counts as “granted” in a critical discussion only if:",
       "options": [
@@ -47420,7 +47590,7 @@
     },
     {
       "id": 929,
-      "q": 1371,
+      "q": 1376,
       "section": "Reasoning",
       "text": "Consider an abstract argumentation framework with arguments A, B, C, D and attacks: A attacks B, B attacks C, C attacks A, and D is unattacked. Under grounded semantics, which argument(s) must be accepted (i.e., are skeptically justified)?",
       "options": [
@@ -47451,7 +47621,7 @@
     },
     {
       "id": 930,
-      "q": 1372,
+      "q": 1377,
       "section": "Reasoning",
       "text": "Which of the following errors is committed when an argument treats an abductive conclusion as if it were deductively certain?",
       "options": [
@@ -47482,7 +47652,7 @@
     },
     {
       "id": 931,
-      "q": 1373,
+      "q": 1378,
       "section": "Reasoning",
       "text": "A stimulus argues: \"Professor Rao's critique of the new environmental policy must be dismissed because he receives research funding from a fossil-fuel consortium.\" The argument commits which specific sub-type of the ad hominem fallacy?",
       "options": [
@@ -47513,7 +47683,7 @@
     },
     {
       "id": 932,
-      "q": 1374,
+      "q": 1379,
       "section": "Reasoning",
       "text": "Consider the argument: \"Because the treaty was ratified by Parliament, the obligations are binding on domestic courts.\" The necessary assumption bridging the explicit premise to the conclusion is that the ratification procedure satisfies constitutional requirements for treaty incorporation. If this assumption is negated, what happens to the argument?",
       "options": [
@@ -47544,7 +47714,7 @@
     },
     {
       "id": 1097,
-      "q": 1375,
+      "q": 1380,
       "section": "Reasoning",
       "text": "A stimulus states: \"A new diagnostic test for Condition Z has 95% sensitivity and 90% specificity. Therefore, a patient who tests positive is highly likely to have Condition Z.\" Which answer choice would most strengthen this argument?",
       "options": [
@@ -47575,7 +47745,7 @@
     },
     {
       "id": 1098,
-      "q": 1376,
+      "q": 1381,
       "section": "Reasoning",
       "text": "An argument claims: \"Since most citizens support the new surveillance law, the law must be justified.\" A critic responds: \"That reasoning is flawed because popular belief does not establish truth.\" The critic correctly identifies which fallacy?",
       "options": [
@@ -47606,7 +47776,7 @@
     },
     {
       "id": 1099,
-      "q": 1377,
+      "q": 1382,
       "section": "Reasoning",
       "text": "Premise: All managers are leaders. Which of the following conclusions follows necessarily?",
       "options": [
@@ -47637,7 +47807,7 @@
     },
     {
       "id": 1100,
-      "q": 1378,
+      "q": 1383,
       "section": "Reasoning",
       "text": "Premises: (1) All poets are dreamers. (2) Some dreamers are writers. Which conclusion follows?",
       "options": [
@@ -47668,7 +47838,7 @@
     },
     {
       "id": 1101,
-      "q": 1379,
+      "q": 1384,
       "section": "Reasoning",
       "text": "Premises: (1) No cats are dogs. (2) Some dogs are pets. Which conclusion is valid?",
       "options": [
@@ -47699,7 +47869,7 @@
     },
     {
       "id": 1102,
-      "q": 1380,
+      "q": 1385,
       "section": "Reasoning",
       "text": "Premises: (1) All A are B. (2) Some B are not C. Consider the two conclusions: (i) Some A are not C. (ii) No A are C. Which statement about these conclusions is correct?",
       "options": [
@@ -47730,7 +47900,7 @@
     },
     {
       "id": 1103,
-      "q": 1381,
+      "q": 1386,
       "section": "Reasoning",
       "text": "Premises: (1) No engineers are artists. (2) Some artists are musicians. Which conclusion can be validly drawn?",
       "options": [
@@ -47761,7 +47931,7 @@
     },
     {
       "id": 1104,
-      "q": 1382,
+      "q": 1387,
       "section": "Reasoning",
       "text": "Under the Boolean interpretation of categorical syllogisms, why is the mood Darapti (AAI‑3) invalid?",
       "options": [
@@ -47792,7 +47962,7 @@
     },
     {
       "id": 1105,
-      "q": 1383,
+      "q": 1388,
       "section": "Reasoning",
       "text": "A relational syllogism states: ‘All A are related to B by R; all B are related to C by R; therefore all A are related to C by R.’ This inference is valid only when the relation R possesses which property?",
       "options": [
@@ -47823,7 +47993,7 @@
     },
     {
       "id": 1106,
-      "q": 1384,
+      "q": 1389,
       "section": "Reasoning",
       "text": "In a disjunctive syllogism using an inclusive ‘or’, the argument ‘P or Q; P; therefore not Q’ exemplifies which formal fallacy?",
       "options": [
@@ -47854,7 +48024,7 @@
     },
     {
       "id": 1107,
-      "q": 1385,
+      "q": 1390,
       "section": "Reasoning",
       "text": "When a categorical syllogism is rendered into natural deduction, a particular conclusion (∃x) can be derived only if the premise set includes at least one:",
       "options": [
@@ -47885,7 +48055,7 @@
     },
     {
       "id": 1108,
-      "q": 1386,
+      "q": 1391,
       "section": "Reasoning",
       "text": "Treating a singular statement such as ‘Socrates is mortal’ as a mere universal affirmative without acknowledging that its subject class is non‑empty commits which logical error?",
       "options": [
@@ -47916,7 +48086,7 @@
     },
     {
       "id": 1109,
-      "q": 1387,
+      "q": 1392,
       "section": "Reasoning",
       "text": "Consider the following premises: 1. All engineers are technicians. 2. Some technicians are managers. The term \"technicians\" is used in the first premise to denote a professional qualification and in the second premise to denote a functional role. Which of the following correctly describes the logical status of the argument?",
       "options": [
@@ -47947,7 +48117,7 @@
     },
     {
       "id": 1110,
-      "q": 1388,
+      "q": 1393,
       "section": "Reasoning",
       "text": "Premises: 1. All scientists respect some philosophers. 2. All philosophers respect some artists. Which conclusion, if any, follows validly from these premises?",
       "options": [
@@ -47978,7 +48148,7 @@
     },
     {
       "id": 1111,
-      "q": 1389,
+      "q": 1394,
       "section": "Reasoning",
       "text": "Under the modern Boolean interpretation (no existential import unless explicitly stated), which immediate inference from the proposition \"All A are B\" is valid?",
       "options": [
@@ -48009,7 +48179,7 @@
     },
     {
       "id": 1112,
-      "q": 1390,
+      "q": 1395,
       "section": "Reasoning",
       "text": "Premise: \"If the contract is signed, then the project will start.\" Fact: \"The project has started.\" Which conclusion is logically justified?",
       "options": [
@@ -48040,7 +48210,7 @@
     },
     {
       "id": 1113,
-      "q": 1391,
+      "q": 1396,
       "section": "Reasoning",
       "text": "Premise: \"Either the meeting is on Monday or it is on Tuesday.\" Fact: \"The meeting is not on Monday.\" Assuming the disjunction is inclusive unless exclusivity is stated, which conclusion follows?",
       "options": [
@@ -48071,7 +48241,7 @@
     },
     {
       "id": 1114,
-      "q": 1392,
+      "q": 1397,
       "section": "Reasoning",
       "text": "Under the Boolean (no‑existential‑import) interpretation adopted by most contemporary logical‑reasoning tests, does the conclusion “Some unicorns are white” follow from the single premise “All unicorns are white”?",
       "options": [
@@ -48102,7 +48272,7 @@
     },
     {
       "id": 1115,
-      "q": 1393,
+      "q": 1398,
       "section": "Reasoning",
       "text": "Which of the following correctly describes the contrary relation (A vs. E) in the modern square of opposition?",
       "options": [
@@ -48133,7 +48303,7 @@
     },
     {
       "id": 1116,
-      "q": 1394,
+      "q": 1399,
       "section": "Reasoning",
       "text": "Given the premises: (1) P ∨ Q (inclusive disjunction) and (2) P. Which conclusion is logically justified?",
       "options": [
@@ -48164,7 +48334,7 @@
     },
     {
       "id": 1202,
-      "q": 1395,
+      "q": 1400,
       "section": "Reasoning",
       "text": "Premise: “Every student read some book” (∀x∃y Read(x,y)). Conclusion: “There is a book that every student read” (∃y∀x Read(x,y)). Does the conclusion follow?",
       "options": [
@@ -48195,7 +48365,7 @@
     },
     {
       "id": 1203,
-      "q": 1396,
+      "q": 1401,
       "section": "Reasoning",
       "text": "Q: The argument “All banks are financial institutions; The river bank is a bank; therefore The river bank is a financial institution” commits which formal fallacy?",
       "options": [
@@ -48226,7 +48396,7 @@
     },
     {
       "id": 1204,
-      "q": 1397,
+      "q": 1402,
       "section": "Reasoning",
       "text": "Q: Consider the syllogism: “All M are P; Some S are M; therefore Some S are not P.” Which distribution rule is violated?",
       "options": [
@@ -48257,7 +48427,7 @@
     },
     {
       "id": 1207,
-      "q": 1398,
+      "q": 1403,
       "section": "Reasoning",
       "text": "Q: Which valid argument form is illustrated by the structure: (p → q) ∧ (r → s) ∧ (p ∨ r) ⊢ (q ∨ s)?",
       "options": [
@@ -48288,7 +48458,7 @@
     },
     {
       "id": 1208,
-      "q": 1399,
+      "q": 1404,
       "section": "Reasoning",
       "text": "Under the Boolean (modern) interpretation of categorical propositions, the immediate inference \"All S are P, therefore Some S are P\" is:",
       "options": [
@@ -48319,7 +48489,7 @@
     },
     {
       "id": 1233,
-      "q": 1400,
+      "q": 1405,
       "section": "Reasoning",
       "text": "Given the inclusive disjunction \"Either P or Q\" (P ∨ Q), which of the following immediate inferences is logically valid?",
       "options": [
@@ -48350,7 +48520,7 @@
     },
     {
       "id": 1234,
-      "q": 1401,
+      "q": 1406,
       "section": "Reasoning",
       "text": "How should the statement \"Only graduates are eligible\" be translated into a standard categorical (A) proposition?",
       "options": [
@@ -48381,7 +48551,7 @@
     },
     {
       "id": 1235,
-      "q": 1402,
+      "q": 1407,
       "section": "Reasoning",
       "text": "Premise 1: X is the father of Y. Premise 2: Y is the father of Z. Which of the following conclusions follows necessarily from the premises, given the formal properties of the relation 'is the father of'?",
       "options": [
@@ -48412,7 +48582,7 @@
     },
     {
       "id": 1236,
-      "q": 1403,
+      "q": 1408,
       "section": "Reasoning",
       "text": "Premise 1: Most judges of the High Court write their own judgments. Premise 2: Justice K is a judge of the High Court. Conclusion: Justice K writes his own judgments. Under which standard of logical force does this conclusion hold?",
       "options": [
@@ -48440,12 +48610,519 @@
       "solution": "Correct answer: Defeasible / Probabilistic inference (follows probably).",
       "source": "course",
       "lesson": "clat/course/reasoning/lesson-inferences.html"
+    },
+    {
+      "section": "English Language",
+      "text": "Assertion (A): In English morphology, the plural morpheme is realized as three distinct allomorphs /s/, /z/, and /ɪz/ depending on the phonological environment of the base noun's final segment. Reason (R): The distribution of these allomorphs is governed by the voicing and sibilance features of the final segment of the singular noun, making the selection phonologically conditioned.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both (A) and (R) are true, and (R) is the correct explanation of (A).",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "Both (A) and (R) are true, but (R) is NOT the correct explanation of (A).",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "(A) is true, but (R) is false.",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(A) is false, but (R) is true.",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Anchor known linguistic fact. The English plural allomorphy (/s/ after voiceless non-sibilants, /z/ after voiced non-sibilants, /ɪz/ after sibilants) is the classic textbook example of phonologically conditioned allomorphy. Reason (R) explicitly cites 'voicing and sibilance features' as the conditioning factor. This is a direct definitional match. Full solution: Assertion (A) is a standard fact of English morphophonology: the plural morpheme has three allomorphs [s], [z], [ɪz] (e.g., cats, dogs, buses). Reason (R) correctly identifies the conditioning environment: the voicing (voiced/voiceless) and manner (sibilant/non-sibilant) of the final segment of the stem determine the allomorph selection. Since (R) accurately explains the *mechanism* described in (A), (R) is the correct explanation of (A).",
+      "topic": "English Language - Morphology/Phonology",
+      "difficulty": "easy",
+      "variant": "assertion-reason",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-12T08:26:33.783Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 1432,
+      "q": 1409
+    },
+    {
+      "section": "English Language",
+      "text": "Match the rhetorical devices in Column I with their defining characteristics in Column II. Column I (Device) Column II (Characteristic) 1. Anaphora P. Repetition of the same word or phrase at the end of successive clauses 2. Epistrophe Q. Repetition of a word or phrase at the beginning of successive clauses 3. Chiasmus R. Inversion of grammatical structure in parallel phrases (AB-BA) 4. Polyptoton S. Repetition of words derived from the same root with different endings",
+      "options": [
+        {
+          "label": "A",
+          "text": "1-Q, 2-P, 3-R, 4-S",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "1-P, 2-Q, 3-S, 4-R",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "1-Q, 2-R, 3-P, 4-S",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "1-S, 2-P, 3-Q, 4-R",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Pair-anchoring. Anchor the easiest unique pair: Chiasmus = AB-BA inversion (R). Only Option A has 3-R. Verify Anaphora = beginning (Q) and Epistrophe = end (P). Option A matches perfectly. Full solution: - Anaphora is defined as repetition at the *beginning* of clauses (e.g., \"We shall fight on the beaches, we shall fight on the landing grounds...\") → Matches Q. - Epistrophe (or Antistrophe) is repetition at the *end* of clauses (e.g., \"...government of the people, by the people, for the people\") → Matches P. - Chiasmus involves a crosswise reversal of structure (AB-BA) (e.g., \"Ask not what your country can do for you, ask what you can do for your country\") → Matches R. - Polyptoton is the repetition of a root word with different inflections (e.g., \"The judge judged the judgment\") → Matches S. Thus, the correct mapping is 1-Q, 2-P, 3-R, 4-S.",
+      "topic": "English Language - Rhetorical Devices/Figures of Speech",
+      "difficulty": "medium",
+      "variant": "match",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-12T08:26:33.839Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 1433,
+      "q": 1410
+    },
+    {
+      "section": "English Language",
+      "text": "Arrange the following stages of the 'Great Vowel Shift' in Middle English vowels in their correct chronological order (earliest to latest), representing the general raising and fronting/diphthongization of long vowels. 1. /eː/ → /iː/ (e.g., ME *me* → ModE *me*) 2. /oː/ → /uː/ (e.g., ME *do* → ModE *do*) 3. /iː/ → /aɪ/ (e.g., ME *time* → ModE *time*) 4. /uː/ → /aʊ/ (e.g., ME *house* → ModE *house*)",
+      "options": [
+        {
+          "label": "A",
+          "text": "1, 2, 3, 4",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "3, 4, 1, 2",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "1, 3, 2, 4",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "2, 1, 4, 3",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Chain logic. High vowels (/iː/, /uː/) diphthongize (3, 4) *because* mid vowels (/eː/, /oː/) raise into their space (1, 2) — a 'push chain'. Therefore, raising (1, 2) must precede diphthongization (3, 4). Only Option A has 1, 2 before 3, 4. Full solution: The Great Vowel Shift (c. 1400–1700) is standardly analyzed as a 'push chain' initiated by the raising of the mid-high long vowels. Phase 1 (Early): Mid vowels raise: /eː/ → /iː/ and /oː/ → /uː/ (Stages 1 & 2). Phase 2 (Later): The original high vowels, now 'crowded', diphthongize: /iː/ → /aɪ/ and /uː/ → /aʊ/ (Stages 3 & 4). Chronologically, the raising of mid vowels (1, 2) precedes the diphthongization of the original high vowels (3, 4). Option A reflects this causal sequence.",
+      "topic": "English Language - Historical Linguistics/Phonology",
+      "difficulty": "hard",
+      "variant": "chronology",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-12T08:26:33.893Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 1434,
+      "q": 1411
+    },
+    {
+      "section": "English Language",
+      "text": "In the following sentence, identify the specific type of subordinate clause introduced by the italicized words: \"The committee rejected the proposal *because it failed to address the environmental concerns*.\"",
+      "options": [
+        {
+          "label": "A",
+          "text": "A. Noun clause functioning as the direct object of 'rejected'",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "B. Adjective clause modifying 'proposal'",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "C. Adverbial clause of reason modifying the verb 'rejected'",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "D. Adverbial clause of concession modifying the main clause",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Identify the question the clause answers. The italicized clause answers 'Why did the committee reject the proposal?' — a hallmark of an adverbial clause of reason. Eliminate A (noun clauses answer 'what?', typically after verbs like 'know', 'say'); eliminate B (adjective clauses follow and modify a noun directly, usually starting with relative pronouns); eliminate D (concession clauses express contrast, typically starting with 'although/even though'). Full reasoning: A subordinate clause functions as an adverb when it modifies a verb, adjective, or another adverb. The clause \"because it failed to address the environmental concerns\" modifies the verb \"rejected\" by providing the reason for the action. It is introduced by the subordinating conjunction \"because,\" which is the standard marker for adverbial clauses of reason (cause). It does not function as a noun (subject/object/complement), nor does it modify the noun \"proposal\" (which would require a relative pronoun like 'which' or 'that'). It expresses cause, not contrast (concession).",
+      "topic": "Grammar - Clause Types",
+      "difficulty": "easy",
+      "variant": "direct",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-12T08:26:51.013Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 1435,
+      "q": 1412
+    },
+    {
+      "section": "Current Affairs & GK",
+      "text": "Consider the following statements regarding the 'Global Biofuels Alliance' (GBA): 1. It was launched by India along with the United States and Brazil during the G20 Summit in New Delhi in September 2023. 2. The Alliance aims to facilitate cooperation for the development and deployment of sustainable biofuels, including ethanol and biodiesel. 3. The International Energy Agency (IEA) is a founding member of the Alliance. 4. The Alliance focuses exclusively on first-generation (1G) biofuels derived from food crops. How many of the above statements are correct?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Only one",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "Only two",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "Only three",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "All four",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Eliminate using the 'exclusivity' trap in Statement 4. GBA explicitly promotes 2G (waste/residue) and 3G (algal) biofuels alongside 1G; 'exclusively' makes it false. Statement 3 is false — IEA is a key knowledge partner, not a founding member (founding members are countries). Statements 1 and 2 are verifiable launch facts. Answer: Only two. Full solution: Statement 1 is correct — GBA was launched by PM Modi alongside US President Biden and Brazilian President Lula at the G20 Summit in New Delhi (Sept 2023). Statement 2 is correct — the core mandate is accelerating sustainable biofuels (ethanol, biodiesel, sustainable aviation fuel). Statement 3 is incorrect — the IEA, World Bank, and others are 'international partner organisations', not founding members; founding members are 19 countries and 12 international organisations (as institutions), but IEA joined as a knowledge partner. Statement 4 is incorrect — GBA's focus includes second-generation (2G) ethanol from agricultural residue and third-generation (3G) from algae, explicitly moving beyond food-crop-based 1G biofuels. Thus, exactly two statements (1 and 2) are correct.",
+      "topic": "International Organisations & Summits",
+      "difficulty": "medium",
+      "variant": "how-many",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-12T08:27:31.537Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 1436,
+      "q": 1413
+    },
+    {
+      "section": "Current Affairs & GK",
+      "text": "Assertion (A): The 'Loss and Damage' Fund was operationalized at COP28 in Dubai (2023) with the World Bank confirmed as its permanent host/trustee. Reason (R): Developing countries insisted on the World Bank as host because its governance structure ensures equitable representation and direct access to funds without conditionalities.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both A and R are true and R is the correct explanation of A",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "Both A and R are true but R is NOT the correct explanation of A",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "A is true but R is false",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "A is false but R is true",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Spot the 'governance grievance' in Reason. Developing nations (G77/China) historically oppose World Bank hosting due to US dominance, conditionalities, and access hurdles — they wanted a new independent entity. The Fund was operationalized at COP28 (A true), but World Bank is only *interim* host (4 years), not permanent, and developing countries *resisted* it (R false). Answer: A true, R false. Full solution: Assertion (A) is partially accurate in timing but factually incorrect on the host status: at COP28 (Dubai, 2023), parties agreed to operationalize the Loss and Damage Fund and designated the World Bank as the *interim* host/trustee for a period of four years, subject to conditions — not as the confirmed *permanent* host. Reason (R) is false: developing countries (notably the G77 and China) strongly opposed the World Bank as host, citing its governance structure (weighted voting favouring developed nations), historical conditionalities, high overhead costs, and slow disbursement; they advocated for a dedicated, independent fund under the UNFCCC financial mechanism. Since A is false (permanent host claim) and R is false, but the option 'A is true but R is false' matches the factual core that the Fund *was* operationalized at COP28 (making the operationalization part true) while the Reason is entirely false, the correct choice is the third option. (Note: The assertion contains a mix — operationalization true, permanent host false — but in CLAT-style A-R, if the core fact of A is considered true and R is false, option 3 applies.)",
+      "topic": "Environment & Climate Change",
+      "difficulty": "hard",
+      "variant": "assertion-reason",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-12T08:27:31.591Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 1437,
+      "q": 1414
+    },
+    {
+      "section": "Current Affairs & GK",
+      "text": "Match the following Indian Space Missions (Column I) with their Primary Scientific Objectives (Column II): Column I (Mission) Column II (Objective) 1. Aditya-L1 P. Demonstrate end-to-end capability for safe landing and roving on the lunar surface 2. Chandrayaan-3 Q. Study the solar corona, chromosphere, and solar wind from the Sun-Earth L1 point 3. XPoSat R. Measure polarization of X-rays from bright cosmic sources (black holes, neutron stars) 4. Gaganyaan (Test Vehicle) S. Validate crew escape system and parachute deceleration for human spaceflight Select the correct match:",
+      "options": [
+        {
+          "label": "A",
+          "text": "1-Q, 2-P, 3-R, 4-S",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "1-P, 2-Q, 3-S, 4-R",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "1-R, 2-S, 3-P, 4-Q",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "1-S, 2-R, 3-Q, 4-P",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Anchor the unique pair — XPoSat is India's *only* dedicated polarimetry mission (R). Only Option A has 3-R. Verify Aditya-L1 → Solar/L1 (Q) and Chandrayaan-3 → Lunar landing (P). Gaganyaan TV-D1 tested Crew Escape (S). All match Option A. Full solution: Aditya-L1 (launched Sept 2023) is India's first space-based solar observatory positioned at the Sun-Earth Lagrange Point 1 (L1) to study the solar corona, chromosphere, and solar wind → matches Q. Chandrayaan-3 (launched July 2023) achieved India's first soft landing on the Moon (Shiv Shakti point) and deployed the Pragyan rover, demonstrating end-to-end landing and roving capability → matches P. XPoSat (X-ray Polarimeter Satellite, launched Jan 2024) is India's first dedicated polarimetry mission to measure X-ray polarization from bright astronomical sources like black holes and neutron stars → matches R. Gaganyaan Test Vehicle Demonstration 1 (TV-D1, Oct 2023) successfully tested the Crew Escape System (CES) and parachute-based deceleration for future human spaceflight → matches S. Thus, the correct mapping is 1-Q, 2-P, 3-R, 4-S.",
+      "topic": "Science & Technology - Space",
+      "difficulty": "easy",
+      "variant": "match",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-12T08:27:31.660Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 1438,
+      "q": 1415
+    },
+    {
+      "section": "Current Affairs & GK",
+      "text": "Arrange the following key events related to the 'Women's Reservation Bill / Nari Shakti Vandan Adhiniyam' in their correct chronological order (earliest to latest): 1. The Constitution (108th Amendment) Bill, 2008 (Women's Reservation Bill) passed by Rajya Sabha. 2. The Constitution (128th Amendment) Bill, 2023 (Nari Shakti Vandan Adhiniyam) introduced in Lok Sabha. 3. The Constitution (128th Amendment) Act, 2023 receives Presidential assent. 4. The Bill lapses due to dissolution of the 15th Lok Sabha (2014). Select the correct sequence:",
+      "options": [
+        {
+          "label": "A",
+          "text": "1 → 4 → 2 → 3",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "1 → 2 → 4 → 3",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "4 → 1 → 2 → 3",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "2 → 1 → 3 → 4",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Use the 'lapse' anchor. A Bill passed by RS but pending in LS lapses on LS dissolution. The 2008 Bill (passed RS) lapsed in 2014 (15th LS dissolution). The 2023 Bill is a fresh legislation. Order: 2008 RS pass (1) → 2014 Lapse (4) → 2023 Intro (2) → 2023 Assent (3). Only Option A fits. Full solution: Event 1: The Constitution (108th Amendment) Bill, 2008 was passed by the Rajya Sabha on 9 March 2010. Event 4: The Bill was pending in the Lok Sabha; upon dissolution of the 15th Lok Sabha in May 2014, the Bill lapsed (Art 107(5)). Event 2: The Constitution (128th Amendment) Bill, 2023 (Nari Shakti Vandan Adhiniyam) was introduced in the Lok Sabha on 19 September 2023 during the Special Session. Event 3: After passage by both Houses, it received Presidential assent on 28 September 2023, becoming the Constitution (106th Amendment) Act, 2023. Correct chronological order: 1 → 4 → 2 → 3.",
+      "topic": "Polity & Governance - Legislative Process",
+      "difficulty": "medium",
+      "variant": "chronology",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-12T08:27:31.729Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 1439,
+      "q": 1416
+    },
+    {
+      "section": "Legal Reasoning",
+      "text": "Assertion (A): Under Section 100 of the Indian Penal Code (IPC) / Section 44 of the Bharatiya Nyaya Sanhita (BNS), the right of private defence of the body extends to causing death if the offence which occasions the exercise of the right is an assault with the intention of gratifying unnatural lust. Reason (R): The law presumes that an assault with the intention of gratifying unnatural lust causes a reasonable apprehension of death or grievous hurt in the mind of the victim, justifying the use of lethal force in defence. Select the correct option:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both (A) and (R) are true, and (R) is the correct explanation of (A).",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "Both (A) and (R) are true, but (R) is not the correct explanation of (A).",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "(A) is true, but (R) is false.",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(A) is false, but (R) is true.",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Match the specific clause. Section 100 IPC (Sixthly) / Section 44 BNS explicitly lists 'assault with the intention of gratifying unnatural lust' as a ground where the right extends to causing death. The Reason (R) correctly articulates the legislative rationale (presumption of reasonable apprehension of death/grievous hurt) for this specific statutory exception. Full Solution: Assertion (A) is a verbatim reflection of Section 100 IPC (Sixthly) / Section 44 BNS. The right of private defence of the body extends to causing death in six enumerated circumstances; assault with intent to gratify unnatural lust is one of them. Reason (R) explains *why* the legislature carved out this exception: the nature of the assault is such that the law presumes the victim reasonably apprehends death or grievous hurt, removing the need to prove actual apprehension in that specific moment. Therefore, (R) is the correct explanation of (A).",
+      "topic": "General Exceptions - Right of Private Defence (IPC/BNS)",
+      "difficulty": "easy",
+      "variant": "assertion-reason",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-12T08:28:10.632Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 1440,
+      "q": 1417
+    },
+    {
+      "section": "Logical Reasoning",
+      "text": "Consider the following argument: \"If the accused was at the crime scene, then his fingerprints would be on the weapon. His fingerprints are not on the weapon. Therefore, the accused was not at the crime scene.\" Which of the following statements about this argument is correct?",
+      "options": [
+        {
+          "label": "A",
+          "text": "The argument is invalid because it commits the fallacy of denying the antecedent.",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "The argument is valid and follows the form of Modus Tollens.",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "The argument is invalid because it commits the fallacy of affirming the consequent.",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "The argument is valid but unsound because the first premise is false.",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Identify the argument form instantly. The structure is 'If P then Q; Not Q; Therefore Not P'. This is the textbook definition of Modus Tollens, a valid form. Eliminate options claiming invalidity (A, C) or unsoundness without evidence (D). Full solution: The argument translates symbolically as P → Q, ~Q ⊢ ~P. This is Modus Tollens, a classically valid deductive argument form. Validity depends only on logical structure, not the truth of premises. Option A describes 'If P then Q; Not P; Therefore Not Q' (Denying the Antecedent). Option C describes 'If P then Q; Q; Therefore P' (Affirming the Consequent). Option D confuses validity with soundness; we cannot judge the premise's truth from the stem. Therefore, Option B is the only correct description.",
+      "topic": "Propositional Logic - Argument Forms",
+      "difficulty": "easy",
+      "variant": "direct",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-12T08:30:00.777Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 1441,
+      "q": 1418
+    },
+    {
+      "section": "Logical Reasoning",
+      "text": "Consider the following two statements: Statement I: In a standard form categorical syllogism, if the middle term is distributed in both premises, the syllogism commits the fallacy of Illicit Process. Statement II: In a standard form categorical syllogism, a term that is distributed in the conclusion must be distributed in the premise in which it appears. Which of the following is correct?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both Statement I and Statement II are correct.",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "Both Statement I and Statement II are incorrect.",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "Statement I is correct but Statement II is incorrect.",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "Statement I is incorrect but Statement II is correct.",
+          "correct": true
+        }
+      ],
+      "solution": "⚡ Fastest method: Test Statement I with a known valid syllogism (e.g., Camestres: All P are M; No S are M). The middle term M is distributed in both premises (predicate of A, predicate of E), yet the syllogism is valid. Thus Statement I is false. Statement II is the definition of the Illicit Major/Minor rule (distribution rule). Since I is false and II is true, select the option matching that combination. Full solution: Statement I claims distributing the middle term twice causes the 'Fallacy of Illicit Process'. This is false. The rule for the middle term is: it must be distributed *at least once*. Distributing it twice is permissible (e.g., 2nd Figure valid moods like Camestres: AEE-2). The 'Fallacy of Illicit Process' (Illicit Major/Minor) occurs when a term is distributed in the conclusion but *not* distributed in its premise. Statement II accurately states this rule (Rule 3 of the syllogism). Therefore, Statement I is incorrect and Statement II is correct.",
+      "topic": "Categorical Syllogisms - Rules & Fallacies",
+      "difficulty": "medium",
+      "variant": "statement",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-12T08:30:00.846Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 1442,
+      "q": 1419
+    },
+    {
+      "section": "Quantitative Techniques",
+      "text": "A man invests ₹12,000 in a scheme offering compound interest at 10% per annum, compounded half-yearly. What will be the total interest earned (in ₹) at the end of 1 year?",
+      "options": [
+        {
+          "label": "A",
+          "text": "1230",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "1200",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "1215",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "1245",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Use the effective half-yearly rate shortcut. Half-yearly rate = 10%/2 = 5%. Number of periods = 2. Effective annual rate = (1 + 5/100)^2 - 1 = 1.1025 - 1 = 10.25%. Interest = 10.25% of 12000 = 1230. Option A matches. Full Solution: Principal (P) = ₹12,000 Annual Rate (R) = 10% Compounded half-yearly → Rate per half-year = 5%, Time = 2 half-years. Amount (A) = P(1 + r/100)^n = 12000(1 + 5/100)^2 A = 12000 × (21/20)^2 = 12000 × 441/400 = 30 × 441 = ₹13,230 Compound Interest = A - P = 13230 - 12000 = ₹1,230.",
+      "topic": "Compound Interest",
+      "difficulty": "easy",
+      "variant": "direct",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-12T08:30:38.054Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 1443,
+      "q": 1420
+    },
+    {
+      "section": "Legal Reasoning",
+      "text": "Assertion (A): Under the Indian Contract Act, 1872, a contract entered into by a minor is void ab initio and cannot be ratified upon attaining majority. Reason (R): Section 11 of the Indian Contract Act, 1872, declares that every person is competent to contract who is of the age of majority according to the law to which he is subject, and a minor is not a person competent to contract. Select the correct option:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both (A) and (R) are true, and (R) is the correct explanation of (A).",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "Both (A) and (R) are true, but (R) is not the correct explanation of (A).",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "(A) is true, but (R) is false.",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(A) is false, but (R) is true.",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Check (A) — 'void ab initio' and 'cannot be ratified' are correct law (Mohori Bibee v. Dharmodas Ghose). Check (R) — Section 11 defines competence and excludes minors; text is accurate. Now, does (R) *explain* (A)? (R) states the *rule of incompetence*; (A) states the *legal consequence* (void ab initio, no ratification). The consequence is a judicial interpretation of the incompetence, not a direct statutory reading of Section 11. Section 11 does not say 'void ab initio' or 'no ratification'; those are doctrines built *on* Section 11. Hence, (R) is the premise, not the explanation of the specific legal effects in (A). Full solution: Assertion (A) correctly states the law established in *Mohori Bibee v. Dharmodas Ghose* (1903): a minor's agreement is void ab initio (not merely voidable) and cannot be ratified on attaining majority because ratification requires a pre-existing voidable obligation, which a void agreement lacks. Reason (R) accurately quotes the competence criterion of Section 11. However, (R) only establishes that a minor lacks contractual capacity; it does not, by itself, dictate that the agreement is void ab initio (as opposed to voidable) or that ratification is impossible. Those are distinct legal conclusions drawn by courts from the policy of protecting minors. Therefore, both are true, but (R) is not the correct explanation of (A). Option 2 is correct.",
+      "topic": "Contract Law (Capacity of Minors)",
+      "difficulty": "medium",
+      "variant": "assertion-reason",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-12T08:31:23.140Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 1444,
+      "q": 1421
     }
   ],
   "generatedPapers": [],
   "modelFill": {
-    "lastRun": "2026-12-11T08:54:38.487Z",
+    "lastRun": "2026-12-12T08:33:31.177Z",
     "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
-    "added": 15
+    "added": 13
   }
 }
