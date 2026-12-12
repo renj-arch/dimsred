@@ -17,7 +17,7 @@ function fresh(env) {
   delete require.cache[require.resolve(MOD)];
   delete require.cache[require.resolve(path.join(__dirname, 'opencode-zen.js'))];
   for (const k of Object.keys(process.env)) {
-    if (/^(NVAPI|NVIDIA_|GROQ|OPENROUTER|OPENCODE|OLLAMA_|GH_MODELS|OD_FAKE_TEXT)/.test(k)) delete process.env[k];
+    if (/^(NVAPI|NVIDIA_|GROQ|OPENROUTER|OPENCODE|OLLAMA_|GH_MODELS|OD_FAKE_TEXT|FASTROUTER|BAZAARLINK|ABLITERATION)/.test(k)) delete process.env[k];
   }
   Object.assign(process.env, env);
   return require(MOD);
@@ -116,15 +116,15 @@ function captureLogs(fn) {
   ok('sends the verified default model', seen.body.model === 'openai/gpt-oss-120b', seen.body.model);
   ok('sends the bearer key', seen.auth === 'Bearer gsk-test', seen.auth);
 
-  console.log('\nCASE 8: NVIDIA outranks Groq when both are configured');
+  console.log('\nCASE 8: Groq outranks NVIDIA (NVIDIA demoted below the clean hosts)');
   seen = null;
   global.fetch = async function (url, init) {
     seen = { url: url, body: JSON.parse(init.body) };
-    return { ok: true, json: async () => ({ choices: [{ message: { content: 'nvidia' } }] }) };
+    return { ok: true, json: async () => ({ choices: [{ message: { content: 'groq' } }] }) };
   };
   m = fresh({ NVAPI: '1', NVIDIA_API_KEY: 'nvapi-test', GROQ: '1', GROQ_API_KEY: 'gsk-test' });
   await m.callLLM([{ role: 'user', content: 'hi' }], {});
-  ok('NVIDIA endpoint wins', /integrate\.api\.nvidia\.com/.test(seen.url), seen.url);
+  ok('Groq endpoint wins over NVIDIA', /api\.groq\.com/.test(seen.url), seen.url);
 
   console.log('\nCASE 9: a reasoning-only reply fails loudly instead of becoming lesson prose');
   global.fetch = async function () {
@@ -145,7 +145,7 @@ function captureLogs(fn) {
   ok('does not return the reasoning text', !/private chain of thought/.test(rJoined), rJoined);
   ok('falls through to the next backend', /Groq failed/.test(rJoined), rJoined);
 
-  console.log('\nCASE 10: OPENROUTER=1 routes to the free Nemotron id');
+  console.log('\nCASE 10: OPENROUTER=1 routes to the DeepSeek chat id');
   seen = null;
   global.fetch = async function (url, init) {
     seen = { url: url, body: JSON.parse(init.body), auth: init.headers.Authorization, referer: init.headers['HTTP-Referer'] };
@@ -154,23 +154,23 @@ function captureLogs(fn) {
   m = fresh({ OPENROUTER: '1', OPENROUTER_API_KEY: 'or-test' });
   await m.callLLM([{ role: 'user', content: 'hi' }], {});
   ok('posts to OpenRouter', /openrouter\.ai\/api\/v1\/chat\/completions/.test(seen.url), seen.url);
-  ok('defaults to the free Nemotron id', seen.body.model === 'nvidia/nemotron-3-ultra-550b-a55b:free', seen.body.model);
+  ok('defaults to the DeepSeek chat id', seen.body.model === 'deepseek/deepseek-chat', seen.body.model);
   ok('sends the bearer key', seen.auth === 'Bearer or-test', seen.auth);
   ok('identifies the site', seen.referer === 'https://vlymbooq.qzz.io', String(seen.referer));
 
-  console.log('\nCASE 11: a Groq HTTP failure falls through to OpenRouter');
+  console.log('\nCASE 11: an OpenRouter failure falls through to Groq');
   let calls = [];
   global.fetch = async function (url) {
     calls.push(url);
-    if (/api\.groq\.com/.test(url)) {
-      return { ok: false, status: 429, text: async () => 'rate limited' };
+    if (/openrouter\.ai/.test(url)) {
+      return { ok: false, status: 500, text: async () => 'upstream error' };
     }
-    return { ok: true, json: async () => ({ choices: [{ message: { content: 'from openrouter' } }] }) };
+    return { ok: true, json: async () => ({ choices: [{ message: { content: 'from groq' } }] }) };
   };
   m = fresh({ GROQ: '1', GROQ_API_KEY: 'gsk-test', OPENROUTER: '1', OPENROUTER_API_KEY: 'or-test' });
-  out = await m.callLLM([{ role: 'user', content: 'hi' }], {});
-  ok('returns the OpenRouter answer', out.text === 'from openrouter', JSON.stringify(out.text));
-  ok('tried Groq then OpenRouter', calls.length === 2 && /groq/.test(calls[0]) && /openrouter/.test(calls[1]), JSON.stringify(calls));
+  out = await m.callLLM([{ role: 'user', content: 'hi' }], { timeoutMs: 4000 });
+  ok('returns the Groq answer', out.text === 'from groq', JSON.stringify(out.text));
+  ok('tried OpenRouter then Groq', calls.length === 2 && /openrouter/.test(calls[0]) && /groq/.test(calls[1]), JSON.stringify(calls));
 
   console.log('\nCASE 12: OpenCode Zen route gating, event parsing and auth file');
   delete require.cache[require.resolve(path.join(__dirname, 'opencode-zen.js'))];
