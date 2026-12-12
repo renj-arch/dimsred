@@ -2,13 +2,20 @@
 /**
  * apply-fact-corrections.js — re-apply verified corrections on the deploy tree.
  *
- * A correction written into a page by the fact-audit lane does not survive: the
- * expanders regenerate lesson pages from scripts/course-data.json, and a page
- * can be rebuilt from a key that never held the quote (the CLAT static-GK
- * "1956 Convention of Constantinople" fix reverted this way). data/fact-
- * corrections.json is the durable record, and this runs on the final tree just
- * before publish, so every verified correction is present whatever regenerated
- * the page.
+ * data/fact-corrections.json is the durable record of verified fixes; the
+ * expanders regenerate pages, so this runs on the final tree just before
+ * publish to make sure each correction is present.
+ *
+ * IMPORTANT (2026-12): the old version did `html.split(quote).join(marked)`,
+ * which wrapped EVERY occurrence of the quote — including occurrences that sat
+ * inside an already-inserted correction (whose text often contains another
+ * correction's quote). That nested spans inside spans and replicated the
+ * correction text over and over, spilling visible garbage and eventually
+ * breaking the surrounding HTML (the inline <script> then parsed as text).
+ *
+ * This version inserts exactly ONE correction, at the first occurrence of the
+ * quote that is NOT inside an <svg> and NOT already inside a .model-fix span,
+ * and it is idempotent (skips when the corrected text is already present).
  *
  *   node scripts/apply-fact-corrections.js            # cwd
  *   node scripts/apply-fact-corrections.js <dir>
@@ -22,50 +29,52 @@ const root = path.resolve(process.argv[2] || '.');
 const storePath = path.resolve(__dirname, '..', 'data', 'fact-corrections.json');
 
 let store;
-try { store = JSON.parse(fs.readFileSync(storePath, 'utf8')); } catch (e) {
-  console.log('apply-fact-corrections: no store yet — nothing to do');
-  process.exit(0);
-}
+try { store = JSON.parse(fs.readFileSync(storePath, 'utf8')); }
+catch (e) { console.log('apply-fact-corrections: no store yet — nothing to do'); process.exit(0); }
 
 const list = Array.isArray(store.corrections) ? store.corrections : [];
 let applied = 0, present = 0, missingFile = 0, quoteGone = 0;
+
+function insideSvg(html, idx) {
+  const s = html.lastIndexOf('<svg', idx), e = html.lastIndexOf('</svg>', idx);
+  return s > e;
+}
+function insideModelFix(html, idx) {
+  const o = html.lastIndexOf('<span class="model-fix"', idx);
+  if (o < 0) return false;
+  const c = html.lastIndexOf('</span>', idx);
+  return o > c; // span still open at idx
+}
+function firstSafeIndex(html, quote) {
+  let from = 0, i;
+  while ((i = html.indexOf(quote, from)) !== -1) {
+    if (!insideSvg(html, i) && !insideModelFix(html, i)) return i;
+    from = i + quote.length;
+  }
+  return -1;
+}
 
 for (const c of list) {
   if (!c || !c.file || !c.quote || !c.correction) continue;
   const p = path.join(root, c.file);
   if (!fs.existsSync(p)) { missingFile++; continue; }
   let html = fs.readFileSync(p, 'utf8');
-  // Already corrected (the audit edited the page, or a previous deploy did).
-  if (html.indexOf(c.correction) !== -1) { present++; continue; }
-  if (html.indexOf(c.quote) === -1) { quoteGone++; continue; }
-  // Keep the reason and the corrected text PLAIN (no markup). A correction that
-  // carried a nested <span> — or whose quote sat inside an <svg> — used to be
-  // spliced into figures, spilling the correction text all over the diagram
-  // (repeated "Original Article 81…" inside the Parliament SVG). Strip tags and
-  // never touch text inside an <svg>…</svg>.
+
   const safeCorrection = String(c.correction).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
   if (!safeCorrection) { quoteGone++; continue; }
-  const title = String(c.problem || 'Corrected after a fact check').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').replace(/"/g, '&quot;').trim();
+  if (html.indexOf(safeCorrection) !== -1) { present++; continue; }
+
+  const title = String(c.problem || 'Corrected after a fact check')
+    .replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').replace(/"/g, '&quot;').trim();
   const marked = '<span class="model-fix" style="color:#34d399;border-bottom:1px dotted #34d399" ' +
     'title="' + title + '">' + safeCorrection + '</span>';
-  const next = replaceOutsideSvg(html, c.quote, marked);
-  if (next === html) { quoteGone++; continue; } // quote only matched inside an SVG
+
+  const target = firstSafeIndex(html, c.quote);
+  if (target < 0) { quoteGone++; continue; }
+  const next = html.slice(0, target) + marked + html.slice(target + c.quote.length);
+  if (next === html) { quoteGone++; continue; }
   fs.writeFileSync(p, next, 'utf8');
   applied++;
-}
-
-function replaceOutsideSvg(html, quote, marked) {
-  let out = '', i = 0;
-  for (;;) {
-    const s = html.indexOf('<svg', i);
-    if (s < 0) { out += html.slice(i).split(quote).join(marked); break; }
-    const e = html.indexOf('</svg>', s);
-    if (e < 0) { out += html.slice(i).split(quote).join(marked); break; }
-    out += html.slice(i, s).split(quote).join(marked); // non-SVG before
-    out += html.slice(s, e + 6);                       // SVG untouched
-    i = e + 6;
-  }
-  return out;
 }
 
 console.log('apply-fact-corrections: ' + list.length + ' recorded, ' + applied + ' applied, ' +
