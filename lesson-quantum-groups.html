@@ -38,4 +38,4 @@ function getCorrectLabel(q){for(var i=0;i<q.opts.length;i++){if(q.opts[i].c)retu
 function selectOpt(qId,idx){if(answered[qId])return;answered[qId]=true;var q=practiceQs.filter(function(x){return x.id===qId})[0];var opts=document.querySelectorAll('#q-'+qId+' .q-opt'),isCorrect=q.opts[idx].c;for(var i=0;i<opts.length;i++)opts[i].classList.add('disabled');if(isCorrect){opts[idx].classList.add('correct');correctCount++;}else{opts[idx].classList.add('wrong');for(var i=0;i<q.opts.length;i++){if(q.opts[i].c)opts[i].classList.add('correct');}}}
 function resetPractice(){if(!confirm('Reset?'))return;answered={};correctCount=0;document.querySelectorAll('.q-opt').forEach(function(e){e.className='q-opt'});document.querySelectorAll('.q-soln').forEach(function(e){e.classList.remove('show')});renderPractice();}
 renderPractice();
-</script></body></html>
+</script></ol></body></html>

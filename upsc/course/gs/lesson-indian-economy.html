@@ -77,9 +77,9 @@
         .btn-success:hover{background:rgba(52,211,153,.25)}
         .btn-outline{border:1px solid var(--border);background:transparent;color:var(--text-sec);padding:8px 20px;border-radius:100px;font-size:.9em;cursor:pointer;transition:all .15s}
         .btn-outline:hover{border-color:rgba(255,255,255,.15);color:var(--text)}
-        .flex-row{display:flex;flex-direction:column;gap:16px}
-        .flex-row .main{flex:1;min-width:0}
-        .flex-row .side{width:100%}
+        .flex-row{display:grid;grid-template-columns:220px minmax(0,1fr);flex-direction:column;gap:16px;align-items:start}
+        .flex-row .main{grid-column:2;min-width:0}
+        .flex-row .side{width:100%}.flex-row>*:not(.side):not(.main){grid-column:1 / -1;min-width:0}
         .side-links{display:flex;flex-wrap:wrap;gap:4px}
         .side-links a{padding:6px 14px;border-radius:100px;font-size:.9em;color:var(--text-sec);background:var(--bg-card);border:1px solid var(--border);transition:all .15s;white-space:nowrap}
         .side-links a:hover,.side-links a.active{background:rgba(167,139,250,.1);border-color:var(--purple);color:var(--purple)}
@@ -2071,7 +2071,7 @@ function selOpt(el, isCorrect) { return QuizStatic.answer(el, isCorrect); }
 </script>
 <!-- /static-quiz-handlers -->
 </div></div>
-</body>
+</div></div></div></ol></body>
 </html>
 <!-- ===================== EXPANDED CONTENT: SECTIONS 1-5 ===================== -->
 
