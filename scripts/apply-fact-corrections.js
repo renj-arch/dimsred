@@ -66,7 +66,11 @@ for (const c of list) {
 
   const title = String(c.problem || 'Corrected after a fact check')
     .replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').replace(/"/g, '&quot;').trim();
-  const marked = '<span class="model-fix" style="color:#34d399;border-bottom:1px dotted #34d399" ' +
+  const passN = Math.max(1, Math.min(3, parseInt(c.passes, 10) || 1));
+  const auditStyle = passN >= 2
+    ? 'color:#f59e0b;border-bottom:2px solid #f59e0b'
+    : 'color:#34d399;border-bottom:1px dotted #34d399';
+  const marked = '<span class="model-fix" data-audit-pass="' + passN + '" style="' + auditStyle + '" ' +
     'title="' + title + '">' + safeCorrection + '</span>';
 
   const target = firstSafeIndex(html, c.quote);

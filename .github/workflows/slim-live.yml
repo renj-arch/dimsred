@@ -323,6 +323,7 @@ jobs:
           # expanders regenerate lesson pages and can drop a fix written only
           # into a page (see data/fact-corrections.json).
           node scripts/apply-fact-corrections.js .
+          node scripts/inject-audit-legend.js . || true
           node scripts/apply-question-fixes.js .
           # Flatten corrupted nested .model-fix spans (old fact-audit double-wrap
           # leaked correction text as visible repetition) on the deploy tree.

@@ -48,7 +48,7 @@ for (const c of list) {
   seen.add(c.file + '|' + nq);
   perFile[c.file] = (perFile[c.file] || 0) + 1;
   if (perFile[c.file] > CAP) { stats.capped++; continue; }
-  out.push({ file: c.file, quote: q, correction: cor, problem: String(c.problem || '').replace(/\s+/g, ' ').trim() });
+  out.push({ file: c.file, quote: q, correction: cor, problem: String(c.problem || '').replace(/\s+/g, ' ').trim(), passes: c.passes, auditCount: c.auditCount, firstAudit: c.firstAudit, lastAudit: c.lastAudit });
   stats.kept++;
 }
 

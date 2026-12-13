@@ -267,7 +267,7 @@ async function auditParagraphs(paras) {
   // deliberation consumed the whole budget and every call failed with
   // finish_reason=length, which is why the lane stalled on one lesson. 8,000
   // leaves room for the reasoning plus the small JSON answer.
-  const seen = new Set();
+  const seen = new Map();
   const union = [];
   for (let pass = 0; pass < AUDIT_PASSES; pass++) {
     let problems = [];
@@ -280,8 +280,10 @@ async function auditParagraphs(paras) {
     }
     for (const p of problems) {
       const k = problemKey(p);
-      if (!k || seen.has(k)) continue;
-      seen.add(k);
+      if (!k) continue;
+      if (seen.has(k)) { union[seen.get(k)].passes = (union[seen.get(k)].passes || 1) + 1; continue; }
+      seen.set(k, union.length);
+      p.passes = 1;
       union.push(p);
     }
   }
@@ -367,7 +369,7 @@ async function verifyProblems(problems, rel) {
   });
 }
 
-function applyCorrection(file, quote, correction, problem) {
+function applyCorrection(file, quote, correction, problem, passes) {
   const html = fs.readFileSync(file, 'utf8');
   if (!quote || !html.includes(quote)) return false;
   // A correction made by the model is marked on the page in green, with the
@@ -380,7 +382,11 @@ function applyCorrection(file, quote, correction, problem) {
   const safeTitle = String(problem || 'Corrected after a fact check').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').replace(/"/g, '&quot;').trim();
   const safeCorrection = String(correction || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
   if (!safeCorrection) return false;
-  const marked = '<span class="model-fix" style="color:#34d399;border-bottom:1px dotted #34d399" ' +
+  const passN = Math.max(1, Math.min(3, parseInt(passes, 10) || 1));
+  const auditStyle = passN >= 2
+    ? 'color:#f59e0b;border-bottom:2px solid #f59e0b'
+    : 'color:#34d399;border-bottom:1px dotted #34d399';
+  const marked = '<span class="model-fix" data-audit-pass="' + passN + '" style="' + auditStyle + '" ' +
     'title="' + safeTitle + '">' + safeCorrection + '</span>';
   fs.writeFileSync(file, html.split(quote).join(marked), 'utf8');
   applyToSource(quote, marked);
@@ -388,23 +394,31 @@ function applyCorrection(file, quote, correction, problem) {
   // page from a different key and drop the fix (the CLAT static-GK correction
   // did exactly that). Record it for the deploy-time overlay, which rewrites
   // the quote on the final deploy tree whatever the generator did.
-  recordCorrection(file, quote, correction, problem);
+  recordCorrection(file, quote, correction, problem, passN);
   return true;
 }
 
-function recordCorrection(file, quote, correction, problem) {
+function recordCorrection(file, quote, correction, problem, passes) {
   const rel = path.relative(ROOT, file).replace(/\\/g, '/');
   const store = loadJson('data/fact-corrections.json', { corrections: [] });
   if (!Array.isArray(store.corrections)) store.corrections = [];
+  const now = new Date().toISOString();
+  const prev = store.corrections.find((c) => c.file === rel && c.quote === quote);
+  const passN = Math.max(prev ? (prev.passes || 1) : 1, parseInt(passes, 10) || 1);
+  const auditCount = prev ? (prev.auditCount || 1) + 1 : 1;
   store.corrections = store.corrections.filter((c) => !(c.file === rel && c.quote === quote));
   store.corrections.push({
     file: rel,
     quote,
     correction,
     problem: String(problem || '').slice(0, 300),
-    appliedAt: new Date().toISOString()
+    passes: passN,
+    auditCount,
+    firstAudit: prev ? (prev.firstAudit || prev.appliedAt || now) : now,
+    lastAudit: now,
+    appliedAt: now
   });
-  store.updatedAt = new Date().toISOString();
+  store.updatedAt = now;
   saveJson('data/fact-corrections.json', store);
 }
 
@@ -555,11 +569,12 @@ async function main() {
             correction: String(p.correction || '').slice(0, 200),
             kind: p.kind === 'unsupported' ? 'unsupported' : 'wrong',
             confidence: p.confidence === 'high' ? 'high' : 'medium',
+            passes: p.passes || 1,
             verified: true,
             verifierReason: p.verifierReason || ''
           };
           if (APPLY && allowApply && record.confidence === 'high' && record.correction) {
-            record.applied = applyCorrection(file, record.quote, record.correction, record.problem);
+            record.applied = applyCorrection(file, record.quote, record.correction, record.problem, record.passes);
             if (record.applied) applied++;
           }
           results.push(record);
