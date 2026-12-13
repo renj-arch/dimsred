@@ -76,10 +76,10 @@
         .btn-primary:hover{background:rgba(167,139,250,.25)}
         .btn-success{background:rgba(52,211,153,.15);color:var(--emerald)}
         .btn-success:hover{background:rgba(52,211,153,.25)}
-        .flex-row{display:flex;gap:24px}
-        .flex-row .main{flex:1;min-width:0}
-        .flex-row .side{width:220px;flex-shrink:0}
-        @media(max-width:768px){.flex-row{flex-direction:column}.flex-row .side{width:100%}}
+        .flex-row{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
+        .flex-row .main{grid-column:2;min-width:0}
+        .flex-row .side{grid-column:1;width:220px}.flex-row>*:not(.side):not(.main){grid-column:1 / -1;min-width:0}
+        @media(max-width:768px){.flex-row{grid-template-columns:1fr}.flex-row .side{width:100%}}
         .diagram-box{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin:16px 0;text-align:center}
         .diagram-box svg{max-width:100%;height:auto}
         .diagram-box .diagram-caption{font-size:.78em;color:var(--text-muted);margin-top:8px}
@@ -587,7 +587,7 @@
 <!-- passage-image:e8c9b59fc991 -->
 <figure class="passage-photo" data-image="e8c9b59fc991">
   <a href="https://commons.wikimedia.org/wiki/File:Boathouse_(7063399547).jpg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Boathouse_%287063399547%29.jpg/960px-Boathouse_%287063399547%29.jpg" alt="Kerala" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>Kerala — Saad Faruque from Bangalore, India · CC BY-SA 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Boathouse_(7063399547).jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
@@ -1066,7 +1066,7 @@
 <!-- passage-image:0a203345cfac -->
 <figure class="passage-photo" data-image="0a203345cfac">
   <a href="https://commons.wikimedia.org/wiki/File:Kashmir_region._LOC_2003626427_-_showing_sub-regions_administered_by_different_countries.jpg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Kashmir_region._LOC_2003626427_-_showing_sub-regions_administered_by_different_countries.jpg/960px-Kashmir_region._LOC_2003626427_-_showing_sub-regions_administered_by_different_countries.jpg" alt="Kashmir" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>Kashmir — US Central Intelligence Agency (old labels removed, new added by Fowler&amp;amp;fowl · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Kashmir_region._LOC_2003626427_-_showing_sub-regions_administered_by_different_countries.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
@@ -1140,7 +1140,7 @@
 <!-- passage-image:3b49d12139a2 -->
 <figure class="passage-photo" data-image="3b49d12139a2">
   <a href="https://commons.wikimedia.org/wiki/File:Prad_01.jpg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Prad_01.jpg/960px-Prad_01.jpg" alt="Prad am Stilfser Joch" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>Prad am Stilfser Joch — Kuebi · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Prad_01.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
@@ -1578,12 +1578,7 @@
 </figure>
 
 <!-- passage-image:7a2931fc3667 -->
-<figure class="passage-photo" data-image="7a2931fc3667">
-  <a href="https://commons.wikimedia.org/wiki/File:Boathouse_(7063399547).jpg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Boathouse_%287063399547%29.jpg/960px-Boathouse_%287063399547%29.jpg" alt="Kerala" loading="lazy" referrerpolicy="no-referrer">
-  </a>
-  <figcaption>Kerala — Saad Faruque from Bangalore, India · CC BY-SA 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Boathouse_(7063399547).jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
-</figure>
+
 
 <p>While Paper II prescribes the reading of Bhāsa, Śūdraka, and Bhavabhūti, the examination also probes the candidate’s grasp of the performance matrix encoded in the <em>Nāṭyaśāstra</em> (chapters 4–7, 13–19). The text prescribes a four‑fold <em>abhinaya</em> — <em>āṅgika</em> (body), <em>vācika</em> (speech), <em>āhārya</em> (costume/make‑up), <em>sāttvika</em> (internal emotional states) — and maps each to specific <em>rasa</em> outcomes. For instance, the <em>śṛṅgāra</em> rasa in the <em>Śṛṅgāraprakaraṇa</em> of the <em>Mṛcchakaṭika</em> is realised through a calibrated combination of <em>hasta</em> gestures (e.g., <em>katakāmukha</em> for “calling”), <em>svara</em> modulation in the <em>gīti</em> verses, and the <em>sāttvika</em> <em>romāñcana</em> (horripilation) described in <em>Nāṭyaśāstra</em> 6.31.</p>
 <p>The stage space (<em>raṅga</em>) is divided into <em>pūrvaraṅga</em> (front), <em>paścimaraṅga</em> (rear), and the <em>nāṭyamaṇḍapa</em> (central acting area). The <em>Nāṭyaśāstra</em> 2.71–73 stipulates the placement of the <em>yavanikā</em> (curtain) and the <em>mṛdaṅga</em> (drum) for rhythmic punctuation. In the <em>Abhijñānaśākuntalam</em>, the forest scene (Act 3) exploits the <em>pūrvaraṅga</em> for the entrance of the <em>vidūṣaka</em> and the <em>paścimaraṅga</em> for the off‑stage voice of the <em>devatā</em>, a spatial cue that the examiner may ask to identify.</p>
@@ -1628,7 +1623,7 @@
 <!-- passage-image:513b8b1d9556 -->
 <figure class="passage-photo" data-image="513b8b1d9556">
   <a href="https://commons.wikimedia.org/wiki/File:Rajendra_park,_durg.jpg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Rajendra_park%2C_durg.jpg/960px-Rajendra_park%2C_durg.jpg" alt="Durg" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>Durg — Rajbhatt · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Rajendra_park,_durg.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>

@@ -76,10 +76,10 @@
         .btn-primary:hover{background:rgba(167,139,250,.25)}
         .btn-success{background:rgba(52,211,153,.15);color:var(--emerald)}
         .btn-success:hover{background:rgba(52,211,153,.25)}
-        .flex-row{display:flex;gap:24px}
-        .flex-row .main{flex:1;min-width:0}
-        .flex-row .side{width:220px;flex-shrink:0}
-        @media(max-width:768px){.flex-row{flex-direction:column}.flex-row .side{width:100%}}
+        .flex-row{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
+        .flex-row .main{grid-column:2;min-width:0}
+        .flex-row .side{grid-column:1;width:220px}.flex-row>*:not(.side):not(.main){grid-column:1 / -1;min-width:0}
+        @media(max-width:768px){.flex-row{grid-template-columns:1fr}.flex-row .side{width:100%}}
         .diagram-box{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin:16px 0;text-align:center}
         .diagram-box svg{max-width:100%;height:auto}
         .diagram-box .diagram-caption{font-size:.78em;color:var(--text-muted);margin-top:8px}
@@ -529,7 +529,7 @@
 <!-- passage-image:9b7779b0de66 -->
 <figure class="passage-photo" data-image="9b7779b0de66">
   <a href="https://commons.wikimedia.org/wiki/File:Flag_of_British_Bengal.svg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Flag_of_British_Bengal.svg/960px-Flag_of_British_Bengal.svg.png" alt="Bengal Presidency" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>Bengal Presidency — Samhanin · CC BY 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Flag_of_British_Bengal.svg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
@@ -711,7 +711,7 @@
 <!-- passage-image:05e4783487ec -->
 <figure class="passage-photo" data-image="05e4783487ec">
   <a href="https://commons.wikimedia.org/wiki/File:Konarka_Temple.jpg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Konarka_Temple.jpg/960px-Konarka_Temple.jpg" alt="Odisha" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>Odisha — Subham9423 · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Konarka_Temple.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
@@ -823,7 +823,7 @@
 <!-- passage-image:680dad6b6818 -->
 <figure class="passage-photo" data-image="680dad6b6818">
   <a href="https://commons.wikimedia.org/wiki/File:UU_LOGO.png" target="_blank" rel="noopener">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/7/73/UU_LOGO.png" alt="Utkal University" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>Utkal University — Ghosh.akash · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:UU_LOGO.png" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
@@ -878,12 +878,7 @@
 </figure>
 
 <!-- passage-image:6b36d63e8c82 -->
-<figure class="passage-photo" data-image="6b36d63e8c82">
-  <a href="https://commons.wikimedia.org/wiki/File:UU_LOGO.png" target="_blank" rel="noopener">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/7/73/UU_LOGO.png" alt="Utkal University" loading="lazy" referrerpolicy="no-referrer">
-  </a>
-  <figcaption>Utkal University — Ghosh.akash · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:UU_LOGO.png" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
-</figure>
+
 
 <p>The emergence of Dalit and Adivasi writing in Odia is a post‑1970s phenomenon, catalysed by the <strong>Dalit Panthers</strong> movement in Maharashtra and the 1975‑77 Emergency’s suppression of dissent, which pushed marginalised Odia intellectuals toward literary expression. The first identifiable Dalit anthology, <em>Odia Dalit Sahitya</em> (1995), edited by <strong>Kailash Chandra Mohanty</strong>, collected short stories and poems that employed the <em>oral‑testimonial</em> mode — direct speech, dialect markers, and communal memory — to articulate caste‑based oppression. Representative works include <strong>Basudev Sunani</strong>’s <em>Chhāṭa</em> (1998), a novella depicting the life of a manual scavenger in Cuttack, and <strong>Sukanta Kumar Jena</strong>’s poetry collection <em>Bāṇi</em> (2001), which fuses traditional <em>pala</em> metre with contemporary political slogans.</p>
 <p>Adivasi narratives followed a parallel trajectory. The <strong>Kondh</strong> and <strong>Santhal</strong> communities, historically documented only in colonial ethnographies, began producing self‑authored fiction in the 1990s. <strong>Raghunath Murmu</strong> (creator of the Ol Chiki script for Santali) inspired a generation of bilingual writers; <strong>Jitendra Kumar Tudu</strong>’s <em>Hul</em> (2004) narrates the 1855 Santhal rebellion from an insider perspective, employing a narrative structure that mirrors the <em>Daskathia</em> call‑and‑response pattern. The Odisha Sahitya Akademi recognised this shift by instituting the <strong>Tribal Literature Award</strong> (2008) and by commissioning translations of Adivasi works into standard Odia, thereby integrating them into the mainstream syllabus. Academic curricula at Utkal University now include a dedicated paper “Marginalised Voices in Odia Literature”, and the 2015 UGC‑NET syllabus lists Dalit and Adivasi texts as compulsory reading, confirming their canonical status.</p>
@@ -1340,12 +1335,7 @@
 </figure>
 
 <!-- passage-image:5b3eba20b770 -->
-<figure class="passage-photo" data-image="5b3eba20b770">
-  <a href="https://commons.wikimedia.org/wiki/File:Konarka_Temple.jpg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Konarka_Temple.jpg/960px-Konarka_Temple.jpg" alt="Odisha" loading="lazy" referrerpolicy="no-referrer">
-  </a>
-  <figcaption>Odisha — Subham9423 · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Konarka_Temple.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
-</figure>
+
 
 <p>The transition from manuscript to print in Odisha was driven by missionary enterprise, colonial education policy, and emerging native entrepreneurship. The American Baptist Mission Press at Cuttack (established 1836) printed the first Odia primer, <em>Barnabodha</em> (1845), and the first Odia newspaper, <em>Utkal Dipika</em> (1866). These ventures operated on a subscription model: missionaries secured bulk orders from government schools, while native merchants financed print runs of devotional texts such as the <em>Bhagabata</em> and <em>Mahabharata</em> for the pilgrim market.</p>
 <p>Contemporary reports indicate 27 Odia titles printed in the 1870s, rising to over a hundred by the 1890s. Typical print runs for school textbooks reached around 2,000 copies; for a popular novel like Fakir Mohan Senapati’s <em>Chha Mana Atha Guntha</em> (1902) the first edition was approximately 1,500 copies, financed by the author’s own <em>Utkal Sahitya Press</em> (founded 1898). Pricing strategies reveal market segmentation: textbooks sold at 2‑3 annas, while literary novels fetched 8‑12 annas, reflecting a nascent middle‑class readership.</p>

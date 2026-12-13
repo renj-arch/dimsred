@@ -73,10 +73,10 @@
         .btn-primary:hover{background:rgba(167,139,250,.25)}
         .btn-success{background:rgba(52,211,153,.15);color:var(--emerald)}
         .btn-success:hover{background:rgba(52,211,153,.25)}
-        .flex-row{display:flex;gap:24px}
-        .flex-row .main{flex:1;min-width:0}
-        .flex-row .side{width:220px;flex-shrink:0}
-        @media(max-width:768px){.flex-row{flex-direction:column}.flex-row .side{width:100%}}
+        .flex-row{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
+        .flex-row .main{grid-column:2;min-width:0}
+        .flex-row .side{grid-column:1;width:220px}.flex-row>*:not(.side):not(.main){grid-column:1 / -1;min-width:0}
+        @media(max-width:768px){.flex-row{grid-template-columns:1fr}.flex-row .side{width:100%}}
         .diagram-box{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin:16px 0;text-align:center}
         .diagram-box svg{max-width:100%;height:auto}
         .diagram-box .diagram-caption{font-size:.9em;color:var(--text-muted);margin-top:8px}
@@ -427,7 +427,7 @@
 <!-- passage-image:e47d4346c255 -->
 <figure class="passage-photo" data-image="e47d4346c255">
   <a href="https://commons.wikimedia.org/wiki/File:Mamallapuram_view.jpg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Mamallapuram_view.jpg/960px-Mamallapuram_view.jpg" alt="Tamil Nadu" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>Tamil Nadu — https://www.flickr.com/photos/pnglife/ · CC BY-SA 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Mamallapuram_view.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
@@ -1072,19 +1072,14 @@
 
 <h2 id="ls-7">7. Agricultural Marketing & MSP Deep-Dive: APMC Reform Trajectory, e-NAM Architecture, Contract Farming Law, and Price Discovery Mechanics</h2>
 <!-- passage-image:8411e0c72f73 -->
-<figure class="passage-photo" data-image="8411e0c72f73">
-  <a href="https://commons.wikimedia.org/wiki/File:Mamallapuram_view.jpg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Mamallapuram_view.jpg/960px-Mamallapuram_view.jpg" alt="Tamil Nadu" loading="lazy" referrerpolicy="no-referrer">
-  </a>
-  <figcaption>Tamil Nadu — https://www.flickr.com/photos/pnglife/ · CC BY-SA 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Mamallapuram_view.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
-</figure>
+
 
 
 
 <!-- passage-image:f72302bb8345 -->
 <figure class="passage-photo" data-image="f72302bb8345">
   <a href="https://commons.wikimedia.org/wiki/File:Dadra_and_Nagar_Haveli_Silvassa_3.jpg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Dadra_and_Nagar_Haveli_Silvassa_3.jpg/960px-Dadra_and_Nagar_Haveli_Silvassa_3.jpg" alt="Nagar Haveli" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>Nagar Haveli — Sharada Prasad CS from Berkeley, India · CC BY 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Dadra_and_Nagar_Haveli_Silvassa_3.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>

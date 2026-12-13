@@ -76,10 +76,10 @@
         .btn-primary:hover{background:rgba(167,139,250,.25)}
         .btn-success{background:rgba(52,211,153,.15);color:var(--emerald)}
         .btn-success:hover{background:rgba(52,211,153,.25)}
-        .flex-row{display:flex;gap:24px}
-        .flex-row .main{flex:1;min-width:0}
-        .flex-row .side{width:220px;flex-shrink:0}
-        @media(max-width:768px){.flex-row{flex-direction:column}.flex-row .side{width:100%}}
+        .flex-row{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
+        .flex-row .main{grid-column:2;min-width:0}
+        .flex-row .side{grid-column:1;width:220px}.flex-row>*:not(.side):not(.main){grid-column:1 / -1;min-width:0}
+        @media(max-width:768px){.flex-row{grid-template-columns:1fr}.flex-row .side{width:100%}}
         .diagram-box{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin:16px 0;text-align:center}
         .diagram-box svg{max-width:100%;height:auto}
         .diagram-box .diagram-caption{font-size:.78em;color:var(--text-muted);margin-top:8px}
@@ -282,7 +282,7 @@
 <!-- passage-image:014522769e9e -->
 <figure class="passage-photo" data-image="014522769e9e">
   <a href="https://commons.wikimedia.org/wiki/File:Jinnah_Mausoleum.JPG" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Jinnah_Mausoleum.JPG/960px-Jinnah_Mausoleum.JPG" alt="Sindh" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>Sindh — M.irfan44 · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Jinnah_Mausoleum.JPG" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
@@ -1567,12 +1567,7 @@ The advanced sections above equip you to analyse the material, institutional, an
 </figure>
 
 <!-- passage-image:66452d89f16b -->
-<figure class="passage-photo" data-image="66452d89f16b">
-  <a href="https://commons.wikimedia.org/wiki/File:Jinnah_Mausoleum.JPG" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Jinnah_Mausoleum.JPG/960px-Jinnah_Mausoleum.JPG" alt="Sindh" loading="lazy" referrerpolicy="no-referrer">
-  </a>
-  <figcaption>Sindh — M.irfan44 · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Jinnah_Mausoleum.JPG" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
-</figure>
+
 
 <!-- passage-cartoon:04bbb379f862 -->
 <figure class="passage-cartoon" data-cartoon="04bbb379f862">

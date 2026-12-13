@@ -76,10 +76,10 @@
         .btn-primary:hover{background:rgba(167,139,250,.25)}
         .btn-success{background:rgba(52,211,153,.15);color:var(--emerald)}
         .btn-success:hover{background:rgba(52,211,153,.25)}
-        .flex-row{display:flex;gap:24px}
-        .flex-row .main{flex:1;min-width:0}
-        .flex-row .side{width:220px;flex-shrink:0}
-        @media(max-width:768px){.flex-row{flex-direction:column}.flex-row .side{width:100%}}
+        .flex-row{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
+        .flex-row .main{grid-column:2;min-width:0}
+        .flex-row .side{grid-column:1;width:220px}.flex-row>*:not(.side):not(.main){grid-column:1 / -1;min-width:0}
+        @media(max-width:768px){.flex-row{grid-template-columns:1fr}.flex-row .side{width:100%}}
         .diagram-box{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin:16px 0;text-align:center}
         .diagram-box svg{max-width:100%;height:auto}
         .diagram-box .diagram-caption{font-size:.78em;color:var(--text-muted);margin-top:8px}
@@ -555,7 +555,7 @@
 <!-- passage-image:cf71fe56fe51 -->
 <figure class="passage-photo" data-image="cf71fe56fe51">
   <a href="https://commons.wikimedia.org/wiki/File:Front_Elevation_of_Margao_Municipal_Council_(cropped).jpg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Front_Elevation_of_Margao_Municipal_Council_%28cropped%29.jpg/960px-Front_Elevation_of_Margao_Municipal_Council_%28cropped%29.jpg" alt="Margao" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>Margao — iMahesh · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Front_Elevation_of_Margao_Municipal_Council_(cropped).jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
@@ -980,7 +980,7 @@
 <!-- passage-image:b4c749271fb3 -->
 <figure class="passage-photo" data-image="b4c749271fb3">
   <a href="https://commons.wikimedia.org/wiki/File:AnaimudiPeak_DSC_4834.jpg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/AnaimudiPeak_DSC_4834.jpg/960px-AnaimudiPeak_DSC_4834.jpg" alt="Western Ghats" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>Western Ghats — Mdmadhu · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:AnaimudiPeak_DSC_4834.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
@@ -1039,55 +1039,10 @@
 <li>Trap: Presenting digital archiving as universally accessible without addressing the rural broadband gap that limits community participation in canon formation.</li>
 </ul>
 <h3>Script Politics and Orthographic Standardisation in Konkani Publishing</h3>
-<!-- passage-cartoon:f646331596e6 -->
-<figure class="passage-cartoon" data-cartoon="f646331596e6">
-  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
-  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
-  <!-- Central: open book with three script labels -->
-  <path d="M280 60 L160 60 L160 240 L280 240 Z" fill="none" stroke="#1f2937" stroke-width="3"/>
-  <path d="M280 60 L400 60 L400 240 L280 240 Z" fill="none" stroke="#1f2937" stroke-width="3"/>
-  <line x1="280" y1="60" x2="280" y2="240" stroke="#1f2937" stroke-width="3"/>
-  <!-- Script labels on pages -->
-  <text x="220" y="130" font-size="14" fill="#1f2937" text-anchor="middle">Devanagari</text>
-  <text x="340" y="130" font-size="14" fill="#1f2937" text-anchor="middle">Romi</text>
-  <text x="280" y="170" font-size="14" fill="#1f2937" text-anchor="middle">Kannada script</text>
-  <!-- Left: Sahitya Akademi building -->
-  <rect x="30" y="80" width="100" height="100" fill="none" stroke="#1f2937" stroke-width="3"/>
-  <line x1="30" y1="120" x2="130" y2="120" stroke="#1f2937" stroke-width="2"/>
-  <line x1="30" y1="150" x2="130" y2="150" stroke="#1f2937" stroke-width="2"/>
-  <text x="80" y="60" font-size="13" fill="#1f2937" text-anchor="middle">Sahitya Akademi</text>
-  <text x="80" y="195" font-size="12" fill="#1f2937" text-anchor="middle">Script Neutrality</text>
-  <!-- Right: Konkani Academy building -->
-  <rect x="430" y="80" width="100" height="100" fill="none" stroke="#1f2937" stroke-width="3"/>
-  <line x1="430" y1="120" x2="530" y2="120" stroke="#1f2937" stroke-width="2"/>
-  <line x1="430" y1="150" x2="530" y2="150" stroke="#1f2937" stroke-width="2"/>
-  <text x="480" y="60" font-size="13" fill="#1f2937" text-anchor="middle">Konkani Academy</text>
-  <text x="480" y="195" font-size="12" fill="#1f2937" text-anchor="middle">funds all scripts</text>
-  <!-- Bottom: Digital Library server -->
-  <rect x="230" y="250" width="100" height="40" fill="none" stroke="#1f2937" stroke-width="3"/>
-  <circle cx="245" cy="270" r="8" fill="none" stroke="#1f2937" stroke-width="2"/>
-  <circle cx="315" cy="270" r="8" fill="none" stroke="#1f2937" stroke-width="2"/>
-  <text x="280" y="240" font-size="12" fill="#1f2937" text-anchor="middle">Konkani Digital Library</text>
-  <text x="280" y="305" font-size="11" fill="#1f2937" text-anchor="middle">Unicode Devanagari + Romi</text>
-  <!-- Arrows from Akademis to book -->
-  <path d="M130 130 Q200 130 220 130" fill="none" stroke="#1f2937" stroke-width="2" marker-end="url(#arrow)"/>
-  <path d="M430 130 Q360 130 340 130" fill="none" stroke="#1f2937" stroke-width="2" marker-end="url(#arrow)"/>
-  <defs>
-    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
-      <path d="M0,0 L0,6 L9,3 z" fill="#1f2937"/>
-    </marker>
-  </defs>
-  <!-- Caption strip -->
-  
-  
-</svg></div>
-  <figcaption>Script Politics and Orthographic Standardisation in Konkani Publishing</figcaption>
-</figure>
-
 <!-- passage-image:dd06639c7081 -->
 <figure class="passage-photo" data-image="dd06639c7081">
   <a href="https://commons.wikimedia.org/wiki/File:Jog_Falls_Karnataka.jpg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Jog_Falls_Karnataka.jpg/960px-Jog_Falls_Karnataka.jpg" alt="Uttara Kannada" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>Uttara Kannada — Nomratasaha · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Jog_Falls_Karnataka.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
@@ -1174,12 +1129,7 @@
 </figure>
 
 <!-- passage-image:379f4d2e0f60 -->
-<figure class="passage-photo" data-image="379f4d2e0f60">
-  <a href="https://commons.wikimedia.org/wiki/File:Jog_Falls_Karnataka.jpg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Jog_Falls_Karnataka.jpg/960px-Jog_Falls_Karnataka.jpg" alt="Uttara Kannada" loading="lazy" referrerpolicy="no-referrer">
-  </a>
-  <figcaption>Uttara Kannada — Nomratasaha · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Jog_Falls_Karnataka.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
-</figure>
+
 
 <p>The history of Konkani publishing is inseparable from the contest over script. Three scripts have carried the language into print: Devanagari, the Roman (Romi) script introduced by Portuguese missionaries, and the Kannada script used in the coastal Karnataka belt. The <span class="model-fix" style="color:#34d399;border-bottom:1px dotted #34d399" title="The Official Language Act was passed in 1987 but it declared Konkani (in Devanagari script) as the official language; however, the Act is from 1987, but the language agitation was 1986-87. The statement is broadly correct but the Konkani Academy was established *under* this Act in 1984? Wait: Para 2">The Goa, Daman and Diu Official Language Act was enacted in 1987; the Konkani Academy was established later (1984 date in para 2 is wrong).</span> of the state, a legislative move that followed the 1986‑87 language agitation. However, the Act did not extinguish Romi or Kannada‑script publishing; it merely privileged Devanagari for government business. The 1992 Konkani Language Act reinforced this status and mandated the use of Devanagari in education, yet the <span class="model-fix" style="color:#34d399;border-bottom:1px dotted #34d399" title="The Konkani Academy (Konkani Bhasha Mandal) was established in 1962, not 1984; the date is factually wrong.">Konkani Academy (established 1962)</span>, continued to fund publications in all three scripts.</p>
 <p>A pivotal moment arrived with the Sahitya Akademi’s 2007 Script Neutrality Resolution, which declared that eligibility for its awards would no longer be tied to a single script. This resolution responded to long‑standing protests from Romi‑script writers who argued that the Devanagari‑only criterion marginalised a vibrant literary tradition rooted in the 16th‑century <em>Kristapurana</em> and the 19th‑century periodical <em>Vauraddeancho Ixtt</em> (founded 1933). The resolution altered the publishing economy: presses that had previously printed exclusively in Devanagari began issuing parallel Romi editions to capture the diaspora market, while Kannada‑script publishers in Uttara Kannada gained access to national award circuits.</p>
@@ -1310,7 +1260,7 @@
 <!-- passage-image:219233821ac4 -->
 <figure class="passage-photo" data-image="219233821ac4">
   <a href="https://commons.wikimedia.org/wiki/File:Goa_University_Library_Panjim,Taligao_Plateau.jpg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Goa_University_Library_Panjim%2CTaligao_Plateau.jpg/960px-Goa_University_Library_Panjim%2CTaligao_Plateau.jpg" alt="Goa University Library" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>Goa University Library — Sushmita Fernandes · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Goa_University_Library_Panjim,Taligao_Plateau.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
@@ -1364,7 +1314,7 @@
 <!-- passage-image:ef0417351ab2 -->
 <figure class="passage-photo" data-image="ef0417351ab2">
   <a href="https://commons.wikimedia.org/wiki/File:Flag_of_New_Jersey.svg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Flag_of_New_Jersey.svg/960px-Flag_of_New_Jersey.svg.png" alt="New Jersey" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>New Jersey — author of xrmap, with modifications by Denelson83 and ChrisRuvolo · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Flag_of_New_Jersey.svg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
@@ -1470,12 +1420,7 @@
 </figure>
 
 <!-- passage-image:6358ac23147d -->
-<figure class="passage-photo" data-image="6358ac23147d">
-  <a href="https://commons.wikimedia.org/wiki/File:Goa_University_Library_Panjim,Taligao_Plateau.jpg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Goa_University_Library_Panjim%2CTaligao_Plateau.jpg/960px-Goa_University_Library_Panjim%2CTaligao_Plateau.jpg" alt="Goa University Library" loading="lazy" referrerpolicy="no-referrer">
-  </a>
-  <figcaption>Goa University Library — Sushmita Fernandes · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Goa_University_Library_Panjim,Taligao_Plateau.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
-</figure>
+
 
 <p>From the early 1970s, a cohort of Konkani critics trained in Indian universities began importing Marxist literary theory to interrogate class, caste, and colonial power structures in prescribed texts. The 1974 seminar “Literature and Society in Goa” <span class="model-fix" style="color:#34d399;border-bottom:1px dotted #34d399" title="Goa University was established in 1985; no such department existed in 1974.">organised by the Konkani department of the Goa Post-Graduate Centre</span> produced a volume edited by R. V. Pandit that applied base‑superstructure analysis to the short story “Kavlem”, arguing that the village festival functions as an ideological apparatus masking agrarian exploitation. Simultaneously, structuralist methods derived from Propp and Lévi‑Strauss were employed to map the narrative grammar of the <em>vayam</em> folk ballad, revealing recurrent functions — departure, trial, return — that persist across oral and written versions. The journal <em>Konkani Bhasha</em> (1978‑1995) published a series of articles by S. M. Tadkodkar that combined Althusserian ideology critique with Greimas’s actantial model, demonstrating how the protagonist of the novel <em>Acchev</em> (1977) occupies a subject‑position constituted by feudal land‑relations.</p>
 <p>These frameworks reshaped the critical vocabulary that appears in Paper II essay questions. Examiners expect candidates to identify the theoretical lens — historical materialism, structural narratology, or a synthesis — and to cite at least one Konkani scholar who has deployed it. For example, a 2012 essay prompt asked: “Discuss the relevance of a Marxist reading for understanding the representation of labour in post‑liberation Konkani fiction.” A high‑scoring answer would reference Pandit’s 1974 analysis, Tadkodkar’s 1983 article “Class Contradictions in <em>Acchev</em>”, and illustrate with the depiction of the migrant worker’s wage negotiation in the prescribed story “Mog”. The structuralist angle, meanwhile, is tested through questions on narrative motifs: “Apply Propp’s functions to the folk narrative <em>Goykar</em> and evaluate the adequacy of the model for a non‑European corpus.”</p>
@@ -1536,7 +1481,7 @@
 <!-- passage-image:bece4aa1f7bf -->
 <figure class="passage-photo" data-image="bece4aa1f7bf">
   <a href="https://commons.wikimedia.org/wiki/File:Panaji_City.JPG" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Panaji_City.JPG/960px-Panaji_City.JPG" alt="Panaji" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>Panaji — Макс Вальтер · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Panaji_City.JPG" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
@@ -2003,7 +1948,7 @@
 <!-- passage-image:abac5da584e4 -->
 <figure class="passage-photo" data-image="abac5da584e4">
   <a href="https://commons.wikimedia.org/wiki/File:Karwar_Evening.jpg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Karwar_Evening.jpg/960px-Karwar_Evening.jpg" alt="Karwar" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>Karwar — CC BY-SA 2.5 · <a href="https://commons.wikimedia.org/wiki/File:Karwar_Evening.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>

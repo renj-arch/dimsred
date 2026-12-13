@@ -76,10 +76,10 @@
         .btn-primary:hover{background:rgba(167,139,250,.25)}
         .btn-success{background:rgba(52,211,153,.15);color:var(--emerald)}
         .btn-success:hover{background:rgba(52,211,153,.25)}
-        .flex-row{display:flex;gap:24px}
-        .flex-row .main{flex:1;min-width:0}
-        .flex-row .side{width:220px;flex-shrink:0}
-        @media(max-width:768px){.flex-row{flex-direction:column}.flex-row .side{width:100%}}
+        .flex-row{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
+        .flex-row .main{grid-column:2;min-width:0}
+        .flex-row .side{grid-column:1;width:220px}.flex-row>*:not(.side):not(.main){grid-column:1 / -1;min-width:0}
+        @media(max-width:768px){.flex-row{grid-template-columns:1fr}.flex-row .side{width:100%}}
         .diagram-box{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin:16px 0;text-align:center}
         .diagram-box svg{max-width:100%;height:auto}
         .diagram-box .diagram-caption{font-size:.78em;color:var(--text-muted);margin-top:8px}
@@ -152,18 +152,13 @@
 <!-- passage-image:6fbd49c98835 -->
 <figure class="passage-photo" data-image="6fbd49c98835">
   <a href="https://commons.wikimedia.org/wiki/File:Vikaram_Sarabhai_Space_Centre.png" target="_blank" rel="noopener">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/Vikaram_Sarabhai_Space_Centre.png" alt="Vikram Sarabhai Space Centre" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>Vikram Sarabhai Space Centre — Anmollshrma · CC0 · <a href="https://commons.wikimedia.org/wiki/File:Vikaram_Sarabhai_Space_Centre.png" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
 
 <!-- passage-image:63bebeda650f -->
-<figure class="passage-photo" data-image="63bebeda650f">
-  <a href="https://commons.wikimedia.org/wiki/File:Vikaram_Sarabhai_Space_Centre.png" target="_blank" rel="noopener">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/Vikaram_Sarabhai_Space_Centre.png" alt="Vikram Sarabhai Space Centre" loading="lazy" referrerpolicy="no-referrer">
-  </a>
-  <figcaption>Vikram Sarabhai Space Centre — Anmollshrma · CC0 · <a href="https://commons.wikimedia.org/wiki/File:Vikaram_Sarabhai_Space_Centre.png" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
-</figure>
+
 
 <!-- passage-cartoon:b448edce8acc -->
 <figure class="passage-cartoon" data-cartoon="b448edce8acc">
@@ -215,12 +210,7 @@
 </figure>
 
 <!-- passage-image:e451f971b596 -->
-<figure class="passage-photo" data-image="e451f971b596">
-  <a href="https://commons.wikimedia.org/wiki/File:Vikaram_Sarabhai_Space_Centre.png" target="_blank" rel="noopener">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/Vikaram_Sarabhai_Space_Centre.png" alt="Vikram Sarabhai Space Centre" loading="lazy" referrerpolicy="no-referrer">
-  </a>
-  <figcaption>Vikram Sarabhai Space Centre — Anmollshrma · CC0 · <a href="https://commons.wikimedia.org/wiki/File:Vikaram_Sarabhai_Space_Centre.png" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
-</figure>
+
 
 <p><span class="model-fix" style="color:#34d399;border-bottom:1px dotted #34d399" title="The Indian space programme started in the early 1960s (INCOSPAR formed 1962, first sounding rocket launch 1963); Aryabhata was the first satellite, not the beginning of the programme."><span class="model-fix" style="color:#34d399;border-bottom:1px dotted #34d399" title="Aryabhata was launched on 19 April 1975, but the text implies it was launched by India; it was launched by the Soviet Union on a Kosmos-3M rocket from Kapustin Yar.">The Indian space programme's first satellite, Aryabhata, was launched in 1975 on a Soviet rocket</span></span> and has since evolved into a comprehensive capability that spans launch vehicle development, satellite manufacturing, and deep‑space exploration. The Indian Space Research Organisation (ISRO) coordinates these activities through a network of centres such as the Vikram Sarabhai Space Centre for launch vehicles, the U R Rao Satellite Centre for spacecraft, and the Laboratory for Electro‑Optics Systems for payloads. This institutional architecture enables a systematic progression from sounding rockets to heavy‑lift vehicles and from experimental satellites to operational constellations that serve communication, navigation, earth observation, and scientific research.</p>
 

@@ -76,10 +76,10 @@
         .btn-primary:hover{background:rgba(167,139,250,.25)}
         .btn-success{background:rgba(52,211,153,.15);color:var(--emerald)}
         .btn-success:hover{background:rgba(52,211,153,.25)}
-        .flex-row{display:flex;gap:24px}
-        .flex-row .main{flex:1;min-width:0}
-        .flex-row .side{width:220px;flex-shrink:0}
-        @media(max-width:768px){.flex-row{flex-direction:column}.flex-row .side{width:100%}}
+        .flex-row{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
+        .flex-row .main{grid-column:2;min-width:0}
+        .flex-row .side{grid-column:1;width:220px}.flex-row>*:not(.side):not(.main){grid-column:1 / -1;min-width:0}
+        @media(max-width:768px){.flex-row{grid-template-columns:1fr}.flex-row .side{width:100%}}
         .diagram-box{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin:16px 0;text-align:center}
         .diagram-box svg{max-width:100%;height:auto}
         .diagram-box .diagram-caption{font-size:.78em;color:var(--text-muted);margin-top:8px}
@@ -406,7 +406,7 @@ The statement is partially false. While the era fostered a sense of national ide
 <!-- passage-image:f7e993d821c2 -->
 <figure class="passage-photo" data-image="f7e993d821c2">
   <a href="https://commons.wikimedia.org/wiki/File:Nazrul.jpg" target="_blank" rel="noopener">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a6/Nazrul.jpg" alt="Kazi Nazrul Islam" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>Kazi Nazrul Islam — Unknown photographer · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Nazrul.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
@@ -670,7 +670,7 @@ The statement is partially false. While the era fostered a sense of national ide
 <!-- passage-image:54ae14649a2f -->
 <figure class="passage-photo" data-image="54ae14649a2f">
   <a href="https://commons.wikimedia.org/wiki/File:Flag_of_the_United_Kingdom_(1-2).svg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Flag_of_the_United_Kingdom_%281-2%29.svg/960px-Flag_of_the_United_Kingdom_%281-2%29.svg.png" alt="United Kingdom" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>United Kingdom — Original: Acts of Union 1800 Vector: Zscout370 · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Flag_of_the_United_Kingdom_(1-2).svg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
@@ -1716,7 +1716,7 @@ The analysis above demonstrates how institutional structures, periodical network
 <!-- passage-image:20348aa34a02 -->
 <figure class="passage-photo" data-image="20348aa34a02">
   <a href="https://commons.wikimedia.org/wiki/File:Kaptai_national_Park_76365.jpg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Kaptai_national_Park_76365.jpg/960px-Kaptai_national_Park_76365.jpg" alt="Chittagong Hill Tracts" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>Chittagong Hill Tracts — Abdul Momin · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Kaptai_national_Park_76365.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
@@ -1782,7 +1782,7 @@ The analysis above demonstrates how institutional structures, periodical network
 <!-- passage-image:5b75cadff4cf -->
 <figure class="passage-photo" data-image="5b75cadff4cf">
   <a href="https://commons.wikimedia.org/wiki/File:Calcutta_High_Court.jpg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Calcutta_High_Court.jpg/960px-Calcutta_High_Court.jpg" alt="Calcutta High Court" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>Calcutta High Court — Avrajyoti Mitra · CC BY-SA 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Calcutta_High_Court.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
@@ -1833,12 +1833,7 @@ The analysis above demonstrates how institutional structures, periodical network
 </figure>
 
 <!-- passage-image:9d63eed06c6a -->
-<figure class="passage-photo" data-image="9d63eed06c6a">
-  <a href="https://commons.wikimedia.org/wiki/File:Nazrul.jpg" target="_blank" rel="noopener">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a6/Nazrul.jpg" alt="Kazi Nazrul Islam" loading="lazy" referrerpolicy="no-referrer">
-  </a>
-  <figcaption>Kazi Nazrul Islam — Unknown photographer · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Nazrul.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
-</figure>
+
 
 <p>Bengali Muslim literature possesses a distinct textual genealogy that runs parallel to, and often intersects with, the Sanskrit‑derived “Hindu” canon. The earliest stratum is the <strong>puthi</strong> tradition (17th‑19th centuries), written in a mixed register called <em>Dobhashi</em> that blends Bengali syntax with Perso‑Arabic vocabulary. Puthis were recited in domestic and communal settings; they narrate Islamic history, Sufi hagiography, and folk romances. Canonical puthis include <em>Yusuf‑Zulekha</em> (attributed to Shah Muhammad Sagir, early 17th c.), <em>Satyapir</em> (multiple versions, 18th c.), and <em>Amir Hamza</em> cycles. These texts circulated in manuscript and later in cheap lithographed editions, shaping a literary culture that was oral‑performative as much as written.</p>
 <p>The 19th‑century print revolution brought Muslim writers into the colonial public sphere. <strong>Nawab Faizunnesa Choudhurani</strong> (1834‑1903) authored <em>Rupjalal</em> (1876), a didactic novel in Sadhu‑Bhasha that advocated female education. <strong>Mir Mosharraf Hossain</strong> (1847‑1912) published <em>Bishad Sindhu</em> (1885‑1890), the first major Bengali novel by a Muslim, rendering the Karbala tragedy in a lyrical prose that combined puthi cadences with Bankimchandra’s realist techniques. The early 20th century saw <strong>Kazi Nazrul Islam</strong> (1899‑1976) explode onto the scene with <em>Bidrohi</em> (1922) and the journal <em>Dhumketu</em> (1922), fusing Islamic symbolism, socialist rhetoric, and a radical prosody that broke the Rabindranath‑dominated poetic norms. <strong>Jasimuddin</strong> (1903‑1976) collected and versified rural Muslim folk songs (<em>Polli Geeti</em>), while <strong>Syed Mujtaba Ali</strong> (1904‑1974) wrote satirical travelogues (<em>Deshe Bideshe</em>, 1949) that critiqued colonial and nationalist orthodoxies alike.</p>

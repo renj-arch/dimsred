@@ -76,10 +76,10 @@
         .btn-primary:hover{background:rgba(167,139,250,.25)}
         .btn-success{background:rgba(52,211,153,.15);color:var(--emerald)}
         .btn-success:hover{background:rgba(52,211,153,.25)}
-        .flex-row{display:flex;gap:24px}
-        .flex-row .main{flex:1;min-width:0}
-        .flex-row .side{width:220px;flex-shrink:0}
-        @media(max-width:768px){.flex-row{flex-direction:column}.flex-row .side{width:100%}}
+        .flex-row{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
+        .flex-row .main{grid-column:2;min-width:0}
+        .flex-row .side{grid-column:1;width:220px}.flex-row>*:not(.side):not(.main){grid-column:1 / -1;min-width:0}
+        @media(max-width:768px){.flex-row{grid-template-columns:1fr}.flex-row .side{width:100%}}
         .diagram-box{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin:16px 0;text-align:center}
         .diagram-box svg{max-width:100%;height:auto}
         .diagram-box .diagram-caption{font-size:.78em;color:var(--text-muted);margin-top:8px}
@@ -239,7 +239,7 @@
 <!-- passage-image:97e85f507a23 -->
 <figure class="passage-photo" data-image="97e85f507a23">
   <a href="https://commons.wikimedia.org/wiki/File:2026OctRSPartywise.svg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/2026OctRSPartywise.svg/960px-2026OctRSPartywise.svg.png" alt="Rajya Sabha" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>Rajya Sabha — Komalium : · Public domain · <a href="https://commons.wikimedia.org/wiki/File:2026OctRSPartywise.svg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
@@ -393,7 +393,7 @@
 <!-- passage-image:3970d401dc33 -->
 <figure class="passage-photo" data-image="3970d401dc33">
   <a href="https://commons.wikimedia.org/wiki/File:Mamallapuram_view.jpg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Mamallapuram_view.jpg/960px-Mamallapuram_view.jpg" alt="Tamil Nadu" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>Tamil Nadu — https://www.flickr.com/photos/pnglife/ · CC BY-SA 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Mamallapuram_view.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
@@ -671,7 +671,7 @@
 <!-- passage-image:b9b839d0f0a3 -->
 <figure class="passage-photo" data-image="b9b839d0f0a3">
   <a href="https://commons.wikimedia.org/wiki/File:Thar_Khuri.jpg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Thar_Khuri.jpg/960px-Thar_Khuri.jpg" alt="Rajasthan" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>Rajasthan — CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Thar_Khuri.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
@@ -787,7 +787,7 @@
 <!-- passage-image:c5e1a17f43a4 -->
 <figure class="passage-photo" data-image="c5e1a17f43a4">
   <a href="https://commons.wikimedia.org/wiki/File:Flag_of_the_United_States_(DDD-F-416E_specifications).svg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Flag_of_the_United_States_%28DDD-F-416E_specifications%29.svg/960px-Flag_of_the_United_States_%28DDD-F-416E_specifications%29.svg.png" alt="United States" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>United States — Vector file created by Dbenbenn, Zscout370, Jacobolus, Indolences, and Technion. · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Flag_of_the_United_States_(DDD-F-416E_specifications).svg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
@@ -928,7 +928,7 @@
 <!-- passage-image:ceedec27c74d -->
 <figure class="passage-photo" data-image="ceedec27c74d">
   <a href="https://commons.wikimedia.org/wiki/File:Howrah_bridge_betwixt_Lights.jpg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Howrah_bridge_betwixt_Lights.jpg/960px-Howrah_bridge_betwixt_Lights.jpg" alt="West Bengal" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>West Bengal — Shubhankar.sengupta19 · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Howrah_bridge_betwixt_Lights.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
@@ -985,12 +985,7 @@
 </figure>
 
 <!-- passage-image:c844e5f6ceba -->
-<figure class="passage-photo" data-image="c844e5f6ceba">
-  <a href="https://commons.wikimedia.org/wiki/File:Mamallapuram_view.jpg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Mamallapuram_view.jpg/960px-Mamallapuram_view.jpg" alt="Tamil Nadu" loading="lazy" referrerpolicy="no-referrer">
-  </a>
-  <figcaption>Tamil Nadu — https://www.flickr.com/photos/pnglife/ · CC BY-SA 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Mamallapuram_view.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
-</figure>
+
 
 <p>Article 254 provides the constitutional mechanism for resolving inconsistencies between laws made by Parliament and state legislatures on matters enumerated in the Concurrent List. The article operates in two distinct situations. Under clause (1), if a state law is repugnant to a central law on a concurrent subject, the central law prevails and the state law becomes void to the extent of the repugnancy. Under clause (2), a state law that has been reserved for the President’s assent and received it can prevail over an earlier central law, but only until Parliament enacts a subsequent law that expressly or impliedly overrides it. The Supreme Court in <strong>M. Karunanidhi v. Union of India</strong> (1979) laid down a three‑fold test for repugnancy: (i) there must be a direct conflict between the two provisions; (ii) the conflict must be such that the two cannot stand together; (iii) the central law must not have been enacted under a power that excludes state legislation altogether.</p>
 <p>The concept of “occupied field” is central to the analysis. If Parliament has legislated comprehensively on a concurrent subject, leaving no room for state legislation, any state law on that subject is repugnant even without a direct textual clash. In <strong>Hoechst Pharmaceuticals Ltd. v. State of Bihar</strong> (1983) the Court held that the Drugs (Control) Act, 1950, enacted by Parliament, occupied the field of drug price control, rendering a Bihar law on the same subject void. Conversely, in <strong>Zameer Ahmed Latifur Rehman v. State of Maharashtra</strong> (2010) the Court found no repugnancy because the central law (the Essential Commodities Act) and the state law (the Maharashtra Essential Commodities and Control of Prices Order) operated in distinct spheres — one regulating production and supply, the other fixing retail prices — and could coexist.</p>
@@ -1076,7 +1071,7 @@
 <!-- passage-image:3ad1e7ec107f -->
 <figure class="passage-photo" data-image="3ad1e7ec107f">
   <a href="https://commons.wikimedia.org/wiki/File:Emblem_of_the_Supreme_Court_of_India.svg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Emblem_of_the_Supreme_Court_of_India.svg/960px-Emblem_of_the_Supreme_Court_of_India.svg.png" alt="Supreme Court of India" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>Supreme Court of India — Supreme Court of India Website · EdictGov-India · <a href="https://commons.wikimedia.org/wiki/File:Emblem_of_the_Supreme_Court_of_India.svg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
@@ -1119,12 +1114,7 @@
 </figure>
 
 <!-- passage-image:9c601cfcfcb6 -->
-<figure class="passage-photo" data-image="9c601cfcfcb6">
-  <a href="https://commons.wikimedia.org/wiki/File:Flag_of_the_United_States_(DDD-F-416E_specifications).svg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Flag_of_the_United_States_%28DDD-F-416E_specifications%29.svg/960px-Flag_of_the_United_States_%28DDD-F-416E_specifications%29.svg.png" alt="United States" loading="lazy" referrerpolicy="no-referrer">
-  </a>
-  <figcaption>United States — Vector file created by Dbenbenn, Zscout370, Jacobolus, Indolences, and Technion. · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Flag_of_the_United_States_(DDD-F-416E_specifications).svg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
-</figure>
+
 
 <p>Jus cogens, or peremptory norms, are rules of international law accepted and recognised by the international community of states as a whole as norms from which no derogation is permitted. The Vienna Convention on the Law of Treaties (VCLT), 1969, codifies this concept in Articles 53 and 64. Article 53 provides that a treaty is void if, at the time of its conclusion, it conflicts with a peremptory norm of general international law. Article 64 stipulates that if a new peremptory norm emerges, any existing treaty that conflicts with it becomes void and terminates. The International Court of Justice (ICJ) in <strong>Nicaragua v. United States</strong> (1986) affirmed that the prohibition of the use of force, the principle of non‑intervention, and the prohibition of genocide are jus cogens norms. The International Criminal Tribunal for the former Yugoslavia (ICTY) in <strong>Prosecutor v. Furundžija</strong> (1998) held that the prohibition of torture has attained peremptory status.</p>
 <p>The hierarchy of norms places jus cogens above treaty law, customary law, and general principles. A treaty conflicting with a peremptory norm is void ab initio; a customary rule that conflicts with jus cogens cannot crystallise. The “persistent objector” rule does not apply to jus cogens — a state cannot opt out of a peremptory norm by persistent objection. Enforcement of jus cogens relies on several mechanisms. First, any state may invoke the responsibility of another state for breach of a peremptory norm under the Articles on Responsibility of States for Internationally Wrongful Acts (2001), because such breaches constitute “serious breaches of obligations under peremptory norms” (Article 40). Second, international courts and tribunals may refuse to apply treaties that violate jus cogens. Third, the UN Security Council may take enforcement action under Chapter VII when a peremptory norm is violated, as seen in resolutions concerning genocide in Rwanda and the former Yugoslavia.</p>
@@ -1294,12 +1284,7 @@
 </figure>
 
 <!-- passage-image:1ed7fcd4d88b -->
-<figure class="passage-photo" data-image="1ed7fcd4d88b">
-  <a href="https://commons.wikimedia.org/wiki/File:Emblem_of_the_Supreme_Court_of_India.svg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Emblem_of_the_Supreme_Court_of_India.svg/960px-Emblem_of_the_Supreme_Court_of_India.svg.png" alt="Supreme Court of India" loading="lazy" referrerpolicy="no-referrer">
-  </a>
-  <figcaption>Supreme Court of India — Supreme Court of India Website · EdictGov-India · <a href="https://commons.wikimedia.org/wiki/File:Emblem_of_the_Supreme_Court_of_India.svg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
-</figure>
+
 
 <p>The question whether a citizen can waive a fundamental right has been answered in the negative by the Supreme Court in a line of authorities beginning with <strong>Basheshar Nath v. Commissioner of Income Tax</strong> (1959). The Court held that fundamental rights are not mere private privileges but public guarantees; they embody constitutional values that cannot be surrendered by individual consent. The rationale rests on the <strong>public policy</strong> dimension of Part III: the rights exist to protect the democratic fabric, and allowing waiver would enable the state to coerce citizens into relinquishing protections.</p>
 <p>In <strong>Olga Tellis v. Bombay Municipal Corporation</strong> (1985) the Court reiterated that the right to livelihood under Article 21 cannot be waived, even if a slum‑dweller signs an undertaking not to claim rehabilitation. The Court distinguished between <strong>voluntary relinquishment of a benefit</strong> (e.g., refusing a government scholarship) and <strong>waiver of a constitutional guarantee</strong>. The former is permissible; the latter is not.</p>
@@ -1442,12 +1427,7 @@
 </figure>
 
 <!-- passage-image:254de4b92ab4 -->
-<figure class="passage-photo" data-image="254de4b92ab4">
-  <a href="https://commons.wikimedia.org/wiki/File:Flag_of_the_United_States_(DDD-F-416E_specifications).svg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Flag_of_the_United_States_%28DDD-F-416E_specifications%29.svg/960px-Flag_of_the_United_States_%28DDD-F-416E_specifications%29.svg.png" alt="United States" loading="lazy" referrerpolicy="no-referrer">
-  </a>
-  <figcaption>United States — Vector file created by Dbenbenn, Zscout370, Jacobolus, Indolences, and Technion. · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Flag_of_the_United_States_(DDD-F-416E_specifications).svg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
-</figure>
+
 
 <p>The public trust doctrine, rooted in Roman law and revived in the United States (Illinois Central Railroad v. Illinois, 1892), was transplanted into Indian environmental law through judicial innovation. The Supreme Court in <strong>M. C. Mehta v. Kamal Nath</strong> (1997) held that the state holds natural resources — rivers, forests, air — as a trustee for the public, and any alienation that defeats the trust is subject to judicial review. The Court linked the doctrine to Articles 21, 48A, and 51A(g) of the Constitution, establishing a constitutional mandate for environmental protection.</p>
 <p>In <strong>Vellore Citizens Welfare Forum v. Union of India</strong> (1996) the Court articulated the <strong>precautionary principle</strong> and the <strong>polluter‑pays principle</strong> as integral to the public trust, directing the closure of polluting tanneries in Tamil Nadu. The doctrine was further expanded in <strong>Intellectuals Forum v. State of A.P.</strong> (2006) where the Court prevented the conversion of a public park into a commercial complex, affirming that the trust extends to urban green spaces.</p>
@@ -1570,7 +1550,7 @@
 <!-- passage-image:671fe15ffef1 -->
 <figure class="passage-photo" data-image="671fe15ffef1">
   <a href="https://commons.wikimedia.org/wiki/File:Tirumala_090615.jpg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Tirumala_090615.jpg/960px-Tirumala_090615.jpg" alt="Andhra Pradesh" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>Andhra Pradesh — Nikhilb239 · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Tirumala_090615.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
@@ -1678,7 +1658,7 @@
 <!-- passage-image:9e8ecc81dfc4 -->
 <figure class="passage-photo" data-image="9e8ecc81dfc4">
   <a href="https://commons.wikimedia.org/wiki/File:TawangMonastery-ArunachalPradesh-1.jpg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/TawangMonastery-ArunachalPradesh-1.jpg/960px-TawangMonastery-ArunachalPradesh-1.jpg" alt="Arunachal Pradesh" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>Arunachal Pradesh — Arkadipta Chandra · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:TawangMonastery-ArunachalPradesh-1.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
@@ -1723,7 +1703,7 @@
 <!-- passage-image:10a19718ce39 -->
 <figure class="passage-photo" data-image="10a19718ce39">
   <a href="https://commons.wikimedia.org/wiki/File:Allahabad_high_court.jpg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Allahabad_high_court.jpg/960px-Allahabad_high_court.jpg" alt="Allahabad High Court" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>Allahabad High Court — Vroomtrapit at English Wikipedia · CC0 · <a href="https://commons.wikimedia.org/wiki/File:Allahabad_high_court.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
