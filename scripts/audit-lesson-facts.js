@@ -379,7 +379,7 @@ function applyCorrection(file, quote, correction, problem, passes) {
   // markup (and a quote may already sit inside a model-fix span), which produced
   // NESTED green spans and a title="…<span…" quoting disaster that leaked the
   // correction text onto the page as visible repetition. Keep them plain text.
-  const safeTitle = String(problem || 'Corrected after a fact check').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').replace(/"/g, '&quot;').trim();
+  const safeTitle = String(problem || 'Corrected after a fact check').replace(/<[^>]*>/g, ' ').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/\s+/g, ' ').trim();
   const safeCorrection = String(correction || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
   if (!safeCorrection) return false;
   const passN = Math.max(1, Math.min(3, parseInt(passes, 10) || 1));
@@ -388,7 +388,15 @@ function applyCorrection(file, quote, correction, problem, passes) {
     : 'color:#34d399;border-bottom:1px dotted #34d399';
   const marked = '<span class="model-fix" data-audit-pass="' + passN + '" style="' + auditStyle + '" ' +
     'title="' + safeTitle + '">' + safeCorrection + '</span>';
-  fs.writeFileSync(file, html.split(quote).join(marked), 'utf8');
+  let at = -1, from = 0, hit;
+  while ((hit = html.indexOf(quote, from)) !== -1) {
+    const o = html.lastIndexOf('<span class="model-fix"', hit);
+    const c = html.lastIndexOf('</span>', hit);
+    if (!(o > c)) { at = hit; break; }
+    from = hit + quote.length;
+  }
+  if (at < 0) return false;
+  fs.writeFileSync(file, html.slice(0, at) + marked + html.slice(at + quote.length), 'utf8');
   applyToSource(quote, marked);
   // Source stores still get regenerated: a later expand pass can rebuild the
   // page from a different key and drop the fix (the CLAT static-GK correction
