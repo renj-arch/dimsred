@@ -87,6 +87,9 @@ jobs:
       - name: Repair overlapping labels in the SVGs
         run: node scripts/repair-cartoon-labels.js || true
 
+      - name: Number the cartoons (Figure N / paragraph N)
+        run: node scripts/number-cartoons.js || true
+
       - name: Publish cartoons
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -37,6 +37,12 @@ function patch(html) {
   // 2) main / side column placement
   rep('.flex-row .main{flex:1;min-width:0}', '.flex-row .main{grid-column:2;min-width:0}');
   rep('.flex-row .side{width:220px;flex-shrink:0}', '.flex-row .side{grid-column:1;width:220px}');
+  // 2b) typography: content can spill outside .lesson-body (parser), so apply the
+  // lesson paragraph/list styling to every paragraph/li in the column too, so the
+  // font/size is consistent across the whole page.
+  rep('.lesson-body p{', '.main p,.lesson-body p{');
+  rep('.lesson-body ul{', '.main ul,.lesson-body ul{');
+  rep('.lesson-body li{', '.main li,.lesson-body li{');
   // 3) mobile: single column
   if (/@media\(max-width:768px\)\{\.flex-row\{flex-direction:column\}/.test(html)) {
     html = html.replace(/@media\(max-width:768px\)\{\.flex-row\{flex-direction:column\}/, '@media(max-width:768px){.flex-row{grid-template-columns:1fr}');
