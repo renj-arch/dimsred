@@ -76,10 +76,10 @@
         .btn-primary:hover{background:rgba(167,139,250,.25)}
         .btn-success{background:rgba(52,211,153,.15);color:var(--emerald)}
         .btn-success:hover{background:rgba(52,211,153,.25)}
-        .flex-row{display:flex;gap:24px}
-        .flex-row .main{flex:1;min-width:0}
-        .flex-row .side{width:220px;flex-shrink:0}
-        @media(max-width:768px){.flex-row{flex-direction:column}.flex-row .side{width:100%}}
+        .flex-row{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
+        .flex-row .main{grid-column:2;min-width:0}
+        .flex-row .side{grid-column:1;width:220px}.flex-row>*:not(.side):not(.main){grid-column:1 / -1;min-width:0}
+        @media(max-width:768px){.flex-row{grid-template-columns:1fr}.flex-row .side{width:100%}}
         .diagram-box{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin:16px 0;text-align:center}
         .diagram-box svg{max-width:100%;height:auto}
         .diagram-box .diagram-caption{font-size:.78em;color:var(--text-muted);margin-top:8px}
@@ -319,7 +319,7 @@
 <div class="example-box">
 <div class="ex-title">Worked Example: Identifying the Oxidation State in a Metalloenzyme Intermediate</div>
 <div class="ex-text">In the catalytic cycle of cytochrome c oxidase, the binuclear centre passes through a peroxy‑bridged Fe(III)–O–O–Cu(II) intermediate. Assign the formal oxidation states of Fe and Cu in this species and rationalise the overall charge assuming the protein ligands contribute a net –2 charge.</div>
-<div class="ex-soln">The peroxy bridge is O₂²⁻ (each O is –1). Let the oxidation states be Fe = x, Cu = y. The total charge of the metal–ligand core = x + y + (–2) + (–2) = x + y – 4. The protein environment supplies a net –2 charge, so the overall complex is neutral: x + y – 4 – 2 = 0 → x + y = 6. Spectroscopic data (EPR silent, Mössbauer δ ≈ 0.5 mm s⁻¹) indicate low‑spin Fe(III) (d⁵, S = ½) and Cu(II) (d⁹, S = ½) antiferromagnetically coupled. Thus x = +3, y = +2, satisfying x + y = 5? Wait, that sums to 5, not 6. The discrepancy is resolved by recognising that the peroxy bridge is better described as O₂⁻ (superoxide) in this intermediate, giving a –1 charge per O. Then total ligand charge = –2 (protein) –2 (peroxy) = –4, and x + y = 4. With Fe(III) and Cu(II) the sum is +5, so the complex carries a +1 charge, consistent with the observed cationic intermediate. Therefore the formal oxidation states are Fe(III) and Cu(II).</div>
+<div class="ex-soln">The peroxy bridge is O₂²⁻ (each O is –1). Let the oxidation states be Fe = x, Cu = y. The total charge of the metal–ligand core = x + y + (–2) + (–2) = x + y – 4. The protein environment supplies a net –2 charge, so the overall complex is neutral: x + y – 4 – 2 = 0 → x + y = 6. Spectroscopic data (EPR silent, Mössbauer δ ≈ 0.5 mm s⁻¹) indicate low‑spin Fe(III) (d⁵, S = ½) and Cu(II) (d⁹, S = ½) antiferromagnetically coupled. Thus x = +3, y = +2, satisfying x + y = 5? The discrepancy is resolved by recognising that the peroxy bridge is better described as O₂⁻ (superoxide) in this intermediate, giving a –1 charge per O. Then total ligand charge = –2 (protein) –2 (peroxy) = –4, and x + y = 4. With Fe(III) and Cu(II) the sum is +5, so the complex carries a +1 charge, consistent with the observed cationic intermediate. Therefore the formal oxidation states are Fe(III) and Cu(II).</div>
 </div>
 
 <div class="tip-box">

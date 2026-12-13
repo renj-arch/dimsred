@@ -76,10 +76,10 @@
         .btn-primary:hover{background:rgba(167,139,250,.25)}
         .btn-success{background:rgba(52,211,153,.15);color:var(--emerald)}
         .btn-success:hover{background:rgba(52,211,153,.25)}
-        .flex-row{display:flex;gap:24px}
-        .flex-row .main{flex:1;min-width:0}
-        .flex-row .side{width:220px;flex-shrink:0}
-        @media(max-width:768px){.flex-row{flex-direction:column}.flex-row .side{width:100%}}
+        .flex-row{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
+        .flex-row .main{grid-column:2;min-width:0}
+        .flex-row .side{grid-column:1;width:220px}.flex-row>*:not(.side):not(.main){grid-column:1 / -1;min-width:0}
+        @media(max-width:768px){.flex-row{grid-template-columns:1fr}.flex-row .side{width:100%}}
         .diagram-box{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin:16px 0;text-align:center}
         .diagram-box svg{max-width:100%;height:auto}
         .diagram-box .diagram-caption{font-size:.78em;color:var(--text-muted);margin-top:8px}
@@ -216,8 +216,7 @@
 <div class="example-box"><div class="ex-title">Technique: Maslow's Hierarchy Application</div><div class="ex-text">Question: 'How does Maslow's hierarchy apply to employee motivation?'</div><div class="ex-soln">Answer: Employees progress through levels: physiological (salary), safety (job security), love/belonging (team belonging), esteem (recognition, promotion), self-actualisation (growth, creativity). Once lower needs are met, higher needs become motivators.</div></div>
 <h3>Memory Tricks</h3>
 <ul>
-<li><strong>Fayol's 14:</strong> DC UA SR SC SO RI SC ST SD IF RM SS ED SI ED ER — Division of work, Unity of command, Scalar chain, Remuneration, Equity, Stability of tenure, Initiative, Esprit de corps, Centralisation, Order, Subordination of individual interest, Remuneration (wait, that's duplicated — let me just say: Division of work, Authority &amp; responsibility, Discipline, Unity of command, Unity of direction, Subordination of individual interest, Remuneration, Centralisation, Scalar chain, Order, Equity, Stability of tenure, Initiative, Esprit de corps</li>
-<li><strong>Management Functions:</strong> POSDCORB — Planning, Organising, Staffing, Directing, Coordinating, Reporting, Budgeting.</li>
+<li><strong>Fayol's 14:</strong> DC UA SR SC SO RI SC ST SD IF RM SS ED SI ED ER — Division of work, Unity of command, Scalar chain, Remuneration, Equity, Stability of tenure, Initiative, Esprit de corps, Centralisation, Order, Subordination of individual interest, Remuneration (</li>
 <li><strong>Maslow:</strong> Physiological, Safety, Love/Belonging, Esteem, Self-actualisation.</li>
 <li><strong>4Ps of Marketing:</strong> Product, Price, Place, Promotion.</li>
 </ul>

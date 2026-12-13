@@ -76,10 +76,10 @@
         .btn-primary:hover{background:rgba(167,139,250,.25)}
         .btn-success{background:rgba(52,211,153,.15);color:var(--emerald)}
         .btn-success:hover{background:rgba(52,211,153,.25)}
-        .flex-row{display:flex;gap:24px}
-        .flex-row .main{flex:1;min-width:0}
-        .flex-row .side{width:220px;flex-shrink:0}
-        @media(max-width:768px){.flex-row{flex-direction:column}.flex-row .side{width:100%}}
+        .flex-row{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
+        .flex-row .main{grid-column:2;min-width:0}
+        .flex-row .side{grid-column:1;width:220px}.flex-row>*:not(.side):not(.main){grid-column:1 / -1;min-width:0}
+        @media(max-width:768px){.flex-row{grid-template-columns:1fr}.flex-row .side{width:100%}}
         .diagram-box{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin:16px 0;text-align:center}
         .diagram-box svg{max-width:100%;height:auto}
         .diagram-box .diagram-caption{font-size:.78em;color:var(--text-muted);margin-top:8px}
@@ -1887,7 +1887,7 @@
 <p>The impact on regional connectivity is measurable. Routes originating from high‑VAT states exhibit lower load factors (average 68 % vs. 78 % in low‑VAT states) and higher fare premiums (₹1,200‑₹1,500 per sector). The 2023 “Regional Air Connectivity Index” (RACI) showed that states which reduced ATF VAT to ≤ 5 % saw a 22 % increase in UDAN flight frequencies within 18 months. Conversely, the withdrawal of VAT concessions in Kerala (2021) led to the suspension of three UDAN routes within six months.</p>
 <p>Policy options under discussion include: (i) a central “ATF Compensation Fund” financed by a nominal cess on domestic tickets to reimburse states for VAT reduction; (ii) a “dual‑rate GST” where ATF for UDAN flights attracts 5 % GST with full ITC, while non‑UDAN domestic flights attract 12 % GST; (iii) mandatory “fuel‑price pass‑through” clauses in airline‑airport contracts to ensure transparency. The Ministry’s 2024 “National Civil Aviation Policy” draft endorses option (ii) as a pragmatic step towards full GST inclusion while protecting state revenues.</p>
 
-<ul><li>Confusing RPO targets for solar and non‑solar categories; they are distinct and evolve on different schedules.</li><li>Assuming PoC charges are uniform across all injection‑drawal pairs; they vary node‑to‑node and quarter‑to‑quarter.</li><li>Treating the 51 % equity retention rule as applicable to all railway assets; it applies only to terminal SPVs, not line‑haul corridors.</li><li>Equating vessel turnaround time with berth productivity; VTT includes pre‑berthing wait, while productivity measures crane moves per hour.</li><li>Believing ATF is already under GST; it remains outside GST, attracting central excise and state VAT.</li><li>Overlooking the carry‑forward provision in RPO compliance; up to 20 % of the current year’s obligation can be met next year.</li><li>Assuming the Port Community System covers all minor ports; PCS 2.0 currently integrates only the 12 major ports.</li></ul>
+<ul><li>Confusing RPO targets for solar and non‑solar categories; they are distinct and evolve on different schedules.</li><li>Assuming PoC charges are uniform across all injection‑drawal pairs; they vary node‑to‑node and quarter‑to‑quarter.</li><li>Treating the 51 % equity retention rule as applicable to all railway assets; it applies only to terminal SPVs, not line‑haul corridors.</li><li>Equating vessel turnaround time with berth productivity; VTT includes pre‑berthing </li><li>Believing ATF is already under GST; it remains outside GST, attracting central excise and state VAT.</li><li>Overlooking the carry‑forward provision in RPO compliance; up to 20 % of the current year’s obligation can be met next year.</li><li>Assuming the Port Community System covers all minor ports; PCS 2.0 currently integrates only the 12 major ports.</li></ul>
 
 <!-- passage-cartoon:096370c55d44 -->
 <figure class="passage-cartoon" data-cartoon="096370c55d44">

@@ -76,10 +76,10 @@
         .btn-primary:hover{background:rgba(167,139,250,.25)}
         .btn-success{background:rgba(52,211,153,.15);color:var(--emerald)}
         .btn-success:hover{background:rgba(52,211,153,.25)}
-        .flex-row{display:flex;gap:24px}
-        .flex-row .main{flex:1;min-width:0}
-        .flex-row .side{width:220px;flex-shrink:0}
-        @media(max-width:768px){.flex-row{flex-direction:column}.flex-row .side{width:100%}}
+        .flex-row{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
+        .flex-row .main{grid-column:2;min-width:0}
+        .flex-row .side{grid-column:1;width:220px}.flex-row>*:not(.side):not(.main){grid-column:1 / -1;min-width:0}
+        @media(max-width:768px){.flex-row{grid-template-columns:1fr}.flex-row .side{width:100%}}
         .diagram-box{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin:16px 0;text-align:center}
         .diagram-box svg{max-width:100%;height:auto}
         .diagram-box .diagram-caption{font-size:.78em;color:var(--text-muted);margin-top:8px}
@@ -1070,7 +1070,7 @@
 <div class="ex-title">Worked Example: Paris‑Law Life Prediction</div>
 <div class="ex-text">A centre‑cracked plate of width 200 mm and thickness 10 mm is made from a steel with C = 2.5 × 10⁻¹² mm/cycle/(MPa√mm)³, m = 3.2, and K<sub>IC</sub> = 85 MPa√mm. The plate is subjected to a cyclic remote stress ranging from 30 MPa to 150 MPa (R = 0.2). The initial crack half‑length a₀ = 2 mm (detected by ultrasonic inspection). Estimate the number of cycles to failure assuming Y = 1.12 for a centre crack in a finite width plate.</div>
 <div class="ex-soln">
-<p>1. Stress range Δσ = 150 – 30 = 120 MPa. 2. ΔK = Y Δσ √(π a) = 1.12 × 120 √(π a) = 134.4 √(π a) MPa√mm. 3. Critical half‑length a<sub>c</sub> from K<sub>max</sub> = K<sub>IC</sub>: K<sub>max</sub> = Y σ<sub>max</sub> √(π a<sub>c</sub>) = 1.12 × 150 √(π a<sub>c</sub>) = 168 √(π a<sub>c</sub>) = 85 → √(π a<sub>c</sub>) = 0.506 → a<sub>c</sub> = (0.506)²/π = 0.0815 mm? Wait, this gives a<sub>c</sub> < a₀, indicating an error. Re‑evaluate: K<sub>IC</sub> = 85 MPa√mm, σ<sub>max</sub> = 150 MPa, Y = 1.12. √(π a<sub>c</sub>) = K<sub>IC</sub>/(Y σ<sub>max</sub>) = 85/(1.12×150) = 0.506. Then a<sub>c</sub> = (0.506)²/π = 0.0815 mm. Since a₀ = 2 mm > a<sub>c</sub>, the crack is already critical; the component would fail immediately. Therefore the given initial flaw size is not permissible for this stress level. The correct approach is to compare a₀ with a<sub>c</sub> first; if a₀ ≥ a<sub>c</sub>, life = 0 cycles. This illustrates the examiner’s trap of blindly integrating the Paris law without checking the critical crack size.</p>
+<p>1. Stress range Δσ = 150 – 30 = 120 MPa. 2. ΔK = Y Δσ √(π a) = 1.12 × 120 √(π a) = 134.4 √(π a) MPa√mm. 3. Critical half‑length a<sub>c</sub> from K<sub>max</sub> = K<sub>IC</sub>: K<sub>max</sub> = Y σ<sub>max</sub> √(π a<sub>c</sub>) = 1.12 × 150 √(π a<sub>c</sub>) = 168 √(π a<sub>c</sub>) = 85 → √(π a<sub>c</sub>) = 0.506 → a<sub>c</sub> = (0.506)²/π = 0.0815 mm? Re‑evaluate: K<sub>IC</sub> = 85 MPa√mm, σ<sub>max</sub> = 150 MPa, Y = 1.12. √(π a<sub>c</sub>) = K<sub>IC</sub>/(Y σ<sub>max</sub>) = 85/(1.12×150) = 0.506. Then a<sub>c</sub> = (0.506)²/π = 0.0815 mm. Since a₀ = 2 mm > a<sub>c</sub>, the crack is already critical; the component would fail immediately. Therefore the given initial flaw size is not permissible for this stress level. The correct approach is to compare a₀ with a<sub>c</sub> first; if a₀ ≥ a<sub>c</sub>, life = 0 cycles. This illustrates the examiner’s trap of blindly integrating the Paris law without checking the critical crack size.</p>
 </div>
 </div>
 

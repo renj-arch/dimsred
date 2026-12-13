@@ -72,10 +72,10 @@
         .btn-primary:hover{background:rgba(167,139,250,.25)}
         .btn-success{background:rgba(52,211,153,.15);color:var(--emerald)}
         .btn-success:hover{background:rgba(52,211,153,.25)}
-        .flex-row{display:flex;gap:24px}
-        .flex-row .main{flex:1;min-width:0}
-        .flex-row .side{width:220px;flex-shrink:0}
-        @media(max-width:768px){.flex-row{flex-direction:column}.flex-row .side{width:100%}}
+        .flex-row{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
+        .flex-row .main{grid-column:2;min-width:0}
+        .flex-row .side{grid-column:1;width:220px}.flex-row>*:not(.side):not(.main){grid-column:1 / -1;min-width:0}
+        @media(max-width:768px){.flex-row{grid-template-columns:1fr}.flex-row .side{width:100%}}
         .diagram-box{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin:16px 0;text-align:center}
         .diagram-box svg{max-width:100%;height:auto}
         .diagram-box .diagram-caption{font-size:.9em;color:var(--text-muted);margin-top:8px}
@@ -1161,7 +1161,7 @@
 <div class="example-box">
 <div class="ex-title">Example: Multiple Alleles (Hardy-Weinberg)</div>
 <div class="ex-text">In a population, 49% have blood type O. The frequency of the I^A allele is 0.3. What is the frequency of the I^B allele?<br><br>a) 0.2 b) 0.3 c) 0.4 d) 0.5</div>
-<div class="ex-soln"><strong>Solution:</strong> Blood type O frequency = r^2 = 0.49, so r = 0.7. Given p = 0.3. Since p + q + r = 1, q = 1 - 0.3 - 0.7 = 0.0. Wait————————this suggests I^B is absent. Let me recalculate: the math shows p+q+r=1, so q=1-0.3-0.7=0. This is a trick question showing that in this population, there are only I^A and I^O alleles. But the answer choices don't include 0, meaning the data might be different. Let me reconsider: blood type O = r^2 = 0.49 means r = 0.7. If p = 0.3 and r = 0.7, then p+q+r = 0.3+q+0.7 = 1+q > 1 unless q = 0. So the question requires q = 0, meaning only A and O alleles exist. Since 0 is not an option, the correct approach is: q = 1 - p - r = 1 - 0.3 - 0.7 = 0.</div>
+<div class="ex-soln"><strong>Solution:</strong> Blood type O frequency = r^2 = 0.49, so r = 0.7. Given p = 0.3. Since p + q + r = 1, q = 1 - 0.3 - 0.7 = 0.0. Wait————————this suggests I^B is absent. 3-0.7=0. This is a trick question showing that in this population, there are only I^A and I^O alleles. But the answer choices don't include 0, meaning the data might be different. Let me reconsider: blood type O = r^2 = 0.49 means r = 0.7. If p = 0.3 and r = 0.7, then p+q+r = 0.3+q+0.7 = 1+q > 1 unless q = 0. So the question requires q = 0, meaning only A and O alleles exist. Since 0 is not an option, the correct approach is: q = 1 - p - r = 1 - 0.3 - 0.7 = 0.</div>
 </div>
 
 <h2 id="numerical-problems">20. Numerical Problem Solving in Genetics</h2>

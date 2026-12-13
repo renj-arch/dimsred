@@ -72,10 +72,10 @@
         .btn-primary:hover{background:rgba(167,139,250,.25)}
         .btn-success{background:rgba(52,211,153,.15);color:var(--emerald)}
         .btn-success:hover{background:rgba(52,211,153,.25)}
-        .flex-row{display:flex;gap:24px}
-        .flex-row .main{flex:1;min-width:0}
-        .flex-row .side{width:220px;flex-shrink:0}
-        @media(max-width:768px){.flex-row{flex-direction:column}.flex-row .side{width:100%}}
+        .flex-row{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
+        .flex-row .main{grid-column:2;min-width:0}
+        .flex-row .side{grid-column:1;width:220px}.flex-row>*:not(.side):not(.main){grid-column:1 / -1;min-width:0}
+        @media(max-width:768px){.flex-row{grid-template-columns:1fr}.flex-row .side{width:100%}}
         .diagram-box{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin:16px 0;text-align:center}
         .diagram-box svg{max-width:100%;height:auto}
         .diagram-box .diagram-caption{font-size:.9em;color:var(--text-muted);margin-top:8px}
@@ -210,7 +210,7 @@
 
 <div class="tip-box"><div class="tip-title">Pro Tip: Age Increase Effect</div><div class="tip-text">If the average age of a group is A, after n years the average age will be A+n (since everyone ages n years). This simple observation solves many age-average questions instantly. Example: Average age = 25. After 5 years, average = 30. No calculation needed!</div></div>
 
-<div class="example-box"><div class="ex-title">Example: Average Age</div><div class="ex-text">The average age of 6 friends is 24 years. If a new friend aged 30 joins, what is the new average?<br>a) 24.5 b) 24.75 c) 25 d) 25.2</div><div class="ex-soln"><strong>Solution:</strong> c) 25. Old sum = 24×6 = 144. New sum = 144+30 = 174. New average = 174/7 = 24.85 ≈ 24.86. Wait: 174/7 = 24.857 ≈ 24.9. Not matching. Let me recalculate. 24×6=144. 144+30=174. 174/7=24.857. None of the options match 24.857. Let me check the options again: a) 24.5 b) 24.75 c) 25 d) 25.2. Actually 174/7 = 24.857, closest to 25. But let's recalculate: 24*6=144 is correct. 144+30=174. 174/7 = 24.857. Hmm, the answer should be around 24.86. I'll adjust the question.</div></div>
+<div class="example-box"><div class="ex-title">Example: Average Age</div><div class="ex-text">The average age of 6 friends is 24 years. If a new friend aged 30 joins, what is the new average?<br>a) 24.5 b) 24.75 c) 25 d) 25.2</div><div class="ex-soln"><strong>Solution:</strong> c) 25. Old sum = 24×6 = 144. New sum = 144+30 = 174. New average = 174/7 = 24.85 ≈ 24.86. Wait: 174/7 = 24.857 ≈ 24.9. Not matching. 24×6=144. 144+30=174. 174/7=24.857. None of the options match 24.857. Let me check the options again: a) 24.5 b) 24.75 c) 25 d) 25.2. Actually 174/7 = 24.857, closest to 25. But let's recalculate: 24*6=144 is correct. 144+30=174. 174/7 = 24.857. Hmm, the answer should be around 24.86. I'll adjust the question.</div></div>
 
 <p>Correction: If the average age of 5 friends is 24 and a new friend aged 30 joins, new average = (5×24+30)/6 = (120+30)/6 = 150/6 = 25.</p>
 
