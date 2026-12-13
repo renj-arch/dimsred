@@ -76,10 +76,10 @@
         .btn-primary:hover{background:rgba(167,139,250,.25)}
         .btn-success{background:rgba(52,211,153,.15);color:var(--emerald)}
         .btn-success:hover{background:rgba(52,211,153,.25)}
-        .flex-row{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
-        .flex-row .main{grid-column:2;min-width:0}
-        .flex-row .side{grid-column:1;width:220px}.flex-row>*:not(.side):not(.main){grid-column:1 / -1;min-width:0}
-        @media(max-width:768px){.flex-row{grid-template-columns:1fr}.flex-row .side{width:100%}}
+        .flex-row{display:flex;gap:24px}
+        .flex-row .main{flex:1;min-width:0}
+        .flex-row .side{width:220px;flex-shrink:0}
+        @media(max-width:768px){.flex-row{flex-direction:column}.flex-row .side{width:100%}}
         .diagram-box{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin:16px 0;text-align:center}
         .diagram-box svg{max-width:100%;height:auto}
         .diagram-box .diagram-caption{font-size:.78em;color:var(--text-muted);margin-top:8px}
@@ -204,7 +204,7 @@
     <path d="M500 250 L485 150 L530 250 Z"/>
   </g>
   <text x="70" y="150" text-anchor="middle" font-family="Georgia,serif" font-size="15" fill="#1f2937">BIOME</text>
-  <text x="500" y="140" text-anchor="middle" font-family="Georgia,serif" font-size="15" fill="#1f2937">BIOME</text>
+  <text x="500" y="151.2" text-anchor="middle" font-family="Georgia,serif" font-size="15" fill="#1f2937">BIOME</text>
   <!-- Globe (biosphere) -->
   <circle cx="80" cy="60" r="22" fill="none" stroke="#1f2937" stroke-width="1.1"/>
   <path d="M70 60 Q75 55 80 60 Q85 65 90 60" stroke="#1f2937" stroke-width="0.9" fill="none"/>
@@ -213,19 +213,19 @@
   <!-- Trophic energy flow on right -->
   <g stroke="#1f2937" stroke-width="1.2" fill="#1f2937">
     <path d="M480 110 L480 130" marker-end="url(#arrow)"/>
-    <text x="495" y="125" font-family="Georgia,serif" font-size="14" fill="#1f2937">10%</text>
+    <text x="495" y="132.7" font-family="Georgia,serif" font-size="14" fill="#1f2937">10%</text>
     <path d="M480 150 L480 170" marker-end="url(#arrow)"/>
-    <text x="495" y="165" font-family="Georgia,serif" font-size="14" fill="#1f2937">10%</text>
+    <text x="495" y="186.8" font-family="Georgia,serif" font-size="14" fill="#1f2937">10%</text>
     <path d="M480 190 L480 210" marker-end="url(#arrow)"/>
-    <text x="495" y="205" font-family="Georgia,serif" font-size="14" fill="#1f2937">10%</text>
+    <text x="495" y="238.9" font-family="Georgia,serif" font-size="14" fill="#1f2937">10%</text>
   </g>
-  <text x="499.6" y="115" font-family="Georgia,serif" font-size="14" fill="#1f2937">PRODUCERS</text>
-  <text x="493.5" y="155" font-family="Georgia,serif" font-size="14" fill="#1f2937">HERBIVORES</text>
-  <text x="493.5" y="195" font-family="Georgia,serif" font-size="14" fill="#1f2937">CARNIVORES</text>
-  <text x="487.5" y="235" font-family="Georgia,serif" font-size="14" fill="#1f2937">DECOMPOSERS</text>
+  <text x="484.7" y="115" font-family="Georgia,serif" font-size="14" fill="#1f2937">PRODUCERS</text>
+  <text x="477" y="169.1" font-family="Georgia,serif" font-size="14" fill="#1f2937">HERBIVORES</text>
+  <text x="477" y="221.2" font-family="Georgia,serif" font-size="14" fill="#1f2937">CARNIVORES</text>
+  <text x="469.3" y="256.6" font-family="Georgia,serif" font-size="14" fill="#1f2937">DECOMPOSERS</text>
   <!-- Decomposer loop arrow -->
   <path d="M480 230 Q430 240 430 120" stroke="#1f2937" stroke-width="1.1" fill="none" marker-end="url(#arrow)" opacity="0.6" stroke-dasharray="4,3"/>
-  <text x="420" y="180" font-family="Georgia,serif" font-size="13" fill="#1f2937">NUTRIENT CYCLE</text>
+  <text x="420" y="203.7" font-family="Georgia,serif" font-size="13" fill="#1f2937">NUTRIENT CYCLE</text>
   <!-- Arrow marker definition -->
   <defs>
     <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth">
@@ -302,7 +302,7 @@
     <!-- Temperature -->
     <rect x="100" y="280" width="12" height="40" rx="6" stroke="#1f2937" stroke-width="1.1" fill="none"/>
     <rect x="102" y="290" width="8" height="30" fill="#1f2937"/>
-    <text x="106" y="308.5" font-size="13" text-anchor="middle" fill="#1f2937">TEMP</text>
+    <text x="106" y="307.8" font-size="13" text-anchor="middle" fill="#1f2937">TEMP</text>
     <!-- pH / minerals -->
     <text x="460" y="295" font-size="14" text-anchor="middle" fill="#1f2937">pH, MINERALS</text>
   </g>
@@ -323,8 +323,8 @@
     <rect x="0" y="0" width="50" height="40" rx="2"/>
     <rect x="15" y="-20" width="12" height="25" rx="1"/>
     <path d="M21 -20 Q30 -30 40 -25 Q50 -20 55 -10" stroke="#1f2937" stroke-width="0.9" fill="none"/>
-    <text x="25.3" y="55" font-size="13" text-anchor="middle" fill="#1f2937">FACTORY</text>
-    <text x="25" y="65" font-size="13" text-anchor="middle" fill="#1f2937">CO₂ ↑</text>
+    <text x="31" y="55" font-size="13" text-anchor="middle" fill="#1f2937">FACTORY</text>
+    <text x="25" y="71.7" font-size="13" text-anchor="middle" fill="#1f2937">CO₂ ↑</text>
   </g>
   <!-- Succession stages at bottom -->
   <g font-size="13" text-anchor="middle" fill="#1f2937" stroke="#1f2937" stroke-width="0.9">
@@ -1407,7 +1407,7 @@
 <!-- passage-image:9fa2273232e8 -->
 <figure class="passage-photo" data-image="9fa2273232e8">
   <a href="https://commons.wikimedia.org/wiki/File:Logo_of_the_Central_Pollution_Control_Board.svg" target="_blank" rel="noopener">
-    
+    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Logo_of_the_Central_Pollution_Control_Board.svg/960px-Logo_of_the_Central_Pollution_Control_Board.svg.png" alt="Central Pollution Control Board" loading="lazy" referrerpolicy="no-referrer">
   </a>
   <figcaption>Central Pollution Control Board — Government of India · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Logo_of_the_Central_Pollution_Control_Board.svg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
@@ -1491,7 +1491,12 @@
 </figure>
 
 <!-- passage-image:0509ffe9cd0d -->
-
+<figure class="passage-photo" data-image="0509ffe9cd0d">
+  <a href="https://commons.wikimedia.org/wiki/File:Logo_of_the_Central_Pollution_Control_Board.svg" target="_blank" rel="noopener">
+    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Logo_of_the_Central_Pollution_Control_Board.svg/960px-Logo_of_the_Central_Pollution_Control_Board.svg.png" alt="Central Pollution Control Board" loading="lazy" referrerpolicy="no-referrer">
+  </a>
+  <figcaption>Central Pollution Control Board — Government of India · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Logo_of_the_Central_Pollution_Control_Board.svg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
+</figure>
 <h3>National Clean Air Programme and Graded Response Action Plan: Implementation and Outcomes</h3>
 <!-- passage-cartoon:c1f7befa4cf4 -->
 <figure class="passage-cartoon" data-cartoon="c1f7befa4cf4">
@@ -1644,7 +1649,7 @@
   <text x="280" y="70" font-size="16" fill="#1f2937" text-anchor="middle" font-family="sans-serif">EPR Portal</text>
   <text x="280" y="250" font-size="16" fill="#1f2937" text-anchor="middle" font-family="sans-serif">Category Targets</text>
   
-  <text x="480" y="299.2" font-size="16" fill="#1f2937" text-anchor="middle" font-family="sans-serif">Plastic Waste Fund</text>
+  <text x="474.8" y="280.5" font-size="16" fill="#1f2937" text-anchor="middle" font-family="sans-serif">Plastic Waste Fund</text>
 
   <!-- Section title -->
   <text x="280" y="299.4" font-size="15" fill="#1f2937" text-anchor="middle" font-family="sans-serif">Plastic Waste Management Rules 2022 &amp; EPR</text>
@@ -1659,7 +1664,12 @@
 
 
 <!-- passage-image:5140f44899e4 -->
-
+<figure class="passage-photo" data-image="5140f44899e4">
+  <a href="https://commons.wikimedia.org/wiki/File:Logo_of_the_Central_Pollution_Control_Board.svg" target="_blank" rel="noopener">
+    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Logo_of_the_Central_Pollution_Control_Board.svg/960px-Logo_of_the_Central_Pollution_Control_Board.svg.png" alt="Central Pollution Control Board" loading="lazy" referrerpolicy="no-referrer">
+  </a>
+  <figcaption>Central Pollution Control Board — Government of India · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Logo_of_the_Central_Pollution_Control_Board.svg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
+</figure>
 
 <!-- passage-cartoon:f9ac8b4befcb -->
 <figure class="passage-cartoon" data-cartoon="f9ac8b4befcb">
@@ -1697,7 +1707,12 @@
 </figure>
 
 <!-- passage-image:c0ea03fed6aa -->
-
+<figure class="passage-photo" data-image="c0ea03fed6aa">
+  <a href="https://commons.wikimedia.org/wiki/File:Logo_of_the_Central_Pollution_Control_Board.svg" target="_blank" rel="noopener">
+    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Logo_of_the_Central_Pollution_Control_Board.svg/960px-Logo_of_the_Central_Pollution_Control_Board.svg.png" alt="Central Pollution Control Board" loading="lazy" referrerpolicy="no-referrer">
+  </a>
+  <figcaption>Central Pollution Control Board — Government of India · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Logo_of_the_Central_Pollution_Control_Board.svg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
+</figure>
 <h3>National Green Tribunal: Jurisprudence, Powers and Landmark Judgments</h3>
 <!-- passage-cartoon:ec0b00f651dc -->
 <figure class="passage-cartoon" data-cartoon="ec0b00f651dc">
@@ -2322,14 +2337,14 @@
   <!-- Labels -->
   <text x="280" y="70" font-size="17" fill="#1f2937" text-anchor="middle">Carbon Budget</text>
   <text x="350" y="145" font-size="16" fill="#1f2937" text-anchor="start">500 GtCO₂</text>
-  <text x="350" y="260" font-size="15" fill="#1f2937" text-anchor="start">Annual Leak 40 GtCO₂/yr</text>
-  <text x="144.6" y="150" font-size="15" fill="#1f2937" text-anchor="end">Historical 2390 GtCO₂</text>
+  <text x="350" y="269" font-size="15" fill="#1f2937" text-anchor="start">Annual Leak 40 GtCO₂/yr</text>
+  <text x="179.3" y="150" font-size="15" fill="#1f2937" text-anchor="end">Historical 2390 GtCO₂</text>
   <text x="450" y="100" font-size="16" fill="#1f2937" text-anchor="middle">Fair Share</text>
   <text x="280" y="250" font-size="16" fill="#1f2937" text-anchor="middle">India 2070 Net Zero</text>
   <text x="280" y="45" font-size="15" fill="#1f2937" text-anchor="middle">IPCC AR6</text>
   <!-- Bottom caption strip -->
   <rect x="14" y="276" width="532" height="30" stroke="#1f2937" stroke-width="1" fill="none"/>
-  <text x="280" y="270" font-size="15" fill="#1f2937" text-anchor="middle">Carbon Budgeting and the Remaining Carbon Budget for 1.5°C Pathways</text>
+  <text x="280" y="287.8" font-size="15" fill="#1f2937" text-anchor="middle">Carbon Budgeting and the Remaining Carbon Budget for 1.5°C Pathways</text>
 </svg></div>
   <figcaption>Carbon Budgeting and the Remaining Carbon Budget for 1.5°C Pathways</figcaption>
 </figure>
@@ -2650,9 +2665,9 @@
   <text x="280" y="70" font-size="17" fill="#1f2937" text-anchor="middle">SPCB</text>
   <text x="30" y="140" font-size="16" fill="#1f2937" text-anchor="start">Staff Vacancy 35%</text>
   <text x="530" y="140" font-size="16" fill="#1f2937" text-anchor="end">Graded Penalty</text>
-  <text x="280" y="22.4" font-size="16" fill="#1f2937" text-anchor="middle">OCEMS 68%</text>
+  <text x="280" y="24.8" font-size="16" fill="#1f2937" text-anchor="middle">OCEMS 68%</text>
   <text x="280" y="260" font-size="16" fill="#1f2937" text-anchor="middle">Single Window</text>
-  <text x="280" y="270" font-size="15" fill="#1f2937" text-anchor="middle">State Pollution Control Boards: Institutional Capacity, Enforcement Gaps and Recent Reforms</text>
+  <text x="280" y="279" font-size="15" fill="#1f2937" text-anchor="middle">State Pollution Control Boards: Institutional Capacity, Enforcement Gaps and Recent Reforms</text>
 </svg></div>
   <figcaption>State Pollution Control Boards: Institutional Capacity, Enforcement Gaps and Recent Reforms</figcaption>
 </figure>
