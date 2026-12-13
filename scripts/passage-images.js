@@ -144,7 +144,12 @@ function candidates(title, text) {
     if (m.index < 0) break;
     add(m[1], n++);
   }
-  items.sort((a, b) => (b.wc - a.wc) || (a.order - b.order));
+  items.sort((a, b) => {
+    // The section title names the passage's actual subject, so it leads; then
+    // longer multi-word proper names; then first-seen order.
+    const at = a.order === -1 ? 0 : 1, bt = b.order === -1 ? 0 : 1;
+    return (at - bt) || (b.wc - a.wc) || (a.order - b.order);
+  });
   return items.slice(0, 12).map((x) => x.t);
 }
 
@@ -163,6 +168,10 @@ async function resolveImages(titles) {
     for (const p of Object.values(j.query.pages || {})) {
       if (!p || p.missing || !p.thumbnail || !p.pageimage) continue;
       if (!p.coordinates || !p.coordinates.length) continue; // place/monument only
+      // Reject generic map/flag/logos: an incidental country name must not pull
+      // a locator map. Only real photos/monuments are usable as passage images.
+      const fname = String(p.pageimage || '');
+      if (/map|flag|locator|location_|_blank|coat[_ ]of[_ ]arms|seal|logo|diagram|chart/i.test(fname)) continue;
       const thumb = String(p.thumbnail.source || '').split('?')[0];
       if (!thumb) continue;
       entries.push({ page: p.title, thumb, file: p.pageimage });
