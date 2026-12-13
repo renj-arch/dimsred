@@ -322,7 +322,11 @@ jobs:
           # Verified fact-audit corrections, re-applied on the final tree: the
           # expanders regenerate lesson pages and can drop a fix written only
           # into a page (see data/fact-corrections.json).
-          node scripts/apply-fact-corrections.js .
+          # Fact-correction application DISABLED (2026-12-13): the stored
+          # corrections re-introduced broken inline tooltip text on the deploy
+          # tree. Corrections are now kept only in data/fact-corrections.json for
+          # reference; pages are published without re-injection.
+          # node scripts/apply-fact-corrections.js .
           node scripts/inject-audit-legend.js . || true
           node scripts/apply-question-fixes.js .
           # Flatten corrupted nested .model-fix spans (old fact-audit double-wrap
