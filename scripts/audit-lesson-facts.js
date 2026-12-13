@@ -541,10 +541,37 @@ async function main() {
   // that finishes over days and one that never leaves the letter 'a'.
   const WORKERS = Math.max(1, Math.min(6, parseInt(process.env.AUDIT_WORKERS || '3', 10) || 3));
 
+  // Stamp corrections that were already on the page as "re-audited" when this
+  // file is audited again. Runs synchronously at the start of a lesson's audit,
+  // BEFORE any new correction is applied, so freshly-added fixes stay green
+  // (first pass) while pre-existing ones turn amber (re-confirmed) and get a new
+  // lastAudit date. Idempotent per run; coarse at file granularity.
+  function markReaudited(rel, file, html) {
+    const store = loadJson('data/fact-corrections.json', { corrections: [] });
+    if (!Array.isArray(store.corrections)) return;
+    const now = new Date().toISOString();
+    let bumped = 0;
+    for (const c of store.corrections) {
+      if (c.file !== rel || !c.correction) continue;
+      if (html.indexOf(c.correction) === -1) continue;
+      c.auditCount = (c.auditCount || 1) + 1;
+      c.lastAudit = now;
+      bumped++;
+    }
+    if (!bumped) return;
+    const green = 'color:#34d399;border-bottom:1px dotted #34d399';
+    const amber = 'color:#f59e0b;border-bottom:2px solid #f59e0b';
+    const out = html.split(green).join(amber);
+    if (out !== html) { try { fs.writeFileSync(file, out, 'utf8'); } catch (e) {} }
+    store.updatedAt = now;
+    saveJson('data/fact-corrections.json', store);
+  }
+
   async function auditOne(file) {
     const rel = relOf(file);
     let html;
     try { html = fs.readFileSync(file, 'utf8'); } catch (e) { return; }
+    try { markReaudited(rel, file, html); } catch (e) {}
     const paras = lessonParagraphs(html).concat(addonParagraphs(rel));
     const qParas = questionParagraphs(html);
     if (!paras.length && !qParas.length) return;
