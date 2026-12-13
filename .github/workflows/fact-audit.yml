@@ -98,6 +98,10 @@ jobs:
           if [ "$APPLY" = "true" ]; then ARGS="$ARGS --apply"; fi
           node scripts/audit-lesson-facts.js $ARGS
 
+      - name: Trim the corrections store to a clean set
+        if: always()
+        run: node scripts/trim-fact-corrections.js || true
+
       - name: Publish the audit
         if: always()
         env:
