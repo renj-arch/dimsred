@@ -73,10 +73,10 @@
         .btn-primary:hover{background:rgba(167,139,250,.25)}
         .btn-success{background:rgba(52,211,153,.15);color:var(--emerald)}
         .btn-success:hover{background:rgba(52,211,153,.25)}
-        .flex-row{display:flex;gap:24px}
-        .flex-row .main{flex:1;min-width:0}
-        .flex-row .side{width:220px;flex-shrink:0}
-        @media(max-width:768px){.flex-row{flex-direction:column}.flex-row .side{width:100%}}
+        .flex-row{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
+        .flex-row .main{grid-column:2;min-width:0}
+        .flex-row .side{grid-column:1;width:220px}.flex-row>*:not(.side):not(.main){grid-column:1 / -1;min-width:0}
+        @media(max-width:768px){.flex-row{grid-template-columns:1fr}.flex-row .side{width:100%}}
         .diagram-box{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin:16px 0;text-align:center}
         .diagram-box svg{max-width:100%;height:auto}
         .diagram-box .diagram-caption{font-size:.9em;color:var(--text-muted);margin-top:8px}
@@ -498,7 +498,7 @@
 <!-- passage-image:d110c40849a4 -->
 <figure class="passage-photo" data-image="d110c40849a4">
   <a href="https://commons.wikimedia.org/wiki/File:Flag_of_the_Congo_Free_State.svg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Flag_of_the_Congo_Free_State.svg/960px-Flag_of_the_Congo_Free_State.svg.png" alt="Congo Free State" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>Congo Free State — See file history below for details. · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Flag_of_the_Congo_Free_State.svg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
@@ -1333,7 +1333,7 @@
 <!-- passage-image:117e335d0459 -->
 <figure class="passage-photo" data-image="117e335d0459">
   <a href="https://commons.wikimedia.org/wiki/File:Flag_of_North_Macedonia.svg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Flag_of_North_Macedonia.svg/960px-Flag_of_North_Macedonia.svg.png" alt="North Macedonia" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>North Macedonia — User:SKopp, redrawn by User:Gabbe · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Flag_of_North_Macedonia.svg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
@@ -1470,7 +1470,7 @@
 <!-- passage-image:5620c45fba6b -->
 <figure class="passage-photo" data-image="5620c45fba6b">
   <a href="https://commons.wikimedia.org/wiki/File:Relief_location_map_of_Eastern_Europe.jpg" target="_blank" rel="noopener">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/2/25/Relief_location_map_of_Eastern_Europe.jpg" alt="Eastern Europe" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>Eastern Europe — User:Alexrk2 · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Relief_location_map_of_Eastern_Europe.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
@@ -1656,7 +1656,7 @@
 <!-- passage-image:54f4d23f85f5 -->
 <figure class="passage-photo" data-image="54f4d23f85f5">
   <a href="https://commons.wikimedia.org/wiki/File:Berlinermauer.jpg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Berlinermauer.jpg/960px-Berlinermauer.jpg" alt="Berlin Wall" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>Berlin Wall — Noir · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Berlinermauer.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
@@ -2436,7 +2436,7 @@
 <!-- passage-image:49fc7c7c4ade -->
 <figure class="passage-photo" data-image="49fc7c7c4ade">
   <a href="https://commons.wikimedia.org/wiki/File:Flag_of_South_Africa.svg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Flag_of_South_Africa.svg/960px-Flag_of_South_Africa.svg.png" alt="South Africa" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>South Africa — Flag design by Frederick Brownell, image by Wikimedia Commons users · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Flag_of_South_Africa.svg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
@@ -2524,12 +2524,7 @@
 </figure>
 
 <!-- passage-image:749495b096b6 -->
-<figure class="passage-photo" data-image="749495b096b6">
-  <a href="https://commons.wikimedia.org/wiki/File:Flag_of_South_Africa.svg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Flag_of_South_Africa.svg/960px-Flag_of_South_Africa.svg.png" alt="South Africa" loading="lazy" referrerpolicy="no-referrer">
-  </a>
-  <figcaption>South Africa — Flag design by Frederick Brownell, image by Wikimedia Commons users · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Flag_of_South_Africa.svg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
-</figure>
+
 <h3>8.4 Decolonisation: Waves, International Context, and the Bandung Moment</h3>
 <!-- passage-cartoon:53b6d10f345a -->
 <figure class="passage-cartoon" data-cartoon="53b6d10f345a">

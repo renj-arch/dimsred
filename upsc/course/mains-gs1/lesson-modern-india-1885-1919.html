@@ -76,10 +76,10 @@
         .btn-primary:hover{background:rgba(167,139,250,.25)}
         .btn-success{background:rgba(52,211,153,.15);color:var(--emerald)}
         .btn-success:hover{background:rgba(52,211,153,.25)}
-        .flex-row{display:flex;gap:24px}
-        .flex-row .main{flex:1;min-width:0}
-        .flex-row .side{width:220px;flex-shrink:0}
-        @media(max-width:768px){.flex-row{flex-direction:column}.flex-row .side{width:100%}}
+        .flex-row{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
+        .flex-row .main{grid-column:2;min-width:0}
+        .flex-row .side{grid-column:1;width:220px}.flex-row>*:not(.side):not(.main){grid-column:1 / -1;min-width:0}
+        @media(max-width:768px){.flex-row{grid-template-columns:1fr}.flex-row .side{width:100%}}
         .diagram-box{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin:16px 0;text-align:center}
         .diagram-box svg{max-width:100%;height:auto}
         .diagram-box .diagram-caption{font-size:.78em;color:var(--text-muted);margin-top:8px}
@@ -413,7 +413,7 @@
 <!-- passage-image:93e3ac4ac827 -->
 <figure class="passage-photo" data-image="93e3ac4ac827">
   <a href="https://commons.wikimedia.org/wiki/File:Blue_Ensign_of_the_Madras_Presidency.svg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Blue_Ensign_of_the_Madras_Presidency.svg/960px-Blue_Ensign_of_the_Madras_Presidency.svg.png" alt="Madras Presidency" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>Madras Presidency — UnknownBharatiya87 · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Blue_Ensign_of_the_Madras_Presidency.svg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
@@ -597,7 +597,7 @@
 <!-- passage-image:cbe12b1c7609 -->
 <figure class="passage-photo" data-image="cbe12b1c7609">
   <a href="https://commons.wikimedia.org/wiki/File:British_Raj_Red_Ensign.svg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/British_Raj_Red_Ensign.svg/960px-British_Raj_Red_Ensign.svg.png" alt="Central Provinces" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>Central Provinces — Barryob · Public domain · <a href="https://commons.wikimedia.org/wiki/File:British_Raj_Red_Ensign.svg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
@@ -1026,7 +1026,7 @@
 <!-- passage-image:a8da65c85536 -->
 <figure class="passage-photo" data-image="a8da65c85536">
   <a href="https://commons.wikimedia.org/wiki/File:Flag_of_Hong_Kong.svg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Flag_of_Hong_Kong.svg/960px-Flag_of_Hong_Kong.svg.png" alt="Hong Kong" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>Hong Kong — Designed by Tao Ho SVG code of 24 November 2005 version copied from Open Clip Ar · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Flag_of_Hong_Kong.svg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
@@ -2179,7 +2179,7 @@ The advanced sections above trace the organisational, ideological, and diplomati
 <!-- passage-image:a5d55d29c25e -->
 <figure class="passage-photo" data-image="a5d55d29c25e">
   <a href="https://commons.wikimedia.org/wiki/File:Flag_of_the_United_States_(DDD-F-416E_specifications).svg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Flag_of_the_United_States_%28DDD-F-416E_specifications%29.svg/960px-Flag_of_the_United_States_%28DDD-F-416E_specifications%29.svg.png" alt="United States" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>United States — Vector file created by Dbenbenn, Zscout370, Jacobolus, Indolences, and Technion. · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Flag_of_the_United_States_(DDD-F-416E_specifications).svg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
@@ -2541,12 +2541,7 @@ The advanced sections above trace the organisational, ideological, and diplomati
 
 
 <!-- passage-image:6295064cf5eb -->
-<figure class="passage-photo" data-image="6295064cf5eb">
-  <a href="https://commons.wikimedia.org/wiki/File:Flag_of_the_United_States_(DDD-F-416E_specifications).svg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Flag_of_the_United_States_%28DDD-F-416E_specifications%29.svg/960px-Flag_of_the_United_States_%28DDD-F-416E_specifications%29.svg.png" alt="United States" loading="lazy" referrerpolicy="no-referrer">
-  </a>
-  <figcaption>United States — Vector file created by Dbenbenn, Zscout370, Jacobolus, Indolences, and Technion. · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Flag_of_the_United_States_(DDD-F-416E_specifications).svg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
-</figure>
+
 
 <!-- passage-cartoon:73480c6aa04e -->
 <figure class="passage-cartoon" data-cartoon="73480c6aa04e">
@@ -4807,12 +4802,7 @@ The advanced sections above trace the organisational, ideological, and diplomati
 
 
 <!-- passage-image:b9fbca337b39 -->
-<figure class="passage-photo" data-image="b9fbca337b39">
-  <a href="https://commons.wikimedia.org/wiki/File:Blue_Ensign_of_the_Madras_Presidency.svg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Blue_Ensign_of_the_Madras_Presidency.svg/960px-Blue_Ensign_of_the_Madras_Presidency.svg.png" alt="Madras Presidency" loading="lazy" referrerpolicy="no-referrer">
-  </a>
-  <figcaption>Madras Presidency — UnknownBharatiya87 · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Blue_Ensign_of_the_Madras_Presidency.svg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
-</figure>
+
 
 <!-- passage-cartoon:8c6c3cebbd50 -->
 <figure class="passage-cartoon" data-cartoon="8c6c3cebbd50">

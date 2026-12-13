@@ -76,10 +76,10 @@
         .btn-primary:hover{background:rgba(167,139,250,.25)}
         .btn-success{background:rgba(52,211,153,.15);color:var(--emerald)}
         .btn-success:hover{background:rgba(52,211,153,.25)}
-        .flex-row{display:flex;gap:24px}
-        .flex-row .main{flex:1;min-width:0}
-        .flex-row .side{width:220px;flex-shrink:0}
-        @media(max-width:768px){.flex-row{flex-direction:column}.flex-row .side{width:100%}}
+        .flex-row{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
+        .flex-row .main{grid-column:2;min-width:0}
+        .flex-row .side{grid-column:1;width:220px}.flex-row>*:not(.side):not(.main){grid-column:1 / -1;min-width:0}
+        @media(max-width:768px){.flex-row{grid-template-columns:1fr}.flex-row .side{width:100%}}
         .diagram-box{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin:16px 0;text-align:center}
         .diagram-box svg{max-width:100%;height:auto}
         .diagram-box .diagram-caption{font-size:.78em;color:var(--text-muted);margin-top:8px}
@@ -261,7 +261,7 @@
 <!-- passage-image:65969dc4d471 -->
 <figure class="passage-photo" data-image="65969dc4d471">
   <a href="https://commons.wikimedia.org/wiki/File:Painting_of_Sheikh_Noor-ud-Din_Noorani,_also_known_as_Nund_Rishi_01.webp" target="_blank" rel="noopener">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/9/90/Painting_of_Sheikh_Noor-ud-Din_Noorani%2C_also_known_as_Nund_Rishi_01.webp" alt="Nund Rishi" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>Nund Rishi — Unknown authorUnknown author · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Painting_of_Sheikh_Noor-ud-Din_Noorani,_also_known_as_Nund_Rishi_01.webp" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
@@ -351,7 +351,7 @@
 <!-- passage-image:51d92b66cb33 -->
 <figure class="passage-photo" data-image="51d92b66cb33">
   <a href="https://commons.wikimedia.org/wiki/File:Boats_in_Wullar_Lake.jpg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Boats_in_Wullar_Lake.jpg/960px-Boats_in_Wullar_Lake.jpg" alt="Wular Lake" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>Wular Lake — Maxx786 · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Boats_in_Wullar_Lake.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
@@ -455,12 +455,7 @@
 </figure>
 
 <!-- passage-image:5d5b6105e3ad -->
-<figure class="passage-photo" data-image="5d5b6105e3ad">
-  <a href="https://commons.wikimedia.org/wiki/File:Painting_of_Sheikh_Noor-ud-Din_Noorani,_also_known_as_Nund_Rishi_01.webp" target="_blank" rel="noopener">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/9/90/Painting_of_Sheikh_Noor-ud-Din_Noorani%2C_also_known_as_Nund_Rishi_01.webp" alt="Nund Rishi" loading="lazy" referrerpolicy="no-referrer">
-  </a>
-  <figcaption>Nund Rishi — Unknown authorUnknown author · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Painting_of_Sheikh_Noor-ud-Din_Noorani,_also_known_as_Nund_Rishi_01.webp" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
-</figure>
+
 
 <p>The trajectory of Kashmiri writing systems is a decisive factor in Paper I because every literary period is anchored to a script. The earliest extant manuscripts employ the <strong>Sharada</strong> script, a Brahmi‑derived system used from the 8th century until the 14th century for Sanskrit and early Kashmiri texts such as the <em>Mahanayaprakasha</em>. With the establishment of the Sultanate (1340s) the Perso‑Arabic script entered administrative and literary practice; by the 16th century it became the dominant medium for Sufi poetry (Lal Ded, Nund Rishi) and for the courtly <em>masnavi</em> tradition. Simultaneously, the Hindu pandit community preserved a <strong>Devanagari</strong> tradition for religious commentaries and for the <em>Bhavartha</em> genre. The 19th‑century colonial encounter introduced the <strong>Roman</strong> script for linguistic description (Grierson’s <em>Linguistic Survey of India</em>) and for missionary translations.</p>
 <p>Standardisation in the 20th century was not a neutral technical exercise. The Sahitya Akademi’s 1954 orthography committee adopted a modified Perso‑Arabic script with diacritics for vowel length and retroflex consonants, effectively marginalising Sharada and Devanagari users. This decision shaped the canon: texts available only in Sharada (e.g., the <em>Shivashakti</em> manuscripts) remained inaccessible to most students, while the Roman script was confined to academic grammars. Examiners frequently test the candidate’s ability to link script choice to literary transmission — for instance, why the <em>Vakhs</em> of Lal Ded survive primarily in Perso‑Arabic manuscripts despite their Shaivite vocabulary. A high‑scoring answer traces the patronage shift from Hindu temples to Sufi khanqahs and the consequent scribal practices.</p>
@@ -507,12 +502,7 @@
 </figure>
 
 <!-- passage-image:1aeb4e735816 -->
-<figure class="passage-photo" data-image="1aeb4e735816">
-  <a href="https://commons.wikimedia.org/wiki/File:Painting_of_Sheikh_Noor-ud-Din_Noorani,_also_known_as_Nund_Rishi_01.webp" target="_blank" rel="noopener">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/9/90/Painting_of_Sheikh_Noor-ud-Din_Noorani%2C_also_known_as_Nund_Rishi_01.webp" alt="Nund Rishi" loading="lazy" referrerpolicy="no-referrer">
-  </a>
-  <figcaption>Nund Rishi — Unknown authorUnknown author · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Painting_of_Sheikh_Noor-ud-Din_Noorani,_also_known_as_Nund_Rishi_01.webp" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
-</figure>
+
 
 <p>The Rishi order founded by Nund Rishi (c. 1377–1440) is the most explicit site where Islamic Sufism and Kashmiri Shaivism intersect. Lal Ded’s <em>vakhs</em> employ a vocabulary drawn from Trika Shaivism — <em>spanda</em>, <em>pratyabhijna</em>, <em>shakti</em> — while Nund Rishi’s <em>shruks</em> freely substitute <em>Allah</em> for <em>Shiva</em> and use the Sufi term <em>faqir</em> alongside the Shaivite <em>yogi</em>. This lexical fluidity is not decorative; it reflects a lived theology where the <em>pir‑murid</em> relationship mirrors the <em>guru‑shishya</em> parampara. The syllabus expects candidates to demonstrate how the <em>Rishi</em> identity functions as a syncretic category rather than a sectarian label.</p>
 <p>Examiner twists often appear as comparative questions: “Assess whether the Rishi tradition represents a synthesis or a mere juxtaposition of two mystic streams.” A robust response distinguishes three layers: (1) doctrinal convergence — both traditions emphasise direct experience over ritual; (2) ritual practice — the <em>zikr</em> of the Sufis parallels the <em>japa</em> of the Shaivites; (3) social function — Rishi hospices (<em>langars</em>) served both Muslim and Hindu communities, a fact documented in the <em>Tarikh‑i‑Kashmir</em> of Hasan Ali Khan. Ignoring the social dimension reduces the answer to textual comparison and loses marks.</p>
@@ -576,7 +566,7 @@
 <!-- passage-image:1669874e17b1 -->
 <figure class="passage-photo" data-image="1669874e17b1">
   <a href="https://commons.wikimedia.org/wiki/File:Kashmir_region._LOC_2003626427_-_showing_sub-regions_administered_by_different_countries.jpg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Kashmir_region._LOC_2003626427_-_showing_sub-regions_administered_by_different_countries.jpg/960px-Kashmir_region._LOC_2003626427_-_showing_sub-regions_administered_by_different_countries.jpg" alt="Kashmir" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>Kashmir — US Central Intelligence Agency (old labels removed, new added by Fowler&amp;amp;fowl · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Kashmir_region._LOC_2003626427_-_showing_sub-regions_administered_by_different_countries.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
@@ -643,7 +633,7 @@
 <!-- passage-image:8e16551d44d7 -->
 <figure class="passage-photo" data-image="8e16551d44d7">
   <a href="https://commons.wikimedia.org/wiki/File:Hari_niwas.jpg" target="_blank" rel="noopener">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/9/9c/Hari_niwas.jpg" alt="Jammu" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>Jammu — Imviiku · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Hari_niwas.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
@@ -695,12 +685,7 @@
 </figure>
 
 <!-- passage-image:1daa8f3c2dd0 -->
-<figure class="passage-photo" data-image="1daa8f3c2dd0">
-  <a href="https://commons.wikimedia.org/wiki/File:Hari_niwas.jpg" target="_blank" rel="noopener">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/9/9c/Hari_niwas.jpg" alt="Jammu" loading="lazy" referrerpolicy="no-referrer">
-  </a>
-  <figcaption>Jammu — Imviiku · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Hari_niwas.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
-</figure>
+
 
 <p>Translation is the invisible architecture of the Kashmiri syllabus. The Sahitya Akademi’s “Makers of Indian Literature” series, the University of Kashmir’s “Kashmiri Classics in Translation” project, and the Jammu and Kashmir Academy’s bilingual editions collectively decide which texts enter the classroom. Three mechanisms operate: (1) <strong>selection</strong> — only works with existing Persian‑Arabic or Devanagari manuscripts are usually chosen, excluding oral genres like <em>baand pather</em>; (2) <strong>standardisation</strong> — translators adopt the 1954 orthography, imposing a uniform script on dialectally diverse originals; (3) <strong>framing</strong> — introductions by eminent scholars (e.g., G. N. Gurtu) set interpretive lenses that foreground “secular syncretism” over sectarian readings.</p>
 <p>A typical Paper I question: “Discuss the impact of translation choices on the construction of the Kashmiri literary canon.” An effective response maps the translation history of Lal Ded: K. A. Abbas’s 1970 English version (which renders <em>vakhs</em> as free verse), J. L. Kaul’s 1995 Hindi translation (which imposes <em>doha</em> metre), and the 2010 bilingual edition by the Academy (which restores the original <em>shloka</em>‑like lineation). The answer then argues that each translational decision either opens or closes interpretive possibilities — for instance, the free‑verse rendering obscures the mnemonic function of the original rhythm, while the <em>doha</em> version aligns Lal Ded with the North Indian Bhakti canon, affecting how examiners evaluate “influence” questions. Mastery of this meta‑level earns the highest band.</p>
@@ -812,7 +797,7 @@
 <!-- passage-image:176e60d9059f -->
 <figure class="passage-photo" data-image="176e60d9059f">
   <a href="https://commons.wikimedia.org/wiki/File:Bhandarkar_Oriental_Research_Institute,_Pune.jpg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Bhandarkar_Oriental_Research_Institute%2C_Pune.jpg/960px-Bhandarkar_Oriental_Research_Institute%2C_Pune.jpg" alt="Bhandarkar Oriental Research Institute" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>Bhandarkar Oriental Research Institute — DesiBoy101 · CC BY 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Bhandarkar_Oriental_Research_Institute,_Pune.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
@@ -893,12 +878,7 @@
 </figure>
 
 <!-- passage-image:e95928a0cb9b -->
-<figure class="passage-photo" data-image="e95928a0cb9b">
-  <a href="https://commons.wikimedia.org/wiki/File:Painting_of_Sheikh_Noor-ud-Din_Noorani,_also_known_as_Nund_Rishi_01.webp" target="_blank" rel="noopener">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/9/90/Painting_of_Sheikh_Noor-ud-Din_Noorani%2C_also_known_as_Nund_Rishi_01.webp" alt="Nund Rishi" loading="lazy" referrerpolicy="no-referrer">
-  </a>
-  <figcaption>Nund Rishi — Unknown authorUnknown author · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Painting_of_Sheikh_Noor-ud-Din_Noorani,_also_known_as_Nund_Rishi_01.webp" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
-</figure>
+
 
 <p>Kashmiri literature cannot be confined to the written page; three oral performance genres constitute a living archive that the syllabus expects candidates to recognise. <strong>Baand Pather</strong> is a satirical folk theatre performed by itinerant troupes (baands) in village squares; its scripts, transmitted orally, blend classical <em>vakh</em> metres with colloquial proverbs, allowing the performer to comment on contemporary politics while invoking the authority of Lal Ded. <strong>Rouf</strong> is a women’s circle dance‑song traditionally sung during the spring festival of <em>Navreh</em>; the lyrics follow a strict <em>doha</em>‑like couplet structure but employ a distinct melodic mode (maqam) that differs from the classical Sufiana repertoire. <strong>Sufiana Kalam</strong> represents the devotional music of the Rishi‑Sufi orders, rendered on the <em>santoor</em>, <em>saaz</em>, and <em>tabla</em>; its textual base consists of Persian‑Kashmiri <em>ghazal</em> and <em>qasida</em> compositions by poets such as Sheikh Noor‑ud‑Din (Nund Rishi) and later by Mahmud Gami. The Jammu and Kashmir Academy of Art, Culture and Languages has recorded over 300 hours of these performances since the 1970s, depositing them in the Academy’s audio‑visual archive. Candidates should be able to describe how the <em>tala</em> cycles of Sufiana Kalam map onto the metrical patterns of the written <em>vakh</em>, and how the improvisational <em>alaap</em> in Baand Pather mirrors the oral variability documented in the folklore collections of the University of Kashmir’s Department of Kashmiri. Ignoring these performance dimensions leads to a flattened reading of texts that the syllabus explicitly treats as “oral‑literary complexes”.</p>
 
@@ -1224,12 +1204,7 @@
 </figure>
 
 <!-- passage-image:e9ff1b830a02 -->
-<figure class="passage-photo" data-image="e9ff1b830a02">
-  <a href="https://commons.wikimedia.org/wiki/File:Painting_of_Sheikh_Noor-ud-Din_Noorani,_also_known_as_Nund_Rishi_01.webp" target="_blank" rel="noopener">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/9/90/Painting_of_Sheikh_Noor-ud-Din_Noorani%2C_also_known_as_Nund_Rishi_01.webp" alt="Nund Rishi" loading="lazy" referrerpolicy="no-referrer">
-  </a>
-  <figcaption>Nund Rishi — Unknown authorUnknown author · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Painting_of_Sheikh_Noor-ud-Din_Noorani,_also_known_as_Nund_Rishi_01.webp" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
-</figure>
+
 
 <p>The vakh (also rendered vak) is the signature stanzaic form of early Kashmiri mystic poetry, most famously employed by Lal Ded and later by Nund Rishi. A classical vakh consists of four lines (pādas) each bearing fourteen matras (morae) arranged in a 7 + 7 pattern with a mandatory caesura after the seventh matra. The rhyme scheme is typically a a b a, where the first, second and fourth lines share a terminal vowel‑consonant cluster while the third line provides a contrasting rhyme. This metrical template creates a rhythmic symmetry that mirrors the meditative cadence of the Rishi‑Sufi discourse.</p>
 <p>In the medieval period the vakh remained largely unchanged, but the nineteenth‑century modernist wave introduced deliberate deviations. Mahjoor, while retaining the quatrain, experimented with a 6 + 8 matra split and occasionally employed a cross‑rhyme (a b a b) to accommodate colloquial speech rhythms. In the post‑1990 era poets such as Rahman Rahi and Naseem Shifaie have stretched the form further: they preserve the four‑line skeleton but allow variable matra counts (12–16) and free the caesura, using enjambment to convey fragmentation. Critics note that these adaptations function as a formal analogue to the sociopolitical rupture — each metrical loosening signals a break from the closed cosmology of the classical vakh.</p>
@@ -1264,12 +1239,7 @@
 </figure>
 
 <!-- passage-image:ee43dd5d4204 -->
-<figure class="passage-photo" data-image="ee43dd5d4204">
-  <a href="https://commons.wikimedia.org/wiki/File:Painting_of_Sheikh_Noor-ud-Din_Noorani,_also_known_as_Nund_Rishi_01.webp" target="_blank" rel="noopener">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/9/90/Painting_of_Sheikh_Noor-ud-Din_Noorani%2C_also_known_as_Nund_Rishi_01.webp" alt="Nund Rishi" loading="lazy" referrerpolicy="no-referrer">
-  </a>
-  <figcaption>Nund Rishi — Unknown authorUnknown author · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Painting_of_Sheikh_Noor-ud-Din_Noorani,_also_known_as_Nund_Rishi_01.webp" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
-</figure>
+
 
 <p>The qasida, a panegyric ode borrowed from the Persian literary system, entered Kashmiri Sufi poetry through the courtly circles of the Sultanate period (14th–16th centuries). In its Kashmiri incarnation the qasida retains the Persian monorhyme (aa ba ca da…) and the quantitative meter hazaj (⏑ – ⏑ – ⏑ – ⏑ –), but the language of the poem is Kashmiri, and the thematic focus shifts from royal praise to divine love and the spiritual guide (pir). The opening couplet (matla) establishes the rhyme letter, and each subsequent bayt (couplet) ends with the same rhyme consonant plus a fixed radif (refrain) such as “‑e ya Rab” or “‑e ya Maula”.</p>
 <p>Structural analysis reveals three layers: (1) the metrical skeleton, <span class="model-fix" style="color:#34d399;border-bottom:1px dotted #34d399" title="Claims Kashmiri qasidas are scanned with Arabic‑Persian prosodic symbols; these symbols apply to quantitative verse, not to Kashmiri stress‑based prosody.">Kashmiri qasidas are analysed using stress‑based scansion, not Arabic‑Persian quantitative symbols.</span>; (2) the lexical register, where Persian‑derived abstract nouns (ishq, ma’rifat, fana) coexist with native Kashmiri verbs (vuchhun, kralun); and (3) the performative dimension, as qasidas were traditionally recited in the sama‘ (spiritual audition) accompanied by the santoor and the tabla. The interplay of these layers produces a texture that is simultaneously liturgical and literary.</p>
@@ -1343,7 +1313,7 @@
 <!-- passage-image:0879b9a9c138 -->
 <figure class="passage-photo" data-image="0879b9a9c138">
   <a href="https://commons.wikimedia.org/wiki/File:Red_and_Yellow_Tulips.JPG" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Red_and_Yellow_Tulips.JPG/960px-Red_and_Yellow_Tulips.JPG" alt="Srinagar" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>Srinagar — Abdars · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Red_and_Yellow_Tulips.JPG" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
@@ -1437,12 +1407,7 @@
 </figure>
 
 <!-- passage-image:ffac0d41a634 -->
-<figure class="passage-photo" data-image="ffac0d41a634">
-  <a href="https://commons.wikimedia.org/wiki/File:Red_and_Yellow_Tulips.JPG" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Red_and_Yellow_Tulips.JPG/960px-Red_and_Yellow_Tulips.JPG" alt="Srinagar" loading="lazy" referrerpolicy="no-referrer">
-  </a>
-  <figcaption>Srinagar — Abdars · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Red_and_Yellow_Tulips.JPG" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
-</figure>
+
 
 <p><span class="model-fix" style="color:#34d399;border-bottom:1px dotted #34d399" title="Radio Kashmir Srinagar started regular broadcasting in 1947 (July/October), not 1948.">Radio Kashmir began regular broadcasting from Srinagar in 1947</span>, shortly after the accession of the princely state. Its “Kashmiri Service” allocated daily slots for poetry recitation, literary talks, and dramatised readings of short stories. Doordarshan Kendra Srinagar commenced television transmission in 1973, adding a visual dimension to the same literary programming. Both institutions functioned as de facto canon‑makers: poets invited for live recitals gained immediate recognition, and the selection committees — often comprising Academy members — determined which voices reached the wider public.</p>
 <p>The mediation operated through three mechanisms. First, the “Poet of the Month” series (Radio, 1955‑1980) created a public ranking that aligned closely with the Academy’s annual awards. Second, televised mushairas (poetry symposiums) from the 1980s introduced the ghazal and the nazm to audiences beyond the literate elite, accelerating the shift from oral vakh‑based aesthetics to Persianate forms. Third, the archival recordings preserved performances that later became primary sources for textual criticism; scholars now cite the 1972 Radio Kashmir recording of Mahjoor’s “Bhatwari” as the authoritative oral version.</p>
@@ -1536,12 +1501,7 @@
 </ul>
 <h3>The Kashmiri Language Movement and Canon Formation</h3>
 <!-- passage-image:a0509433f091 -->
-<figure class="passage-photo" data-image="a0509433f091">
-  <a href="https://commons.wikimedia.org/wiki/File:Hari_niwas.jpg" target="_blank" rel="noopener">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/9/9c/Hari_niwas.jpg" alt="Jammu" loading="lazy" referrerpolicy="no-referrer">
-  </a>
-  <figcaption>Jammu — Imviiku · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Hari_niwas.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
-</figure>
+
 
 <p>The organised push for a standardised Kashmiri literary language began in the early twentieth century with the formation of the <strong>Kashmir Sahitya Parishad</strong> (1935) and the later establishment of the <strong>Jammu and Kashmir Academy of Art, Culture and Languages</strong> (1958). <span class="model-fix" style="color:#34d399;border-bottom:1px dotted #34d399" title="The Academy adopted the Perso-Arabic script for official use; Sharada was not codified as the standard literary script.">These institutions codified orthography in the Perso‑Arabic script (with Sharada studied for classical texts)</span>, selected a corpus of “classical” texts for school curricula, and sponsored the first printed editions of Lal Ded’s vakhs and Habba Khatoon’s lyrics. The movement’s agenda was both linguistic — replacing Persianised administrative vocabulary with a Sanskritic‑Dardic core — and political, asserting a distinct cultural identity within the princely state. By the 1970s the Academy’s <em>Kashir Encyclopedia</em> and the <em>Kashmiri‑English Dictionary</em> (edited by G. M. Koul) had become the de‑facto reference works cited in Paper I. Examination questions often ask candidates to trace how institutional patronage shaped the inclusion of specific poets in the Paper II prescribed list; a strong answer links the Academy’s editorial board minutes (published in its annual reports) to the canonisation of Mahjoor, Abdul Ahad Azad, and Rahman Rahi.</p>
 
@@ -1577,12 +1537,7 @@
 </figure>
 
 <!-- passage-image:28e075faeb26 -->
-<figure class="passage-photo" data-image="28e075faeb26">
-  <a href="https://commons.wikimedia.org/wiki/File:Kashmir_region._LOC_2003626427_-_showing_sub-regions_administered_by_different_countries.jpg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Kashmir_region._LOC_2003626427_-_showing_sub-regions_administered_by_different_countries.jpg/960px-Kashmir_region._LOC_2003626427_-_showing_sub-regions_administered_by_different_countries.jpg" alt="Kashmir" loading="lazy" referrerpolicy="no-referrer">
-  </a>
-  <figcaption>Kashmir — US Central Intelligence Agency (old labels removed, new added by Fowler&amp;amp;fowl · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Kashmir_region._LOC_2003626427_-_showing_sub-regions_administered_by_different_countries.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
-</figure>
+
 
 <p>From the late nineteenth century Kashmiri poets absorbed the structural conventions of the Urdu ghazal — matla, radif, qafiya, and the thematic repertoire of ishq, hijr, and tasawwuf — while retaining the vakh’s four‑line stanza and the indigenous <em>vakh‑metre</em> (7 + 7 matras). Mahjoor’s early ghazals (e.g., “Gulshan‑e‑Kashmir”) display a direct borrowing of the radif “‑e‑dil” from Ghalib, yet the imagery draws on the chinar, the Dal lake, and the saffron fields of Pampore. In the mid‑twentieth century Rahman Rahi’s <em>Saz‑e‑Sukhan</em> juxtaposes the Persianised <em>qaṣīda</em> opening with a Kashmiri refrain, illustrating a hybrid form that the Academy later classified as “modern ghazal”. Critical essays in Paper II frequently require a comparative close reading: identify the radif‑qafiya pattern, note where the poet substitutes a Kashmiri lexical item for a Persian one, and explain how the semantic field shifts from courtly love to regional longing. Mastery of this dialogue enables candidates to argue that the Kashmiri ghazal is not a derivative copy but a negotiated space where the <em>Persianate literary sphere</em> meets the <em>Rishi‑Bhakti oral tradition</em>.</p>
 
@@ -1646,7 +1601,7 @@
 <!-- passage-image:85ec8a00387c -->
 <figure class="passage-photo" data-image="85ec8a00387c">
   <a href="https://commons.wikimedia.org/wiki/File:Flag_of_the_United_Kingdom_(1-2).svg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Flag_of_the_United_Kingdom_%281-2%29.svg/960px-Flag_of_the_United_Kingdom_%281-2%29.svg.png" alt="United Kingdom" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>United Kingdom — Original: Acts of Union 1800 Vector: Zscout370 · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Flag_of_the_United_Kingdom_(1-2).svg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
@@ -1885,12 +1840,7 @@
 </figure>
 
 <!-- passage-image:cd6a6ca7fd5e -->
-<figure class="passage-photo" data-image="cd6a6ca7fd5e">
-  <a href="https://commons.wikimedia.org/wiki/File:Painting_of_Sheikh_Noor-ud-Din_Noorani,_also_known_as_Nund_Rishi_01.webp" target="_blank" rel="noopener">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/9/90/Painting_of_Sheikh_Noor-ud-Din_Noorani%2C_also_known_as_Nund_Rishi_01.webp" alt="Nund Rishi" loading="lazy" referrerpolicy="no-referrer">
-  </a>
-  <figcaption>Nund Rishi — Unknown authorUnknown author · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Painting_of_Sheikh_Noor-ud-Din_Noorani,_also_known_as_Nund_Rishi_01.webp" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
-</figure>
+
 
 <p>The novel arrives late in Kashmiri literature; the first full‑length work, <em>Kashmir: A Novel</em> (1995), appears more than half a century after the short story’s inception. This delay is attributable to the dominance of oral and poetic forms, the limited print infrastructure, and the political instability that discouraged long‑form projects. Nevertheless, the few novels that exist display a sophisticated interplay of history and myth. A common strategy is the frame narrative: an outer contemporary narrator discovers a manuscript or oral account that recounts a historical episode — such as the 14th‑century Sultanate period or the 1947 Partition — which is then interlaced with mythic motifs like the Chinar tree, the lake of Nund Rishi, or the vakh of Lal Ded.</p>
 <p>Polyphony is another hallmark. Rather than a single authoritative voice, the novel deploys multiple narrators — a Pandit scholar, a Muslim artisan, a displaced youth — each rendered in a distinct sociolect (Sanskritised Kashmiri, Persianised Kashmiri, English‑inflected Kashmiri). This technique mirrors the linguistic pluralism of the region and allows the novelist to present contested histories without imposing a monolithic interpretation. The use of intertextual allusion is pervasive: direct quotations from the <em>Mahanayaka‑vakyavali</em>, references to the <em>Bhavartha‑ratnakara</em>, and re‑workings of the <em>Rouf</em> refrain appear as epigraphs or embedded songs, situating the fictional world within a living textual tradition.</p>
@@ -2019,12 +1969,7 @@
 </figure>
 
 <!-- passage-image:b6067d006f0a -->
-<figure class="passage-photo" data-image="b6067d006f0a">
-  <a href="https://commons.wikimedia.org/wiki/File:Painting_of_Sheikh_Noor-ud-Din_Noorani,_also_known_as_Nund_Rishi_01.webp" target="_blank" rel="noopener">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/9/90/Painting_of_Sheikh_Noor-ud-Din_Noorani%2C_also_known_as_Nund_Rishi_01.webp" alt="Nund Rishi" loading="lazy" referrerpolicy="no-referrer">
-  </a>
-  <figcaption>Nund Rishi — Unknown authorUnknown author · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Painting_of_Sheikh_Noor-ud-Din_Noorani,_also_known_as_Nund_Rishi_01.webp" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
-</figure>
+
 
 <p>The vatsun (also spelled <em>vatsun</em> or <em>vatsun‑kavita</em>) is the quintessential stanzaic form of classical Kashmiri poetry. Its canonical structure, codified in the fifteenth‑century treatise <em>Vatsun‑Prakash</em> attributed to the scholar‑poet <strong>Srivara</strong>, consists of four lines (padas) each bearing fourteen matras (morae) divided by a caesura after the seventh matra. The rhyme scheme is typically <em>aaba</em>, with the first, second and fourth padas sharing a terminal vowel‑consonant cluster while the third pada remains unrhymed, creating a tension that mirrors the philosophical dialectic of the vakh. Lal Ded’s vakhs (c. 1320‑1380) adhere closely to this template, but Nund Rishi (c. 1377‑1440) introduced a subtle variation: he occasionally employed a <em>misra</em> (half‑line) of seven matras as a refrain, effectively turning the vatsun into a five‑unit stanza. In the nineteenth century, the Sufi poet <strong>Mahmood Gami</strong> (1765‑1855) expanded the form by inserting a Persian‑style <em>radif</em> (repeated phrase) after the caesura, a practice that anticipates the ghazal’s radif‑qafiya mechanics. The modernist breakthrough came with <strong>Rahman Rahi</strong> (1925‑2023), whose 1962 collection <em>Saze‑e‑Zindagi</em> deploys a <em>free vatsun</em> in which the matra count fluctuates between twelve and sixteen, the caesura becomes optional, and the rhyme scheme is abandoned in favour of assonantal echo. Rahi’s innovation is justified in his critical essay <em>Vatsun‑e‑Jadeed</em> (1970), where he argues that the classical matra‑count no longer captures the speech rhythms of post‑1947 Kashmiri. Subsequent poets such as <strong>Abdul Ahad Azad</strong> and <strong>Motilal Kemmu</strong> experimented with <em>visual vatsun</em>, arranging the four padas on the page to reflect spatial metaphors (e.g., a chinar leaf). For the optional examination, a question may ask to compare the metrical discipline of Lal Ded’s vakhs with Rahi’s free vatsun; a high‑scoring answer will cite the <em>Vatsun‑Prakash</em> prescription, illustrate the matra count with a scanned line, and explain how Rahi’s deviation serves a thematic shift from metaphysical certainty to existential fragmentation.</p>
 
@@ -2244,12 +2189,7 @@
 
 <h3>Sufi Orders and Their Literary Patronage in Medieval Kashmir</h3>
 <!-- passage-image:80f558870f52 -->
-<figure class="passage-photo" data-image="80f558870f52">
-  <a href="https://commons.wikimedia.org/wiki/File:Painting_of_Sheikh_Noor-ud-Din_Noorani,_also_known_as_Nund_Rishi_01.webp" target="_blank" rel="noopener">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/9/90/Painting_of_Sheikh_Noor-ud-Din_Noorani%2C_also_known_as_Nund_Rishi_01.webp" alt="Nund Rishi" loading="lazy" referrerpolicy="no-referrer">
-  </a>
-  <figcaption>Nund Rishi — Unknown authorUnknown author · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Painting_of_Sheikh_Noor-ud-Din_Noorani,_also_known_as_Nund_Rishi_01.webp" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
-</figure>
+
 
 <p>The Rishi order, founded by Sheikh Nur‑ud‑Din (Nund Rishi) in the 14th century, produced the <em>Vakh</em> corpus that blends Sanskrit‑derived bhakti vocabulary with Persian Sufi terminology. Parallel to the Rishis, the Qadiri and Naqshbandi silsilas entered Kashmir during the Sultanate (14th‑16th c.) and established khanqahs that functioned as centres of manuscript production. Qadiri scribes copied Persian classics (e.g., <em>Masnavi‑i‑Ma’navi</em>) into Kashmiri using the Perso‑Arabic script, while Naqshbandi patrons commissioned original <em>Qasida</em> poems praising the Prophet and local saints. The interplay of these orders generated a distinctive syncretic poetics: the <em>Vakh</em> metre (14 matras) was adapted for Sufi dhikr chants, and the Persian <em>ghazal</em> radif‑qafiya scheme was indigenised in the <em>Vatsun</em> form. Institutional patronage is traceable through endowment deeds (waqf‑nama) preserved in the Srinagar Archives, which record land grants for the maintenance of scribal workshops. For Paper I, candidates should analyse how the organisational structure of each order — hereditary leadership in the Rishi line versus appointed khalifas in the Qadiri/Naqshbandi lines — shaped the transmission, language, and thematic focus of the literary output.</p>
 
@@ -2323,12 +2263,7 @@
 </figure>
 
 <!-- passage-image:594ce14a8b20 -->
-<figure class="passage-photo" data-image="594ce14a8b20">
-  <a href="https://commons.wikimedia.org/wiki/File:Red_and_Yellow_Tulips.JPG" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Red_and_Yellow_Tulips.JPG/960px-Red_and_Yellow_Tulips.JPG" alt="Srinagar" loading="lazy" referrerpolicy="no-referrer">
-  </a>
-  <figcaption>Srinagar — Abdars · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Red_and_Yellow_Tulips.JPG" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
-</figure>
+
 
 <p>The arrival of lithographic presses in Srinagar (c. 1902) and the establishment of the State Press (1916) created the material conditions for a Kashmiri print public sphere. The first periodical, <em>Kashmir Gazette</em> (1919), published official notices alongside literary essays, while the privately run <em>Kashmir‑i‑Adab</em> (1925) became a venue for poetry, criticism, and serialized fiction. Advertisements for books, subscriptions, and literary societies in these journals reveal a market‑driven circulation that extended beyond the courtly elite to urban merchants and teachers. The 1930s saw the formation of the Kashmiri Sahitya Sabha (1935) and the All‑Kashmir Writers’ Conference (1938), both advertised and reported in the press, fostering a collective professional identity. Censorship under the Dogra administration limited overt political commentary, so writers employed allegory — e.g., the chinar tree as a symbol of resilience — to negotiate nationalist sentiment. The partition of 1947 disrupted distribution networks, but the pre‑1947 press archive remains a primary source for mapping readership demographics, genre preferences, and the economics of literary production. In Paper II, a question may ask to evaluate the role of a specific journal in shaping the canon; a strong answer will cite circulation figures (where available), editorial policies, and the careers of contributors launched through its pages.</p>
 

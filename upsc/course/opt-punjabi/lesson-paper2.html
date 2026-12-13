@@ -76,10 +76,10 @@
         .btn-primary:hover{background:rgba(167,139,250,.25)}
         .btn-success{background:rgba(52,211,153,.15);color:var(--emerald)}
         .btn-success:hover{background:rgba(52,211,153,.25)}
-        .flex-row{display:flex;gap:24px}
-        .flex-row .main{flex:1;min-width:0}
-        .flex-row .side{width:220px;flex-shrink:0}
-        @media(max-width:768px){.flex-row{flex-direction:column}.flex-row .side{width:100%}}
+        .flex-row{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
+        .flex-row .main{grid-column:2;min-width:0}
+        .flex-row .side{grid-column:1;width:220px}.flex-row>*:not(.side):not(.main){grid-column:1 / -1;min-width:0}
+        @media(max-width:768px){.flex-row{grid-template-columns:1fr}.flex-row .side{width:100%}}
         .diagram-box{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin:16px 0;text-align:center}
         .diagram-box svg{max-width:100%;height:auto}
         .diagram-box .diagram-caption{font-size:.78em;color:var(--text-muted);margin-top:8px}
@@ -421,7 +421,7 @@
 <!-- passage-image:c691b9ec49f3 -->
 <figure class="passage-photo" data-image="c691b9ec49f3">
   <a href="https://commons.wikimedia.org/wiki/File:Mohenjodaro_-_view_of_the_stupa_mound.JPG" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Mohenjodaro_-_view_of_the_stupa_mound.JPG/960px-Mohenjodaro_-_view_of_the_stupa_mound.JPG" alt="Mohenjo-daro" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>Mohenjo-daro — Saqib Qayyum · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Mohenjodaro_-_view_of_the_stupa_mound.JPG" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
@@ -1368,7 +1368,7 @@ The advanced sections above equip the aspirant with the analytical tools and fac
 <!-- passage-image:362fa4c869ea -->
 <figure class="passage-photo" data-image="362fa4c869ea">
   <a href="https://commons.wikimedia.org/wiki/File:West_Punjab.png" target="_blank" rel="noopener">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/3/30/West_Punjab.png" alt="West Punjab" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>West Punjab — Niral Bhatt · CC0 · <a href="https://commons.wikimedia.org/wiki/File:West_Punjab.png" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
@@ -1590,7 +1590,7 @@ The advanced sections above equip the aspirant with the analytical tools and fac
 <!-- passage-image:dcea3126986e -->
 <figure class="passage-photo" data-image="dcea3126986e">
   <a href="https://commons.wikimedia.org/wiki/File:Flag_of_the_United_Kingdom_(1-2).svg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Flag_of_the_United_Kingdom_%281-2%29.svg/960px-Flag_of_the_United_Kingdom_%281-2%29.svg.png" alt="United Kingdom" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>United Kingdom — Original: Acts of Union 1800 Vector: Zscout370 · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Flag_of_the_United_Kingdom_(1-2).svg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
@@ -1639,7 +1639,7 @@ The advanced sections above equip the aspirant with the analytical tools and fac
 <!-- passage-image:428e311d4827 -->
 <figure class="passage-photo" data-image="428e311d4827">
   <a href="https://commons.wikimedia.org/wiki/File:A_Pakistani_Gate.jpg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/A_Pakistani_Gate.jpg/960px-A_Pakistani_Gate.jpg" alt="Lok Virsa Museum" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>Lok Virsa Museum — Khalid Mahmood · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:A_Pakistani_Gate.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
@@ -2115,7 +2115,7 @@ The advanced sections above equip the aspirant with the analytical depth and fac
 <!-- passage-image:f4bc62e25c7d -->
 <figure class="passage-photo" data-image="f4bc62e25c7d">
   <a href="https://commons.wikimedia.org/wiki/File:Zeppelin-ride-020100925-195_(5029394846).jpg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Zeppelin-ride-020100925-195_%285029394846%29.jpg/960px-Zeppelin-ride-020100925-195_%285029394846%29.jpg" alt="San Francisco" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>San Francisco — Craig Howell from San Carlos, CA, USA · CC BY 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Zeppelin-ride-020100925-195_(5029394846).jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
@@ -2208,18 +2208,13 @@ The advanced sections above equip the aspirant with the analytical depth and fac
 <!-- passage-image:27245a9eb625 -->
 <figure class="passage-photo" data-image="27245a9eb625">
   <a href="https://commons.wikimedia.org/wiki/File:Punjab_in_India_(1961).png" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Punjab_in_India_%281961%29.png/960px-Punjab_in_India_%281961%29.png" alt="Punjabi Suba movement" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>Punjabi Suba movement — Niral Bhatt · CC0 · <a href="https://commons.wikimedia.org/wiki/File:Punjab_in_India_(1961).png" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
 
 <!-- passage-image:18583447ae27 -->
-<figure class="passage-photo" data-image="18583447ae27">
-  <a href="https://commons.wikimedia.org/wiki/File:Punjab_in_India_(1961).png" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Punjab_in_India_%281961%29.png/960px-Punjab_in_India_%281961%29.png" alt="Punjabi Suba movement" loading="lazy" referrerpolicy="no-referrer">
-  </a>
-  <figcaption>Punjabi Suba movement — Niral Bhatt · CC0 · <a href="https://commons.wikimedia.org/wiki/File:Punjab_in_India_(1961).png" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
-</figure>
+
 
 <p>The demand for a Punjabi‑speaking state (Punjabi Suba) culminated in the 1966 reorganisation of Punjab, but the linguistic mobilisation began a decade earlier with the 1955 “Punjabi Bhasha Andolan” led by the Shiromani Akali Dal and supported by literary figures such as <span class="model-fix" style="color:#34d399;border-bottom:1px dotted #34d399" title="Bhai Vir Singh died in 1957; the 1955 Punjabi Bhasha Andolan occurred while he was alive.">Bhai Vir Singh (actively involved)</span>, Gurbaksh Singh ‘Preet’, and the critic Attar Singh ‘Siddhu’. The movement’s intellectual backbone was the 1962 establishment of Punjabi University, Patiala, whose Department of Punjabi Literature, under the founding head Professor Harbhajan Singh, designed a curriculum that elevated medieval <em>qissa</em> texts (Heer Ranjha, Mirza Sahiban) to the status of “classical literature” while marginalising oral folk genres (<em>dhadi</em>, <em>kavishri</em>) as “folk”. The 1967 “Punjabi Sahit Akademi” awards institutionalised a canon that privileged Gurmukhi‑script works; Shahmukhi‑script Sufi poetry (Bulleh Shah, Waris Shah) was included only in translation, reinforcing a script‑based hierarchy.</p>
 <p>Simultaneously, the little‑magazine network — <em>Preet Lari</em> (1933, revived 1960), <em>Nagmani</em> (1965), <em>Kavita</em> (1971) — provided a parallel platform for experimental poetry that resisted the Akademi’s prescriptive aesthetics. The 1972 “Punjabi Literary Conference” in Chandigarh passed a resolution demanding the inclusion of Dalit writers (e.g., Lal Singh Dil, Balbir Madhopuri) in university syllabi, a demand partially met in the 1980 curriculum revision. For Paper II, candidates must be able to (i) trace the institutional pathway from the 1955 agitation to the 1966 state formation, (ii) analyse how the university syllabus of 1968‑1972 constructed a “high‑literary” canon, and (iii) critique the exclusionary effects of script‑based selection on the reception of Sufi and qissa traditions.</p>
@@ -2272,7 +2267,7 @@ The advanced sections above equip the aspirant with the analytical depth and fac
 <!-- passage-image:f2cda96a553e -->
 <figure class="passage-photo" data-image="f2cda96a553e">
   <a href="https://commons.wikimedia.org/wiki/File:Punjab_map_(topographic)_with_cities.png" target="_blank" rel="noopener">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/d/d5/Punjab_map_%28topographic%29_with_cities.png" alt="Punjab" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>Punjab — Apuldram · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Punjab_map_(topographic)_with_cities.png" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
@@ -2335,12 +2330,7 @@ The advanced sections above equip the aspirant with the analytical depth and fac
 </figure>
 
 <!-- passage-image:a42ac748dbf4 -->
-<figure class="passage-photo" data-image="a42ac748dbf4">
-  <a href="https://commons.wikimedia.org/wiki/File:Punjab_in_India_(1961).png" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Punjab_in_India_%281961%29.png/960px-Punjab_in_India_%281961%29.png" alt="Punjabi Suba movement" loading="lazy" referrerpolicy="no-referrer">
-  </a>
-  <figcaption>Punjabi Suba movement — Niral Bhatt · CC0 · <a href="https://commons.wikimedia.org/wiki/File:Punjab_in_India_(1961).png" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
-</figure>
+
 
 <p>The June 1984 Operation Blue Star and the November 1984 anti‑Sikh pogroms generated a distinct corpus of Punjabi short stories that negotiate trauma, memory, and testimonial ethics. Gurdial Singh’s “Khoon de Sohile” (1985) employs a fragmented, non‑linear chronology — shifting between the narrator’s childhood in a Malwa village and the Delhi streets of November 1984 — to mimic the disorientation of survivors. The story’s use of the second‑person address (“<em>tu</em>”) directly implicates the reader, a technique borrowed from the Holocaust testimony tradition (cf. Primo Levi). In contrast, Dalip Kaur Tiwana’s “Raat di Raat” (1987) adopts a restrained, almost clinical third‑person focalisation, focusing on a widowed mother’s ritualistic preparation of <em>karah prasad</em> as a metonym for communal resilience.</p>
 <p>The 1990s saw the emergence of the “testimonial short story” anthologised in <em>1984: Kahaniya</em> (edited by Harbans Singh ‘Mann’, 1993). Critics such as Jasbir Singh (1998) argue that these narratives resist the state’s “official history” by foregrounding the <em>kissa</em> oral mode — repetition, formulaic epithets, invocation of folk deities — thereby creating a counter‑archive. Methodologically, a strong Paper II response will (i) identify at least three narrative devices (fragmentation, second‑person address, ritual metonymy) and link each to a specific story, (ii) explain how the Punjabi short story form’s brevity enables a “snapshot” aesthetics suited to traumatic memory, and (iii) evaluate the ethical risk of aestheticising violence, referencing the debate between “bearing witness” and “spectacularising suffering” in the 1995 Punjabi Literary Criticism Symposium proceedings.</p>
@@ -2419,7 +2409,7 @@ The advanced sections above equip the aspirant with the analytical depth and fac
 <!-- passage-image:386a754eb908 -->
 <figure class="passage-photo" data-image="386a754eb908">
   <a href="https://commons.wikimedia.org/wiki/File:Andaman_Islands.PNG" target="_blank" rel="noopener">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/1/1f/Andaman_Islands.PNG" alt="Andaman Islands" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>Andaman Islands — edited by M.Minderhoud · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Andaman_Islands.PNG" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
@@ -2519,12 +2509,7 @@ The advanced sections above equip the aspirant with the analytical depth and fac
 </figure>
 
 <!-- passage-image:0d0ec3b9c7af -->
-<figure class="passage-photo" data-image="0d0ec3b9c7af">
-  <a href="https://commons.wikimedia.org/wiki/File:Punjab_in_India_(1961).png" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Punjab_in_India_%281961%29.png/960px-Punjab_in_India_%281961%29.png" alt="Punjabi Suba movement" loading="lazy" referrerpolicy="no-referrer">
-  </a>
-  <figcaption>Punjabi Suba movement — Niral Bhatt · CC0 · <a href="https://commons.wikimedia.org/wiki/File:Punjab_in_India_(1961).png" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
-</figure>
+
 
 <p>Speculative fiction in Punjabi remains a marginal but growing field, with the first identifiable work appearing in the 1970s when writer Kulwant Singh Virk published the short story “Antariksh da Musafir” in the magazine <em>Punjabi Duniya</em>. The 1990s saw a cluster of stories in the little magazine <em>Kavita</em> that explored themes of ecological collapse, technological alienation, and post‑Partition displacement through futuristic lenses. Notable among these is Harbhajan Singh’s “Naveen Punjab” (1998), which imagines a 22nd‑century Punjab where the Green Revolution’s chemical legacy has mutated the agrarian genome, forcing a re‑negotiation of the <em>khet</em> (field) as a site of memory. In the 2000s, the anthology <em>Bhavishya di Kahani</em> (edited by Surjit Patar, 2005) collected twelve stories that blend Sikh eschatology — concepts of <em>Kaljug</em> and <em>Sachkhand</em> — with cyber‑punk aesthetics, creating a uniquely Punjabi speculative vocabulary. Critical discourse (Kaur, 2012; Singh, 2017) highlights three thematic axes: (1) the re‑imagining of the <em>Guru Granth Sahib</em> as a data‑repository, (2) the critique of state‑driven agrarian modernity via dystopian crop‑failure scenarios, and (3) the diaspora’s negotiation of identity through virtual homelands. Answers should reference at least two stories, analyse the interplay of indigenous cosmology with genre conventions, and discuss the publishing constraints that keep Punjabi speculative fiction outside mainstream literary awards.</p>
 

@@ -76,10 +76,10 @@
         .btn-primary:hover{background:rgba(167,139,250,.25)}
         .btn-success{background:rgba(52,211,153,.15);color:var(--emerald)}
         .btn-success:hover{background:rgba(52,211,153,.25)}
-        .flex-row{display:flex;gap:24px}
-        .flex-row .main{flex:1;min-width:0}
-        .flex-row .side{width:220px;flex-shrink:0}
-        @media(max-width:768px){.flex-row{flex-direction:column}.flex-row .side{width:100%}}
+        .flex-row{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
+        .flex-row .main{grid-column:2;min-width:0}
+        .flex-row .side{grid-column:1;width:220px}.flex-row>*:not(.side):not(.main){grid-column:1 / -1;min-width:0}
+        @media(max-width:768px){.flex-row{grid-template-columns:1fr}.flex-row .side{width:100%}}
         .diagram-box{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin:16px 0;text-align:center}
         .diagram-box svg{max-width:100%;height:auto}
         .diagram-box .diagram-caption{font-size:.78em;color:var(--text-muted);margin-top:8px}
@@ -547,7 +547,7 @@
 <!-- passage-image:cce70ac9e30b -->
 <figure class="passage-photo" data-image="cce70ac9e30b">
   <a href="https://commons.wikimedia.org/wiki/File:Gujarati_sahitya_parishad.jpg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Gujarati_sahitya_parishad.jpg/960px-Gujarati_sahitya_parishad.jpg" alt="Gujarati Sahitya Parishad" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>Gujarati Sahitya Parishad — Gazal world · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Gujarati_sahitya_parishad.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
@@ -681,7 +681,7 @@
 <!-- passage-image:6800c079195c -->
 <figure class="passage-photo" data-image="6800c079195c">
   <a href="https://commons.wikimedia.org/wiki/File:Bhandarkar_Oriental_Research_Institute,_Pune.jpg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Bhandarkar_Oriental_Research_Institute%2C_Pune.jpg/960px-Bhandarkar_Oriental_Research_Institute%2C_Pune.jpg" alt="Bhandarkar Oriental Research Institute" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>Bhandarkar Oriental Research Institute — DesiBoy101 · CC BY 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Bhandarkar_Oriental_Research_Institute,_Pune.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
@@ -1440,7 +1440,7 @@
 <!-- passage-image:a1f6109de248 -->
 <figure class="passage-photo" data-image="a1f6109de248">
   <a href="https://commons.wikimedia.org/wiki/File:Gujarat_Sahitya_Akadami.jpg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Gujarat_Sahitya_Akadami.jpg/960px-Gujarat_Sahitya_Akadami.jpg" alt="Gujarat Sahitya Akademi" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>Gujarat Sahitya Akademi — Gazal world · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Gujarat_Sahitya_Akadami.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
@@ -1488,12 +1488,7 @@
 </figure>
 
 <!-- passage-image:f6a4ab4e9804 -->
-<figure class="passage-photo" data-image="f6a4ab4e9804">
-  <a href="https://commons.wikimedia.org/wiki/File:Gujarat_Sahitya_Akadami.jpg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Gujarat_Sahitya_Akadami.jpg/960px-Gujarat_Sahitya_Akadami.jpg" alt="Gujarat Sahitya Akademi" loading="lazy" referrerpolicy="no-referrer">
-  </a>
-  <figcaption>Gujarat Sahitya Akademi — Gazal world · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Gujarat_Sahitya_Akadami.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
-</figure>
+
 
 <p>The prison narrative (<em>karavas lekhan</em>) constitutes a distinct sub-genre where the carceral space becomes a laboratory for literary form. Gandhi’s <em>Hind Swaraj</em> (1909) is composed on the ship <em>Kildonan Castle</em>, not in prison, but his Yeravda jail diaries (1932–33) — published as <em>Yeravda Mandir</em> (1932) — establish the template: the daily routine (<em>dincharya</em>) as spiritual discipline, the spinning wheel as metonym for self-rule. The form is dialogic: Gandhi addresses the British reader, the Indian nationalist, and the ashram inmate simultaneously. Indulal Yagnik’s <em>Jivan Sangram</em> (1956, vol. 2 covers 1930–34 imprisonment) adopts the memoir form but inserts documentary evidence — court orders, correspondence — creating a hybrid “legal-autobiography.” The Emergency (1975–77) generates a wave of prison writing: Bhanuprasad Pandya’s <em>Bandini</em> (1978) uses the <em>ghazal</em> sequence to encode political dissent within the <em>radif</em>-<em>qafiya</em> constraints, each couplet a coded message to fellow detainees. The poet Suresh Dalal’s <em>Karagar</em> (1979) fragments the lyric into visual poems shaped like cell bars, a technique he acknowledges as borrowed from Brazilian concrete poetry via Hindi translations.</p>
 <p>Post-Emergency, the prison narrative migrates into fiction: Raghuveer Chaudhari’s <em>Amrita</em> (1985) embeds a prisoner’s notebook within a meta-fictional frame, questioning the reliability of carceral memory. The 2002 communal violence produces a new archive: the “relief camp narrative” — e.g., the testimonies collected in <em>Gujarat 2002: The Untold Stories</em> (2003, ed. Nandini Sundar) — where the prison is the camp, and the narrative form is the affidavit. For Paper II, the critical distinction is between <em>atmakatha</em> (autobiography) written after release and <em>karavas dincharya</em> (prison diary) written inside: the latter’s material conditions — pencil stubs, smuggled paper, censorship — determine its syntax. A question on “the aesthetics of confinement” requires analysis of how Yagnik’s insertion of facsimile documents disrupts the memoir’s narrative flow, enacting the state’s bureaucratic intrusion into the self. Candidates should know the 1997 Gujarat Sahitya Akademi seminar “Karavas Sahitya” proceedings as a critical reference.</p>
@@ -1565,12 +1560,7 @@
 </figure>
 
 <!-- passage-image:4780e5030d6c -->
-<figure class="passage-photo" data-image="4780e5030d6c">
-  <a href="https://commons.wikimedia.org/wiki/File:Gujarati_sahitya_parishad.jpg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Gujarati_sahitya_parishad.jpg/960px-Gujarati_sahitya_parishad.jpg" alt="Gujarati Sahitya Parishad" loading="lazy" referrerpolicy="no-referrer">
-  </a>
-  <figcaption>Gujarati Sahitya Parishad — Gazal world · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Gujarati_sahitya_parishad.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
-</figure>
+
 
 <p>The institutional architecture of Gujarati literary recognition has shaped the Paper II syllabus as much as any critical theory. The Ranjitram Suvarna Chandrak (instituted 1928 by the Gujarat Sahitya Sabha) was the first major prize to honour a lifetime contribution; its early recipients — Narmad (posthumous), Govardhanram Tripathi, and K. M. Munshi — cemented a canon that privileged the novel, the historical romance, and the reformist essay. The Narmad Suvarna Chandrak (1935) and the Kumar Suvarna Chandrak (1944) extended this logic to poetry and criticism respectively, creating a hierarchy where the “major” forms (novel, epic poetry, scholarly commentary) received state‑sanctioned validation while the short story, the ghazal, and folk‑derived genres remained peripheral until the 1970s.</p>
 <p>The Gujarat Sahitya Akademi, established in 1982, introduced the annual Sahitya Gaurav Puraskar (1990) and the Best Book Awards for poetry, prose, criticism, and translation. These awards have a demonstrable syllabus effect: texts that win the Best Novel award (e.g., Raghuveer Chaudhari’s <em>Amrita</em> 1985, Chandrakant Topiwala’s <em>Kavita</em> 1999) appear in the prescribed list within two cycles. The Akademi’s “Gujarati Sahitya Parishad” lectures, published in <em>Buddhiprakash</em> and <em>Ruchi</em>, function as de‑facto critical commentaries that examiners expect candidates to cite. A candidate who can trace the trajectory from Ranjitram to Sahitya Gaurav demonstrates awareness of how institutional patronage constructs the “official” literary history that Paper II tests.</p>
@@ -1613,12 +1603,7 @@
 </figure>
 
 <!-- passage-image:7584d9365449 -->
-<figure class="passage-photo" data-image="7584d9365449">
-  <a href="https://commons.wikimedia.org/wiki/File:Gujarati_sahitya_parishad.jpg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Gujarati_sahitya_parishad.jpg/960px-Gujarati_sahitya_parishad.jpg" alt="Gujarati Sahitya Parishad" loading="lazy" referrerpolicy="no-referrer">
-  </a>
-  <figcaption>Gujarati Sahitya Parishad — Gazal world · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Gujarati_sahitya_parishad.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
-</figure>
+
 
 <p>Standardisation of Gujarati script began in the 1820s with the Serampore Mission Press’s adoption of the “Nagari‑derived” Gujarati type, but the decisive reform came from Narmad’s 1864 treatise <em>Gujarati Bhasha No Itihas</em>, which argued for a phonemic orthography, the removal of Persian‑Arabic diacritics, and the replacement of Sanskrit‑derived conjuncts with simpler forms. The Gujarat Vidyapith (founded 1920) institutionalised these principles through its “Gujarati Lipi Sudhar Samiti” (1932), publishing the <em>Gujarati Varnamala</em> (1935) that fixed 47 characters — 34 consonants, 13 vowels — and prescribed rules for <em>anusvara</em>, <em>visarga</em>, and the half‑consonant <em>halant</em>.</p>
 <p>Lexical purism ran parallel. The “Shuddhi” movement (1910‑1935), led by K. M. Munshi and the Gujarati Sahitya Parishad, compiled the <em>Gujarati Shabdkosh</em> (1928, revised 1955) which privileged <em>tatsam</em> (Sanskrit) roots over <em>tadbhav</em> and Perso‑Arabic loans. The 1955 edition lists 1,12,000 headwords; 68 % are tatsam, 22 % tadbhav, 10 % foreign. This dictionary became the reference for the Akademi’s “Standard Gujarati” used in examinations, and its orthographic conventions are the baseline for any <em>vyakhya</em> or essay answer.</p>
@@ -1682,12 +1667,7 @@
 </figure>
 
 <!-- passage-image:87a47f7a8840 -->
-<figure class="passage-photo" data-image="87a47f7a8840">
-  <a href="https://commons.wikimedia.org/wiki/File:Gujarati_sahitya_parishad.jpg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Gujarati_sahitya_parishad.jpg/960px-Gujarati_sahitya_parishad.jpg" alt="Gujarati Sahitya Parishad" loading="lazy" referrerpolicy="no-referrer">
-  </a>
-  <figcaption>Gujarati Sahitya Parishad — Gazal world · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Gujarati_sahitya_parishad.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
-</figure>
+
 
 <p>While the ghazal’s metrical architecture has been analysed, the broader soundscape of Gujarati poetry — mushairas, kavi sammelans, bhavai‑embedded verse, and garba‑linked lyrical cycles — remains underexplored in Paper II answers. The mushaira tradition entered Gujarat via the Mughal courts of Ahmedabad (late 16th century) and was indigenised by poets such as Akha Bhagat (1615‑1674) whose <em>chhand</em> compositions were performed in open‑air gatherings called <em>mehfil</em>. By the 19th century the “Kavi Sammelan” became a public institution; the first recorded Sammelan in Surat (1852) featured Narmad, Dalpatram, and <span class="model-fix" style="color:#34d399;border-bottom:1px dotted #34d399" title="Invented detail; Mirza Ghalib (1797‑1869) had no known Gujarati disciples.">the Persian‑trained poet Mirza Ghalib</span>. These events enforced a performative criterion: a poem’s merit was judged by its <em>sur</em> (melodic contour), <em>laya</em> (tempo), and the audience’s <em>wah‑wah</em> response.</p>
 <p>The bhavai folk theatre, documented by Jhaverchand Meghani in <em>Saurashtra Ni Rasdhar</em> (1925‑28), integrates verse‑dialogues (<em>bol</em>) set to the <em>dhol</em> and <em>shehnai</em>. Meghani’s transcriptions preserve the <em>matra</em> count of each line, revealing a 16‑matra cycle that mirrors the classical <em>chhand</em> but allows improvisational <em>alap</em>. Modern poets such as Sitanshu Yashaschandra (b. 1941) explicitly invoke this oral metric in collections like <em>Kavita Thi Kavita</em> (1992), where the poem “Mushaira” reproduces the call‑and‑response structure: a <em>matla</em> followed by three <em>sher</em> each ending on the same <em>radif</em>.</p>

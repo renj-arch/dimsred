@@ -76,10 +76,10 @@
         .btn-primary:hover{background:rgba(167,139,250,.25)}
         .btn-success{background:rgba(52,211,153,.15);color:var(--emerald)}
         .btn-success:hover{background:rgba(52,211,153,.25)}
-        .flex-row{display:flex;gap:24px}
-        .flex-row .main{flex:1;min-width:0}
-        .flex-row .side{width:220px;flex-shrink:0}
-        @media(max-width:768px){.flex-row{flex-direction:column}.flex-row .side{width:100%}}
+        .flex-row{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
+        .flex-row .main{grid-column:2;min-width:0}
+        .flex-row .side{grid-column:1;width:220px}.flex-row>*:not(.side):not(.main){grid-column:1 / -1;min-width:0}
+        @media(max-width:768px){.flex-row{grid-template-columns:1fr}.flex-row .side{width:100%}}
         .diagram-box{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin:16px 0;text-align:center}
         .diagram-box svg{max-width:100%;height:auto}
         .diagram-box .diagram-caption{font-size:.9em;color:var(--text-muted);margin-top:8px}
@@ -321,7 +321,489 @@
 </div>
 </div>
 
-10" rx="2"/>
+<h3>1.3 Multi-Part Questions: Segmentation Strategy</h3>
+<p>GS I frequently asks two-part questions: "What were the causes of the 1857 Revolt? <strong>Analyse</strong> its impact on British policies." The first part is Tier 2 (Explain); the second is Tier 3 (Analyse). Structure: separate subheadings for each part; do not merge.</p>
+
+<div class="tip-box">
+<div class="tip-title">Directive Decoding Drill</div>
+<div class="tip-text">Take 10 PYQs. For each: (1) underline the directive, (2) name its tier, (3) sketch the paragraph plan in 30 seconds. Do this daily for two weeks. You will stop misreading "critically examine" as "describe."
+</div>
+</div>
+
+
+<!-- passage-cartoon:e6f3b6ff5db4 -->
+<figure class="passage-cartoon" data-cartoon="e6f3b6ff5db4">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect width="560" height="320" fill="#fbf7ec"/>
+  <line x1="280" y1="80" x2="280" y2="260" stroke="#1f2937" stroke-width="4"/>
+  <g stroke="#1f2937" stroke-width="1.4" fill="none">
+    <line x1="280" y1="100" x2="460" y2="100"/>
+    <circle cx="460" cy="100" r="10" stroke="#1f2937" stroke-width="1.1" fill="none"/>
+    <circle cx="475" cy="90" r="10" stroke="#1f2937" stroke-width="1.1" fill="none"/>
+    <text x="480" y="105" font-size="18" fill="#1f2937">Discuss</text>
+    <line x1="280" y1="130" x2="460" y2="130"/>
+    <line x1="450" y1="130" x2="470" y2="130" stroke-width="1.1"/>
+    <text x="480" y="135" font-size="18" fill="#1f2937">Describe</text>
+    <line x1="280" y1="160" x2="460" y2="160"/>
+    <circle cx="460" cy="160" r="12" stroke="#1f2937" stroke-width="1.1" fill="none"/>
+    <line x1="470" y1="170" x2="490" y2="190" stroke="#1f2937" stroke-width="1.1"/>
+    <text x="480" y="165" font-size="18" fill="#1f2937">Critically Examine</text>
+    <line x1="280" y1="190" x2="460" y2="190"/>
+    <polyline points="460,180 450,200 470,200 460,180" stroke="#1f2937" stroke-width="1.1" fill="none"/>
+    <line x1="460" y1="180" x2="460" y2="160" stroke="#1f2937" stroke-width="1.1"/>
+    <text x="480" y="195" font-size="18" fill="#1f2937">Evaluate</text>
+    <line x1="280" y1="220" x2="460" y2="220"/>
+    <rect x="450" y="210" width="40" height="20" stroke="#1f2937" stroke-width="1.1" fill="none"/>
+    <line x1="460" y1="210" x2="460" y2="230" stroke="#1f2937" stroke-width="1"/>
+    <line x1="470" y1="210" x2="470" y2="230" stroke="#1f2937" stroke-width="1"/>
+    <line x1="480" y1="210" x2="480" y2="230" stroke="#1f2937" stroke-width="1"/>
+    <text x="480" y="225" font-size="18" fill="#1f2937">To what extent</text>
+    <line x1="280" y1="250" x2="460" y2="250"/>
+    <polyline points="460,240 450,260 460,280 470,260 460,240" stroke="#1f2937" stroke-width="1.1" fill="none"/>
+    <text x="480" y="255" font-size="18" fill="#1f2937">Justify</text>
+  </g>
+  <rect x="0" y="290" width="560" height="30" fill="none" stroke="#1f2937" stroke-width="1"/>
+  <text x="280" y="310" text-anchor="middle" font-size="16" fill="#1f2937">Decoding GS I Directive Words</text>
+</svg></div>
+  <figcaption>1. Decoding GS I Questions &amp; Directive Words (2)</figcaption>
+</figure>
+<h3>1.4 Common Directive Traps</h3>
+<ul>
+<li><strong>"Discuss" ≠ "Describe":</strong> "Discuss" requires multiple viewpoints + your synthesis. "Describe" is factual narration.</li>
+<li><strong>"Comment" demands a verdict:</strong> Not a neutral summary. Example: "The 1857 Revolt was a feudal reaction." <span class="source" data-id="PYQ 2016 GS1"></span> — take a stand with evidence.</li>
+<li><strong>"Critically" prefixes change everything:</strong> "Examine" = break down; "Critically examine" = break down + weigh strengths/weaknesses + judgment.</li>
+<li><strong>"Analyse" vs "Critically Analyse":</strong> Both need component breakdown; the latter requires explicit evaluation of each component's validity.</li>
+<li><strong>"To what extent" / "How far":</strong> Calibrated judgment — "largely," "partially," "marginally" with evidence for each qualifier.</li>
+<li><strong>"Account for" vs "Explain":</strong> "Account for" = causal explanation with weight to factors; "Explain" = mechanism description.</li>
+<li><strong>"Justify" vs "Evaluate":</strong> "Justify" assumes a position and demands defence; "Evaluate" demands weighing both sides before concluding.</li>
+<li><strong>"Elucidate" vs "Explain":</strong> "Elucidate" = make clear with examples/illustrations; "Explain" = causal mechanism.</li>
+</ul>
+
+<h3>1.6 Advanced Directive Combinations</h3>
+<p>Recent papers (2020–2024) increasingly combine directives in single questions. Master these patterns:</p>
+
+<table>
+<caption>Compound Directive Patterns</caption>
+<thead>
+<tr><th>Pattern</th><th>Example Question</th><th>Structure</th><th>Weight Split</th></tr>
+</thead>
+<tbody>
+<tr><td>Examine + Suggest</td><td>"Examine the causes of communalism. Suggest measures."</td><td>Part 1: C-D-S-J-R analysis (60%); Part 2: Specific reforms mapped to causes (40%)</td><td>60/40</td></tr>
+<tr><td>Analyse + Evaluate</td><td>"Analyse the impact of British land revenue. Evaluate its legacy."</td><td>Part 1: Component breakdown with evidence; Part 2: Cost-benefit + verdict on legacy</td><td>50/50</td></tr>
+<tr><td>Discuss + Critically Examine</td><td>"Discuss the rise of revolutionary terrorism. Critically examine its limitations."</td><td>Part 1: Multi-perspective narrative; Part 2: Structural critique with judgment</td><td>55/45</td></tr>
+<tr><td>Trace + Assess</td><td>"Trace the evolution of India's foreign policy. Assess its effectiveness."</td><td>Part 1: Chronological phases; Part 2: Success/failure metrics per phase</td><td>50/50</td></tr>
+</tbody>
+</table>
+
+<hr style="border:none;border-top:1px solid var(--border);margin:24px 0">
+
+<h2 id="sec2">2. Structuring History Answers (Chronology, Cause-Effect, Historiography)</h2>
+<p>History answers in GS I span Modern India (1757–1947), World History (18th century–1990s), Post-Independence Consolidation (1947–1980s), and Art & Culture. Each sub-domain demands a tailored evidence framework, but all share a common spine: <strong>chronological anchoring → causal chain → historiographical awareness → evidence density</strong>. A history answer without dates, names, and Acts is not a history answer — it is a general essay.</p>
+
+
+<!-- passage-cartoon:6ec2b4084669 -->
+<figure class="passage-cartoon" data-cartoon="6ec2b4084669">
+  <div class="pc-frame"><svg viewBox='0 0 560 320' xmlns='http://www.w3.org/2000/svg'>
+  <rect width='560' height='320' fill='#fbf7ec'/>
+  <!-- Aspirant figure -->
+  <circle cx='100' cy='100' r='22' stroke='#1f2937' stroke-width='3' fill='none'/>
+  <line x1='100' y1='122' x2='100' y2='180' stroke='#1f2937' stroke-width='3' stroke-linecap='round'/>
+  <line x1='60' y1='145' x2='140' y2='145' stroke='#1f2937' stroke-width='3' stroke-linecap='round'/>
+  <line x1='100' y1='180' x2='70' y2='230' stroke='#1f2937' stroke-width='3' stroke-linecap='round'/>
+  <line x1='100' y1='180' x2='130' y2='230' stroke='#1f2937' stroke-width='3' stroke-linecap='round'/>
+  <!-- Backpack -->
+  <rect x='125' y='110' width='20' height='50' rx='3' stroke='#1f2937' stroke-width='2' fill='none'/>
+  <!-- Toolkit box -->
+  <rect x='40' y='200' width='80' height='50' rx='4' stroke='#1f2937' stroke-width='3' fill='none'/>
+  <line x1='40' y1='220' x2='120' y2='220' stroke='#1f2937' stroke-width='2'/>
+  <text x="80" y="215" font-size='11' fill='#1f2937' text-anchor='middle' font-family='sans-serif' font-weight='bold'>TOOLKIT</text>
+  <text x="80" y="235" font-size='9' fill='#1f2937' text-anchor='middle' font-family='sans-serif'>Anchors</text>
+  <text x="80" y="245" font-size='9' fill='#1f2937' text-anchor='middle' font-family='sans-serif'>Year/Viceroy</text>
+  <text x="80" y="255" font-size='9' fill='#1f2937' text-anchor='middle' font-family='sans-serif'>Leader/Org</text>
+  <!-- Answer structure building -->
+  <rect x='200' y='40' width='320' height='240' rx='8' stroke='#1f2937' stroke-width='4' fill='none'/>
+  <text x="360" y="30" font-size='16' fill='#1f2937' text-anchor='middle' font-family='sans-serif' font-weight='bold'>HISTORY ANSWER</text>
+  <!-- MCLMPBOL spine -->
+  <line x1='360' y1='60' x2='360' y2='260' stroke='#1f2937' stroke-width='5' stroke-linecap='round'/>
+  <!-- 8 nodes on spine -->
+  <g font-family='sans-serif' font-weight='bold' fill='#1f2937' text-anchor='middle'>
+    <circle cx='360' cy='70' r='10' stroke='#1f2937' stroke-width='3' fill='#fbf7ec'/>
+    <text x="360" y="75" font-size='12'>M</text>
+    <circle cx='360' cy='95' r='10' stroke='#1f2937' stroke-width='3' fill='#fbf7ec'/>
+    <text x="360" y="100" font-size='12'>C</text>
+    <circle cx='360' cy='120' r='10' stroke='#1f2937' stroke-width='3' fill='#fbf7ec'/>
+    <text x="360" y="125" font-size='12'>L</text>
+    <circle cx='360' cy='145' r='10' stroke='#1f2937' stroke-width='3' fill='#fbf7ec'/>
+    <text x="360" y="150" font-size='12'>M</text>
+    <circle cx='360' cy='170' r='10' stroke='#1f2937' stroke-width='3' fill='#fbf7ec'/>
+    <text x="360" y="175" font-size='12'>P</text>
+    <circle cx='360' cy='195' r='10' stroke='#1f2937' stroke-width='3' fill='#fbf7ec'/>
+    <text x="360" y="200" font-size='12'>B</text>
+    <circle cx='360' cy='220' r='10' stroke='#1f2937' stroke-width='3' fill='#fbf7ec'/>
+    <text x="360" y="225" font-size='12'>O</text>
+    <circle cx='360' cy='245' r='10' stroke='#1f2937' stroke-width='3' fill='#fbf7ec'/>
+    <text x="360" y="250" font-size='12'>L</text>
+  </g>
+  <!-- Horizontal ribs with labels -->
+  <g stroke='#1f2937' stroke-width='3' stroke-linecap='round'>
+    <line x1='360' y1='70' x2='480' y2='70'/>
+    <line x1='360' y1='95' x2='480' y2='95'/>
+    <line x1='360' y1='120' x2='480' y2='120'/>
+    <line x1='360' y1='145' x2='480' y2='145'/>
+    <line x1='360' y1='170' x2='480' y2='170'/>
+    <line x1='360' y1='195' x2='480' y2='195'/>
+    <line x1='360' y1='220' x2='480' y2='220'/>
+    <line x1='360' y1='245' x2='480' y2='245'/>
+  </g>
+  <g font-family='sans-serif' font-size='11' fill='#1f2937' text-anchor='start' font-weight='bold'>
+    <text x="490" y="75">Milieu</text>
+    <text x="490" y="109.7">Causes</text>
+    <text x="477" y="125">Leadership</text>
+    
+    <text x="461.6" y="175">Participants</text>
+    <text x="430.8" y="295.1">British Response</text>
+    <text x="490" y="225">Outcome</text>
+    <text x="469.3" y="277.4">Limitations</text>
+  </g>
+  <!-- Evidence anchors being attached -->
+  <g stroke='#1f2937' stroke-width='2' fill='#1f2937'>
+    <!-- Aspirant's hand reaching -->
+    <line x1='140' y1='145' x2='220' y2='100' stroke-width='3' stroke-dasharray='5,3'/>
+    <!-- Anchor tags on ribs -->
+    <rect x='380' y='55' width='70' height='18' rx='3'/>
+    <rect x='380' y='80' width='70' height='18' rx='3'/>
+    <rect x='380' y='105' width='70' height='18' rx='3'/>
+    <rect x='380' y='130' width='70' height='18' rx='3'/>
+    <rect x='380' y='155' width='70' height='18' rx='3'/>
+    <rect x='380' y='180' width='70' height='18' rx='3'/>
+    <rect x='380' y='205' width='70' height='18' rx='3'/>
+    <rect x='380' y='230' width='70' height='18' rx='3'/>
+  </g>
+  <g font-family='sans-serif' font-size='8' fill='#fbf7ec' text-anchor='middle' font-weight='bold'>
+    <text x="415" y="67">Year+Act</text>
+    <text x="415" y="92">Trigger+Root</text>
+    <text x="415" y="159.7">Congress+Sub</text>
+    <text x="415" y="142">Non-violent+</text>
+    <text x="415" y="209.7">Class/Caste</text>
+    <text x="415" y="192">Laws+Repress</text>
+    <text x="415" y="259.7">Immediate+LT</text>
+    <text x="415" y="242">Gaps+Critique</text>
+  </g>
+  <!-- Arrow from toolkit to anchors -->
+  <path d='M120 225 Q200 180 380 100' stroke='#1f2937' stroke-width='3' fill='none' stroke-dasharray='6,4' marker-end='url(#arrowhead)'/>
+  <defs>
+    <marker id='arrowhead' markerWidth='10' markerHeight='7' refX='9' refY='3.5' orient='auto'>
+      <polygon points='0 0, 10 3.5, 0 7' fill='#1f2937'/>
+    </marker>
+  </defs>
+  <!-- Labels (4-8 short texts) -->
+  <g font-family='sans-serif' font-size='13' fill='#1f2937' font-weight='bold'>
+    <text x="100" y="280" text-anchor='middle'>EVIDENCE ANCHORS</text>
+    <text x="360" y="48.2" text-anchor='middle'>MCLMPBOL FRAMEWORK</text>
+    <text x="200" y="55" text-anchor='end'>CHRONOLOGY</text>
+    <text x="200" y="80" text-anchor='end'>CAUSE-EFFECT</text>
+    <text x="200" y="105" text-anchor='end'>HISTORIOGRAPHY</text>
+    <text x="200" y="130" text-anchor='end'>2+ ANCHORS/PARA</text>
+  </g>
+  <!-- Caption strip -->
+  
+  
+</svg></div>
+  <figcaption>2. Structuring History Answers (Chronology, Cause-Effect, Historiography)</figcaption>
+</figure>
+<h3>2.1 The History Evidence Toolkit</h3>
+<p>Every history paragraph must carry at least two verifiable anchors from this toolkit. The examiner checks for these explicitly.</p>
+
+<table>
+<caption>History Evidence Toolkit by Sub-Domain</caption>
+<thead>
+<tr><th>Sub-Domain</th><th>Mandatory Anchors (2+ per paragraph)</th><th>High-Value Anchors</th><th>PYQ Example</th></tr>
+</thead>
+<tbody>
+<tr><td>Modern India</td><td>Year + Viceroy/Governor-General + Act/Proclamation/Session</td><td>Leader + Organisation + Newspaper/Journal + Gazetteer reference</td><td>"1857 Revolt: causes & impact" (2014, 2016, 2019)</td></tr>
+<tr><td>World History</td><td>Year + Treaty/Event + Key Figure + Ideology</td><td>Economic data (GDP, trade) + Demographic shift + Historiography school</td><td>"Industrial Revolution & Imperialism" (2014, 2019, 2023)</td></tr>
+<tr><td>Post-Independence</td><td>Year + Prime Minister + Committee/Commission + Act/Policy</td><td>Plan document + CAG report + SC judgment + NITI Aayog paper</td><td>"Linguistic reorganisation" (2014, 2019)</td></tr>
+<tr><td>Art & Culture</td><td>Period/Dynasty + Region + Distinguishing Feature + Specific Example</td><td>GI Tag + UNESCO site + Epigraphic reference + Textual source</td><td>"Bhakti/Sufi movements" (2014, 2017, 2020)</td></tr>
+</tbody>
+</table>
+
+<h3>2.2 Modern India: Movement-Based Question Framework (MCLMPBOL)</h3>
+<!-- passage-cartoon:4468c4c7194a -->
+<figure class="passage-cartoon" data-cartoon="4468c4c7194a">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
+  <!-- Trunk -->
+  <path d="M280 260 L280 100" stroke="#1f2937" stroke-width="1.4" fill="none"/>
+  <!-- Branches -->
+  <path d="M280 240 L180 200" stroke="#1f2937" stroke-width="1.2" fill="none"/>
+  <path d="M280 220 L380 180" stroke="#1f2937" stroke-width="1.2" fill="none"/>
+  <path d="M280 200 L180 160" stroke="#1f2937" stroke-width="1.2" fill="none"/>
+  <path d="M280 180 L380 140" stroke="#1f2937" stroke-width="1.2" fill="none"/>
+  <path d="M280 160 L180 120" stroke="#1f2937" stroke-width="1.2" fill="none"/>
+  <path d="M280 140 L380 100" stroke="#1f2937" stroke-width="1.2" fill="none"/>
+  <path d="M280 120 L180 80" stroke="#1f2937" stroke-width="1.2" fill="none"/>
+  <path d="M280 100 L380 60" stroke="#1f2937" stroke-width="1.2" fill="none"/>
+  <!-- Labels -->
+  <text x="160" y="190" font-size="17" fill="#1f2937" font-family="sans-serif">Milieu/Background</text>
+  <text x="390" y="170" font-size="17" fill="#1f2937" font-family="sans-serif">Causes</text>
+  <text x="160" y="150" font-size="17" fill="#1f2937" font-family="sans-serif">Leadership</text>
+  <text x="390" y="130" font-size="17" fill="#1f2937" font-family="sans-serif">Methods</text>
+  <text x="160" y="110" font-size="17" fill="#1f2937" font-family="sans-serif">Participants</text>
+  <text x="390" y="90" font-size="17" fill="#1f2937" font-family="sans-serif">British Response</text>
+  <!-- Bottom caption strip -->
+  <line x1="14" y1="280" x2="546" y2="280" stroke="#1f2937" stroke-width="1"/>
+  
+</svg></div>
+  <figcaption>2.2 Modern India: Movement-Based Question Framework (MCLMPBOL)</figcaption>
+</figure>
+
+<p>For any movement question (Non-Cooperation, Civil Disobedience, Quit India, etc.), use the <strong>M-C-L-M-P-B-O-L</strong> framework. This ensures you cover every dimension UPSC expects.</p>
+
+<ul>
+<li><strong>M</strong> — <strong>M</strong>ilieu/Background: War, economic distress, preceding event (Rowlatt Act, Jallianwala, Simon Commission). Contextualise the moment.</li>
+<li><strong>C</strong> — <strong>C</strong>auses: Immediate + structural; distinguish trigger from deep causes. Economic, political, social, religious strands.</li>
+<li><strong>L</strong> — <strong>L</strong>eadership: Congress + non-Congress (workers, peasants, tribals, women, revolutionaries). Name names — Gandhi, Nehru, Patel, but also Khan Abdul Ghaffar Khan, Birsa Munda, Alluri Sitarama Raju, Rani Gaidinliu.</li>
+<li><strong>M</strong> — <strong>M</strong>ethods: Non-violent (hartal, boycott, picketing, salt law violation) + violent/parallel (Chittagong Armoury Raid 1930, Kakori 1925, INA 1942–45). Method evolution matters.</li>
+<li><strong>P</strong> — <strong>P</strong>articipants: Class/caste/region/gender breakdown; avoid "mass participation" generality. Rich peasants vs poor peasants; urban vs rural; women's entry points.</li>
+<li><strong>B</strong> — <strong>B</strong>ritish Response: Laws (Defence of India Act, Press Act, Criminal Law Amendment), repression (lathi charge, firing, detention), concessions (Gandhi-Irwin Pact, 1935 Act).</li>
+<li><strong>O</strong> — <strong>O</strong>utcome: Immediate (withdrawal, arrests, deaths) + long-term (constitutional change, political realignment, new leadership emergence).</li>
+<li><strong>L</strong> — <strong>L</strong>imitations/Legacy: What it failed to achieve; how it shaped next phase; historiographical debate (Nationalist vs Marxist vs Subaltern).</li>
+</ul>
+
+<div class="example-box">
+<div class="ex-title">Worked Example: Civil Disobedience Movement (15 marks)</div>
+<div class="ex-text"><strong>Question:</strong> "Trace the course of the Civil Disobedience Movement. How did it differ from Non-Cooperation?" <span class="source" data-id="PYQ 2015 GS1"></span></div>
+<div class="ex-soln">
+<strong>Intro:</strong> CDM (1930–34) launched with Dandi March (12 Mar–6 Apr 1930) under Gandhi; direct action against salt tax vs NCM's (1920–22) institutional boycott.<br>
+<strong>Body — MCLMPBOL applied:</strong><br>
+<strong>Milieu:</strong> Simon Commission (1927), Nehru Report (1928), Lahore Purna Swaraj (Dec 1929), Great Depression impact on peasants.<br>
+<strong>Causes:</strong> Rejection of Dominion Status; salt tax as universal symbol; peasant distress (UP, Bihar, Gujarat).<br>
+<strong>Leadership:</strong> Gandhi (Congress), Khan Abdul Ghaffar Khan (Khudai Khidmatgars, NWFP), C. Rajagopalachari (Vedaranyam), K. Kelappan (Malabar), women (Sarojini Naidu, Kamaladevi Chattopadhyay).<br>
+<strong>Methods:</strong> Salt law violation, forest law breach, no-tax (UP, Gujarat), picketing liquor/foreign cloth, parallel governments (Satara, Midnapore).<br>
+<strong>Participants:</strong> Peasants (rich + poor), merchants, women (first mass entry), students, tribals (Rampa, 1922–24 echo); limited Muslim participation vs NCM's Khilafat alliance.<br>
+<strong>British Response:</strong> Ordinances (1930, 1932), Gandhi-Irwin Pact (1931), Round Table Conferences, Communal Award (1932), Poona Pact.<br>
+<strong>Outcome:</strong> 90,000+ arrests; Congress recognised as sole representative; 1935 Act provincial autonomy.<br>
+<strong>Limitations:</strong> No Purna Swaraj; merchants withdrew post-Gandhi-Irwin; Dalit separate electorate contested; regional unevenness.<br>
+<strong>Difference Table:</strong> NCM = boycott institutions (schools, courts, councils); CDM = break specific laws (salt, forest, tax). NCM = Hindu-Muslim unity (Khilafat); CDM = communal tension. NCM = 1920–22; CDM = 1930–34 (two phases).
+</div>
+</div>
+
+<div class="example-box">
+<div class="ex-title">Worked Example: Quit India Movement (15 marks)</div>
+<div class="ex-text"><strong>Question:</strong> "Critically examine the Quit India Movement as a turning point in India's freedom struggle." <span class="source" data-id="PYQ 2019 GS1"></span></div>
+<div class="ex-soln">
+<strong>Intro:</strong> QIM (Aug 1942–Sept 1944) — "Do or Die" call after Cripps Mission failure; most intense anti-colonial upsurge since 1857; leaderless, spontaneous, violent in phases.<br>
+<strong>Milieu:</strong> WWII context — British war desperation, Japanese advance (Singapore fell Feb 1942), Congress provincial ministries resigned (1939), wartime inflation, Bengal famine (1943).<br>
+<strong>Causes:</strong> Immediate: Cripps Mission betrayal (no immediate transfer). Structural: 1935 Act federal scheme rejected; Congress demand for constituent assembly; war without consultation.<br>
+<strong>Leadership:</strong> Gandhi (arrested Aug 9), Nehru/Patel (arrested), underground: Jayaprakash Narayan, Ram Manohar Lohia, Aruna Asaf Ali, Usha Mehta (Congress Radio), Sucheta Kripalani. Parallel: Subhas Chandra Bose (INA, Azad Hind Radio).<br>
+<strong>Methods:</strong> Phase 1 (Aug–Sep 1942): Spontaneous hartals, attacks on communications, police stations, parallel governments (Tamluk, Satara, Ballia). Phase 2 (1943–44): Underground sabotage, propaganda, INA trials mobilisation.<br>
+<strong>Participants:</strong> Students (vanguard), peasants (UP, Bihar, Midnapore), workers (Ahmedabad, Bombay, Jamshedpur), women (unprecedented scale), lower bureaucracy. NOT: Communists (pro-war), Muslim League, Princes, big capital.<br>
+<strong>British Response:</strong> Military repression (57 battalions), aerial strafing (Midnapore), 60,000+ arrests, 1,000+ deaths, press censorship, Congress declared unlawful.<br>
+<strong>Outcome:</strong> Crushed militarily but demonstrated ungovernability; Wavell Plan (1945) forced; INA trials (1945–46) ignited naval mutiny; Attlee's 1947 declaration.<br>
+<strong>Critique:</strong> "Spontaneous" = no coordination; violence alienated Gandhi; Communist betrayal; no political alternative. Yet: made British rule politically unsustainable post-war.<br>
+<strong>Conclusion:</strong> Turning point — shifted from "negotiated settlement" to "transfer of power" imperative; revolutionary mass upsurge without revolutionary leadership.
+</div>
+</div>
+
+
+<!-- passage-cartoon:62e1acc4babc -->
+<figure class="passage-cartoon" data-cartoon="62e1acc4babc">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect width="560" height="320" fill="#fbf7ec"/>
+  <!-- Chain links -->
+  <g stroke="#1f2937" stroke-width="5" fill="none">
+    <ellipse cx="40" cy="160" rx="28" ry="18"/>
+    <ellipse cx="88" cy="160" rx="28" ry="18"/>
+    <ellipse cx="136" cy="160" rx="28" ry="18"/>
+    <ellipse cx="184" cy="160" rx="28" ry="18"/>
+    <ellipse cx="232" cy="160" rx="28" ry="18"/>
+    <ellipse cx="280" cy="160" rx="28" ry="18"/>
+    <ellipse cx="328" cy="160" rx="28" ry="18"/>
+    <ellipse cx="376" cy="160" rx="28" ry="18"/>
+    <ellipse cx="424" cy="160" rx="28" ry="18"/>
+    <ellipse cx="472" cy="160" rx="28" ry="18"/>
+    <ellipse cx="520" cy="160" rx="28" ry="18"/>
+  </g>
+  <!-- Link labels -->
+  <g font-family="Georgia, serif" font-size="14" fill="#1f2937" text-anchor="middle">
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+  </g>
+  <!-- Decolonisation as broken link falling -->
+  <ellipse cx="560" cy="200" rx="28" ry="18" stroke="#1f2937" stroke-width="5" fill="none" transform="rotate(30 560 200)"/>
+  
+  <!-- Three analytical lenses -->
+  <g stroke="#1f2937" stroke-width="1.4" fill="none">
+    <!-- Ideology lens -->
+    <ellipse cx="120" cy="80" rx="45" ry="30"/>
+    <line x1="120" y1="110" x2="120" y2="140" stroke-dasharray="4,2"/>
+    
+    
+    
+    
+    <!-- Economic lens -->
+    <ellipse cx="280" cy="80" rx="45" ry="30"/>
+    <line x1="280" y1="110" x2="280" y2="140" stroke-dasharray="4,2"/>
+    <text x="280" y="60" font-family="Georgia, serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="bold">ECONOMIC</text>
+    
+    
+    
+    <!-- Geopolitical lens -->
+    <ellipse cx="440" cy="80" rx="45" ry="30"/>
+    <line x1="440" y1="110" x2="440" y2="140" stroke-dasharray="4,2"/>
+    
+    
+    
+    
+  </g>
+  <!-- Arrow showing chain direction -->
+  <path d="M 20 180 L 50 180" stroke="#1f2937" stroke-width="4" fill="none" marker-end="url(#arrow)"/>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#1f2937"/>
+    </marker>
+  </defs>
+  <!-- Caption strip -->
+  <rect x="0" y="285" width="560" height="35" fill="#1f2937"/>
+  
+</svg></div>
+  <figcaption>2. Structuring History Answers (Chronology, Cause-Effect, Historiography) (2)</figcaption>
+</figure>
+<h3>2.3 World History: Cause-Effect-Consequence Chain</h3>
+<!-- passage-cartoon:330be317283e -->
+<figure class="passage-cartoon" data-cartoon="330be317283e">
+  <div class="pc-frame"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 320">
+  <rect width="560" height="320" fill="#fbf7ec"/>
+  <!-- Central chain of causation -->
+  <ellipse cx="100" cy="160" rx="30" ry="15" stroke="#1f2937" stroke-width="1.4" fill="none"/>
+  <ellipse cx="200" cy="160" rx="30" ry="15" stroke="#1f2937" stroke-width="1.4" fill="none"/>
+  <ellipse cx="300" cy="160" rx="30" ry="15" stroke="#1f2937" stroke-width="1.4" fill="none"/>
+  <ellipse cx="400" cy="160" rx="30" ry="15" stroke="#1f2937" stroke-width="1.4" fill="none"/>
+  <line x1="130" y1="160" x2="170" y2="160" stroke="#1f2937" stroke-width="1.4"/>
+  <line x1="230" y1="160" x2="270" y2="160" stroke="#1f2937" stroke-width="1.4"/>
+  <line x1="330" y1="160" x2="370" y2="160" stroke="#1f2937" stroke-width="1.4"/>
+  <text x="100" y="120" text-anchor="middle" font-size="17" font-family="sans-serif" fill="#1f2937">Enlightenment</text>
+  <text x="200" y="120" text-anchor="middle" font-size="17" font-family="sans-serif" fill="#1f2937">Nationalism</text>
+  <text x="300" y="120" text-anchor="middle" font-size="17" font-family="sans-serif" fill="#1f2937">Imperialism</text>
+  <text x="400" y="120" text-anchor="middle" font-size="17" font-family="sans-serif" fill="#1f2937">Decolonisation</text>
+  <!-- Top-left: Ideology (book) -->
+  <rect x="45" y="45" width="30" height="40" stroke="#1f2937" stroke-width="1.4" fill="none"/>
+  <line x1="60" y1="45" x2="60" y2="85" stroke="#1f2937" stroke-width="1.4"/>
+  <!-- Top-right: Economic (factory) -->
+  <rect x="480" y="50" width="40" height="50" stroke="#1f2937" stroke-width="1.4" fill="none"/>
+  <rect x="495" y="30" width="10" height="20" stroke="#1f2937" stroke-width="1.4" fill="none"/>
+  <!-- Bottom-left: Geopolitical (balance scale) -->
+  <polygon points="60,260 50,280 70,280" stroke="#1f2937" stroke-width="1.4" fill="none"/>
+  <line x1="40" y1="260" x2="80" y2="260" stroke="#1f2937" stroke-width="1.4"/>
+  <rect x="35" y="250" width="10" height="10" stroke="#1f2937" stroke-width="1.4" fill="none"/>
+  <rect x="75" y="250" width="10" height="10" stroke="#1f2937" stroke-width="1.4" fill="none"/>
+  <!-- Bottom-right: Decolonisation (broken chain) -->
+  <path d="M485,260 a15,15 0 0,1 0,30" stroke="#1f2937" stroke-width="1.4" fill="none"/>
+  <path d="M515,260 a15,15 0 0,0 0,30" stroke="#1f2937" stroke-width="1.4" fill="none"/>
+  <!-- Bottom caption strip -->
+  <text x="280" y="300" text-anchor="middle" font-size="15" font-family="sans-serif" fill="#1f2937">2.3 World History: Cause-Effect-Consequence Chain</text>
+</svg></div>
+  <figcaption>2.3 World History: Cause-Effect-Consequence Chain</figcaption>
+</figure>
+
+<p>World History questions test <strong>ideational genealogy</strong>: Enlightenment → French Revolution → Nationalism → 1848 Revolutions → Unifications → Imperialism → WWI → Russian Revolution → Fascism/Nazism → WWII → Cold War → Decolonisation. Never treat events in isolation. The examiner looks for the <strong>intellectual thread</strong> connecting them.</p>
+
+<p>Key analytical lenses for World History:</p>
+<ul>
+<li><strong>Ideology-first approach:</strong> Liberalism, Nationalism, Socialism, Communism, Fascism — trace each from origin to global impact.</li>
+<li><strong>Economic determinism:</strong> Industrial Revolution → capital accumulation → market search → imperialism → war → restructuring.</li>
+<li><strong>Geopolitical realism:</strong> Balance of power (Congress of Vienna 1815) → alliance systems → WWI → Versailles → WWII → Cold War bipolarity.</li>
+<li><strong>Decolonisation dialectic:</strong> Metropole weakness + colony nationalism + Cold War competition + UN framework = independence wave.</li>
+</ul>
+
+<div class="example-box">
+<div class="ex-title">Worked Example: Industrial Revolution & Imperialism (10 marks)</div>
+<div class="ex-text"><strong>Question:</strong> "How did the Industrial Revolution fuel European imperialism in the 19th century?" <span class="source" data-id="PYQ 2019 GS1"></span></div>
+<div class="ex-soln">
+<strong>Intro:</strong> Industrial Revolution (c.1760–1840, Britain first) created structural imperatives — raw materials, markets, capital export — that drove the New Imperialism (1870–1914).<br>
+<strong>Body — Three Channels:</strong><br>
+1. <strong>Raw Material Hunger:</strong> Cotton (India, Egypt), rubber (Congo, Malaya), tea (Assam, Ceylon), minerals (South Africa gold/diamonds). Railroads built to extract, not integrate.<br>
+2. <strong>Market Search:</strong> Overproduction in Manchester/Lyon → forced de-industrialisation of India (textiles), China (Opium Wars), Latin America. "Open Door" policy.<br>
+3. <strong>Capital Export:</strong> Surplus British capital → railway bonds (India, Argentina), plantation loans, Suez Canal shares. Hobson-Lenin thesis: finance capital drives territorial partition.<br>
+<strong>Technological Enablers:</strong> Steamship (tea clippers → scheduled lines), telegraph (1866 transatlantic), quinine (malaria control), Maxim gun (asymmetric warfare).<br>
+<strong>Consequence:</strong> Berlin Conference (1884–85) formalised Scramble for Africa; 90% of Africa colonised by 1914.
+</div>
+</div>
+
+<div class="example-box">
+<div class="ex-title">Worked Example: Decolonisation in Africa (15 marks)</div>
+<div class="ex-text"><strong>Question:</strong> "Analyse the factors that accelerated decolonisation in Africa after 1945." <span class="source" data-id="PYQ 2021 GS1"></span></div>
+<div class="ex-soln">
+<strong>Intro:</strong> 1945: 4 African independences (Liberia, Ethiopia, Egypt, South Africa). 1960: 17 new nations ("Year of Africa"). 1975: Portuguese Africa free. Structural acceleration, not linear.<br>
+<strong>Body 1 — Metropole Weakness:</strong> Britain/France bankrupt (WWII debt >200% GDP); Suez Crisis (1956) ended imperial pretensions; Labour/Left governments anti-imperial (Attlee, Mendès-France).<br>
+<strong>Body 2 — Nationalist Mobilisation:</strong> Pan-Africanism (Nkrumah, Kenyatta, Nyerere); trade unions (Kenya, Nigeria); armed struggle (Mau Mau 1952–60, FLN Algeria 1954–62); Ghana 1957 template.<br>
+<strong>Body 3 — Cold War Leverage:</strong> US anti-colonial rhetoric (Truman Doctrine) vs Soviet material support; Bandung Conference (1955); Non-Aligned Movement gave diplomatic cover.<br>
+<strong>Body 4 — International Framework:</strong> UN Charter Art. 73 (self-government); Trusteeship Council; Declaration on Decolonisation (1960). Belgium/Portugal resisted longest.<br>
+<strong>Body 5 — Varied Trajectories:</strong> Negotiated (Ghana, Nigeria), Settler resistance (Algeria, Kenya, Rhodesia), Violent (Angola, Mozambique), Neo-colonial (Françafrique).<br>
+<strong>Conclusion:</strong> Decolonisation = Metropole exhaustion + Nationalist agency + Cold War opportunity + UN normative pressure. Legacy: artificial borders, economic dependency, ethnic conflicts.
+</div>
+</div>
+
+<h3>2.4 Post-Independence: Committee-Commission-Act Template</h3>
+<!-- passage-cartoon:b02118dc5ca3 -->
+<figure class="passage-cartoon" data-cartoon="b02118dc5ca3">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
+  <!-- Central chain -->
+  <g stroke="#1f2937" stroke-width="1.4" fill="none">
+    <!-- Box 1: Dhar Commission -->
+    <rect x="190" y="30" width="180" height="30" rx="4"/>
+    <text x="280" y="22" font-size="15" font-family="sans-serif" text-anchor="middle" fill="#1f2937">Dhar Commission (1948)</text>
+    <!-- Arrow 1 -->
+    <path d="M280 60 L280 75" marker-end="url(#arrow)"/>
+    <!-- Box 2: JVP Committee -->
+    <rect x="190" y="75" width="180" height="30" rx="4"/>
+    <text x="280" y="67" font-size="15" font-family="sans-serif" text-anchor="middle" fill="#1f2937">JVP Committee (1949)</text>
+    <!-- Arrow 2 -->
+    <path d="M280 105 L280 120" marker-end="url(#arrow)"/>
+    <!-- Box 3: Sriramulu Fast -->
+    <rect x="190" y="120" width="180" height="30" rx="4"/>
+    <text x="280" y="112" font-size="15" font-family="sans-serif" text-anchor="middle" fill="#1f2937">Sriramulu Fast (1952)</text>
+    <!-- Arrow 3 -->
+    <path d="M280 150 L280 165" marker-end="url(#arrow)"/>
+    <!-- Box 4: Fazl Ali Commission -->
+    <rect x="190" y="165" width="180" height="30" rx="4"/>
+    <text x="280" y="157" font-size="15" font-family="sans-serif" text-anchor="middle" fill="#1f2937">Fazl Ali Commission (1953)</text>
+    <!-- Arrow 4 -->
+    <path d="M280 195 L280 210" marker-end="url(#arrow)"/>
+    <!-- Box 5: States Reorg Act -->
+    <rect x="190" y="210" width="180" height="30" rx="4"/>
+    <text x="280" y="202" font-size="15" font-family="sans-serif" text-anchor="middle" fill="#1f2937">States Reorg Act (1956)</text>
+    <!-- Arrow 5 -->
+    <path d="M280 240 L280 255" marker-end="url(#arrow)"/>
+    <!-- Map of India (simplified) -->
+    <path d="M250 280 L280 255 L310 280 L280 305 Z" stroke-width="1.4"/>
+    <text x="280" y="250" font-size="15" font-family="sans-serif" text-anchor="middle" fill="#1f2937">Linguistic Map</text>
+  </g>
+  <!-- Arrow marker -->
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 Z" fill="#1f2937"/>
+    </marker>
+  </defs>
+  <!-- Corner illustrations -->
+  <g stroke="#1f2937" stroke-width="1.2" fill="none">
+    <!-- Parliament (top-left) -->
+    <path d="M80 60 L100 40 L120 60" stroke-linejoin="round"/>
+    <rect x="85" y="60" width="30" height="20"/>
+    <line x1="90" y1="60" x2="90" y2="80"/>
+    <line x1="110" y1="60" x2="110" y2="80"/>
+    <!-- Gavel (top-right) -->
+    <rect x="470" y="55" width="30" height="10" rx="2"/>
     <line x1="485" y1="65" x2="485" y2="85"/>
     <!-- Newspaper (bottom-left) -->
     <rect x="80" y="260" width="40" height="30" rx="2"/>
@@ -375,7 +857,7 @@
 <!-- passage-image:679474bb0fb1 -->
 <figure class="passage-photo" data-image="679474bb0fb1">
   <a href="https://commons.wikimedia.org/wiki/File:East_Gateway_-_Stupa_1_-_Sanchi_Hill_2013-02-21_4398.JPG" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/East_Gateway_-_Stupa_1_-_Sanchi_Hill_2013-02-21_4398.JPG/960px-East_Gateway_-_Stupa_1_-_Sanchi_Hill_2013-02-21_4398.JPG" alt="Sanchi Stupa" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>Sanchi Stupa — Biswarup Ganguly · CC BY 3.0 · <a href="https://commons.wikimedia.org/wiki/File:East_Gateway_-_Stupa_1_-_Sanchi_Hill_2013-02-21_4398.JPG" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
@@ -580,7 +1062,7 @@
 <!-- passage-image:513679b3c0d5 -->
 <figure class="passage-photo" data-image="513679b3c0d5">
   <a href="https://commons.wikimedia.org/wiki/File:Arabian_Sea_in_its_region.svg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Arabian_Sea_in_its_region.svg/960px-Arabian_Sea_in_its_region.svg.png" alt="Arabian Sea" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>Arabian Sea — Aplaice · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Arabian_Sea_in_its_region.svg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
@@ -806,7 +1288,7 @@
 <!-- passage-image:ec5d8aa6be61 -->
 <figure class="passage-photo" data-image="ec5d8aa6be61">
   <a href="https://commons.wikimedia.org/wiki/File:Mamallapuram_view.jpg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Mamallapuram_view.jpg/960px-Mamallapuram_view.jpg" alt="Tamil Nadu" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>Tamil Nadu — https://www.flickr.com/photos/pnglife/ · CC BY-SA 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Mamallapuram_view.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>

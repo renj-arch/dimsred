@@ -76,10 +76,10 @@
         .btn-primary:hover{background:rgba(167,139,250,.25)}
         .btn-success{background:rgba(52,211,153,.15);color:var(--emerald)}
         .btn-success:hover{background:rgba(52,211,153,.25)}
-        .flex-row{display:flex;gap:24px}
-        .flex-row .main{flex:1;min-width:0}
-        .flex-row .side{width:220px;flex-shrink:0}
-        @media(max-width:768px){.flex-row{flex-direction:column}.flex-row .side{width:100%}}
+        .flex-row{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
+        .flex-row .main{grid-column:2;min-width:0}
+        .flex-row .side{grid-column:1;width:220px}.flex-row>*:not(.side):not(.main){grid-column:1 / -1;min-width:0}
+        @media(max-width:768px){.flex-row{grid-template-columns:1fr}.flex-row .side{width:100%}}
         .diagram-box{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin:16px 0;text-align:center}
         .diagram-box svg{max-width:100%;height:auto}
         .diagram-box .diagram-caption{font-size:.78em;color:var(--text-muted);margin-top:8px}
@@ -293,26 +293,16 @@
 <!-- passage-image:3c08a2d3d303 -->
 <figure class="passage-photo" data-image="3c08a2d3d303">
   <a href="https://commons.wikimedia.org/wiki/File:Howrah_bridge_betwixt_Lights.jpg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Howrah_bridge_betwixt_Lights.jpg/960px-Howrah_bridge_betwixt_Lights.jpg" alt="West Bengal" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>West Bengal — Shubhankar.sengupta19 · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Howrah_bridge_betwixt_Lights.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
 
 <!-- passage-image:9605b8fbdba6 -->
-<figure class="passage-photo" data-image="9605b8fbdba6">
-  <a href="https://commons.wikimedia.org/wiki/File:Howrah_bridge_betwixt_Lights.jpg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Howrah_bridge_betwixt_Lights.jpg/960px-Howrah_bridge_betwixt_Lights.jpg" alt="West Bengal" loading="lazy" referrerpolicy="no-referrer">
-  </a>
-  <figcaption>West Bengal — Shubhankar.sengupta19 · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Howrah_bridge_betwixt_Lights.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
-</figure>
+
 
 <!-- passage-image:95ec023de32d -->
-<figure class="passage-photo" data-image="95ec023de32d">
-  <a href="https://commons.wikimedia.org/wiki/File:Howrah_bridge_betwixt_Lights.jpg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Howrah_bridge_betwixt_Lights.jpg/960px-Howrah_bridge_betwixt_Lights.jpg" alt="West Bengal" loading="lazy" referrerpolicy="no-referrer">
-  </a>
-  <figcaption>West Bengal — Shubhankar.sengupta19 · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Howrah_bridge_betwixt_Lights.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
-</figure>
+
 
 <p><span class="model-fix" style="color:#34d399;border-bottom:1px dotted #34d399" title="Raghunath Murmu began developing Ol Chiki in 1925, but the script was finalized and publicly introduced in 1939 (or 1936-1939). 1925 is the start of invention, not the invention date.">The invention of the Ol Chiki script by Pandit Raghunath Murmu (developed 1925, introduced 1939)</span> provided Santali with a writing system that matches its phonemic inventory — <span class="model-fix" style="color:#34d399;border-bottom:1px dotted #34d399" title="Ol Chiki script has 24 consonants and 6 vowels (30 letters total), not 30 consonants.">24 consonants, 6 vowels</span>, and a set of diacritics for nasalisation and length. Before Ol Chiki, Santali was written in Bengali, Devanagari, or Roman scripts, each imposing foreign orthographic conventions that obscured phonological distinctions such as the contrast between aspirated and unaspirated stops. The script’s alphabetic nature (as opposed to abugida) allowed a one‑to‑one correspondence between grapheme and phoneme, facilitating precise transcription of oral literature and enabling new lexical creation.</p>
 <p>Standardisation, however, sparked debates among educators, missionaries, and native scholars. The first controversy concerned the representation of the glottal stop and the retroflex series: early primers used the letter <em>ᱜ</em> for both the voiced retroflex stop and the glottal stop, leading to ambiguity in words like <em>ᱚᱜᱚ</em> (to speak) versus <em>ᱚᱜᱚᱟ</em> (speech). <span class="model-fix" style="color:#34d399;border-bottom:1px dotted #34d399" title="The Santali Sahitya Akademi was established in 1978; it did not exist in 1952.">A 1952 conference of Santali scholars</span> resolved the issue by assigning a distinct diacritic <em>ᱹ</em> for the glottal stop, a decision reflected in the official orthography used in Jharkhand and West Bengal textbooks.</p>
@@ -687,7 +677,7 @@
 <!-- passage-image:c21f79d85c2e -->
 <figure class="passage-photo" data-image="c21f79d85c2e">
   <a href="https://commons.wikimedia.org/wiki/File:Entrance_Gate_of_IIT_Kharagpur.jpg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Entrance_Gate_of_IIT_Kharagpur.jpg/960px-Entrance_Gate_of_IIT_Kharagpur.jpg" alt="IIT Kharagpur" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>IIT Kharagpur — Tuhinsde · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Entrance_Gate_of_IIT_Kharagpur.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
@@ -1313,7 +1303,7 @@ The advanced sections above equip candidates with the analytical tools to handle
 <!-- passage-image:738d28fbfd33 -->
 <figure class="passage-photo" data-image="738d28fbfd33">
   <a href="https://commons.wikimedia.org/wiki/File:Campus_of_Ranchi_University.jpg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Campus_of_Ranchi_University.jpg/960px-Campus_of_Ranchi_University.jpg" alt="Ranchi University" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>Ranchi University — Ranchi University · CC0 · <a href="https://commons.wikimedia.org/wiki/File:Campus_of_Ranchi_University.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
@@ -1443,7 +1433,7 @@ The advanced sections above equip candidates with the analytical tools to handle
 <!-- passage-image:fc74a7a7fae2 -->
 <figure class="passage-photo" data-image="fc74a7a7fae2">
   <a href="https://commons.wikimedia.org/wiki/File:Forecourt,_Rashtrapati_Bhavan_-_1.jpg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Forecourt%2C_Rashtrapati_Bhavan_-_1.jpg/960px-Forecourt%2C_Rashtrapati_Bhavan_-_1.jpg" alt="New Delhi" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>New Delhi — Ronakshah1990 · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Forecourt,_Rashtrapati_Bhavan_-_1.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>

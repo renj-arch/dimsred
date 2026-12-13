@@ -76,10 +76,10 @@
         .btn-primary:hover{background:rgba(167,139,250,.25)}
         .btn-success{background:rgba(52,211,153,.15);color:var(--emerald)}
         .btn-success:hover{background:rgba(52,211,153,.25)}
-        .flex-row{display:flex;gap:24px}
-        .flex-row .main{flex:1;min-width:0}
-        .flex-row .side{width:220px;flex-shrink:0}
-        @media(max-width:768px){.flex-row{flex-direction:column}.flex-row .side{width:100%}}
+        .flex-row{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
+        .flex-row .main{grid-column:2;min-width:0}
+        .flex-row .side{grid-column:1;width:220px}.flex-row>*:not(.side):not(.main){grid-column:1 / -1;min-width:0}
+        @media(max-width:768px){.flex-row{grid-template-columns:1fr}.flex-row .side{width:100%}}
         .diagram-box{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin:16px 0;text-align:center}
         .diagram-box svg{max-width:100%;height:auto}
         .diagram-box .diagram-caption{font-size:.78em;color:var(--text-muted);margin-top:8px}
@@ -489,7 +489,7 @@
 <!-- passage-image:0b077c3c7445 -->
 <figure class="passage-photo" data-image="0b077c3c7445">
   <a href="https://commons.wikimedia.org/wiki/File:Mamallapuram_view.jpg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Mamallapuram_view.jpg/960px-Mamallapuram_view.jpg" alt="Tamil Nadu" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>Tamil Nadu — https://www.flickr.com/photos/pnglife/ · CC BY-SA 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Mamallapuram_view.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
@@ -1738,12 +1738,7 @@
 </figure>
 
 <!-- passage-image:521d4ee36353 -->
-<figure class="passage-photo" data-image="521d4ee36353">
-  <a href="https://commons.wikimedia.org/wiki/File:Mamallapuram_view.jpg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Mamallapuram_view.jpg/960px-Mamallapuram_view.jpg" alt="Tamil Nadu" loading="lazy" referrerpolicy="no-referrer">
-  </a>
-  <figcaption>Tamil Nadu — https://www.flickr.com/photos/pnglife/ · CC BY-SA 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Mamallapuram_view.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
-</figure>
+
 
 <p>The earliest securely dated Tamil inscriptions appear in the Tamil‑Brahmi script from the 3rd century BCE, notably the cave inscriptions at Mangulam, Arittapatti and Jambai. These short donative records (e.g., “Kōvūr‑nāṭṭār … paṭṭi”) provide the only contemporary evidence for the existence of a literate Tamil elite before the Sangam anthologies were compiled. From the 2nd century CE onward, the Vatteluttu script dominates stone inscriptions of the Chera, Chola and Pandya dynasties, recording land grants, temple endowments and royal genealogies. The 7th‑century CE copper‑plate grants of the Pallavas (e.g., the Kūṭṭāṉūr plates) introduce a more formulaic Sanskrit‑Tamil bilingual prose that anticipates the commentarial style of later grammatical works.</p>
 <p>Epigraphic data allow scholars to anchor literary references to historical persons and events. The mention of “Kōvēṇṭu Māṇikkam” in the Tirukkuṟaḷ commentary of Parimelalhagar can be cross‑checked against the 10th‑century CE Tiruvāḷaṅgāṭu inscription that records a chieftain of the same name. Similarly, the “Kāḷaṅkai” battle alluded to in the Puṟanāṉūṟu finds corroboration in the 9th‑century CE Uttaramerur inscription describing a Chola‑Pandya conflict. However, the reconstruction is limited by the fragmentary nature of the corpus: only about 30 % of known inscriptions have been fully edited, and many remain unpublished in the Archaeological Survey of India’s “South Indian Inscriptions” series.</p>
@@ -1843,12 +1838,7 @@
 </figure>
 
 <!-- passage-image:d3065ae1d86e -->
-<figure class="passage-photo" data-image="d3065ae1d86e">
-  <a href="https://commons.wikimedia.org/wiki/File:Mamallapuram_view.jpg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Mamallapuram_view.jpg/960px-Mamallapuram_view.jpg" alt="Tamil Nadu" loading="lazy" referrerpolicy="no-referrer">
-  </a>
-  <figcaption>Tamil Nadu — https://www.flickr.com/photos/pnglife/ · CC BY-SA 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Mamallapuram_view.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
-</figure>
+
 
 <p>Tamil poetics, codified in the Tolkāppiyam (Poruḷatikāram) and later in the Naṉṉūl, develops an indigenous taxonomy of akam (interior) and puṟam (exterior) themes, while Sanskrit poetics, systematised in Bharata’s Nāṭyaśāstra and later in the Alaṅkāraśāstra of Daṇḍin and Bhoja, centres on rasa, dhvani and alaṅkāra. The two systems intersect from the early medieval period: the 9th‑century CE Tamil grammarian Pavananti’s “Nannūl” incorporates Sanskrit technical terms (e.g., ‘rasa’, ‘alaṅkāra’) but redefines them within the akam/puṟam framework. The Cilappatikāram (c. 5th‑6th century CE) employs the Sanskrit “śṛṅgāra” rasa vocabulary to describe the love‑separation of Kaṇṇaki, yet structures the narrative around the Tamil “kuṟiñci” landscape convention.</p>
 <p>Borrowing is evident in the adoption of the “kāvya” metre (śloka) into Tamil “viruttam” compositions from the 12th century onward, especially in the works of the Vaishnava Āḻvārs (e.g., <span class="model-fix" style="color:#34d399;border-bottom:1px dotted #34d399" title="Tiruvāymoḻi is in 'kattalaikkalitturai' metre? Actually, Tiruvāymoḻi is in 'viruttam' metre. 'Kattalaikkalitturai' is a type of viruttam. Anuṣṭubh is a Sanskrit metre (shloka). The adaptation is not direct. The statement is misleading.">Nammāḻvār’s “Tiruvāymoḻi” uses the “viruttam” metre, a Tamil adaptation of the Sanskrit “anuṣṭubh”</span>). Conversely, Tamil “veṇpā” and “kali” metres influenced the composition of Sanskrit “stotra” literature in the Tamil‑speaking region, as seen in the “Śrī Rāghavendra Stotra” of the 16th‑century scholar Vedānta Deśika, which employs a veṇpā‑like cadence.</p>
@@ -1950,12 +1940,7 @@
 </figure>
 
 <!-- passage-image:eadead395b6e -->
-<figure class="passage-photo" data-image="eadead395b6e">
-  <a href="https://commons.wikimedia.org/wiki/File:Mamallapuram_view.jpg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Mamallapuram_view.jpg/960px-Mamallapuram_view.jpg" alt="Tamil Nadu" loading="lazy" referrerpolicy="no-referrer">
-  </a>
-  <figcaption>Tamil Nadu — https://www.flickr.com/photos/pnglife/ · CC BY-SA 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Mamallapuram_view.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
-</figure>
+
 
 <p>The legal framework for Tamil’s official status begins with the Constitution of India (Article 343, 1950) designating Hindi in Devanagari as the Union official language, while allowing states to adopt their own official languages. Tamil Nadu enacted the Tamil Nadu Official Language Act, 1956 (amended 1968), making Tamil the sole official language of the state. The 1968 amendment mandated the use of Tamil in all government correspondence, legislation and court proceedings, a provision reinforced by the 1971 “Tamil Language (Use in Official Transactions) Rules”.</p>
 <p>Script reform was pursued by the Tamil Nadu Government’s “Tamil Script Reform Committee” (1978) chaired by linguist T. P. Meenakshisundaram. The committee recommended simplifying the Grantha‑derived characters used for Sanskrit loanwords (e.g., ‘ś’, ‘ṣ’, ‘ḥ’) by replacing them with existing Tamil letters plus diacritics (e.g., ‘ச்’ for ‘ś’). The revised script was adopted for school textbooks from 1981, but the Grantha characters remain in scholarly editions and religious publications, creating a dual‑script reality.</p>

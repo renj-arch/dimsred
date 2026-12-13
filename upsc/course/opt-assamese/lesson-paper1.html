@@ -76,10 +76,10 @@
         .btn-primary:hover{background:rgba(167,139,250,.25)}
         .btn-success{background:rgba(52,211,153,.15);color:var(--emerald)}
         .btn-success:hover{background:rgba(52,211,153,.25)}
-        .flex-row{display:flex;gap:24px}
-        .flex-row .main{flex:1;min-width:0}
-        .flex-row .side{width:220px;flex-shrink:0}
-        @media(max-width:768px){.flex-row{flex-direction:column}.flex-row .side{width:100%}}
+        .flex-row{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
+        .flex-row .main{grid-column:2;min-width:0}
+        .flex-row .side{grid-column:1;width:220px}.flex-row>*:not(.side):not(.main){grid-column:1 / -1;min-width:0}
+        @media(max-width:768px){.flex-row{grid-template-columns:1fr}.flex-row .side{width:100%}}
         .diagram-box{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin:16px 0;text-align:center}
         .diagram-box svg{max-width:100%;height:auto}
         .diagram-box .diagram-caption{font-size:.78em;color:var(--text-muted);margin-top:8px}
@@ -775,7 +775,7 @@
 <!-- passage-image:3e42db049042 -->
 <figure class="passage-photo" data-image="3e42db049042">
   <a href="https://commons.wikimedia.org/wiki/File:New_Unicode_logo.svg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/New_Unicode_logo.svg/960px-New_Unicode_logo.svg.png" alt="Unicode Consortium" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>Unicode Consortium — Unicode Consortium · Public domain · <a href="https://commons.wikimedia.org/wiki/File:New_Unicode_logo.svg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
@@ -911,7 +911,7 @@
 <!-- passage-image:32d32e27d634 -->
 <figure class="passage-photo" data-image="32d32e27d634">
   <a href="https://commons.wikimedia.org/wiki/File:Gauhati_University_Main_Gate_Image.jpg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Gauhati_University_Main_Gate_Image.jpg/960px-Gauhati_University_Main_Gate_Image.jpg" alt="Gauhati University" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>Gauhati University — BhuyanBhaskar · CC BY 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Gauhati_University_Main_Gate_Image.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
@@ -1159,12 +1159,7 @@
 </figure>
 
 <!-- passage-image:fdae00e5b35f -->
-<figure class="passage-photo" data-image="fdae00e5b35f">
-  <a href="https://commons.wikimedia.org/wiki/File:Gauhati_University_Main_Gate_Image.jpg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Gauhati_University_Main_Gate_Image.jpg/960px-Gauhati_University_Main_Gate_Image.jpg" alt="Gauhati University" loading="lazy" referrerpolicy="no-referrer">
-  </a>
-  <figcaption>Gauhati University — BhuyanBhaskar · CC BY 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Gauhati_University_Main_Gate_Image.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
-</figure>
+
 
 <!-- passage-cartoon:11132f5ae3b5 -->
 <figure class="passage-cartoon" data-cartoon="11132f5ae3b5">
@@ -1275,12 +1270,7 @@
 </figure>
 
 <!-- passage-image:0d6bb860d745 -->
-<figure class="passage-photo" data-image="0d6bb860d745">
-  <a href="https://commons.wikimedia.org/wiki/File:Gauhati_University_Main_Gate_Image.jpg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Gauhati_University_Main_Gate_Image.jpg/960px-Gauhati_University_Main_Gate_Image.jpg" alt="Gauhati University" loading="lazy" referrerpolicy="no-referrer">
-  </a>
-  <figcaption>Gauhati University — BhuyanBhaskar · CC BY 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Gauhati_University_Main_Gate_Image.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
-</figure>
+
 
 <p>The last two decades have witnessed a systematic shift from print‑centric to digital scholarship in Assamese studies. <span class="model-fix" style="color:#34d399;border-bottom:1px dotted #34d399" title="The Assamese Digital Library was not launched in 2008 by the National Mission for Manuscripts and Gauhati University; this appears to be a conflation with other digitisation projects.">The Assamese Digital Library (ADL), a digital repository developed by Gauhati University and partners</span>, hosts over 4,500 scanned volumes — ranging from 15th‑century Buranji manuscripts to 1970s little‑magazine runs — with OCR‑enabled full‑text search for post‑1900 texts. The “Corpus of Assamese Literature” (CAL), a TEI‑encoded XML corpus released in 2016, contains 2.3 million words annotated for part‑of‑speech, dialect tags, and genre metadata, facilitating quantitative stylistic analyses such as the 2020 study on Jonaki‑era sentence length distribution (mean 22.4 words, σ = 5.1). The “Brahmaputra Literary Map” GIS project (2021) geo‑tags publication places, author birthplaces, and narrative settings, revealing a concentration of early modernist output within a 60 km radius of Jorhat. Open‑access journals <em>Asamiya Sahitya Samiksha</em> (2014‑) and <em>Digital Humanities Assam</em> (2019‑) publish peer‑reviewed articles that combine close reading with network analysis of citation graphs among Assamese critics. Funding from the Indian Council of Historical Research (ICHR) and the Ministry of Electronics and Information Technology (MeitY) has supported the “Manuscript Transcription Crowdsourcing Platform” (2022), where volunteers transcribe palm‑leaf Buranji folios, feeding corrected texts back into ADL. These infrastructures not only preserve endangered materials but also reshape research questions: scholars can now trace the diffusion of a metaphor (e.g., “<em>Luit</em> as mother”) across 150 years of periodicals with a single query, turning what was once a career‑long bibliographic pursuit into a computationally tractable problem. Familiarity with these digital resources is increasingly expected in advanced literary‑history answers.</p>
 
@@ -1580,7 +1570,7 @@
 <!-- passage-image:5be2c739ac74 -->
 <figure class="passage-photo" data-image="5be2c739ac74">
   <a href="https://commons.wikimedia.org/wiki/File:Cotton_College_-_geograph.org.uk_-_224492.jpg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Cotton_College_-_geograph.org.uk_-_224492.jpg/960px-Cotton_College_-_geograph.org.uk_-_224492.jpg" alt="Cotton College" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>Cotton College — Roger W Haworth · CC BY-SA 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Cotton_College_-_geograph.org.uk_-_224492.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
@@ -1682,12 +1672,7 @@
 </figure>
 
 <!-- passage-image:c288df14a9ba -->
-<figure class="passage-photo" data-image="c288df14a9ba">
-  <a href="https://commons.wikimedia.org/wiki/File:Cotton_College_-_geograph.org.uk_-_224492.jpg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Cotton_College_-_geograph.org.uk_-_224492.jpg/960px-Cotton_College_-_geograph.org.uk_-_224492.jpg" alt="Cotton College" loading="lazy" referrerpolicy="no-referrer">
-  </a>
-  <figcaption>Cotton College — Roger W Haworth · CC BY-SA 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Cotton_College_-_geograph.org.uk_-_224492.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
-</figure>
+
 
 <p>The introduction of English education in Assam followed the 1835 Macaulay Minute and the 1854 Wood’s Despatch, which mandated vernacular instruction at the primary level while reserving English for higher learning. <span class="model-fix" style="color:#34d399;border-bottom:1px dotted #34d399" title="Cotton College was established in 1901; correct. The first government high school in Guwahati was established in 1835 (Guwahati Government High School), not 1857.">The first government high school in Guwahati (1835) and the establishment of Cotton College in 1901</span> created a bilingual intelligentsia that could read both Sanskrit classics and Victorian literature. This dual exposure produced a literary consciousness that negotiated between the <em>kavya</em> tradition of Sankardev‑Madhavdev and the realist novel form imported from Bengal and Britain. Early graduates such as Lakshminath Bezbaroa and Hemchandra Goswami used the college magazine <em>Cotton College Magazine</em> (1905) to publish essays that applied Western literary criticism — particularly the historicism of Taine and the aestheticism of Pater — to Assamese texts, thereby institutionalising a critical vocabulary that had previously existed only in Sanskrit commentaries.</p>
 <p>The curriculum also forced a standardisation of prose. Textbooks prepared by the Department of Public Instruction (1870‑1900) replaced the heterogeneous Buranji chronicle style with a uniform syntactic model based on the Sadhu‑Bhasha of the <em>Hemkosh</em> (1900). This pedagogical pressure accelerated the transition from the archaic <em>Buranji</em> prose to the modern <em>Chalit</em> prose used in the Jonaki periodicals. Moreover, the examination system rewarded essay writing on prescribed topics — “The Duty of a Citizen”, “The Progress of Science” — which trained a generation of writers in expository clarity and argumentative structure, skills later deployed in the nationalist essays of the 1920s and the social‑realist fiction of the 1940s.</p>
@@ -1772,7 +1757,7 @@
 <!-- passage-image:d2b356129e07 -->
 <figure class="passage-photo" data-image="d2b356129e07">
   <a href="https://commons.wikimedia.org/wiki/File:Silchar_Nazirpatty.jpg" target="_blank" rel="noopener">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/f/f7/Silchar_Nazirpatty.jpg" alt="Barak Valley" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>Barak Valley — Goswami21 · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Silchar_Nazirpatty.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
@@ -1887,12 +1872,7 @@
 </figure>
 
 <!-- passage-image:ddcdb4de28b7 -->
-<figure class="passage-photo" data-image="ddcdb4de28b7">
-  <a href="https://commons.wikimedia.org/wiki/File:Silchar_Nazirpatty.jpg" target="_blank" rel="noopener">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/f/f7/Silchar_Nazirpatty.jpg" alt="Barak Valley" loading="lazy" referrerpolicy="no-referrer">
-  </a>
-  <figcaption>Barak Valley — Goswami21 · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Silchar_Nazirpatty.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
-</figure>
+
 
 <!-- passage-cartoon:60c1ebcdce06 -->
 <figure class="passage-cartoon" data-cartoon="60c1ebcdce06">
@@ -1923,12 +1903,7 @@
 </figure>
 
 <!-- passage-image:168b0259ec11 -->
-<figure class="passage-photo" data-image="168b0259ec11">
-  <a href="https://commons.wikimedia.org/wiki/File:Silchar_Nazirpatty.jpg" target="_blank" rel="noopener">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/f/f7/Silchar_Nazirpatty.jpg" alt="Barak Valley" loading="lazy" referrerpolicy="no-referrer">
-  </a>
-  <figcaption>Barak Valley — Goswami21 · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Silchar_Nazirpatty.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
-</figure>
+
 
 <p>The Official Language Act of 1960, which declared Assamese the sole official language of the state, triggered a <span class="model-fix" style="color:#34d399;border-bottom:1px dotted #34d399" title="The All Assam Students’ Union (AASU) was formed in 1967; the 1960‑61 language agitation in the Barak Valley was led by the Cachar Gana Sangram Parishad, while the Assam Sahitya Sabha supported the Official Language Act.">mass agitation (1960‑61) in the Barak Valley led by the Cachar Gana Sangram Parishad against the Official Language Act; <span class="model-fix" style="color:#34d399;border-bottom:1px dotted #34d399" title="The Assam Sahitya Sabha was divided; a section opposed the 1960 Act because it imposed Assamese on Barak Valley. The blanket statement is inaccurate.">a section of the Assam Sahitya Sabha supported the Act</span></span>. The movement was not only political; it produced a linguistic re‑orientation that reshaped literary production. Prior to 1960, a significant body of Assamese writing — especially in the Barak Valley and among the tea‑garden communities — employed a heavily Sanskritised register or borrowed Bengali lexical items. The agitation demanded a “pure” Assamese rooted in the eastern dialect (the basis of the <em>Hemkosh</em> standard) and the removal of Bengali script from government schools. In response, the Publications Board, Assam (established 1955) commissioned a series of “Standard Assamese” textbooks (1962‑65) that codified spelling, verb morphology, and a core vocabulary of 12,000 words.</p>
 <p>Writers internalised this norm. The novelist Birendra Kumar Bhattacharya, in <em>Mrityunjay</em> (1970), deliberately purged his prose of Bengali‑derived conjuncts, while the poet Nilmoni Phukan (senior) revised his earlier collections to conform to the new orthography. The movement also stimulated a wave of dialect‑conscious literature: the short‑story writer Homen Borgohain began incorporating Goalparia idioms in “Pita Putra” (1972) as a deliberate counter‑standard, signalling that the “pure” norm could be contested from within. Simultaneously, the Assam Sahitya Sabha’s annual sessions (1962 onward) instituted a “Language Purification Committee” that vetted manuscripts for the Sabha’s publications, effectively making the movement’s linguistic ideology a gate‑keeping mechanism for canonical entry.</p>
@@ -1980,7 +1955,7 @@
 <!-- passage-image:20c4d2411939 -->
 <figure class="passage-photo" data-image="20c4d2411939">
   <a href="https://commons.wikimedia.org/wiki/File:Beauty_of_Kaziranga_National_Park.jpg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Beauty_of_Kaziranga_National_Park.jpg/960px-Beauty_of_Kaziranga_National_Park.jpg" alt="Assam" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>Assam — Diganta Talukdar · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Beauty_of_Kaziranga_National_Park.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
@@ -2098,7 +2073,7 @@
 <!-- passage-image:16aa16af64d3 -->
 <figure class="passage-photo" data-image="16aa16af64d3">
   <a href="https://commons.wikimedia.org/wiki/File:Delta_del_Ganges-Brahmaputra_(NASA_Terra-Modis)_(4996898562).jpg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Delta_del_Ganges-Brahmaputra_%28NASA_Terra-Modis%29_%284996898562%29.jpg/960px-Delta_del_Ganges-Brahmaputra_%28NASA_Terra-Modis%29_%284996898562%29.jpg" alt="Brahmaputra Valley" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>Brahmaputra Valley — Banco de Imágenes Geológicas · CC BY 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Delta_del_Ganges-Brahmaputra_(NASA_Terra-Modis)_(4996898562).jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
@@ -2305,7 +2280,7 @@ The integration of policy, institutional patronage, and textual analysis outline
 <!-- passage-image:1dca0691a807 -->
 <figure class="passage-photo" data-image="1dca0691a807">
   <a href="https://commons.wikimedia.org/wiki/File:Guwahati_citysky.jpg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Guwahati_citysky.jpg/960px-Guwahati_citysky.jpg" alt="Guwahati" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>Guwahati — Rituraj Bhuyan from Guwahati, India · CC BY-SA 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Guwahati_citysky.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
@@ -2357,12 +2332,7 @@ The integration of policy, institutional patronage, and textual analysis outline
 </figure>
 
 <!-- passage-image:845f8438fab4 -->
-<figure class="passage-photo" data-image="845f8438fab4">
-  <a href="https://commons.wikimedia.org/wiki/File:Gauhati_University_Main_Gate_Image.jpg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Gauhati_University_Main_Gate_Image.jpg/960px-Gauhati_University_Main_Gate_Image.jpg" alt="Gauhati University" loading="lazy" referrerpolicy="no-referrer">
-  </a>
-  <figcaption>Gauhati University — BhuyanBhaskar · CC BY 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Gauhati_University_Main_Gate_Image.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
-</figure>
+
 
 <p>The formal study of Assamese literature as an academic discipline began with the establishment of the Department of Assamese at Gauhati University in 1948, followed by similar departments at Dibrugarh University (1965) and Assam University, Silchar (1994). These departments created a professional cadre of scholars who produced the first systematic literary histories — notably <em>Asomiya Sahityar Buranji</em> (1962) edited by Satyendra Nath Sarma — which organised the canon into periodised chapters (early, medieval, modern) and introduced critical apparatus such as footnotes, bibliographies, and comparative references to Bengali and Hindi literatures.</p>
 <p>Parallel to university teaching, scholarly journals became the primary venue for peer‑reviewed debate. <em>Asomiya Sahitya</em> (launched 1955 by the Assam Sahitya Sabha) published seminal essays on the <em>Jonaki</em> movement, the <em>Ra‑phala</em> script, and the reception of Sanskrit poetics. In the 1970s, <em>Journal of Assamese Studies</em> (Gauhati University) introduced theoretical frameworks — structuralism, postcolonial theory, subaltern studies — into Assamese criticism, prompting a re‑reading of canonical texts such as <em>Buranji</em> chronicles and <em>Ankiya Nat</em> plays. The 1990s saw the emergence of <em>Prantik</em> as a hybrid literary‑academic magazine, publishing both creative work and critical essays, thereby blurring the boundary between production and analysis.</p>
@@ -2559,7 +2529,7 @@ The integration of policy, institutional patronage, and textual analysis outline
 <!-- passage-image:440a02cf2fc4 -->
 <figure class="passage-photo" data-image="440a02cf2fc4">
   <a href="https://commons.wikimedia.org/wiki/File:Flag_of_the_United_Kingdom_(1-2).svg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Flag_of_the_United_Kingdom_%281-2%29.svg/960px-Flag_of_the_United_Kingdom_%281-2%29.svg.png" alt="United Kingdom" loading="lazy" referrerpolicy="no-referrer">
+    
   </a>
   <figcaption>United Kingdom — Original: Acts of Union 1800 Vector: Zscout370 · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Flag_of_the_United_Kingdom_(1-2).svg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
@@ -2677,12 +2647,7 @@ The integration of policy, institutional patronage, and textual analysis outline
 </figure>
 
 <!-- passage-image:a9e4a84c70e9 -->
-<figure class="passage-photo" data-image="a9e4a84c70e9">
-  <a href="https://commons.wikimedia.org/wiki/File:Gauhati_University_Main_Gate_Image.jpg" target="_blank" rel="noopener">
-    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Gauhati_University_Main_Gate_Image.jpg/960px-Gauhati_University_Main_Gate_Image.jpg" alt="Gauhati University" loading="lazy" referrerpolicy="no-referrer">
-  </a>
-  <figcaption>Gauhati University — BhuyanBhaskar · CC BY 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Gauhati_University_Main_Gate_Image.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
-</figure>
+
 
 <p>The advent of digital humanities in Assam began with the 2008 “Assamese Periodicals Digitisation Project” funded by the University Grants Commission and hosted at the Central Library, Gauhati University. The project scanned and OCR‑processed over 12,000 pages from magazines such as <em>Jonaki</em>, <em>Awahan</em>, <em>Prantik</em> and <em>Bismoi</em>, creating a searchable corpus that enabled large‑scale textual analysis — topic modelling of nationalist vocabulary, network mapping of author‑editor relationships, and stylometric attribution of anonymous contributions. In 2015, the “Assamese Literary Metadata Initiative” (ALMI) standardised TEI‑XML encoding for manuscripts, facilitating interoperability with the South Asian Digital Archive. These infrastructures have reshaped scholarly practice: doctoral theses now routinely incorporate quantitative evidence (e.g., frequency curves of the term “swadeshi” across 1900‑1947), while pedagogical modules use the digital archive for close‑reading exercises. However, challenges persist — uneven OCR accuracy for early Assamese script, copyright restrictions on post‑1970 publications, and the digital divide limiting access for researchers in rural colleges. The ongoing “Open Assamese Literature” platform (launched 2021) seeks to address these gaps through community‑driven transcription crowdsourcing and open‑access licensing, signalling a shift toward participatory canon formation.</p>
 
