@@ -84,6 +84,9 @@ jobs:
           if [ -n "$FILE" ]; then ARGS="--file $FILE $ARGS"; else ARGS="--all $ARGS"; fi
           node scripts/invent-passage-cartoons.js $ARGS
 
+      - name: Repair overlapping labels in the SVGs
+        run: node scripts/repair-cartoon-labels.js || true
+
       - name: Publish cartoons
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

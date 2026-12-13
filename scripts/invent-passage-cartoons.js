@@ -11,7 +11,7 @@
  *   - A PASSAGE is a major section (each <h2> and the <h3> subsections under
  *     it) by default, or each <h3> with --granularity h3.
  *   - The model returns ONLY an <svg> single-panel ink cartoon: one central
- *     metaphor, 4-8 short labels taken from the passage.
+ *     metaphor, 5-9 short labels taken from the passage.
  *   - The figure is inserted immediately after the section heading, so it
  *     floats beside the passage (CSS .passage-cartoon).
  *   - Idempotent: a hash of the section text is stored in the figure marker, so
@@ -159,7 +159,7 @@ function prompt(title, text, lessonTitle) {
     '  * Keep a 14px margin from every edge; no shape or label may touch the border.',
     '  * Put each label in its own empty region. NEVER place two <text> labels closer than 20px horizontally and 16px vertically.',
     '  * Labels sit above or beside their shape, never on top of another label; the bottom strip is only for the section title.',
-    '  * Font-size 12-16. At most 6 labels, each <= 5 words (<= 24 characters). At most 18 shapes. Strokes 2.5-4.',
+    '  * Font-size 12-16. 5-9 labels, each <= 5 words (<= 24 characters). At most 18 shapes. Strokes 2.5-4.',
     'Add the labels using the passage\'s own key terms. Put a thin caption strip at the bottom with the section title.',
     'Keep every element inside 0..560 x 0..320. No external images, no <script>, no <style>, no gradients, no photographs.',
     'Be legible at 300px wide. If a label cannot fit without overlap, drop it — a clean panel with four labels beats a crowded one.',
@@ -198,7 +198,7 @@ function validSvg(svg) {
   if (!svg) return 'no svg';
   if (!/<svg[^>]*viewBox=/i.test(svg)) return 'no viewBox';
   var labelCount = (svg.match(/<text|<tspan/gi) || []).length;
-  if (labelCount < 3) return 'too few labels';
+  if (labelCount < 5) return 'too few labels';
   if (labelCount > 9) return 'too many labels';
   if (/<script/i.test(svg)) return 'script';
   if (/(?:xlink:)?href\s*=\s*["']https?:/i.test(svg)) return 'external ref';
