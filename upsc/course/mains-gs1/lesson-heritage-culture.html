@@ -76,10 +76,10 @@
         .btn-primary:hover{background:rgba(167,139,250,.25)}
         .btn-success{background:rgba(52,211,153,.15);color:var(--emerald)}
         .btn-success:hover{background:rgba(52,211,153,.25)}
-        .flex-row{display:flex;gap:24px}
-        .flex-row .main{flex:1;min-width:0}
-        .flex-row .side{width:220px;flex-shrink:0}
-        @media(max-width:768px){.flex-row{flex-direction:column}.flex-row .side{width:100%}}
+        .flex-row{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
+        .flex-row .main{grid-column:2;min-width:0}
+        .flex-row .side{grid-column:1;width:220px}.flex-row>*:not(.side):not(.main){grid-column:1 / -1;min-width:0}
+        @media(max-width:768px){.flex-row{grid-template-columns:1fr}.flex-row .side{width:100%}}
         .diagram-box{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin:16px 0;text-align:center}
         .diagram-box svg{max-width:100%;height:auto}
         .diagram-box .diagram-caption{font-size:.9em;color:var(--text-muted);margin-top:8px}
@@ -110,7 +110,7 @@
                 <div style="margin-bottom:16px">
                     <div style="font-size:.75em;font-weight:600;color:var(--text-muted);margin-bottom:4px">Module 3 &middot; UPSC Mains GS I: Heritage, History, Geography & Society</div>
                     <h1 style="font-size:1.5em;font-weight:900">Indian Heritage & Culture</h1>
-                    <div style="margin-top:6px"><span title="Date this lesson content last changed. A notice appears if it changes after your last visit." style="display:inline-block;font-size:.75em;color:#93c5fd;background:#172554;border:1px solid #1e3a8a;border-radius:999px;padding:2px 9px">Updated 13 Nov 2026</span></div>
+                    <div style="margin-top:6px"><span ">Updated 13 Nov 2026</span></div>
                     <div id="lesson-meta" hidden data-version="424ca56a2dad" data-updated="2026-11-13" data-updated-label="13 Nov 2026" data-headings="["Indian Art and Architecture: Theoretical Framework and Chronological Evolution","Indian Music, Dance, and Theatre: Classical Traditions and Folk Expressions","Literature and Languages: From Vedic Corpus to Classical Language Status"]"></div>
                     <div id="lesson-new" hidden style="margin-top:10px;background:#0b1220;border:1px solid #1e3a8a;border-radius:10px;padding:10px 13px;font-size:.9em;color:#dbeafe"></div>
                     <div style="color:var(--text-sec);font-size:.9em;margin-top:4px">Art forms, literature, architecture, religion, philosophy and cultural institutions.</div>
@@ -1675,7 +1675,7 @@
   <figcaption>1.8 Colonial and Modern: From Indo-Saracenic to the Progressive Artists' Group</figcaption>
 </figure>
 
-                    <p>Colonial architecture operates in three registers: <strong>Indo-Saracenic</strong> (state buildings synthesising Mughal, Hindu, Gothic — <span class="model-fix" style="color:#34d399;border-bottom:1px dotted #34d399" title="Lutyens is not an Indo-Saracenic architect; he designed New Delhi in a classical style (Delhi Order).">Chisholm, Irwin</span>), <strong>Neo-Gothic/Victorian</strong> (railway stations, universities — Bombay Gothic), and <strong>Modernist</strong> (post-1930s). The nationalist artistic response:</p>
+                    <p>Colonial architecture operates in three registers: <strong>Indo-Saracenic</strong> (state buildings synthesising Mughal, Hindu, Gothic — Chisholm, Irwin</span>), <strong>Neo-Gothic/Victorian</strong> (railway stations, universities — Bombay Gothic), and <strong>Modernist</strong> (post-1930s). The nationalist artistic response:</p>
 
                     <ul>
                         <li><strong>Bengal School (c. 1905–1930):</strong> Abanindranath Tagore, Nandalal Bose, Asit Haldar. Revival of "Indian" techniques (wash, tempera), themes from Ajanta, Mughal miniatures, Japanese wash (Okakura). <em>Bharat Mata</em> (1905) — first nationalist icon. <span class="source" data-id="Guha-Thakurta-1992;Mitter-1994">source</span></li>
@@ -1912,7 +1912,7 @@
   <figcaption>2.1 Classical Music: Two Systems, Shared Foundations</figcaption>
 </figure>
 
-                    <p>Hindustani (North) and Carnatic (South) share the <strong>raga-tala framework</strong> but <span class="model-fix" style="color:#34d399;border-bottom:1px dotted #34d399" title="The divergence of Hindustani and Carnatic music is generally placed in the late 16th/early 17th century, not the 13th century. The 13th century marks the composition of Sangita Ratnakara, which describes a unified system before the split.">diverged c. 16th–17th century under Persianate influence in the North</span>. The theoretical bedrock for both is the <em>Natya Shastra</em> (2nd c. BCE – 2nd c. CE, Bharata) and <em>Sangita Ratnakara</em> (13th c., Sarangadeva).</p>
+                    <p>Hindustani (North) and Carnatic (South) share the <strong>raga-tala framework</strong> but diverged c. 16th–17th century under Persianate influence in the North</span>. The theoretical bedrock for both is the <em>Natya Shastra</em> (2nd c. BCE – 2nd c. CE, Bharata) and <em>Sangita Ratnakara</em> (13th c., Sarangadeva).</p>
 
                     <table>
                         <caption>Hindustani vs. Carnatic — Structural Comparison for Mains</caption>
@@ -2481,7 +2481,7 @@
   
   <!-- Labels -->
   <g font-family="Georgia, serif" fill="#1f2937">
-    
+    <text x="280" y="35" text-anchor="middle" font-size="15" font-weight="bold">15 Elements</text>
     <text x="280" y="50" text-anchor="middle" font-size="12">Representative List</text>
     
     <text x="100" y="80" text-anchor="middle" font-size="12">Performing Arts</text>
@@ -2532,7 +2532,7 @@
   
   <!-- Bottom caption strip -->
   <rect x="14" y="286" width="532" height="20" fill="#1f2937"/>
-  
+  <text x="280" y="279.8" text-anchor="middle" font-size="16" fill="#fbf7ec">2.4 UNESCO Intangible Cultural Heritage — India's Inscriptions</text>
 </svg></div>
   <figcaption>2.4 UNESCO Intangible Cultural Heritage (ICH) — India's Inscriptions</figcaption>
 </figure>
@@ -2591,13 +2591,13 @@
   <text x="150" y="180" font-family="sans-serif" font-size="17" fill="#1f2937">Sankirtana</text>
   <text x="390" y="100" font-family="sans-serif" font-size="17" fill="#1f2937">Chhau Dance</text>
   <text x="390" y="140" font-family="sans-serif" font-size="17" fill="#1f2937">Yoga</text>
-  
-  
+  <text x="390" y="180" font-family="sans-serif" font-size="17" fill="#1f2937">Kumbh Mela</text>
+  <text x="280" y="300" font-family="sans-serif" font-size="15" fill="#1f2937" text-anchor="middle">2.4 UNESCO Intangible Cultural Heritage — India's Inscriptions</text>
 </svg></div>
   <figcaption>2.4 UNESCO Intangible Cultural Heritage (ICH) — India's Inscriptions</figcaption>
 </figure>
 
-                    <p>As of 2024, India has <strong><span class="model-fix" style="color:#34d399;border-bottom:1px dotted #34d399" title="<span class="model-fix" style="color:#34d399;border-bottom:1px dotted #34d399" title="As of the end of 2024, India has 14 elements on the UNESCO Representative List of the Intangible Cultural Heritage of Humanity (the 15th, 'Maratha Military Landscapes', is a World Heritage Site nomination, not an ICH element).">As of 2024, India has 14 elements on the UNESCO Representative List</span> (including Garba inscribed in 2023).">15 elements</span></strong> on the UNESCO Representative List. Mains answers on "cultural heritage" must cite these as evidence of living tradition:</p>
+                    <p>As of 2024, India has <strong>As of 2024, India has 14 elements on the UNESCO Representative List</span> (including Garba inscribed in 2023).">15 elements</span></strong> on the UNESCO Representative List. Mains answers on "cultural heritage" must cite these as evidence of living tradition:</p>
 
                     <table>
                         <caption>India's UNESCO ICH Inscriptions (Chronological)</caption>
@@ -2775,7 +2775,7 @@
   <text x="440" y="90" font-size="12" fill="#1f2937" text-anchor="middle">Sutra</text>
   <text x="470" y="155" font-size="12" fill="#1f2937" text-anchor="middle">Epic</text>
   <text x="180" y="35" font-size="12" fill="#1f2937" text-anchor="middle">Kavya</text>
-  
+  <text x="380" y="35" font-size="12" fill="#1f2937" text-anchor="middle">Prakrit</text>
   <!-- Root labels -->
   <text x="200" y="305" font-size="12" fill="#1f2937" text-anchor="middle">Oral</text>
   <text x="280" y="308" font-size="12" fill="#1f2937" text-anchor="middle">Transmission</text>
@@ -2963,7 +2963,7 @@
   <text x="150" y="45" font-size="16" font-family="sans-serif" fill="#1f2937" text-anchor="middle">Nirguna Bhakti</text>
   <text x="410" y="45" font-size="16" font-family="sans-serif" fill="#1f2937" text-anchor="middle">Saguna Rama</text>
   <text x="150" y="210" font-size="16" font-family="sans-serif" fill="#1f2937" text-anchor="middle">Varkari Tradition</text>
-  
+  <text x="410" y="210" font-size="16" font-family="sans-serif" fill="#1f2937" text-anchor="middle">Sufi Qawwali</text>
   <!-- Bottom caption strip -->
   <text x="280" y="295" font-size="15" font-family="sans-serif" fill="#1f2937" text-anchor="middle">3.2 Medieval Literature: Bhakti, Sufi, and Vernacular Flowering</text>
 </svg></div>
@@ -3071,9 +3071,9 @@
   
   
   <!-- Branch Labels -->
+  <text x="67.6" y="55" font-size='14' font-family='sans-serif' fill='#1f2937' text-anchor='middle'>INDIAN LANGUAGES</text>
   
-  
-  
+  <text x="511.7" y="55" font-size='14' font-family='sans-serif' fill='#1f2937' text-anchor='middle'>TRANSLATION</text>
   <!-- Additional Labels -->
   
   

@@ -72,10 +72,10 @@
         .btn-primary:hover{background:rgba(167,139,250,.25)}
         .btn-success{background:rgba(52,211,153,.15);color:var(--emerald)}
         .btn-success:hover{background:rgba(52,211,153,.25)}
-        .flex-row{display:flex;gap:24px}
-        .flex-row .main{flex:1;min-width:0}
-        .flex-row .side{width:220px;flex-shrink:0}
-        @media(max-width:768px){.flex-row{flex-direction:column}.flex-row .side{width:100%}}
+        .flex-row{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
+        .flex-row .main{grid-column:2;min-width:0}
+        .flex-row .side{grid-column:1;width:220px}.flex-row>*:not(.side):not(.main){grid-column:1 / -1;min-width:0}
+        @media(max-width:768px){.flex-row{grid-template-columns:1fr}.flex-row .side{width:100%}}
         .diagram-box{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin:16px 0;text-align:center}
         .diagram-box svg{max-width:100%;height:auto}
         .diagram-box .diagram-caption{font-size:.9em;color:var(--text-muted);margin-top:8px}
@@ -150,7 +150,7 @@
 <tr><td>Tier 2 (Paper 1)</td><td>4–7</td><td>Remainder Theorem, Cyclicity, Surds & Indices, Number of Factors</td></tr>
 <tr><td>Tier 2 (Advanced)</td><td>2–3</td><td>Euler's Theorem, Wilson's Theorem, Base Conversion</td></tr>
 </table>
-<p>Key insight: Divisibility and unit digit questions <span class="model-fix" style="color:#34d399;border-bottom:1px dotted #34d399" title="Grammatical error: extra article 'the' before 'exam'">appear in almost every exam</span>. These are high-weightage, low-effort questions — if you know the rules, you can solve them in under 10 seconds.</p>
+<p>Key insight: Divisibility and unit digit questions appear in almost every exam</span>. These are high-weightage, low-effort questions — if you know the rules, you can solve them in under 10 seconds.</p>
 
 <h2>1. Types of Numbers</h2>
 <p>Understanding the classification of numbers is the first step in mastering the number system. Each category has distinct properties that are frequently tested.</p>
@@ -166,7 +166,7 @@
 
 <h3>Rational & Irrational Numbers</h3>
 <p><strong>Rational numbers</strong> (Q) can be expressed as p/q where p and q are integers and q ≠ 0. Examples: 2/3, −4/5, 7, 0.25. Every rational number has either terminating or non-terminating repeating decimal expansion. Example: 1/3 = 0.3333..., 1/2 = 0.5.</p>
-<p><strong>Irrational numbers</strong> cannot be expressed as p/q. Their decimal expansion is non-terminating and non-repeating. Examples: √2, √3, π, e. Important: <span class="model-fix" style="color:#34d399;border-bottom:1px dotted #34d399" title="The statement is false for product when the rational number is zero (0 × irrational = 0, which is rational).">The sum of a rational and an irrational is always irrational; the product of a non-zero rational and an irrational is always irrational.</span> Example: 2 + √3 is irrational.</p>
+<p><strong>Irrational numbers</strong> cannot be expressed as p/q. Their decimal expansion is non-terminating and non-repeating. Examples: √2, √3, π, e. Important: The sum of a rational and an irrational is always irrational; the product of a non-zero rational and an irrational is always irrational.</span> Example: 2 + √3 is irrational.</p>
 
 <h3>Prime, Composite & Co-prime Numbers</h3>
 <p><strong>Prime numbers</strong> have exactly two distinct factors: 1 and the number itself. Examples: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29. Note: 2 is the only even prime number. 1 is neither prime nor composite.</p>
@@ -270,7 +270,7 @@ Example: HCF of 2/3, 4/5, 6/7 = HCF(2,4,6) / LCM(3,5,7) = 2 / 105 = 2/105</p>
 5. LCM of consecutive numbers = their product; HCF = 1</p>
 
 <h3>Relation between LCM and HCF</h3>
-<p>The product of LCM and HCF of two numbers equals the product of the numbers. This is the most important formula in this chapter. It allows you to find one if you know the other. Example: <span class="model-fix" style="color:#34d399;border-bottom:1px dotted #34d399" title="The formula used is correct (a × b = LCM × HCF), but the example assumes HCF = 12 without justification. Given LCM=360 and one number=60, the other number is (360 × HCF)/60. However, HCF must be a divisor of both numbers. If the other number is 72, HCF(60,72)=12, which is consistent. But the text pr">If LCM = 360, HCF = 12, and one number = 60, then the other number = (LCM × HCF) / 60 = (360 × 12) / 60 = 72.</span></p>
+<p>The product of LCM and HCF of two numbers equals the product of the numbers. This is the most important formula in this chapter. It allows you to find one if you know the other. Example: If LCM = 360, HCF = 12, and one number = 60, then the other number = (LCM × HCF) / 60 = (360 × 12) / 60 = 72.</span></p>
 
 <div class="tip-box"><div class="tip-title">Pro Tip: HCF using Difference</div><div class="tip-text">For any two numbers a and b, HCF(a,b) = HCF(a−b, b) for a > b. Example: HCF(144, 84) = HCF(60, 84) = HCF(60, 24) = HCF(36, 24) = HCF(12, 24) = 12. This is much faster than prime factorization for large numbers.</div></div>
 
@@ -324,10 +324,10 @@ Example: HCF of 2/3, 4/5, 6/7 = HCF(2,4,6) / LCM(3,5,7) = 2 / 105 = 2/105</p>
 <p>When a number N is divided by d, it can be written as N = d × q + r, where 0 ≤ r < d. The remainder r is unique. Key property: (a + b) mod d = [(a mod d) + (b mod d)] mod d. Similarly, (a × b) mod d = [(a mod d) × (b mod d)] mod d.</p>
 
 <h3>Negative Remainder Concept</h3>
-<p><span class="model-fix" style="color:#34d399;border-bottom:1px dotted #34d399" title="The definition is correct: negative remainder = positive remainder - divisor. But the example says '2 − 7 = −5', which is correct. However, the text says 'A negative remainder is simply the divisor minus the positive remainder' which would be 7 - 2 = 5, not -5. The phrase 'divisor minus the positive">A negative remainder is the positive remainder minus the divisor. For example, when dividing 23 by 7, the remainder is 2. The negative remainder is 2 − 7 = −5.</span> This is useful because for large exponents, negative remainders can simplify calculations. Example: 2⁴⁵ mod 7: Since 2³ ≡ 1 (mod 7), 2⁴⁵ = (2³)¹⁵ ≡ 1¹⁵ ≡ 1 (mod 7). Remainder = 1.</p>
+<p>A negative remainder is the positive remainder minus the divisor. For example, when dividing 23 by 7, the remainder is 2. The negative remainder is 2 − 7 = −5.</span> This is useful because for large exponents, negative remainders can simplify calculations. Example: 2⁴⁵ mod 7: Since 2³ ≡ 1 (mod 7), 2⁴⁵ = (2³)¹⁵ ≡ 1¹⁵ ≡ 1 (mod 7). Remainder = 1.</p>
 
 <h3>Euler's Theorem</h3>
-<p><span class="model-fix" style="color:#34d399;border-bottom:1px dotted #34d399" title="The definition of φ(n) is incorrect. φ(n) is the number of integers from 1 to n that are coprime to n, but usually defined as 1 ≤ k ≤ n with gcd(k,n)=1. The phrase 'from 1 to n' is ambiguous but often includes n. However, gcd(n,n)=n≠1 (for n><span class="model-fix" style="color:#34d399;border-bottom:1px dotted #34d399" title="The paragraph contains garbled text (&quot;1), so n is not coprime to itself. The standard definition&quot;>&quot;) that appears to be a copy-paste artifact, making the definition of Euler's totient function incoherent.">where φ(n) is Euler's totient function (number of integers from 1 to n that are coprime to n)</span></span> For a prime p, φ(p) = p − 1. Example: φ(7) = 6, so a⁶ ≡ 1 (mod 7) for any a not divisible by 7.</p>
+<p>where φ(n) is Euler's totient function (number of integers from 1 to n that are coprime to n)</span></span> For a prime p, φ(p) = p − 1. Example: φ(7) = 6, so a⁶ ≡ 1 (mod 7) for any a not divisible by 7.</p>
 
 <h3>Fermat's Little Theorem</h3>
 <p>A special case of Euler's theorem for prime moduli: if p is prime and a is not divisible by p, then a^(p−1) ≡ 1 (mod p). Example: 2⁶ ≡ 1 (mod 7), which checks because 2⁶ = 64 and 64 mod 7 = 1.</p>
@@ -417,7 +417,7 @@ Example: HCF of 2/3, 4/5, 6/7 = HCF(2,4,6) / LCM(3,5,7) = 2 / 105 = 2/105</p>
 <p>For a perfect square, pair digits from the right. The number of pairs gives the number of digits in the square root. Use the digit-by-digit method or prime factorization. Example: √1764 → prime factors: 1764 = 2² × 3² × 7² = (2×3×7)² = 42². So √1764 = 42.</p>
 
 <h3>Cube Root Techniques</h3>
-<p>For perfect cubes, group digits in threes from the right. The last digit of the cube root depends on the last digit of the cube: 1→1, 2→8, 3→7, 4→4, 5→5, 6→6, 7→3, 8→2, 9→9, 0→0. Example: ∛4913 → last digit 3 → cube root ends with 7. <span class="model-fix" style="color:#34d399;border-bottom:1px dotted #34d399" title="The lower bound 8³=512 is far too low for a 4-digit number; the correct tens-digit estimate uses 10³=1000 and 20³=8000.">4913 lies between 10³=1000 and 20³=8000, and 17³=4913.</span> So ∛4913 = 17.</p>
+<p>For perfect cubes, group digits in threes from the right. The last digit of the cube root depends on the last digit of the cube: 1→1, 2→8, 3→7, 4→4, 5→5, 6→6, 7→3, 8→2, 9→9, 0→0. Example: ∛4913 → last digit 3 → cube root ends with 7. 4913 lies between 10³=1000 and 20³=8000, and 17³=4913.</span> So ∛4913 = 17.</p>
 
 <h3>Approximation of Square Roots</h3>
 <p>For non-perfect squares, use the formula: √N ≈ (N + P²) / (2P), where P² is the nearest perfect square. Example: √40 → nearest perfect square = 36 (6²). √40 ≈ (40 + 36) / (2×6) = 76/12 ≈ 6.33. Actual √40 = 6.3249.</p>

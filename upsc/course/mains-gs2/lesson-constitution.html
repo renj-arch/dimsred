@@ -77,10 +77,10 @@
         .btn-primary:hover{background:rgba(167,139,250,.25)}
         .btn-success{background:rgba(52,211,153,.15);color:var(--emerald)}
         .btn-success:hover{background:rgba(52,211,153,.25)}
-        .flex-row{display:flex;gap:24px}
-        .flex-row .main{flex:1;min-width:0}
-        .flex-row .side{width:220px;flex-shrink:0}
-        @media(max-width:768px){.flex-row{flex-direction:column}.flex-row .side{width:100%}}
+        .flex-row{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
+        .flex-row .main{grid-column:2;min-width:0}
+        .flex-row .side{grid-column:1;width:220px}.flex-row>*:not(.side):not(.main){grid-column:1 / -1;min-width:0}
+        @media(max-width:768px){.flex-row{grid-template-columns:1fr}.flex-row .side{width:100%}}
         .diagram-box{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin:16px 0;text-align:center}
         .diagram-box svg{max-width:100%;height:auto}
         .diagram-box .diagram-caption{font-size:.9em;color:var(--text-muted);margin-top:8px}
@@ -108,7 +108,7 @@
                 <div style="margin-bottom:16px">
                     <div style="font-size:.75em;font-weight:600;color:var(--text-muted);margin-bottom:4px">Module 4 &middot; UPSC Mains GS II: Polity, Governance & International Relations</div>
                     <h1 style="font-size:1.8em;font-weight:900">Constitution & Polity</h1>
-                    <div style="margin-top:6px"><span title="Date this lesson content last changed. A notice appears if it changes after your last visit." style="display:inline-block;font-size:.75em;color:#93c5fd;background:#172554;border:1px solid #1e3a8a;border-radius:999px;padding:2px 9px">Updated 16 Nov 2026</span></div>
+                    <div style="margin-top:6px"><span ">Updated 16 Nov 2026</span></div>
                     <div id="lesson-meta" hidden data-version="handwritten-constitution-003" data-updated="2026-11-16" data-updated-label="16 Nov 2026" data-headings="[&quot;Historical Underpinnings&quot;,&quot;Making of the Constitution&quot;,&quot;Preamble&quot;,&quot;Salient Features&quot;,&quot;Union and Its Territory&quot;,&quot;Citizenship&quot;,&quot;PYQ Trends &amp; Answer-Writing Framework&quot;,&quot;Schedules of the Constitution&quot;,&quot;Official Language&quot;]"></div>
                     <div style="color:var(--text-sec);font-size:.9em;margin-top:4px">Historical underpinnings, making of the Constitution, Preamble, salient features, federalism, citizenship, and PYQ-integrated answer writing.</div>
                     <div style="display:flex;gap:10px;margin-top:8px;flex-wrap:wrap">
@@ -631,7 +631,7 @@
                     <p>Salient features questions test whether you can distinguish India&rsquo;s constitutional design from other models and explain <em>why</em> each feature exists.</p>
 
                     <h3>1 Written, Lengthy, and Detailed</h3>
-                    <p>395 Articles (original), 12 Schedules, ~145,000 words &mdash; the world&rsquo;s longest written constitution. Reason: (a) borrowed the Government of India Act, 1935&rsquo;s administrative detail; (b) incorporated diversity management (linguistic, religious, tribal); (c) <span class="model-fix" style="color:#34d399;border-bottom:1px dotted #34d399" title="Directive Principles are non-justiciable; Fundamental Duties were not in the original Constitution (added by 42nd Amendment, 1976).">included non-justiciable Directive Principles (like Ireland) and originally no Fundamental Duties (added 1976)</span>. <span class="source" data-id="CAD-Vol-VII">CAD, Vol. VII (Ambedkar: &ldquo;We have not merely copied&rdquo;)</span></p>
+                    <p>395 Articles (original), 12 Schedules, ~145,000 words &mdash; the world&rsquo;s longest written constitution. Reason: (a) borrowed the Government of India Act, 1935&rsquo;s administrative detail; (b) incorporated diversity management (linguistic, religious, tribal); (c) included non-justiciable Directive Principles (like Ireland) and originally no Fundamental Duties (added 1976)</span>. <span class="source" data-id="CAD-Vol-VII">CAD, Vol. VII (Ambedkar: &ldquo;We have not merely copied&rdquo;)</span></p>
 
                     <h3>2 Borrowed Features &mdash; Source Constitutions</h3>
 <!-- passage-cartoon:354889cd3a0a -->
@@ -876,7 +876,7 @@
                     <p>UTs administered by President through an Administrator (Lieutenant Governor/Chief Commissioner). Delhi and Puducherry have legislatures (Articles 239AA/239A). <em>NCT of Delhi v. Union of India</em> (2018, 2023): LG bound by aid and advice of CoM except land, police, public order; Parliament retains supreme legislative power over UT. <span class="source" data-id="Art-239AA">Article 239AA; NCT of Delhi v. UOI (2018) 5 SCC 1; (2023) 5 SCC 1</span></p>
 
                     <h3>6 Acquired Territories</h3>
-                    <p>Territories acquired by India (e.g., <span class="model-fix" style="color:#34d399;border-bottom:1px dotted #34d399" title="Goa was liberated in 1961 but formally incorporated into the Indian Union by the 12th Constitutional Amendment Act, 1962. The text implies the 1961 event itself completed the constitutional acquisition.">Goa (incorporated 1962 via 12th Amendment)</span>, <span class="model-fix" style="color:#34d399;border-bottom:1px dotted #34d399" title="Sikkim's integration in 1975 was effected under Article 2 (admission of a new State), not under Article 1(c) (acquisition of territory). The 36th Amendment Act, 1975 admitted Sikkim as a State; it was not treated as an acquired territory.">Sikkim (1975, admitted as State under Art. 2)</span>, enclaves exchange with Bangladesh 2015 per 100th Amendment) become part of India&rsquo;s territory under Article 1(c). <span class="model-fix" style="color:#34d399;border-bottom:1px dotted #34d399" title="The examples (<span class="model-fix" style="color:#34d399;border-bottom:1px dotted #34d399" title="Goa was liberated in 1961 but formally incorporated into the Indian Union by the 12th Constitutional Amendment Act, 1962. The text implies the 1961 event itself completed the constitutional acquisition.">Goa (incorporated 1962 via 12th Amendment)</span>, <span class="model-fix" style="color:#34d399;border-bottom:1px dotted #34d399" title="Sikkim's integration in 1975 was effected under Article 2 (admission of a new State), not under Article 1(c) (acquisition of territory). The 36th Amendment Act, 1975 admitted Sikkim as a State; it was not treated as an acquired territory.">Sikkim (1975, admitted as State under Art. 2)</span>, enclaves exchange 2015) all required constitutional amendments (12th, 36th, 100th Amendments).">Constitutional amendments were enacted for these acquisitions</span>. <span class="source" data-id="100th-Amendment-2015">100th Constitutional Amendment Act, 2015 (Land Boundary Agreement)</span></p>
+                    <p>Territories acquired by India (e.g., Goa (incorporated 1962 via 12th Amendment)</span>, Sikkim (1975, admitted as State under Art. 2)</span>, enclaves exchange with Bangladesh 2015 per 100th Amendment) become part of India&rsquo;s territory under Article 1(c). Goa (incorporated 1962 via 12th Amendment)</span>, Sikkim (1975, admitted as State under Art. 2)</span>, enclaves exchange 2015) all required constitutional amendments (12th, 36th, 100th Amendments).">Constitutional amendments were enacted for these acquisitions</span>. <span class="source" data-id="100th-Amendment-2015">100th Constitutional Amendment Act, 2015 (Land Boundary Agreement)</span></p>
 
                     <h3>7 PYQ Integration</h3>
                     <ul>
