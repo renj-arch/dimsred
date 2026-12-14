@@ -107,6 +107,23 @@ const ABLITERATION_KEY = process.env.ABLITERATION_API_KEY || '';
 const ABLITERATION_MODEL = process.env.ABLITERATION_MODEL || 'abliterated-model';
 const ABLITERATION_URL = process.env.ABLITERATION_URL || 'https://api.abliteration.ai/v1/chat/completions';
 
+// TokenRouter (owner-supplied). A second FREE DeepSeek V4.1 Flash gateway,
+// OpenAI-compatible. Verified live 2026-12-14: GET /v1/models lists
+// deepseek/deepseek-v4.1-flash-1017-free and a chat call answers HTTP 200
+// (returns reasoning_content). It leads the owner gateways because it serves
+// the real deepseek-v4.1-flash weights on a free tier. A route is attempted
+// only when TOKENROUTER_API_KEY is present, so lanes that lack the secret are
+// unaffected.
+const TOKENROUTER_KEY = process.env.TOKENROUTER_API_KEY || '';
+// Several keys may live in the one secret (comma / semicolon / whitespace
+// separated). Rotate across them so one exhausted key does not stop the lane.
+const TOKENROUTER_KEYS = String(TOKENROUTER_KEY).split(/[,;\s]+/).map(function (s) { return s.trim(); }).filter(Boolean);
+const TOKENROUTER_MODEL = process.env.TOKENROUTER_MODEL || 'deepseek/deepseek-v4.1-flash-1017-free';
+const TOKENROUTER_URL = process.env.TOKENROUTER_URL || 'https://api.tokenrouter.com/v1/chat/completions';
+// Round-robin start key so several live keys share the load instead of the
+// first working one hitting its cap while the rest sit idle.
+let _trRR = 0;
+
 // Optional Google Gemini backend. GEMINI_API_KEY has been configured since
 // 2026-05-29 but only weekly-pdfs.yml ever used it; the shared router never
 // asked, so every writer lane ignored a key it already had. The Free Tier is
@@ -429,6 +446,26 @@ function callBazaarLink(messages, opts) {
   return callOpenAICompatible('BazaarLink', BAZAARLINK_URL, BAZAARLINK_KEY, BAZAARLINK_MODEL, messages, opts, null, null);
 }
 
+function callTokenRouter(messages, opts) {
+  // deepseek-v4.1-flash is a reasoning model: a small max_tokens is spent
+  // entirely on hidden reasoning and returns no answer. Give it enough to
+  // reason AND answer, matching the TokenHarbor floor.
+  const o = Object.assign({}, opts, { numPredict: Math.max((opts && opts.numPredict) || 0, 14000) });
+  let lastErr = null;
+  const n = TOKENROUTER_KEYS.length;
+  const start = n ? (_trRR++ % n) : 0;
+  for (let k = 0; k < n; k++) {
+    const i = (start + k) % n;
+    try {
+      return callOpenAICompatible('TokenRouter', TOKENROUTER_URL, TOKENROUTER_KEYS[i], TOKENROUTER_MODEL, messages, o, null, null);
+    } catch (e) {
+      lastErr = e;
+      log('TokenRouter key #' + (i + 1) + '/' + n + ' failed (' + e.message + ')');
+    }
+  }
+  throw lastErr || new Error('TokenRouter: no usable key');
+}
+
 function callAbliteration(messages, opts) {
   return callOpenAICompatible('Abliteration', ABLITERATION_URL, ABLITERATION_KEY, ABLITERATION_MODEL, messages, opts, null, null);
 }
@@ -436,6 +473,7 @@ function callAbliteration(messages, opts) {
 // Ordered strongest-first: FastRouter serves the real DeepSeek V4.1 Flash, the
 // model this site was authored around; the others are DeepSeek-class fallbacks.
 const GATEWAYS = [
+  { name: 'TokenRouter', model: TOKENROUTER_MODEL, key: TOKENROUTER_KEY, call: callTokenRouter },
   { name: 'FastRouter', model: FASTROUTER_MODEL, key: FASTROUTER_KEY, call: callFastRouter },
   { name: 'BazaarLink', model: BAZAARLINK_MODEL, key: BAZAARLINK_KEY, call: callBazaarLink },
   { name: 'Abliteration', model: ABLITERATION_MODEL, key: ABLITERATION_KEY, call: callAbliteration }
