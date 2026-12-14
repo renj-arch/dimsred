@@ -137,7 +137,9 @@ jobs:
       - name: Repair generated pages before the deploy checks
         run: |
           node scripts/fix-static-quiz-handlers.js || true
-          node scripts/repair-model-fix.js || true
+          # repair-model-fix DISABLED: it removed every .model-fix opening tag,
+          # which stripped the green/amber fact-check markers from the live tree.
+          # node scripts/repair-model-fix.js || true
           node scripts/strip-model-leak.js || true
           node scripts/cleanup-leak-phrases.js || true
           node scripts/fix-flex-css.js || true
@@ -330,9 +332,10 @@ jobs:
           # node scripts/apply-fact-corrections.js .
           node scripts/inject-audit-legend.js . || true
           node scripts/apply-question-fixes.js .
-          # Flatten corrupted nested .model-fix spans (old fact-audit double-wrap
-          # leaked correction text as visible repetition) on the deploy tree.
-          node scripts/repair-model-fix.js || true
+          # Flatten corrupted nested .model-fix spans - DISABLED: this removed the
+          # green/amber markers from the live tree. The hardened audit no longer
+          # creates nested spans, so nothing needs flattening.
+          # node scripts/repair-model-fix.js || true
           # New/expanded lessons sometimes call selectOpt/selOpt without loading
           # the shared handler; repair before the deploy regression suite runs.
           node scripts/fix-static-quiz-handlers.js || true
