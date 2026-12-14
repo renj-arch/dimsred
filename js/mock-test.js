@@ -210,7 +210,11 @@
     }
     updateChipStates();
     if (ANSWERS_MODE) revealAnswer();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    var _q = els.qText || els.testWrapper;
+    if (_q && _q.getBoundingClientRect) {
+      var _y = _q.getBoundingClientRect().top + window.pageYOffset - 80;
+      window.scrollTo({ top: Math.max(0, _y), behavior: 'smooth' });
+    }
   }
 
   function revealAnswer() {
