@@ -460,7 +460,17 @@ Practice Questions
                 </div>
             </div>
         </div>
-        <script></script>
+        <script>
+var answered={},correctCount=0,lessonSlug="lesson-number-system";
+function __lc(s){return String(s||"").trim().charAt(0).toLowerCase();}
+function __cl(qId){var s=document.getElementById("soln-"+qId);if(!s)return"";var m=(s.textContent||"").match(/Correct\s*:\s*([a-d])/i);return m?m[1].toLowerCase():"";}
+function selectOpt(qId,idx){if(answered[qId])return;var card=document.getElementById("q-"+qId);if(!card)return;var opts=card.querySelectorAll(".q-opt");var clicked=opts[idx];if(!clicked)return;answered[qId]=true;var cl=__cl(qId);for(var i=0;i<opts.length;i++)opts[i].classList.add("disabled");var res=document.getElementById("result-"+qId);var ok=cl&&__lc(clicked.textContent)===cl;if(cl){if(ok){clicked.classList.add("correct");if(res)res.textContent="\u2713 Correct";correctCount++;}else{clicked.classList.add("wrong");if(res)res.textContent="\u2717 Wrong";for(var j=0;j<opts.length;j++){if(__lc(opts[j].textContent)===cl)opts[j].classList.add("correct");}}}var sol=document.getElementById("soln-"+qId);if(sol)sol.classList.add("show");updateProgress();}
+function updateProgress(){var cards=document.querySelectorAll("#practice-qs .q-card");var t=Object.keys(answered).length;var s=document.getElementById("score-display");if(!s)return;s.textContent="Attempted: "+t+"/"+cards.length+" | Correct: "+correctCount+" | Accuracy: "+(t>0?Math.round(correctCount/t*100):0)+"%";}
+function resetPractice(){if(!confirm("Reset all answers?"))return;answered={};correctCount=0;document.querySelectorAll("#practice-qs .q-opt").forEach(function(e){e.className="q-opt";});document.querySelectorAll("#practice-qs .q-soln").forEach(function(e){e.classList.remove("show");});document.querySelectorAll("#practice-qs .q-result").forEach(function(e){e.textContent="";e.className="q-result";});updateProgress();}
+function markComplete(){try{var done=JSON.parse(localStorage.getItem("vlymbooq-course-done")||"[]");if(done.indexOf(lessonSlug)===-1){done.push(lessonSlug);localStorage.setItem("vlymbooq-course-done",JSON.stringify(done));var b=document.getElementById("complete-btn");if(b){b.textContent="\u2713 Completed!";b.style.opacity="0.6";}}}catch(e){alert("Progress saved locally");}}
+updateProgress();
+try{var done=JSON.parse(localStorage.getItem("vlymbooq-course-done")||"[]");if(done.indexOf(lessonSlug)!==-1){var b=document.getElementById("complete-btn");if(b){b.textContent="\u2713 Completed!";b.style.opacity="0.6";}}}catch(e){}
+</script>
     </div>
 </div></div></div>
 
