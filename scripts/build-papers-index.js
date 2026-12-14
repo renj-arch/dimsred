@@ -10,7 +10,7 @@ const EXAM_LABELS = {
   agniveer: 'Agniveer', upsc: 'UPSC', 'ibps-po': 'IBPS PO',
   'sbi-clerk': 'SBI Clerk', 'ssc-gd': 'SSC GD', ctet: 'CTET',
   cgl: 'SSC CGL', gate: 'GATE', jee: 'JEE', neet: 'NEET',
-  nda: 'NDA', cds: 'CDS', clat: 'CLAT', rbi: 'RBI'
+  nda: 'NDA', cds: 'CDS', clat: 'CLAT', rbi: 'RBI', apfc: 'APFC'
 };
 
 // Full exam names
@@ -28,7 +28,8 @@ const EXAM_FULL = {
   nda: 'NDA',
   cds: 'CDS',
   clat: 'CLAT',
-  rbi: 'RBI Grade B'
+  rbi: 'RBI Grade B',
+  apfc: 'UPSC APFC (Assistant Provident Fund Commissioner)'
 };
 
 // Difficulty tiering: the exam's own rigour, whether it is a full/previous-year
