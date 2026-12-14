@@ -31,6 +31,24 @@ const EXAM_FULL = {
   rbi: 'RBI Grade B'
 };
 
+// Difficulty tiering: the exam's own rigour, whether it is a full/previous-year
+// paper, and how many questions are "hard shapes" (assertion-reason,
+// multi-statement, match-the-following, chronology, sequencing).
+const EXAM_TIER = {
+  jee: 'High', neet: 'High', gate: 'High', upsc: 'High', cds: 'High', nda: 'High',
+  clat: 'Moderate', cgl: 'Moderate', rbi: 'Moderate', 'ibps-po': 'Moderate',
+  'sbi-clerk': 'Moderate', agniveer: 'Moderate', ctet: 'Moderate', 'ssc-gd': 'Easy'
+};
+const HARD_SHAPE = /assertion|\bstatement\s+(?:i{1,3}|1|2|3)\b|match the following|correctly matched|chronolog|arrange the following|which of the following statements|two statements|sequence|not correct|incorrect/i;
+function difficultyOf(examKey, type, qs) {
+  let score = EXAM_TIER[examKey] === 'High' ? 2 : EXAM_TIER[examKey] === 'Moderate' ? 1 : 0;
+  if (type === 'previous-year') score += 1;
+  const hard = qs.filter((q) => HARD_SHAPE.test(String(q.text || q.q || ''))).length;
+  const share = qs.length ? hard / qs.length : 0;
+  if (share > 0.3) score += 1; else if (share > 0.15) score += 0.5;
+  return score >= 2 ? 'High' : score >= 1 ? 'Moderate' : 'Easy';
+}
+
 // Scan papers-data/ for previous-year and practice-set papers
 function scanPapers() {
   const files = fs.readdirSync(papersDir).filter(f => f.endsWith('.json'));
@@ -80,6 +98,7 @@ function scanPapers() {
       year: year || 0,
       paper: paperLabel || f.replace('.json', ''),
       type: type,
+      difficulty: difficultyOf(examKey, type, qs),
       totalQuestions: qs.length,
       sections: Object.entries(sections).map(([name, count]) => ({ name, count })),
       sourceFile: f
