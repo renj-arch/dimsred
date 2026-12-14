@@ -35,7 +35,7 @@ const EXAM_FULL = {
 // paper, and how many questions are "hard shapes" (assertion-reason,
 // multi-statement, match-the-following, chronology, sequencing).
 const EXAM_TIER = {
-  jee: 'High', neet: 'High', gate: 'High', upsc: 'High', cds: 'High', nda: 'High',
+  jee: 'High', neet: 'High', gate: 'High', upsc: 'High', cds: 'High', nda: 'High', apfc: 'High',
   clat: 'Moderate', cgl: 'Moderate', rbi: 'Moderate', 'ibps-po': 'Moderate',
   'sbi-clerk': 'Moderate', agniveer: 'Moderate', ctet: 'Moderate', 'ssc-gd': 'Easy'
 };
