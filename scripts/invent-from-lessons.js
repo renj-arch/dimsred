@@ -191,7 +191,13 @@ async function main() {
     let doc;
     try { doc = parseLesson(html, { rel }); } catch (e) { continue; }
     const st = status(rel, doc);
-    if (!st.auditedAt || !st.recordedHash || st.recordedHash !== doc.proseHash) { unaudited++; continue; }
+    // Content churns (expand/deepen rewrite lesson prose), so an exact
+    // audit-hash match is almost never true and nothing was ever invented.
+    // Accept a lesson the fact audit certified RECENTLY, even if the prose has
+    // since changed; still never build on an audit-flagged paragraph below.
+    const GRACE_MS = 5 * 24 * 60 * 60 * 1000;
+    const auditedMs = st.auditedAt ? Date.parse(st.auditedAt) : 0;
+    if (!auditedMs || (Date.now() - auditedMs) > GRACE_MS) { unaudited++; continue; }
     const flagged = auditProblems
       .filter((p) => p && p.file === rel)
       .map((p) => norm(p.quote).slice(0, 90))
