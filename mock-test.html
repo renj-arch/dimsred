@@ -161,10 +161,10 @@ if (PARAM_PAPER) {
       var dm = (String(p.sourceFile || '') + ' ' + String(p.paper || '') + ' ' + String(p.id || '') + ' ' + String(p.year || '')).match(/(\d{4}-\d{2}-\d{2})/);
       var date = dm ? dm[1] : '';
       var title = esc((p.exam || '') + ' ' + (p.year || '') + ' ' + (p.type || '') + (p.subject ? ' — ' + p.subject : ''));
-      var qstr = ((p.exam || '') + ' ' + (p.year || '') + ' ' + (p.type || '') + ' ' + (p.subject || '') + ' ' + date).toLowerCase();
+      var qstr = ((p.exam || '') + ' ' + (p.year || '') + ' ' + (p.type || '') + ' ' + (p.subject || '') + ' ' + (p.difficulty || '') + ' ' + date).toLowerCase();
       return '<div class="pk-card" data-q="' + esc(qstr) + '">' +
         '<div><div class="pk-title">' + title + '</div>' +
-        '<div class="pk-meta">' + (qc ? qc + ' questions' : 'Full paper') + (date ? ' · 📅 ' + esc(date) : '') + (p.cutoff ? ' · Cutoff ' + esc(String(p.cutoff)) : '') + '</div></div>' +
+        '<div class="pk-meta">' + (qc ? qc + ' questions' : 'Full paper') + (p.difficulty ? ' · <b>' + esc(p.difficulty) + '</b> difficulty' : '') + (date ? ' · 📅 ' + esc(date) : '') + (p.cutoff ? ' · Cutoff ' + esc(String(p.cutoff)) : '') + '</div></div>' +
         '<div class="pk-actions">' +
         '<a class="pk-btn pk-primary" href="' + href + '">▶ Take test</a>' +
         '<a class="pk-btn pk-ghost" href="' + href + '&answers=1">👁 With answers</a>' +
