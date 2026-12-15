@@ -8194,6 +8194,61 @@
    },
    "verified": true,
    "at": "2026-12-15T18:47:31.808Z"
+  },
+  "if night is coded as okhiw find bright": {
+   "correct": "CSKHIW",
+   "whyCorrect": "Consonants shift +1, vowels +2, final letter +3: B→C, R→S, I→K, G→H, H→I, T→W = CSKHIW.",
+   "wrong": {
+    "A": "Uses L for the vowel I (+3), but vowels shift +2, so the third letter must be K.",
+    "C": "Uses I for consonant G (+2), but consonants shift +1, so the fourth letter must be H.",
+    "D": "Uses V for final T (+2), but the final letter shifts +3, so the last letter must be W."
+   },
+   "verified": true,
+   "at": "2026-12-15T19:00:39.741Z"
+  },
+  "which propagation method is necessary to enforce a global cardinality constraint like exactly three doctors in a seating puzzle": {
+   "correct": "Flow-based filtering on a bipartite graph",
+   "whyCorrect": "Global cardinality needs GAC via flow-based filtering (Régin) on a bipartite variable-value graph; pairwise or counting methods cannot enforce it fully.",
+   "wrong": {
+    "A": "AC-3 enforces only binary arc consistency, so it cannot capture the global 'exactly three' interaction among many variables.",
+    "C": "Counting domain sizes only detects obvious impossibility; it does not propagate all supported values for a global cardinality constraint.",
+    "D": "BFS is a search strategy, not a constraint-propagation algorithm, so it does not enforce global cardinality consistency."
+   },
+   "verified": true,
+   "at": "2026-12-15T19:04:10.277Z"
+  },
+  "in a multi stage puzzle three conditionals form a cycle if a then b if b then c and if c then a what does this cycle force about the truth values of the anteced": {
+   "correct": "Either all three are true or all three are false",
+   "whyCorrect": "The cycle makes A→B, B→C, and C→A all hold, so any true antecedent forces all true, while all false also satisfies every conditional; mixed values break a link.",
+   "wrong": {
+    "A": "All true is allowed, but it is not forced because the all-false assignment also satisfies every conditional.",
+    "B": "All false is allowed, but it is not forced because the all-true assignment also satisfies every conditional.",
+    "D": "A definite conclusion is forced: the only satisfying assignments are all true or all false."
+   },
+   "verified": true,
+   "at": "2026-12-15T19:04:49.570Z"
+  },
+  "a scheduling puzzle includes the clue a and b cannot overlap before branching on the disjunction which propagation technique can tighten the earliest and latest": {
+   "correct": "Edge-finding rules",
+   "whyCorrect": "Edge-finding rules use disjunctive non-overlap constraints to infer tighter earliest and latest start bounds before branching.",
+   "wrong": {
+    "A": "Forward propagation alone updates successors from known starts but cannot fully tighten latest-start bounds using future constraints.",
+    "B": "Backward propagation alone updates predecessors from deadlines but cannot fully tighten earliest-start bounds using past constraints.",
+    "D": "Unit propagation applies to Boolean clause literals, not directly to scheduling start-time bounds."
+   },
+   "verified": true,
+   "at": "2026-12-15T19:05:47.378Z"
+  },
+  "in a hybrid seating resource puzzle after listing all feasible seat person pairs from the seating sub problem what is the correct next step to verify resource f": {
+   "correct": "Build a bipartite graph between persons and resource units and compute a maximum matching",
+   "whyCorrect": "Resource feasibility is a bipartite matching problem: persons on one side, resource units on the other; a maximum matching verifies all assignments can be covered.",
+   "wrong": {
+    "A": "Greedy assignment by rank can fail even when a feasible matching exists, so it does not correctly verify resource feasibility.",
+    "C": "Solving seating first while ignoring resources cannot verify that resource capacities and compatibility constraints are satisfiable.",
+    "D": "Random pairing may leave some persons unmatched or violate capacities even when a valid matching exists, so it is not a feasibility test."
+   },
+   "verified": true,
+   "at": "2026-12-15T19:14:35.435Z"
   }
  }
 }
