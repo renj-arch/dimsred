@@ -301,6 +301,19 @@ async function main() {
   var cy = now.getFullYear();
   var cm = now.getMonth() + 1;
   var cd = now.getDate();
+  // Historical backfill: CE_YEAR + CE_MONTH fetch one whole past month, so the
+  // Wikipedia current-events archive (2004→now) can be mined month by month by
+  // chaining the workflow backwards.
+  var BACKFILL = false;
+  if (process.env.CE_YEAR && process.env.CE_MONTH) {
+    var _y = parseInt(process.env.CE_YEAR, 10), _m = parseInt(process.env.CE_MONTH, 10);
+    if (_y >= 2004 && _m >= 1 && _m <= 12) {
+      BACKFILL = true;
+      cy = _y; cm = _m; cd = new Date(_y, _m, 0).getDate();
+      now = new Date(_y, _m - 1, cd);
+      log('Backfill mode: ' + MONTHS[cm - 1] + ' ' + cy);
+    }
+  }
 
   log('Reading existing file...');
   var existing = { 'Current Affairs': { subSubjects: {} } };
@@ -314,7 +327,7 @@ async function main() {
   }
 
   var todayStr = cy + '-' + pad(cm) + '-' + pad(cd);
-  var cutoff = new Date(cy, cm - 1, cd - DAYS_BACK + 1);
+  var cutoff = BACKFILL ? new Date(cy, cm - 1, 1) : new Date(cy, cm - 1, cd - DAYS_BACK + 1);
   log('Fetching events from ' + (cutoff.getMonth() + 1) + '/' + cutoff.getDate() + '/' + cutoff.getFullYear() + ' to ' + todayStr);
 
   var monthsToFetch = {};

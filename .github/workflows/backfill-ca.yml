@@ -1,0 +1,82 @@
+name: Backfill Current Affairs (historical)
+
+# Mine the Wikipedia current-events archive (2004→now) month by month, walking
+# BACKWARD from the given month, so /ca-quiz can reach every past date. Each run
+# does one month, merges it into the tracked CA store, rebuilds the deployed
+# quiz, publishes, then dispatches the previous month. No model is used.
+
+on:
+  workflow_dispatch:
+    inputs:
+      month:
+        description: 'YYYY-MM to fetch (walks back from here)'
+        required: true
+        default: '2026-11'
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: backfill-ca
+  cancel-in-progress: false
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.PAT }}
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: |
+            scripts
+            data
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Fetch the month's Wikipedia current events
+        env:
+          MONTH: ${{ inputs.month }}
+        run: |
+          export CE_YEAR="${MONTH%-*}"
+          export CE_MONTH="${MONTH#*-}"
+          echo "backfilling ${CE_YEAR}-${CE_MONTH}"
+          node scripts/fetch-current-events.js 2>&1 | tee /tmp/backfill.log
+
+      - name: Merge into the tracked CA store
+        run: node scripts/merge-monthly-current-affairs.js
+
+      - name: Rebuild the deployed quiz bank
+        run: node scripts/build-ca-quiz.js
+
+      - name: Publish
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "dimsred-bot"
+          git config user.email "bot@vlymbooq.qzz.io"
+          for f in data/questions/current-events.json data/questions/current-affairs.json data/current-affairs-quiz.json; do
+            git add -f -- "$f" 2>/dev/null || true
+          done
+          if git diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
+          bash scripts/ci-push.sh "backfill-ca: ${{ inputs.month }} from the Wikipedia archive"
+
+      - name: Chain the previous month
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          M="${{ inputs.month }}"
+          Y=${M%-*}; MO=${M#*-}
+          MO=$((10#$MO - 1))
+          if [ "$MO" -lt 1 ]; then MO=12; Y=$((Y - 1)); fi
+          PREV=$(printf '%04d-%02d' "$Y" "$MO")
+          if [ "$PREV" \< "2020-01" ]; then echo "reached 2020-01 — backfill complete"; exit 0; fi
+          sleep 20
+          gh workflow run backfill-ca.yml --ref main -f month="$PREV" && echo "queued $PREV" || echo "::warning::could not queue $PREV"

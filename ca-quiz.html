@@ -65,6 +65,7 @@ a.back-link:hover{text-decoration:underline}
       <button class="range-btn" data-range="month">1 Month</button>
       <button class="range-btn" data-range="6month">6 Months</button>
       <button class="range-btn" data-range="alldates">Latest day</button>
+      <button class="range-btn" data-range="year">1 Year</button>
       <button id="olToggle" style="padding:7px 14px;border-radius:20px;border:1px solid var(--accent2);background:transparent;color:var(--accent2);font-size:13px;cursor:pointer;margin-left:auto">📝 One-liners</button>
       <button id="lessonToggle" style="padding:7px 14px;border-radius:20px;border:1px solid var(--accent);background:transparent;color:var(--accent);font-size:13px;cursor:pointer">🧠 From lessons</button>
       <button id="langToggle" style="padding:7px 14px;border-radius:20px;border:1px solid var(--border);background:transparent;color:var(--muted);font-size:13px;cursor:pointer" title="English / हिंदी">EN / हिंदी</button>
@@ -73,6 +74,12 @@ a.back-link:hover{text-decoration:underline}
     <div class="row">
       <select id="dateSelect" title="Pick a specific date"></select>
       <input type="date" id="customDate" title="Custom date">
+    </div>
+    <div class="row" style="margin-top:8px">
+      <input type="date" id="fromDate" title="From date">
+      <span style="color:var(--muted);font-size:13px">to</span>
+      <input type="date" id="toDate" title="To date">
+      <button id="applyRange" style="padding:8px 16px;border-radius:8px;border:1px solid var(--accent);background:transparent;color:var(--accent);font-size:13px;cursor:pointer">Apply range</button>
     </div>
     <div class="note" id="pickerNote">Loading…</div>
   </div>
@@ -174,7 +181,23 @@ a.back-link:hover{text-decoration:underline}
     else if (range === 'week'){ session = within(7); }
     else if (range === 'month'){ session = within(30); }
     else if (range === '6month'){ session = within(182); }
+    else if (range === 'year'){ session = within(365); }
     else { session = ALL.slice(); }
+    finishSelect(range);
+  }
+
+  // A custom from→to window (a whole year, or back to 2020 as the backfill fills
+  // it). Both ends inclusive.
+  function selectBetween(from, to){
+    if (!from && !to) return;
+    if (!from) from = '0000-01-01';
+    if (!to) to = '9999-12-31';
+    if (from > to){ var t = from; from = to; to = t; }
+    session = ALL.filter(function(q){ return q.date && q.date >= from && q.date <= to; });
+    finishSelect('range', from, to);
+  }
+
+  function finishSelect(range, from, to){
     LAST_DATES = Array.from(new Set(session.map(function(q){ return q.date; }).filter(Boolean)));
     // A range shows everything in it (the reader asked for 6 months, not a
     // sample). Shuffle so it isn't one date after another.
@@ -183,6 +206,7 @@ a.back-link:hover{text-decoration:underline}
     // The anchor day may lag the real today; say which day "Today" means.
     var note = session.length + ' question' + (session.length === 1 ? '' : 's');
     if (range === 'today' && ANCHOR) note += ' for ' + ANCHOR + (ANCHOR !== todayStr() ? ' (latest available day)' : '');
+    if (from && to) note += ' · ' + from + ' \u2192 ' + to;
     document.getElementById('pickerNote').textContent = note;
     if (olOpen) renderOneLiners();
     if (!session.length){ document.getElementById('quizQuestion').textContent = 'No questions for this selection.'; document.getElementById('quizOptions').innerHTML=''; document.getElementById('submitBtn').style.display='none'; document.getElementById('nextBtn').style.display='none'; document.getElementById('quizDate').textContent=''; return; }
@@ -422,7 +446,10 @@ a.back-link:hover{text-decoration:underline}
   }
 
   document.querySelectorAll('.range-btn').forEach(function(b){
-    b.addEventListener('click', function(){ setRange(b.dataset.range); document.getElementById('dateSelect').value=''; document.getElementById('customDate').value=''; select(b.dataset.range, null); });
+    b.addEventListener('click', function(){ setRange(b.dataset.range); document.getElementById('dateSelect').value=''; document.getElementById('customDate').value=''; document.getElementById('fromDate').value=''; document.getElementById('toDate').value=''; select(b.dataset.range, null); });
+  });
+  document.getElementById('applyRange').addEventListener('click', function(){
+    selectBetween(document.getElementById('fromDate').value, document.getElementById('toDate').value);
   });
   document.getElementById('olToggle').addEventListener('click', function(){
     olOpen = !olOpen;
