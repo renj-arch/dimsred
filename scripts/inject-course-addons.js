@@ -151,6 +151,16 @@ for (const [rel, items] of byFile) {
   // though the addon file holds them.
   const defaultTarget = clean.indexOf('<div class="lesson-body">') === -1 ? 'body' : 'lesson-body';
   const useBody = items.some((it) => String(it.entry.target || defaultTarget) === 'body');
+  // The three subject hubs (physics / chemistry / math) are directories, not
+  // lessons. Injecting the full depth addon into them turned a 35 KB hub into a
+  // 700+ KB wall of lesson prose ("content leaking onto the main page"). Keep
+  // the hub clean; the addon stays in the store for the lesson pages.
+  const relNorm = rel.replace(/\\/g, '/');
+  if (useBody && (/^(physics|chemistry|math)\.html$/.test(relNorm))) {
+    console.log('inject-course-addons: skipping body addon on hub ' + relNorm);
+    skipped++;
+    continue;
+  }
   const html = items.map((it) => it.html).join('\n');
 
   let out;

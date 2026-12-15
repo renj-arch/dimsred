@@ -59,8 +59,8 @@ const SYSTEM = 'You are a current-affairs question setter for an Indian governme
   'add a name, number, date, scheme, mission, designation or statistic the item does not contain — a plausible invented ' +
   'specific is a failure. If an item has no testable fact, list its number under "skip" instead of inventing one. Do not ' +
   'ask about the exam or how to study. Also give natural Hindi (Devanagari) versions: question_hi and options_hi (four, ' +
-  'same order as options) and explanation_hi. Reply with JSON only: {"questions":[{"n":<item number>,"question":"...",' +
-  '"options":["...","...","...","..."],"answer":<0-3>,"explanation":"...","question_hi":"...","options_hi":["...","...","...","..."],"explanation_hi":"..."}],"skip":[<item numbers>]}';
+  'same order as options) and explanation_hi, plus "relevance" ("high"|"medium"|"low") for exam importance. Reply with JSON only: {"questions":[{"n":<item number>,"question":"...",' +
+  '"options":["...","...","...","..."],"answer":<0-3>,"explanation":"...","question_hi":"...","options_hi":["...","...","...","..."],"explanation_hi":"...","relevance":"high|medium|low"}],"skip":[<item numbers>]}';
 
 async function generate(items) {
   const user = items.map((it, i) => (i + 1) + '. TITLE: ' + it.title + (it.points ? '\n   POINTS: ' + it.points : '')).join('\n\n');
@@ -142,6 +142,7 @@ async function main() {
           hint: '',
           source: 'oneliners',
           lesson: '',
+          relevance: /^(high|medium|low)$/.test(String(q.relevance || '').toLowerCase()) ? String(q.relevance).toLowerCase() : '',
         });
         // Make the day's coverage set aware of what we just added so a later
         // one-liner in the same run does not duplicate it.

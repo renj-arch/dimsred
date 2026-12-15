@@ -17,7 +17,9 @@ on:
         type: string
 
 concurrency:
-  group: language-course
+  # One group per language: otherwise a static group allows only one running +
+  # one pending run, and dispatching several languages cancels the extras.
+  group: language-course-${{ github.event.inputs.lang || 'malayalam' }}
   cancel-in-progress: false
 
 permissions:

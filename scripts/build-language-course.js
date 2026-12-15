@@ -25,7 +25,19 @@ const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
 const LANGS = {
-  malayalam: { name: 'Malayalam', native: 'മലയാളം', script: 'Malayalam' },
+  malayalam: { name: 'Malayalam', native: 'മലയാളം', script: 'Malayalam', range: '\\u0D00-\\u0D7F' },
+  hindi: { name: 'Hindi', native: 'हिन्दी', script: 'Devanagari', range: '\\u0900-\\u097F' },
+  marathi: { name: 'Marathi', native: 'मराठी', script: 'Devanagari', range: '\\u0900-\\u097F' },
+  sanskrit: { name: 'Sanskrit', native: 'संस्कृतम्', script: 'Devanagari', range: '\\u0900-\\u097F' },
+  tamil: { name: 'Tamil', native: 'தமிழ்', script: 'Tamil', range: '\\u0B80-\\u0BFF' },
+  telugu: { name: 'Telugu', native: 'తెలుగు', script: 'Telugu', range: '\\u0C00-\\u0C7F' },
+  kannada: { name: 'Kannada', native: 'ಕನ್ನಡ', script: 'Kannada', range: '\\u0C80-\\u0CFF' },
+  bengali: { name: 'Bengali', native: 'বাংলা', script: 'Bengali', range: '\\u0980-\\u09FF' },
+  assamese: { name: 'Assamese', native: 'অসমীয়া', script: 'Bengali', range: '\\u0980-\\u09FF' },
+  gujarati: { name: 'Gujarati', native: 'ગુજરાતી', script: 'Gujarati', range: '\\u0A80-\\u0AFF' },
+  odia: { name: 'Odia', native: 'ଓଡ଼ିଆ', script: 'Odia', range: '\\u0B00-\\u0B7F' },
+  punjabi: { name: 'Punjabi', native: 'ਪੰਜਾਬੀ', script: 'Gurmukhi', range: '\\u0A00-\\u0A7F' },
+  urdu: { name: 'Urdu', native: 'اردو', script: 'Perso-Arabic', range: '\\u0600-\\u06FF' },
 };
 
 const args = process.argv.slice(2);
@@ -182,6 +194,19 @@ function extractJson(text) {
   try { return JSON.parse(s.slice(a, b + 1)); } catch { return null; }
 }
 
+function normalizeBody(html) {
+  let s = String(html || '');
+  // Some replies reach us JSON-escaped (literal \" and \n) or still wrapped in
+  // {"html":"…"}. Undo one level and strip the wrapper so the page never ships
+  // escaped text or a stray JSON object.
+  if (/\\"|\\n/.test(s)) {
+    s = s.replace(/\\r\\n/g, '\n').replace(/\\n/g, '\n').replace(/\\t/g, '\t')
+      .replace(/\\\//g, '/').replace(/\\"/g, '"').replace(/\\\\/g, '\\');
+  }
+  s = s.replace(/\{?\s*"html"\s*:\s*"/g, '').replace(/"\s*\}\s*$/, '');
+  return s.trim();
+}
+
 async function generate(spec) {
   const router = require('./lib/ollama');
   let lastErr = null;
@@ -191,8 +216,8 @@ async function generate(spec) {
       res = await router.callLLM([
         { role: 'system', content: 'You write a graded language course for an adult beginner preparing for the UPSC compulsory Indian language paper. You return only JSON.' },
         { role: 'user', content:
-          'Write lesson "' + spec.title + '" of a ' + meta.name + ' course for beginners.\n' +
-          'Focus: ' + spec.focus + '\n' +
+          'Write lesson "' + spec.title + '" of a ' + meta.name + ' (' + meta.script + ' script) course for beginners.\n' +
+          'Focus: ' + String(spec.focus).replace(/Malayalam/g, meta.name) + '\n' +
           'Rules: use <h2> section headings and <p> paragraphs; use <table> for any paradigm or vocabulary list; ' +
           'include Malayalam words in <span lang="ml">…</span> with transliteration and English gloss; ' +
           'include at least two exercises and one exam note in a <div class="tip-box"><div class="tip-title">Exam note</div><div class="tip-text">…</div></div>; ' +
@@ -208,13 +233,18 @@ async function generate(spec) {
     let html = obj && typeof obj.html === 'string' ? obj.html.trim() : '';
     // Some replies put the section straight in the text instead of JSON.
     if (!html && /<h2/i.test(text)) html = text.replace(/^\s*```(?:html)?\s*/i, '').replace(/```\s*$/, '').trim();
+    html = normalizeBody(html);
     const problems = [];
     if (!/<h2/i.test(html)) problems.push('no h2');
     const minParas = /translation|vocabulary|grammar/i.test(spec.focus) ? 3 : 6;
     if ((html.match(/<p\b/gi) || []).length < minParas) problems.push('too few paragraphs');
     if ((html.match(/\w+/g) || []).length < 450) problems.push('too short');
     if (/<script|<a\s|<img/i.test(html)) problems.push('disallowed markup');
-    if (!/[\u0d00-\u0d7f]/.test(html)) problems.push('no Malayalam script');
+    if (!new RegExp('[' + meta.range + ']').test(html)) problems.push('no ' + meta.name + ' (' + meta.script + ') script');
+    // A truncated reply leaves an opening tag with no close. Reject it so the
+    // lesson is retried instead of shipping a broken page.
+    const bal = (t) => (html.match(new RegExp('<' + t + '\\b', 'gi')) || []).length === (html.match(new RegExp('</' + t + '>', 'gi')) || []).length;
+    if (!bal('p') || !bal('table') || !bal('div')) problems.push('unbalanced tags');
     if (!problems.length) return html;
     lastErr = new Error(problems.join('; '));
   }
@@ -269,7 +299,7 @@ async function main() {
   for (const spec of queue) {
     if ((Date.now() - started) / 60000 > DEADLINE_MIN) break;
     let body;
-    if (spec.id === '01') body = scriptLesson();
+    if (spec.id === '01' && LANG === 'malayalam') body = scriptLesson();
     else {
       try { body = await generate(spec); }
       catch (e) {
