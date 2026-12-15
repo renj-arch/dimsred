@@ -56,10 +56,25 @@ jobs:
         with:
           node-version: 22
 
-      - name: Python + pypdf (QP parser)
+      - name: Python + pypdf + OCR (scanned QP fallback)
         run: |
           python3 --version
-          pip install --user pypdf
+          pip install --user pypdf pymupdf pytesseract pillow
+          sudo apt-get update
+          sudo apt-get install -y tesseract-ocr
+
+      # A scanned QP has no text layer, so pypdf extracts nothing and the parser
+      # answers "no-english-pages". OCR it first (cached in data/ocr-cache, which
+      # parse_qp falls back to). Bounded: text-layer PDFs are skipped.
+      - name: OCR the scanned question paper (when it has no text layer)
+        timeout-minutes: 45
+        run: |
+          PID="${{ inputs.paper_id }}"
+          if [ -n "$PID" ]; then
+            python3 scripts/ocr-paper.py "$PID"
+          else
+            python3 scripts/ocr-paper.py
+          fi
 
       - name: Solve official paper with the agent
         timeout-minutes: 125
@@ -122,6 +137,7 @@ jobs:
           git add data/papers.json papers.html
           [ -f data/paper-solve-candidates.json ] && git add data/paper-solve-candidates.json || true
           [ -f data/official-paper-sources.json ] && git add data/official-paper-sources.json || true
+          [ -d data/ocr-cache ] && git add -f data/ocr-cache || true
           if git diff --cached --quiet; then
             echo "nothing changed (no candidates survived the gate) — skipping publish"
             exit 0
