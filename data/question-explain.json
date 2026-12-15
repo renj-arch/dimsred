@@ -8392,6 +8392,83 @@
    },
    "verified": true,
    "at": "2026-12-15T20:13:18.097Z"
+  },
+  "statements no cat is dog all dogs are animals conclusions i no cat is animal ii some animals are dogs": {
+   "correct": "Only II follows",
+   "whyCorrect": "All dogs are animals, so dogs are a subset of animals and II follows; the premises do not establish any cat-animal relation, so I does not follow.",
+   "wrong": {
+    "A": "I is not forced because cats may be animals outside dogs, while II does follow, so 'only I' is false.",
+    "C": "I does not follow since cats could be animals; therefore 'both follow' is false.",
+    "D": "II follows from all dogs being animals, so 'neither follows' is false."
+   },
+   "verified": true,
+   "at": "2026-12-15T20:43:18.689Z"
+  },
+  "statements all books are pages no page is a cover conclusions i no book is a cover ii some pages are books": {
+   "correct": "Both follow",
+   "whyCorrect": "I: books⊆pages and pages∩covers=∅, so books∩covers=∅. II: 'All books are pages' converts by limitation to 'Some pages are books'.",
+   "wrong": {
+    "A": "Misses II: All books are pages converts by limitation to Some pages are books, so II also follows.",
+    "B": "Misses I: since all books are pages and no page is a cover, no book can be a cover.",
+    "D": "Both conclusions are valid, so neither-follows is false."
+   },
+   "verified": true,
+   "at": "2026-12-15T20:45:56.704Z"
+  },
+  "statements all birds are animals all animals are living beings conclusions i all birds are living beings ii some living beings are birds": {
+   "correct": "Both follow",
+   "whyCorrect": "Chain rule gives I (birds⊆animals⊆living beings); conversion with existential import gives II (some living beings are birds).",
+   "wrong": {
+    "A": "A is wrong because it ignores II, which follows by converting 'All birds are living beings' to 'Some living beings are birds'.",
+    "B": "B is wrong because it misses the transitive inclusion that makes I follow: birds are animals and animals are living beings.",
+    "D": "D is wrong because both conclusions are valid; I follows by transitivity and II by conversion/existential import."
+   },
+   "verified": true,
+   "at": "2026-12-15T20:48:11.417Z"
+  },
+  "statements all tigers are mammals no mammal is a reptile conclusions i no tiger is a reptile ii some mammals are tigers": {
+   "correct": "Both follow",
+   "whyCorrect": "All tigers are mammals and no mammal is a reptile, so tigers cannot be reptiles (I); those tigers are mammals, so some mammals are tigers (II).",
+   "wrong": {
+    "A": "II also follows: since all tigers are mammals, those tigers make some mammals tigers.",
+    "B": "I also follows: tigers are mammals, and no mammal is a reptile, so no tiger is a reptile.",
+    "D": "Both conclusions follow from the two statements, so neither-follows is false."
+   },
+   "verified": true,
+   "at": "2026-12-15T20:50:52.470Z"
+  },
+  "statements some vegetables are fruits no fruit is a grain conclusions i some vegetables are not grains ii some fruits are not grains": {
+   "correct": "Both follow",
+   "whyCorrect": "Some vegetables are fruits, and no fruit is a grain, so those vegetables are not grains; also some fruits exist and none are grains, so some fruits are not grains.",
+   "wrong": {
+    "A": "II also follows: 'Some vegetables are fruits' ensures some fruits exist, and no fruit is a grain.",
+    "B": "I also follows: the vegetables that are fruits cannot be grains, giving some vegetables not grains.",
+    "D": "Both conclusions follow from the overlap of vegetables/fruits and the exclusion of fruits from grains."
+   },
+   "verified": true,
+   "at": "2026-12-15T20:51:24.850Z"
+  },
+  "statements all balls are round some round objects are red conclusions i some balls are red ii some red objects are round": {
+   "correct": "Only II follows",
+   "whyCorrect": "From 'Some round objects are red', it follows that some red objects are round (II). I need not follow because the red round objects may not be balls.",
+   "wrong": {
+    "A": "I does not follow: red round objects need not be balls, while II does follow.",
+    "C": "I does not follow, so 'both follow' is false even though II follows.",
+    "D": "II definitely follows by conversion of 'some round objects are red', so 'neither' is false."
+   },
+   "verified": true,
+   "at": "2026-12-15T20:51:45.095Z"
+  },
+  "statements all students are hardworking some hardworking people are successful conclusions i some students are successful ii some successful people are hardwork": {
+   "correct": "Only II follows",
+   "whyCorrect": "Conclusion II follows by conversion of 'Some hardworking people are successful' to 'Some successful people are hardworking'; I is not guaranteed.",
+   "wrong": {
+    "A": "I does not follow because the successful hardworking people may be outside the student group, while II does follow.",
+    "C": "Both do not follow: I is only a possibility, not a certainty, though II is certain.",
+    "D": "Neither is false because conclusion II definitely follows by conversion of the particular statement."
+   },
+   "verified": true,
+   "at": "2026-12-15T20:52:11.498Z"
   }
  }
 }
