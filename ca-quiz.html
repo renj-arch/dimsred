@@ -123,6 +123,16 @@ a.back-link:hover{text-decoration:underline}
 
   function _ansKey(t){ return String(t||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().slice(0,90); }
   function isFlagged(t){ return !!AUDIT[_ansKey(t)]; }
+  // Exam relevance: the generator's own label when present, else a heuristic from
+  // the source/category (PIB / core CA areas -> high).
+  var CORE_CA = /polity|governance|economy|international|environment|science|scheme|appointment|summit|budget|defence|labour/i;
+  function relevanceOf(q){
+    if (q && (q.relevance === 'high' || q.relevance === 'medium' || q.relevance === 'low')) return q.relevance;
+    var src = String((q && q.source) || '').toLowerCase();
+    var cat = String((q && q.topic) || '');
+    if (/pib|official|government/.test(src) || CORE_CA.test(cat)) return 'high';
+    return 'medium';
+  }
   function loadAudit(){
     return fetch('data/answer-audit.json?' + Date.now())
       .then(function(r){ return r.ok ? r.json() : null; })
@@ -148,7 +158,8 @@ a.back-link:hover{text-decoration:underline}
         options_hi: Array.isArray(q.options_hi) ? q.options_hi.map(function(o){ return String(o); }) : [],
         explanation_hi: q.explanation_hi || '',
         topic: q.topic || q.subject || q.category || 'Current Affairs',
-        source: q.source || 'PIB'
+        source: q.source || 'PIB',
+        relevance: String(q.relevance || '').toLowerCase()
       };
     }).filter(function(q){
       if (q.question.length < 25) return false;
@@ -239,7 +250,7 @@ a.back-link:hover{text-decoration:underline}
     var qtext = (LANG === 'hi' && q.question_hi) ? q.question_hi : q.question;
     var qopts = (LANG === 'hi' && q.options_hi && q.options_hi.length === q.options.length) ? q.options_hi : q.options;
     document.getElementById('quizDate').textContent = q.date + ' · Question ' + (currentIndex+1) + ' of ' + session.length + (LANG === 'hi' ? ' · हिंदी' : '');
-    document.getElementById('quizTopic').textContent = q.topic + ' · ' + q.source + (isFlagged(qtext) ? ' · \u26a0 answer under review' : '');
+    document.getElementById('quizTopic').textContent = q.topic + ' · ' + q.source + ' · relevance: ' + relevanceOf(q) + (isFlagged(qtext) ? ' · \u26a0 answer under review' : '');
     document.getElementById('quizQuestion').textContent = (currentIndex+1) + '. ' + qtext;
     var optsEl = document.getElementById('quizOptions');
     optsEl.innerHTML = '';
@@ -509,7 +520,7 @@ a.back-link:hover{text-decoration:underline}
         '<div style="font-size:14px;font-weight:600;margin-bottom:6px">'+(i+1)+'. '+esc(qtext)+'</div>' +
         '<div style="font-size:13px">'+opts+'</div>' +
         (qexpl?'<div style="font-size:12px;color:var(--muted);margin-top:6px">\uD83D\uDCA1 '+esc(qexpl)+'</div>':'') +
-        '<div style="font-size:11px;color:var(--muted);margin-top:4px">'+esc(q.date)+' \u00b7 '+esc(q.topic)+(isFlagged(qtext)?' \u00b7 <span style="color:#f59e0b">\u26a0 answer under review</span>':'')+'</div>' +
+        '<div style="font-size:11px;color:var(--muted);margin-top:4px">'+esc(q.date)+' \u00b7 '+esc(q.topic)+' \u00b7 relevance: '+relevanceOf(q)+(isFlagged(qtext)?' \u00b7 <span style="color:#f59e0b">\u26a0 answer under review</span>':'')+'</div>' +
       '</div>';
     });
     if(showAllShown < session.length){

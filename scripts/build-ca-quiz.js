@@ -80,6 +80,7 @@ function normQuestion(q) {
     pubDate: date,
     source: String(q.source || ''),
     lesson: String(q.lesson || ''),
+    relevance: String(q.relevance || '').toLowerCase(),
   };
 }
 
