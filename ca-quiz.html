@@ -353,6 +353,9 @@ a.back-link:hover{text-decoration:underline}
       .catch(function(){ OL = null; });
   }
   var LESSON = null;
+  var LESSON_SORT = 'new';            // 'new' | 'exam' | 'relevance'
+  var LESSON_SEEN_KEY = 'lessonQuizSeenAt';
+  var LESSON_SEEN_AT = 0;             // captured when the panel opens
   function loadLessonQuiz(){
     return fetch('data/lesson-invented.json?' + Date.now())
       .then(function(r){ return r.ok ? r.json() : null; })
@@ -364,14 +367,32 @@ a.back-link:hover{text-decoration:underline}
     var qs = (LESSON && LESSON.questions) || [];
     if(!qs.length){ el.innerHTML = '<div class="empty">No lesson-made questions yet — the lane is still reading the courses.</div>'; return; }
     var rank = { high:0, medium:1, low:2 };
-    qs = qs.slice().sort(function(a,b){ var ra = rank[a.relevance]; var rb = rank[b.relevance]; if(ra==null) ra=3; if(rb==null) rb=3; return ra-rb; });
+    function rk(r){ var v = rank[r]; return v==null?3:v; }
+    function ts(q){ var t = Date.parse(q.generatedAt || ''); return isNaN(t)?0:t; }
+    function isNew(q){ return LESSON_SEEN_AT > 0 && ts(q) > LESSON_SEEN_AT; }
+    var sorters = {
+      // Newest first (default): the item you have not read yet sits at the top.
+      new: function(a,b){ return ts(b)-ts(a) || rk(a.relevance)-rk(b.relevance); },
+      exam: function(a,b){ return String(a.exams||'').toLowerCase().localeCompare(String(b.exams||'').toLowerCase()) || rk(a.relevance)-rk(b.relevance) || (ts(b)-ts(a)); },
+      relevance: function(a,b){ return rk(a.relevance)-rk(b.relevance) || (ts(b)-ts(a)); }
+    };
+    qs = qs.slice().sort(sorters[LESSON_SORT] || sorters.new);
+    var newCount = qs.filter(isNew).length;
     function pill(t){ return '<span style="display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;border:1px solid var(--border);color:var(--muted);margin:0 6px 0 0">'+esc(t)+'</span>'; }
+    var pills = '<span style="display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;background:rgba(59,130,246,.16);border:1px solid #1e3a8a;color:#93c5fd;margin:0 6px 0 0;font-weight:700">\uD83C\uDD95 NEW</span>';
+    var sorts = [['new','Newest first'],['exam','By exam'],['relevance','By relevance']].map(function(p){
+      var on = LESSON_SORT === p[0];
+      return '<button data-sort="'+p[0]+'" style="padding:5px 12px;border-radius:20px;font-size:12px;cursor:pointer;margin:0 6px 8px 0;border:1px solid '+(on?'var(--accent)':'var(--border)')+';background:'+(on?'rgba(59,130,246,.14)':'transparent')+';color:'+(on?'#fff':'var(--muted)')+'">'+p[1]+'</button>';
+    }).join('');
     var h = '<h2 style="font-size:18px;margin-bottom:4px">\uD83E\uDDE0 From your course lessons</h2>' +
-      '<p style="color:var(--muted);font-size:12px;margin-bottom:10px">'+qs.length+' questions written from lesson paragraphs — each tagged by form, relevance and exam.</p>';
+      '<p style="color:var(--muted);font-size:12px;margin-bottom:10px">'+qs.length+' questions written from lesson paragraphs — each tagged by form, relevance and exam.' +
+        (newCount ? ' <b style="color:var(--accent)">'+newCount+' new since your last visit.</b>' : '') + '</p>' +
+      '<div style="margin-bottom:8px">'+sorts+'</div>';
     qs.slice(0,300).forEach(function(q,i){
       var opts = (q.opts||[]).map(function(o,j){ var ok = (String(o).trim() === String(q.a||'').trim()); return '<div style="padding:4px 0;'+(ok?'color:var(--green);font-weight:600':'')+'">'+String.fromCharCode(65+j)+') '+esc(o)+(ok?' \u2713':'')+'</div>'; }).join('');
+      var d = q.generatedAt ? String(q.generatedAt).slice(0,10) : '';
       h += '<div style="padding:12px 0;border-bottom:1px solid var(--border)">' +
-        '<div style="margin-bottom:6px">' + (q.variant?pill(q.variant):'') + (q.relevance?pill('relevance: '+q.relevance):'') + (q.exams?pill('exam: '+q.exams):'') + '</div>' +
+        '<div style="margin-bottom:6px">' + (isNew(q)?pills:'') + (q.variant?pill(q.variant):'') + (q.relevance?pill('relevance: '+q.relevance):'') + (q.exams?pill('exam: '+q.exams):'') + (d?pill('\uD83D\uDCC5 '+d):'') + '</div>' +
         '<div style="font-size:14px;font-weight:600;margin-bottom:6px">'+(i+1)+'. '+esc(q.q)+'</div>' +
         '<div style="font-size:13px">'+opts+'</div>' +
         (q.solution?'<div style="font-size:12px;color:var(--muted);margin-top:6px">\uD83D\uDCA1 '+esc(q.solution)+'</div>':'') +
@@ -379,6 +400,9 @@ a.back-link:hover{text-decoration:underline}
         '</div>';
     });
     el.innerHTML = h;
+    el.querySelectorAll('[data-sort]').forEach(function(b){
+      b.addEventListener('click', function(){ LESSON_SORT = b.getAttribute('data-sort'); renderLessonQuiz(); });
+    });
   }
 
   document.querySelectorAll('.range-btn').forEach(function(b){
@@ -393,9 +417,19 @@ a.back-link:hover{text-decoration:underline}
   document.getElementById('lessonToggle').addEventListener('click', function(){
     var el = document.getElementById('lessonPanel');
     var open = el.style.display !== 'none';
-    el.style.display = open ? 'none' : 'block';
-    document.querySelector('.quiz-card').style.display = open ? '' : 'none';
-    if (!open) renderLessonQuiz();
+    if (!open) {
+      // Opening: remember what was already seen, so items added since the last
+      // visit get a NEW badge and sit at the top (newest-first sort).
+      try { LESSON_SEEN_AT = parseInt(localStorage.getItem(LESSON_SEEN_KEY) || '0', 10) || 0; } catch(e){ LESSON_SEEN_AT = 0; }
+      el.style.display = 'block';
+      document.querySelector('.quiz-card').style.display = 'none';
+      renderLessonQuiz();
+    } else {
+      // Closing: everything that was shown is now "seen".
+      try { localStorage.setItem(LESSON_SEEN_KEY, String(Date.now())); } catch(e){}
+      el.style.display = 'none';
+      document.querySelector('.quiz-card').style.display = '';
+    }
   });
   document.getElementById('langToggle').addEventListener('click', function(){
     LANG = (LANG === 'en') ? 'hi' : 'en';
