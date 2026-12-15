@@ -8084,6 +8084,72 @@
    },
    "verified": true,
    "at": "2026-12-15T17:52:33.900Z"
+  },
+  "a person starts from point p walks 8 m towards north then turns right and walks 6 m then turns right and walks 8 m and finally turns left and walks 3 m consider": {
+   "correct": "1 and 3 only",
+   "whyCorrect": "Final position is (9,0): 9 m east of P, not south; total distance = 8+6+8+3 = 25 m, so statements 1 and 3 are true.",
+   "wrong": {
+    "A": "Statement 2 is false because the final position has zero north-south displacement from P, not 3 m south.",
+    "C": "Statement 2 is false, and statement 1 is true because the final position is 9 m east of P.",
+    "D": "Statement 2 is false because the final position is level with P, not 3 m south."
+   },
+   "verified": true,
+   "at": "2026-12-15T18:02:59.555Z"
+  },
+  "five friends a b c d and e sit in a straight row facing north c is at one end e is second to the left of c a is immediately to the right of b d is not adjacent ": {
+   "correct": "None of these",
+   "whyCorrect": "Arrangement is B-A-E-D-C; all three statements are false, so none are true.",
+   "wrong": {
+    "A": "Statement 1 is false: B is at position 1, while E occupies the middle position 3.",
+    "B": "Statement 2 is false: A is at position 2 and D at position 4, so A is left of D.",
+    "C": "Statement 3 is false: E is at position 3 and C at position 5, with D between them."
+   },
+   "verified": true,
+   "at": "2026-12-15T18:03:44.973Z"
+  },
+  "match list i with list ii and select the correct code list i number series a 2 6 12 20 30 b 1 4 9 16 25 c 3 7 15 31 63 d 5 11 23 47 95 list ii next term 1 36 2 ": {
+   "correct": "A-2, B-1, C-3, D-4",
+   "whyCorrect": "A: differences 4,6,8,10,12 give 42; B: squares give 36; C: ×2+1 gives 127; D: ×2+1 gives 191, so A-2, B-1, C-3, D-4.",
+   "wrong": {
+    "A": "It wrongly matches A to 36 and B to 42; A should be 42 and B should be 36.",
+    "B": "It swaps C and D: C follows ×2+1 to 127, while D follows ×2+1 to 191.",
+    "D": "Every pairing is wrong: A=42, B=36, C=127, D=191, not 36,42,191,127."
+   },
+   "verified": true,
+   "at": "2026-12-15T18:04:30.578Z"
+  },
+  "in a multi attribute matrix puzzle a relational clue states the engineer likes cricket how should this clue be processed during constraint propagation": {
+   "correct": "Intersect the candidate sets of the two linked attributes for that entity; if the intersection becomes a singleton, fix the value and cascade eliminations",
+   "whyCorrect": "Intersect the engineer's candidate sets for the two linked attributes; if the intersection is a singleton, fix that value and cascade eliminations.",
+   "wrong": {
+    "A": "Direct assignment skips candidate-set intersection and constraint checks; the clue alone does not justify fixing both attributes without propagation.",
+    "C": "Eliminating values for all entities over-propagates; eliminations should be confined to the linked entity's candidate sets.",
+    "D": "The clue is positive, not negative; it supports engineer–cricket rather than removing that pair from entities."
+   },
+   "verified": true,
+   "at": "2026-12-15T18:15:53.131Z"
+  },
+  "a hybrid puzzle includes an arithmetic constraint the sum of the floor numbers of three persons equals 12 each person occupies a distinct floor from 1 to 5 what": {
+   "correct": "Combine the arithmetic constraint with the permutation of distinct values to prune domains",
+   "whyCorrect": "The sum must be enforced together with the all-different floor assignment, using both to eliminate invalid candidate combinations.",
+   "wrong": {
+    "A": "Treating them as independent ignores their interaction and can leave invalid or unpruned assignments.",
+    "C": "Distinctness is still required; the sum alone does not guarantee three different floors.",
+    "D": "Floors must be distinct from 1 to 5, so allowing repeats violates the stated rule."
+   },
+   "verified": true,
+   "at": "2026-12-15T18:16:18.428Z"
+  },
+  "adding conditional clues arithmetic constraints or optimisation objectives makes the general puzzle problem np complete however exam instances are bounded what ": {
+   "correct": "Depth‑first search with constraint propagation (maintaining arc consistency) and MRV heuristic",
+   "whyCorrect": "Bounded instances suit backtracking: depth-first search with constraint propagation (MAC) prunes domains, and MRV picks the most constrained variable first, cutting search.",
+   "wrong": {
+    "A": "Exhaustive permutation enumeration is factorial and ignores constraints, so it is impractical under time pressure.",
+    "C": "Topological sorting only orders DAG dependencies; it cannot solve general constraint puzzles with cycles or arithmetic constraints.",
+    "D": "Hopcroft-Karp solves bipartite matching only, not general constraint-satisfaction puzzles with arbitrary clues and objectives."
+   },
+   "verified": true,
+   "at": "2026-12-15T18:16:45.906Z"
   }
  }
 }
