@@ -5969,6 +5969,208 @@ function generateDotSituationQuestion(diff) {
   return { question:it.d, answer:it.a, options:it.o, hint:'Identify which regions are common to which shapes', timeLimit:12, type:'reasoning', techniqueLabel:'Dot Situation', intuition:'Each region in a Venn-like diagram belongs to a specific set of shapes. Find which shapes share the dot\'s region.' };
 }
 
+// ====== FIGURAL REASONING WITH REAL SVG FIGURES ======
+// The non-verbal drills above describe figures in words. These generators draw
+// them as inline SVG so the candidate actually sees a figure, the way the exam
+// presents it — figure series, figure analogy, mirror/water images, and
+// "count the triangles". Options are SVG too; mental.html renders an option as
+// HTML when it contains an <svg> (see _valHtml there).
+function _figPoly(pts, fill, stroke, sw) {
+  return '<polygon points="' + pts + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + sw + '"/>';
+}
+function _figShape(shape, o) {
+  o = o || {};
+  var S = o.size || 62, sw = o.sw || 2.6;
+  var stroke = o.stroke || '#e5e7eb', fill = o.fill || 'none';
+  var c = S / 2, pad = sw + 3, R = S / 2 - pad;
+  function poly(n, rot) {
+    var a = [];
+    for (var i = 0; i < n; i++) {
+      var ang = (rot == null ? -90 : rot) + i * 360 / n;
+      a.push((c + R * Math.cos(ang * Math.PI / 180)).toFixed(1) + ',' + (c + R * Math.sin(ang * Math.PI / 180)).toFixed(1));
+    }
+    return a.join(' ');
+  }
+  var body = '';
+  switch (shape) {
+    case 'circle':
+      body = '<circle cx="' + c + '" cy="' + c + '" r="' + R.toFixed(1) + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + sw + '"/>';
+      break;
+    case 'square':
+      body = '<rect x="' + pad + '" y="' + pad + '" width="' + (S - 2 * pad) + '" height="' + (S - 2 * pad) + '" rx="2" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + sw + '"/>';
+      break;
+    case 'triangle': body = _figPoly(poly(3, -90), fill, stroke, sw); break;
+    case 'pentagon': body = _figPoly(poly(5, -90), fill, stroke, sw); break;
+    case 'hexagon': body = _figPoly(poly(6, 0), fill, stroke, sw); break;
+    case 'heptagon': body = _figPoly(poly(7, -90), fill, stroke, sw); break;
+    case 'octagon': body = _figPoly(poly(8, 22.5), fill, stroke, sw); break;
+    case 'diamond': body = _figPoly(poly(4, -90), fill, stroke, sw); break;
+    case 'star': {
+      var p = [];
+      for (var si = 0; si < 10; si++) {
+        var rr = (si % 2 === 0) ? R : R * 0.42;
+        var ang = -90 + si * 36;
+        p.push((c + rr * Math.cos(ang * Math.PI / 180)).toFixed(1) + ',' + (c + rr * Math.sin(ang * Math.PI / 180)).toFixed(1));
+      }
+      body = _figPoly(p.join(' '), fill, stroke, sw);
+      break;
+    }
+    case 'plus': {
+      var t = R * 0.36;
+      body = '<path d="M ' + (c - t) + ' ' + (c - R) + ' h ' + (2 * t) + ' v ' + (R - t) + ' h ' + (R - t) + ' v ' + (2 * t) +
+        ' h ' + (-(R - t)) + ' v ' + (R - t) + ' h ' + (-2 * t) + ' v ' + (-(R - t)) + ' h ' + (-(R - t)) + ' v ' + (-2 * t) +
+        ' h ' + (R - t) + ' z" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + sw + '"/>';
+      break;
+    }
+    case 'arrow':
+      body = '<g transform="rotate(' + (o.rot || 0) + ' ' + c + ' ' + c + ')"><path d="M ' + (c - R) + ' ' + (c - R * 0.33) +
+        ' h ' + (R * 1.05) + ' v ' + (-R * 0.34) + ' l ' + (R * 0.72) + ' ' + (R * 0.67) + ' l ' + (-R * 0.72) + ' ' + (R * 0.67) +
+        ' v ' + (-R * 0.34) + ' h ' + (-R * 1.05) + ' z" fill="' + (o.fill || stroke) + '" stroke="' + stroke + '" stroke-width="' + (sw - 1) + '"/></g>';
+      break;
+    default:
+      body = '<circle cx="' + c + '" cy="' + c + '" r="' + R.toFixed(1) + '" fill="none" stroke="' + stroke + '" stroke-width="' + sw + '"/>';
+  }
+  return '<svg viewBox="0 0 ' + S + ' ' + S + '" width="' + S + '" height="' + S + '" role="img" aria-label="' + shape + ' figure">' + body + '</svg>';
+}
+function _figLetter(ch, o) {
+  o = o || {};
+  var S = o.size || 62;
+  return '<svg viewBox="0 0 ' + S + ' ' + S + '" width="' + S + '" height="' + S + '" role="img" aria-label="letter ' + ch + '">' +
+    '<text x="' + (S / 2) + '" y="' + (S * 0.78) + '" text-anchor="middle" font-family="Georgia,serif" font-size="' + (S * 0.82) +
+    '" fill="#e5e7eb">' + ch + '</text></svg>';
+}
+var _FIG_NGON = { 3: 'triangle', 4: 'square', 5: 'pentagon', 6: 'hexagon', 7: 'heptagon', 8: 'octagon' };
+function _figRow(svgs) { return '<div class="fig-row">' + svgs.join('') + '</div>'; }
+function _figQMark() { return '<span class="fig-qmark">?</span>'; }
+function _flip(svg, kind) {
+  var t = kind === 'x' ? 'scaleX(-1)' : (kind === 'y' ? 'scaleY(-1)' : 'rotate(180deg)');
+  return '<span class="fig-xf" style="transform:' + t + '">' + svg + '</span>';
+}
+function _figOptionSet(correct, distractors) {
+  var seen = {}, out = [];
+  [correct].concat(distractors || []).forEach(function (o) { if (o != null && !seen[o]) { seen[o] = 1; out.push(o); } });
+  var pool = ['circle', 'square', 'triangle', 'pentagon', 'hexagon', 'star', 'plus', 'diamond', 'octagon'];
+  var gi = 0;
+  while (out.length < 4) { var s = _figShape(pool[gi++ % pool.length]); if (!seen[s]) { seen[s] = 1; out.push(s); } }
+  shuffle(out);
+  return { options: out, answer: correct };
+}
+
+function generateFigureSeriesSvg(diff) {
+  var variant = pick(['sides', 'rotate']);
+  if (variant === 'rotate') {
+    var step = pick([45, 90]);
+    var base = rand(0, 3) * step;
+    var angs = [base, base + step, base + 2 * step, base + 3 * step];
+    var nextAng = base + 4 * step;
+    var shown = angs.map(function (a) { return _figShape('arrow', { rot: a, fill: '#93c5fd' }); });
+    var correct = _figShape('arrow', { rot: nextAng, fill: '#93c5fd' });
+    var set = _figOptionSet(correct, [
+      _figShape('arrow', { rot: nextAng - step, fill: '#93c5fd' }),
+      _figShape('arrow', { rot: nextAng + step, fill: '#93c5fd' }),
+      _figShape('arrow', { rot: nextAng + 2 * step, fill: '#93c5fd' })
+    ]);
+    return {
+      question: 'Study the sequence. The arrow rotates in the same direction each step. Which figure comes next?' + _figRow(shown.concat([_figQMark()])),
+      answer: set.answer, options: set.options,
+      hint: 'Notice the direction the arrow turns each time and the size of the turn.',
+      solution: 'The arrow rotates ' + step + '° clockwise each step, so the next figure is turned ' + (nextAng % 360) + '° from the start.',
+      timeLimit: 20, type: 'reasoning', techniqueLabel: 'Figure Series — rotation',
+      intuition: 'For a rotating series, fix the direction (clockwise/anti-clockwise) and the angle, then continue.'
+    };
+  }
+  var start = rand(3, 5);
+  if (start + 4 > 8) start = 3;
+  var seq = [start, start + 1, start + 2, start + 3];
+  var next = start + 4;
+  var shown = seq.map(function (n) { return _figShape(_FIG_NGON[n]); });
+  var correct = _figShape(_FIG_NGON[next]);
+  var set2 = _figOptionSet(correct, [
+    _figShape(_FIG_NGON[next - 1]),
+    _FIG_NGON[next + 1] ? _figShape(_FIG_NGON[next + 1]) : _figShape('circle'),
+    _FIG_NGON[next + 2] ? _figShape(_FIG_NGON[next + 2]) : _figShape('star')
+  ]);
+  return {
+    question: 'Study the sequence. Which figure comes next?' + _figRow(shown.concat([_figQMark()])),
+    answer: set2.answer, options: set2.options,
+    hint: 'Count the number of sides in each figure.',
+    solution: 'The figures have ' + seq.join(', ') + ' sides — one more each step — so the next figure has ' + next + ' sides.',
+    timeLimit: 20, type: 'reasoning', techniqueLabel: 'Figure Series — count sides',
+    intuition: 'Count a fixed property (sides, lines, dots). The rule is usually add-one, rotate, or shade-toggle.'
+  };
+}
+
+function generateFigureAnalogySvg(diff) {
+  var a = rand(3, 4);
+  var b = a + 1, c = b + 1, d = c + 1;
+  if (d > 8) { a = 3; b = 4; c = 5; d = 6; }
+  var A = _figShape(_FIG_NGON[a]), B = _figShape(_FIG_NGON[b]), C = _figShape(_FIG_NGON[c]);
+  var correct = _figShape(_FIG_NGON[d]);
+  var set = _figOptionSet(correct, [
+    _figShape(_FIG_NGON[c]),
+    _FIG_NGON[d + 1] ? _figShape(_FIG_NGON[d + 1]) : _figShape('star'),
+    _FIG_NGON[d - 1] ? _figShape(_FIG_NGON[d - 1]) : _figShape('circle')
+  ]);
+  var row = '<div class="fig-row">' + A + '<span class="fig-op">:</span>' + B + '<span class="fig-op">::</span>' + C + '<span class="fig-op">:</span>' + _figQMark() + '</div>';
+  return {
+    question: 'Choose the figure that completes the analogy.' + row,
+    answer: set.answer, options: set.options,
+    hint: 'Find how the first figure changes into the second, then apply the same change to the third.',
+    solution: 'The first figure (' + a + ' sides) becomes a ' + b + '-sided figure — one side is added. Applying the same rule to the ' + c + '-sided figure gives a ' + d + '-sided figure.',
+    timeLimit: 22, type: 'reasoning', techniqueLabel: 'Figure Analogy',
+    intuition: 'In figure analogy, name the single change from A to B, then apply it to C.'
+  };
+}
+
+function generateMirrorSvg(diff) {
+  var kind = pick(['mirror', 'water']);
+  var ch = pick(['F', 'G', 'R', 'P', 'J', 'L']);
+  var base = _figLetter(ch);
+  var correct = kind === 'mirror' ? _flip(base, 'x') : _flip(base, 'y');
+  var set = _figOptionSet(correct, [
+    base,
+    kind === 'mirror' ? _flip(base, 'y') : _flip(base, 'x'),
+    _flip(base, 'r')
+  ]);
+  var label = kind === 'mirror' ? 'mirror image (left–right)' : 'water image (top–bottom)';
+  return {
+    question: 'Which is the ' + label + ' of this figure?' + _figRow([base]),
+    answer: set.answer, options: set.options,
+    hint: kind === 'mirror' ? 'A mirror flips left and right.' : 'A water reflection flips top and bottom.',
+    solution: 'The ' + label + ' reflects the figure across the ' + (kind === 'mirror' ? 'vertical' : 'horizontal') + ' axis: left and right swap' + (kind === 'water' ? ', top and bottom swap' : '') + '.',
+    timeLimit: 18, type: 'reasoning', techniqueLabel: kind === 'mirror' ? 'Mirror Image' : 'Water Image',
+    intuition: 'Mirror = flip across a vertical axis (left↔right). Water = flip across a horizontal axis (top↔bottom).'
+  };
+}
+
+function generateCountFiguresSvg(diff) {
+  var k = (diff >= 6 ? rand(3, 4) : rand(2, 3)); // base segments
+  var S = 150, pad = 22, sw = 2.2, stroke = '#e5e7eb';
+  var apexX = S / 2, apexY = pad, baseY = S - pad, leftX = pad, rightX = S - pad;
+  var lines = '<polygon points="' + apexX + ',' + apexY + ' ' + rightX + ',' + baseY + ' ' + leftX + ',' + baseY + '" fill="none" stroke="' + stroke + '" stroke-width="' + sw + '"/>';
+  for (var i = 1; i < k; i++) {
+    var bx = leftX + (rightX - leftX) * i / k;
+    lines += '<line x1="' + apexX + '" y1="' + apexY + '" x2="' + bx.toFixed(1) + '" y2="' + baseY + '" stroke="' + stroke + '" stroke-width="' + sw + '"/>';
+  }
+  var svg = '<svg viewBox="0 0 ' + S + ' ' + S + '" width="' + S + '" height="' + S + '" role="img" aria-label="triangle divided into ' + k + ' parts">' + lines + '</svg>';
+  var answer = k * (k + 1) / 2;
+  var opts = [answer, answer + k, answer - 1, answer + 2].map(function (n) { return String(n); });
+  var seen = {}, uniq = [];
+  opts.forEach(function (o) { if (!seen[o]) { seen[o] = 1; uniq.push(o); } });
+  var extra = answer + 3;
+  while (uniq.length < 4) { if (!seen[String(extra)]) { seen[String(extra)] = 1; uniq.push(String(extra)); } extra++; }
+  var correct = String(answer);
+  shuffle(uniq);
+  return {
+    question: 'The base of the triangle is divided into ' + k + ' equal parts by lines drawn from the top vertex. How many triangles are there in the figure?' + _figRow([svg]),
+    answer: correct, options: uniq,
+    hint: 'Count every size of triangle, not just the smallest ones.',
+    solution: 'With ' + k + ' parts on the base there are ' + (k + 1) + ' base points; each pair of base points with the top vertex makes a triangle, giving ' + answer + '.',
+    timeLimit: 30, type: 'reasoning', techniqueLabel: 'Counting Figures',
+    intuition: 'Counting figures = choose the base points: number of triangles = C(' + (k + 1) + ',2) = ' + answer + '.'
+  };
+}
+
 // ====== ADDITIONAL INDIA BIX COVERAGE ======
 
 function generateHeightDistanceQuestion(diff, layer) {
@@ -7711,6 +7913,10 @@ function generateReasoningQuestion(diff, subMode) {
     image_analysis: generateImageAnalysisQuestion,
     water_images: generateWaterImagesQuestion,
     dot_situation: generateDotSituationQuestion,
+    figure_series: function(d){ return generateFigureSeriesSvg(Math.max(d || 1, 5)); },
+    figure_analogy: function(d){ return generateFigureAnalogySvg(Math.max(d || 1, 5)); },
+    mirror_svg: function(d){ return generateMirrorSvg(Math.max(d || 1, 5)); },
+    count_figures: function(d){ return generateCountFiguresSvg(Math.max(d || 1, 6)); },
     making_judgments: generateMakingJudgmentsQuestion,
     logical_problems: generateLogicalProblemsQuestion,
     logical_games: generateLogicalGamesQuestion,
@@ -7724,7 +7930,7 @@ function generateReasoningQuestion(diff, subMode) {
     verbal_analogy: generateVerbalAnalogyQuestion,
     number_coding: generateNumberCodingQuestion,
   };
-  var topic = subMode || pick(['pattern_flash','coding_flash','logic_snap','direction_sense','blood_relations','ranking_grid','floor_puzzle','linear_seating','circular_seating','scheduling','input_output','mirror_image','dice_cube','calendar','clock','alphabet_arrange','critical_reasoning','decision_making','venn_diagram','letter_symbol_series','artificial_language','matching_definitions','cause_effect','essential_part','theme_detection','statement_argument','statement_assumption','statement_conclusion','embedded_images','figure_matrix','paper_folding','paper_cutting','rule_detection','grouping_images','image_analysis','water_images','dot_situation','making_judgments','logical_problems','logical_games','analyzing_arguments','logical_deduction','character_puzzles','verification_truth','analytical_reasoning','pattern_completion','shape_construction','verbal_analogy','number_coding']);
+  var topic = subMode || pick(['pattern_flash','coding_flash','logic_snap','direction_sense','blood_relations','ranking_grid','floor_puzzle','linear_seating','circular_seating','scheduling','input_output','mirror_image','dice_cube','calendar','clock','alphabet_arrange','critical_reasoning','decision_making','venn_diagram','letter_symbol_series','artificial_language','matching_definitions','cause_effect','essential_part','theme_detection','statement_argument','statement_assumption','statement_conclusion','embedded_images','figure_matrix','paper_folding','paper_cutting','rule_detection','grouping_images','image_analysis','water_images','dot_situation','making_judgments','logical_problems','logical_games','analyzing_arguments','logical_deduction','character_puzzles','verification_truth','analytical_reasoning','pattern_completion','shape_construction','verbal_analogy','number_coding','figure_series','figure_analogy','mirror_svg','count_figures']);
   var gen = genMap[topic];
   if (gen) {
     var result, attempts = 0;
