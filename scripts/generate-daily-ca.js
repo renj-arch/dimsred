@@ -64,10 +64,10 @@ const SYSTEM = 'You are a current-affairs question setter for an Indian civil-se
   'specific is a failure. If an item has no testable/factual content, list its number under "skip" rather than ' +
   'inventing one. Do not ask about the exam or how to study. ' +
   'Also give natural Hindi (Devanagari) versions: question_hi, options_hi (four, same order as options), explanation_hi. ' +
-  'Also give a short "topic" label and 2-4 digest bullets (parallel bullets_en / bullets_hi) for the item. ' +
+  'Also give "relevance" ("high"|"medium"|"low") for how likely a government exam is to ask the item, a short "topic" label and 2-4 digest bullets (parallel bullets_en / bullets_hi) for the item. ' +
   'Reply with JSON only: {"questions":[{"n":<item number>,"question":"...","question_hi":"...","options":["...","...","...","..."],' +
   '"options_hi":["...","...","...","..."],"answer":<0-3>,"explanation":"...","explanation_hi":"...","oneline_en":"...","oneline_hi":"...",' +
-  '"topic":"short topic label","bullets_en":["...","..."],"bullets_hi":["...","..."]}],"skip":[<item numbers>]}';
+  '"relevance":"high|medium|low","topic":"short topic label","bullets_en":["...","..."],"bullets_hi":["...","..."]}],"skip":[<item numbers>]}';
 
 async function generate(items) {
   const user = items.map((it, i) => (i + 1) + '. TITLE: ' + it.title + '\n   DESCRIPTION: ' + it.description).join('\n\n');
@@ -150,6 +150,7 @@ async function main() {
           hint: '',
           source: 'PIB',
           lesson: '',
+          relevance: /^(high|medium|low)$/.test(String(q.relevance || '').toLowerCase()) ? String(q.relevance).toLowerCase() : '',
         });
         state.items[hash(it.raw.link || it.raw.title)] = target;
         added++;

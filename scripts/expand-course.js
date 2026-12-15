@@ -315,10 +315,31 @@ function collectGaps() {
   // Widest coverage first: a key shared by five exams is five pages for one
   // generation. Ties break alphabetically for deterministic runs.
   gaps.sort(function (a, b) {
+    var ta = itemThin(a) ? 0 : 1, tb = itemThin(b) ? 0 : 1;
+    if (ta !== tb) return ta - tb;
     if (b.examCount !== a.examCount) return b.examCount - a.examCount;
     return a.key < b.key ? -1 : a.key > b.key ? 1 : 0;
   });
   return gaps;
+}
+
+// Priority boost from data/thin-course-queue.json (built by
+// build-thin-course-queue.js): a lesson whose course is a known stub is worked
+// ahead of a comfortable one, so the thinnest courses reach usable size first.
+var _thinCache = null;
+function thinSet() {
+  if (_thinCache) return _thinCache;
+  _thinCache = {};
+  try {
+    var q = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'thin-course-queue.json'), 'utf8'));
+    (q.queue || []).forEach(function (t) { var m = /^([^/]+)\/course\/(.+)$/.exec(t.dir); if (m) _thinCache[m[1] + '|' + m[2]] = 1; });
+  } catch (e) { /* no queue yet: no boost */ }
+  return _thinCache;
+}
+function itemThin(item) {
+  var s = thinSet();
+  for (var i = 0; i < (item.users || []).length; i++) { if (s[item.users[i].dir + '|' + item.mk]) return true; }
+  return false;
 }
 
 // Thin lessons: content exists but is a brief stub. The enrich role rewrites
@@ -356,7 +377,7 @@ function collectThins() {
       files: users.map(function (u) { return u.dir + '/course/' + mk + '/lesson-' + slug + '.html'; })
     });
   });
-  out.sort(function (a, b) { return a.oldLen - b.oldLen; });
+  out.sort(function (a, b) { var ta = itemThin(a) ? 0 : 1, tb = itemThin(b) ? 0 : 1; if (ta !== tb) return ta - tb; return a.oldLen - b.oldLen; });
   return out;
 }
 

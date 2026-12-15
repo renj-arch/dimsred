@@ -65,6 +65,7 @@ a.back-link:hover{text-decoration:underline}
       <button class="range-btn" data-range="month">1 Month</button>
       <button class="range-btn" data-range="6month">6 Months</button>
       <button class="range-btn" data-range="alldates">Latest day</button>
+      <button class="range-btn" data-range="year">1 Year</button>
       <button id="olToggle" style="padding:7px 14px;border-radius:20px;border:1px solid var(--accent2);background:transparent;color:var(--accent2);font-size:13px;cursor:pointer;margin-left:auto">📝 One-liners</button>
       <button id="lessonToggle" style="padding:7px 14px;border-radius:20px;border:1px solid var(--accent);background:transparent;color:var(--accent);font-size:13px;cursor:pointer">🧠 From lessons</button>
       <button id="langToggle" style="padding:7px 14px;border-radius:20px;border:1px solid var(--border);background:transparent;color:var(--muted);font-size:13px;cursor:pointer" title="English / हिंदी">EN / हिंदी</button>
@@ -73,6 +74,12 @@ a.back-link:hover{text-decoration:underline}
     <div class="row">
       <select id="dateSelect" title="Pick a specific date"></select>
       <input type="date" id="customDate" title="Custom date">
+    </div>
+    <div class="row" style="margin-top:8px">
+      <input type="date" id="fromDate" title="From date">
+      <span style="color:var(--muted);font-size:13px">to</span>
+      <input type="date" id="toDate" title="To date">
+      <button id="applyRange" style="padding:8px 16px;border-radius:8px;border:1px solid var(--accent);background:transparent;color:var(--accent);font-size:13px;cursor:pointer">Apply range</button>
     </div>
     <div class="note" id="pickerNote">Loading…</div>
   </div>
@@ -112,6 +119,26 @@ a.back-link:hover{text-decoration:underline}
   var score = 0;
   var answered = false;
   var LANG = 'en';        // 'en' | 'hi' — bilingual question view
+  var AUDIT = {};         // answer-audit: normalized question -> true (flagged)
+
+  function _ansKey(t){ return String(t||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().slice(0,90); }
+  function isFlagged(t){ return !!AUDIT[_ansKey(t)]; }
+  // Exam relevance: the generator's own label when present, else a heuristic from
+  // the source/category (PIB / core CA areas -> high).
+  var CORE_CA = /polity|governance|economy|international|environment|science|scheme|appointment|summit|budget|defence|labour/i;
+  function relevanceOf(q){
+    if (q && (q.relevance === 'high' || q.relevance === 'medium' || q.relevance === 'low')) return q.relevance;
+    var src = String((q && q.source) || '').toLowerCase();
+    var cat = String((q && q.topic) || '');
+    if (/pib|official|government/.test(src) || CORE_CA.test(cat)) return 'high';
+    return 'medium';
+  }
+  function loadAudit(){
+    return fetch('data/answer-audit.json?' + Date.now())
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(d){ (d && d.flagged || []).forEach(function(f){ if(f && f.question) AUDIT[_ansKey(f.question)] = true; }); })
+      .catch(function(){ AUDIT = {}; });
+  }
   var autoTimer = null;   // 3-second auto-advance after answering
 
   function norm(d){
@@ -131,7 +158,8 @@ a.back-link:hover{text-decoration:underline}
         options_hi: Array.isArray(q.options_hi) ? q.options_hi.map(function(o){ return String(o); }) : [],
         explanation_hi: q.explanation_hi || '',
         topic: q.topic || q.subject || q.category || 'Current Affairs',
-        source: q.source || 'PIB'
+        source: q.source || 'PIB',
+        relevance: String(q.relevance || '').toLowerCase()
       };
     }).filter(function(q){
       if (q.question.length < 25) return false;
@@ -174,7 +202,23 @@ a.back-link:hover{text-decoration:underline}
     else if (range === 'week'){ session = within(7); }
     else if (range === 'month'){ session = within(30); }
     else if (range === '6month'){ session = within(182); }
+    else if (range === 'year'){ session = within(365); }
     else { session = ALL.slice(); }
+    finishSelect(range);
+  }
+
+  // A custom from→to window (a whole year, or back to 2020 as the backfill fills
+  // it). Both ends inclusive.
+  function selectBetween(from, to){
+    if (!from && !to) return;
+    if (!from) from = '0000-01-01';
+    if (!to) to = '9999-12-31';
+    if (from > to){ var t = from; from = to; to = t; }
+    session = ALL.filter(function(q){ return q.date && q.date >= from && q.date <= to; });
+    finishSelect('range', from, to);
+  }
+
+  function finishSelect(range, from, to){
     LAST_DATES = Array.from(new Set(session.map(function(q){ return q.date; }).filter(Boolean)));
     // A range shows everything in it (the reader asked for 6 months, not a
     // sample). Shuffle so it isn't one date after another.
@@ -183,6 +227,7 @@ a.back-link:hover{text-decoration:underline}
     // The anchor day may lag the real today; say which day "Today" means.
     var note = session.length + ' question' + (session.length === 1 ? '' : 's');
     if (range === 'today' && ANCHOR) note += ' for ' + ANCHOR + (ANCHOR !== todayStr() ? ' (latest available day)' : '');
+    if (from && to) note += ' · ' + from + ' \u2192 ' + to;
     document.getElementById('pickerNote').textContent = note;
     if (olOpen) renderOneLiners();
     if (!session.length){ document.getElementById('quizQuestion').textContent = 'No questions for this selection.'; document.getElementById('quizOptions').innerHTML=''; document.getElementById('submitBtn').style.display='none'; document.getElementById('nextBtn').style.display='none'; document.getElementById('quizDate').textContent=''; return; }
@@ -205,7 +250,7 @@ a.back-link:hover{text-decoration:underline}
     var qtext = (LANG === 'hi' && q.question_hi) ? q.question_hi : q.question;
     var qopts = (LANG === 'hi' && q.options_hi && q.options_hi.length === q.options.length) ? q.options_hi : q.options;
     document.getElementById('quizDate').textContent = q.date + ' · Question ' + (currentIndex+1) + ' of ' + session.length + (LANG === 'hi' ? ' · हिंदी' : '');
-    document.getElementById('quizTopic').textContent = q.topic + ' · ' + q.source;
+    document.getElementById('quizTopic').textContent = q.topic + ' · ' + q.source + ' · relevance: ' + relevanceOf(q) + (isFlagged(qtext) ? ' · \u26a0 answer under review' : '');
     document.getElementById('quizQuestion').textContent = (currentIndex+1) + '. ' + qtext;
     var optsEl = document.getElementById('quizOptions');
     optsEl.innerHTML = '';
@@ -422,7 +467,10 @@ a.back-link:hover{text-decoration:underline}
   }
 
   document.querySelectorAll('.range-btn').forEach(function(b){
-    b.addEventListener('click', function(){ setRange(b.dataset.range); document.getElementById('dateSelect').value=''; document.getElementById('customDate').value=''; select(b.dataset.range, null); });
+    b.addEventListener('click', function(){ setRange(b.dataset.range); document.getElementById('dateSelect').value=''; document.getElementById('customDate').value=''; document.getElementById('fromDate').value=''; document.getElementById('toDate').value=''; select(b.dataset.range, null); });
+  });
+  document.getElementById('applyRange').addEventListener('click', function(){
+    selectBetween(document.getElementById('fromDate').value, document.getElementById('toDate').value);
   });
   document.getElementById('olToggle').addEventListener('click', function(){
     olOpen = !olOpen;
@@ -472,7 +520,7 @@ a.back-link:hover{text-decoration:underline}
         '<div style="font-size:14px;font-weight:600;margin-bottom:6px">'+(i+1)+'. '+esc(qtext)+'</div>' +
         '<div style="font-size:13px">'+opts+'</div>' +
         (qexpl?'<div style="font-size:12px;color:var(--muted);margin-top:6px">\uD83D\uDCA1 '+esc(qexpl)+'</div>':'') +
-        '<div style="font-size:11px;color:var(--muted);margin-top:4px">'+esc(q.date)+' \u00b7 '+esc(q.topic)+'</div>' +
+        '<div style="font-size:11px;color:var(--muted);margin-top:4px">'+esc(q.date)+' \u00b7 '+esc(q.topic)+' \u00b7 relevance: '+relevanceOf(q)+(isFlagged(qtext)?' \u00b7 <span style="color:#f59e0b">\u26a0 answer under review</span>':'')+'</div>' +
       '</div>';
     });
     if(showAllShown < session.length){
@@ -492,17 +540,17 @@ a.back-link:hover{text-decoration:underline}
   document.getElementById('submitBtn').addEventListener('click', submitAnswer);
   document.getElementById('nextBtn').addEventListener('click', nextQuestion);
 
-  Promise.all([loadQuiz(), loadOneLiners(), loadLessonQuiz()]).then(function(){
+  Promise.all([loadQuiz(), loadOneLiners(), loadLessonQuiz(), loadAudit()]).then(function(){
     if(!ALL.length) return;
     DATES = uniqDates();
     ANCHOR = DATES.length ? DATES[0].date : todayStr();
     buildDateSelect();
-    // Honour ?date=YYYY-MM-DD or ?range=today|week|month|6month from the home page.
+    // Honour ?date=YYYY-MM-DD or ?range=today|week|month|6month|year from the home page.
     var params = new URLSearchParams(location.search);
     var pd = params.get('date');
     var pr = params.get('range');
     if (pd && /^\d{4}-\d{2}-\d{2}$/.test(pd)){ setRange(''); document.getElementById('dateSelect').value = pd; select(null, pd); }
-    else if (pr && ['today','week','month','6month','alldates'].indexOf(pr) !== -1){ setRange(pr); select(pr, null); }
+    else if (pr && ['today','week','month','6month','year','alldates'].indexOf(pr) !== -1){ setRange(pr); select(pr, null); }
     else { select('today', null); }
   });
 })();
