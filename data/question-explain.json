@@ -8150,6 +8150,50 @@
    },
    "verified": true,
    "at": "2026-12-15T18:16:45.906Z"
+  },
+  "in a circular table with 8 equally spaced seats a sits opposite b if a is anchored at seat 1 which seat must b occupy": {
+   "correct": "Seat 5",
+   "whyCorrect": "With 8 equally spaced seats, opposite seats are 4 positions apart; from seat 1, adding 4 gives seat 5.",
+   "wrong": {
+    "A": "Seat 4 is only 3 seats away from seat 1, so it is not opposite.",
+    "C": "Seat 6 is 5 positions away (or 3 the other way), not the opposite seat.",
+    "D": "Seat 7 is 6 positions away (or 2 the other way), not opposite seat 1."
+   },
+   "verified": true,
+   "at": "2026-12-15T18:35:15.115Z"
+  },
+  "when multiple step size clues are given on a circular arrangement which invariant must be checked to avoid inconsistency": {
+   "correct": "The parity (even/odd) of the distance between any two persons must be consistent across all clues",
+   "whyCorrect": "On a circle, distances between the same pair via different step clues must have the same parity; otherwise the clues contradict each other.",
+   "wrong": {
+    "A": "Sum of step sizes is not a circular-arrangement invariant; it need not equal the number of persons.",
+    "C": "Step sizes can be any positive integers; primality is irrelevant and not required.",
+    "D": "Clockwise vs anticlockwise distance depends on direction; neither is universally smaller."
+   },
+   "verified": true,
+   "at": "2026-12-15T18:43:39.453Z"
+  },
+  "in a puzzle where each profession allows only a subset of colours what propagation technique removes a profession value when none of its allowed colours remain": {
+   "correct": "Support-count propagation from child to parent",
+   "whyCorrect": "Support-count propagation from child to parent removes a profession value exactly when its allowed-colour child domain has zero remaining supports.",
+   "wrong": {
+    "A": "Simple domain intersection only prunes shared values; it does not track when a profession's allowed-colour child set becomes empty.",
+    "C": "Flow-based global cardinality filtering enforces global count constraints, not this local parent-value support removal.",
+    "D": "SAT encoding with cardinality networks is a solving/encoding method, not the propagation technique described."
+   },
+   "verified": true,
+   "at": "2026-12-15T18:44:55.019Z"
+  },
+  "how should the conditional clue if a sits at position 3 then b is a doctor be encoded in a sat smt model": {
+   "correct": "As an implication clause (x_A,3 → y_B,Doctor)",
+   "whyCorrect": "Conditional 'if...then' maps to logical implication between Boolean literals: x_A,3 → y_B,Doctor, equivalent to ¬x_A,3 ∨ y_B,Doctor.",
+   "wrong": {
+    "A": "A binary constraint only forbids/permits pairs; it does not encode the one-way conditional unless expressed as implication.",
+    "C": "Cardinality limits total doctors, not the specific A-position-to-B-profession dependency.",
+    "D": "Parity constrains counts/modulo, unrelated to a conditional dependency between two assignments."
+   },
+   "verified": true,
+   "at": "2026-12-15T18:47:31.808Z"
   }
  }
 }
