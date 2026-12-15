@@ -59,21 +59,31 @@ async function main() {
   if (!news || !Array.isArray(news.sections)) { console.error('no news.json'); process.exitCode = 1; return; }
   const day = String(news.generatedAt || new Date().toISOString()).slice(0, 10);
 
-  // Prefer exam-relevant sections; walk them in order, newest items first.
+  // National, exam-relevant sections first, then every other national section,
+  // then the state sections (state-specific items should become questions too).
   const WANT = ['top', 'national', 'international', 'polity', 'business', 'economy', 'science', 'tech', 'environment', 'defence', 'law', 'health', 'education', 'sports'];
+  const all = news.sections.slice();
   const byId = {};
-  news.sections.forEach((s) => { byId[s.id] = s; });
+  all.forEach((s) => { byId[s.id] = s; });
+  const national = all.filter((s) => s.id.indexOf('state:') !== 0);
+  const states = all.filter((s) => s.id.indexOf('state:') === 0);
+  const ordered = [];
+  WANT.forEach((id) => { const s = national.filter((x) => x.id === id)[0]; if (s) ordered.push(s); });
+  national.forEach((s) => { if (ordered.indexOf(s) < 0) ordered.push(s); });
+  states.forEach((s) => ordered.push(s));
+  const emptyImportant = ['defence', 'law', 'environment', 'economy'].filter((id) => { const s = byId[id]; return s && (s.items || []).length === 0; });
+  if (emptyImportant.length) console.warn('news-to-ca: NOTE empty feed section(s): ' + emptyImportant.join(', '));
+
   const picks = [];
   const seen = new Set();
-  for (const id of WANT) {
-    const s = byId[id]; if (!s) continue;
+  for (const s of ordered) {
     for (const it of (s.items || [])) {
       const title = clean(it.title);
       if (!title || title.length < 30) continue;
       const key = title.toLowerCase().slice(0, 80);
       if (seen.has(key)) continue;
       seen.add(key);
-      picks.push({ section: s.title || id, title, summary: clean(it.summary).slice(0, 400), link: it.link || '' });
+      picks.push({ section: s.title || s.id, title, summary: clean(it.summary).slice(0, 400), link: it.link || '' });
       if (picks.length >= LIMIT) break;
     }
     if (picks.length >= LIMIT) break;

@@ -146,6 +146,14 @@ jobs:
       - name: Refresh news.html from the live PIB feed
         run: node scripts/build-news-from-pib.js
 
+      # Snapshot the wire by date so past days stay browsable (RSS itself is
+      # current-only; older history comes from the Wikipedia CA backfill).
+      - name: Snapshot today's news wire into a dated archive
+        run: |
+          D=$(node -e "try{console.log(require('./data/news.json').generatedAt.slice(0,10))}catch(e){console.log(new Date().toISOString().slice(0,10))}")
+          mkdir -p data/news-archive
+          [ -f data/news.json ] && cp data/news.json "data/news-archive/$D.json" && echo "snapshot data/news-archive/$D.json"
+
       - name: Publish
         if: always()
         env:
@@ -157,5 +165,6 @@ jobs:
           for f in data/questions/generated/daily-ca.json data/ca-daily-state.json data/current-affairs-quiz.json data/ca-oneliners.json data/news.json; do
             git add -f -- "$f" 2>/dev/null || true
           done
+          git add -f data/news-archive 2>/dev/null || true
           if git diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
           bash scripts/ci-push.sh "daily-ca: model's own current-affairs questions for the day"
