@@ -119,6 +119,16 @@ a.back-link:hover{text-decoration:underline}
   var score = 0;
   var answered = false;
   var LANG = 'en';        // 'en' | 'hi' — bilingual question view
+  var AUDIT = {};         // answer-audit: normalized question -> true (flagged)
+
+  function _ansKey(t){ return String(t||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().slice(0,90); }
+  function isFlagged(t){ return !!AUDIT[_ansKey(t)]; }
+  function loadAudit(){
+    return fetch('data/answer-audit.json?' + Date.now())
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(d){ (d && d.flagged || []).forEach(function(f){ if(f && f.question) AUDIT[_ansKey(f.question)] = true; }); })
+      .catch(function(){ AUDIT = {}; });
+  }
   var autoTimer = null;   // 3-second auto-advance after answering
 
   function norm(d){
@@ -229,7 +239,7 @@ a.back-link:hover{text-decoration:underline}
     var qtext = (LANG === 'hi' && q.question_hi) ? q.question_hi : q.question;
     var qopts = (LANG === 'hi' && q.options_hi && q.options_hi.length === q.options.length) ? q.options_hi : q.options;
     document.getElementById('quizDate').textContent = q.date + ' · Question ' + (currentIndex+1) + ' of ' + session.length + (LANG === 'hi' ? ' · हिंदी' : '');
-    document.getElementById('quizTopic').textContent = q.topic + ' · ' + q.source;
+    document.getElementById('quizTopic').textContent = q.topic + ' · ' + q.source + (isFlagged(qtext) ? ' · \u26a0 answer under review' : '');
     document.getElementById('quizQuestion').textContent = (currentIndex+1) + '. ' + qtext;
     var optsEl = document.getElementById('quizOptions');
     optsEl.innerHTML = '';
@@ -499,7 +509,7 @@ a.back-link:hover{text-decoration:underline}
         '<div style="font-size:14px;font-weight:600;margin-bottom:6px">'+(i+1)+'. '+esc(qtext)+'</div>' +
         '<div style="font-size:13px">'+opts+'</div>' +
         (qexpl?'<div style="font-size:12px;color:var(--muted);margin-top:6px">\uD83D\uDCA1 '+esc(qexpl)+'</div>':'') +
-        '<div style="font-size:11px;color:var(--muted);margin-top:4px">'+esc(q.date)+' \u00b7 '+esc(q.topic)+'</div>' +
+        '<div style="font-size:11px;color:var(--muted);margin-top:4px">'+esc(q.date)+' \u00b7 '+esc(q.topic)+(isFlagged(qtext)?' \u00b7 <span style="color:#f59e0b">\u26a0 answer under review</span>':'')+'</div>' +
       '</div>';
     });
     if(showAllShown < session.length){
@@ -519,17 +529,17 @@ a.back-link:hover{text-decoration:underline}
   document.getElementById('submitBtn').addEventListener('click', submitAnswer);
   document.getElementById('nextBtn').addEventListener('click', nextQuestion);
 
-  Promise.all([loadQuiz(), loadOneLiners(), loadLessonQuiz()]).then(function(){
+  Promise.all([loadQuiz(), loadOneLiners(), loadLessonQuiz(), loadAudit()]).then(function(){
     if(!ALL.length) return;
     DATES = uniqDates();
     ANCHOR = DATES.length ? DATES[0].date : todayStr();
     buildDateSelect();
-    // Honour ?date=YYYY-MM-DD or ?range=today|week|month|6month from the home page.
+    // Honour ?date=YYYY-MM-DD or ?range=today|week|month|6month|year from the home page.
     var params = new URLSearchParams(location.search);
     var pd = params.get('date');
     var pr = params.get('range');
     if (pd && /^\d{4}-\d{2}-\d{2}$/.test(pd)){ setRange(''); document.getElementById('dateSelect').value = pd; select(null, pd); }
-    else if (pr && ['today','week','month','6month','alldates'].indexOf(pr) !== -1){ setRange(pr); select(pr, null); }
+    else if (pr && ['today','week','month','6month','year','alldates'].indexOf(pr) !== -1){ setRange(pr); select(pr, null); }
     else { select('today', null); }
   });
 })();

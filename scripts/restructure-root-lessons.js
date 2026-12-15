@@ -23,7 +23,19 @@ function splitParagraphs(html) {
     const text = inner.replace(/<[^>]+>/g, '');
     if (text.length < MIN_SPLIT) return whole;
     // Split on sentence end followed by whitespace, keeping inline tags intact.
-    const parts = inner.split(/(?<=[.!?])\s+(?=[A-Z0-9“"(])/);
+    let parts = inner.split(/(?<=[.!?])\s+(?=[A-Z0-9“"(])/);
+    if (parts.length <= 1) {
+      // Run-on sentence (one huge sentence with no full stops): break at clause
+      // boundaries and group a few clauses per paragraph.
+      const clauses = inner.split(/,\s+(?=[a-z(])/);
+      if (clauses.length <= 2) return whole;
+      parts = [];
+      for (let i = 0; i < clauses.length; i += 3) {
+        let chunk = clauses.slice(i, i + 3).join(', ');
+        if (i + 3 < clauses.length) chunk += ',';
+        parts.push(chunk);
+      }
+    }
     if (parts.length <= 1) return whole;
     const out = [];
     for (let i = 0; i < parts.length; i += CHUNK_SENTENCES) {
