@@ -67,7 +67,9 @@
     timerId: null,
     started: false,
     submitted: false,
-    totalTime: 0
+    totalTime: 0,
+    sections: [],       // [{name, color, indices:[qIndex,…]}]
+    sectionOf: {}       // qIndex -> section position
   };
 
   var els = {
@@ -90,7 +92,17 @@
     introPanel: document.getElementById('introPanel'),
     startBtn: document.getElementById('startBtn'),
     paperTitle: document.getElementById('paperTitle'),
-    paperMeta: document.getElementById('paperMeta')
+    paperMeta: document.getElementById('paperMeta'),
+    introTitle: document.getElementById('introTitle'),
+    introDesc: document.getElementById('introDesc'),
+    introQuestions: document.getElementById('introQuestions'),
+    introMarks: document.getElementById('introMarks'),
+    introMinutes: document.getElementById('introMinutes'),
+    introSections: document.getElementById('introSections'),
+    introList: document.getElementById('introList'),
+    sectionNav: document.getElementById('sectionNav'),
+    qSection: document.getElementById('qSection'),
+    testHeader: document.querySelector('.test-header')
   };
 
   function loadPaper() {
@@ -138,19 +150,120 @@
         var mq = document.getElementById('metaQuestions'); if (mq) mq.textContent = state.totalQuestions;
         var me = document.getElementById('metaExam'); if (me) me.textContent = (meta.exam || cfg().exam || 'Paper');
         var mt = document.getElementById('metaTime'); if (mt) mt.textContent = mins + ' min';
-        if (els.testWrapper) els.testWrapper.style.display = 'block';
+
         if (!state.questions.length) {
+          if (els.introPanel) els.introPanel.style.display = 'block';
           if (els.qText) els.qText.innerHTML = 'This paper has no questions. <a href="mock-test.html">Choose another paper →</a>';
           return;
         }
-        renderGrid();
-        startTimer();
-        showQuestion(0);
+
+        // Real exam window: show the instructions screen first. The timer only
+        // starts when the candidate presses Start Test (see beginTest), so the
+        // clock never runs while they are reading the rules.
+        buildSections(d);
+        updateTimerDisplay();
+        renderIntro(d, meta, mins);
       })
       .catch(function (e) {
         console.error('Mock test: failed to load paper', e);
         if (els.qText) els.qText.innerHTML = 'Could not load this paper. <a href="mock-test.html">Browse papers →</a>';
       });
+  }
+
+  // Group the paper into its sections (in first-appearance order) so the runner
+  // can offer section-wise navigation and colour the palette.
+  function buildSections(d) {
+    var defs = Array.isArray(d.sections) ? d.sections : [];
+    var names = [];
+    state.questions.forEach(function (q) {
+      var name = q.section || '';
+      if (names.indexOf(name) < 0) names.push(name);
+    });
+    state.sections = names.map(function (name) {
+      var def = null;
+      for (var k = 0; k < defs.length; k++) { if (defs[k] && defs[k].name === name) { def = defs[k]; break; } }
+      return {
+        name: name || 'Section',
+        color: (def && def.color) || '#3b82f6',
+        indices: state.questions.map(function (q, i) { return (q.section || '') === name ? i : -1; })
+          .filter(function (i) { return i >= 0; })
+      };
+    });
+    state.sectionOf = {};
+    state.sections.forEach(function (s, si) { s.indices.forEach(function (i) { state.sectionOf[i] = si; }); });
+  }
+
+  // The instructions screen: paper stats, the rules, and a Start button. This is
+  // what gives the test a real exam feel before the clock begins.
+  function renderIntro(d, meta, mins) {
+    if (!els.introPanel) { beginTest(); return; }
+    var total = state.totalQuestions;
+    var hasMarks = typeof d.totalMarks === 'number' && d.totalMarks > 0;
+    var marks = hasMarks ? d.totalMarks : total;
+    var nSec = state.sections.length;
+    if (els.introTitle) els.introTitle.textContent = (meta.pageTitle || meta.paper || d.title || 'Mock Test');
+    if (els.introDesc) {
+      els.introDesc.textContent = d.pageDesc || d.meta ||
+        ((meta.exam ? meta.exam + ' mock test' : 'Full-length mock test') + ' with a timer, section-wise navigation and detailed solutions.');
+    }
+    if (els.introQuestions) els.introQuestions.textContent = total;
+    if (els.introMarks) els.introMarks.textContent = marks;
+    if (els.introMinutes) els.introMinutes.textContent = mins;
+    if (els.introSections) els.introSections.textContent = nSec || 1;
+    var negative = d.negativeNote || (d.negativeMarking ? ('Negative marking: ' + d.negativeMarking + ' for each wrong answer.') : '');
+    var list = [
+      'The test has ' + (nSec > 1 ? nSec + ' sections with a total of ' : '') + total + ' question' + (total === 1 ? '' : 's') + '.',
+      'You have ' + mins + ' minutes. The timer starts only when you press Start Test.',
+      hasMarks ? ('The test carries a total of ' + marks + ' marks.') : 'Each question carries its indicated marks.',
+      negative,
+      'You can mark questions for review and move freely between sections and questions.',
+      'Use the question palette to see which questions are answered, not answered, or marked.',
+      'The test will auto-submit when the time runs out.'
+    ].filter(Boolean);
+    if (els.introList) els.introList.innerHTML = list.map(function (x) { return '<li>' + x + '</li>'; }).join('');
+    if (els.testWrapper) els.testWrapper.style.display = 'none';
+    if (els.resultPanel) els.resultPanel.style.display = 'none';
+    els.introPanel.style.display = 'block';
+    window.scrollTo({ top: 0 });
+  }
+
+  // Start the test: hide the instructions, reveal the runner, start the clock.
+  function beginTest() {
+    if (els.introPanel) els.introPanel.style.display = 'none';
+    if (els.resultPanel) els.resultPanel.style.display = 'none';
+    if (els.testWrapper) els.testWrapper.style.display = 'block';
+    state.started = true;
+    renderSectionNav();
+    renderGrid();
+    startTimer();
+    showQuestion(0);
+  }
+
+  function renderSectionNav() {
+    if (!els.sectionNav) return;
+    if (state.sections.length <= 1) { els.sectionNav.style.display = 'none'; return; }
+    els.sectionNav.style.display = '';
+    els.sectionNav.innerHTML = '';
+    state.sections.forEach(function (s) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'section-tab';
+      b.style.borderLeftColor = s.color || '#3b82f6';
+      b.innerHTML = s.name + '<span class="st-count">' + s.indices.length + '</span>';
+      b.onclick = function () { if (s.indices.length) showQuestion(s.indices[0]); };
+      els.sectionNav.appendChild(b);
+    });
+    updateSectionNav();
+  }
+
+  function updateSectionNav() {
+    if (!els.sectionNav || state.sections.length <= 1) return;
+    var si = state.sectionOf[state.current];
+    var tabs = els.sectionNav.querySelectorAll('.section-tab');
+    for (var k = 0; k < tabs.length; k++) {
+      tabs[k].className = 'section-tab' + (k === si ? ' active' : '');
+      tabs[k].style.borderLeftColor = (state.sections[k] && state.sections[k].color) || '#3b82f6';
+    }
   }
 
   function renderGrid() {
@@ -161,6 +274,9 @@
       btn.type = 'button';
       btn.className = 'q-chip';
       btn.textContent = i + 1;
+      var _si = state.sectionOf ? state.sectionOf[i] : -1;
+      var _sec = (_si >= 0) ? state.sections[_si] : null;
+      if (_sec && state.sections.length > 1) { btn.style.borderLeftColor = _sec.color; btn.classList.add('section-body'); }
       btn.onclick = function () { showQuestion(i); };
       els.grid.appendChild(btn);
     });
@@ -205,10 +321,23 @@
       });
     }
     var _sb = document.getElementById('solutionBox'); if (_sb && _sb.parentNode) _sb.parentNode.removeChild(_sb);
+    if (els.qSection) {
+      var _si = state.sectionOf ? state.sectionOf[i] : -1;
+      var _sec = (_si >= 0) ? state.sections[_si] : null;
+      if (_sec && state.sections.length > 1) {
+        els.qSection.style.display = 'inline-block';
+        els.qSection.textContent = _sec.name;
+        els.qSection.style.borderColor = _sec.color;
+        els.qSection.style.color = _sec.color;
+      } else {
+        els.qSection.style.display = 'none';
+      }
+    }
     if (els.markBtn) {
-      els.markBtn.textContent = state.marked[i] ? 'Unmark' : 'Mark';
+      els.markBtn.textContent = state.marked[i] ? 'Unmark' : 'Mark for Review';
     }
     updateChipStates();
+    updateSectionNav();
     if (ANSWERS_MODE) revealAnswer();
     var _q = els.qText || els.testWrapper;
     if (_q && _q.getBoundingClientRect) {
@@ -276,7 +405,7 @@
 
   function toggleMark() {
     state.marked[state.current] = !state.marked[state.current];
-    if (els.markBtn) els.markBtn.textContent = state.marked[state.current] ? 'Unmark' : 'Mark';
+    if (els.markBtn) els.markBtn.textContent = state.marked[state.current] ? 'Unmark' : 'Mark for Review';
     updateChipStates();
   }
 
@@ -393,17 +522,25 @@
 
   // Wire up buttons
   function wire() {
-    if (els.startBtn) els.startBtn.onclick = function () {
-      if (els.introPanel) els.introPanel.style.display = 'none';
-      if (els.testWrapper) els.testWrapper.style.display = 'block';
-      startTimer();
-      showQuestion(0);
-    };
+    if (els.startBtn) els.startBtn.onclick = beginTest;
     if (els.markBtn) els.markBtn.onclick = toggleMark;
     if (els.nextBtn) els.nextBtn.onclick = next;
     if (els.prevBtn) els.prevBtn.onclick = prev;
-    if (els.submitBtn) els.submitBtn.onclick = submitTest;
-    if (els.revealBtn) els.revealBtn.onclick = revealAnswer;
+    if (els.submitBtn) els.submitBtn.onclick = function () {
+      if (ANSWERS_MODE || !state.started) { submitTest(); return; }
+      var attempted = Object.keys(state.answers).length;
+      var marked = Object.keys(state.marked).filter(function (k) { return state.marked[k]; }).length;
+      var ok = window.confirm(
+        'Submit the test?\n\nAnswered: ' + attempted + ' of ' + state.questions.length +
+        (marked ? '\nMarked for review: ' + marked : '') +
+        '\n\nOnce submitted you cannot change your answers.'
+      );
+      if (ok) submitTest();
+    };
+    if (els.revealBtn) {
+      if (ANSWERS_MODE) { els.revealBtn.onclick = revealAnswer; }
+      else { els.revealBtn.style.display = 'none'; }
+    }
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { wire(); loadPaper(); });
