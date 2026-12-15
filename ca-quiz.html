@@ -356,6 +356,15 @@ a.back-link:hover{text-decoration:underline}
   var LESSON_SORT = 'new';            // 'new' | 'exam' | 'relevance'
   var LESSON_SEEN_KEY = 'lessonQuizSeenAt';
   var LESSON_SEEN_AT = 0;             // captured when the panel opens
+  var LESSON_HIDE_OPTIONAL = false;   // hide optional-subject questions
+  // An optional-subject lesson lives under a path like
+  // upsc/course/opt-telugu/lesson-…. Tag it so a candidate who did not take
+  // that optional can hide it.
+  function optionalSubject(q){
+    var m = /\/(opt-[^/]+)\//i.exec(String((q && q.lesson) || ''));
+    if(!m) return '';
+    return m[1].replace(/^opt-/i, '').replace(/-/g, ' ').replace(/\b\w/g, function(c){ return c.toUpperCase(); });
+  }
   function loadLessonQuiz(){
     return fetch('data/lesson-invented.json?' + Date.now())
       .then(function(r){ return r.ok ? r.json() : null; })
@@ -378,6 +387,8 @@ a.back-link:hover{text-decoration:underline}
     };
     qs = qs.slice().sort(sorters[LESSON_SORT] || sorters.new);
     var newCount = qs.filter(isNew).length;
+    var optCount = qs.filter(function(q){ return optionalSubject(q); }).length;
+    if (LESSON_HIDE_OPTIONAL) qs = qs.filter(function(q){ return !optionalSubject(q); });
     function pill(t){ return '<span style="display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;border:1px solid var(--border);color:var(--muted);margin:0 6px 0 0">'+esc(t)+'</span>'; }
     var pills = '<span style="display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;background:rgba(59,130,246,.16);border:1px solid #1e3a8a;color:#93c5fd;margin:0 6px 0 0;font-weight:700">\uD83C\uDD95 NEW</span>';
     var sorts = [['new','Newest first'],['exam','By exam'],['relevance','By relevance']].map(function(p){
@@ -387,12 +398,15 @@ a.back-link:hover{text-decoration:underline}
     var h = '<h2 style="font-size:18px;margin-bottom:4px">\uD83E\uDDE0 From your course lessons</h2>' +
       '<p style="color:var(--muted);font-size:12px;margin-bottom:10px">'+qs.length+' questions written from lesson paragraphs — each tagged by form, relevance and exam.' +
         (newCount ? ' <b style="color:var(--accent)">'+newCount+' new since your last visit.</b>' : '') + '</p>' +
-      '<div style="margin-bottom:8px">'+sorts+'</div>';
+      '<div style="margin-bottom:8px">'+sorts+
+        (optCount ? '<label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);margin-bottom:8px;cursor:pointer"><input type="checkbox" id="hideOpt"'+(LESSON_HIDE_OPTIONAL?' checked':'')+'> Hide optional-subject questions ('+optCount+')</label>' : '') +
+      '</div>';
     qs.slice(0,300).forEach(function(q,i){
       var opts = (q.opts||[]).map(function(o,j){ var ok = (String(o).trim() === String(q.a||'').trim()); return '<div style="padding:4px 0;'+(ok?'color:var(--green);font-weight:600':'')+'">'+String.fromCharCode(65+j)+') '+esc(o)+(ok?' \u2713':'')+'</div>'; }).join('');
       var d = q.generatedAt ? String(q.generatedAt).slice(0,10) : '';
+      var opt = optionalSubject(q);
       h += '<div style="padding:12px 0;border-bottom:1px solid var(--border)">' +
-        '<div style="margin-bottom:6px">' + (isNew(q)?pills:'') + (q.variant?pill(q.variant):'') + (q.relevance?pill('relevance: '+q.relevance):'') + (q.exams?pill('exam: '+q.exams):'') + (d?pill('\uD83D\uDCC5 '+d):'') + '</div>' +
+        '<div style="margin-bottom:6px">' + (isNew(q)?pills:'') + (opt?pill('optional \u00b7 '+opt):'') + (q.variant?pill(q.variant):'') + (q.relevance?pill('relevance: '+q.relevance):'') + (q.exams?pill('exam: '+q.exams):'') + (d?pill('\uD83D\uDCC5 '+d):'') + '</div>' +
         '<div style="font-size:14px;font-weight:600;margin-bottom:6px">'+(i+1)+'. '+esc(q.q)+'</div>' +
         '<div style="font-size:13px">'+opts+'</div>' +
         (q.solution?'<div style="font-size:12px;color:var(--muted);margin-top:6px">\uD83D\uDCA1 '+esc(q.solution)+'</div>':'') +
@@ -403,6 +417,8 @@ a.back-link:hover{text-decoration:underline}
     el.querySelectorAll('[data-sort]').forEach(function(b){
       b.addEventListener('click', function(){ LESSON_SORT = b.getAttribute('data-sort'); renderLessonQuiz(); });
     });
+    var ho = document.getElementById('hideOpt');
+    if (ho) ho.onchange = function(){ LESSON_HIDE_OPTIONAL = this.checked; renderLessonQuiz(); };
   }
 
   document.querySelectorAll('.range-btn').forEach(function(b){
