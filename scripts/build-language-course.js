@@ -182,6 +182,19 @@ function extractJson(text) {
   try { return JSON.parse(s.slice(a, b + 1)); } catch { return null; }
 }
 
+function normalizeBody(html) {
+  let s = String(html || '');
+  // Some replies reach us JSON-escaped (literal \" and \n) or still wrapped in
+  // {"html":"…"}. Undo one level and strip the wrapper so the page never ships
+  // escaped text or a stray JSON object.
+  if (/\\"|\\n/.test(s)) {
+    s = s.replace(/\\r\\n/g, '\n').replace(/\\n/g, '\n').replace(/\\t/g, '\t')
+      .replace(/\\\//g, '/').replace(/\\"/g, '"').replace(/\\\\/g, '\\');
+  }
+  s = s.replace(/\{?\s*"html"\s*:\s*"/g, '').replace(/"\s*\}\s*$/, '');
+  return s.trim();
+}
+
 async function generate(spec) {
   const router = require('./lib/ollama');
   let lastErr = null;
@@ -208,6 +221,7 @@ async function generate(spec) {
     let html = obj && typeof obj.html === 'string' ? obj.html.trim() : '';
     // Some replies put the section straight in the text instead of JSON.
     if (!html && /<h2/i.test(text)) html = text.replace(/^\s*```(?:html)?\s*/i, '').replace(/```\s*$/, '').trim();
+    html = normalizeBody(html);
     const problems = [];
     if (!/<h2/i.test(html)) problems.push('no h2');
     const minParas = /translation|vocabulary|grammar/i.test(spec.focus) ? 3 : 6;
@@ -215,6 +229,10 @@ async function generate(spec) {
     if ((html.match(/\w+/g) || []).length < 450) problems.push('too short');
     if (/<script|<a\s|<img/i.test(html)) problems.push('disallowed markup');
     if (!/[\u0d00-\u0d7f]/.test(html)) problems.push('no Malayalam script');
+    // A truncated reply leaves an opening tag with no close. Reject it so the
+    // lesson is retried instead of shipping a broken page.
+    const bal = (t) => (html.match(new RegExp('<' + t + '\\b', 'gi')) || []).length === (html.match(new RegExp('</' + t + '>', 'gi')) || []).length;
+    if (!bal('p') || !bal('table') || !bal('div')) problems.push('unbalanced tags');
     if (!problems.length) return html;
     lastErr = new Error(problems.join('; '));
   }
