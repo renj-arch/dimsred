@@ -166,7 +166,7 @@ var defaultState = {
   },
   patternStats: { Analogy:{attempts:0,correct:0},Classification:{attempts:0,correct:0},Series:{attempts:0,correct:0},Coding:{attempts:0,correct:0},Syllogism:{attempts:0,correct:0},Inequality:{attempts:0,correct:0},Direction:{attempts:0,correct:0},'Blood Relation':{attempts:0,correct:0},Puzzle:{attempts:0,correct:0},'Data Sufficiency':{attempts:0,correct:0} },
   speedData: { Analogy:{time:0,count:0},Classification:{time:0,count:0},Series:{time:0,count:0},Coding:{time:0,count:0},Syllogism:{time:0,count:0},Inequality:{time:0,count:0},Direction:{time:0,count:0},'Blood Relation':{time:0,count:0},Puzzle:{time:0,count:0},'Data Sufficiency':{time:0,count:0} },
-  difficulty: { level: 1, accuracy: 0.5, questionsAtLevel: 0 },
+  difficulty: { level: 4, accuracy: 0.5, questionsAtLevel: 0 },
   badges: []
 };
 
@@ -1059,7 +1059,7 @@ function generateAnalogyQuestion(diff) {
     }
   ];
   var idx;
-  if (diff >= 5 && ty.length >= 4) {
+  if (diff >= 3 && ty.length >= 4) {
     idx = Math.random() < 0.7 ? rand(Math.max(0, ty.length - 3), ty.length - 1) : rand(0, ty.length - 1);
   } else {
     idx = rand(0, ty.length - 1);
@@ -1275,7 +1275,7 @@ function generateClassificationQuestion(diff) {
   ];
   var ty = rules;
   var idx;
-  if (diff >= 5 && ty.length >= 4) {
+  if (diff >= 3 && ty.length >= 4) {
     idx = Math.random() < 0.7 ? rand(Math.max(0, ty.length - 4), ty.length - 1) : rand(0, ty.length - 1);
   } else {
     idx = rand(0, ty.length - 1);
@@ -1337,7 +1337,7 @@ function generateSeriesQuestion(diff) {
   ];
   var ty = types;
   var idx;
-  if (diff >= 5 && ty.length >= 4) {
+  if (diff >= 3 && ty.length >= 4) {
     idx = Math.random() < 0.7 ? rand(Math.max(0, ty.length - 4), ty.length - 1) : rand(0, ty.length - 1);
   } else {
     idx = rand(0, ty.length - 1);
@@ -1379,7 +1379,7 @@ function generateCodingQuestion(diff) {
   ];
   var ty = schemes;
   var idx;
-  if (diff >= 5 && ty.length >= 6) {
+  if (diff >= 3 && ty.length >= 6) {
     idx = Math.random() < 0.7 ? rand(Math.max(0, ty.length - 4), ty.length - 1) : rand(0, ty.length - 1);
   } else {
     idx = rand(0, ty.length - 1);
@@ -1459,7 +1459,7 @@ function generateSyllogismQuestion(diff) {
   ];
   var ty = patterns;
   var idx;
-  if (diff >= 5 && ty.length >= 6) {
+  if (diff >= 3 && ty.length >= 6) {
     idx = Math.random() < 0.7 ? rand(Math.max(0, ty.length - 4), ty.length - 1) : rand(0, ty.length - 1);
   } else {
     idx = rand(0, ty.length - 1);
@@ -1622,7 +1622,7 @@ function generateInequalityQuestion(diff) {
 
   var ty = qTypes;
   var idx;
-  if (diff >= 5 && ty.length >= 6) {
+  if (diff >= 3 && ty.length >= 6) {
     idx = Math.random() < 0.7 ? rand(Math.max(0, ty.length - 3), ty.length - 1) : rand(0, ty.length - 1);
   } else {
     idx = rand(0, ty.length - 1);
@@ -1781,7 +1781,7 @@ function generateDirectionQuestion(diff) {
 
   // Selection logic
   var idx;
-  if (diff >= 5 && ty.length >= 4) {
+  if (diff >= 3 && ty.length >= 4) {
     idx = Math.random() < 0.7 ? rand(Math.max(0, ty.length - 2), ty.length - 1) : rand(0, ty.length - 1);
   } else {
     idx = rand(0, ty.length - 1);
@@ -1844,9 +1844,9 @@ function generateBloodRelationQuestion(diff) {
     var child3 = BLOOD_RELATION_NAMES[8];
     var spouse1 = BLOOD_RELATION_NAMES[9];
 
-    var maxTreeType = diff >= 5 ? 6 : 4;
+    var maxTreeType = diff >= 3 ? 6 : 4;
     var treeType;
-    if (diff >= 5) {
+    if (diff >= 3) {
       treeType = Math.random() < 0.7 ? rand(4, 6) : rand(0, 6);
     } else {
       treeType = rand(0, 4);
@@ -2160,7 +2160,7 @@ function generateDataSufficiencyQuestion(diff) {
       a: 'D: Either alone', sol: 'S1: MP = 1.4CP, SP = 1.4CP×0.8 = 1.12CP. Profit = 0.12CP = 96 → CP = 800. S2: CP = SP×100/(100+P%) = 672×100/112 = 600. Different answers but each alone works.' }
   ];
   var sIdx;
-  if (diff >= 5 && scenarios.length >= 4) {
+  if (diff >= 3 && scenarios.length >= 4) {
     sIdx = rand(0,1) ? rand(Math.max(0, scenarios.length - 3), scenarios.length - 1) : rand(0, scenarios.length - 1);
   } else {
     sIdx = rand(0, scenarios.length - 1);
@@ -2316,9 +2316,9 @@ function generateNumberSenseQuestion(diff, layer) {
     function(){ var n=rand(4,12); var d=n*n/100; return { q:'√'+d, a:n/10, hint:'√'+d+' = √('+n+'²/100) = '+n+'/10' }; }
   ];
   var ty = types;
-  if (layer === 'instinct') ty = ty.slice(0, 3);
+  if (layer === 'instinct' && diff < 4) ty = ty.slice(0, 3);
   var idx;
-  if (diff >= 5 && ty.length >= 6) {
+  if (diff >= 3 && ty.length >= 6) {
     idx = Math.random() < 0.7 ? rand(Math.max(0, ty.length - 4), ty.length - 1) : rand(0, ty.length - 1);
   } else {
     idx = rand(0, ty.length - 1);
@@ -2471,7 +2471,7 @@ function generateSimplificationQuestion(diff, layer) {
     function(){ var a=rand(2,5), b=rand(1,3); return { q: 'Simplify: (√' + (a*a*b) + ')^' + (b+1) + ' ÷ √' + b, a: Math.round(Math.pow(a * Math.sqrt(b), b+1) / Math.sqrt(b) * 100) / 100, hint: 'Express √' + (a*a*b) + ' = ' + a + '√' + b + ', then apply power', intuition: '√' + (a*a*b) + ' = ' + a + '√' + b + '. (' + a + '√' + b + ')^' + (b+1) + ' ÷ √' + b + ' = ' + a + '^' + (b+1) + ' × (√' + b + ')^' + (b+1-1) + ' = ' + Math.round(Math.pow(a, b+1) * Math.pow(b, b/2) * 100)/100 }; }
   ];
   var idx;
-  if (diff >= 5 && ty.length >= 4) {
+  if (diff >= 3 && ty.length >= 4) {
     idx = Math.random() < 0.7 ? rand(Math.max(0, ty.length - 4), ty.length - 1) : rand(0, ty.length - 1);
   } else {
     idx = rand(0, ty.length - 1);
@@ -2519,7 +2519,7 @@ function generateQuadraticQuestion(diff, layer) {
     function(){ var a=rand(1,3), b=rand(2,6); return { q:'If \u03b1,\u03b2 roots of x\u00b2-'+(a+b)+'x+'+(a*b)+'=0, find \u03b1\u00b2+\u03b2\u00b2', a:(a+b)*(a+b)-2*a*b, hint:'\u03b1\u00b2+\u03b2\u00b2=(\u03b1+\u03b2)\u00b2-2\u03b1\u03b2' }; }
   ];
   var idx;
-  if (diff >= 5 && ty.length >= 4) {
+  if (diff >= 3 && ty.length >= 4) {
     idx = Math.random() < 0.7 ? rand(Math.max(0, ty.length - 4), ty.length - 1) : rand(0, ty.length - 1);
   } else {
     idx = rand(0, ty.length - 1);
@@ -2554,7 +2554,7 @@ function generatePartnershipQuestion(diff, layer) {
     function(){ var a=rand(3,8)*1000, b=rand(4,9)*1000, p=rand(8,15)*1000; return { q: 'A:B = ' + a + ':' + b + '. A gets Rs' + Math.round(a*p/(a+b)) + '. Total profit?', a: p, hint: 'A share = (a/(a+b)) × total, so total = A share × (a+b)/a', intuition: 'Total = ' + Math.round(a*p/(a+b)) + ' × (' + a + '+' + b + ')/' + a + ' = ' + Math.round(a*p/(a+b)) + ' × ' + (a+b) + '/' + a + ' = Rs' + p }; }
   ];
   var idx;
-  if (diff >= 5 && ty.length >= 4) {
+  if (diff >= 3 && ty.length >= 4) {
     idx = Math.random() < 0.7 ? rand(Math.max(0, ty.length - 4), ty.length - 1) : rand(0, ty.length - 1);
   } else {
     idx = rand(0, ty.length - 1);
@@ -2602,7 +2602,7 @@ function generateSimpleInterestQuestion(diff, layer) {
     function(){ var p=rand(8000,25000), r1=rand(5,8), r2=rand(9,14), t=rand(2,5), si=Math.round(p*rand(6,12)/100*t); return { q:'Rs' + p + ' split: part at ' + r1 + '%, rest at ' + r2 + '% for ' + t + 'yr. Total SI = Rs' + si + '. Part at ' + r1 + '%?', a:Math.round((p*r2*t/100 - si)*100/((r2-r1)*t)), hint:'Let x at ' + r1 + '%. x×' + r1 + '×' + t + '/100 + (' + p + '-x)×' + r2 + '×' + t + '/100 = ' + si, intuition:'Part1 = (' + p*r2*t/100 + ' - ' + si + ')×100/((' + r2 + '-' + r1 + ')×' + t + ') = ' + Math.round((p*r2*t/100 - si)*100/((r2-r1)*t)) }; }
   ];
   var idx;
-  if (diff >= 5 && ty.length >= 4) {
+  if (diff >= 3 && ty.length >= 4) {
     idx = Math.random() < 0.7 ? rand(Math.max(0, ty.length - 4), ty.length - 1) : rand(0, ty.length - 1);
   } else {
     idx = rand(0, ty.length - 1);
@@ -2638,7 +2638,7 @@ function generateCompoundInterestQuestion(diff, layer) {
     function(){ var p=rand(50000,200000), r=rand(3,8); return { q: 'Population ' + p + ', grows ' + r + '% annually. Population after 2yr?', a: Math.round(p * Math.pow(1+r/100, 2)), hint: 'Use CI formula: P(1+r/100)^t', intuition: 'After 2yr = ' + p + '×(1+' + r/100 + ')² = ' + Math.round(p*Math.pow(1+r/100,2)) }; }
   ];
   var idx;
-  if (diff >= 5 && ty.length >= 4) {
+  if (diff >= 3 && ty.length >= 4) {
     idx = Math.random() < 0.7 ? rand(Math.max(0, ty.length - 4), ty.length - 1) : rand(0, ty.length - 1);
   } else {
     idx = rand(0, ty.length - 1);
@@ -2674,7 +2674,7 @@ function generateDiscountQuestion(diff, layer) {
     function(){ var w=rand(800,950), g=rand(10,20), cp=rand(100,300); var effCp=Math.round(cp*1000/w); var sp=Math.round(cp*(100+g)/100); return { q: 'CP=Rs' + cp + '/kg. Uses ' + w + 'g instead of 1kg. Wants ' + g + '% profit. MP for ' + rand(5,15) + '% discount?', a: Math.round(sp*100/(100-rand(5,15))), hint: 'Effective CP per kg = ' + effCp + '. Then SP for ' + g + '% profit = ' + sp + '. Then MP = SP/(1-discount)' }; }
   ];
   var idx;
-  if (diff >= 5 && ty.length >= 4) {
+  if (diff >= 3 && ty.length >= 4) {
     idx = Math.random() < 0.7 ? rand(Math.max(0, ty.length - 4), ty.length - 1) : rand(0, ty.length - 1);
   } else {
     idx = rand(0, ty.length - 1);
@@ -2709,7 +2709,7 @@ function generateRacesQuestion(diff, layer) {
     function(){ var l=rand(2,5)*200, sa=rand(5,9), sb=rand(4,7); return { q: 'Circular ' + l + 'm. A=' + sa + 'm/s, B=' + sb + 'm/s (same dir). First meet at starting point? Time?', a: Math.round(l / Math.abs(sa-sb)), hint: 'Time to first meeting = L/|sa-sb|. But to meet at start, need LCM of lap times', intuition: 'A lap time=' + l/sa + 's, B lap time=' + l/sb + 's. First meet at start = LCM(' + l/sa + ',' + l/sb + ')s. First meet anywhere = ' + Math.round(l/Math.abs(sa-sb)) + 's' }; }
   ];
   var idx;
-  if (diff >= 5 && ty.length >= 4) {
+  if (diff >= 3 && ty.length >= 4) {
     idx = Math.random() < 0.7 ? rand(Math.max(0, ty.length - 4), ty.length - 1) : rand(0, ty.length - 1);
   } else {
     idx = rand(0, ty.length - 1);
@@ -2976,7 +2976,7 @@ function generateMirrorImageQuestion(diff) {
     function(){ var l=['b','d','p','q'][rand(0,3)]; var w='A'; return { q: 'Mirror image of "' + l + '" followed by water image of the result?', a: ({b:'p',d:'q',p:'b',q:'d'})[l], hint: 'Mirror = left-right flip. Water = top-bottom flip. Combine both.', intuition: l + ' mirror → ' + ({b:'d',d:'b',p:'q',q:'p'})[l] + ', then water → ' + ({b:'p',d:'q',p:'b',q:'d'})[l] }; }
   ];
   var idx;
-  if (diff >= 5 && ty.length >= 4) {
+  if (diff >= 3 && ty.length >= 4) {
     idx = rand(0,1) ? rand(Math.max(0, ty.length - 3), ty.length - 1) : rand(0, ty.length - 1);
   } else {
     idx = rand(0, ty.length - 1);
@@ -3004,7 +3004,7 @@ function generateDiceCubeQuestion(diff) {
     function(){ var nums=[1,2,3,4,5,6]; shuffle(nums); var top=rand(1,6); var opp=7-top; var side=rand(1,6); while(side===top||side===opp)side=rand(1,6); var sum=top+side+rand(1,6); while(sum%2!==0)sum=top+side+rand(1,6); return { q: 'In a dice, top=' + top + ', front=' + side + '. Sum of numbers on the three visible faces (top, front, right) is ' + sum + '. Right face?', a: sum-top-side, hint: 'Visible faces sum = top + front + right. Subtract known values.', intuition: 'Given top=' + top + ', front=' + side + ', sum=' + sum + '. Right = ' + sum + ' - ' + top + ' - ' + side + ' = ' + (sum-top-side) }; }
   ];
   var idx;
-  if (diff >= 5 && ty.length >= 4) {
+  if (diff >= 3 && ty.length >= 4) {
     idx = rand(0,1) ? rand(Math.max(0, ty.length - 3), ty.length - 1) : rand(0, ty.length - 1);
   } else {
     idx = rand(0, ty.length - 1);
@@ -3106,7 +3106,7 @@ function generateCriticalReasoningQuestion(diff) {
     function(){ var hiddens=[{s:'"The government should ban single-use plastics to reduce ocean pollution."',a:'Banning single-use plastics will significantly reduce the amount of plastic entering the ocean'},{s:'"Companies should invest in renewable energy because it creates more jobs than fossil fuels."',a:'Creating more jobs is a desirable outcome for the economy'},{s:'"We should raise the retirement age because people are living longer."',a:'People who live longer are also healthy enough to work longer'}]; var h=hiddens[rand(0,2)]; return { q: 'Statement: "' + h.s + '"<br>Which is an assumption?', a: h.a, hint: 'An assumption is an unstated belief that must be true for the argument to hold', intuition: 'The assumption bridges the premise to the conclusion. If the assumption is false, the argument falls apart.' }; }
   ];
   var idx;
-  if (diff >= 5 && ty.length >= 4) {
+  if (diff >= 3 && ty.length >= 4) {
     idx = rand(0,1) ? rand(Math.max(0, ty.length - 3), ty.length - 1) : rand(0, ty.length - 1);
   } else {
     idx = rand(0, ty.length - 1);
@@ -3137,7 +3137,7 @@ function generateDecisionMakingQuestion(diff) {
     function(){ var budget=rand(50,100), costA=rand(20,40), costB=rand(20,40), costC=rand(15,35); var priority=['A','B','C'][rand(0,2)]; var canAfford=[budget>=costA,budget>=costB,budget>=costC]; var totalABC=costA+costB+costC; return { q: 'Budget=₹' + budget + 'L. Project A=₹' + costA + 'L, B=₹' + costB + 'L, C=₹' + costC + 'L. Priority=' + priority + '. Can fund all three?', a: totalABC<=budget?'Yes':'No', hint: 'Total cost of all projects must be within budget', intuition: 'A+B+C=' + totalABC + 'L, Budget=' + budget + 'L. ' + (totalABC<=budget?'Within':'Exceeds') + ' budget.' }; }
   ];
   var idx;
-  if (diff >= 5 && ty.length >= 4) {
+  if (diff >= 3 && ty.length >= 4) {
     idx = rand(0,1) ? rand(Math.max(0, ty.length - 3), ty.length - 1) : rand(0, ty.length - 1);
   } else {
     idx = rand(0, ty.length - 1);
@@ -3211,7 +3211,7 @@ function generateQuadraticComparisonQuestion(diff) {
   ];
   var ty = comps;
   var idx;
-  if (diff >= 5 && ty.length >= 4) {
+  if (diff >= 3 && ty.length >= 4) {
     idx = Math.random() < 0.7 ? rand(Math.max(0, ty.length - 3), ty.length - 1) : rand(0, ty.length - 1);
   } else {
     idx = rand(0, ty.length - 1);
@@ -3240,7 +3240,7 @@ function generateInputOutputQuestion(diff) {
   ];
   var opDesc = ['smallest moved left','largest moved left','largest moved right','smallest moved right','both ends sorted inward','interleave small-large','sum of digits then sort'];
   var si;
-  if (diff >= 5 && steps.length >= 4) {
+  if (diff >= 3 && steps.length >= 4) {
     si = rand(0,1) ? rand(Math.max(0, steps.length - 3), steps.length - 1) : rand(0, steps.length - 1);
   } else {
     si = rand(0, steps.length - 1);
@@ -3342,7 +3342,7 @@ function generatePipesCisternsQuestion(diff, layer) {
     function(){ var a=rand(3,7), b=rand(5,11); return { q:'Cistern has '+a+' inlets (each fills '+b+'h). Outlet empties in '+(a*b)+'h. Fill time?', a:Math.round(1/(a/b-1/(a*b))), hint:'Inlet rate='+a+'/'+b+', outlet=1/'+(a*b) }; }
   ];
   var idx;
-  if (diff >= 5 && ty.length >= 4) {
+  if (diff >= 3 && ty.length >= 4) {
     idx = Math.random() < 0.7 ? rand(Math.max(0, ty.length - 4), ty.length - 1) : rand(0, ty.length - 1);
   } else {
     idx = rand(0, ty.length - 1);
@@ -3381,7 +3381,7 @@ function generateBoatsStreamsQuestion(diff, layer) {
     function(){ var b=rand(6,12), s=rand(2,4); var d=rand(8,20); return { q:'Man rows at '+b+'km/h in still water. Stream='+s+'km/h. He rows to a place '+d+'km away and back. Total time?', a:Math.round(d/(b+s)+d/(b-s)), hint:'Total = d/(b+s)+d/(b-s)', intuition:'DS: '+d+'/'+(b+s)+'='+Math.round(d/(b+s))+'h. US: '+d+'/'+(b-s)+'='+Math.round(d/(b-s))+'h. Total='+Math.round(d/(b+s)+d/(b-s))+'h' }; }
   ];
   var idx;
-  if (diff >= 5 && ty.length >= 4) {
+  if (diff >= 3 && ty.length >= 4) {
     idx = Math.random() < 0.7 ? rand(Math.max(0, ty.length - 4), ty.length - 1) : rand(0, ty.length - 1);
   } else {
     idx = rand(0, ty.length - 1);
@@ -3420,7 +3420,7 @@ function generateAlligationQuestion(diff, layer) {
     function(){ var a=rand(50,70), b=rand(30,49); return { q:'Two vessels contain milk & water in ratio '+(a)+':'+(b)+' and '+(b)+':'+(a)+'. Mix them in what ratio to get 1:1?', a:'1:1', hint:'Fraction milk in vessel1='+a+'/'+(a+b)+', vessel2='+b+'/'+(a+b)+'. Alligation gives equal parts 1:1' }; }
   ];
   var idx;
-  if (diff >= 5 && ty.length >= 4) {
+  if (diff >= 3 && ty.length >= 4) {
     idx = Math.random() < 0.7 ? rand(Math.max(0, ty.length - 4), ty.length - 1) : rand(0, ty.length - 1);
   } else {
     idx = rand(0, ty.length - 1);
@@ -3455,7 +3455,7 @@ function generateSurdsIndicesQuestion(diff, layer) {
     function(){ var a=rand(2,6), b=rand(1,4); return { q:'Solve: √(x + ' + (a*a-b) + ') = ' + a, a:b, hint:'Square both sides: x + ' + (a*a-b) + ' = ' + a*a, intuition:'Squaring: x+' + (a*a-b) + '=' + a*a + ' => x=' + a*a + '-' + (a*a-b) + '=' + b }; }
   ];
   var idx;
-  if (diff >= 5 && ty.length >= 4) {
+  if (diff >= 3 && ty.length >= 4) {
     idx = Math.random() < 0.7 ? rand(Math.max(0, ty.length - 4), ty.length - 1) : rand(0, ty.length - 1);
   } else {
     idx = rand(0, ty.length - 1);
@@ -3484,7 +3484,7 @@ function generateBankersDiscountQuestion(diff, layer) {
     function(){ var b=rand(5000,10000), r=rand(6,10), t=rand(2,3); var bd=Math.round(b*r*t/100); var td=Math.round(b*r*t/(100+r*t)); var bg=bd-td; return { q:'Banker\'s gain = ₹' + bg + ', rate = ' + r + '%, time = ' + t + ' years. Face value?', a:b, hint:'BG = (FV×R×T)² / (100×(100+R×T)). Solve for FV.', intuition:'Using BG formula: FV = sqrt(' + bg + '×100×(100+' + r + '×' + t + '))/(' + r + '×' + t + ') = ' + b }; }
   ];
   var idx;
-  if (diff >= 5 && ty.length >= 6) {
+  if (diff >= 3 && ty.length >= 6) {
     idx = Math.random() < 0.7 ? rand(Math.max(0, ty.length - 3), ty.length - 1) : rand(0, ty.length - 1);
   } else {
     idx = rand(0, ty.length - 1);
@@ -3513,7 +3513,7 @@ function generateStocksSharesQuestion(diff, layer) {
     function(){ var fv=rand(50,100), mv=rand(fv-10,fv+10), d=rand(8,14), q=rand(100,500), br=rand(1,5)/10, tax=rand(5,15); var cost=q*(mv+br); var grossInc=Math.round(q*d*fv/100); var netInc=Math.round(grossInc*(100-tax)/100); var netReturn=Math.round((netInc - q*br)/cost*10000)/100; return { q:'Buy '+q+' shares F=₹'+fv+' at ₹'+mv+', broker '+br+'/share, dividend '+d+'%, tax '+tax+'%. Net return %?', a:netReturn, hint:'Cost='+cost+', gross='+grossInc+', net='+netInc+', return='+(netInc-Math.round(q*br))+'/'+cost, intuition:'Net return = '+(netInc-Math.round(q*br))+'/'+cost+'×100 = '+netReturn+'%'}; }
   ];
   var idx;
-  if (diff >= 5 && ty.length >= 6) {
+  if (diff >= 3 && ty.length >= 6) {
     idx = Math.random() < 0.7 ? rand(Math.max(0, ty.length - 3), ty.length - 1) : rand(0, ty.length - 1);
   } else {
     idx = rand(0, ty.length - 1);
@@ -3549,7 +3549,7 @@ function generateWorkQuestion(diff, layer) {
     function(){ var m=rand(3,7), w=rand(m+2,10), d=rand(8,18); return { q:m+' men = '+w+' women. '+m+' men in '+d+'d. '+w+' women alone?', a:d, hint:'Men=women efficiency, same time' }; }
   ];
   var idx;
-  if (diff >= 5 && ty.length >= 4) {
+  if (diff >= 3 && ty.length >= 4) {
     idx = Math.random() < 0.7 ? rand(Math.max(0, ty.length - 4), ty.length - 1) : rand(0, ty.length - 1);
   } else {
     idx = rand(0, ty.length - 1);
@@ -3588,7 +3588,7 @@ function generateAlgebraQuestion(diff, layer) {
     function(){ var a=rand(1,4), b=rand(2,5); return { q:'If a='+a+', b='+b+', find (a+b)²-(a-b)²', a:4*a*b, hint:'(a+b)²-(a-b)²=4ab' }; }
   ];
   var idx;
-  if (diff >= 5 && ty.length >= 4) {
+  if (diff >= 3 && ty.length >= 4) {
     idx = Math.random() < 0.7 ? rand(Math.max(0, ty.length - 4), ty.length - 1) : rand(0, ty.length - 1);
   } else {
     idx = rand(0, ty.length - 1);
@@ -3617,7 +3617,7 @@ function generateGeometryQuestion(diff, layer) {
     function(){ var a=rand(60,100), b=rand(a+10,160); return { q:'Cyclic quadrilateral: ∠A=' + a + '°, ∠C=' + (180-a) + '°. If ∠B=' + b + '°, ∠D?', a:180-b, hint:'Opposite angles sum to 180° in cyclic quadrilateral', intuition:'A+C=' + a + '+' + (180-a) + '=180°. B+D=180° → D=180-'+b+'=' + (180-b) + '°' }; }
   ];
   var idx;
-  if (diff >= 5 && ty.length >= 4) {
+  if (diff >= 3 && ty.length >= 4) {
     idx = Math.random() < 0.7 ? rand(Math.max(0, ty.length - 4), ty.length - 1) : rand(0, ty.length - 1);
   } else {
     idx = rand(0, ty.length - 1);
@@ -3646,7 +3646,7 @@ function generateMensurationQuestion(diff, layer) {
     function(){ var s=rand(10,25); return { q:'Largest circle inscribed in square side=' + s + 'cm. Area of circle (π=3.14)?', a:Math.round(3.14*s*s/4), hint:'Diameter = side = ' + s + ', radius = ' + s/2 + '. Area = πr²', intuition:'r=' + s/2 + 'cm. Area=3.14×(' + s/2 + ')²=' + Math.round(3.14*s*s/4) + 'cm²' }; }
   ];
   var idx;
-  if (diff >= 5 && ty.length >= 4) {
+  if (diff >= 3 && ty.length >= 4) {
     idx = Math.random() < 0.7 ? rand(Math.max(0, ty.length - 4), ty.length - 1) : rand(0, ty.length - 1);
   } else {
     idx = rand(0, ty.length - 1);
@@ -3674,7 +3674,7 @@ function generateCountingQuestion(diff, layer) {
     function(){ var total=rand(8,15), red=rand(3,6), blue=total-red, draw=rand(2,4); return { q:'Box: ' + red + ' red, ' + blue + ' blue. Pick ' + draw + '. Prob all red?', a:function(){var c=function(n,r){var p=1;for(var i=n;i>n-r;i--)p*=i;for(var i=2;i<=r;i++)p/=i;return p;}; return Math.round(c(red,draw)/c(total,draw)*100)/100;}(), hint:'C(' + red + ',' + draw + ')/C(' + total + ',' + draw + ')', intuition:'Favorable=C(' + red + ',' + draw + '), Total=C(' + total + ',' + draw + ')' }; }
   ];
   var idx;
-  if (diff >= 5 && ty.length >= 4) {
+  if (diff >= 3 && ty.length >= 4) {
     idx = Math.random() < 0.7 ? rand(Math.max(0, ty.length - 4), ty.length - 1) : rand(0, ty.length - 1);
   } else {
     idx = rand(0, ty.length - 1);
@@ -3702,7 +3702,7 @@ function generateDataQuestion(diff, layer) {
     function(){ var vals=[]; for(var i=0;i<7;i++)vals.push(rand(5,50)); vals.sort(function(a,b){return a-b;}); return { q:'Data: ' + vals.join(', ') + '. Median?', a:vals[Math.floor(vals.length/2)], hint:'Sort ascending, pick middle value', intuition:'Sorted: ' + vals.join(', ') + '. Middle position=' + (Math.floor(vals.length/2)+1) + ', value=' + vals[Math.floor(vals.length/2)] }; }
   ];
   var idx;
-  if (diff >= 5 && ty.length >= 4) {
+  if (diff >= 3 && ty.length >= 4) {
     idx = Math.random() < 0.7 ? rand(Math.max(0, ty.length - 4), ty.length - 1) : rand(0, ty.length - 1);
   } else {
     idx = rand(0, ty.length - 1);
@@ -3771,7 +3771,7 @@ function generateOddManOutQuestion(diff, layer) {
   ];
   function isPrime(n){if(n<2)return false;for(var i=2;i*i<=n;i++){if(n%i===0)return false;}return true;}
   var idx;
-  if (diff >= 5 && ty.length >= 6) {
+  if (diff >= 3 && ty.length >= 6) {
     idx = Math.random() < 0.7 ? rand(Math.max(0, ty.length - 4), ty.length - 1) : rand(0, ty.length - 1);
   } else {
     idx = rand(0, ty.length - 1);
@@ -3801,7 +3801,7 @@ function generateLetterSymbolSeriesQuestion(diff, layer) {
     function(){ var l='ABCDEFGHIJKLMNOPQRSTUVWXYZ'; var r='ZYXWVUTSRQPONMLKJIHGFEDCBA'; var s=rand(0,20); return { q:'Next: ' + r[s] + ', ' + r[s+1] + ', ' + r[s+3] + ', ' + r[s+6] + '?', a:r[s+10], hint:'Positions in reverse alphabet: +1, +2, +3, +4', intuition:'Reverse alphabet positions: ' + (s+1) + ', ' + (s+2) + ', ' + (s+4) + ', ' + (s+7) + '. Gaps +1, +2, +3. Next gap +4 → pos ' + (s+11) + ' = ' + r[s+10] }; }
   ];
   var idx;
-  if (diff >= 5 && ty.length >= 4) {
+  if (diff >= 3 && ty.length >= 4) {
     idx = rand(0,1) ? rand(Math.max(0, ty.length - 3), ty.length - 1) : rand(0, ty.length - 1);
   } else {
     idx = rand(0, ty.length - 1);
@@ -3830,7 +3830,7 @@ function generateArtificialLanguageQuestion(diff, layer) {
     function(){ var subj={king:'tas',queen:'las'}; var verb={eats:'vok',drinks:'mek',sleeps:'nur'}; var obj={apple:'pom',milk:'lum',bread:'bex'}; var sk=Object.keys(subj); shuffle(sk); var vk=Object.keys(verb); shuffle(vk); var ok=Object.keys(obj); shuffle(ok); var s=sk[0],v=vk[0],o=ok[0]; var trans=subj[s]+verb[v]+obj[o]; var givenPair=subj[sk[0]]+verb[vk[1]]+obj[ok[1]]+' means "'+sk[0]+' '+vk[1]+' '+ok[1]+'"'; return { q:'In a language, "'+givenPair+'". What does "'+trans+'" mean?', a:s+' '+v+' '+o, hint:'Each 3-letter segment maps to subject/verb/object. Order: S+V+O.', intuition:'Word order: subject ('+subj[s]+') + verb ('+verb[v]+') + object ('+obj[o]+') = "'+trans+'" = "'+s+' '+v+' '+o+'"' }; }
   ];
   var idx;
-  if (diff >= 5 && ty.length >= 4) {
+  if (diff >= 3 && ty.length >= 4) {
     idx = rand(0,1) ? rand(Math.max(0, ty.length - 3), ty.length - 1) : rand(0, ty.length - 1);
   } else {
     idx = rand(0, ty.length - 1);
@@ -3957,7 +3957,7 @@ function generateStatementArgumentQuestion(diff, layer) {
     {stmt:'The city is facing a severe water shortage due to depleting groundwater levels.',action:['Implement rainwater harvesting in all public buildings and provide subsidies for residential systems','Impose a complete ban on all groundwater usage immediately','Build a large dam at the nearest river'],best:0,desc:'Best course of action considering practicality, cost, and long-term impact'}
   ];
   var idx;
-  if (diff >= 5 && items.length >= 4) {
+  if (diff >= 3 && items.length >= 4) {
     idx = rand(0,1) ? rand(Math.max(0, items.length - 3), items.length - 1) : rand(0, items.length - 1);
   } else {
     idx = rand(0, items.length - 1);
@@ -3992,7 +3992,7 @@ function generateStatementAssumptionQuestion(diff, layer) {
     {stmt:'Companies should prioritize hiring local talent over outsourcing to reduce costs.',assume:'Hiring local talent is more cost-effective than outsourcing in the long run',multi:true,options:['Hiring local talent is more cost-effective than outsourcing in the long run','Local talent is better skilled than overseas workers','Outsourcing always reduces quality','Companies should always prioritize cost reduction']}
   ];
   var idx;
-  if (diff >= 5 && items.length >= 4) {
+  if (diff >= 3 && items.length >= 4) {
     idx = rand(0,1) ? rand(Math.max(0, items.length - 3), items.length - 1) : rand(0, items.length - 1);
   } else {
     idx = rand(0, items.length - 1);
@@ -4023,7 +4023,7 @@ function generateStatementConclusionQuestion(diff, layer) {
     {stmt:'Either John is a doctor or he is an engineer. John is not an engineer.',conc:'John is a doctor',multi:true,options:['John is a doctor','John is neither','John could be both','John is an engineer']}
   ];
   var idx;
-  if (diff >= 5 && items.length >= 4) {
+  if (diff >= 3 && items.length >= 4) {
     idx = rand(0,1) ? rand(Math.max(0, items.length - 3), items.length - 1) : rand(0, items.length - 1);
   } else {
     idx = rand(0, items.length - 1);
@@ -5575,7 +5575,7 @@ function generateSynonymQuestion(diff) {
     return { w: rw.w + ' (root: ' + rw.root + ')', a: rw.a, o: opts };
   });
   var idx;
-  if (diff >= 5 && ty.length >= 4) {
+  if (diff >= 3 && ty.length >= 4) {
     idx = Math.random() < 0.7 ? rand(Math.max(0, ty.length - 3), ty.length - 1) : rand(0, ty.length - 1);
   } else {
     idx = rand(0, ty.length - 1);
@@ -5624,7 +5624,7 @@ function generateAntonymQuestion(diff) {
     return { w: rw.w + ' (root: ' + rw.root + ')', a: rw.a, o: opts };
   });
   var idx;
-  if (diff >= 5 && ty.length >= 4) {
+  if (diff >= 3 && ty.length >= 4) {
     idx = Math.random() < 0.7 ? rand(Math.max(0, ty.length - 3), ty.length - 1) : rand(0, ty.length - 1);
   } else {
     idx = rand(0, ty.length - 1);
@@ -6203,7 +6203,7 @@ function generateHeightDistanceQuestion(diff, layer) {
     function(){ var h=rand(40,80), a=rand(25,50), b=rand(30,55); return { q:'Two towers: heights '+h+'m and '+(h+rand(10,30))+'m. Angle of elevation of top of taller from bottom of shorter='+a+'\u00b0. Their distance?', a:Math.round((h+rand(10,30))/Math.tan(a*Math.PI/180)), hint:'Distance = height/tan(angle)' }; }
   ];
   var idx;
-  if (diff >= 5 && ty.length >= 6) {
+  if (diff >= 3 && ty.length >= 6) {
     idx = Math.random() < 0.7 ? rand(Math.max(0, ty.length - 3), ty.length - 1) : rand(0, ty.length - 1);
   } else {
     idx = rand(0, ty.length - 1);
@@ -6237,7 +6237,7 @@ function generateDecimalFractionQuestion(diff, layer) {
     function(){ var n=rand(1,9), m=rand(1,9); while(m===n)m=rand(1,9); return { q:'0.'+n+''+m+''+n+''+m+'... (two-digit alternating recurring) = ?', a:(n*10+m)+'/99', hint:'Alternating two-digit pattern = digits as number / 99', intuition:'0.'+n+m+n+m+'... = '+n+m+'/99' }; }
   ];
   var idx;
-  if (diff >= 5 && ty.length >= 6) {
+  if (diff >= 3 && ty.length >= 6) {
     idx = Math.random() < 0.7 ? rand(Math.max(0, ty.length - 4), ty.length - 1) : rand(0, ty.length - 1);
   } else {
     idx = rand(0, ty.length - 1);
@@ -6269,7 +6269,7 @@ function generateChainRuleQuestion(diff, layer) {
     function(){ var p=rand(50,100), d=rand(10,20), r=rand(500,1000); var ratio=[rand(2,4), rand(1,3), rand(3,5)]; var total=ratio[0]+ratio[1]+ratio[2]; var newP=Math.round(p/total*ratio[0])+rand(5,10); return { q:'Provisions for '+p+' people for '+d+' days. If '+newP+' men, women and children in ratio '+ratio.join(':')+' (same total consumption), how many days?', a:Math.round(p*d/(newP)), hint:'Total consumption unchanged: P1×D1 = P2×D2', intuition:'Days = '+p+'×'+d+'/'+newP+' = '+Math.round(p*d/newP)}; }
   ];
   var idx;
-  if (diff >= 5 && ty.length >= 6) {
+  if (diff >= 3 && ty.length >= 6) {
     idx = Math.random() < 0.7 ? rand(Math.max(0, ty.length - 3), ty.length - 1) : rand(0, ty.length - 1);
   } else {
     idx = rand(0, ty.length - 1);
@@ -6301,7 +6301,7 @@ function generateLogarithmQuestion(diff, layer) {
     function(){ var a=rand(2,5), b=rand(2,5); while(b===a)b=rand(2,5); var n=Math.pow(a,rand(2,3)); return { q:'Simplify: (log_' + a + '(' + n + ')) / (log_' + b + '(' + n + '))', a:Math.round(Math.log(b)/Math.log(a)*100)/100, hint:'= log_' + a + '(' + b + ') = log(b)/log(a)', intuition:'log_'+a+'('+n+')/log_'+b+'('+n+') = log_'+a+'('+b+') = ' + Math.round(Math.log(b)/Math.log(a)*100)/100 }; }
   ];
   var idx;
-  if (diff >= 5 && ty.length >= 6) {
+  if (diff >= 3 && ty.length >= 6) {
     idx = Math.random() < 0.7 ? rand(Math.max(0, ty.length - 3), ty.length - 1) : rand(0, ty.length - 1);
   } else {
     idx = rand(0, ty.length - 1);
@@ -7578,7 +7578,7 @@ function generateSpottingErrorsQuestion(diff) {
     {s:'Having finished the assignment, the TV was turned on.',e:'the TV was turned on → she turned on the TV (dangling participle)',o:['the TV was turned on → she turned on the TV','Having finished → After finishing','the assignment → assignments','No error']}
   ];
   var idx;
-  if (diff >= 5 && ty.length >= 6) {
+  if (diff >= 3 && ty.length >= 6) {
     idx = Math.random() < 0.7 ? rand(Math.max(0, ty.length - 4), ty.length - 1) : rand(0, ty.length - 1);
   } else {
     idx = rand(0, ty.length - 1);
@@ -7622,7 +7622,7 @@ function generateSentenceCorrectionQuestion(diff) {
     {s:'Each of the managers must submit their report by Friday.',c:'Each of the managers must submit his or her report by Friday',o:['Each of the managers must submit their report by Friday','Each of the managers must submit his or her report by Friday','Each of the managers must submit reports by Friday','Each of the managers must be submitting report by Friday']}
   ];
   var idx;
-  if (diff >= 5 && ty.length >= 6) {
+  if (diff >= 3 && ty.length >= 6) {
     idx = Math.random() < 0.7 ? rand(Math.max(0, ty.length - 4), ty.length - 1) : rand(0, ty.length - 1);
   } else {
     idx = rand(0, ty.length - 1);
