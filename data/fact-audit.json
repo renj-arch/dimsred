@@ -1,9 +1,9 @@
 {
- "generatedAt": "2026-12-15T09:33:41.727Z",
+ "generatedAt": "2026-12-15T09:46:47.366Z",
  "lessonsAudited": 39,
- "flagged": 11,
- "applied": 0,
- "modelCalls": 2025,
+ "flagged": 10,
+ "applied": 1,
+ "modelCalls": 1681,
  "modelFailures": 0,
  "deadlineHit": false,
  "problems": [
@@ -16,120 +16,107 @@
    "confidence": "high",
    "passes": 2,
    "verified": true,
-   "verifierReason": "Answer 'Feb' contradicts explanation showing May has highest growth (30). Correction to 'May' is logically necessary."
+   "verifierReason": "Explanation identifies May (30) as highest growth, but answer states Feb; clear internal contradiction."
   },
   {
    "file": "cgl/course/quant/lesson-data-interpretation.html",
    "quote": "Answer: Feb",
-   "problem": "The explanation calculates growth values and correctly identifies May as having the highest growth (30), but the stated answer is Feb, which contradicts the explanation.",
+   "problem": "The explanation correctly calculates May as having the highest growth (30), but the stated answer is Feb.",
    "correction": "Answer: May",
    "kind": "wrong",
    "confidence": "high",
    "passes": 1,
    "verified": true,
-   "verifierReason": "Same internal contradiction: stated answer 'Feb' vs explanation identifying May as highest growth. Correction to 'May' required."
-  },
-  {
-   "file": "cgl/course/quant/lesson-data-interpretation.html",
-   "quote": "Answer: 2021 Explanation: Gaps: 2019=10, 2020=10, 2021=10. All equal.",
-   "problem": "The answer states 2021 but the explanation shows all gaps are equal (10 each). The correct answer should be 'Cannot be determined' or indicate all years have equal gaps.",
-   "correction": "Answer: Cannot be determined Explanation: Gaps: 2019=10, 2020=10, 2021=10. All equal.",
-   "kind": "wrong",
-   "confidence": "high",
-   "passes": 2,
-   "verified": true,
-   "verifierReason": "Answer 2021 contradicts explanation showing equal gaps; 'Cannot be determined' is logically correct."
-  },
-  {
-   "file": "cgl/course/quant/lesson-data-interpretation.html",
-   "quote": "All equal.",
-   "problem": "The explanation claims the gaps are all equal (10 each), but the data given for 2021 shows A=70 and B=80, a gap of 10, while the answer states 2021 had the largest gap. The explanation contradicts the answer.",
-   "correction": "Gaps: 2019=10, 2020=10, 2021=10. All gaps are equal; no single year has the largest gap.",
-   "kind": "wrong",
-   "confidence": "high",
-   "passes": 1,
-   "verified": true,
-   "verifierReason": "Explanation states all gaps equal (10 each), contradicting any claim that 2021 has largest gap."
+   "verifierReason": "Same contradiction: explanation shows May highest (30), answer incorrectly states Feb."
   },
   {
    "file": "cgl/course/quant/lesson-profit-loss.html",
    "quote": "Answer: 32.5%",
-   "problem": "The computed profit percentage is 32%, not 32.5%. Total CP = 10000, Total SP = 13200, Profit = 3200, Profit% = 32%. The option 32.5% is incorrect for the given numbers.",
+   "problem": "The computed profit percentage is 32%, not 32.5%. Total CP = 10,000; total SP = 13,200; profit = 3,200; profit% = 32%. The option 32.5% is incorrect for the given numbers.",
    "correction": "Answer: 32%",
    "kind": "wrong",
    "confidence": "high",
    "passes": 3,
    "verified": true,
-   "verifierReason": "Arithmetic check: CP=10000, SP=13200, Profit=3200, Profit%=32%. 32.5% is incorrect."
+   "verifierReason": "Profit% = (3200/10000)*100 = 32%. 32.5% is mathematically incorrect for given data."
   },
   {
-   "file": "upsc/course/mains-essay/lesson-essay-structure.html",
-   "quote": "The framework originates from UPSC evaluation rubrics emphasising \"multidimensional analysis\" source .",
-   "problem": "The claim that SPACER originates from official UPSC evaluation rubrics is unverified; UPSC does not publish named frameworks like SPACER in its rubrics.",
-   "correction": "",
-   "kind": "unsupported",
+   "file": "cgl/course/quant/lesson-average.html",
+   "quote": "Answer: 24 Explanation: Old total = 25×8 = 200. Removed = 20+25+30 = 75. New total = 125. New n = 5. Avg = 125/5 = 25.",
+   "problem": "The stated answer (24) contradicts the explanation's computed result (25). The correct average after removal is 25.",
+   "correction": "Answer: 25",
+   "kind": "wrong",
    "confidence": "high",
-   "passes": 3,
+   "passes": 1,
    "verified": true,
-   "verifierReason": "UPSC publishes syllabus and generic instructions, not named proprietary frameworks like SPACER in official rubrics."
+   "verifierReason": "Explanation computes 125/5=25, but stated answer is 24; internal contradiction."
   },
   {
-   "file": "upsc/course/mains-essay/lesson-essay-structure.html",
-   "quote": "UPSC explicitly rewards \"synthesis\" in evaluation guidelines source .",
-   "problem": "No public UPSC evaluation guidelines explicitly mention the word \"synthesis\" as a rewarded criterion; this appears to be an invented attribution.",
-   "correction": "",
-   "kind": "unsupported",
-   "confidence": "high",
-   "passes": 3,
-   "verified": true,
-   "verifierReason": "UPSC's public notification uses broad descriptors (e.g., 'coherent', 'effective expression'); the specific term 'synthesis' is not an explicit criterion."
-  },
-  {
-   "file": "upsc/course/mains-gs2/lesson-welfare-schemes.html",
-   "quote": "The rollout of the Aadhaar Payment Bridge System , the Aadhaar Payment Bridge System and the DigiLocker ecosystem",
-   "problem": "Duplicate mention of \"Aadhaar Payment Bridge System\" twice. This is a textual error (repetition).",
-   "correction": "The rollout of the Aadhaar Payment Bridge System and the DigiLocker ecosystem",
+   "file": "cgl/course/quant/lesson-average.html",
+   "quote": "Answer: 24",
+   "problem": "The explanation correctly calculates the new average as 25, but the stated answer option is 24.",
+   "correction": "Answer: 25",
    "kind": "wrong",
    "confidence": "high",
    "passes": 2,
    "verified": true,
-   "verifierReason": "Duplicate 'Aadhaar Payment Bridge System' appears twice in the quote; textual error.",
-   "applied": false
+   "verifierReason": "Same internal contradiction: explanation yields 25, answer key says 24."
   },
   {
-   "file": "upsc/course/mains-gs2/lesson-welfare-schemes.html",
-   "quote": "measurable improvements in height‑ labour and measurable improvements in height‑for‑age",
-   "problem": "Typo: \"height‑ labour\" appears to be a duplication/corruption of \"height-for-age\". The phrase \"height‑ labour and measurable improvements in height‑for‑age\" is garbled.",
-   "correction": "measurable improvements in height-for-age",
+   "file": "upsc/course/mains-essay/lesson-essay-structure.html",
+   "quote": "The framework originates from UPSC evaluation rubrics emphasising \"multidimensional analysis\" source .",
+   "problem": "The claim that SPACER originates from official UPSC evaluation rubrics is unverified; UPSC does not publish named frameworks like SPACER in its public syllabus or evaluation guidelines.",
+   "correction": "",
+   "kind": "unsupported",
+   "confidence": "high",
+   "passes": 3,
+   "verified": true,
+   "verifierReason": "UPSC publishes syllabus and notification, not named evaluation frameworks like SPACER; no public rubric uses this acronym."
+  },
+  {
+   "file": "upsc/course/mains-essay/lesson-essay-structure.html",
+   "quote": "UPSC explicitly rewards \"synthesis\" in evaluation guidelines source .",
+   "problem": "No public UPSC document titled \"evaluation guidelines\" explicitly uses the word \"synthesis\" as a scoring criterion; the claim cites a non-existent public source.",
+   "correction": "",
+   "kind": "unsupported",
+   "confidence": "high",
+   "passes": 3,
+   "verified": true,
+   "verifierReason": "UPSC's public documents (notification, syllabus) list broad criteria like 'understanding', 'analysis', 'expression'; the specific term 'synthesis' is not an explicit scoring keyword."
+  },
+  {
+   "file": "upsc/course/mains-essay/lesson-essay-structure.html",
+   "quote": "Analysing 12 years of PYQs reveals stable patterns. Section A rotates philosophical themes; Section B rotates governance, economy, technology, social justice, environment.",
+   "problem": "The claim of a fixed rotation cycle for Section B themes over 12 years is an over-generalisation; UPSC does not follow a predictable rotation and topics vary widely year to year.",
+   "correction": "Analysis of past papers shows recurring broad themes in Section B, but no fixed rotation cycle.",
    "kind": "wrong",
    "confidence": "high",
    "passes": 3,
    "verified": true,
-   "verifierReason": "'height‑ labour' is a garbled duplication; should be 'height-for-age'.",
-   "applied": false
+   "verifierReason": "UPSC essay topics do not follow a fixed annual rotation cycle; the 12-year claim imposes a false pattern on inherently variable topic selection.",
+   "applied": true
   },
   {
-   "file": "upsc/course/mains-gs2/lesson-welfare-schemes.html",
-   "quote": "the Aadhaar Payment Bridge System , the Aadhaar Payment Bridge System and the DigiLocker ecosystem",
-   "problem": "Duplicate mention of Aadhaar Payment Bridge System; likely meant Aadhaar Enabled Payment System (AePS) and APBS.",
-   "correction": "the Aadhaar Enabled Payment System, the Aadhaar Payment Bridge System and the DigiLocker ecosystem",
+   "file": "cgl/course/quant/lesson-data-interpretation.html",
+   "quote": "Answer: 2021 Explanation: Gaps: 2019=10, 2020=10, 2021=10. All equal.",
+   "problem": "The explanation states all gaps are equal (10 each), but the answer given is 2021. Since the gaps are identical, no single year has the largest gap; the correct answer should be 'Cannot be determined' or 'All equal'.",
+   "correction": "Answer: Cannot be determined Explanation: Gaps: 2019=10, 2020=10, 2021=10. All equal.",
+   "kind": "wrong",
+   "confidence": "high",
+   "passes": 2,
+   "verified": true,
+   "verifierReason": "If gaps are equal, no single year can be the answer; 'Cannot be determined' is logically correct."
+  },
+  {
+   "file": "cgl/course/quant/lesson-data-interpretation.html",
+   "quote": "All equal.",
+   "problem": "The explanation states the gaps are all equal (10), but the data given for 2021 shows A=70 and B=80, making the gap 10; however the question asks which year had the largest gap and the provided answer is 2021, which contradicts the explanation that all gaps are equal.",
+   "correction": "Gaps: 2019=10, 2020=10, 2021=10. All equal; no single year has the largest gap.",
    "kind": "wrong",
    "confidence": "high",
    "passes": 1,
    "verified": true,
-   "verifierReason": "Duplicate APBS; likely intended AePS and APBS as distinct systems.",
-   "applied": false
-  },
-  {
-   "file": "upsc/course/csat/lesson-logical-reasoning.html",
-   "quote": "Remove the fragment. Let's re-parse: \"My only brother\" does not imply the speaker is female; a male speaker can have exactly one brother.",
-   "problem": "Editorial artifact / self-correction left in the lesson text; not a teachable claim.",
-   "correction": "",
-   "kind": "wrong",
-   "confidence": "high",
-   "passes": 1,
-   "verified": true,
-   "verifierReason": "Not a factual claim; editorial artifact left in lesson text."
+   "verifierReason": "Same logical inconsistency: equal gaps contradict a unique 'largest gap' year."
   }
  ]
 }
