@@ -53,7 +53,7 @@ jobs:
           FASTROUTER_API_KEY: ${{ secrets.FASTROUTER_API_KEY }}
           GEMINI: '1'
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: node scripts/audit-answers.js --source both --limit "${{ github.event.inputs.limit || '60' }}" 2>&1 | tee /tmp/audit.log
+        run: node scripts/audit-answers.js --source all --limit "${{ github.event.inputs.limit || '90' }}" 2>&1 | tee /tmp/audit.log
       - name: Publish the audit
         if: always()
         env:
