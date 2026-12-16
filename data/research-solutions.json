@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T17:17:05.861Z",
+  "updatedAt": "2026-12-16T23:59:54.328Z",
   "note": "Original methods from the Vlymbooq Research Team. Every published method is checked against an independent solve. \"Original\" means original to this lab; no world-first claim is made.",
   "solutions": [
     {
@@ -50458,6 +50458,1004 @@
       "note": "",
       "model": "qwen3.5:9b",
       "generatedAt": "2026-12-16T17:17:05.853Z"
+    },
+    {
+      "id": "923b2e1352836879",
+      "exam": "upsc",
+      "paperSlug": "full-2026-12-16-upsc-csat",
+      "paperTitle": "UPSC Civil Services Prelims — CSAT Paper II (qualifying) (Full Paper)",
+      "paperPath": "upsc/mock-tests/full-2026-12-16-upsc-csat.html",
+      "paperFile": "full-2026-12-16-upsc-csat.json",
+      "questionNumber": 3,
+      "section": "CSAT",
+      "question": "Let X₁, ..., Xₙ be a random sample from Nₚ(μ, Σ) with sample mean X̄ and sample covariance matrix S. Which statement about the distribution of (n-1)S is correct?",
+      "options": [
+        {
+          "label": "A",
+          "text": "It follows a Wishart distribution Wₚ(Σ, n) with n degrees of freedom.",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "It follows a Wishart distribution Wₚ(Σ, n-1) and is independent of X̄.",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "It follows a chi-square distribution with p(n-1) degrees of freedom.",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "It follows a Wishart distribution Wₚ(Σ, n) and is distributed as χ²ₚ when p=1.",
+          "correct": false
+        }
+      ],
+      "key": "B",
+      "answer": "B",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "For a random sample from Nₚ(μ,Σ), the centered sum of products has Wishart distribution with n−1 degrees of freedom.",
+        "Thus (n−1)S ~ Wₚ(Σ, n−1).",
+        "The sample mean X̄ is independent of the sample covariance matrix S in the normal case."
+      ],
+      "verifierCheck": "For a random sample from N_p(μ,Σ), the centered sum of squares matrix is (n-1)S = Σ_{i=1}^n (X_i - X̄)(X_i - X̄)'. By the multivariate normal sampling theorem, this matrix follows a Wishart distribution W_p(Σ, n-1), and it is independent of the sample mean X̄. Therefore option B is correct; A and D use the wrong degrees of freedom, and C is only a special scalar chi-square result when p=1, not the general distribution.",
+      "roles": {
+        "solver": "Scientist",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Independence pairing",
+          "idea": "In normal samples, the mean and covariance are independent; only one option says so with the right df.",
+          "kind": "shortcut",
+          "seconds": 7,
+          "steps": [
+            "For multivariate normal data, Xbar is independent of S.",
+            "(n-1)S is a scalar multiple of S, so it is also independent of Xbar.",
+            "Only option B includes that independence and uses n-1 df."
+          ]
+        },
+        {
+          "name": "Centering costs df",
+          "idea": "Sample covariance centers each observation by the sample mean, so one degree of freedom is used up.",
+          "kind": "insight",
+          "seconds": 10,
+          "steps": [
+            "(n-1)S is the centered scatter sum of outer products.",
+            "Centering by Xbar imposes one linear constraint, so the Wishart df drops from n to n-1.",
+            "Normal-theory scatter is independent of Xbar, matching option B."
+          ]
+        },
+        {
+          "name": "p=1 sanity check",
+          "idea": "Test the univariate case to eliminate chi-square claims with wrong scaling/df.",
+          "kind": "invariant",
+          "seconds": 12,
+          "steps": [
+            "Take p=1: (n-1)S = sum (Xi-Xbar)^2.",
+            "For general variance sigma^2, this is sigma^2 times chi-square with n-1 df, not plain chi-square.",
+            "Options C and D fail; A has wrong df; B remains."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-16T23:52:42.993Z"
+    },
+    {
+      "id": "f58da30eb066f209",
+      "exam": "upsc",
+      "paperSlug": "full-2026-12-16-upsc-csat",
+      "paperTitle": "UPSC Civil Services Prelims — CSAT Paper II (qualifying) (Full Paper)",
+      "paperPath": "upsc/mock-tests/full-2026-12-16-upsc-csat.html",
+      "paperFile": "full-2026-12-16-upsc-csat.json",
+      "questionNumber": 4,
+      "section": "CSAT",
+      "question": "Which integral theorem relates the flux of a vector field F through a closed surface ∂V to the volume integral of the divergence of F over the region V enclosed by the surface?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Green's theorem",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "Stokes' theorem",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "Divergence theorem",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "Gradient theorem",
+          "correct": false
+        }
+      ],
+      "key": "C",
+      "answer": "C",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Identify the statement: flux of F through closed surface ∂V equals volume integral of divergence of F over V.",
+        "Recall this is the Divergence theorem, also called Gauss's theorem."
+      ],
+      "verifierCheck": "The divergence theorem states ∮_{∂V} F · dS = ∭_V (∇ · F) dV, so the flux of F through the closed surface ∂V equals the volume integral of div F over V. This matches the question exactly, making option C correct.",
+      "roles": {
+        "solver": "Scientist",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Closed-surface flux cue",
+          "idea": "The wording directly names the theorem's role.",
+          "kind": "shortcut",
+          "seconds": 5,
+          "steps": [
+            "Read 'flux through a closed surface'.",
+            "Match it to the theorem relating surface flux to volume divergence."
+          ]
+        },
+        {
+          "name": "Divergence mnemonic",
+          "idea": "Divergence is source/sink density, so its volume sum gives net outward flux.",
+          "kind": "mnemonic",
+          "seconds": 6,
+          "steps": [
+            "Recall: divergence theorem equates outward flux through a closed surface with the volume integral of divergence.",
+            "Select option C."
+          ]
+        },
+        {
+          "name": "Role elimination",
+          "idea": "Each integral theorem has a standard geometric role; only one fits closed-surface flux.",
+          "kind": "insight",
+          "seconds": 8,
+          "steps": [
+            "Green: plane region; Stokes: circulation around a boundary; gradient: line integral.",
+            "Only the divergence theorem converts closed-surface flux to a volume integral of divergence."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-16T23:53:06.901Z"
+    },
+    {
+      "id": "8dfa917982dce4d4",
+      "exam": "upsc",
+      "paperSlug": "full-2026-12-16-upsc-csat",
+      "paperTitle": "UPSC Civil Services Prelims — CSAT Paper II (qualifying) (Full Paper)",
+      "paperPath": "upsc/mock-tests/full-2026-12-16-upsc-csat.html",
+      "paperFile": "full-2026-12-16-upsc-csat.json",
+      "questionNumber": 7,
+      "section": "CSAT",
+      "question": "Why is the standard quadratic formula x = (–b ± √(b²–4ac))/(2a) avoided in numerical algorithms when b² ≫ 4ac?",
+      "options": [
+        {
+          "label": "A",
+          "text": "It causes overflow errors",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "It causes catastrophic cancellation",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "It requires complex arithmetic",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "It converges too slowly",
+          "correct": false
+        }
+      ],
+      "key": "B",
+      "answer": "B",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "When b² ≫ 4ac, √(b²–4ac) is very close to |b|.",
+        "In one branch, –b ± √(...) subtracts two nearly equal numbers.",
+        "This causes loss of significant digits, known as catastrophic cancellation.",
+        "Numerically stable algorithms use alternative forms to avoid this cancellation."
+      ],
+      "verifierCheck": "Take a=1, b=10^8, c=1. Then b²−4ac=10^16−4, so √(b²−4ac)≈10^8−2×10^-8. The root using the plus sign is (−10^8 + √(10^16−4))/2 ≈ (−10^8 + (10^8−2×10^-8))/2 = −10^-8. This subtracts two nearly equal large numbers, so most significant digits cancel; in floating point the small root can be computed as 0 or with large relative error. The stable alternative avoids this cancellation, so the issue is catastrophic cancellation.",
+      "roles": {
+        "solver": "Scientist",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Cancellation clue",
+          "idea": "The huge gap makes the square root nearly equal to |b|, so one numerator subtracts close values.",
+          "kind": "insight",
+          "seconds": 6,
+          "steps": [
+            "b² ≫ 4ac means √(b²–4ac) is very close to |b|.",
+            "In one branch of –b ± √(b²–4ac), two nearly equal numbers are subtracted.",
+            "Subtracting close floating-point numbers loses significant digits: catastrophic cancellation."
+          ]
+        },
+        {
+          "name": "Option pruning",
+          "idea": "Discard options that do not fit the stated numerical condition.",
+          "kind": "shortcut",
+          "seconds": 11,
+          "steps": [
+            "Overflow is not the specific issue signaled by b² ≫ 4ac.",
+            "Complex arithmetic is not needed because b²–4ac is positive here.",
+            "Slow convergence is irrelevant to a direct formula; the remaining named issue is cancellation."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-16T23:53:59.314Z"
+    },
+    {
+      "id": "5be9a30b483841c4",
+      "exam": "upsc",
+      "paperSlug": "full-2026-12-16-upsc-csat",
+      "paperTitle": "UPSC Civil Services Prelims — CSAT Paper II (qualifying) (Full Paper)",
+      "paperPath": "upsc/mock-tests/full-2026-12-16-upsc-csat.html",
+      "paperFile": "full-2026-12-16-upsc-csat.json",
+      "questionNumber": 8,
+      "section": "CSAT",
+      "question": "Let f be a piecewise smooth function on [-π, π] with a jump discontinuity at x₀. The Fourier series of f converges at x₀ to which value?",
+      "options": [
+        {
+          "label": "A",
+          "text": "The left-hand limit f(x₀⁻)",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "The right-hand limit f(x₀⁺)",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "The midpoint (f(x₀⁻)+f(x₀⁺))/2",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "Zero",
+          "correct": false
+        }
+      ],
+      "key": "C",
+      "answer": "C",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Recall Dirichlet's theorem for Fourier series of a piecewise smooth function.",
+        "At a jump discontinuity x₀, the Fourier series converges to the average of the left- and right-hand limits.",
+        "Thus it converges to (f(x₀⁻)+f(x₀⁺))/2."
+      ],
+      "verifierCheck": "For a piecewise smooth periodic function, Dirichlet’s theorem states that at a point x₀ the Fourier series converges to the average of the one-sided limits: (f(x₀⁻)+f(x₀⁺))/2. At a jump discontinuity these limits differ, so the series does not generally converge to either one-sided value or to zero; it converges to their midpoint.",
+      "roles": {
+        "solver": "Scientist",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Eliminate biased options",
+          "idea": "Reject one-sided or forced-zero choices",
+          "kind": "shortcut",
+          "seconds": 5,
+          "steps": [
+            "A or B would favor one side, which cannot generally be true for arbitrary jumps.",
+            "D would force every jump value to zero, which is false in general.",
+            "Only the symmetric midpoint remains: C."
+          ]
+        },
+        {
+          "name": "Dirichlet midpoint rule",
+          "idea": "Known Fourier convergence theorem at a jump",
+          "kind": "shortcut",
+          "seconds": 8,
+          "steps": [
+            "At a jump, Fourier partial sums approach the average of the two one-sided limits.",
+            "So the value is (f(x₀⁻)+f(x₀⁺))/2.",
+            "Match this with option C."
+          ]
+        },
+        {
+          "name": "Midpoint symmetry insight",
+          "idea": "Fourier waves settle midway at a break",
+          "kind": "insight",
+          "seconds": 12,
+          "steps": [
+            "Sine and cosine building blocks are symmetric; at a jump the series does not favor either side.",
+            "Therefore it converges to the midpoint of the left and right limits.",
+            "Option C."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-16T23:54:30.390Z"
+    },
+    {
+      "id": "0fd2adde05c7e232",
+      "exam": "upsc",
+      "paperSlug": "full-2026-12-16-upsc-csat",
+      "paperTitle": "UPSC Civil Services Prelims — CSAT Paper II (qualifying) (Full Paper)",
+      "paperPath": "upsc/mock-tests/full-2026-12-16-upsc-csat.html",
+      "paperFile": "full-2026-12-16-upsc-csat.json",
+      "questionNumber": 9,
+      "section": "CSAT",
+      "question": "For a coupled spring‑mass system with mass matrix M and stiffness matrix K, the normal mode frequencies ω are obtained from which eigenvalue problem?",
+      "options": [
+        {
+          "label": "A",
+          "text": "K a = ω M a",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "K a = ω² M a",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "M a = ω² K a",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(K - ω M) a = 0",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "B",
+      "verified": true,
+      "answerAgreesWithKey": false,
+      "canonicalSteps": [
+        "Write the equation of motion as M q'' + K q = 0.",
+        "Assume harmonic motion q = a e^{iωt}, giving q'' = -ω² a e^{iωt}.",
+        "Substitute to obtain (K - ω² M)a = 0, equivalently K a = ω² M a."
+      ],
+      "verifierCheck": "For a coupled spring-mass system, the equation of motion is M x'' + K x = 0. Substituting x = a e^{iωt} gives (-ω² M + K)a = 0, which rearranges to K a = ω² M a. This is the generalized eigenvalue problem whose eigenvalues are ω², so the correct option is B.",
+      "roles": {
+        "solver": "Scientist",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Square-frequency pattern",
+          "idea": "The generalized eigenproblem naturally has eigenvalue ω², not ω.",
+          "kind": "insight",
+          "seconds": 8,
+          "steps": [
+            "Normal modes solve K a = λ M a.",
+            "The eigenvalue λ has units 1/time², so λ = ω².",
+            "Thus the equation is K a = ω² M a."
+          ]
+        },
+        {
+          "name": "Eliminate by units",
+          "idea": "Use units to reject options with wrong powers of ω.",
+          "kind": "shortcut",
+          "seconds": 12,
+          "steps": [
+            "K/M has units (N/m)/kg = 1/s².",
+            "ω² has units 1/s², while ω has 1/s.",
+            "Only option B pairs K with M and uses ω²."
+          ]
+        },
+        {
+          "name": "Inversion check",
+          "idea": "Check which side has M and which has K.",
+          "kind": "shortcut",
+          "seconds": 15,
+          "steps": [
+            "Option C reverses K and M.",
+            "Option A uses ω instead of ω²; option D is not the standard eigenvalue form.",
+            "The standard normal-mode equation is K a = ω² M a."
+          ]
+        }
+      ],
+      "status": "review",
+      "note": "The lab answer differs from the answer key in the paper; kept for review.",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-16T23:55:05.016Z"
+    },
+    {
+      "id": "352b562a484216aa",
+      "exam": "upsc",
+      "paperSlug": "full-2026-12-16-upsc-csat",
+      "paperTitle": "UPSC Civil Services Prelims — CSAT Paper II (qualifying) (Full Paper)",
+      "paperPath": "upsc/mock-tests/full-2026-12-16-upsc-csat.html",
+      "paperFile": "full-2026-12-16-upsc-csat.json",
+      "questionNumber": 12,
+      "section": "CSAT",
+      "question": "The Heine-Borel theorem characterises compact subsets of ℝⁿ as those that are closed and bounded. In the context of general metric spaces, which statement is correct?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Heine-Borel holds in all metric spaces",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "Heine-Borel holds only in finite-dimensional normed spaces",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "Closed and bounded implies compact in any Banach space",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "Compactness is equivalent to boundedness in any metric space",
+          "correct": false
+        }
+      ],
+      "key": "B",
+      "answer": "B",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Heine-Borel (closed and bounded implies compact) is true in finite-dimensional normed spaces such as ℝⁿ.",
+        "It fails in infinite-dimensional Banach spaces, so C is false; A and D are also false in general metric spaces."
+      ],
+      "verifierCheck": "In a normed space, if every closed bounded subset is compact, then in particular the closed unit ball is compact. By Riesz's lemma, a normed space with compact closed unit ball must be finite-dimensional. Conversely, every finite-dimensional normed space is isomorphic to ℝⁿ, so the Heine-Borel property holds there. Thus among normed spaces the property characterizes finite dimension; A, C, and D fail in infinite-dimensional Banach spaces such as ℓ².",
+      "roles": {
+        "solver": "Scientist",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Eliminate Absolutes",
+          "idea": "Options with 'all/any' are too strong for general metric spaces.",
+          "kind": "shortcut",
+          "seconds": 6,
+          "steps": [
+            "A says all metric spaces; too broad.",
+            "C says any Banach space; false in infinite dimensions.",
+            "D says any metric space; compactness needs more than boundedness.",
+            "B is the only restricted, plausible statement."
+          ]
+        },
+        {
+          "name": "Dimension Hinge",
+          "idea": "The key is finite dimension, not mere closed-and-boundedness.",
+          "kind": "insight",
+          "seconds": 10,
+          "steps": [
+            "Closed and bounded gives compactness in finite-dimensional normed spaces.",
+            "In infinite-dimensional Banach spaces, the closed unit ball is bounded but not compact.",
+            "So A and C fail; D fails because arbitrary metric spaces need not have linear structure.",
+            "Only B survives."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-16T23:55:57.127Z"
+    },
+    {
+      "id": "74c53a8592464f20",
+      "exam": "upsc",
+      "paperSlug": "full-2026-12-16-upsc-csat",
+      "paperTitle": "UPSC Civil Services Prelims — CSAT Paper II (qualifying) (Full Paper)",
+      "paperPath": "upsc/mock-tests/full-2026-12-16-upsc-csat.html",
+      "paperFile": "full-2026-12-16-upsc-csat.json",
+      "questionNumber": 16,
+      "section": "CSAT",
+      "question": "According to complementary slackness in linear programming duality, for an optimal primal-dual pair, which condition must hold for each primal constraint and its corresponding dual variable?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Primal slack > 0 implies dual variable > 0",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "Primal slack = 0 or dual variable = 0",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "Both primal and dual slacks are zero",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "Dual variable is always zero",
+          "correct": false
+        }
+      ],
+      "key": "B",
+      "answer": "B",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Recall complementary slackness: for each primal constraint, the product of its slack and the corresponding dual variable is zero.",
+        "Thus either the primal slack is zero or the corresponding dual variable is zero."
+      ],
+      "verifierCheck": "Complementary slackness requires the product of each primal slack and its associated dual variable to be zero: s_i y_i = 0. Therefore, for each primal constraint and corresponding dual variable, either the primal slack is zero or the dual variable is zero (possibly both). Option B states exactly this condition.",
+      "roles": {
+        "solver": "Scientist",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Paired Zeros Insight",
+          "idea": "The word complementary signals paired quantities cannot both be nonzero.",
+          "kind": "insight",
+          "seconds": 5,
+          "steps": [
+            "For each primal constraint, pair its slack with the corresponding dual variable.",
+            "Complementary slackness forbids both being positive.",
+            "Thus at least one is zero: slack = 0 or dual variable = 0."
+          ]
+        },
+        {
+          "name": "Zero Product Rule",
+          "idea": "Complementarity is a product-equals-zero condition, so one factor must be zero.",
+          "kind": "mnemonic",
+          "seconds": 7,
+          "steps": [
+            "Recall: primal slack times corresponding dual variable equals 0.",
+            "So either primal slack = 0 or dual variable = 0."
+          ]
+        },
+        {
+          "name": "Eliminate Extreme Options",
+          "idea": "Reject options that are too strong or opposite to complementary slackness.",
+          "kind": "shortcut",
+          "seconds": 12,
+          "steps": [
+            "A says positive slack forces positive dual variable, opposite of the zero-product rule.",
+            "C says both must always be zero, which is unnecessarily strong.",
+            "D says dual variable is always zero, clearly false.",
+            "Only B states the required either-zero condition."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-16T23:56:22.787Z"
+    },
+    {
+      "id": "9850a60e6c46402a",
+      "exam": "upsc",
+      "paperSlug": "full-2026-12-16-upsc-csat",
+      "paperTitle": "UPSC Civil Services Prelims — CSAT Paper II (qualifying) (Full Paper)",
+      "paperPath": "upsc/mock-tests/full-2026-12-16-upsc-csat.html",
+      "paperFile": "full-2026-12-16-upsc-csat.json",
+      "questionNumber": 17,
+      "section": "CSAT",
+      "question": "In the Sturm-Liouville formulation of Legendre's equation d/dx[(1-x^2)P_n'] + n(n+1)P_n = 0, what is the weight function w(x) with respect to which the eigenfunctions P_n(x) are orthogonal on [-1,1]?",
+      "options": [
+        {
+          "label": "A",
+          "text": "1",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "1-x^2",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "1/(1-x^2)",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "x",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Write the Sturm-Liouville form as (p(x)P_n')' + λ w(x)P_n = 0.",
+        "Comparing with d/dx[(1-x^2)P_n'] + n(n+1)P_n = 0 gives p(x)=1-x^2 and w(x)=1.",
+        "Thus Legendre polynomials are orthogonal on [-1,1] with weight w(x)=1."
+      ],
+      "verifierCheck": "Rewrite Legendre's equation as (p(x)P_n')' + λ w(x)P_n = 0, where p(x)=1-x^2 and λ=n(n+1). Comparing with d/dx[(1-x^2)P_n'] + n(n+1)P_n = 0 gives q(x)=0 and w(x)=1. Therefore the P_n are orthogonal on [-1,1] with respect to weight w(x)=1, since ∫_{-1}^{1} P_m(x)P_n(x)·1 dx = 0 for m≠n.",
+      "roles": {
+        "solver": "Scientist",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Recall Legendre integral",
+          "idea": "Legendre polynomials are orthogonal under the ordinary integral on [-1,1], so the weight is the simplest option.",
+          "kind": "mnemonic",
+          "seconds": 5,
+          "steps": [
+            "Recall the standard orthogonality: ∫ P_m(x)P_n(x) dx = 0 for m≠n.",
+            "An ordinary dx integral corresponds to weight w(x)=1.",
+            "This matches option A."
+          ]
+        },
+        {
+          "name": "Read SL coefficient",
+          "idea": "The self-adjoint form already exposes the weight as the coefficient multiplying the eigenfunction after factoring n(n+1).",
+          "kind": "insight",
+          "seconds": 8,
+          "steps": [
+            "Compare with (pP')' + qP + λwP = 0.",
+            "Here λ = n(n+1) and the P_n coefficient is just n(n+1).",
+            "So w(x) = 1.",
+            "Select option A."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-16T23:57:25.272Z"
+    },
+    {
+      "id": "3037f09310de6f73",
+      "exam": "upsc",
+      "paperSlug": "full-2026-12-16-upsc-csat",
+      "paperTitle": "UPSC Civil Services Prelims — CSAT Paper II (qualifying) (Full Paper)",
+      "paperPath": "upsc/mock-tests/full-2026-12-16-upsc-csat.html",
+      "paperFile": "full-2026-12-16-upsc-csat.json",
+      "questionNumber": 18,
+      "section": "CSAT",
+      "question": "If a Lagrangian does not depend explicitly on a generalized coordinate q_k, which quantity is conserved according to Noether's theorem?",
+      "options": [
+        {
+          "label": "A",
+          "text": "The corresponding generalized velocity q̇_k",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "The corresponding conjugate momentum p_k = ∂L/∂q̇_k",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "The Hamiltonian H",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "The action integral S",
+          "correct": false
+        }
+      ],
+      "key": "B",
+      "answer": "B",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Identify q_k as a cyclic/ignorable coordinate because L does not depend explicitly on it.",
+        "Apply Noether's theorem: invariance under translation in q_k yields conservation of conjugate momentum p_k = ∂L/∂q̇_k."
+      ],
+      "verifierCheck": "For a cyclic coordinate q_k, ∂L/∂q_k = 0. The Euler–Lagrange equation gives d/dt(∂L/∂q̇_k) − ∂L/∂q_k = 0, so d/dt(∂L/∂q̇_k) = 0. Thus the conjugate momentum p_k = ∂L/∂q̇_k is conserved, corresponding to option B.",
+      "roles": {
+        "solver": "Scientist",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Pair Mnemonic",
+          "idea": "Remember the pairing: missing coordinate means conserved conjugate momentum.",
+          "kind": "mnemonic",
+          "seconds": 5,
+          "steps": [
+            "Recall: coordinate absent -> conjugate momentum conserved.",
+            "Match q_k with p_k = ∂L/∂q̇_k.",
+            "Select B."
+          ]
+        },
+        {
+          "name": "Cyclic Coordinate",
+          "idea": "A missing coordinate is cyclic, and Noether pairs that symmetry with conjugate momentum.",
+          "kind": "insight",
+          "seconds": 8,
+          "steps": [
+            "Spot that q_k is absent from L, so it is a cyclic/ignorable coordinate.",
+            "Noether's theorem pairs invariance under shifting q_k with its conjugate momentum.",
+            "Therefore p_k = ∂L/∂q̇_k is conserved."
+          ]
+        },
+        {
+          "name": "Option Elimination",
+          "idea": "Eliminate choices not tied to the missing coordinate.",
+          "kind": "shortcut",
+          "seconds": 10,
+          "steps": [
+            "A names generalized velocity, not the Noether charge for a missing coordinate.",
+            "C and D are not the coordinate-paired conserved quantity here.",
+            "Only B gives the conjugate momentum p_k."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-16T23:57:56.957Z"
+    },
+    {
+      "id": "5b761501449bd0b5",
+      "exam": "upsc",
+      "paperSlug": "full-2026-12-16-upsc-csat",
+      "paperTitle": "UPSC Civil Services Prelims — CSAT Paper II (qualifying) (Full Paper)",
+      "paperPath": "upsc/mock-tests/full-2026-12-16-upsc-csat.html",
+      "paperFile": "full-2026-12-16-upsc-csat.json",
+      "questionNumber": 19,
+      "section": "CSAT",
+      "question": "Which statement about explicit Runge-Kutta methods applied to stiff ordinary differential equations is correct?",
+      "options": [
+        {
+          "label": "A",
+          "text": "They have unbounded stability regions",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "They require step-size restrictions due to limited stability regions",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "They are unconditionally stable",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "They are not affected by stiffness",
+          "correct": false
+        }
+      ],
+      "key": "B",
+      "answer": "B",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Recall that explicit Runge-Kutta methods have bounded stability regions.",
+        "For stiff ODEs, stability rather than accuracy often forces very small step sizes.",
+        "Thus explicit Runge-Kutta methods require step-size restrictions due to limited stability."
+      ],
+      "verifierCheck": "For the linear test equation y' = λy, an explicit Runge-Kutta method has a polynomial stability function R(z) with z = hλ. Since a nonconstant polynomial cannot satisfy |R(z)| ≤ 1 on an unbounded region of the left half-plane, explicit RK methods have bounded stability regions. For stiff problems, where λ has a large negative real part, hλ must remain inside this bounded region, so the step size h is restricted. Therefore the correct statement is B.",
+      "roles": {
+        "solver": "Scientist",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Stability Pattern",
+          "idea": "Stiffness is fundamentally a stability issue.",
+          "kind": "insight",
+          "seconds": 5,
+          "steps": [
+            "Stiff ODEs punish methods with limited stability.",
+            "Explicit RK methods have such limited stability regions.",
+            "So they need smaller steps due to stability limits; answer B."
+          ]
+        },
+        {
+          "name": "Keyword Match",
+          "idea": "Link stiff ODEs to stability limits of explicit RK.",
+          "kind": "shortcut",
+          "seconds": 8,
+          "steps": [
+            "Explicit Runge-Kutta methods have limited stability regions.",
+            "Stiff equations make stability, not just accuracy, control the step size.",
+            "Thus step-size restrictions are needed; choose B."
+          ]
+        },
+        {
+          "name": "Eliminate Extremes",
+          "idea": "Reject absolute claims first.",
+          "kind": "shortcut",
+          "seconds": 12,
+          "steps": [
+            "A says unbounded stability regions: too absolute for explicit RK.",
+            "C says unconditionally stable: too strong for explicit methods.",
+            "D says stiffness has no effect: false because stiffness affects stability.",
+            "Only B remains plausible."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-16T23:58:30.125Z"
+    },
+    {
+      "id": "1691055ff992e1e1",
+      "exam": "upsc",
+      "paperSlug": "full-2026-12-16-upsc-csat",
+      "paperTitle": "UPSC Civil Services Prelims — CSAT Paper II (qualifying) (Full Paper)",
+      "paperPath": "upsc/mock-tests/full-2026-12-16-upsc-csat.html",
+      "paperFile": "full-2026-12-16-upsc-csat.json",
+      "questionNumber": 20,
+      "section": "CSAT",
+      "question": "Which test determines convergence of ∑1/n^p?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Ratio test",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "p-series test",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "Root test",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "Comparison test",
+          "correct": false
+        }
+      ],
+      "key": "B",
+      "answer": "B",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Recognize the series ∑1/n^p as a p-series.",
+        "Apply the p-series test: it converges when p > 1 and diverges when p ≤ 1."
+      ],
+      "verifierCheck": "The series ∑1/n^p is the standard p-series. By the integral test, for p>0, ∫_1^∞ x^{-p} dx converges exactly when p>1 and diverges when p≤1; for p≤0 the terms do not tend to 0, so it diverges. Thus the p-series test directly determines convergence: it converges for p>1 and diverges for p≤1, so the correct option is B.",
+      "roles": {
+        "solver": "Scientist",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Exponent Signal",
+          "idea": "The exponent p is the invariant: convergence depends only on whether p>1, which is the defining p-series pattern.",
+          "kind": "insight",
+          "seconds": 3,
+          "steps": [
+            "The series is already in canonical p-series form: sum 1/n^p.",
+            "Its convergence rule depends solely on p>1 versus p<=1.",
+            "That named rule is the p-series test; answer B."
+          ]
+        },
+        {
+          "name": "Keyword Match",
+          "idea": "The summand is already written as 1/n^p, so the named test is directly signaled.",
+          "kind": "shortcut",
+          "seconds": 5,
+          "steps": [
+            "Read the summand: it is exactly 1/n^p.",
+            "Match the exponent p to the p-series test.",
+            "Choose option B."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-16T23:58:59.979Z"
+    },
+    {
+      "id": "2050b46e81343a36",
+      "exam": "upsc",
+      "paperSlug": "full-2026-12-16-upsc-csat",
+      "paperTitle": "UPSC Civil Services Prelims — CSAT Paper II (qualifying) (Full Paper)",
+      "paperPath": "upsc/mock-tests/full-2026-12-16-upsc-csat.html",
+      "paperFile": "full-2026-12-16-upsc-csat.json",
+      "questionNumber": 22,
+      "section": "CSAT",
+      "question": "Which of the following statements about quadratic forms over ℝ is correct?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Congruence preserves eigenvalues.",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "Sylvester's Law of Inertia states that the numbers of positive, negative, and zero eigenvalues are invariants under congruence.",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "Over ℂ, the canonical form under congruence is diag(1,…,1,0,…,0) with entries ±1.",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "Sylvester's criterion for positive definiteness requires all principal minors to be positive.",
+          "correct": false
+        }
+      ],
+      "key": "B",
+      "answer": "B",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Recall Sylvester's Law of Inertia for real quadratic forms.",
+        "It states that the numbers of positive, negative, and zero eigenvalues of a symmetric matrix are invariant under congruence.",
+        "Check other options: congruence does not preserve eigenvalues; over C the canonical form does not distinguish ±1; Sylvester's criterion uses leading principal minors."
+      ],
+      "verifierCheck": "For real symmetric matrices, congruence A -> P^T A P preserves the inertia (p,n,z), the numbers of positive, negative, and zero eigenvalues, by Sylvester's Law of Inertia. A is false because congruence generally changes eigenvalues; C is false because over C the canonical form is diag(1,...,1,0,...,0) with no ±1 distinction; D is imprecise because Sylvester's criterion uses leading principal minors, not all principal minors. Thus the correct statement is B.",
+      "roles": {
+        "solver": "Scientist",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Inertia invariant",
+          "idea": "Sylvester's law is literally about preserving the counts of positive, negative, and zero eigenvalues, not eigenvalues themselves.",
+          "kind": "insight",
+          "seconds": 8,
+          "steps": [
+            "Congruence changes basis; eigenvalues generally change.",
+            "The invariant is the signature/inertia: positive, negative, zero counts.",
+            "Option B states exactly this law."
+          ]
+        },
+        {
+          "name": "Keyword match",
+          "idea": "Match the named theorem to its standard keyword: Sylvester = inertia.",
+          "kind": "mnemonic",
+          "seconds": 12,
+          "steps": [
+            "See 'Sylvester's Law of Inertia' in B.",
+            "Recall inertia means counts of positive, negative, zero eigenvalues.",
+            "That is exactly the invariant under congruence over R."
+          ]
+        },
+        {
+          "name": "Option elimination",
+          "idea": "Reject options with overstrong or mismatched invariants.",
+          "kind": "shortcut",
+          "seconds": 18,
+          "steps": [
+            "A says congruence preserves eigenvalues; false, that is similarity.",
+            "C mixes complex canonical form with real ±1 sign data.",
+            "D overstates Sylvester's criterion; standard form uses leading principal minors.",
+            "Only B matches the standard inertia statement."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-16T23:59:54.318Z"
     }
   ]
 }
