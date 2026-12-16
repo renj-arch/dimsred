@@ -18,7 +18,11 @@ const OUT = path.join(ROOT, 'data', 'flashcards-daily.json');
 const COUNT = 20;
 
 const all = [];
-for (const f of fs.readdirSync(BANK_DIR).filter((x) => /\.json$/.test(x) && !/-meta\.json$/.test(x))) {
+// The question-bank checkout is absent in some lanes; without this guard the
+// readdirSync throws ENOENT and the whole workflow fails (daily-pib-feed run
+// #49645356475). Fall through to the committed course-questions bank instead.
+const bankFiles = (() => { try { return fs.readdirSync(BANK_DIR).filter((x) => /\.json$/.test(x) && !/-meta\.json$/.test(x)); } catch (e) { return []; } })();
+for (const f of bankFiles) {
   let bank;
   try { bank = JSON.parse(fs.readFileSync(path.join(BANK_DIR, f), 'utf8')); } catch (e) { continue; }
   const exam = bank.exam || f.replace(/\.json$/, '').toUpperCase();
