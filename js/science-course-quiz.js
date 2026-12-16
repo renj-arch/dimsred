@@ -36,7 +36,7 @@
         return '<div style="padding:3px 0;' + (ok ? 'color:var(--emerald);font-weight:600' : '') + '">' + String.fromCharCode(65 + j) + ') ' + htmlOf(o) + (ok ? ' \u2713' : '') + '</div>';
       }).join('');
       h += '<div class="card" style="margin-bottom:8px">' +
-        '<div class="tag">' + esc(q._subj) + (q._exam ? ' \u00b7 ' + esc(String(q._exam).toUpperCase()) : '') + '</div>' +
+        '<div class="tag">' + esc(q._subj) + (q._invented ? ' \u00b7 from lessons' : '') + (q._exam ? ' \u00b7 ' + esc(String(q._exam).toUpperCase()) : '') + '</div>' +
         '<div style="font-size:.92em;font-weight:600;margin:4px 0">' + (i + 1) + '. ' + htmlOf(q.q) + '</div>' +
         '<div style="font-size:.86em">' + opts + '</div>' +
         (q.solution ? '<div style="font-size:.8em;color:var(--muted);margin-top:6px">\uD83D\uDCA1 ' + htmlOf(q.solution) + '</div>' : '') +
@@ -115,16 +115,23 @@
     return out;
   }
 
-  fetch('data/course-questions.json?' + Date.now())
-    .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (d) {
-      var qs = (d && d.questions) || [];
-      ALL = buildVisual().concat(qs.filter(function (q) {
+  Promise.all([
+    fetch('data/course-questions.json?' + Date.now()).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+    fetch('data/lesson-invented.json?' + Date.now()).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+  ]).then(function (res) {
+      // (a) questions invented from lesson PARAGRAPHS — the same passage-anchored
+      //     store /ca-quiz's "From your course lessons" uses.
+      var inv = ((res[1] && res[1].questions) || []).filter(function (q) {
+        return q && q.q && Array.isArray(q.opts) && q.opts.length >= 3 && /physics|chemistry|biolog|botan|zoolog|math/i.test(String(q.lesson || ''));
+      }).map(function (q) { q._lesson = q.lesson; q._invented = true; q._subj = subjectOf(q); return q; });
+      // (b) the practice MCQs written inside the lesson pages.
+      var cq = ((res[0] && res[0].questions) || []).filter(function (q) {
         if (!q || !q.q || !Array.isArray(q.opts) || q.opts.length < 3) return false;
         return /physics|chemistry|biolog|botan|zoolog|math|algebra|calculus|geometry|trigonometry/i.test(String(q.subject || '') + ' ' + String(q._lesson || ''));
-      }).map(function (q) { q._subj = subjectOf(q); return q; }));
+      }).map(function (q) { q._subj = subjectOf(q); return q; });
+      ALL = buildVisual().concat(inv, cq);
       var c = document.getElementById('cqCount');
-      if (c) c.textContent = ALL.length + ' questions written from the Physics, Chemistry, Biology and Maths course lessons — each with its answer and a link back to the lesson.';
+      if (c) c.textContent = ALL.length + ' questions — ' + inv.length + ' invented from lesson paragraphs, ' + cq.length + ' from lesson practice, plus figure/equation variants — each with its answer and a link back to the lesson.';
       buildFilters(); render();
     })
     .catch(function () { var el = document.getElementById('science-course-quiz'); if (el) el.innerHTML = '<p class="sub">Could not load lesson questions.</p>'; });
