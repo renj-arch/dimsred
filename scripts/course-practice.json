@@ -339311,5 +339311,416 @@
       ],
       "sol": "The lesson states that controllability asks whether an input can steer the state from any initial state to any final state in finite time. For complete state controllability, the controllability matrix C_c = [B, AB, A²B, ..., A^(n-1)B] must have full rank n. Rank 1 is insufficient unless n = 1, being square and diagonal is not required, and the number of outputs is relevant to output structure, not this controllability rank condition. Therefore option C is correct."
     }
+  ],
+  "electronics/analog-circuits": [
+    {
+      "id": 101,
+      "text": "Which set of properties correctly describes the ideal operational amplifier?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Infinite open-loop gain, infinite input impedance, zero output impedance, and infinite CMRR",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "Finite open-loop gain, zero input impedance, infinite output impedance, and finite CMRR",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Infinite open-loop gain, zero input impedance, zero output impedance, and zero CMRR",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Finite open-loop gain, infinite input impedance, infinite output impedance, and infinite bandwidth",
+          "c": false
+        }
+      ],
+      "sol": "The lesson states that an ideal op-amp has infinite open-loop voltage gain, infinite input impedance at both input terminals, zero output impedance, infinite bandwidth, and infinite common-mode rejection ratio. Infinite input impedance means zero input current, while zero output impedance lets it act as a perfect voltage source. Therefore, the first option is the only one that matches all stated ideal characteristics."
+    },
+    {
+      "id": 102,
+      "text": "In a closed-loop op-amp circuit with feedback to the inverting input and the non-inverting input grounded, why is the inverting terminal called a virtual ground?",
+      "options": [
+        {
+          "l": "a",
+          "t": "It is physically connected to ground through the feedback resistor",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "The high open-loop gain forces the differential input voltage toward zero, so the inverting terminal stays very close to the grounded reference",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "The ideal op-amp has zero input impedance, which short-circuits the inverting terminal to ground",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "The infinite output impedance holds the inverting terminal at ground potential",
+          "c": false
+        }
+      ],
+      "sol": "The virtual ground arises because negative feedback around a very high-gain differential amplifier forces the voltage difference between the inverting and non-inverting inputs toward zero. If the non-inverting terminal is at ground, the inverting terminal is driven extremely close to ground even though it is not physically connected to ground. Any small deviation would be amplified by the high open-loop gain and corrected by the feedback network. Thus, the second option is correct."
+    },
+    {
+      "id": 103,
+      "text": "Which statement correctly distinguishes a monostable multivibrator from a bistable multivibrator?",
+      "options": [
+        {
+          "l": "a",
+          "t": "A monostable has two stable states, while a bistable has one stable state and one quasi-stable state",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "A monostable has one stable state and one quasi-stable state, while a bistable has two stable states",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Both have no stable states and require continuous external triggering to produce output",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "An astable has one stable state, while a bistable has one quasi-stable state",
+          "c": false
+        }
+      ],
+      "sol": "The lesson defines a monostable multivibrator as having one stable state and one quasi-stable state. It remains stable until triggered, then stays in the quasi-stable state for a fixed RC-determined time before returning automatically. A bistable multivibrator, historically called a flip-flop, has two completely stable states and remains in either state until an external trigger or clock pulse changes it. Therefore, the second option is correct."
+    },
+    {
+      "id": 104,
+      "text": "Why does placing a diode inside the feedback loop of an op-amp reduce the dead-band distortion in a precision rectifier?",
+      "options": [
+        {
+          "l": "a",
+          "t": "The diode forward voltage drop is multiplied by the open-loop gain",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "The high open-loop gain divides the diode forward voltage drop by the amplifier gain, reducing the dead-band voltage to near zero",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "The diode threshold voltage is changed from 0.7 V to exactly 0 V by the op-amp",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "The op-amp eliminates the need for any diode in the rectifier circuit",
+          "c": false
+        }
+      ],
+      "sol": "A silicon diode has an approximately 0.7 V forward drop, which causes dead-band distortion for low-amplitude signals. In a precision rectifier, the diode is placed in the op-amp feedback loop. The high open-loop gain divides the diode forward voltage drop by the amplifier gain, effectively reducing the dead-band voltage to near zero. This allows rectification of millivolt-level signals. The second option correctly states this mechanism."
+    },
+    {
+      "id": 105,
+      "text": "What physical relationship does a logarithmic amplifier exploit when a bipolar junction transistor or diode is placed in the op-amp feedback path?",
+      "options": [
+        {
+          "l": "a",
+          "t": "The linear relationship between collector current and base-emitter voltage",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "The exponential relationship between collector current and base-emitter voltage, producing an output proportional to the natural logarithm of the input voltage",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "The square-law relationship between diode current and voltage",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "The infinite common-mode rejection ratio of the op-amp",
+          "c": false
+        }
+      ],
+      "sol": "The lesson states that logarithmic amplifiers use a bipolar junction transistor or a diode in the feedback path to exploit the exponential relationship between collector current and base-emitter voltage. This produces an output voltage proportional to the natural logarithm of the input voltage. Such circuits are used for signal compression in systems with wide dynamic range. The second option matches the stated operating principle."
+    }
+  ],
+  "electronics/digital-circuits": [
+    {
+      "id": 101,
+      "text": "Which pair correctly gives the number of binary bits represented by one octal digit and one hexadecimal digit, respectively?",
+      "options": [
+        {
+          "l": "a",
+          "t": "2 bits and 3 bits",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "3 bits and 4 bits",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "4 bits and 3 bits",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "3 bits and 8 bits",
+          "c": false
+        }
+      ],
+      "sol": "The lesson states that octal (base-8) and hexadecimal (base-16) notations map compactly to groups of three and four binary bits respectively. An octal digit ranges from 0 to 7, which requires 3 binary bits, while a hexadecimal digit ranges from 0 to F, which requires 4 binary bits. Therefore the correct pair is 3 bits for octal and 4 bits for hexadecimal."
+    },
+    {
+      "id": 102,
+      "text": "In two's complement addition, overflow is indicated when which condition occurs?",
+      "options": [
+        {
+          "l": "a",
+          "t": "The carry into the MSB equals the carry out of the MSB",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "The carry into the MSB differs from the carry out of the MSB",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "The result has an end-around carry",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "The sign bit of the result is always 0",
+          "c": false
+        }
+      ],
+      "sol": "The lesson states that overflow in two's complement arithmetic occurs when the carry into the MSB differs from the carry out of the MSB. This condition is detected by XORing those two carry bits. Equal carries do not indicate overflow. An end-around carry is associated with one's complement addition, not the two's complement overflow rule. Therefore the correct condition is that the carry into the MSB differs from the carry out of the MSB."
+    },
+    {
+      "id": 103,
+      "text": "Using the consensus theorem, which expression is equivalent to A·B + Ā·C + B·C?",
+      "options": [
+        {
+          "l": "a",
+          "t": "A·B + Ā·C",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "A·B + B·C",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Ā·C + B·C",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "A·B + Ā·C + A·C",
+          "c": false
+        }
+      ],
+      "sol": "The consensus theorem given in the lesson is A·B + Ā·C + B·C = A·B + Ā·C. The term B·C is the consensus term and is redundant because it is covered by the other two product terms. Removing B·C does not change the function. The other options either drop a necessary term or add a term not produced by the theorem. Hence the equivalent expression is A·B + Ā·C."
+    },
+    {
+      "id": 104,
+      "text": "Which ADC architecture uses a single comparator, a DAC, and a binary search algorithm to resolve one bit per cycle, completing an N-bit conversion in N cycles?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Flash ADC",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Successive-approximation register (SAR) ADC",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Pipeline ADC",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Sigma-delta ADC",
+          "c": false
+        }
+      ],
+      "sol": "The lesson describes the SAR ADC as using a single comparator, a DAC, and a binary search algorithm to resolve one bit per cycle, so an N-bit conversion takes N cycles. It offers a good speed-power-area trade-off for 12–18 bits at up to a few MS/s. Flash ADCs use many comparators and are very fast but high power/area. Pipeline ADCs use multiple stages and have latency. Sigma-delta ADCs oversample and use digital decimation filtering. Therefore the described architecture is the SAR ADC."
+    },
+    {
+      "id": 105,
+      "text": "According to the mixed-signal layout guidance, what should be done if digital signals must cross an analog ground plane split?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Route them directly across the split without any special provision",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Provide a bridge capacitor to give a return path for high-frequency components",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Join the analog and digital ground planes at many points along the split",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Move the high-frequency decoupling capacitors away from the power pins",
+          "c": false
+        }
+      ],
+      "sol": "The lesson states that digital signals must not cross the analog ground plane split. If they must cross, a bridge capacitor provides a return path for high-frequency components. The analog and digital ground planes should be separated and joined at a single point near the power supply entry or converter ground pins, not at many points. High-frequency decoupling capacitors should be placed as close as possible to each power pin with minimal loop inductance. Therefore the correct practice is to use a bridge capacitor."
+    }
+  ],
+  "mechanical/industrial-engineering": [
+    {
+      "id": 101,
+      "text": "Which statement best captures the scope of industrial engineering as described in the lesson?",
+      "options": [
+        {
+          "l": "a",
+          "t": "It focuses primarily on the design of physical artifacts such as machines and components.",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "It designs, improves, and installs integrated systems of people, materials, information, equipment, and energy, treating the system as a whole.",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "It is limited to time-study of manual tasks and does not include information or human factors.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "It replaces mechanical engineering by concentrating only on financial accounting and economics.",
+          "c": false
+        }
+      ],
+      "sol": "The lesson states that industrial engineering synthesizes principles from mechanical engineering, psychology, mathematics, and economics to design, improve, and install integrated systems of people, materials, information, equipment, and energy. Unlike branches focused mainly on physical artifacts, IE concerns the system as a whole and seeks to eliminate waste in time, effort, and resources. Therefore option 1 is the accurate scope statement."
+    },
+    {
+      "id": 102,
+      "text": "In productivity measurement, what is the main purpose of total factor productivity (TFP)?",
+      "options": [
+        {
+          "l": "a",
+          "t": "To measure only units produced per labor hour.",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "To aggregate labor, capital, energy, materials, and services into a comprehensive input index, usually in monetary terms adjusted for inflation.",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "To compare Kaizen with Kaikaku without measuring inputs.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "To eliminate the need for re-measurement after intervention.",
+          "c": false
+        }
+      ],
+      "sol": "Single-factor productivity can mislead if a gain in one input is achieved by excessive increases in another input. Total factor productivity addresses this by aggregating labor, capital, energy, materials, and services into a comprehensive input index, usually expressed in monetary terms adjusted for inflation. The productivity improvement cycle still includes re-measurement to validate gains, so TFP does not remove that step."
+    },
+    {
+      "id": 103,
+      "text": "Anthropometric data are used in workstation layout so that:",
+      "options": [
+        {
+          "l": "a",
+          "t": "the 95th-percentile female can reach all controls and the 5th-percentile male has clearance.",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "the 5th-percentile female can reach controls and the 95th-percentile male has adequate clearance.",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "all operators have identical body dimensions and no adjustment is needed.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "cognitive load and thermal comfort are ignored because they are not ergonomic factors.",
+          "c": false
+        }
+      ],
+      "sol": "The lesson states that anthropometric data, which are statistical distributions of body dimensions, guide workstation layout so that the fifth-percentile female can reach controls and the ninety-fifth-percentile male has adequate clearance. This ensures reach requirements for smaller operators and clearance for larger operators. The other options contradict the stated ergonomic principle or ignore human variability."
+    },
+    {
+      "id": 104,
+      "text": "In Value Engineering, which relationship and objective are correctly stated?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Value = Cost / Function; objective is to maximize cost for a given function.",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Value = Function / Cost; objective is to achieve required function at lowest life-cycle cost without sacrificing quality, reliability, or performance.",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Value = Function × Cost; objective is to increase both function and cost regardless of life-cycle cost.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Value = Worth + Cost; objective is to eliminate function analysis and FAST diagrams.",
+          "c": false
+        }
+      ],
+      "sol": "Value Engineering defines Value = Function / Cost. Its objective is to achieve the required function at the lowest life-cycle cost without sacrificing quality, reliability, or performance. The VE job plan includes function analysis using verb-noun pairs and FAST diagrams, so eliminating function analysis is incorrect. The correct option matches both the value relationship and the stated objective."
+    },
+    {
+      "id": 105,
+      "text": "In Total Productive Maintenance, Overall Equipment Effectiveness (OEE) is Availability × Performance × Quality. Which expression gives Performance?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Operating Time / Planned Production Time",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Good Count / Total Count",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "(Ideal Cycle Time × Total Count) / Operating Time",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "Planned Production Time / Operating Time",
+          "c": false
+        }
+      ],
+      "sol": "The lesson defines OEE as Availability × Performance × Quality. Availability is Operating Time / Planned Production Time, Quality is Good Count / Total Count, and Performance is (Ideal Cycle Time × Total Count) / Operating Time. Therefore option 2 is the correct expression for Performance. The other options correspond to Availability, Quality, or an inverted time ratio, not Performance."
+    }
   ]
 }
