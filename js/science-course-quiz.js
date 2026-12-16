@@ -6,6 +6,15 @@
   'use strict';
   var ALL = [], SUBJ = 'all', SHOWN = 80;
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  // Render a value as HTML when it carries a figure / equation / structure —
+  // inline SVG, an image, MathML, a table, sub/sup, or LaTeX ($…$, \(…\)). Plain
+  // text is escaped so inequalities ("x < 5") stay literal. Without this a
+  // chemistry "which is the enantiomer?" item could never show its structures.
+  function htmlOf(v) {
+    var s = String(v == null ? '' : v);
+    if (/<svg[\s>]|<img\s|<math[\s>]|<table[\s>]|<sup[\s>]|<sub[\s>]|<span[\s>]|<figure[\s>]/i.test(s)) return s;
+    return esc(s);
+  }
   function subjectOf(q) {
     var s = (String(q.subject || '') + ' ' + String(q._lesson || '')).toLowerCase();
     if (/physic/.test(s)) return 'Physics';
@@ -24,18 +33,19 @@
       var answer = String(q.a == null ? '' : q.a).trim();
       var opts = (q.opts || []).map(function (o, j) {
         var ok = String(o).trim() === answer;
-        return '<div style="padding:3px 0;' + (ok ? 'color:var(--emerald);font-weight:600' : '') + '">' + String.fromCharCode(65 + j) + ') ' + esc(o) + (ok ? ' \u2713' : '') + '</div>';
+        return '<div style="padding:3px 0;' + (ok ? 'color:var(--emerald);font-weight:600' : '') + '">' + String.fromCharCode(65 + j) + ') ' + htmlOf(o) + (ok ? ' \u2713' : '') + '</div>';
       }).join('');
       h += '<div class="card" style="margin-bottom:8px">' +
         '<div class="tag">' + esc(q._subj) + (q._exam ? ' \u00b7 ' + esc(String(q._exam).toUpperCase()) : '') + '</div>' +
-        '<div style="font-size:.92em;font-weight:600;margin:4px 0">' + (i + 1) + '. ' + esc(q.q) + '</div>' +
+        '<div style="font-size:.92em;font-weight:600;margin:4px 0">' + (i + 1) + '. ' + htmlOf(q.q) + '</div>' +
         '<div style="font-size:.86em">' + opts + '</div>' +
-        (q.solution ? '<div style="font-size:.8em;color:var(--muted);margin-top:6px">\uD83D\uDCA1 ' + esc(q.solution) + '</div>' : '') +
+        (q.solution ? '<div style="font-size:.8em;color:var(--muted);margin-top:6px">\uD83D\uDCA1 ' + htmlOf(q.solution) + '</div>' : '') +
         (q._lesson ? '<div style="margin-top:6px"><a href="/' + esc(q._lesson) + '" style="font-size:.78em">\uD83D\uDCD6 Read the lesson \u2192</a></div>' : '') +
         '</div>';
     });
     if (list.length > SHOWN) h += '<div class="sub" style="margin-top:8px">Showing ' + SHOWN + ' of ' + list.length + ' \u2014 use the subject filter to narrow.</div>';
     el.innerHTML = h;
+    if (window.MathJax && window.MathJax.typesetPromise) { try { window.MathJax.typesetPromise([el]); } catch (e) {} }
   }
   function buildFilters() {
     var counts = {};
