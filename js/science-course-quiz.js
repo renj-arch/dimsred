@@ -62,14 +62,67 @@
       a.addEventListener('click', function () { SUBJ = a.getAttribute('data-s'); buildFilters(); render(); });
     });
   }
+  // Procedural visual questions — the banks are plain text, so these supply the
+  // figure / structure / equation variants the syllabus needs: a benzene ring
+  // with a substituent (functional group), a divided triangle (counting), a
+  // figure series, and rendered equations.
+  function _vf(inner, w, h, label) {
+    var dispW = Math.min(w, 230), dispH = Math.round(h * dispW / w);
+    return '<svg viewBox="0 0 ' + w + ' ' + h + '" width="' + dispW + '" height="' + dispH + '" role="img" aria-label="' + (label || 'figure') + '" style="background:#0f1115;border:1px solid var(--border);border-radius:8px;margin:4px 6px 4px 0;vertical-align:middle">' + inner + '</svg>';
+  }
+  function _ngon(cx, cy, r, n, rot) {
+    var p = [];
+    for (var i = 0; i < n; i++) { var a = (rot == null ? -Math.PI / 2 : rot) + i * 2 * Math.PI / n; p.push((cx + r * Math.cos(a)).toFixed(1) + ',' + (cy + r * Math.sin(a)).toFixed(1)); }
+    return '<polygon points="' + p.join(' ') + '" fill="none" stroke="#e5e7eb" stroke-width="2.4"/>';
+  }
+  function buildVisual() {
+    var out = [];
+    // Chemistry: which functional group is on the ring?
+    var groups = [
+      ['\u2013OH', 'Hydroxyl (\u2013OH)', ['Hydroxyl (\u2013OH)', 'Carboxyl (\u2013COOH)', 'Aldehyde (\u2013CHO)', 'Amine (\u2013NH\u2082)']],
+      ['\u2013COOH', 'Carboxyl (\u2013COOH)', ['Hydroxyl (\u2013OH)', 'Carboxyl (\u2013COOH)', 'Ester (\u2013COOR)', 'Ketone (\u2013CO\u2013)']],
+      ['\u2013CHO', 'Aldehyde (\u2013CHO)', ['Aldehyde (\u2013CHO)', 'Alcohol (\u2013OH)', 'Nitrile (\u2013CN)', 'Ether (\u2013O\u2013)']],
+      ['\u2013NH\u2082', 'Amine (\u2013NH\u2082)', ['Amide (\u2013CONH\u2082)', 'Amine (\u2013NH\u2082)', 'Nitro (\u2013NO\u2082)', 'Nitrile (\u2013CN)']]
+    ];
+    groups.forEach(function (g) {
+      var fig = _vf(_ngon(64, 64, 30, 6) + '<line x1="94" y1="64" x2="126" y2="64" stroke="#e5e7eb" stroke-width="2"/><text x="130" y="70" font-size="20" fill="#fca5a5">' + g[0] + '</text>', 220, 130, 'functional group');
+      out.push({ q: 'The ring below carries a single substituent. Which functional group is present?' + fig, opts: g[2], a: g[1], solution: 'The substituent shown is ' + g[1] + ', attached to a benzene ring.', _subj: 'Chemistry', _exam: '', _lesson: '' });
+    });
+    // Physics: count the triangles.
+    [3, 4].forEach(function (k) {
+      var S = 150, pad = 20, inner = '<polygon points="75,' + pad + ' ' + (S - pad) + ',' + (S - pad) + ' ' + pad + ',' + (S - pad) + '" fill="none" stroke="#e5e7eb" stroke-width="2"/>';
+      for (var i = 1; i < k; i++) { var bx = pad + (S - 2 * pad) * i / k; inner += '<line x1="75" y1="' + pad + '" x2="' + bx.toFixed(1) + '" y2="' + (S - pad) + '" stroke="#e5e7eb" stroke-width="2"/>'; }
+      var ans = k * (k + 1) / 2;
+      var opts = [String(ans), String(ans + k), String(ans - 1), String(ans + 2)];
+      out.push({ q: 'The triangle below has its base divided into ' + k + ' equal parts by lines from the top vertex. How many triangles are there in total?' + _vf(inner, S, S, 'triangle'), opts: opts, a: String(ans), solution: 'Number of triangles = C(' + (k + 1) + ',2) = ' + ans + '.', _subj: 'Physics', _exam: '', _lesson: '' });
+    });
+    // Physics: figure series (sides increase by one).
+    var start = 3, next = start + 4;
+    var qFig = '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">' +
+      [start, start + 1, start + 2, start + 3].map(function (n) { return _vf(_ngon(30, 30, 22, n), 60, 60, 'figure'); }).join('') +
+      _vf('<text x="20" y="40" font-size="24" fill="#94a3b8">?</text>', 60, 60, '?') + '</div>';
+    var correctOpt = _vf(_ngon(30, 30, 22, next), 60, 60, 'figure');
+    var opts2 = [correctOpt, _vf(_ngon(30, 30, 22, next - 1), 60, 60, 'figure'), _vf(_ngon(30, 30, 22, next + 1), 60, 60, 'figure'), _vf(_ngon(30, 30, 22, next + 2), 60, 60, 'figure')];
+    out.push({ q: 'Study the sequence. Which figure comes next?' + qFig, opts: opts2, a: correctOpt, solution: 'The number of sides increases by one each step; the next figure has ' + next + ' sides.', _subj: 'Physics', _exam: '', _lesson: '' });
+    // Maths: equations (typeset by MathJax).
+    var eqs = [
+      ['Solve for $x$: $2x + 3 = 11$', '4', ['4', '5', '7', '3'], '$2x = 8 \\Rightarrow x = 4$'],
+      ['Solve for $x$: $x^2 - 5x + 6 = 0$', '2 or 3', ['2 or 3', '1 or 6', '-2 or -3', '3 or 4'], '$(x-2)(x-3)=0$'],
+      ['Differentiate $f(x)=x^3$ with respect to $x$.', '$3x^2$', ['$3x^2$', '$x^2$', '$3x$', '$\\dfrac{x^4}{4}$'], '$\\dfrac{d}{dx}x^n = n x^{n-1}$'],
+      ['Evaluate $\\displaystyle\\int_0^1 x\\,dx$.', '$\\tfrac{1}{2}$', ['$\\tfrac{1}{2}$', '$1$', '$\\tfrac{1}{3}$', '$2$'], '$\\left[\\dfrac{x^2}{2}\\right]_0^1 = \\dfrac{1}{2}$']
+    ];
+    eqs.forEach(function (e) { out.push({ q: e[0], opts: e[2], a: e[1], solution: e[3], _subj: 'Math', _exam: '', _lesson: '' }); });
+    return out;
+  }
+
   fetch('data/course-questions.json?' + Date.now())
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (d) {
       var qs = (d && d.questions) || [];
-      ALL = qs.filter(function (q) {
+      ALL = buildVisual().concat(qs.filter(function (q) {
         if (!q || !q.q || !Array.isArray(q.opts) || q.opts.length < 3) return false;
         return /physics|chemistry|biolog|botan|zoolog|math|algebra|calculus|geometry|trigonometry/i.test(String(q.subject || '') + ' ' + String(q._lesson || ''));
-      }).map(function (q) { q._subj = subjectOf(q); return q; });
+      }).map(function (q) { q._subj = subjectOf(q); return q; }));
       var c = document.getElementById('cqCount');
       if (c) c.textContent = ALL.length + ' questions written from the Physics, Chemistry, Biology and Maths course lessons — each with its answer and a link back to the lesson.';
       buildFilters(); render();
