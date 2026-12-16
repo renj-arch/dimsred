@@ -1,113 +1,6 @@
 {
  "runs": [
   {
-   "at": "2026-12-13T13:22:04.426Z",
-   "model": "rule-based (no LLM)",
-   "totalFixes": 303,
-   "byAgent": [
-    {
-     "agent": "selfcheck",
-     "count": 303
-    }
-   ],
-   "details": [
-    {
-     "agent": "selfcheck",
-     "fixes": [
-      {
-       "page": "Dashboard",
-       "fix": "Runtime: Cannot read properties of undefined (reading 'dashboard.html')",
-       "kind": "runtime"
-      },
-      {
-       "page": "agniveer/course/index.html",
-       "fix": "Nav: \"Agniveer\" → /agniveer/ (was ../index.html)"
-      },
-      {
-       "page": "agniveer/papers/practice-set-01.html",
-       "fix": "CSP script-src lacked unsafe-inline while page uses inline scripts — all page JS was dead; added it"
-      },
-      {
-       "page": "agniveer/papers/practice-set-13.html",
-       "fix": "CSP script-src lacked unsafe-inline while page uses inline scripts — all page JS was dead; added it"
-      },
-      {
-       "page": "agniveer/papers/practice-set-14.html",
-       "fix": "CSP script-src lacked unsafe-inline while page uses inline scripts — all page JS was dead; added it"
-      },
-      {
-       "page": "agniveer/papers/practice-set-15.html",
-       "fix": "CSP script-src lacked unsafe-inline while page uses inline scripts — all page JS was dead; added it"
-      },
-      {
-       "page": "agniveer/papers/practice-set-16.html",
-       "fix": "CSP script-src lacked unsafe-inline while page uses inline scripts — all page JS was dead; added it"
-      },
-      {
-       "page": "agniveer/papers/practice-set-17.html",
-       "fix": "CSP script-src lacked unsafe-inline while page uses inline scripts — all page JS was dead; added it"
-      },
-      {
-       "page": "agniveer/papers/practice-set-18.html",
-       "fix": "CSP script-src lacked unsafe-inline while page uses inline scripts — all page JS was dead; added it"
-      },
-      {
-       "page": "agniveer/papers/practice-set-19.html",
-       "fix": "CSP script-src lacked unsafe-inline while page uses inline scripts — all page JS was dead; added it"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "at": "2026-12-13T15:02:40.815Z",
-   "model": "qwen3.5:9b",
-   "totalFixes": 5,
-   "byAgent": [
-    {
-     "agent": "proposals",
-     "count": 5
-    }
-   ],
-   "details": [
-    {
-     "agent": "proposals",
-     "fixes": [
-      {
-       "kind": "proposal",
-       "fix": "Handle tts lane 403 handshake errors with retry and clear tag",
-       "detail": "The on-demand lane shows tts at 1 ok / 2 fail, and the newest failures are edge-tts WSServerHandshakeError 403 with an aiohttp traceback. Two of the three tts attempts failing means the lane is effectively unusable, but the cause is a transient handshake from a free service.",
-       "text": "In the tts lane script, catch WSServerHandshakeError/403 (and aiohttp ClientError generally) and retry up to 2 times with 20-30s backoff. If it still fails, record the failure with a short tag like 'tts-transient' and a one-line message instead of dumping the Python traceback into the on-demand failure list, so genuine code faults stay visible."
-      },
-      {
-       "kind": "proposal",
-       "fix": "Repair lyrics lane JSON before parsing",
-       "detail": "The on-demand lane shows lyrics at 5 ok / 3 fail, and the two recent failures are JSON parse errors ('Unterminated string in JSON at position 26', 'Expected property name or } at position 1') from raw model output. That is a parser problem, not a model-quality problem.",
-       "text": "Add a shared sanitize step in the lyrics lane parser: strip markdown fences/prose before the first '{', extract the first balanced JSON object via brace matching, and drop trailing commas or unterminated string tails before JSON.parse. On success log 'repaired' so the failure rate reflects real breakage rather than formatting noise."
-      },
-      {
-       "kind": "proposal",
-       "fix": "Add difficulty filter to the invented pool page",
-       "detail": "mental.html's invented arena already holds 947 questions split easy 344 / moderate 260 / hard 186 / veryhard 157, but there is no stated way to browse by band, so 543 non-easy items are hard to reach.",
-       "text": "Add a simple client-side filter row (All / Easy / Moderate / Hard / Very hard) on the invented arena that shows the per-band counts from the same data file and filters the rendered list. Optionally deep-link each band with a hash (e.g. #veryhard) so links can be shared, with no new data files or build steps."
-      },
-      {
-       "kind": "proposal",
-       "fix": "Bucket browser-test console errors by page and message",
-       "detail": "The browser test run at 2026-12-12T18:54Z reports 28 consoleErrors across 18/23 pages and 1 brokenLink, but the digest only gives totals, so recurring noise can mask a new regression.",
-       "text": "Have the browser-test script group consoleErrors into {page, normalized message, count} entries and write them to the test report, comparing against the previous run to flag only newly appearing buckets. Keep the raw count too, but surface 'new since last run' separately so a fix can be verified."
-      },
-      {
-       "kind": "proposal",
-       "fix": "Show generation-date badges on frozen mains content",
-       "detail": "The mains page still serves a 205-item frozen AI batch whose last writer attempt was 2026-11-07 (36.2 days before this digest), and the two single-click practice sets were last updated 2026-10-18 — readers have no way to see that age.",
-       "text": "Read the batch timestamp from the existing data/*.json and render a small honest label such as 'AI batch generated 2026-11-07' next to the frozen items and the updated date next to each practice set. This is a display-only change from data already present, and it makes the staleness visible without altering the 'unreviewed practice material' labels."
-      }
-     ]
-    }
-   ]
-  },
-  {
    "at": "2026-12-13T21:47:20.774Z",
    "model": "qwen3.5:9b",
    "totalFixes": 2,
@@ -699,8 +592,125 @@
      ]
     }
    ]
+  },
+  {
+   "at": "2026-12-16T20:16:04.322Z",
+   "model": "rule-based (no LLM)",
+   "totalFixes": 358,
+   "byAgent": [
+    {
+     "agent": "selfcheck",
+     "count": 358
+    }
+   ],
+   "details": [
+    {
+     "agent": "selfcheck",
+     "fixes": [
+      {
+       "page": "Dashboard",
+       "fix": "Runtime: Cannot read properties of undefined (reading 'dashboard.html')",
+       "kind": "runtime"
+      },
+      {
+       "page": "agniveer/papers/practice-set-01.html",
+       "fix": "CSP script-src lacked unsafe-inline while page uses inline scripts — all page JS was dead; added it"
+      },
+      {
+       "page": "agniveer/papers/practice-set-13.html",
+       "fix": "CSP script-src lacked unsafe-inline while page uses inline scripts — all page JS was dead; added it"
+      },
+      {
+       "page": "agniveer/papers/practice-set-14.html",
+       "fix": "CSP script-src lacked unsafe-inline while page uses inline scripts — all page JS was dead; added it"
+      },
+      {
+       "page": "agniveer/papers/practice-set-15.html",
+       "fix": "CSP script-src lacked unsafe-inline while page uses inline scripts — all page JS was dead; added it"
+      },
+      {
+       "page": "agniveer/papers/practice-set-16.html",
+       "fix": "CSP script-src lacked unsafe-inline while page uses inline scripts — all page JS was dead; added it"
+      },
+      {
+       "page": "agniveer/papers/practice-set-17.html",
+       "fix": "CSP script-src lacked unsafe-inline while page uses inline scripts — all page JS was dead; added it"
+      },
+      {
+       "page": "agniveer/papers/practice-set-18.html",
+       "fix": "CSP script-src lacked unsafe-inline while page uses inline scripts — all page JS was dead; added it"
+      },
+      {
+       "page": "agniveer/papers/practice-set-19.html",
+       "fix": "CSP script-src lacked unsafe-inline while page uses inline scripts — all page JS was dead; added it"
+      },
+      {
+       "page": "agniveer/papers/practice-set-20.html",
+       "fix": "CSP script-src lacked unsafe-inline while page uses inline scripts — all page JS was dead; added it"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "2026-12-16T21:26:59.648Z",
+   "model": "qwen3.5:9b",
+   "totalFixes": 5,
+   "byAgent": [
+    {
+     "agent": "foresight",
+     "count": 0
+    },
+    {
+     "agent": "questions",
+     "count": 5
+    },
+    {
+     "agent": "content",
+     "count": 0
+    },
+    {
+     "agent": "papers",
+     "count": 0
+    },
+    {
+     "agent": "wikisyllabus",
+     "count": 0
+    },
+    {
+     "agent": "questioncats",
+     "count": 0
+    }
+   ],
+   "details": [
+    {
+     "agent": "questions",
+     "fixes": [
+      {
+       "page": "data/questions",
+       "fix": "Found 226313 thin subtopics (< 15 questions)"
+      },
+      {
+       "page": "accounting-auditing.json",
+       "fix": "Generated 6 questions for \"Ledger\" (7 → 13)"
+      },
+      {
+       "page": "accounting-auditing.json",
+       "fix": "Generated 6 questions for \"Subrogation\" (7 → 13)"
+      },
+      {
+       "page": "data/questions",
+       "fix": "Merged 51 overlapping subtopics into correct categories"
+      },
+      {
+       "page": "data/questions",
+       "fix": "Generated 12 new exam questions via LLM"
+      }
+     ]
+    }
+   ]
   }
  ],
- "lastRun": "2026-12-16T14:58:39.565Z",
+ "lastRun": "2026-12-16T21:26:59.648Z",
  "model": "qwen3.5:9b"
 }
