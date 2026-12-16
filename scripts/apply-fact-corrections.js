@@ -45,10 +45,16 @@ function insideModelFix(html, idx) {
   const c = html.lastIndexOf('</span>', idx);
   return o > c; // span still open at idx
 }
+function insideAttr(html, idx) {
+  // Inside an HTML attribute value (alt="…", title="…", href="…"): the nearest
+  // `="` opening comes after the nearest `>`. Wrapping a match there injected
+  // <span> markup into alt/title and broke the page, so never wrap it there.
+  return html.lastIndexOf('="', idx) > html.lastIndexOf('>', idx);
+}
 function firstSafeIndex(html, quote) {
   let from = 0, i;
   while ((i = html.indexOf(quote, from)) !== -1) {
-    if (!insideSvg(html, i) && !insideModelFix(html, i)) return i;
+    if (!insideSvg(html, i) && !insideModelFix(html, i) && !insideAttr(html, i)) return i;
     from = i + quote.length;
   }
   return -1;
