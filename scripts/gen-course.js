@@ -145,7 +145,7 @@ function foot() {
 }
 
 function generateAutoContent(lesson, moduleName, examKey) {
-  var topics = lesson.topics.split(',').map(function(t){return t.trim()});
+  var topics = (lesson.topics || '').split(',').map(function(t){return t.trim()});
   var h = '<p>This lesson covers <strong>' + lesson.title + '</strong>, a key topic in ' + moduleName + ' for ' + examKey.toUpperCase() + '. Below is a structured overview of the core concepts you need to master.</p>\n';
   h += '<h3>Key Concepts Covered</h3>\n<ul>\n';
   topics.forEach(function(t){h += '  <li><strong>' + esc(t) + ':</strong> Learn the fundamental principles, formulas, and problem-solving approaches for this topic.</li>\n';});
@@ -326,7 +326,7 @@ function generateExam(examKey) {
       h += '                    <div id="lesson-new" hidden style="margin-top:10px;background:#0b1220;border:1px solid #1e3a8a;border-radius:10px;padding:10px 13px;font-size:.85em;color:#dbeafe"></div>\n';
       h += '                    <div style="color:var(--text-sec);font-size:.85em;margin-top:4px">' + esc(lesson.desc) + '</div>\n';
       h += '                    <div style="display:flex;gap:10px;margin-top:8px;flex-wrap:wrap">\n';
-      h += '                        <span style="font-size:.75em;color:var(--text-muted)">' + lesson.topics.split(',').map(function(t){return t.trim()}).join(' · ') + '</span>\n';
+      h += '                        <span style="font-size:.75em;color:var(--text-muted)">' + (lesson.topics || '').split(',').map(function(t){return t.trim()}).join(' · ') + '</span>\n';
       h += '                    </div>\n';
       h += '                    <div style="display:flex;gap:8px;margin-top:10px">\n';
       h += '                        <button onclick="window.print()" class="download-btn">&#x1f4c4; Download PDF</button>\n';
