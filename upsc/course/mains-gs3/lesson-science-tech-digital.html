@@ -927,7 +927,7 @@
 </figure>
 
 <p>The Digital Personal Data Protection Act, 2023 <span class="model-fix" data-audit-pass="1" style="color:#f59e0b;border-bottom:2px solid #f59e0b" title="The DPDP Act, 2023 was notified on 11 August 2023; the parenthetical says it is not yet notified.">The Digital Personal Data Protection Act, 2023 (notified on 11 August 2023)</span> (DPDP Act) establishes the statutory backbone for consent‑centric data flows across the India Stack. Unlike the earlier IT (Reasonable Security Practices) Rules, the DPDP Act imposes a fiduciary duty on data fiduciaries to process personal data only for a lawful purpose, with explicit, informed, and revocable consent. The Act defines a <strong>Consent Manager</strong> as a registered entity providing a technology‑agnostic platform for individuals to give, manage, and withdraw consent through a single dashboard. The Ministry of Electronics and Information Technology (MeitY) has notified a <em>Consent Manager Framework</em> prescribing interoperability APIs, audit‑trail requirements, and data‑localisation provisions for sensitive personal data categories such as health and biometrics.</p>
-<p>At the implementation level, the Account Aggregator (AA) network — built on the <span class="model-fix" data-audit-pass="1" style="color:#f59e0b;border-bottom:2px solid #f59e0b" title="DEPA is a consent framework by RBI/Sahamati, not a general government data‑empowerment architecture; the description conflates it with a policy‑level consent artefact.">DEPA is a consent‑management framework for financial data sharing, not a general government consent artefact.</span> — operationalises consent for financial data sharing. AAs act as consent managers for banking, insurance, and pension data, enabling real‑time, granular consent artefacts logged on the Account Aggregator registry governed by RBI and Sahamati standards. The registry stores cryptographically signed consent receipts, ensuring non‑repudiation and auditability. In the health domain, the Ayushman Bharat Digital Mission (ABDM) leverages a similar consent‑manager model through the Health Information Exchange‑Consent Manager (HIE‑CM), which integrates with the National Health Authority’s <em>Health Facility Registry</em> and <em>Healthcare Professionals Registry</em> to enforce purpose‑limited access to electronic health records.</p>
+<p>At the implementation level, the Account Aggregator (AA) network — built on the <span class="model-fix" data-audit-pass="1" style="color:#f59e0b;border-bottom:2px solid #f59e0b" title="DEPA is a consent framework by RBI/Sahamati, not a general government data‑empowerment architecture; the description conflates it with a policy‑level consent artefact.">DEPA is a consent‑management framework for financial data sharing, not a general government consent artefact.</span> — operationalises consent for financial data sharing. <span class="model-fix" data-audit-pass="1" style="color:#34d399;border-bottom:1px dotted #34d399" title="Sahamati is an industry alliance/collective, not a regulatory standard-setting body. The Account Aggregator framework is governed by RBI regulations and technical standards set by ReBIT/Sahamati, but 'Sahamati standards' is an imprecise attribution for governance.">governed by RBI regulations and technical specifications maintained by ReBIT and the Sahamati collective</span> The registry stores cryptographically signed consent receipts, ensuring non‑repudiation and auditability. In the health domain, the Ayushman Bharat Digital Mission (ABDM) leverages a similar consent‑manager model through the Health Information Exchange‑Consent Manager (HIE‑CM), which integrates with the National Health Authority’s <em>Health Facility Registry</em> and <em>Healthcare Professionals Registry</em> to enforce purpose‑limited access to electronic health records.</p>
 <p>Cross‑sector interoperability is pursued through a <em>Unified Consent Schema</em>, a JSON‑LD based vocabulary that standardises consent attributes — purpose, data categories, retention period, and third‑party recipients. The schema is versioned by the Bureau of Indian Standards (BIS), and consent managers must adopt the latest version within a prescribed period. Non‑compliance attracts penalties up to ₹250 crore per instance under the DPDP Act. The Act also mandates a <strong>Data Protection Impact Assessment (DPIA)</strong> for high‑risk processing, with the Data Protection Board (DPB) empowered to order suspension of processing pending DPIA completion.</p>
 <p>From an examiner’s perspective, the critical distinction lies between <em>consent as a legal basis</em> and <em>consent as a technical artefact</em>. The former is a principle; the latter is a machine‑readable token that can be audited, revoked, and ported. Questions often test the ability to map the consent‑manager ecosystem to specific DPI components — Aadhaar authentication, UPI mandates, DigiLocker document sharing — and to identify the regulatory authority (DPB vs. sectoral regulator) that adjudicates a breach.</p>
 
@@ -2550,6 +2550,51 @@
   <figcaption>Figure 36 (&para;36): 5. Biotechnology Regulation and Emerging Bioeconomy (8)</figcaption>
 </figure>
 <h3>Genomic Data Sovereignty and the Proposed Human DNA Profiling Bill</h3>
+<!-- passage-cartoon:3b9601b6f1b2 -->
+<figure class="passage-cartoon" data-cartoon="3b9601b6f1b2">
+  <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="560" height="320" fill="#fbf7ec"/>
+  <!-- Central DNA vault -->
+  <rect x="200" y="50" width="160" height="120" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <line x1="280" y1="50" x2="280" y2="170" stroke="#1f2937" stroke-width="3"/>
+  <circle cx="280" cy="110" r="25" fill="none" stroke="#1f2937" stroke-width="3"/>
+  <path d="M255 95 Q280 80 305 95" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+  <path d="M255 125 Q280 140 305 125" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+  <text x="280" y="40" text-anchor="middle" font-size="14" font-family="sans-serif" fill="#1f2937">National DNA Data Bank</text>
+  <!-- Left: consent form -->
+  <rect x="30" y="70" width="100" height="70" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+  <line x1="50" y1="90" x2="110" y2="90" stroke="#1f2937" stroke-width="2"/>
+  <line x1="50" y1="110" x2="110" y2="110" stroke="#1f2937" stroke-width="2"/>
+  <line x1="50" y1="130" x2="110" y2="130" stroke="#1f2937" stroke-width="2"/>
+  <text x="80" y="60" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#1f2937">Consent Record</text>
+  <!-- Right: licence -->
+  <rect x="430" y="70" width="100" height="70" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+  <text x="480" y="95" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1f2937">Cross-Border</text>
+  <text x="480" y="112" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1f2937">Genomic Data</text>
+  <text x="480" y="129" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1f2937">Transfer Licence</text>
+  <!-- Bottom left: DNA Regulatory Board -->
+  <rect x="60" y="210" width="180" height="40" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+  <text x="150" y="235" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#1f2937">DNA Regulatory Board</text>
+  <!-- Bottom right: Benefit-Sharing Agreement -->
+  <rect x="320" y="210" width="180" height="40" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+  <text x="410" y="235" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#1f2937">Benefit-Sharing Agreement</text>
+  <!-- Arrows -->
+  <line x1="130" y1="105" x2="200" y2="105" stroke="#1f2937" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="360" y1="105" x2="430" y2="105" stroke="#1f2937" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="280" y1="170" x2="150" y2="210" stroke="#1f2937" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="280" y1="170" x2="410" y2="210" stroke="#1f2937" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L8,3 Z" fill="#1f2937"/>
+    </marker>
+  </defs>
+  <!-- Caption strip -->
+  <rect x="14" y="286" width="532" height="20" fill="#1f2937"/>
+  <text x="280" y="279.8" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#fbf7ec">Genomic Data Sovereignty and the Proposed Human DNA Profiling Bill</text>
+</svg></div>
+  <figcaption>Figure 42 (&para;42): Genomic Data Sovereignty and the Proposed Human DNA Profiling Bill</figcaption>
+</figure>
+
 <!-- passage-cartoon:f2c8d50de2d6 -->
 <figure class="passage-cartoon" data-cartoon="f2c8d50de2d6">
   <div class="pc-frame"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
