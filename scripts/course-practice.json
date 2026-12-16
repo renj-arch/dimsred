@@ -338769,5 +338769,142 @@
       ],
       "sol": "Subtracting the observer dynamics from the plant dynamics gives the estimation error dynamics ė=(A-LC)e. By choosing the observer gain L so that the eigenvalues of A-LC are placed sufficiently faster than the desired closed-loop poles, typically 2-10 times faster, the error decays rapidly and ẑ converges to x. The gain L can be computed using the dual of Ackermann's formula if the system is observable. The other options use incorrect error matrices or controller gain K."
     }
+  ],
+  "electronics/signals-systems": [
+    {
+      "id": 101,
+      "text": "Which statement correctly distinguishes continuous-time and discrete-time signals as described in the lesson?",
+      "options": [
+        {
+          "l": "a",
+          "t": "A continuous-time signal is defined only at integer multiples of a sampling period, while a discrete-time signal is defined for every real t.",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "A discrete-time signal is defined only at a countable set of time instants, often equally spaced integer multiples of a sampling period T.",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Continuous-time signals are analyzed using difference equations and summation, whereas discrete-time signals require derivatives and integrals.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Daily stock market closing prices are continuous-time signals because the underlying time variable is continuous.",
+          "c": false
+        }
+      ],
+      "sol": "The lesson defines a continuous-time signal for every instant in an interval, while a discrete-time signal exists only at a countable set of instants, typically integer multiples of T. It also states that continuous-time analysis uses calculus and discrete-time analysis uses difference equations and summation, so option C reverses the tools. Daily closing prices are given as an inherently discrete process, not continuous-time. Therefore option B is the only correct distinction."
+    },
+    {
+      "id": 102,
+      "text": "For an arbitrary signal x(t), the odd part x_o(t) is given by which expression?",
+      "options": [
+        {
+          "l": "a",
+          "t": "[x(t) + x(-t)]/2",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "[x(t) - x(-t)]/2",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "x(t) + x(-t)",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "x(t) - x(-t)",
+          "c": false
+        }
+      ],
+      "sol": "The lesson states that any arbitrary signal can be decomposed uniquely into an even part x_e(t) = [x(t) + x(-t)]/2 and an odd part x_o(t) = [x(t) - x(-t)]/2. The plus sign gives the even part, while the minus sign gives the odd part. Options C and D omit the division by 2 and therefore do not match the stated decomposition. Hence the odd part is [x(t) - x(-t)]/2."
+    },
+    {
+      "id": 103,
+      "text": "For an LTI system, if y1(t) is the response to x1(t) and y2(t) is the response to x2(t), which equation expresses the linearity property stated in the lesson?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Response to a x1(t) + b x2(t) is a y1(t) + b y2(t).",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "Response to a x1(t) + b x2(t) is a y1(t) - b y2(t).",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Response to x1(t) x2(t) is y1(t) y2(t).",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Response to a x1(t) is y1(t) for every constant a.",
+          "c": false
+        }
+      ],
+      "sol": "Linearity means the principle of superposition holds: the response to a weighted sum of inputs equals the same weighted sum of the individual responses. The lesson explicitly states that if y1(t) corresponds to x1(t) and y2(t) to x2(t), then the response to a x1(t) + b x2(t) is a y1(t) + b y2(t). Option B changes the sign, option C describes multiplication rather than superposition, and option D is only a scaling condition, not the full superposition statement."
+    },
+    {
+      "id": 104,
+      "text": "For a discrete-time state-space model, using x[n] = T z[n] with a non-singular matrix T, the transformed system matrix becomes which of the following?",
+      "options": [
+        {
+          "l": "a",
+          "t": "T A T^-1",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "T^-1 A T",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "A T",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "T A",
+          "c": false
+        }
+      ],
+      "sol": "The lesson states that any non-singular linear transformation x = T z yields a similar representation. For the discrete-time form it gives z[n+1] = T^-1 A T z[n] + T^-1 B u[n] with the same input-output behavior. Thus the new system matrix is T^-1 A T, while the input matrix becomes T^-1 B. The other options do not match the stated similarity transformation and would not preserve the same input-output behavior."
+    },
+    {
+      "id": 105,
+      "text": "For complete state controllability of an n-dimensional LTI system, which condition must the controllability matrix C_c = [B, AB, A²B, ..., A^(n-1)B] satisfy?",
+      "options": [
+        {
+          "l": "a",
+          "t": "It must have rank 1.",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "It must be square and diagonal.",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "It must have full rank n.",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "It must have rank equal to the number of outputs.",
+          "c": false
+        }
+      ],
+      "sol": "The lesson states that controllability asks whether an input can steer the state from any initial state to any final state in finite time. For complete state controllability, the controllability matrix C_c = [B, AB, A²B, ..., A^(n-1)B] must have full rank n. Rank 1 is insufficient unless n = 1, being square and diagonal is not required, and the number of outputs is relevant to output structure, not this controllability rank condition. Therefore option C is correct."
+    }
   ]
 }
