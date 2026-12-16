@@ -54,6 +54,8 @@ jobs:
           GEMINI: '1'
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: node scripts/audit-answers.js --source all --limit "${{ github.event.inputs.limit || '90' }}" 2>&1 | tee /tmp/audit.log
+      - name: Turn flagged disagreements into key corrections
+        run: node scripts/apply-answer-corrections.js 2>&1 | tee -a /tmp/audit.log
       - name: Publish the audit
         if: always()
         env:
@@ -62,5 +64,6 @@ jobs:
           git config user.name "dimsred-bot"
           git config user.email "bot@vlymbooq.qzz.io"
           git add -f data/answer-audit.json 2>/dev/null || true
+          git add -f data/answer-corrections.json 2>/dev/null || true
           if git diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
           bash scripts/ci-push.sh "answer-audit: flagged disagreements between the stored key and a fresh solve (run #${{ github.run_number }})"
