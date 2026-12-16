@@ -1,17 +1,67 @@
 {
  "meta": {
-  "generatedAt": "2026-12-15T21:32:51.899Z",
+  "generatedAt": "2026-12-16T12:55:38.719Z",
   "model": "qwen3.5:9b",
   "note": "Unreviewed improvement suggestions written by the site's own runner model. The owner approves by filing one as a GitHub issue — nothing is implemented automatically.",
   "count": 60,
   "lastAttempt": {
-   "at": "2026-12-15T21:32:51.899Z",
+   "at": "2026-12-16T12:55:38.719Z",
    "ok": true,
    "count": 5,
    "dropped": 0
   }
  },
  "proposals": [
+  {
+   "id": "prp-mxq4vk67-1",
+   "at": "2026-12-16T12:55:38.719Z",
+   "title": "Refresh 39-day-stale frozen mains AI batch via the healthy writer lane",
+   "why": "The mains page's AI batch is 205 items frozen since 2026-11-07 (39.2d ago), while the writer lane shows 6 ok / 0 fail — the most reliable lane in the on-demand log.",
+   "idea": "Add a scheduled GitHub Actions job that checks the frozen batch's timestamp in data/*.json and, when older than 30 days, re-invokes the existing writer lane to append a fresh batch. New items keep the 'unreviewed practice material' label and are merged into the mains page JSON without touching the 19 hand-authored questions.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mxq4vk67-2",
+   "at": "2026-12-16T12:55:38.719Z",
+   "title": "Harden lyrics lane against malformed JSON payloads",
+   "why": "Lyrics is the worst on-demand lane at 5 ok / 3 fail, with two recent failures being 'payload is not JSON: Unterminated string' and 'Expected property name or }'.",
+   "idea": "In the lyrics lane handler, strip markdown code fences and extract the first balanced {...} block before JSON.parse, then retry once with a stricter 'JSON only, no prose' prompt on failure. Log a warn fault with the raw payload snippet when both attempts fail so the pattern is visible on the fault board.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mxq4vk67-3",
+   "at": "2026-12-16T12:55:38.719Z",
+   "title": "Make TTS lane resilient to edge-tts 403 handshake errors",
+   "why": "TTS is 1 ok / 2 fail, both failures being aiohttp WSServerHandshakeError 403 from edge-tts — the lane currently dies on the first network rejection.",
+   "idea": "Wrap the edge-tts call in a short retry with an alternate voice/region, and after two consecutive failures mark the lane 'degraded' in the on-demand status file instead of emitting a critical fault. Keep the existing failure text in the fault board so the underlying 403 stays visible.",
+   "effort": "small",
+   "risk": "medium",
+   "status": "new"
+  },
+  {
+   "id": "prp-mxq4vk67-4",
+   "at": "2026-12-16T12:55:38.719Z",
+   "title": "Build a third single-click practice set from the existing invented pool",
+   "why": "Only 2 practice sets exist (ssc-je, ssc-je-production, last updated 2026-10-18), while the invented pool already holds 1022 questions across easy/moderate/hard/veryhard — no new AI generation needed.",
+   "idea": "Add a Node script that samples a balanced set (e.g. 25 easy, 25 moderate, 15 hard, 10 veryhard) from the 1022-question pool and writes a new data/practice-sets/*.json entry, linked from the practice-sets page. Re-run it whenever the pool grows so the set stays fresh without extra model calls.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mxq4vk67-5",
+   "at": "2026-12-16T12:55:38.719Z",
+   "title": "Add a static pool-health page generated from data/*.json",
+   "why": "The digest shows uneven pools (easy 368 vs veryhard 171), a 39-day-stale mains batch, and 0 items piped from news/file lanes — none of which is visible on the site today.",
+   "idea": "Write a small Node script that reads data/*.json and emits a static pool-health.html listing per-arena/per-difficulty counts, last-updated timestamps, and lane success ratios, wired into the existing GitHub Actions build. This makes thin pools and stale batches discoverable without adding any server or analytics.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
   {
    "id": "prp-mxp7wuv0-1",
    "at": "2026-12-15T21:32:51.899Z",
@@ -559,56 +609,6 @@
    "why": "The fault board shows the 'daily-wiki-fill' pipeline is currently in progress or stalled, contributing to the 14 info items and preventing automatic content enrichment.",
    "idea": "Update the GitHub Actions workflow configuration to ensure the 'daily-wiki-fill' job runs every midnight. Add a simple Node.js scraper that fetches text from open-licensed educational wikis (like Wikipedia) and formats them into new question banks, automatically pushing updates to the data repository when the pipeline completes.",
    "effort": "medium",
-   "risk": "low",
-   "status": "new"
-  },
-  {
-   "id": "prp-mvyzx9r5-1",
-   "at": "2026-11-02T08:27:31.361Z",
-   "title": "Fix Tutor Lane Generation Count & Parsing",
-   "why": "Recent failures show 'tutor-questions' generating only 2 of 5 valid questions and sometimes returning non-array JSON, causing the lane to stall.",
-   "idea": "Update the on-demand writer script to enforce a minimum token count for generation attempts until a valid JSON array with at least 3 items is returned, then wrap the output parser in a try-catch block that retries or falls back gracefully if the model returns malformed text.",
-   "effort": "medium",
-   "risk": "low",
-   "status": "new"
-  },
-  {
-   "id": "prp-mvxk68op-1",
-   "at": "2026-11-01T08:18:49.848Z",
-   "title": "Implement Retry Logic for On-Demand Lanes",
-   "why": "The digest shows recent failures in 'mental-batch' (transport timeout) and 'tutor-questions' (invalid JSON output), causing requests to fail immediately.",
-   "idea": "Modify the Node.js scripts handling on-demand lanes to catch specific error patterns (e.g., non-JSON responses, timeout exceptions). If a failure occurs, automatically retry the request with adjusted parameters (e.g., lower temperature for tutor questions) up to 3 times before marking it as failed in the log.",
-   "effort": "medium",
-   "risk": "low",
-   "status": "new"
-  },
-  {
-   "id": "prp-mvxk68op-2",
-   "at": "2026-11-01T08:18:49.848Z",
-   "title": "Auto-Resolve Low-Priority Fault Board Items",
-   "why": "The fault board lists 14 info items and 23 critical/44 warn items, with the site agent already running fixes for bankfigures and mockpapers.",
-   "idea": "Develop a cron job or GitHub Action that scans data/faults.json. For items tagged as 'info' or specific 'warn' categories (like broken links in non-critical paths), automatically trigger the relevant fix script or update the JSON status to 'resolved' if the underlying issue is known to be transient, reducing manual noise.",
-   "effort": "small",
-   "risk": "medium",
-   "status": "new"
-  },
-  {
-   "id": "prp-mvwbjx0e-1",
-   "at": "2026-10-31T11:29:45.182Z",
-   "title": "Improve Fault Board Triage for Info Items",
-   "why": "The fault board lists 14 info items including 'Corpus fill run in progress' and 'Site Agent ran 15 times', which clutter the view and distract from critical errors like the recent tutor-questions failures.",
-   "idea": "Update the static HTML rendering logic to automatically hide or collapse 'info' level faults (like agent runs or pipeline status) after a set time or if they appear frequently, keeping only 'critical' and 'warn' faults visible by default.",
-   "effort": "small",
-   "risk": "low",
-   "status": "new"
-  },
-  {
-   "id": "prp-mvuoc5ve-1",
-   "at": "2026-10-30T07:52:06.074Z",
-   "title": "Fix tutor lane generation count and parsing",
-   "why": "Recent failures show 'tutor-questions' often returning only 2 of 5 valid questions or failing to output a JSON array, causing incomplete practice sessions.",
-   "idea": "Update the Node.js script handling the 'tutor-questions' on-demand request to enforce a strict JSON schema validation. If the LLM returns fewer than 3 valid questions or invalid text, the script should retry generation with a prompt adjustment (e.g., 'Ensure you output exactly 5 JSON objects') before failing, ensuring users always get a complete set.",
-   "effort": "small",
    "risk": "low",
    "status": "new"
   }

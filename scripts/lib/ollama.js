@@ -449,19 +449,27 @@ function callBazaarLink(messages, opts) {
 function callTokenRouter(messages, opts) {
   // deepseek-v4.1-flash is a reasoning model: a small max_tokens is spent
   // entirely on hidden reasoning and returns no answer. Give it enough to
-  // reason AND answer, matching the TokenHarbor floor.
-  const o = Object.assign({}, opts, { numPredict: Math.max((opts && opts.numPredict) || 0, 14000) });
+  // reason AND answer, matching the TokenHarbor floor. It is also the last free
+  // route when the others are rate-limited/out of credit, so allow a long
+  // per-call timeout and retry once before giving up.
+  const o = Object.assign({}, opts, {
+    numPredict: Math.max((opts && opts.numPredict) || 0, 14000),
+    timeoutMs: Math.max((opts && opts.timeoutMs) || 0, 480000)
+  });
   let lastErr = null;
   const n = TOKENROUTER_KEYS.length;
   const start = n ? (_trRR++ % n) : 0;
-  for (let k = 0; k < n; k++) {
-    const i = (start + k) % n;
-    try {
-      return callOpenAICompatible('TokenRouter', TOKENROUTER_URL, TOKENROUTER_KEYS[i], TOKENROUTER_MODEL, messages, o, null, null);
-    } catch (e) {
-      lastErr = e;
-      log('TokenRouter key #' + (i + 1) + '/' + n + ' failed (' + e.message + ')');
+  for (let attempt = 0; attempt < 2; attempt++) {
+    for (let k = 0; k < n; k++) {
+      const i = (start + k) % n;
+      try {
+        return callOpenAICompatible('TokenRouter', TOKENROUTER_URL, TOKENROUTER_KEYS[i], TOKENROUTER_MODEL, messages, o, null, null);
+      } catch (e) {
+        lastErr = e;
+        log('TokenRouter key #' + (i + 1) + '/' + n + ' failed (' + e.message + ')');
+      }
     }
+    if (attempt === 0) log('TokenRouter: retrying after a short pause');
   }
   throw lastErr || new Error('TokenRouter: no usable key');
 }
