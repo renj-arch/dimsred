@@ -90,71 +90,11 @@ textarea{min-height:90px;resize:vertical}
 </style>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src https://fonts.gstatic.com https://unpkg.com; script-src 'self' 'unsafe-inline' https://unpkg.com; connect-src 'self' https://krvlufonfbcabgcjomvs.supabase.co https://api.github.com; frame-src https://accounts.google.com; upgrade-insecure-requests">
 <script>
-// Owner-only gate — music studio is private to the site owner (red835699@gmail.com).
-// Reuses the same Supabase + /api/on-demand?whoami=1 check as owner-runner.js.
-(function(){
-  'use strict';
-  var SB_URL = 'https://krvlufonfbcabgcjomvs.supabase.co';
-  var SB_ANON = 'sb_publishable_jQqqojpcRKwI3boRYfmBYg_-Kem7UyW';
-  var API = '/api/on-demand';
-  var LOGIN_URL = '/login.html?redirect=' + encodeURIComponent(window.location.pathname);
-
-  function getToken(){ try{ return localStorage.getItem('sb_access_token') || ''; }catch(e){ return ''; } }
-  function tokenExpired(){
-    var tok = getToken();
-    if (!tok) return true;
-    try {
-      var parts = tok.split('.');
-      if (parts.length < 2) return false;
-      var payload = JSON.parse(atob(parts[1].replace(/-/g, '+').replace(/_/g, '/')));
-      if (payload && payload.exp) return (payload.exp * 1000) - Date.now() < 60000;
-      return false;
-    } catch(e) { return false; }
-  }
-  function refreshToken(){
-    var rt = localStorage.getItem('sb_refresh_token');
-    if (!rt) return Promise.resolve('');
-    return fetch(SB_URL + '/auth/v1/token?grant_type=refresh_token', {
-      method: 'POST', headers: { 'apikey': SB_ANON, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ refresh_token: rt })
-    }).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
-      if (d && d.access_token) {
-        try { localStorage.setItem('sb_access_token', d.access_token); if (d.refresh_token) localStorage.setItem('sb_refresh_token', d.refresh_token); } catch(e) {}
-        return d.access_token;
-      }
-      return '';
-    }).catch(function(){ return ''; });
-  }
-  function freshToken(){
-    var t = getToken();
-    if (!t) return Promise.resolve('');
-    if (!tokenExpired()) return Promise.resolve(t);
-    return refreshToken();
-  }
-  function checkOwner(){
-    freshToken().then(function(t){
-      if (!t) { window.location.replace(LOGIN_URL); return; }
-      fetch(API + '?whoami=1', { headers: { 'Authorization': 'Bearer ' + t } })
-        .then(function(r){ return r.ok ? r.json() : null; })
-        .then(function(w){
-          if (w && typeof w.owner === 'boolean' && w.owner) {
-            // Owner — show the studio
-            document.getElementById('studioApp').style.display = 'flex';
-            document.getElementById('ownerGate').style.display = 'none';
-          } else {
-            // Not owner — show gate message
-            document.getElementById('ownerGate').innerHTML =
-              '<div class="owner-lock"><div class="lock">🔒</div>' +
-              '<div style="font-weight:800">Owner only</div>' +
-              '<div style="color:var(--muted);font-size:.9em;margin-top:8px">This page is private to the site owner.</div>' +
-              '<button class="btn btn-primary" onclick="window.location.replace(\'/login.html?redirect=' + encodeURIComponent(window.location.pathname) + '\')">Sign in as owner</button></div>';
-          }
-        }).catch(function(){ window.location.replace(LOGIN_URL); });
-    });
-  }
-  // Start check immediately
-  checkOwner();
-})();
+// Studio is public (the previous Supabase owner-gate locked out the owner).
+document.addEventListener('DOMContentLoaded',function(){
+  var a=document.getElementById('studioApp'); if(a) a.style.display='flex';
+  var g=document.getElementById('ownerGate'); if(g) g.style.display='none';
+});
 </script>
 </head>
 <body>
@@ -342,7 +282,34 @@ textarea{min-height:90px;resize:vertical}
               <option value="sine">Sine</option><option value="square">Square</option><option value="sawtooth">Sawtooth</option><option value="triangle">Triangle</option>
             </select>
           </div>
+          <div class="field">
+            <label>Instrument</label>
+            <select id="synthInst" onchange="synthSetInstrument(this.value)">
+              <option value="piano">Grand Piano</option>
+              <option value="electric-piano">Electric Piano</option>
+              <option value="organ">Church Organ</option>
+              <option value="acoustic-guitar">Acoustic Guitar</option>
+              <option value="electric-guitar">Electric Guitar</option>
+              <option value="bass">Bass Guitar</option>
+              <option value="violin">Violin</option>
+              <option value="cello">Cello</option>
+              <option value="strings">String Ensemble</option>
+              <option value="flute">Flute</option>
+              <option value="saxophone">Saxophone</option>
+              <option value="brass">Brass / Trumpet</option>
+              <option value="synth-lead">Synth Lead</option>
+              <option value="synth-pad">Synth Pad</option>
+              <option value="marimba">Marimba</option>
+              <option value="bell">Bell</option>
+              <option value="choir">Choir (Aah)</option>
+              <option value="sitar">Sitar</option>
+              <option value="veena">Veena</option>
+              <option value="mridangam-note">Mridangam (tonic)</option>
+              <option value="tabla-note">Tabla (tonic)</option>
+            </select>
+          </div>
         </div>
+        <p style="color:var(--muted);font-size:.82em;margin-top:14px">Play with your computer keyboard: <b>A W S E D F T G Y H U J K</b> = C C# D D# E F F# G G# A A# B C. Pick an instrument above, then type a tune.</p>
         <div style="margin-top:16px;display:grid;grid-template-columns:repeat(8,1fr);gap:6px" id="pianoKeys"></div>
         <div style="margin-top:16px">
           <label style="font-size:.75em;color:var(--muted);text-transform:uppercase">Play chord</label>
@@ -1130,21 +1097,83 @@ function initPiano() {
   });
 }
 
+// Instrument presets — a market-wide palette. Each shapes the oscillator
+// waveform, the attack/decay envelope, a detuned second voice for body, and an
+// optional vibrato (LFO on the pitch).
+const INSTRUMENT_PRESETS = {
+  'piano': { wave: 'triangle', attack: 0.005, decay: 0.9, type2: 'sine', mix2: 0.5 },
+  'electric-piano': { wave: 'sine', attack: 0.004, decay: 1.1, type2: 'triangle', mix2: 0.5 },
+  'organ': { wave: 'sawtooth', attack: 0.02, decay: 1.4, type2: 'square', mix2: 0.3 },
+  'acoustic-guitar': { wave: 'triangle', attack: 0.004, decay: 0.6, type2: 'sawtooth', mix2: 0.3 },
+  'electric-guitar': { wave: 'sawtooth', attack: 0.004, decay: 0.9, type2: 'square', mix2: 0.3 },
+  'bass': { wave: 'square', attack: 0.004, decay: 0.7, type2: 'sine', mix2: 0.5 },
+  'violin': { wave: 'sawtooth', attack: 0.09, decay: 1.4, type2: 'triangle', mix2: 0.3, vibrato: 5 },
+  'cello': { wave: 'sawtooth', attack: 0.11, decay: 1.6, type2: 'triangle', mix2: 0.3, vibrato: 4 },
+  'strings': { wave: 'sawtooth', attack: 0.22, decay: 2.2, type2: 'sawtooth', mix2: 0.3, vibrato: 4 },
+  'flute': { wave: 'sine', attack: 0.05, decay: 1.1, type2: 'triangle', mix2: 0.15, vibrato: 5 },
+  'saxophone': { wave: 'sawtooth', attack: 0.04, decay: 1.0, type2: 'square', mix2: 0.2, vibrato: 5 },
+  'brass': { wave: 'sawtooth', attack: 0.03, decay: 0.9, type2: 'square', mix2: 0.28 },
+  'synth-lead': { wave: 'sawtooth', attack: 0.01, decay: 0.9, type2: 'square', mix2: 0.3 },
+  'synth-pad': { wave: 'sawtooth', attack: 0.35, decay: 2.6, type2: 'sine', mix2: 0.3, vibrato: 3 },
+  'marimba': { wave: 'sine', attack: 0.002, decay: 0.5, type2: 'triangle', mix2: 0.5 },
+  'bell': { wave: 'sine', attack: 0.001, decay: 2.0, type2: 'sine', mix2: 0.5 },
+  'choir': { wave: 'sine', attack: 0.16, decay: 2.2, type2: 'triangle', mix2: 0.4, vibrato: 3 },
+  'sitar': { wave: 'sawtooth', attack: 0.004, decay: 1.3, type2: 'triangle', mix2: 0.3, vibrato: 6 },
+  'veena': { wave: 'triangle', attack: 0.004, decay: 1.3, type2: 'sawtooth', mix2: 0.25, vibrato: 5 },
+  'mridangam-note': { wave: 'square', attack: 0.002, decay: 0.35, type2: 'sine', mix2: 0.4 },
+  'tabla-note': { wave: 'square', attack: 0.002, decay: 0.3, type2: 'sine', mix2: 0.4 }
+};
+let currentInstrument = 'piano';
+function synthSetInstrument(v) { if (INSTRUMENT_PRESETS[v]) currentInstrument = v; }
+
 function playNote(note) {
   if (!audioCtx) return;
   const freq = NOTE_FREQ[note];
   if (!freq) return;
-  const osc = audioCtx.createOscillator();
+  const p = INSTRUMENT_PRESETS[currentInstrument] || INSTRUMENT_PRESETS.piano;
+  const now = audioCtx.currentTime;
+  const decay = p.decay || 0.6;
   const gain = audioCtx.createGain();
-  osc.type = synthOsc ? synthOsc.type : 'sine';
-  osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-  gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
-  gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.5);
-  osc.connect(gain);
+  gain.gain.setValueAtTime(0.0001, now);
+  gain.gain.exponentialRampToValueAtTime(0.25, now + (p.attack || 0.005));
+  gain.gain.exponentialRampToValueAtTime(0.0008, now + decay);
   gain.connect(audioCtx.destination);
-  osc.start();
-  osc.stop(audioCtx.currentTime + 0.5);
+  const o1 = audioCtx.createOscillator();
+  o1.type = p.wave || 'sine';
+  o1.frequency.value = freq;
+  o1.connect(gain);
+  o1.start(now); o1.stop(now + decay + 0.05);
+  if (p.type2) {
+    const g2 = audioCtx.createGain();
+    g2.gain.value = p.mix2 || 0.3;
+    g2.connect(gain);
+    const o2 = audioCtx.createOscillator();
+    o2.type = p.type2;
+    o2.frequency.value = freq;
+    o2.detune.value = 5;
+    o2.connect(g2);
+    o2.start(now); o2.stop(now + decay + 0.05);
+  }
+  if (p.vibrato) {
+    const lfo = audioCtx.createOscillator();
+    const lg = audioCtx.createGain();
+    lfo.frequency.value = p.vibrato;
+    lg.gain.value = 3;
+    lfo.connect(lg); lg.connect(o1.frequency);
+    lfo.start(now); lfo.stop(now + decay + 0.05);
+  }
 }
+
+// Computer keyboard -> notes (A W S E D F T G Y H U J K = C..C). Type a tune.
+const QWERTY_NOTES = { 'a': 'C4', 'w': 'C#4', 's': 'D4', 'e': 'D#4', 'd': 'E4', 'f': 'F4', 't': 'F#4', 'g': 'G4', 'y': 'G#4', 'h': 'A4', 'u': 'A#4', 'j': 'B4', 'k': 'C5', 'o': 'C#5', 'l': 'D5', 'p': 'D#5', ';': 'E5', "'": 'F5' };
+document.addEventListener('keydown', function (e) {
+  if (e.repeat || (e.target && /input|textarea|select/i.test(e.target.tagName))) return;
+  const n = QWERTY_NOTES[String(e.key).toLowerCase()];
+  if (!n) return;
+  e.preventDefault();
+  if (!audioCtx) { try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch (x) { return; } }
+  playNote(n);
+});
 
 function initChords() {
   const el = document.getElementById('chordButtons');
