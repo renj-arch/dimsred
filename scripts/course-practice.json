@@ -337262,5 +337262,142 @@
       ],
       "sol": "The lesson states that acceleration has a tangential component from change of speed and a normal component from change of direction. The normal component is directed towards the centre of curvature and equals v²/r, and it exists even when the speed is constant. Therefore it is not zero at constant speed. The Coriolis component, not the normal component, appears when a point slides along a rotating body. Ignoring the normal component is described as the most common error in mechanism problems."
     }
+  ],
+  "computer/computer-networks": [
+    {
+      "id": 101,
+      "text": "What distinguishes a computer network from a master-slave bus?",
+      "options": [
+        {
+          "l": "a",
+          "t": "One machine unconditionally commands another and no prior agreement is needed.",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Devices are autonomous and cooperate under an agreed set of rules.",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "All nodes tap a single backbone and collisions are frequent.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "A dedicated path is reserved for the duration of a conversation.",
+          "c": false
+        }
+      ],
+      "sol": "The lesson defines a computer network as a set of autonomous computing devices connected by a transmission medium so that they can exchange data under an agreed set of rules. The word autonomous matters: if one machine could unconditionally command another, we would be describing a master-slave bus rather than a network. The central problem is that independent machines must agree on bit representation, addressing, error detection, and simultaneous transmission. Option C describes a bus topology, and option D describes circuit switching, not the defining property of a network."
+    },
+    {
+      "id": 102,
+      "text": "A full mesh connects n nodes pairwise. How many links does it require?",
+      "options": [
+        {
+          "l": "a",
+          "t": "n − 1",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "n",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "n(n − 1) ÷ 2",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "n(n − 1)",
+          "c": false
+        }
+      ],
+      "sol": "In a full mesh, each of the n nodes must connect to the other n − 1 nodes. Counting each node's links gives n(n − 1), but each physical link is shared by two endpoints, so this double-counts every link. Dividing by 2 gives n(n − 1) ÷ 2 links. The lesson states exactly this formula and notes that full mesh is used only where redundancy justifies the cabling cost, while partial mesh is common in wide-area backbones."
+    },
+    {
+      "id": 103,
+      "text": "Which property explains why packet switching, rather than circuit switching, is the basis of the Internet?",
+      "options": [
+        {
+          "l": "a",
+          "t": "It reserves a dedicated path and guarantees constant delay.",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "It stores an entire message at each intermediate node before forwarding.",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "It allows statistical multiplexing so many conversations share a link and the link is idle only when nobody has data.",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "It uses a token to control which node may transmit on a ring.",
+          "c": false
+        }
+      ],
+      "sol": "The lesson contrasts three switching methods. Circuit switching reserves a dedicated path, guaranteeing bandwidth and constant delay but wasting capacity during silences. Message switching stores an entire message at each intermediate node, requiring enormous buffers. Packet switching breaks a message into packets forwarded independently and reassembled at the destination. This enables statistical multiplexing: many conversations share a link, and the link is idle only when nobody has data to send. The price is variable delay. A token is associated with ring topology, not packet switching."
+    },
+    {
+      "id": 104,
+      "text": "According to the lesson, how does DNS handle ordinary queries?",
+      "options": [
+        {
+          "l": "a",
+          "t": "It uses TCP on port 53 for ordinary queries and UDP for zone transfers.",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "It uses UDP on port 53 for ordinary queries and TCP for zone transfers and oversized responses.",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "It uses UDP on port 80 for ordinary queries and TCP on port 443 for secure responses.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "It uses TCP on port 25 for ordinary queries and UDP on port 53 for caching.",
+          "c": false
+        }
+      ],
+      "sol": "The lesson states that DNS uses UDP on port 53 for ordinary queries and TCP for zone transfers and responses too large for a single datagram. DNS is a distributed hierarchy: root servers, then top-level domains, then authoritative servers. A resolver typically queries a root server, is referred to the relevant top-level domain server, is referred again to the authoritative server, and caches the answer for its time to live. Option A reverses the roles of UDP and TCP, while options C and D invent ports not stated in the lesson."
+    },
+    {
+      "id": 105,
+      "text": "What does software-defined networking separate?",
+      "options": [
+        {
+          "l": "a",
+          "t": "The DNS resolver from the authoritative server.",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Symmetric cryptography from asymmetric cryptography.",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "The control plane that decides routes from the data plane that forwards packets.",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "Guided media from unguided media.",
+          "c": false
+        }
+      ],
+      "sol": "The lesson explains that traditional routers combine the control plane, which decides routes, with the data plane, which forwards packets. Software-defined networking separates them: a centralised controller computes policy and programs the forwarding devices through an interface such as OpenFlow. This makes network behaviour programmable and is the foundation of modern data-centre networking. The other options refer to DNS hierarchy, cryptographic categories, and transmission media, none of which is the separation that defines SDN."
+    }
   ]
 }

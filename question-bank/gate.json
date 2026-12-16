@@ -21653,8 +21653,593 @@
       "q": 633
     },
     {
+      "section": "Core Subject",
+      "text": "Consider the following statements regarding the effect of friction on flow through a constant-area duct (Fanno flow): 1. For subsonic flow, friction increases the Mach number and decreases the stagnation pressure. 2. For supersonic flow, friction decreases the Mach number and increases the stagnation pressure. 3. The maximum possible duct length for a given inlet Mach number occurs when the flow chokes at Mach 1 at the exit. 4. The static temperature at the choking condition (M=1) is the maximum static temperature on that Fanno line. How many of the above statements are correct?",
+      "options": [
+        {
+          "label": "A",
+          "text": "1",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "2",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "3",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "4",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Use the Fanno line h-s diagram anchor — entropy *always* increases along the duct (2nd Law), so stagnation pressure *always* drops (eliminate Statement 2). Static temperature peaks at M=1/√γ, not M=1 (eliminate Statement 4). Only Statements 1 & 3 survive. Full solution: - Statement 1: Correct. Subsonic Fanno flow moves right on the Fanno line: M ↑, p₀ ↓, T₀ constant. - Statement 2: Incorrect. Supersonic Fanno flow moves left: M ↓, p₀ ↓ (entropy ↑ ⇒ p₀ must drop). - Statement 3: Correct. Choking (M=1) defines the maximum duct length L* for a given inlet M. - Statement 4: Incorrect. On a Fanno line, static temperature T is maximum at M = 1/√γ (≈ 0.845 for air), not at M=1. At M=1, T = T* (critical/sonic value), which is *lower* than T_max. Correct count = 2.",
+      "topic": "Gas Dynamics (Fanno Flow)",
+      "difficulty": "hard",
+      "variant": "how-many",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-16T07:06:27.940Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 2318,
+      "q": 634
+    },
+    {
+      "section": "Core Subject",
+      "text": "Match the following welding processes (Group I) with their characteristic heat source / mechanism (Group II): Group I: P. Electron Beam Welding (EBW) Q. Laser Beam Welding (LBW) R. Plasma Arc Welding (PAW) S. Friction Stir Welding (FSW) Group II: 1. Coherent photons focused to high power density; keyhole mode possible 2. High-velocity electron stream impinging on workpiece in vacuum 3. Constricted arc through a water-cooled copper nozzle; high energy density 4. Solid-state process; rotating non-consumable tool generates frictional heat and plastic deformation Select the correct matching:",
+      "options": [
+        {
+          "label": "A",
+          "text": "P-2, Q-1, R-3, S-4",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "P-1, Q-2, R-3, S-4",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "P-2, Q-3, R-1, S-4",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "P-3, Q-1, R-2, S-4",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Pair-anchor the unique ones first. FSW (S) is the *only* solid-state process → must match 4. EBW (P) *requires vacuum* for electron beam → must match 2. Only Option A has S-4 and P-2. Full solution: - P (EBW): Uses a focused beam of high-velocity electrons in a vacuum chamber. Kinetic energy → heat. Matches 2. - Q (LBW): Uses coherent, monochromatic photons (laser). High power density enables keyhole welding. Matches 1. - R (PAW): Arc constricted by a water-cooled copper nozzle, creating a stiff, high-energy-density plasma jet. Matches 3. - S (FSW): Solid-state joining; rotating pin tool generates heat via friction and plastic deformation, no melting. Matches 4. Correct matching: P-2, Q-1, R-3, S-4.",
+      "topic": "Manufacturing Engineering (Welding Processes)",
+      "difficulty": "medium",
+      "variant": "match",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-16T07:06:27.976Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 2319,
+      "q": 635
+    },
+    {
+      "section": "Core Subject",
+      "text": "Assertion (A): In a single-pass counter-flow heat exchanger, the Log Mean Temperature Difference (LMTD) is always greater than the Arithmetic Mean Temperature Difference (AMTD) for the same inlet/outlet temperatures. Reason (R): For a given set of terminal temperatures, the temperature difference profile in a counter-flow arrangement is more uniform than in a parallel-flow arrangement. Select the correct option:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both A and R are true and R is the correct explanation of A",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "Both A and R are true but R is NOT the correct explanation of A",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "A is true but R is false",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "A is false but R is true",
+          "correct": true
+        }
+      ],
+      "solution": "⚡ Fastest method: Test A with a symmetric case. If Th,in=100, Th,out=60, Tc,in=20, Tc,out=60 (balanced counter-flow), ΔT₁=ΔT₂=40. LMTD = 40, AMTD = 40. They are *equal*, not strictly greater. A is false. R is a standard textbook fact (true). Full solution: - Assertion (A): False. LMTD = (ΔT₁ - ΔT₂)/ln(ΔT₁/ΔT₂). By the inequality of means, LMTD ≤ AMTD, with equality holding *only* when ΔT₁ = ΔT₂ (constant temperature difference, e.g., balanced counter-flow with C_h = C_c). The word \"always greater\" makes A false. - Reason (R): True. Counter-flow gives a more linear/uniform ΔT profile vs. the steep decay in parallel-flow. - R does not explain A because A is false. Correct option: A is false but R is true.",
+      "topic": "Heat Transfer (Heat Exchangers)",
+      "difficulty": "hard",
+      "variant": "assertion-reason",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-16T07:06:28.005Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 2320,
+      "q": 636
+    },
+    {
+      "section": "Core Subject",
+      "text": "Arrange the following stages of the Rankine cycle with regeneration (one open feedwater heater) in the correct chronological sequence of the working fluid's thermodynamic path, starting from the boiler outlet: 1. Expansion in High-Pressure Turbine (HP Turbine) 2. Mixing in Open Feedwater Heater (FWH) 3. Expansion in Low-Pressure Turbine (LP Turbine) 4. Pumping by Feedwater Pump (FWP) to Boiler Pressure 5. Pumping by Condensate Pump (CP) to FWH Pressure 6. Heat Rejection in Condenser Select the correct sequence:",
+      "options": [
+        {
+          "label": "A",
+          "text": "1 → 2 → 3 → 6 → 5 → 4",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "1 → 3 → 2 → 6 → 5 → 4",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "1 → 2 → 3 → 5 → 6 → 4",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "1 → 3 → 6 → 2 → 5 → 4",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Anchor the fixed sequence. Boiler outlet → HP Turbine (1) is fixed start. Steam *must* exit HP turbine *before* extraction for FWH (2). LP Turbine (3) comes *after* extraction. Condenser (6) is *after* LP turbine. Condensate Pump (5) → FWH (2) → Feedwater Pump (4) is the liquid-side loop. Only Option A respects 1→2→3→6→5→4. Full solution: 1. State 1: Boiler outlet (Superheated steam). 2. Process 1: Expansion in HP Turbine (1). 3. Extraction point: Steam bled off to Open FWH. 4. Process 2: Mixing in Open FWH (2) — extracted steam mixes with feedwater from Condensate Pump. 5. Process 3: Remaining steam expands in LP Turbine (3). 6. Process 4: Heat Rejection in Condenser (6) — LP turbine exhaust condenses. 7. Process 5: Condensate Pump (5) raises pressure to FWH pressure. 8. Process 6: Feedwater Pump (4) raises pressure from FWH to Boiler pressure. Correct sequence: 1 → 2 → 3 → 6 → 5 → 4.",
+      "topic": "Thermodynamics (Rankine Cycle with Regeneration)",
+      "difficulty": "medium",
+      "variant": "chronology",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-16T07:06:28.038Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 2321,
+      "q": 637
+    },
+    {
+      "section": "Core Subject",
+      "text": "Match the following boundary layer concepts (Group I) with their correct mathematical definitions or physical implications (Group II): Group I: P. Displacement thickness (δ*) Q. Momentum thickness (θ) R. Shape factor (H) S. Wall shear stress (τ_w) for laminar flow Group II: 1. ∫₀^∞ (u/U)(1 − u/U) dy 2. ∫₀^∞ (1 − u/U) dy 3. μ (∂u/∂y)|_{y=0} 4. δ*/θ Select the correct matching:",
+      "options": [
+        {
+          "label": "A",
+          "text": "P-2, Q-1, R-4, S-3",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "P-1, Q-2, R-4, S-3",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "P-2, Q-1, R-3, S-4",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "P-1, Q-4, R-2, S-3",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Anchor the unique definitions. Displacement thickness (δ*) is defined as the distance by which the external streamlines are shifted due to the boundary layer, given by ∫(1 − u/U) dy → P matches 2. Momentum thickness (θ) represents the loss of momentum flux, defined as ∫(u/U)(1 − u/U) dy → Q matches 1. Shape factor H is the ratio δ*/θ → R matches 4. Wall shear stress for a Newtonian fluid is τ_w = μ(∂u/∂y) at y=0 → S matches 3. Only option A satisfies all four anchors.",
+      "topic": "Fluid Mechanics - Boundary Layer Theory",
+      "difficulty": "medium",
+      "variant": "match",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-16T07:12:32.729Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 2322,
+      "q": 638
+    },
+    {
+      "section": "Core Subject",
+      "text": "Assertion (A): In a vapour-compression refrigeration cycle, using a liquid-suction heat exchanger (internal heat exchanger) increases the refrigeration effect per unit mass of refrigerant. Reason (R): The liquid-suction heat exchanger subcools the liquid refrigerant leaving the condenser by transferring heat to the superheated vapour leaving the evaporator, thereby reducing the flash gas fraction during throttling. Select the correct option:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both (A) and (R) are true and (R) is the correct explanation of (A)",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "Both (A) and (R) are true but (R) is NOT the correct explanation of (A)",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "(A) is true but (R) is false",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(A) is false but (R) is true",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Check the thermodynamic impact of subcooling. Subcooling the liquid before the expansion valve reduces the enthalpy at the evaporator inlet (h₄ decreases). Since refrigeration effect q_in = h₁ − h₄, and h₁ (compressor inlet) increases slightly due to vapour superheating, the net effect on q_in depends on the refrigerant. However, for most common refrigerants (like R-134a, R-12, ammonia), the reduction in h₄ outweighs the increase in h₁, increasing the refrigeration effect. Reason (R) correctly describes the mechanism (subcooling reduces flash gas) and explains why (A) is true for typical refrigerants. Option A is correct.",
+      "topic": "Refrigeration and Air Conditioning - VCRS Components",
+      "difficulty": "hard",
+      "variant": "assertion-reason",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-16T07:12:32.757Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 2323,
+      "q": 639
+    },
+    {
+      "section": "Core Subject",
+      "text": "Consider the following statements regarding the properties of a moist air sample at a given barometric pressure: 1. The specific humidity (ω) can be determined solely from the dry-bulb temperature (DBT) and the wet-bulb temperature (WBT). 2. The relative humidity (φ) can be determined solely from the DBT and the dew-point temperature (DPT). 3. The enthalpy of moist air (h) per kg of dry air can be determined solely from the WBT. 4. The degree of saturation (μ) is numerically equal to the relative humidity (φ) only at saturation. How many of the above statements are correct?",
+      "options": [
+        {
+          "label": "A",
+          "text": "1",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "2",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "3",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "4",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Evaluate independence of properties. Statement 1: True. At fixed pressure, DBT and WBT fix the state point on the psychrometric chart; ω follows uniquely (Carrier's equation). Statement 2: True. DPT gives the vapour pressure directly (p_v = p_sat@DPT). DBT gives p_sat@DBT. φ = p_v / p_sat@DBT. No other variable needed. Statement 3: False. Enthalpy h = c_pa*DBT + ω(h_fg + c_pv*DBT). WBT alone cannot give DBT or ω uniquely without pressure or another property. Statement 4: False. Degree of saturation μ = ω/ω_sat@DBT. Relative humidity φ = p_v/p_sat@DBT. They are equal only for an ideal gas mixture where ω ∝ p_v, which is approximately true at low pressures but not strictly 'only at saturation'. At saturation, both are 1. They differ at other states. Correct statements: 1 and 2 only. Count = 2.",
+      "topic": "Refrigeration and Air Conditioning - Psychrometry",
+      "difficulty": "hard",
+      "variant": "how-many",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-16T07:12:32.795Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 2324,
+      "q": 640
+    },
+    {
+      "section": "Core Subject",
+      "text": "Arrange the following steps in the correct chronological sequence for the thermodynamic cycle of a single-stage reciprocating air compressor with clearance volume, considering the processes on a P-V diagram starting from the beginning of the suction stroke (point 1: piston at outer dead centre, clearance volume filled with high-pressure gas): 1. Expansion of clearance gas (1 → 2) 2. Suction valve opens; intake of fresh charge (2 → 3) 3. Suction valve closes; compression of trapped charge (3 → 4) 4. Delivery valve opens; discharge of compressed air (4 → 1) Select the correct sequence:",
+      "options": [
+        {
+          "label": "A",
+          "text": "1 → 2 → 3 → 4",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "1 → 3 → 2 → 4",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "2 → 1 → 3 → 4",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "4 → 1 → 2 → 3",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Visualize the P-V diagram for a reciprocating compressor with clearance. Start at point 1 (ODC, max volume V₁, pressure P₂ discharge). Piston moves inward → volume decreases → high-pressure clearance gas expands polytropically (1→2) until pressure drops to suction pressure P₁. Suction valve opens at 2 → intake at constant P₁ (2→3) until piston reaches IDC (min volume V₃). Suction valve closes at 3 → compression polytropic (3→4) until pressure reaches discharge pressure P₂. Delivery valve opens at 4 → discharge at constant P₂ (4→1) back to ODC. Sequence is uniquely 1-2-3-4.",
+      "topic": "Thermodynamics / Power Plant - Reciprocating Compressors",
+      "difficulty": "medium",
+      "variant": "chronology",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-16T07:12:32.833Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 2325,
+      "q": 641
+    },
+    {
+      "section": "Core Subject",
+      "text": "Assertion (A): In a single-degree-of-freedom spring-mass-damper system subjected to harmonic base excitation y(t) = Y sin(ωt), the displacement transmissibility (ratio of mass displacement amplitude to base displacement amplitude) becomes exactly equal to 1 at a frequency ratio r = ω/ω_n = √2, irrespective of the damping ratio ζ. Reason (R): At r = √2, the inertia force and the spring force are equal in magnitude and opposite in phase, resulting in the damper force being zero, making the mass move exactly with the base. Select the correct option:",
+      "options": [
+        {
+          "label": "A",
+          "text": "A. Both (A) and (R) are true and (R) is the correct explanation of (A)",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "B. Both (A) and (R) are true but (R) is NOT the correct explanation of (A)",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "C. (A) is true but (R) is false",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "D. (A) is false but (R) is true",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Check physics at r=√2. Transmissibility T_d = √[(1+(2ζr)²)/( (1-r²)² + (2ζr)² )]. At r=√2, 1-r² = -1. T_d = √[(1+8ζ²)/(1+8ζ²)] = 1. **(A) is True**. Reason (R) claims damper force is zero. Damper force ∝ relative velocity = ω(X - Y). Since T_d=1, X=Y, relative displacement is 0, so relative velocity is 0. Damper force IS zero. But (R) claims \"inertia force and spring force are equal in magnitude and opposite in phase\". Inertia force = mω²X. Spring force = kX. At r=√2, mω² = m(2ω_n²) = 2k. Inertia force = 2kX. Spring force = kX. They are NOT equal. **(R) is False**.",
+      "topic": "Mechanical Vibrations - Base Excitation",
+      "difficulty": "hard",
+      "variant": "assertion-reason",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-16T07:17:48.376Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 2326,
+      "q": 642
+    },
+    {
+      "section": "Core Subject",
+      "text": "Arrange the following **heat treatment processes for steel (Group I)** in the **increasing order of the typical maximum temperature reached during the process (relative to the lower critical temperature A₁ and upper critical temperature A₃)**: 1. Full Annealing 2. Normalizing 3. Process Annealing (Sub-critical Annealing) 4. Spheroidizing 5. Hardening (Austenitizing for Quenching) Select the correct sequence:",
+      "options": [
+        {
+          "label": "A",
+          "text": "A. 4 → 3 → 1 → 2 → 5",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "B. 3 → 4 → 1 → 5 → 2",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "C. 4 → 3 → 2 → 1 → 5",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "D. 3 → 4 → 2 → 5 → 1",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Anchor on extremes. **Spheroidizing (4)** is sub-critical (just below A₁) → Lowest temp. **Hardening (5)** requires full austenitization well above A₃ (typically 30-50°C above) → Highest temp. **Process Annealing (3)** is sub-critical (below A₁) but often slightly higher than spheroidizing range or similar; standard texts place Spheroidizing slightly lower/longer. **Normalizing (2)** is above A₃ (air cool). **Full Annealing (1)** is above A₃ (furnace cool). For hypoeutectoid steel: Full Annealing heat to ~A₃+30°C. Normalizing heat to ~A₃+50°C. So Normalizing (2) > Full Annealing (1). Sequence: 4 (Sub-A₁) < 3 (Sub-A₁, higher range) < 1 (Above A₃) < 2 (Above A₃, higher) < 5 (Above A₃, highest). Option A matches.",
+      "topic": "Material Science - Heat Treatment",
+      "difficulty": "medium",
+      "variant": "chronology",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-16T07:17:48.403Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 2327,
+      "q": 643
+    },
+    {
+      "section": "Core Subject",
+      "text": "Match the following gear terminology (Group I) with their correct definitions (Group II), for a pair of involute spur gears: Group I: P. Module, Q. Circular pitch, R. Diametral pitch, S. Pressure angle. Group II: 1. Angle between the line of action and the common tangent to the pitch circles at the pitch point. 2. Ratio of pitch-circle diameter to number of teeth. 3. Distance measured along the pitch circle from a point on one tooth to the corresponding point on the next tooth. 4. Number of teeth per unit pitch-circle diameter. Select the correct matching:",
+      "options": [
+        {
+          "label": "A",
+          "text": "P-2, Q-3, R-4, S-1",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "P-2, Q-4, R-3, S-1",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "P-3, Q-2, R-4, S-1",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "P-2, Q-3, R-1, S-4",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Anchor S first: pressure angle is the angle between the line of action and the common tangent at the pitch point, so S-1; this eliminates option D. Then use module = pitch diameter/number of teeth, so P-2; this eliminates C. Circular pitch is the distance along the pitch circle between corresponding tooth points, so Q-3; only option A remains. Full step-by-step: P module m = D/T, hence P-2. Q circular pitch p = πD/T, hence Q-3. R diametral pitch P_d = T/D, hence R-4. S pressure angle is defined with the common tangent at the pitch point, hence S-1. Therefore P-2, Q-3, R-4, S-1.",
+      "topic": "Theory of Machines",
+      "difficulty": "hard",
+      "variant": "match",
+      "source": "model",
+      "model": "TokenRouter deepseek/deepseek-v4.1-flash-1017-free",
+      "generatedAt": "2026-12-16T07:27:06.362Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": null,
+      "chartData": null,
+      "id": 2328,
+      "q": 644
+    },
+    {
+      "section": "Core Subject",
+      "text": "Assertion (A): In steady, adiabatic throttling of a real gas through a porous plug or a partially closed valve, the enthalpy remains constant, although the temperature may change. Reason (R): Throttling is a highly irreversible process, so entropy increases and the Joule–Thomson coefficient can be nonzero. Select the correct option:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both A and R are true, and R is the correct explanation of A.",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "Both A and R are true, but R is not the correct explanation of A.",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "A is true, but R is false.",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "A is false, but R is true.",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Read R first: entropy increase during throttling is true but cannot by itself explain why h is constant; h constant comes from the steady-flow energy equation with q=0, w=0, and negligible KE/PE changes. Thus A and R are true but R is not the explanation. Full step-by-step: For a steady adiabatic throttling device, q=0, w=0, and changes in KE and PE are negligible, so h1=h2. For a real gas, h is not a function of T alone, so temperature can change; the Joule–Thomson coefficient may be positive or negative. Throttling is irreversible, so entropy increases. The entropy increase is a consequence, not the reason for constant enthalpy. Hence option B.",
+      "topic": "Thermodynamics",
+      "difficulty": "hard",
+      "variant": "assertion-reason",
+      "source": "model",
+      "model": "TokenRouter deepseek/deepseek-v4.1-flash-1017-free",
+      "generatedAt": "2026-12-16T07:27:06.388Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": null,
+      "chartData": null,
+      "id": 2329,
+      "q": 645
+    },
+    {
+      "section": "Core Subject",
+      "text": "Consider the following statements for steady, inviscid, incompressible flow over a stationary circular cylinder with no circulation (potential flow): 1. The pressure coefficient at the front and rear stagnation points is +1. 2. The minimum pressure coefficient on the cylinder surface is −3. 3. The drag force on the cylinder is zero according to potential-flow theory. 4. The lift force on the cylinder is zero because the flow is symmetric about the horizontal axis. How many of the above statements are correct?",
+      "options": [
+        {
+          "label": "A",
+          "text": "1",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "2",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "3",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "4",
+          "correct": true
+        }
+      ],
+      "solution": "⚡ Fastest method: Recall the standard cylinder potential-flow results: Cp = 1 − 4 sin²θ; stagnation Cp = +1; top/bottom Cp = −3; d’Alembert gives zero drag; no circulation and top-bottom symmetry give zero lift. All four statements match, so count = 4. Full step-by-step: On the cylinder surface V = 2U sinθ, so Cp = 1 − (V/U)² = 1 − 4 sin²θ. At θ=0 and θ=π, Cp=1. At θ=π/2, Cp=1−4=−3, the minimum. Potential flow predicts zero drag (d’Alembert’s paradox). With no circulation, the pressure field is symmetric top-to-bottom, so lift is zero. Therefore statements 1, 2, 3, and 4 are correct; answer is 4.",
+      "topic": "Fluid Mechanics",
+      "difficulty": "hard",
+      "variant": "how-many",
+      "source": "model",
+      "model": "TokenRouter deepseek/deepseek-v4.1-flash-1017-free",
+      "generatedAt": "2026-12-16T07:27:06.426Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": null,
+      "chartData": null,
+      "id": 2330,
+      "q": 646
+    },
+    {
+      "section": "General Aptitude",
+      "text": "For all positive integers n, consider the following statements: 1. If n is divisible by 6 and 10, then n is divisible by 30. 2. If n is divisible by 8 and 12, then n is divisible by 48. 3. If n is divisible by 9 and 15, then n is divisible by 45. 4. If n is divisible by 14 and 21, then n is divisible by 294. How many of the above statements are necessarily true?",
+      "options": [
+        {
+          "label": "A",
+          "text": "0",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "1",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "2",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "3",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: For 'divisible by a and b', the guaranteed divisor is lcm(a,b), not a×b; compute lcm by taking highest prime powers. Shortcut: lcm(6,10)=30, lcm(8,12)=24, lcm(9,15)=45, lcm(14,21)=42. Full solution: Statement 1: any n divisible by 6 and 10 is divisible by lcm(6,10)=30, so true. Statement 2: n is guaranteed only 24, not 48; e.g., n=24, so false. Statement 3: lcm(9,15)=45, true. Statement 4: lcm(14,21)=42, not 294; e.g., n=42, so false. Hence exactly 2 statements are necessarily true. Correct option: 2.",
+      "topic": "Quantitative Aptitude—Number Theory/Divisibility",
+      "difficulty": "hard",
+      "variant": "how-many",
+      "source": "model",
+      "model": "TokenRouter deepseek/deepseek-v4.1-flash-1017-free",
+      "generatedAt": "2026-12-16T07:30:56.903Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": null,
+      "chartData": null,
+      "id": 2331,
+      "q": 647
+    },
+    {
+      "section": "General Aptitude",
+      "text": "In standard formal English, Assertion (A): The sentence 'Neither of the boys has submitted his assignment' is grammatically correct. Reason (R): 'Neither' is a singular pronoun and therefore takes a singular verb and a singular possessive pronoun. Select the correct option:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both A and R are true and R is the correct explanation of A.",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "Both A and R are true but R is NOT the correct explanation of A.",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "A is true but R is false.",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "A is false but R is true.",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Read the Reason first; it states the standard singular agreement rule, so check whether the Assertion follows it. Shortcut: 'Neither' is singular, so 'has' and 'his' are correct; R directly explains A. Full solution: In standard formal English, 'neither' as an indefinite pronoun is singular, so the verb must be singular: 'has submitted'. The possessive pronoun referring to a male singular antecedent is 'his'. Thus A is true. The Reason correctly states the singular agreement rule that makes A true, so R is true and is the correct explanation. Correct option: Both A and R are true and R is the correct explanation of A.",
+      "topic": "Verbal Ability—Grammar/Subject-Verb Agreement",
+      "difficulty": "medium",
+      "variant": "assertion-reason",
+      "source": "model",
+      "model": "TokenRouter deepseek/deepseek-v4.1-flash-1017-free",
+      "generatedAt": "2026-12-16T07:30:56.928Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": null,
+      "chartData": null,
+      "id": 2332,
+      "q": 648
+    },
+    {
       "id": 2093,
-      "q": 605,
+      "q": 620,
       "section": "General Aptitude",
       "text": "Find the missing term: 2, 6, 12, 20, 30, ?",
       "options": [
@@ -21685,7 +22270,7 @@
     },
     {
       "id": 2094,
-      "q": 606,
+      "q": 621,
       "section": "General Aptitude",
       "text": "All squares are rectangles. All rectangles are quadrilaterals. No quadrilateral is a triangle. Which conclusion follows? I. No square is a triangle. II. Some quadrilaterals are squares.",
       "options": [
@@ -21716,7 +22301,7 @@
     },
     {
       "id": 2095,
-      "q": 607,
+      "q": 622,
       "section": "General Aptitude",
       "text": "Pointing to a photograph, Ravi said, 'She is the daughter of the only son of my grandmother.' How is the girl related to Ravi?",
       "options": [
@@ -21747,7 +22332,7 @@
     },
     {
       "id": 2096,
-      "q": 608,
+      "q": 623,
       "section": "General Aptitude",
       "text": "If in a certain code, 'JEE' is written as 'KFF', then 'GATE' is written as:",
       "options": [
@@ -21778,7 +22363,7 @@
     },
     {
       "id": 2097,
-      "q": 609,
+      "q": 624,
       "section": "General Aptitude",
       "text": "If 6 workers can build a wall in 15 days, how many workers are needed to build the same wall in 9 days?",
       "options": [
@@ -21809,7 +22394,7 @@
     },
     {
       "id": 2098,
-      "q": 610,
+      "q": 625,
       "section": "General Aptitude",
       "text": "A shopkeeper gives a 20% discount on marked price and still makes a 20% profit. If cost price is Rs.500, find the marked price.",
       "options": [
@@ -21840,7 +22425,7 @@
     },
     {
       "id": 2099,
-      "q": 611,
+      "q": 626,
       "section": "General Aptitude",
       "text": "Find the LCM of 12, 18, and 24.",
       "options": [
@@ -21871,7 +22456,7 @@
     },
     {
       "id": 2100,
-      "q": 612,
+      "q": 627,
       "section": "General Aptitude",
       "text": "A car travels 80 km at 40 km/h and another 80 km at 60 km/h. Find average speed.",
       "options": [
@@ -21902,7 +22487,7 @@
     },
     {
       "id": 2101,
-      "q": 613,
+      "q": 628,
       "section": "General Aptitude",
       "text": "The simple interest on Rs.2000 for 3 years at 5% p.a. is:",
       "options": [
@@ -21933,7 +22518,7 @@
     },
     {
       "id": 2102,
-      "q": 614,
+      "q": 629,
       "section": "General Aptitude",
       "text": "Choose the antonym of 'Benevolent':",
       "options": [
@@ -21964,7 +22549,7 @@
     },
     {
       "id": 2103,
-      "q": 615,
+      "q": 630,
       "section": "General Aptitude",
       "text": "Select the correct meaning of the idiom 'To burn the midnight oil':",
       "options": [
@@ -21995,7 +22580,7 @@
     },
     {
       "id": 2104,
-      "q": 616,
+      "q": 631,
       "section": "General Aptitude",
       "text": "Fill in the blank: 'The scientist's discovery was _______ — it changed the way we understand genetics.'",
       "options": [
@@ -22026,7 +22611,7 @@
     },
     {
       "id": 2105,
-      "q": 617,
+      "q": 632,
       "section": "General Aptitude",
       "text": "Evaluate: lim(x→0) (e^x - 1 - x)/x²",
       "options": [
@@ -22057,7 +22642,7 @@
     },
     {
       "id": 2106,
-      "q": 618,
+      "q": 633,
       "section": "General Aptitude",
       "text": "If f(x) = |x-2|, at x = 2 the function is:",
       "options": [
@@ -22088,7 +22673,7 @@
     },
     {
       "id": 2107,
-      "q": 619,
+      "q": 634,
       "section": "General Aptitude",
       "text": "The order and degree of the differential equation (d²y/dx²)³ + (dy/dx)² + y = 0 are:",
       "options": [
@@ -22119,7 +22704,7 @@
     },
     {
       "id": 2108,
-      "q": 620,
+      "q": 635,
       "section": "General Aptitude",
       "text": "The integrating factor for dy/dx + y/x = x is:",
       "options": [
@@ -22150,7 +22735,7 @@
     },
     {
       "id": 2109,
-      "q": 621,
+      "q": 636,
       "section": "General Aptitude",
       "text": "Solve dy/dx = y/x. The general solution is:",
       "options": [
@@ -22181,7 +22766,7 @@
     },
     {
       "id": 2110,
-      "q": 622,
+      "q": 637,
       "section": "General Aptitude",
       "text": "The Laplace transform of t² is:",
       "options": [
@@ -22212,7 +22797,7 @@
     },
     {
       "id": 2111,
-      "q": 623,
+      "q": 638,
       "section": "General Aptitude",
       "text": "The rank of a 3×3 zero matrix is:",
       "options": [
@@ -22243,7 +22828,7 @@
     },
     {
       "id": 2112,
-      "q": 624,
+      "q": 639,
       "section": "General Aptitude",
       "text": "For what k does the system x + 2y = 5, 2x + 4y = k have infinite solutions?",
       "options": [
@@ -22274,7 +22859,7 @@
     },
     {
       "id": 2113,
-      "q": 625,
+      "q": 640,
       "section": "General Aptitude",
       "text": "Newton-Raphson method has convergence order:",
       "options": [
@@ -22305,7 +22890,7 @@
     },
     {
       "id": 2114,
-      "q": 626,
+      "q": 641,
       "section": "General Aptitude",
       "text": "Simpson's 1/3 rule requires the number of intervals to be:",
       "options": [
@@ -22336,7 +22921,7 @@
     },
     {
       "id": 2115,
-      "q": 627,
+      "q": 642,
       "section": "General Aptitude",
       "text": "Using Euler's method with h=0.5, find y(1) for dy/dx = y, y(0)=1.",
       "options": [
@@ -22367,7 +22952,7 @@
     },
     {
       "id": 2116,
-      "q": 628,
+      "q": 643,
       "section": "General Aptitude",
       "text": "The trapezoidal rule approximates ∫(a to b) f(x)dx with error of order:",
       "options": [
@@ -22398,7 +22983,7 @@
     },
     {
       "id": 2117,
-      "q": 629,
+      "q": 644,
       "section": "General Aptitude",
       "text": "If P(A) = 0.6, P(B) = 0.4, and P(A∩B) = 0.2, find P(A∪B).",
       "options": [
@@ -22429,7 +23014,7 @@
     },
     {
       "id": 2118,
-      "q": 630,
+      "q": 645,
       "section": "General Aptitude",
       "text": "A fair die is rolled twice. What is the probability of getting a sum of 7?",
       "options": [
@@ -22460,7 +23045,7 @@
     },
     {
       "id": 2119,
-      "q": 631,
+      "q": 646,
       "section": "General Aptitude",
       "text": "The mean of a binomial distribution is 16 and variance is 12. Find n and p.",
       "options": [
@@ -22491,7 +23076,7 @@
     },
     {
       "id": 2120,
-      "q": 632,
+      "q": 647,
       "section": "General Aptitude",
       "text": "If X~N(0,1), find P(-1.96 < Z < 1.96). Given Φ(1.96) = 0.975.",
       "options": [
@@ -22522,7 +23107,7 @@
     },
     {
       "id": 2121,
-      "q": 633,
+      "q": 648,
       "section": "General Aptitude",
       "text": "The covariance between X and Y is 6. Var(X)=9, Var(Y)=16. Find the correlation coefficient r.",
       "options": [
@@ -22550,11 +23135,641 @@
       "solution": "Correct answer: 0.5.",
       "source": "course",
       "lesson": "gate/course/maths/lesson-probability-statistics.html"
+    },
+    {
+      "section": "Core Subject",
+      "text": "Assertion (A): In a steady, incompressible, laminar boundary layer developing over a flat plate with zero pressure gradient, the displacement thickness (δ*) grows proportionally to x^(1/2), and the wall shear stress (τ_w) decays proportionally to x^(-1/2). Reason (R): The local skin friction coefficient (C_f) for this flow is given by 0.664/√Re_x, and the boundary layer thickness (δ) grows as 5.0x/√Re_x. Select the correct option:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both (A) and (R) are true and (R) is the correct explanation of (A)",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "Both (A) and (R) are true but (R) is NOT the correct explanation of (A)",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "(A) is true but (R) is false",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(A) is false but (R) is true",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Check the Blasius constants. Standard results: δ ≈ 5.0x/√Re_x, C_f = 0.664/√Re_x. Both formulas in (R) are correct. Now check (A): δ* ≈ 1.72x/√Re_x ∝ x^(1/2) (True). τ_w = 0.332ρU²/√Re_x ∝ x^(-1/2) (True). Both statements are independently true facts from the Blasius solution. (R) states the formulas for δ and C_f; it does not derive or explain the scaling laws for δ* and τ_w stated in (A). They are parallel results, not cause-effect.",
+      "topic": "Fluid Mechanics - Boundary Layer Theory",
+      "difficulty": "medium",
+      "variant": "assertion-reason",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-16T16:27:51.249Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 2333,
+      "q": 649
+    },
+    {
+      "section": "Core Subject",
+      "text": "Match the following **non-dimensional numbers (Group I)** with their **primary physical significance / governing phenomenon (Group II)** in the context of heat and mass transfer: **Group I** P. Lewis Number (Le) Q. Stanton Number (St) R. Grashof Number (Gr) S. Peclet Number (Pe) **Group II** 1. Ratio of buoyancy forces to viscous forces in natural convection 2. Ratio of thermal diffusivity to mass diffusivity 3. Ratio of convective heat transfer to thermal capacity of the fluid (ρc_p u) 4. Ratio of advective heat transport to conductive heat transport (Re·Pr) Select the correct matching:",
+      "options": [
+        {
+          "label": "A",
+          "text": "P-2, Q-3, R-1, S-4",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "P-2, Q-4, R-1, S-3",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "P-3, Q-2, R-4, S-1",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "P-4, Q-1, R-2, S-3",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Anchor the unique definitions. Grashof Number (Gr) is uniquely defined by buoyancy/viscous forces in natural convection → R-1. This eliminates options C and D. Lewis Number (Le) = α/D = thermal diffusivity / mass diffusivity → P-2. This eliminates option B. The only remaining option is A. Verify: Stanton Number St = h/(ρc_p u) = Nu/(Re·Pr) → Q-3. Peclet Number Pe = Re·Pr = uL/α → S-4. Match confirmed.",
+      "topic": "Heat Transfer - Dimensionless Numbers",
+      "difficulty": "medium",
+      "variant": "match",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-16T16:27:51.279Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 2334,
+      "q": 650
+    },
+    {
+      "section": "Core Subject",
+      "text": "Arrange the following **four-stroke Diesel engine processes** in the correct chronological sequence of the thermodynamic cycle on a P-V diagram, starting from **Bottom Dead Centre (BDC) at the beginning of the Intake stroke**: 1. Isentropic Compression 2. Constant Pressure Heat Addition 3. Isentropic Expansion 4. Constant Volume Heat Rejection 5. Intake Stroke (Constant Pressure) 6. Exhaust Stroke (Constant Pressure) Select the correct sequence:",
+      "options": [
+        {
+          "label": "A",
+          "text": "5 → 1 → 2 → 3 → 4 → 6",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "5 → 1 → 3 → 2 → 4 → 6",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "1 → 5 → 2 → 3 → 6 → 4",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "5 → 2 → 1 → 3 → 4 → 6",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Start at BDC Intake start → Process 5 (Intake). Next stroke is Compression → Process 1 (Isentropic Compression). Next is Combustion (Power stroke start) → Diesel cycle has Constant Pressure Heat Addition → Process 2. Then Expansion → Process 3 (Isentropic Expansion). Then Heat Rejection (Exhaust valve opens at BDC) → Process 4 (Constant Volume Heat Rejection). Finally Exhaust Stroke → Process 6. Sequence: 5-1-2-3-4-6.",
+      "topic": "IC Engines - Diesel Cycle",
+      "difficulty": "easy",
+      "variant": "chronology",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-16T16:27:51.300Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 2335,
+      "q": 651
+    },
+    {
+      "section": "Core Subject",
+      "text": "Match the following **mechanism inversion types (Group I)** with the **corresponding fixed link in the kinematic chain (Group II)** for a **Single Slider-Crank Chain** (4 links: 1-Frame, 2-Crank, 3-Connecting Rod, 4-Slider): **Group I** P. First Inversion Q. Second Inversion R. Third Inversion S. Fourth Inversion **Group II** 1. Link 1 (Frame) fixed 2. Link 2 (Crank) fixed 3. Link 3 (Connecting Rod) fixed 4. Link 4 (Slider) fixed Select the correct matching:",
+      "options": [
+        {
+          "label": "A",
+          "text": "A. P-1, Q-2, R-3, S-4",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "B. P-1, Q-3, R-2, S-4",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "C. P-2, Q-1, R-4, S-3",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "D. P-4, Q-3, R-2, S-1",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Anchor the definition. 'First Inversion' is *always* obtained by fixing the Frame (Link 1) in any kinematic chain. Only Option A has P-1. Verify others: Fixing Crank (Link 2) -> Second Inversion (Whitworth quick return). Fixing Connecting Rod (Link 3) -> Third Inversion (Oscillating cylinder engine). Fixing Slider (Link 4) -> Fourth Inversion (Hand pump). Matches Option A perfectly.",
+      "topic": "Theory of Machines - Inversions of Kinematic Chains",
+      "difficulty": "medium",
+      "variant": "match",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-16T16:38:42.077Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 2336,
+      "q": 652
+    },
+    {
+      "section": "Core Subject",
+      "text": "Assertion (A): In the design of a V-belt drive, the included angle of the groove in the pulley is made slightly smaller than the belt section angle (e.g., 34°–38° groove for a 40° belt) to utilize the wedge action. Reason (R): The wedge action increases the normal force on the belt flanks for a given tension, thereby increasing the friction force and power transmission capacity without increasing the bearing load. Select the correct option:",
+      "options": [
+        {
+          "label": "A",
+          "text": "A. Both A and R are true and R is the correct explanation of A",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "B. Both A and R are true but R is NOT the correct explanation of A",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "C. A is true but R is false",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "D. A is false but R is true",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Check groove angle fact. Standard V-belt angle is 40°. Standard pulley groove angles are 34°–38° (smaller) to ensure contact on flanks (wedge action). A is TRUE. R explains the *mechanism* of wedge action: Normal force N = Tension / sin(α/2). Smaller groove angle (α) -> larger N -> larger friction (μN) -> higher capacity. Bearing load depends on resultant tension, not directly on wedge angle. R correctly explains A.",
+      "topic": "Design of Machine Elements - Belt Drives",
+      "difficulty": "medium",
+      "variant": "assertion-reason",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-16T16:38:42.101Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 2337,
+      "q": 653
+    },
+    {
+      "section": "Core Subject",
+      "text": "Arrange the following **stages of combustion in a Spark Ignition (SI) engine** in the correct chronological sequence based on the **pressure-crank angle diagram**, starting from the **start of ignition (spark timing)**: 1. Flame propagation phase (Rapid burning) 2. Ignition lag / Preparation phase 3. After burning / Tail phase 4. Compression (before spark) Select the correct sequence:",
+      "options": [
+        {
+          "label": "A",
+          "text": "A. 4 → 2 → 1 → 3",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "B. 2 → 1 → 3 → 4",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "C. 2 → 1 → 4 → 3",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "D. 4 → 1 → 2 → 3",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Anchor 'Start of Ignition' (Spark). The sequence *starts* at spark timing. Before spark is Compression (4). Immediately after spark is Ignition Lag (2). Then Flame Propagation (1). Finally After Burning (3). Sequence: 4 (End of compression) -> Spark -> 2 -> 1 -> 3. Option A matches.",
+      "topic": "Internal Combustion Engines - SI Engine Combustion",
+      "difficulty": "medium",
+      "variant": "chronology",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-16T16:38:42.121Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 2338,
+      "q": 654
+    },
+    {
+      "section": "Core Subject",
+      "text": "Assertion (A): In a steady, two-dimensional, incompressible, laminar boundary layer over a flat plate with zero pressure gradient, the momentum thickness (θ) grows proportionally to x^(1/2), and the shape factor (H = δ*/θ) remains constant along the plate length. Reason (R): The Blasius similarity solution yields a self-similar velocity profile u/U = f'(η) where η = y√(U/νx), causing all boundary layer thicknesses (δ, δ*, θ) to scale with √x, and the shape factor H to be invariant at approximately 2.59. Select the correct option:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both (A) and (R) are true and (R) is the correct explanation of (A)",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "Both (A) and (R) are true but (R) is NOT the correct explanation of (A)",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "(A) is true but (R) is false",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(A) is false but (R) is true",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Recognize the Blasius solution keywords. \"Self-similar\", \"η = y/√x\", \"constant shape factor H ≈ 2.59\" are hallmarks of the exact Blasius solution for flat plate laminar flow. Since (A) describes the direct consequences (θ ∝ √x, H constant) and (R) cites the root cause (similarity variable η, Blasius solution), (R) correctly explains (A). Detailed Solution: - **Assertion (A):** For laminar flat plate boundary layer (Blasius flow): - Boundary layer thickness δ ≈ 5.0x/√Re_x ∝ √x. - Displacement thickness δ* ≈ 1.72x/√Re_x ∝ √x. - Momentum thickness θ ≈ 0.664x/√Re_x ∝ √x. - Shape Factor H = δ*/θ ≈ 1.72/0.664 ≈ 2.59 (Constant). → **(A) is TRUE.** - **Reason (R):** The Blasius solution uses the similarity variable η = y √(U/νx). The velocity profile u/U = f'(η) is a universal function of η only (self-similar). Because the profile shape does not change with x (only stretches), the ratios of integral thicknesses (δ*, θ, δ) remain constant. Hence H is invariant. The scaling √x arises directly from the definition of η. → **(R) is TRUE.** - **Linkage:** (R) explicitly states the mathematical origin (similarity variable η, Blasius solution) for the scaling laws and constant H stated in (A). Therefore, (R) is the **correct explanation** of (A).",
+      "topic": "Fluid Mechanics - Boundary Layer Theory",
+      "difficulty": "medium",
+      "variant": "assertion-reason",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-16T16:44:59.919Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": null,
+      "chartData": null,
+      "id": 2339,
+      "q": 655
+    },
+    {
+      "section": "Core Subject",
+      "text": "Consider the following statements regarding the properties of a pure substance: 1. The slope of the saturated liquid line on a T-s diagram is always positive. 2. The slope of the saturated vapour line on a T-s diagram is always positive. 3. The specific volume of saturated liquid decreases monotonically with increasing pressure. 4. The specific volume of saturated vapour decreases monotonically with increasing pressure. How many of the above statements are correct?",
+      "options": [
+        {
+          "label": "A",
+          "text": "1",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "2",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "3",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "4",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Recall the T-s diagram topology. The saturated liquid line has positive slope (ds/dT = c_p/T > 0). The saturated vapour line has a negative slope in the low-pressure region (where s_g increases as T drops) and positive slope near the critical point. Thus Statement 2 is false. Statement 3 is false because v_f decreases initially but increases near the critical point. Statement 4 is true (v_g decreases monotonically). Only Statement 1 is correct. Full solution: On a T-s diagram, the saturated liquid line slopes upward to the right (positive dT/ds) because entropy increases with temperature for compressed liquid. The saturated vapour line, however, exhibits a maximum entropy at a pressure below critical (approx 0.3-0.4 P_c for water); thus its slope changes sign (negative at low P, positive near critical). Hence Statement 2 is incorrect. For specific volume: v_f decreases with pressure initially but rises sharply near the critical point due to large compressibility, so Statement 3 is false. v_g decreases monotonically from infinity at zero pressure to v_c at critical point, so Statement 4 is true. Only 1 statement (Statement 1) is correct.",
+      "topic": "Thermodynamics - Pure Substance Properties",
+      "difficulty": "hard",
+      "variant": "how-many",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-16T16:50:54.437Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 2340,
+      "q": 656
+    },
+    {
+      "section": "General Aptitude",
+      "text": "As per the table, consider the following statements about defective units in two shifts across four factories: 1. Total defective units in Shift 1 across all factories is greater than total defective units in Shift 2. 2. Factory C has the highest number of defective units in Shift 2. 3. The overall defective percentage in Shift 1 across all factories is less than 5%. 4. Factory D's defective units in Shift 2 are more than Factory A's defective units in Shift 1. How many of the above statements are correct?",
+      "options": [
+        {
+          "label": "A",
+          "text": "1",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "2",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "3",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "4",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Compute only the defective-unit totals and the two specific comparisons; do not calculate every percentage. Shift 1 defective = 20+18+24+20 = 82, Shift 2 defective = 20+27+14+35 = 96, so statement 1 is false. In Shift 2, D has 35 defective, the highest, so statement 2 is false. Shift 1 overall defective % = 82/1800 ≈ 4.56% < 5%, so statement 3 is true. D in Shift 2 has 35 defective, A in Shift 1 has 20, so statement 4 is true. Hence exactly 2 statements are correct. Full step-by-step: Shift 1 defective units: A = 400×5% = 20; B = 600×3% = 18; C = 300×8% = 24; D = 500×4% = 20. Total = 82. Shift 2 defective units: A = 500×4% = 20; B = 450×6% = 27; C = 700×2% = 14; D = 350×10% = 35. Total = 96. Statement 1: 82 > 96 is false. Statement 2: highest Shift 2 defective is D (35), not C, so false. Statement 3: total Shift 1 produced = 1800; 82/1800 = 4.56% < 5%, true. Statement 4: 35 > 20, true. Correct statements: 3 and 4 only, i.e. 2 statements.",
+      "topic": "Data Interpretation – Percentage and Defective Units",
+      "difficulty": "hard",
+      "variant": "how-many",
+      "source": "model",
+      "model": "TokenRouter deepseek/deepseek-v4.1-flash-1017-free",
+      "generatedAt": "2026-12-16T17:05:35.813Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {
+        "headers": [
+          "Factory",
+          "Shift 1 Produced",
+          "Shift 1 Defective %",
+          "Shift 2 Produced",
+          "Shift 2 Defective %"
+        ],
+        "rows": [
+          [
+            "A",
+            "400",
+            "5",
+            "500",
+            "4"
+          ],
+          [
+            "B",
+            "600",
+            "3",
+            "450",
+            "6"
+          ],
+          [
+            "C",
+            "300",
+            "8",
+            "700",
+            "2"
+          ],
+          [
+            "D",
+            "500",
+            "4",
+            "350",
+            "10"
+          ]
+        ]
+      },
+      "chartData": null,
+      "id": 2341,
+      "q": 657
+    },
+    {
+      "section": "General Aptitude",
+      "text": "Assertion (A): If the average of 10 distinct positive integers is 10, then the largest possible integer among them is 55. Reason (R): To maximize the largest integer, the other nine integers should be as small as possible, i.e., 1 through 9. Select the correct option:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both A and R are true and R is the correct explanation of A.",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "Both A and R are true but R is not the correct explanation of A.",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "A is true but R is false.",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "A is false but R is true.",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Read the Reason first. It states the standard extremum principle for maximizing one value by minimizing the rest. Then verify A quickly using the sum: average 10 over 10 integers gives total 100; the minimum possible sum of nine distinct positive integers is 1+2+...+9 = 45; hence the largest integer can be at most 100 − 45 = 55. So A is true and R correctly explains it. Full step-by-step: Average of 10 integers = 10 ⇒ total sum = 10×10 = 100. To maximize the largest integer, make the other nine distinct positive integers as small as possible: 1, 2, 3, 4, 5, 6, 7, 8, 9. Their sum = 45. Largest possible integer = 100 − 45 = 55. Thus Assertion A is true. Reason R is the exact principle used, so it is the correct explanation. Correct option: Both A and R are true and R is the correct explanation of A.",
+      "topic": "Quantitative Aptitude – Averages",
+      "difficulty": "hard",
+      "variant": "assertion-reason",
+      "source": "model",
+      "model": "TokenRouter deepseek/deepseek-v4.1-flash-1017-free",
+      "generatedAt": "2026-12-16T17:05:43.509Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": null,
+      "chartData": null,
+      "id": 2342,
+      "q": 658
+    },
+    {
+      "section": "Core Subject",
+      "text": "Consider the following statements regarding the thermodynamic properties of a pure substance: 1. The Joule-Thomson coefficient (μ) is zero for an ideal gas at all temperatures and pressures. 2. For a real gas, the inversion curve on a T-P diagram separates the region where μ > 0 from the region where μ < 0. 3. The maximum inversion temperature for a van der Waals gas is exactly twice the critical temperature (T_c). 4. During a throttling process, the temperature of a real gas always decreases if the initial state lies inside the inversion curve. How many of the above statements are correct?",
+      "options": [
+        {
+          "label": "A",
+          "text": "1",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "2",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "3",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "4",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Anchor on Statement 1 (definitely true for ideal gas) and Statement 3 (recall exact factor for vdW gas is 6.75, not 2). This eliminates options C and D immediately. Statement 4 uses \"always decreases\" — throttling inside inversion curve means μ>0 so temperature drops, but the phrase \"always decreases\" is tricky; however, Statement 2 is the standard definition of inversion curve. Since Statement 3 is false, only 1 and 2 are correct → Answer 2. Step-by-step: 1. Statement 1: For an ideal gas, h = h(T) only. μ = (∂T/∂P)_h = 0. TRUE. 2. Statement 2: The inversion curve is the locus of points where μ = 0. Inside, μ > 0 (cooling); outside, μ < 0 (heating). TRUE. 3. Statement 3: For a van der Waals gas, T_inv,max = (2a/Rb). Critical temperature T_c = (8a/27Rb). Ratio = (2a/Rb) / (8a/27Rb) = 27/4 = 6.75. Not 2. FALSE. 4. Statement 4: Inside the inversion curve, μ > 0, so (∂T/∂P)_h > 0. Since pressure drops in throttling (dP < 0), dT < 0 → temperature decreases. The statement says \"always decreases\". This is true for a pure substance in the two-phase region? No, for a pure substance in the two-phase region during throttling, temperature remains constant (saturation temperature drops with pressure). But the statement says \"real gas\", implying single-phase gas region. In the single-phase gas region inside inversion curve, temperature does decrease. However, Statement 3 is definitively false. So only 2 statements are correct.",
+      "topic": "Thermodynamics - Real Gas Behavior",
+      "difficulty": "hard",
+      "variant": "how-many",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-16T17:11:27.088Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 2343,
+      "q": 659
+    },
+    {
+      "section": "Core Subject",
+      "text": "Match the following **mechanism inversion types (Group I)** with the **corresponding fixed link in the kinematic chain (Group II)** for a **Double Slider-Crank Chain** (4 links: 1-Frame, 2-Crank, 3-Coupler, 4-Slider): **Group I** P. First Inversion (Elliptical Trammel) Q. Second Inversion (Scotch Yoke) R. Third Inversion (Oldham's Coupling) **Group II** 1. Link 1 (Frame) fixed 2. Link 2 (Crank) fixed 3. Link 3 (Coupler) fixed 4. Link 4 (Slider) fixed Select the correct matching:",
+      "options": [
+        {
+          "label": "A",
+          "text": "P-1, Q-2, R-3",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "P-1, Q-4, R-3",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "P-4, Q-1, R-2",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "P-4, Q-2, R-1",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Anchor on Elliptical Trammel (First Inversion). In an Elliptical Trammel, the frame (Link 1) is fixed, and two sliders move in perpendicular slots. So P → 1. This eliminates options C and D. Next, Scotch Yoke (Second Inversion): One slider (Link 4) is fixed, the frame (Link 1) reciprocates. So Q → 4. This matches Option B directly. No need to check R. Step-by-step: Double Slider-Crank Chain links: 1-Frame, 2-Crank, 3-Coupler, 4-Slider. - **First Inversion (Elliptical Trammel):** Link 1 (Frame) fixed. Two sliders (originally Link 4 and another slider replacing Link 2) move in perpendicular grooves. P → 1. - **Second Inversion (Scotch Yoke):** Link 4 (Slider) fixed. Link 1 (Frame) reciprocates. The crank (Link 2) rotates. Q → 4. - **Third Inversion (Oldham's Coupling):** Link 3 (Coupler) fixed. Two frames (Link 1 and Link 4 equivalent) rotate with sliding contact. R → 3. Correct matching: P-1, Q-4, R-3.",
+      "topic": "Theory of Machines - Inversions of Double Slider Crank Chain",
+      "difficulty": "medium",
+      "variant": "match",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-16T17:11:27.113Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 2344,
+      "q": 660
+    },
+    {
+      "section": "Core Subject",
+      "text": "Assertion (A): In a steady, incompressible, laminar flow through a horizontal circular pipe (Hagen-Poiseuille flow), the pressure gradient (dp/dx) is constant along the pipe length. Reason (R): For fully developed laminar flow in a pipe, the velocity profile is parabolic and does not change with axial distance, implying the shear stress varies linearly with radial coordinate and the pressure force balances the viscous force over any differential element. Select the correct option:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both A and R are true and R is the correct explanation of A",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "Both A and R are true but R is NOT the correct explanation of A",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "A is true but R is false",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "A is false but R is true",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Recognize Hagen-Poiseuille flow definition: fully developed, steady, laminar, incompressible, horizontal pipe. By definition, fully developed means velocity profile u(r) is invariant with x. Momentum balance on a cylindrical fluid element: Pressure force = (p - (p+dp))πr² = -dp πr². Viscous force = τ(2πr)dx. Since τ = μ(du/dr) and u(r) is fixed, τ(r) is fixed. Force balance: -dp/dx = (2τ/r). Since RHS is function of r only, LHS must be constant. R explains A perfectly. Option A. Step-by-step: 1. **Assertion (A):** In Hagen-Poiseuille flow (fully developed laminar pipe flow), the axial pressure gradient dp/dx is constant. This is a fundamental result derived from the Navier-Stokes equations or a simple force balance on a cylindrical control volume. TRUE. 2. **Reason (R):** States that the velocity profile is parabolic and invariant with x (fully developed condition). It states shear stress varies linearly with r (τ = μ du/dr, and for parabolic u, du/dr is linear). It states pressure force balances viscous force. This is the exact derivation of why dp/dx is constant. The force balance on a differential element of radius r and length dx gives: (p - p - dp)πr² = τ_w 2πr dx → -dp/dx = 2τ/r. Since τ ∝ r, RHS is constant. Thus R is the correct physical/mathematical explanation for A. TRUE. 3. R correctly explains A.",
+      "topic": "Fluid Mechanics - Internal Viscous Flow",
+      "difficulty": "medium",
+      "variant": "assertion-reason",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-16T17:11:27.136Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 2345,
+      "q": 661
+    },
+    {
+      "section": "Core Subject",
+      "text": "Match the following **welding defects (Group I)** with their **primary causes (Group II)**: **Group I** P. Porosity Q. Lack of Fusion R. Undercut S. Lamellar Tearing **Group II** 1. Excessive welding current / high travel speed 2. Hydrogen entrapment / contaminated base metal or electrode 3. High shrinkage strain in through-thickness direction of rolled plate 4. Insufficient heat input / improper electrode angle / oxide layer Select the correct matching:",
+      "options": [
+        {
+          "label": "A",
+          "text": "P-2, Q-4, R-1, S-3",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "P-2, Q-1, R-4, S-3",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "P-4, Q-2, R-1, S-3",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "P-1, Q-4, R-2, S-3",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Anchor on Lamellar Tearing (S). It is uniquely caused by through-thickness shrinkage strain in rolled plates (Z-direction). S → 3. All options have S-3. Anchor on Porosity (P). Classic cause: Gas entrapment (Hydrogen, Nitrogen) from moisture/contamination. P → 2. Eliminates C (P-4) and D (P-1). Between A and B: Lack of Fusion (Q) is caused by low heat input/improper angle (Q → 4). Undercut (R) is caused by high current/high speed melting base metal without filling (R → 1). Option A matches P-2, Q-4, R-1, S-3. Step-by-step: - **P. Porosity:** Caused by gas entrapment during solidification. Primary sources: Hydrogen (moisture on electrode/base metal, contaminated flux), Nitrogen/Oxygen (inadequate shielding). → **2**. - **Q. Lack of Fusion:** Failure to melt base metal or previous pass. Causes: Low current, high travel speed (low heat input), improper electrode angle, oxide/scale layer. → **4**. - **R. Undercut:** Groove melted into base metal at toe of weld not filled by weld metal. Causes: Excessive current, high travel speed, long arc, wrong electrode angle. → **1**. - **S. Lamellar Tearing:** Cracking in heat-affected zone parallel to rolling plane. Caused by high through-thickness shrinkage strains (low ductility in Z-direction) in thick rolled plates. → **3**. Correct matching: P-2, Q-4, R-1, S-3.",
+      "topic": "Manufacturing Engineering - Welding Defects",
+      "difficulty": "medium",
+      "variant": "match",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-16T17:11:27.158Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 2346,
+      "q": 662
+    },
+    {
+      "section": "Core Subject",
+      "text": "Consider the following statements for the plane stress state at a point with σx = 80 MPa, σy = 40 MPa and τxy = 30 MPa: 1. The principal stresses are 100 MPa and 20 MPa. 2. The maximum in-plane shear stress is 40 MPa. 3. The normal stress on the plane of maximum in-plane shear stress is 60 MPa. 4. The principal planes are mutually perpendicular. How many of the above statements are correct?",
+      "options": [
+        {
+          "label": "A",
+          "text": "1",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "2",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "3",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "4",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Compute R = √(20² + 30²) first; it is not 40, so statements 1 and 2 fail immediately. Then check the average-normal and perpendicular-plane facts. Full solution: Average stress = (80+40)/2 = 60 MPa. Radius of Mohr's circle R = √[((80−40)/2)² + 30²] = √(20²+30²) = √1300 ≈ 36.06 MPa. Principal stresses = 60 ± 36.06 = 96.06 MPa and 23.94 MPa, so statement 1 is false. Maximum in-plane shear stress = R ≈ 36.06 MPa, not 40 MPa, so statement 2 is false. On the plane of maximum in-plane shear stress, normal stress = average stress = 60 MPa, so statement 3 is true. The two principal planes in plane stress are mutually perpendicular, so statement 4 is true. Hence exactly 2 statements are correct.",
+      "topic": "Strength of Materials - Principal stresses and Mohr's circle",
+      "difficulty": "hard",
+      "variant": "how-many",
+      "source": "model",
+      "model": "TokenRouter deepseek/deepseek-v4.1-flash-1017-free",
+      "generatedAt": "2026-12-16T17:14:53.289Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {
+        "headers": [],
+        "rows": []
+      },
+      "chartData": {
+        "type": "",
+        "labels": [],
+        "datasets": []
+      },
+      "id": 2347,
+      "q": 663
     }
   ],
   "generatedPapers": [],
   "modelFill": {
-    "lastRun": "2026-12-16T07:30:56.928Z",
+    "lastRun": "2026-12-16T17:14:53.289Z",
     "model": "TokenRouter deepseek/deepseek-v4.1-flash-1017-free",
     "added": 15
   }
