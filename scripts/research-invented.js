@@ -58,9 +58,12 @@ function extractJson(text) {
 }
 
 const SYSTEM = 'You are a methods researcher for an Indian exam site. Given an MCQ, its options and the correct answer, ' +
-  'write an ORIGINAL alternative method that reaches the correct answer by a different route from the standard solution. ' +
+  'write an ORIGINAL alternative method that reaches the correct answer by a route a schoolbook never teaches — ' +
+  'exploit the structure of the numbers, a symmetry or invariant, a bounding/ratio insight, a units or dimensional check, ' +
+  'or clean option-elimination. Do NOT restate the standard formula or the textbook derivation; assume the reader knows it. ' +
+  'The method must be the FASTEST safe route a top-rank aspirant could use in the exam hall, and must be verifiable in 2-4 short steps. ' +
   'Also give a "shortcut": one line (<=120 chars) of the fastest estimation or elimination a topper uses to predict the answer. ' +
-  'It must be verifiable in 2-4 short steps. Reply JSON only: ' +
+  'Reply JSON only: ' +
   '{"name":"3-5 words naming the method","seconds":10,"shortcut":"<=120 chars","steps":["step 1","step 2","step 3"]}.';
 const VERIFY = 'You are an independent verifier. Given the question, the options, the correct answer and a proposed method, ' +
   'does the method actually reach the correct answer, with no wrong step? Reply JSON only: {"ok":true|false,"reason":"<=160 chars"}';
