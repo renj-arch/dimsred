@@ -88,6 +88,31 @@
       var fig = _vf(_ngon(64, 64, 30, 6) + '<line x1="94" y1="64" x2="126" y2="64" stroke="#e5e7eb" stroke-width="2"/><text x="130" y="70" font-size="20" fill="#fca5a5">' + g[0] + '</text>', 220, 130, 'functional group');
       out.push({ q: 'The ring below carries a single substituent. Which functional group is present?' + fig, opts: g[2], a: g[1], solution: 'The substituent shown is ' + g[1] + ', attached to a benzene ring.', _subj: 'Chemistry', _exam: '', _lesson: '' });
     });
+    // Chemistry: enantiomer (mirror image) of a chiral centre — the example the
+    // syllabus needs. A wedge (in front) vs hashed (behind) bond is the only
+    // difference between a molecule and its mirror image.
+    function chiral(wedge, halogen, permute) {
+      var cx = 62, cy = 58, s = '';
+      s += '<text x="' + cx + '" y="' + (cy + 6) + '" text-anchor="middle" font-size="16" fill="#e5e7eb">C</text>';
+      s += '<line x1="' + cx + '" y1="' + (cy - 8) + '" x2="' + cx + '" y2="' + (cy - 32) + '" stroke="#e5e7eb" stroke-width="2"/>';
+      s += '<text x="' + cx + '" y="' + (cy - 38) + '" text-anchor="middle" font-size="13" fill="#93c5fd">' + (permute ? 'CH\u2083' : 'OH') + '</text>';
+      s += '<line x1="' + (cx + 10) + '" y1="' + cy + '" x2="' + (cx + 34) + '" y2="' + cy + '" stroke="#e5e7eb" stroke-width="2"/>';
+      s += '<text x="' + (cx + 38) + '" y="' + (cy + 5) + '" font-size="13" fill="#93c5fd">H</text>';
+      s += '<line x1="' + (cx - 10) + '" y1="' + cy + '" x2="' + (cx - 34) + '" y2="' + cy + '" stroke="#e5e7eb" stroke-width="2"/>';
+      s += '<text x="' + (cx - 36) + '" y="' + (cy + 5) + '" text-anchor="end" font-size="13" fill="#93c5fd">' + (permute ? 'OH' : 'CH\u2083') + '</text>';
+      if (wedge) { s += '<polygon points="' + cx + ',' + cy + ' ' + (cx - 6) + ',' + (cy + 34) + ' ' + (cx + 6) + ',' + (cy + 34) + '" fill="#a78bfa"/>'; }
+      else { for (var i = 1; i <= 5; i++) { var y = cy + i * 6, w = 1 + i * 1.2; s += '<line x1="' + (cx - w) + '" y1="' + y + '" x2="' + (cx + w) + '" y2="' + y + '" stroke="#a78bfa" stroke-width="2"/>'; } }
+      s += '<text x="' + cx + '" y="' + (cy + 54) + '" text-anchor="middle" font-size="13" fill="#fca5a5">' + halogen + '</text>';
+      return _vf(s, 124, 120, 'chiral structure');
+    }
+    var orig = chiral(true, 'Br', false), mirrorImg = chiral(false, 'Br', false);
+    out.push({
+      q: 'In the structure below the wedge (solid) bond comes towards you and the hashed bond goes behind the plane. Which structure is the mirror image (the enantiomer) of this molecule?' + orig,
+      opts: [mirrorImg, orig, chiral(true, 'Cl', false), chiral(false, 'Br', true)],
+      a: mirrorImg,
+      solution: 'An enantiomer keeps the same four groups on the stereocentre but reverses their spatial arrangement — here the wedge becomes hashed (and vice versa). Changing a group (Cl for Br) or moving the groups is a different molecule.',
+      _subj: 'Chemistry', _exam: '', _lesson: ''
+    });
     // Physics: count the triangles.
     [3, 4].forEach(function (k) {
       var S = 150, pad = 20, inner = '<polygon points="75,' + pad + ' ' + (S - pad) + ',' + (S - pad) + ' ' + pad + ',' + (S - pad) + '" fill="none" stroke="#e5e7eb" stroke-width="2"/>';
