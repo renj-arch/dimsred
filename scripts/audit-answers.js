@@ -22,6 +22,7 @@ const hosted = require('./lib/hosted');
 const ROOT = path.resolve(__dirname, '..');
 const QUIZ = path.join(ROOT, 'data', 'current-affairs-quiz.json');
 const LESSON = path.join(ROOT, 'data', 'lesson-invented.json');
+const PAPERS_DIR = path.join(ROOT, 'papers-data');
 const OUT = path.join(ROOT, 'data', 'answer-audit.json');
 
 function arg(name, fb) { const i = process.argv.indexOf('--' + name); return i >= 0 && i + 1 < process.argv.length ? process.argv[i + 1] : fb; }
@@ -68,6 +69,26 @@ async function main() {
   if (SOURCE === 'lesson' || SOURCE === 'both') {
     const d = readJson(LESSON, { questions: [] });
     for (const q of (d.questions || [])) if (q.q && Array.isArray(q.opts) && q.opts.length >= 3 && q.a != null) items.push({ src: 'lesson', q: clean(q.q), options: q.opts.map(clean), answer: q.a });
+  }
+  // Mock-test papers (papers-data/*.json) — the /mock-test runner. Audit these
+  // too so a wrong key in a generated paper is caught, not just the CA quiz.
+  if (SOURCE === 'paper' || SOURCE === 'both' || SOURCE === 'all') {
+    try {
+      const files = fs.readdirSync(PAPERS_DIR).filter((f) => /\.json$/.test(f)).sort().slice(-60);
+      for (const f of files) {
+        const d = readJson(path.join(PAPERS_DIR, f), null); if (!d) continue;
+        const arr = Array.isArray(d) ? d : (d.questions || []);
+        for (const q of arr) {
+          const text = q.text || q.question || q.q;
+          const opts = (q.options || []).map(function (o) { return typeof o === 'string' ? o : (o && (o.text || o.t || o.label)) || ''; });
+          let ans = q.answer;
+          if (Array.isArray(q.options)) { const ci = q.options.findIndex(function (o) { return o && o.correct === true; }); if (ci >= 0) ans = opts[ci]; }
+          if (q.correct != null) ans = opts[q.correct];
+          if (typeof q.answer === 'number') ans = opts[q.answer];
+          if (text && opts.length >= 3 && ans != null) items.push({ src: 'paper', q: clean(text), options: opts.map(clean), answer: ans });
+        }
+      }
+    } catch (e) {}
   }
   if (!items.length) { console.error('no questions to audit'); process.exitCode = 1; return; }
 
