@@ -97,6 +97,12 @@ sources.push(path.join(ROOT, 'data', 'questions', 'generated', 'daily-ca.json'))
 
 const seen = new Set();
 const rows = [];
+// Near-duplicate guard: two questions about the same fact (e.g. two Alexander
+// Ramsey items) differ in wording, so the exact-text Set misses them. Compare
+// token overlap within the same date.
+function toks(s) { return new Set(String(s || '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter((w) => w.length > 3)); }
+function jac(a, b) { const A = toks(a), B = toks(b); if (!A.size || !B.size) return 0; let inter = 0; A.forEach((t) => { if (B.has(t)) inter++; }); return inter / (A.size + B.size - inter); }
+const dateTexts = {};
 for (const f of sources) {
   const doc = readJson(f, null);
   if (!doc) continue;
@@ -105,7 +111,10 @@ for (const f of sources) {
     if (!q) continue;
     const key = q.question.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().slice(0, 120);
     if (seen.has(key)) continue;
+    const bucket = (dateTexts[q.pubDate] = dateTexts[q.pubDate] || []);
+    if (bucket.some((t) => jac(t, q.question) >= 0.7)) continue;
     seen.add(key);
+    bucket.push(q.question);
     rows.push(q);
   }
 }
@@ -116,11 +125,24 @@ for (const f of sources) {
 // the audit's verdict instead of outliving it.
 const auditState = readJson(path.join(ROOT, 'data', 'fact-audit-state.json'), { clean: {} });
 const unclean = new Set(Object.keys(auditState.clean || {}).filter((k) => auditState.clean[k] === false));
-const rowsClean = rows.filter((r) => !r.lesson || !unclean.has(r.lesson));
+let rowsClean = rows.filter((r) => !r.lesson || !unclean.has(r.lesson));
 if (unclean.size) console.log('ca-quiz: ' + unclean.size + ' lesson(s) marked unclean; questions from them withheld');
 rowsClean.sort((a, b) => String(b.pubDate).localeCompare(String(a.pubDate)));
 const newest = rowsClean.length ? String(rowsClean[0].pubDate) : new Date().toISOString().slice(0, 10);
-const cutoff = new Date(Date.parse(newest) - DAYS * 86400000).toISOString().slice(0, 10);
+// Bulk general-knowledge stores (archive-rewrite 'rewritten', 'curated', 'wiki')
+// carry the PROCESS date, not a publication date, so they hijack "Today" with
+// foreign trivia (e.g. American history). Keep them for older dates but drop
+// them from the newest two days, which must be genuine current affairs.
+const BULK = new Set(['rewritten', 'curated', 'wiki']);
+if (rowsClean.length) {
+  const cut2 = new Date(Date.parse(newest) - 86400000).toISOString().slice(0, 10);
+  const before = rowsClean.length;
+  rowsClean = rowsClean.filter((r) => !(BULK.has(String(r.source).toLowerCase()) && r.pubDate >= cut2));
+  if (before !== rowsClean.length) console.log('ca-quiz: dropped ' + (before - rowsClean.length) + ' bulk-GK item(s) from the newest 2 days');
+}
+// The newest date may itself have been bulk-only; recompute it for the window.
+let newestDate = rowsClean.length ? String(rowsClean[0].pubDate) : newest;
+const cutoff = new Date(Date.parse(newestDate) - DAYS * 86400000).toISOString().slice(0, 10);
 const window_ = rowsClean.filter((r) => !r.pubDate || r.pubDate >= cutoff);
 // Newest-first, but no single date beyond PER_DATE_MAX. This spreads the cap
 // across days instead of letting one stamped-bulk date consume all of it.
@@ -138,7 +160,7 @@ const out = {
   generatedAt: new Date().toISOString(),
   totalQuestions: kept.length,
   windowFrom: cutoff,
-  newest,
+  newest: newestDate,
   questions: kept.map((q, i) => Object.assign({ id: 'ca-' + (i + 1) }, q)),
 };
 
@@ -146,5 +168,5 @@ fs.writeFileSync(OUT, JSON.stringify(out));
 const byDate = {};
 for (const q of kept) byDate[q.pubDate] = (byDate[q.pubDate] || 0) + 1;
 const days = Object.keys(byDate).sort().reverse().slice(0, 5);
-console.log('ca-quiz: ' + kept.length + ' question(s), ' + (fs.statSync(OUT).size / 1024).toFixed(0) + ' KB, newest ' + newest +
+console.log('ca-quiz: ' + kept.length + ' question(s), ' + (fs.statSync(OUT).size / 1024).toFixed(0) + ' KB, newest ' + newestDate +
   ' | last days: ' + days.map((d) => d + '=' + byDate[d]).join(' '));

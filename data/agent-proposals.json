@@ -1,16 +1,67 @@
 {
  "meta": {
-  "generatedAt": "2026-12-13T15:02:40.815Z",
+  "generatedAt": "2026-12-15T21:32:51.899Z",
   "model": "qwen3.5:9b",
   "note": "Unreviewed improvement suggestions written by the site's own runner model. The owner approves by filing one as a GitHub issue — nothing is implemented automatically.",
   "count": 60,
   "lastAttempt": {
-   "at": "2026-12-14T16:22:51.020Z",
-   "ok": false,
-   "error": "local Ollama is not reachable at 127.0.0.1:11434 (this runner has no local model installed)"
+   "at": "2026-12-15T21:32:51.899Z",
+   "ok": true,
+   "count": 5,
+   "dropped": 0
   }
  },
  "proposals": [
+  {
+   "id": "prp-mxp7wuv0-1",
+   "at": "2026-12-15T21:32:51.899Z",
+   "title": "Harden lyrics lane JSON extraction and repair",
+   "why": "The lyrics on-demand lane has 5 ok / 3 fail, with the two newest failures being 'payload is not JSON: Unterminated string in JSON at position 26' and 'Expected property name or } in JSON at position 1' (2026-11-18 and 2026-11-17).",
+   "idea": "In the lyrics lane's Node handler, before JSON.parse, strip markdown code fences, slice from the first '{' or '[', and attempt a brace-balancing repair pass; if parsing still fails, re-prompt the Ollama model once with an explicit 'return only valid JSON' instruction. Log the raw payload to data/ for the fault board when both attempts fail so the pattern is visible.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mxp7wuv0-2",
+   "at": "2026-12-15T21:32:51.899Z",
+   "title": "Retry and fall back on edge-tts 403 handshake errors",
+   "why": "The tts lane is 1 ok / 2 fail, both failures being 'aiohttp.client_exceptions.WSServerHandshakeError: 403' from edge-tts (2026-11-17T21:56Z and 21:57Z).",
+   "idea": "Wrap the edge-tts call in a small retry loop (2-3 attempts with backoff) and, on persistent 403, retry once with an alternate voice/rate parameter set. If all attempts fail, emit a structured 'tts-degraded' info fault to the fault board instead of a raw traceback so the failure is triaged rather than buried.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mxp7wuv0-3",
+   "at": "2026-12-15T21:32:51.899Z",
+   "title": "Normalize numeric-only category labels causing zero-question faults",
+   "why": "The fault board (2026-12-15T20:06Z) shows new critical faults 'Category \"0\"', '\"1\"', '\"10\"', '\"11\"' each with only 0 questions, out of 81 critical faults total.",
+   "idea": "Add a rule in the rule-based selfcheck script that detects category labels matching /^\\d+$/ and either remaps them to a real subject name via an existing alias map or drops the empty bucket before the coverage check runs. This should convert 4 critical faults into either resolved or a single info-level note, reducing critical noise without weakening real coverage checks.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mxp7wuv0-4",
+   "at": "2026-12-15T21:32:51.899Z",
+   "title": "Refresh stale mains AI batch with scheduled writer run",
+   "why": "The mains page still serves a frozen AI batch of 205 items whose last writer attempt was 2026-11-07T09:06Z (38.5 days ago), and 0 items have been piped from the news/file lanes.",
+   "idea": "Add a weekly GitHub Actions cron that triggers the existing writer lane against the mains target, and add a freshness guard in the selfcheck that raises a warn fault when the frozen batch age exceeds 30 days. Keep the hand-authored 19-question bank untouched and keep the 'unreviewed practice material' label on any new AI items.",
+   "effort": "medium",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mxp7wuv0-5",
+   "at": "2026-12-15T21:32:51.899Z",
+   "title": "Generate more single-click practice sets from invented pool",
+   "why": "Only 2 single-click practice sets exist (ssc-je, ssc-je-production), last updated 2026-10-18, while the invented pool holds 993 questions across easy 357 / moderate 271 / hard 197 / veryhard 168.",
+   "idea": "Write a small Node script that reads the invented pool and emits additional data/*.json practice sets (e.g. an 'easy warm-up' set from the 357 easy items and a 'hard mixed' set from hard+veryhard), each with a fixed question count and stable IDs. Wire them into the existing set index so they appear as single-click options without new pages or servers.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
   {
    "id": "prp-mxlz3df3-1",
    "at": "2026-12-13T15:02:40.815Z",
@@ -557,56 +608,6 @@
    "title": "Fix tutor lane generation count and parsing",
    "why": "Recent failures show 'tutor-questions' often returning only 2 of 5 valid questions or failing to output a JSON array, causing incomplete practice sessions.",
    "idea": "Update the Node.js script handling the 'tutor-questions' on-demand request to enforce a strict JSON schema validation. If the LLM returns fewer than 3 valid questions or invalid text, the script should retry generation with a prompt adjustment (e.g., 'Ensure you output exactly 5 JSON objects') before failing, ensuring users always get a complete set.",
-   "effort": "small",
-   "risk": "low",
-   "status": "new"
-  },
-  {
-   "id": "prp-mvt8ric8-1",
-   "at": "2026-10-29T07:48:22.040Z",
-   "title": "Auto-Resolve Low Priority Faults on Board",
-   "why": "The fault board contains 46 warnings and 12 critical items, including missing figures and coverage info. The site agent has run recently but often with rule-based logic yielding 0 fixes.",
-   "idea": "Implement a lightweight Node.js script that scans the `fault-board.json` for 'info' or 'warn' level faults (excluding critical ones) and automatically generates HTML snippets or placeholder text to address coverage gaps. This script runs as part of the GitHub Actions post-build step to keep the fault board clean without heavy LLM intervention.",
-   "effort": "small",
-   "risk": "low",
-   "status": "new"
-  },
-  {
-   "id": "prp-mvs13rr6-1",
-   "at": "2026-10-28T11:26:11.010Z",
-   "title": "Fix tutor lane output parsing robustness",
-   "why": "Recent failures in the 'tutor-questions' lane show issues like 'no JSON array in model output' and generating only 2 of 5 valid questions, causing incomplete practice sets.",
-   "idea": "Modify the Node.js script processing the Ollama response to include a regex extraction step that finds JSON-like blocks within text responses and a retry loop if the count is below the minimum threshold.",
-   "effort": "medium",
-   "risk": "low",
-   "status": "new"
-  },
-  {
-   "id": "prp-mvs13rr6-2",
-   "at": "2026-10-28T11:26:11.010Z",
-   "title": "Auto resolve low priority faults on fault board",
-   "why": "The fault board lists 68 unchanged faults including info-level items like 'Site Agent ran' and 'Corpus fill run in progress' which may be transient or already handled.",
-   "idea": "Implement a GitHub Action that scans data/fault-board.json, identifies items marked as 'info' or with no critical impact, and automatically updates their status to 'resolved' or 'monitoring' after a delay.",
-   "effort": "small",
-   "risk": "low",
-   "status": "new"
-  },
-  {
-   "id": "prp-mvqekj3c-1",
-   "at": "2026-10-27T08:07:35.592Z",
-   "title": "Fix Tutor Lane JSON Parsing Robustness",
-   "why": "Recent failures show the tutor lane sometimes outputs non-JSON text or incomplete arrays (only 2 of 5 questions), causing generation stops.",
-   "idea": "Update the Node.js parsing script for the owner-on-demand lane to wrap LLM output in a try-catch block, attempt regex-based JSON extraction if raw response fails, and retry with a system prompt enforcing strict JSON formatting before logging a failure.",
-   "effort": "medium",
-   "risk": "low",
-   "status": "new"
-  },
-  {
-   "id": "prp-mvqekj3c-2",
-   "at": "2026-10-27T08:07:35.592Z",
-   "title": "Polish Homepage Quiz Flow Interaction",
-   "why": "Browser tests flagged that the quiz flow is skipped on the homepage due to a missing visible Next button, preventing users from exercising the full practice set experience immediately upon load.",
-   "idea": "Inject a small JavaScript snippet into the main HTML template that programmatically checks for the 'Next' button's visibility; if hidden or absent, auto-trigger the next question logic and display a subtle toast notification confirming the flow has been restored to the user.",
    "effort": "small",
    "risk": "low",
    "status": "new"
