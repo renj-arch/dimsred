@@ -95,6 +95,16 @@ for (const f of ['economy.json', 'environment.json', 'governance.json', 'interna
 // the rewritten store, which the archive-rewrite lane owns.
 sources.push(path.join(ROOT, 'data', 'questions', 'generated', 'daily-ca.json'));
 
+// Answer-audit corrections: a verified wrong key (model re-solve agreed) is
+// swapped in by normalised question text. Advisory audit writes the file; here
+// it is applied so the deployed quiz carries the corrected answer.
+const CORRECTIONS = (() => {
+  const c = readJson(path.join(ROOT, 'data', 'answer-corrections.json'), { corrections: {} });
+  return c.corrections || {};
+})();
+function corrKey(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().slice(0, 120); }
+let corrApplied = 0;
+
 const seen = new Set();
 const rows = [];
 // Near-duplicate guard: two questions about the same fact (e.g. two Alexander
@@ -109,6 +119,8 @@ for (const f of sources) {
   for (const raw of flatten(doc)) {
     const q = normQuestion(raw);
     if (!q) continue;
+    const corr = CORRECTIONS[corrKey(q.question)];
+    if (corr && corr.answer && q.options.indexOf(corr.answer) >= 0) { q.answer = corr.answer; corrApplied++; }
     const key = q.question.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().slice(0, 120);
     if (seen.has(key)) continue;
     const bucket = (dateTexts[q.pubDate] = dateTexts[q.pubDate] || []);
@@ -118,6 +130,8 @@ for (const f of sources) {
     rows.push(q);
   }
 }
+
+if (corrApplied) console.log('ca-quiz: applied ' + corrApplied + ' answer correction(s) from the answer audit');
 
 // Rolling window, newest first, then cap so the deployed file stays small.
 // A lesson the fact audit has marked unclean must not feed the quiz: its
