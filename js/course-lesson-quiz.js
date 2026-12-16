@@ -24,7 +24,7 @@
     ['Physics', /physic/], ['Chemistry', /chem/], ['Biology', /biolog|botan|zoolog/],
     ['Math', /math|algebra|calculus|geometr|trigonometr|statistic/], ['Other', /./]
   ];
-  var ALL = [], SUBJ = 'all', SHOWN = 80;
+  var ALL = [], SUBJ = 'all', SHOWN = 100;
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function htmlOf(v) {
     var s = String(v == null ? '' : v);
@@ -55,8 +55,10 @@
         (q._lesson ? '<div style="margin-top:6px"><a href="/' + esc(q._lesson) + '" style="font-size:.78em">\uD83D\uDCD6 Read the lesson \u2192</a></div>' : '') +
         '</div>';
     });
-    if (list.length > SHOWN) h += '<div class="sub">Showing ' + SHOWN + ' of ' + list.length + ' \u2014 use the filter to narrow.</div>';
+    if (list.length > SHOWN) h += '<button id="cqMore" style="margin-top:10px;padding:10px 18px;border-radius:8px;border:none;background:var(--purple,#a78bfa);color:#0a0a0a;font-weight:700;cursor:pointer">Load more (' + (list.length - SHOWN) + ' left)</button>';
     el.innerHTML = h;
+    var _more = document.getElementById('cqMore');
+    if (_more) _more.onclick = function () { SHOWN += 200; render(); };
     if (window.MathJax && window.MathJax.typesetPromise) { try { window.MathJax.typesetPromise([el]); } catch (e) {} }
   }
   function buildFilters() {
