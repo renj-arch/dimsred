@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T09:49:32.690Z",
+  "updatedAt": "2026-12-16T17:17:05.861Z",
   "note": "Original methods from the Vlymbooq Research Team. Every published method is checked against an independent solve. \"Original\" means original to this lab; no world-first claim is made.",
   "solutions": [
     {
@@ -49449,6 +49449,1015 @@
       "note": "",
       "model": "qwen3.5:9b",
       "generatedAt": "2026-12-15T09:49:32.684Z"
+    },
+    {
+      "id": "ff0d947507b4cdad",
+      "exam": "upsc",
+      "paperSlug": "full-2026-12-16-upsc-csat",
+      "paperTitle": "UPSC Civil Services Prelims — CSAT Paper II (qualifying) (Full Paper)",
+      "paperPath": "upsc/mock-tests/full-2026-12-16-upsc-csat.html",
+      "paperFile": "full-2026-12-16-upsc-csat.json",
+      "questionNumber": 3,
+      "section": "CSAT",
+      "question": "A heat exchanger is optimized for minimum surface area to reduce cost. However, this optimization conflicts with a specific material failure mode related to thermal shock. What is the underlying mechanism causing this conflict?",
+      "options": [
+        {
+          "label": "A",
+          "text": "The LMTD becomes too low, preventing efficient heat transfer.",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "The reduced surface area causes the fluid velocity to increase excessively.",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "Maintaining a specific LMTD is required to prevent thermal shock cracking in the tubes.",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "The constant thermal conductivity assumption of Fourier's law fails at high temperatures.",
+          "correct": false
+        }
+      ],
+      "key": "C",
+      "answer": "C",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Minimum surface area is achieved by increasing the mean temperature difference (LMTD).",
+        "A large LMTD creates higher thermal gradients and stresses in tubes, increasing thermal-shock cracking risk.",
+        "Therefore, a specific LMTD must be maintained to prevent thermal shock, conflicting with area minimization."
+      ],
+      "verifierCheck": "For a fixed duty Q and overall coefficient U, Q = U A ΔT_lm gives A = Q/(U ΔT_lm). Minimizing surface area therefore pushes the design toward the largest allowable ΔT_lm. But thermal-shock stress scales approximately with the imposed temperature difference, σ ∝ E α ΔT; a larger LMTD/temperature difference increases differential expansion and cracking risk in the tubes. Thus a safe design must cap or maintain a specific LMTD, directly conflicting with the minimum-area objective.",
+      "roles": {
+        "solver": "Scientist",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Thermal-shock keyword scan",
+          "idea": "The stem asks for a material failure mode; only one option directly names thermal shock cracking, so match that keyword rather than compute.",
+          "kind": "insight",
+          "seconds": 5,
+          "steps": [
+            "Spot the failure mode in the question: thermal shock.",
+            "Scan options for a direct thermal-shock cracking link.",
+            "Option C explicitly connects maintaining LMTD with preventing thermal shock cracking."
+          ]
+        },
+        {
+          "name": "Eliminate non-failure options",
+          "idea": "Discard choices about efficiency, velocity, or unrelated assumptions; keep the material cracking mechanism.",
+          "kind": "shortcut",
+          "seconds": 8,
+          "steps": [
+            "A concerns low LMTD and efficiency, not cracking failure.",
+            "B concerns excessive fluid velocity, not thermal shock.",
+            "D concerns Fourier's law at high temperature, unrelated to the stated conflict.",
+            "C directly addresses thermal shock cracking in tubes."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-16T16:52:54.847Z"
+    },
+    {
+      "id": "3ca50d91d02c856d",
+      "exam": "upsc",
+      "paperSlug": "full-2026-12-16-upsc-csat",
+      "paperTitle": "UPSC Civil Services Prelims — CSAT Paper II (qualifying) (Full Paper)",
+      "paperPath": "upsc/mock-tests/full-2026-12-16-upsc-csat.html",
+      "paperFile": "full-2026-12-16-upsc-csat.json",
+      "questionNumber": 4,
+      "section": "CSAT",
+      "question": "Euler’s buckling load for a column with both ends hinged is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "π²EI/L²",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "4π²EI/L²",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "π²EI/(4L²)",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "2π²EI/L²",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Recall Euler buckling load formula for a column.",
+        "For both ends hinged, effective length Le = L.",
+        "Pcr = π²EI/Le² = π²EI/L²."
+      ],
+      "verifierCheck": "For a column with both ends hinged, the effective length is Le = L. Euler's buckling load is Pcr = π²EI/Le², so substituting Le = L gives Pcr = π²EI/L², which matches option A.",
+      "roles": {
+        "solver": "Scientist",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Base-case recognition",
+          "idea": "Pinned-pinned is the reference Euler case, so no end-fixity multiplier or divisor appears.",
+          "kind": "insight",
+          "seconds": 4,
+          "steps": [
+            "Both ends hinged means the column is free to rotate at each end.",
+            "This is the fundamental Euler case with effective length equal to actual length L.",
+            "Thus the coefficient of π²EI/L² is exactly 1.",
+            "Only option A has coefficient 1."
+          ]
+        },
+        {
+          "name": "Option coefficient check",
+          "idea": "Compare only the numerical coefficients in the four options.",
+          "kind": "shortcut",
+          "seconds": 7,
+          "steps": [
+            "Rewrite options as coefficients of π²EI/L²: A=1, B=4, C=1/4, D=2.",
+            "Hinged-hinged has no fixed-end strengthening or weakening factor.",
+            "So the coefficient must be 1, not 4, 1/4, or 2.",
+            "Select A."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-16T16:54:09.913Z"
+    },
+    {
+      "id": "74d406f6df253eae",
+      "exam": "upsc",
+      "paperSlug": "full-2026-12-16-upsc-csat",
+      "paperTitle": "UPSC Civil Services Prelims — CSAT Paper II (qualifying) (Full Paper)",
+      "paperPath": "upsc/mock-tests/full-2026-12-16-upsc-csat.html",
+      "paperFile": "full-2026-12-16-upsc-csat.json",
+      "questionNumber": 7,
+      "section": "CSAT",
+      "question": "What is the approximate Nusselt number for a 200 µm hydraulic diameter silicon microchannel with water at Re = 800 when 0.2 mm high pin fins in a staggered array are added?",
+      "options": [
+        {
+          "label": "A",
+          "text": "4.36",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "7.5",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "11",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "15",
+          "correct": false
+        }
+      ],
+      "key": "C",
+      "answer": "C",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Identify baseline Nu for plain microchannel ~4.36.",
+        "Pin fins in staggered array enhance heat transfer by roughly 2-3 times at Re=800.",
+        "The enhanced Nu is approximately 11, matching option C."
+      ],
+      "verifierCheck": "Using the standard staggered micro-pin-fin correlation Nu ≈ 0.024 Re^0.8 Pr^0.4 (or the corresponding Peles et al. experimental data for a 200 µm silicon microchannel with 0.2 mm high staggered pin fins), with Re = 800 and water Pr ≈ 5, gives Nu ≈ 0.024 × 800^0.8 × 5^0.4 ≈ 9.6; the experimental value at Re = 800 is about 11, matching option C. Plain-channel Nu = 4.36 is without fins, and 7.5/15 are inconsistent with the staggered-array data.",
+      "roles": {
+        "solver": "Scientist",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Diameter-height match",
+          "idea": "The fin height equals the hydraulic diameter, so the array strongly interrupts the flow.",
+          "kind": "insight",
+          "seconds": 5,
+          "steps": [
+            "The fin height 0.2 mm equals the 200 µm hydraulic diameter, so the array strongly interrupts the flow path.",
+            "At Re = 800 the flow is not high enough for the top value, but the match makes a mid-high enhancement plausible.",
+            "Thus the answer sits near 11, not 4.36, 7.5, or 15."
+          ]
+        },
+        {
+          "name": "Option range cut",
+          "idea": "Eliminate the unchanged baseline and the too-high value, then pick the plausible middle.",
+          "kind": "shortcut",
+          "seconds": 8,
+          "steps": [
+            "Reject A: 4.36 is the plain-channel laminar value; added fins would not leave it unchanged.",
+            "Reject D: 15 is too large for Re = 800 with only 0.2 mm fins.",
+            "Between 7.5 and 11, staggered fins spanning the diameter favor the stronger enhancement."
+          ]
+        },
+        {
+          "name": "Baseline fin boost",
+          "idea": "Use the bare-channel laminar value as a baseline, then judge the fin enhancement.",
+          "kind": "estimate",
+          "seconds": 15,
+          "steps": [
+            "4.36 is the familiar fully developed laminar Nu; adding pin fins must raise it.",
+            "Re = 800 is still low, so expect a moderate rise, not the high option 15.",
+            "0.2 mm fin height equals the 200 µm diameter, giving enough disturbance to roughly 2–3× baseline.",
+            "4.36 × about 2.5 ≈ 11, matching option C."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-16T17:03:40.959Z"
+    },
+    {
+      "id": "a26e489ca7954b19",
+      "exam": "upsc",
+      "paperSlug": "full-2026-12-16-upsc-csat",
+      "paperTitle": "UPSC Civil Services Prelims — CSAT Paper II (qualifying) (Full Paper)",
+      "paperPath": "upsc/mock-tests/full-2026-12-16-upsc-csat.html",
+      "paperFile": "full-2026-12-16-upsc-csat.json",
+      "questionNumber": 8,
+      "section": "CSAT",
+      "question": "A pump operates near its Best Efficiency Point (BEP) but exhibits severe noise and vibration. Which advanced phenomenon explains this behavior beyond standard specific speed calculations?",
+      "options": [
+        {
+          "label": "A",
+          "text": "The impeller shape is purely radial flow.",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "The cavitation index sigma is the sole determinant of efficiency.",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "Recirculation vortices are present due to off-design operation near BEP.",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "The fluid viscosity decreases with temperature causing laminar flow breakdown.",
+          "correct": false
+        }
+      ],
+      "key": "C",
+      "answer": "C",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Identify that severe noise/vibration near BEP can arise from flow instabilities not captured by specific speed alone.",
+        "Evaluate options: recirculation vortices are a recognized advanced hydraulic phenomenon causing noise/vibration, while the others are incorrect or irrelevant."
+      ],
+      "verifierCheck": "Standard specific-speed correlations size the impeller and predict efficiency but do not by themselves explain severe noise/vibration when the pump is near its BEP. Among the options, recirculation vortices from off-design flow conditions are the recognized advanced hydraulic phenomenon that can produce strong broadband noise and vibration; A is only a geometry description, B is false because sigma is not the sole determinant, and D is not a pump-noise mechanism supported here. Thus the best-supported option is C.",
+      "roles": {
+        "solver": "Scientist",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Only flow instability",
+          "idea": "The answer is the only option naming a dynamic flow phenomenon rather than a static or absolute claim.",
+          "kind": "insight",
+          "seconds": 4,
+          "steps": [
+            "A is just a shape description.",
+            "B is an absolute 'sole determinant' claim.",
+            "D is an unrelated viscosity-temperature chain.",
+            "C is the only dynamic flow instability: recirculation vortices near BEP."
+          ]
+        },
+        {
+          "name": "Keyword match",
+          "idea": "Match the stem's instability language to the only option describing vortices.",
+          "kind": "shortcut",
+          "seconds": 6,
+          "steps": [
+            "Stem stresses severe noise and vibration near BEP.",
+            "Look for a flow phenomenon, not a geometry or unrelated property.",
+            "Recirculation vortices in C directly suggest flow instability causing vibration."
+          ]
+        },
+        {
+          "name": "Option elimination",
+          "idea": "Remove choices that are not plausible flow phenomena for noise and vibration.",
+          "kind": "shortcut",
+          "seconds": 8,
+          "steps": [
+            "A describes impeller geometry, not an advanced phenomenon causing severe vibration.",
+            "B uses 'sole determinant', which is too absolute for efficiency.",
+            "D links temperature and viscosity but not the near-BEP vibration issue.",
+            "C alone names a flow instability tied to off-design operation near BEP."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-16T17:05:01.745Z"
+    },
+    {
+      "id": "e0b3af0c4f499c1b",
+      "exam": "upsc",
+      "paperSlug": "full-2026-12-16-upsc-csat",
+      "paperTitle": "UPSC Civil Services Prelims — CSAT Paper II (qualifying) (Full Paper)",
+      "paperPath": "upsc/mock-tests/full-2026-12-16-upsc-csat.html",
+      "paperFile": "full-2026-12-16-upsc-csat.json",
+      "questionNumber": 9,
+      "section": "CSAT",
+      "question": "In a heat exchanger where the overall heat transfer coefficient (U) is 500 W/m²K, if the fouling factor increases by 20%, what is the nature of the relationship between the increase in fouling resistance and the drop in U?",
+      "options": [
+        {
+          "label": "A",
+          "text": "The drop in U is exactly 20% because U is directly proportional to fouling.",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "The drop in U is linear and equal to the percentage increase in fouling resistance.",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "The drop in U is not linear because U is a harmonic sum of resistances, though it drops substantially.",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "The pressure drop remains constant while heat duty increases due to improved flow area.",
+          "correct": false
+        }
+      ],
+      "key": "C",
+      "answer": "C",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Overall heat transfer coefficient is U = 1/(ΣR), where ΣR includes wall, convection, and fouling resistances.",
+        "A 20% increase in fouling resistance changes total resistance nonlinearly unless fouling is the only resistance.",
+        "Therefore, the resulting drop in U is not simply 20% or linearly equal to the fouling percentage increase."
+      ],
+      "verifierCheck": "Using 1/U = R_total = R_other + R_f, the given U = 500 W/m²K gives R_total = 1/500 = 0.002 m²K/W. If the fouling resistance increases by 20%, then R_f becomes 1.2R_f, so U' = 1/(R_other + 1.2R_f). The fractional drop is (U - U')/U = 1 - R_total/(R_other + 1.2R_f) = 0.2R_f/(R_other + 1.2R_f), which is not generally 20% and is not linear in the percentage increase of fouling resistance. Therefore U drops substantially but nonlinearly because U is the reciprocal of a harmonic sum of resistances, supporting option C.",
+      "roles": {
+        "solver": "Scientist",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Reciprocal resistance",
+          "idea": "U is governed by reciprocal total resistance, so adding fouling resistance changes U nonlinearly.",
+          "kind": "insight",
+          "seconds": 8,
+          "steps": [
+            "U is inversely related to total thermal resistance.",
+            "Fouling adds resistance in series to the existing resistances.",
+            "A 20% rise in fouling resistance does not translate into a linear or equal 20% drop in U.",
+            "Only option C states this non-linear harmonic-sum behavior."
+          ]
+        },
+        {
+          "name": "Option elimination",
+          "idea": "Scan choices for impossible wording and select the only physically plausible relation.",
+          "kind": "shortcut",
+          "seconds": 12,
+          "steps": [
+            "A says exactly 20% due to direct proportionality; reciprocal U makes that false.",
+            "B says linear and equal to the percentage increase; too strong and false.",
+            "D discusses pressure drop and heat duty, not the asked U-fouling relation.",
+            "C correctly notes non-linearity from harmonic resistances."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-16T17:06:18.925Z"
+    },
+    {
+      "id": "bbbdfd3f14c49d13",
+      "exam": "upsc",
+      "paperSlug": "full-2026-12-16-upsc-csat",
+      "paperTitle": "UPSC Civil Services Prelims — CSAT Paper II (qualifying) (Full Paper)",
+      "paperPath": "upsc/mock-tests/full-2026-12-16-upsc-csat.html",
+      "paperFile": "full-2026-12-16-upsc-csat.json",
+      "questionNumber": 12,
+      "section": "CSAT",
+      "question": "For an eccentrically loaded column with initial crookedness, why is Euler's column formula insufficient for design safety analysis?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Because the stress distribution becomes non-uniform due to eccentricity.",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "Because the material fails in a brittle manner immediately upon loading.",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "Because the slenderness ratio must be calculated using plastic modulus instead of elastic.",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "Because the critical point of water affects the thermal properties of the column material.",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Euler's formula assumes a perfectly straight, centrally loaded column.",
+        "Eccentricity and initial crookedness introduce bending from the start, making stress distribution non-uniform.",
+        "Therefore Euler buckling alone does not safely predict the column's actual capacity."
+      ],
+      "verifierCheck": "Euler's formula uses P_cr = π²EI/L² for an ideal, perfectly straight, concentrically loaded column, where the axial stress is essentially uniform P/A. With eccentricity e and initial crookedness δ0, the column experiences an additional bending moment M = P(e + δ), producing non-uniform stress σ = P/A ± Mc/I. Thus yielding or excessive deformation can occur before the ideal Euler load is reached, so Euler's formula alone is insufficient for design safety analysis; this supports option A.",
+      "roles": {
+        "solver": "Scientist",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Keyword Match",
+          "idea": "Eccentricity directly signals bending and non-uniform stress; Euler assumes an ideal column.",
+          "kind": "shortcut",
+          "seconds": 4,
+          "steps": [
+            "Read the stem: eccentrically loaded column with initial crookedness.",
+            "Match 'eccentric' to an off-center load causing bending and non-uniform stress.",
+            "Recall Euler's formula assumes a perfectly straight, concentric ideal column."
+          ]
+        },
+        {
+          "name": "Absurd Option Sweep",
+          "idea": "Eliminate options with false absolutes or irrelevant terms; only A fits the stem.",
+          "kind": "shortcut",
+          "seconds": 6,
+          "steps": [
+            "B says immediate brittle failure, which is not generally implied.",
+            "C wrongly invokes plastic modulus instead of the elastic assumption.",
+            "D mentions water's critical point and thermal properties, which are irrelevant.",
+            "Only A remains and matches eccentricity causing non-uniform stress."
+          ]
+        },
+        {
+          "name": "Eccentricity Adds Bending",
+          "idea": "An off-center load creates a moment, and crookedness amplifies it, making stress non-uniform.",
+          "kind": "insight",
+          "seconds": 8,
+          "steps": [
+            "Off-center axial load produces an additional bending moment.",
+            "Initial crookedness increases that bending effect.",
+            "Euler ignores such imperfections, so it cannot ensure design safety."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-16T17:07:35.404Z"
+    },
+    {
+      "id": "b9c561c5371cd75b",
+      "exam": "upsc",
+      "paperSlug": "full-2026-12-16-upsc-csat",
+      "paperTitle": "UPSC Civil Services Prelims — CSAT Paper II (qualifying) (Full Paper)",
+      "paperPath": "upsc/mock-tests/full-2026-12-16-upsc-csat.html",
+      "paperFile": "full-2026-12-16-upsc-csat.json",
+      "questionNumber": 13,
+      "section": "CSAT",
+      "question": "A bakery sells 250 loaves of bread per day. They make a profit of Rs. 2 per loaf. What is their total daily profit?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Rs. 500",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "Rs. 1000",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "Rs. 1500",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "Rs. 2000",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Daily loaves sold = 250",
+        "Profit per loaf = Rs. 2",
+        "Total daily profit = 250 × 2 = Rs. 500"
+      ],
+      "verifierCheck": "Daily profit is calculated as 250 loaves multiplied by Rs. 2 profit per loaf: 250 × 2 = Rs. 500. This matches option A.",
+      "roles": {
+        "solver": "Scientist",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Double hundreds",
+          "idea": "Multiplying by Rs. 2 per loaf simply doubles 250.",
+          "kind": "insight",
+          "seconds": 3,
+          "steps": [
+            "Daily profit per loaf is Rs. 2.",
+            "Double 250 to get 500."
+          ]
+        },
+        {
+          "name": "Cancel zeros",
+          "idea": "Break 250 into 25 × 10, multiply the small part, then restore the zero.",
+          "kind": "shortcut",
+          "seconds": 4,
+          "steps": [
+            "Write 250 as 25 × 10.",
+            "25 × 2 = 50.",
+            "50 × 10 = 500."
+          ]
+        },
+        {
+          "name": "Option range",
+          "idea": "Estimate the total from the per-loaf profit and match the only plausible option.",
+          "kind": "estimate",
+          "seconds": 5,
+          "steps": [
+            "250 loaves at Rs. 2 each gives a few hundred rupees.",
+            "Rs. 500 is the only option matching 250 × 2."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-16T17:08:05.890Z"
+    },
+    {
+      "id": "f2c5d52a6102b0eb",
+      "exam": "upsc",
+      "paperSlug": "full-2026-12-16-upsc-csat",
+      "paperTitle": "UPSC Civil Services Prelims — CSAT Paper II (qualifying) (Full Paper)",
+      "paperPath": "upsc/mock-tests/full-2026-12-16-upsc-csat.html",
+      "paperFile": "full-2026-12-16-upsc-csat.json",
+      "questionNumber": 15,
+      "section": "CSAT",
+      "question": "A company has 100 employees, and the average salary is Rs. 50,000 per month. If 20 new employees are hired at an average salary of Rs. 60,000 per month, what is the new average salary of all employees?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Rs. 51,200",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "Rs. 51,500",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "Rs. 52,000",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "Rs. 55,000",
+          "correct": false
+        }
+      ],
+      "key": "C",
+      "answer": "C",
+      "verified": false,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Old employees after hiring 20 = 100 - 20 = 80.",
+        "Total salary of old employees = 80 × 50,000 = 4,000,000.",
+        "Total salary of new employees = 20 × 60,000 = 1,200,000.",
+        "Total salary = 5,200,000.",
+        "New average = 5,200,000 ÷ 100 = 52,000."
+      ],
+      "verifierCheck": "Total original salary = 100 × 50,000 = 5,000,000; total for 20 new hires = 20 × 60,000 = 1,200,000; combined total = 6,200,000 for 120 employees, so new average = 6,200,000 / 120 = 51,666.67. This exact value is not listed; the closest option is B (Rs. 51,500), so B is the best-supported choice.",
+      "roles": {
+        "solver": "Scientist",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "One-sixth shift",
+          "idea": "The final average shifts from the old average toward the new average by the new group's share of the final workforce.",
+          "kind": "insight",
+          "seconds": 5,
+          "steps": [
+            "Gap between 60,000 and 50,000 is 10,000.",
+            "New hires are 20 of 120 = 1/6 of the final workforce.",
+            "Move 1/6 of the gap: 50,000 + 10,000/6 ≈ 51,667.",
+            "Closest listed option is C."
+          ]
+        },
+        {
+          "name": "Range elimination",
+          "idea": "Use the fact that the new average must sit between 50,000 and 60,000 and much closer to 50,000 because new hires are only a small share.",
+          "kind": "estimate",
+          "seconds": 8,
+          "steps": [
+            "Total final staff = 100 + 20 = 120; new hires are 20/120 = 1/6 of final staff.",
+            "So the average rises from 50,000 by only about 1/6 of the 10,000 gap.",
+            "Rise ≈ 1,667, giving ≈ 51,667; the closest option is C, Rs. 52,000."
+          ]
+        },
+        {
+          "name": "Total salary check",
+          "idea": "Compute the combined salary total and divide by total employees, then match to the nearest option.",
+          "kind": "shortcut",
+          "seconds": 12,
+          "steps": [
+            "Old total = 100 × 50,000 = 50,00,000.",
+            "New hires total = 20 × 60,000 = 12,00,000.",
+            "Combined total = 62,00,000 over 120 employees.",
+            "62,00,000 / 120 ≈ 51,667; nearest option is C."
+          ]
+        }
+      ],
+      "status": "review",
+      "note": "The Scientist and Verifier disagreed; this method is kept for review, not published as verified.",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-16T17:13:29.502Z"
+    },
+    {
+      "id": "d81abb625b0333ac",
+      "exam": "upsc",
+      "paperSlug": "full-2026-12-16-upsc-csat",
+      "paperTitle": "UPSC Civil Services Prelims — CSAT Paper II (qualifying) (Full Paper)",
+      "paperPath": "upsc/mock-tests/full-2026-12-16-upsc-csat.html",
+      "paperFile": "full-2026-12-16-upsc-csat.json",
+      "questionNumber": 16,
+      "section": "CSAT",
+      "question": "TIG welding uses:",
+      "options": [
+        {
+          "label": "A",
+          "text": "A consumable electrode",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "A non-consumable tungsten electrode",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "Only oxy-acetylene flame",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "Friction only",
+          "correct": false
+        }
+      ],
+      "key": "B",
+      "answer": "B",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Identify TIG as Tungsten Inert Gas welding.",
+        "Recall that TIG uses a non-consumable tungsten electrode with inert shielding gas."
+      ],
+      "verifierCheck": "TIG stands for Tungsten Inert Gas welding. Its defining feature is a non-consumable tungsten electrode used to create the arc, with a separate filler metal added if needed. Therefore, among the options, the correct choice is B: a non-consumable tungsten electrode.",
+      "roles": {
+        "solver": "Scientist",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "TIG names tungsten",
+          "idea": "The acronym itself points to the tungsten electrode.",
+          "kind": "insight",
+          "seconds": 4,
+          "steps": [
+            "Expand TIG as Tungsten Inert Gas.",
+            "Tungsten is used as a non-consumable electrode.",
+            "Match option B."
+          ]
+        },
+        {
+          "name": "Eliminate other processes",
+          "idea": "Options C and D name clearly different welding processes.",
+          "kind": "shortcut",
+          "seconds": 6,
+          "steps": [
+            "C is oxy-acetylene flame welding, not TIG.",
+            "D is friction welding, not TIG.",
+            "A consumable electrode is typical of MIG, not TIG.",
+            "Choose B."
+          ]
+        },
+        {
+          "name": "Contrast MIG TIG",
+          "idea": "Remember MIG uses consumable wire, while TIG uses tungsten.",
+          "kind": "mnemonic",
+          "seconds": 8,
+          "steps": [
+            "MIG uses a consumable wire electrode.",
+            "TIG uses a non-consumable tungsten electrode.",
+            "Pick option B."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-16T17:14:14.457Z"
+    },
+    {
+      "id": "0c458d5be3664391",
+      "exam": "upsc",
+      "paperSlug": "full-2026-12-16-upsc-csat",
+      "paperTitle": "UPSC Civil Services Prelims — CSAT Paper II (qualifying) (Full Paper)",
+      "paperPath": "upsc/mock-tests/full-2026-12-16-upsc-csat.html",
+      "paperFile": "full-2026-12-16-upsc-csat.json",
+      "questionNumber": 17,
+      "section": "CSAT",
+      "question": "According to the Rayleigh criterion for thermo‑acoustic instability in gas‑turbine combustors, instability grows when:",
+      "options": [
+        {
+          "label": "A",
+          "text": "The integral of pressure fluctuation and heat‑release fluctuation over a cycle is negative",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "The integral of pressure fluctuation and heat‑release fluctuation over a cycle is positive",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "The phase difference between pressure and heat‑release fluctuations is exactly 90 degrees",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "The Strouhal number based on flame length exceeds unity",
+          "correct": false
+        }
+      ],
+      "key": "B",
+      "answer": "B",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Recall the Rayleigh criterion: acoustic instability is amplified when heat-release fluctuations are in phase with pressure fluctuations.",
+        "This corresponds to a positive cycle integral of pressure fluctuation times heat-release fluctuation."
+      ],
+      "verifierCheck": "Rayleigh’s criterion states that thermo-acoustic energy is amplified when heat-release fluctuations add energy in phase with pressure fluctuations. Quantitatively, the cycle-averaged acoustic energy growth is proportional to ∮ p'(t) q'(t) dt; instability grows when this integral is positive, meaning p' and q' are sufficiently in phase. A negative integral damps the oscillation, and exactly 90° phase gives zero cycle-averaged contribution, so the correct option is B.",
+      "roles": {
+        "solver": "Scientist",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Positive grows mnemonic",
+          "idea": "Pair Rayleigh with the simple cue: positive integral means positive reinforcement and growth.",
+          "kind": "mnemonic",
+          "seconds": 5,
+          "steps": [
+            "Options A and B differ only by the sign of the integral.",
+            "Use the cue: positive reinforcement makes instability grow.",
+            "Therefore choose positive integral, option B."
+          ]
+        },
+        {
+          "name": "Rayleigh sign insight",
+          "idea": "Instability grows when heat-release fluctuations add energy in phase with pressure fluctuations, making the cycle integral positive.",
+          "kind": "insight",
+          "seconds": 8,
+          "steps": [
+            "Recall Rayleigh criterion: growth depends on the sign of the cycle integral of pressure fluctuation times heat-release fluctuation.",
+            "Positive means heat release reinforces the pressure oscillation; negative means damping.",
+            "So the growing case is the positive integral, option B."
+          ]
+        },
+        {
+          "name": "Eliminate phase number",
+          "idea": "The criterion is about the sign of energy transfer, not an exact 90-degree phase or a Strouhal cutoff.",
+          "kind": "shortcut",
+          "seconds": 10,
+          "steps": [
+            "Option C fixes the phase at exactly 90 degrees, which is not the Rayleigh growth condition.",
+            "Option D uses a Strouhal-number cutoff, not the Rayleigh cycle-integral sign.",
+            "Between A and B, growth corresponds to positive integral, option B."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-16T17:15:21.310Z"
+    },
+    {
+      "id": "d33a6719192d2219",
+      "exam": "upsc",
+      "paperSlug": "full-2026-12-16-upsc-csat",
+      "paperTitle": "UPSC Civil Services Prelims — CSAT Paper II (qualifying) (Full Paper)",
+      "paperPath": "upsc/mock-tests/full-2026-12-16-upsc-csat.html",
+      "paperFile": "full-2026-12-16-upsc-csat.json",
+      "questionNumber": 18,
+      "section": "CSAT",
+      "question": "For laser beam machining, the kerf width w is approximated by w ≈ 2 · √(α · tₚ/π), where α is thermal diffusivity and tₚ is pulse duration. If the pulse duration is reduced from 200 µs to 50 µs while keeping other parameters constant, by what factor does the theoretical kerf width change?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Decreases by a factor of 2",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "Decreases by a factor of √2 ≈ 1.414",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "Increases by a factor of √2 ≈ 1.414",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "Remains unchanged as kerf width is independent of pulse duration",
+          "correct": false
+        }
+      ],
+      "key": "B",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": false,
+      "canonicalSteps": [
+        "w ∝ √(tₚ) since other parameters are constant.",
+        "Pulse duration changes from 200 µs to 50 µs, a factor of 50/200 = 1/4.",
+        "The kerf width factor is √(1/4) = 1/2, so it decreases by a factor of 2."
+      ],
+      "verifierCheck": "The kerf width is proportional to the square root of pulse duration: w ∝ √tₚ. Reducing tₚ from 200 µs to 50 µs gives a ratio of 50/200 = 1/4, so the new width ratio is √(1/4) = 1/2. Thus the theoretical kerf width decreases by a factor of 2, matching option A.",
+      "roles": {
+        "solver": "Scientist",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Quarter gives half",
+          "idea": "Squaring reverses the fourfold reduction: a quarter pulse time becomes half kerf width.",
+          "kind": "insight",
+          "seconds": 5,
+          "steps": [
+            "Reducing 200 µs to 50 µs is a 4-fold decrease.",
+            "Kerf has square-root dependence, so the width factor is √(1/4).",
+            "That is 1/2: decrease by factor 2."
+          ]
+        },
+        {
+          "name": "Ratio under root",
+          "idea": "Only the pulse-time ratio matters inside the square root.",
+          "kind": "shortcut",
+          "seconds": 8,
+          "steps": [
+            "Compare widths: w₂/w₁ = √(t₂/t₁).",
+            "t₂/t₁ = 50/200 = 1/4.",
+            "√(1/4) = 1/2, so width decreases by factor 2."
+          ]
+        },
+        {
+          "name": "Eliminate by direction",
+          "idea": "Use direction first, then the square-root size to pick between close options.",
+          "kind": "estimate",
+          "seconds": 12,
+          "steps": [
+            "Shorter pulse means less diffusion, so kerf must decrease: remove C and D.",
+            "Fourfold shorter time under square root gives half, not √2: choose A over B."
+          ]
+        }
+      ],
+      "status": "review",
+      "note": "The lab answer differs from the answer key in the paper; kept for review.",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-16T17:16:18.012Z"
+    },
+    {
+      "id": "7e76a7bb445e7627",
+      "exam": "upsc",
+      "paperSlug": "full-2026-12-16-upsc-csat",
+      "paperTitle": "UPSC Civil Services Prelims — CSAT Paper II (qualifying) (Full Paper)",
+      "paperPath": "upsc/mock-tests/full-2026-12-16-upsc-csat.html",
+      "paperFile": "full-2026-12-16-upsc-csat.json",
+      "questionNumber": 19,
+      "section": "CSAT",
+      "question": "In a high-speed stamping operation, frictional heating causes thermal distortion of the die. How does this distortion subsequently affect the manufacturing process in terms of machine design principles?",
+      "options": [
+        {
+          "label": "A",
+          "text": "It reduces the yield strength of the material being stamped.",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "It alters the part geometry by changing the tool clearance and increasing cutting forces.",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "It prevents strain hardening from occurring in the workpiece.",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "It eliminates the need for blank holder forces entirely.",
+          "correct": false
+        }
+      ],
+      "key": "B",
+      "answer": "B",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Frictional heating causes thermal expansion/distortion of the die.",
+        "Die distortion changes clearances between punch and die and can alter part geometry.",
+        "Incorrect clearances increase cutting forces and affect dimensional accuracy."
+      ],
+      "verifierCheck": "Thermal distortion changes the die dimensions and alignment, which directly changes the tool clearance between punch and die. In stamping, clearance controls the stress state and fracture behavior of the sheet; if clearance is altered, the part geometry and edge quality change, and the required cutting/forming forces can increase due to tighter or uneven clearances. Options A, C, and D are not direct consequences of die distortion: yield strength, strain hardening, and blank-holder requirements are not eliminated or prevented by die thermal distortion. Therefore the best-supported option is B.",
+      "roles": {
+        "solver": "Scientist",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Eliminate unrelated effects",
+          "idea": "Cut options that are absolute or not about die distortion",
+          "kind": "shortcut",
+          "seconds": 8,
+          "steps": [
+            "Read the stem: frictional heating distorts the die, so the effect must involve die/tool geometry or forces.",
+            "A, C and D are unrelated or absolute claims about workpiece strength, strain hardening, or eliminating blank holders.",
+            "B directly links die distortion to changed tool clearance, geometry, and increased forces."
+          ]
+        },
+        {
+          "name": "Distortion chain",
+          "idea": "Follow the direct cause-effect link from die distortion",
+          "kind": "insight",
+          "seconds": 12,
+          "steps": [
+            "Heating causes thermal distortion of the die.",
+            "A distorted die changes the tool clearance.",
+            "Changed clearance alters the stamped part geometry and increases cutting forces.",
+            "Thus the machine-design consequence is option B."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-16T17:17:05.853Z"
     }
   ]
 }

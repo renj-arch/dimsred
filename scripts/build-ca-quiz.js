@@ -23,8 +23,8 @@ const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
 const OUT = path.join(ROOT, 'data', 'current-affairs-quiz.json');
-const DAYS = Math.max(7, parseInt(arg('days', '400'), 10) || 400);
-const MAX = Math.max(50, parseInt(arg('max', '1800'), 10) || 1800);
+const DAYS = Math.max(7, parseInt(arg('days', '2200'), 10) || 2200);
+const MAX = Math.max(50, parseInt(arg('max', '6000'), 10) || 6000);
 // No single date may take more than this share of the file. A bulk pool stamped
 // with one date (curated/upsc.json: 3,948 rows all on 2026-11-30) otherwise fills
 // the newest-first cap on its own and every OLDER date disappears from the quiz.
@@ -59,21 +59,21 @@ function normQuestion(q) {
   if (!text || text.length < 15) return null;
   let options = Array.isArray(q.options) ? q.options.slice(0, 4) : (Array.isArray(q.opts) ? q.opts.slice(0, 4) : null);
   if (options) options = options.map((o) => String((o && (o.t || o.text)) || o));
-  // Only real MCQs belong in the quiz bank. The current-affairs store also holds
-  // fill-in-the-blank / Q&A rows (type:"fill_blank") with NO options; including
-  // them put empty-option rows in the bank that the quiz page's own filter then
-  // dropped, so a whole day showed as empty. Require >= 3 options.
-  if (!options || options.length < 3) return null;
   let answer = String(q.answer || q.a || '').trim();
   if (options && typeof q.answer === 'number') answer = options[q.answer] || '';
   if (options && !answer) answer = options.find((o, i) => (q.options[i] || {}).correct) || '';
   if (!answer || answer.length < 2) return null;
+  // A real MCQ has >=3 options. Fill-in-the-blank rows (the Wikipedia backfill)
+  // carry an answer but no options — keep them with _needsOptions so the builder
+  // can synthesise distractors instead of dropping the whole older date.
+  const _needsOptions = !options || options.length < 3;
   const date = String(q.pubDate || q.date || '').slice(0, 10);
   const fact = String(q.fact || q.explanation || q.solution || '').trim();
   return {
     question: text,
     answer,
-    options,
+    options: options || [],
+    _needsOptions,
     category: String(q.subject || q.subSubject || q.category || 'Current Affairs'),
     hint: String(q.hint || q.topic || ''),
     fact: fact || (text + ' — ' + answer),
@@ -95,6 +95,16 @@ for (const f of ['economy.json', 'environment.json', 'governance.json', 'interna
 // the rewritten store, which the archive-rewrite lane owns.
 sources.push(path.join(ROOT, 'data', 'questions', 'generated', 'daily-ca.json'));
 
+// Answer-audit corrections: a verified wrong key (model re-solve agreed) is
+// swapped in by normalised question text. Advisory audit writes the file; here
+// it is applied so the deployed quiz carries the corrected answer.
+const CORRECTIONS = (() => {
+  const c = readJson(path.join(ROOT, 'data', 'answer-corrections.json'), { corrections: {} });
+  return c.corrections || {};
+})();
+function corrKey(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().slice(0, 120); }
+let corrApplied = 0;
+
 const seen = new Set();
 const rows = [];
 // Near-duplicate guard: two questions about the same fact (e.g. two Alexander
@@ -109,6 +119,8 @@ for (const f of sources) {
   for (const raw of flatten(doc)) {
     const q = normQuestion(raw);
     if (!q) continue;
+    const corr = CORRECTIONS[corrKey(q.question)];
+    if (corr && corr.answer && q.options.indexOf(corr.answer) >= 0) { q.answer = corr.answer; corrApplied++; }
     const key = q.question.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().slice(0, 120);
     if (seen.has(key)) continue;
     const bucket = (dateTexts[q.pubDate] = dateTexts[q.pubDate] || []);
@@ -119,12 +131,36 @@ for (const f of sources) {
   }
 }
 
+if (corrApplied) console.log('ca-quiz: applied ' + corrApplied + ' answer correction(s) from the answer audit');
+
 // Rolling window, newest first, then cap so the deployed file stays small.
 // A lesson the fact audit has marked unclean must not feed the quiz: its
 // questions are withheld until the lesson is corrected, so the quiz inherits
 // the audit's verdict instead of outliving it.
 const auditState = readJson(path.join(ROOT, 'data', 'fact-audit-state.json'), { clean: {} });
 const unclean = new Set(Object.keys(auditState.clean || {}).filter((k) => auditState.clean[k] === false));
+// Synthesise three distractors for the fill-in-the-blank rows (the Wikipedia
+// backfill) from other answers in the same category, so their older dates become
+// real MCQs instead of being dropped. Rows that cannot get 3 distinct wrong
+// options are dropped.
+const _pool = rows.map(function (r) { return r.answer; }).filter(Boolean);
+const _byCat = {};
+rows.forEach(function (r) { (_byCat[r.category] = _byCat[r.category] || []).push(r.answer); });
+function _mkOptions(r) {
+  const pool = (_byCat[r.category] || []).concat(_pool);
+  const opts = [r.answer]; const seen = {}; seen[r.answer] = 1;
+  for (let i = 0; i < pool.length && opts.length < 4; i++) {
+    const a = pool[(i * 7 + r.question.length) % pool.length];
+    if (a && a !== r.answer && !seen[a] && Math.abs(String(a).length - String(r.answer).length) < 60) { seen[a] = 1; opts.push(a); }
+  }
+  if (opts.length < 4) return false;
+  for (let i = opts.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = opts[i]; opts[i] = opts[j]; opts[j] = t; }
+  r.options = opts; return true;
+}
+const _keep = rows.filter(function (r) { return !r._needsOptions || _mkOptions(r); });
+if (_keep.length !== rows.length) console.log('ca-quiz: dropped ' + (rows.length - _keep.length) + ' fill-in row(s) with too few distractors');
+rows.length = 0; for (const r of _keep) rows.push(r);
+
 let rowsClean = rows.filter((r) => !r.lesson || !unclean.has(r.lesson));
 if (unclean.size) console.log('ca-quiz: ' + unclean.size + ' lesson(s) marked unclean; questions from them withheld');
 rowsClean.sort((a, b) => String(b.pubDate).localeCompare(String(a.pubDate)));
