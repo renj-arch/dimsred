@@ -1,77 +1,6 @@
 {
  "runs": [
   {
-   "at": "2026-12-12T10:01:55.526Z",
-   "model": "qwen3.5:9b",
-   "totalFixes": 0,
-   "byAgent": [
-    {
-     "agent": "mainsfresh",
-     "count": 0
-    }
-   ],
-   "details": []
-  },
-  {
-   "at": "2026-12-13T00:03:15.208Z",
-   "model": "rule-based (no LLM)",
-   "totalFixes": 293,
-   "byAgent": [
-    {
-     "agent": "selfcheck",
-     "count": 293
-    }
-   ],
-   "details": [
-    {
-     "agent": "selfcheck",
-     "fixes": [
-      {
-       "page": "Dashboard",
-       "fix": "Runtime: Cannot read properties of undefined (reading 'dashboard.html')",
-       "kind": "runtime"
-      },
-      {
-       "page": "agniveer/course/index.html",
-       "fix": "Nav: \"Agniveer\" → /agniveer/ (was ../index.html)"
-      },
-      {
-       "page": "agniveer/papers/practice-set-01.html",
-       "fix": "CSP script-src lacked unsafe-inline while page uses inline scripts — all page JS was dead; added it"
-      },
-      {
-       "page": "agniveer/papers/practice-set-13.html",
-       "fix": "CSP script-src lacked unsafe-inline while page uses inline scripts — all page JS was dead; added it"
-      },
-      {
-       "page": "agniveer/papers/practice-set-14.html",
-       "fix": "CSP script-src lacked unsafe-inline while page uses inline scripts — all page JS was dead; added it"
-      },
-      {
-       "page": "agniveer/papers/practice-set-15.html",
-       "fix": "CSP script-src lacked unsafe-inline while page uses inline scripts — all page JS was dead; added it"
-      },
-      {
-       "page": "agniveer/papers/practice-set-16.html",
-       "fix": "CSP script-src lacked unsafe-inline while page uses inline scripts — all page JS was dead; added it"
-      },
-      {
-       "page": "agniveer/papers/practice-set-17.html",
-       "fix": "CSP script-src lacked unsafe-inline while page uses inline scripts — all page JS was dead; added it"
-      },
-      {
-       "page": "agniveer/papers/practice-set-18.html",
-       "fix": "CSP script-src lacked unsafe-inline while page uses inline scripts — all page JS was dead; added it"
-      },
-      {
-       "page": "agniveer/papers/practice-set-19.html",
-       "fix": "CSP script-src lacked unsafe-inline while page uses inline scripts — all page JS was dead; added it"
-      }
-     ]
-    }
-   ]
-  },
-  {
    "at": "2026-12-13T04:42:43.915Z",
    "model": "qwen3.5:9b",
    "totalFixes": 6,
@@ -685,8 +614,122 @@
      ]
     }
    ]
+  },
+  {
+   "at": "2026-12-16T09:19:49.079Z",
+   "model": "qwen3.5:9b",
+   "totalFixes": 7,
+   "byAgent": [
+    {
+     "agent": "foresight",
+     "count": 0
+    },
+    {
+     "agent": "questions",
+     "count": 7
+    },
+    {
+     "agent": "content",
+     "count": 0
+    },
+    {
+     "agent": "papers",
+     "count": 0
+    },
+    {
+     "agent": "wikisyllabus",
+     "count": 0
+    },
+    {
+     "agent": "questioncats",
+     "count": 0
+    }
+   ],
+   "details": [
+    {
+     "agent": "questions",
+     "fixes": [
+      {
+       "page": "data/questions",
+       "fix": "Found 226319 thin subtopics (< 15 questions)"
+      },
+      {
+       "page": "accounting-auditing.json",
+       "fix": "Generated 6 questions for \"Ledger\" (7 → 13)"
+      },
+      {
+       "page": "accounting-auditing.json",
+       "fix": "Generated 6 questions for \"Subrogation\" (7 → 13)"
+      },
+      {
+       "page": "data/questions",
+       "fix": "Merged 51 overlapping subtopics into correct categories"
+      },
+      {
+       "page": "data/questions",
+       "fix": "Converted 62 fill-in-blank questions to proper Q&A"
+      },
+      {
+       "page": "data/questions",
+       "fix": "Updated 50 question files"
+      },
+      {
+       "page": "data/questions",
+       "fix": "Generated 12 new exam questions via LLM"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "2026-12-16T12:55:38.719Z",
+   "model": "qwen3.5:9b",
+   "totalFixes": 5,
+   "byAgent": [
+    {
+     "agent": "proposals",
+     "count": 5
+    }
+   ],
+   "details": [
+    {
+     "agent": "proposals",
+     "fixes": [
+      {
+       "kind": "proposal",
+       "fix": "Refresh 39-day-stale frozen mains AI batch via the healthy writer lane",
+       "detail": "The mains page's AI batch is 205 items frozen since 2026-11-07 (39.2d ago), while the writer lane shows 6 ok / 0 fail — the most reliable lane in the on-demand log.",
+       "text": "Add a scheduled GitHub Actions job that checks the frozen batch's timestamp in data/*.json and, when older than 30 days, re-invokes the existing writer lane to append a fresh batch. New items keep the 'unreviewed practice material' label and are merged into the mains page JSON without touching the 19 hand-authored questions."
+      },
+      {
+       "kind": "proposal",
+       "fix": "Harden lyrics lane against malformed JSON payloads",
+       "detail": "Lyrics is the worst on-demand lane at 5 ok / 3 fail, with two recent failures being 'payload is not JSON: Unterminated string' and 'Expected property name or }'.",
+       "text": "In the lyrics lane handler, strip markdown code fences and extract the first balanced {...} block before JSON.parse, then retry once with a stricter 'JSON only, no prose' prompt on failure. Log a warn fault with the raw payload snippet when both attempts fail so the pattern is visible on the fault board."
+      },
+      {
+       "kind": "proposal",
+       "fix": "Make TTS lane resilient to edge-tts 403 handshake errors",
+       "detail": "TTS is 1 ok / 2 fail, both failures being aiohttp WSServerHandshakeError 403 from edge-tts — the lane currently dies on the first network rejection.",
+       "text": "Wrap the edge-tts call in a short retry with an alternate voice/region, and after two consecutive failures mark the lane 'degraded' in the on-demand status file instead of emitting a critical fault. Keep the existing failure text in the fault board so the underlying 403 stays visible."
+      },
+      {
+       "kind": "proposal",
+       "fix": "Build a third single-click practice set from the existing invented pool",
+       "detail": "Only 2 practice sets exist (ssc-je, ssc-je-production, last updated 2026-10-18), while the invented pool already holds 1022 questions across easy/moderate/hard/veryhard — no new AI generation needed.",
+       "text": "Add a Node script that samples a balanced set (e.g. 25 easy, 25 moderate, 15 hard, 10 veryhard) from the 1022-question pool and writes a new data/practice-sets/*.json entry, linked from the practice-sets page. Re-run it whenever the pool grows so the set stays fresh without extra model calls."
+      },
+      {
+       "kind": "proposal",
+       "fix": "Add a static pool-health page generated from data/*.json",
+       "detail": "The digest shows uneven pools (easy 368 vs veryhard 171), a 39-day-stale mains batch, and 0 items piped from news/file lanes — none of which is visible on the site today.",
+       "text": "Write a small Node script that reads data/*.json and emits a static pool-health.html listing per-arena/per-difficulty counts, last-updated timestamps, and lane success ratios, wired into the existing GitHub Actions build. This makes thin pools and stale batches discoverable without adding any server or analytics."
+      }
+     ]
+    }
+   ]
   }
  ],
- "lastRun": "2026-12-15T23:59:04.022Z",
+ "lastRun": "2026-12-16T12:55:38.719Z",
  "model": "qwen3.5:9b"
 }

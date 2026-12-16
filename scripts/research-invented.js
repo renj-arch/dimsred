@@ -58,9 +58,12 @@ function extractJson(text) {
 }
 
 const SYSTEM = 'You are a methods researcher for an Indian exam site. Given an MCQ, its options and the correct answer, ' +
-  'write an ORIGINAL alternative method that reaches the correct answer by a different route from the standard solution. ' +
+  'write an ORIGINAL alternative method that reaches the correct answer by a route a schoolbook never teaches — ' +
+  'exploit the structure of the numbers, a symmetry or invariant, a bounding/ratio insight, a units or dimensional check, ' +
+  'or clean option-elimination. Do NOT restate the standard formula or the textbook derivation; assume the reader knows it. ' +
+  'The method must be the FASTEST safe route a top-rank aspirant could use in the exam hall, and must be verifiable in 2-4 short steps. ' +
   'Also give a "shortcut": one line (<=120 chars) of the fastest estimation or elimination a topper uses to predict the answer. ' +
-  'It must be verifiable in 2-4 short steps. Reply JSON only: ' +
+  'Reply JSON only: ' +
   '{"name":"3-5 words naming the method","seconds":10,"shortcut":"<=120 chars","steps":["step 1","step 2","step 3"]}.';
 const VERIFY = 'You are an independent verifier. Given the question, the options, the correct answer and a proposed method, ' +
   'does the method actually reach the correct answer, with no wrong step? Reply JSON only: {"ok":true|false,"reason":"<=160 chars"}';
@@ -118,14 +121,14 @@ const VERIFY = 'You are an independent verifier. Given the question, the options
     const user = 'QUESTION: ' + q.stem + '\n\nOPTIONS:\n' + opts.join('\n') + '\n\nCORRECT ANSWER: ' + q.answer;
     let m;
     try {
-      m = extractJson(await hosted.chat(SYSTEM, user, { numPredict: 5000, temperature: 0.3 }));
+      m = extractJson(await hosted.chat(SYSTEM, user, { numPredict: 5000, temperature: 0.3, timeoutMs: 120000 }));
     } catch (e) { console.log('  propose failed: ' + e.message); continue; }
     if (!m || !m.name || !Array.isArray(m.steps) || m.steps.length < 2) continue;
     const steps = m.steps.map(clean).filter(Boolean).slice(0, 6);
     if (steps.length < 2) continue;
     let ok = false;
     try {
-      const v = extractJson(await hosted.chat(VERIFY, user + '\n\nPROPOSED METHOD (' + m.name + '):\n' + steps.map((s, i) => (i + 1) + '. ' + s).join('\n'), { numPredict: 4000, temperature: 0 }));
+      const v = extractJson(await hosted.chat(VERIFY, user + '\n\nPROPOSED METHOD (' + m.name + '):\n' + steps.map((s, i) => (i + 1) + '. ' + s).join('\n'), { numPredict: 4000, temperature: 0, timeoutMs: 90000 }));
       ok = !!(v && v.ok === true);
     } catch (e) { console.log('  verify failed: ' + e.message); continue; }
     if (!ok) { console.log('  method rejected for: ' + q.stem.slice(0, 60)); continue; }

@@ -166,8 +166,13 @@ async function main() {
   const seenQ = new Set(store.questions.map((q) => norm(q.q)));
 
   const files = walk(ROOT, []);
-  // Newest lessons first: freshly expanded sections are what the reader sees.
+  // Science lessons first (physics / chemistry / biology / maths), then newest:
+  // the Science Lab quiz draws on paragraph-invented questions and those lessons
+  // had none. Ties fall back to newest-expanded first.
   files.sort((a, b) => {
+    const sa = /(physics|chemistry|biology|botany|zoology|math)/i.test(a) ? 0 : 1;
+    const sb = /(physics|chemistry|biology|botany|zoology|math)/i.test(b) ? 0 : 1;
+    if (sa !== sb) return sa - sb;
     let ma = 0, mb = 0;
     try { ma = fs.statSync(a).mtimeMs; } catch (e) {}
     try { mb = fs.statSync(b).mtimeMs; } catch (e) {}
