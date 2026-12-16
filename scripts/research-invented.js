@@ -121,14 +121,14 @@ const VERIFY = 'You are an independent verifier. Given the question, the options
     const user = 'QUESTION: ' + q.stem + '\n\nOPTIONS:\n' + opts.join('\n') + '\n\nCORRECT ANSWER: ' + q.answer;
     let m;
     try {
-      m = extractJson(await hosted.chat(SYSTEM, user, { numPredict: 5000, temperature: 0.3 }));
+      m = extractJson(await hosted.chat(SYSTEM, user, { numPredict: 5000, temperature: 0.3, timeoutMs: 120000 }));
     } catch (e) { console.log('  propose failed: ' + e.message); continue; }
     if (!m || !m.name || !Array.isArray(m.steps) || m.steps.length < 2) continue;
     const steps = m.steps.map(clean).filter(Boolean).slice(0, 6);
     if (steps.length < 2) continue;
     let ok = false;
     try {
-      const v = extractJson(await hosted.chat(VERIFY, user + '\n\nPROPOSED METHOD (' + m.name + '):\n' + steps.map((s, i) => (i + 1) + '. ' + s).join('\n'), { numPredict: 4000, temperature: 0 }));
+      const v = extractJson(await hosted.chat(VERIFY, user + '\n\nPROPOSED METHOD (' + m.name + '):\n' + steps.map((s, i) => (i + 1) + '. ' + s).join('\n'), { numPredict: 4000, temperature: 0, timeoutMs: 90000 }));
       ok = !!(v && v.ok === true);
     } catch (e) { console.log('  verify failed: ' + e.message); continue; }
     if (!ok) { console.log('  method rejected for: ' + q.stem.slice(0, 60)); continue; }
