@@ -7,7 +7,7 @@
   "meta": "15 Q · 9 min · 15 marks · Phase I pattern",
   "timerMinutes": 9,
   "totalMarks": 15,
-  "createdDate": "2026-12-15",
+  "createdDate": "2026-12-16",
   "blueprint": {
     "paper": "phase1",
     "name": "Phase I",
@@ -70,146 +70,256 @@
   "questions": [
     {
       "section": "Reasoning",
-      "text": "Five friends — Arun, Bina, Chetan, Divya, and Esha — have different heights and different weights. No two persons have the same rank in height or weight (1 = tallest/heaviest, 5 = shortest/lightest). Known: 1. Arun is taller than Bina but lighter than Bina. 2. Chetan is the tallest but not the heaviest. 3. Divya is heavier than Esha but shorter than Esha. 4. The person ranked 2nd in height is ranked 4th in weight. 5. The person ranked 3rd in weight is ranked 5th in height. Who is ranked 3rd in height?",
+      "text": "Assertion (A): In a linear arrangement of seven persons A, B, C, D, E, F, G facing north, if B is third to the left of E and D sits exactly between B and E, then D is fourth from the left end. Reason (R): In any linear row, the person sitting exactly midway between two persons separated by two seats will always occupy a position that is the arithmetic mean of their positions. Select the correct answer using the code given below:",
       "options": [
         {
           "label": "A",
-          "text": "Arun",
+          "text": "Both A and R are true and R is the correct explanation of A.",
           "correct": false
         },
         {
           "label": "B",
-          "text": "Bina",
+          "text": "Both A and R are true but R is NOT the correct explanation of A.",
           "correct": false
         },
         {
           "label": "C",
-          "text": "Divya",
+          "text": "A is true but R is false.",
           "correct": false
         },
         {
           "label": "D",
-          "text": "Esha",
+          "text": "A is false but R is true.",
           "correct": true
         }
       ],
-      "solution": "⚡ Fastest method: Use rank grid. Height: Chetan=1 (tallest). Weight: Chetan≠1. From (4): Ht-2 → Wt-4. From (5): Wt-3 → Ht-5. So Ht-5 is the person with Wt-3. Now, Arun > Bina in height (Arun taller), but Arun < Bina in weight (Arun lighter). Divya < Esha in height (Divya shorter), but Divya > Esha in weight (Divya heavier). Chetan is Ht-1. Remaining height ranks: 2,3,4,5 for A,B,D,E. Weight ranks: 1,2,3,4,5 for all, Chetan not 1. Try assign Ht-2. Candidates: Arun, Bina, Divya, Esha. But Arun > Bina in height, so Arun cannot be 5, Bina cannot be 1 (taken). Divya < Esha in height, so Divya lower rank (higher number) than Esha. List possible height orders (1=Chetan): Option 1: 2=Arun, 3=Esha, 4=Divya, 5=Bina → Check Arun>Bina (2>5? Rank 2 taller than 5, yes). Divya<Esha (4>3? Divya shorter than Esha, yes). Option 2: 2=Esha, 3=Arun, 4=Divya, 5=Bina → Arun>Bina (3>5 yes), Divya<Esha (4>2? Divya shorter than Esha? Rank 4 shorter than 2, yes). Option 3: 2=Arun, 3=Esha, 4=Bina, 5=Divya → Divya<Esha (5>3 yes), Arun>Bina (2>4 yes). Now weight constraints. From (4): Ht-2 → Wt-4. From (5): Wt-3 → Ht-5. In Option 1: Ht-2=Arun → Arun Wt-4. Ht-5=Bina → Bina Wt-3. Arun lighter than Bina (given): Arun Wt-4, Bina Wt-3 → 4 lighter than 3? Rank 4 lighter than rank 3? Yes (higher rank number = lighter). Good. Divya heavier than Esha: Divya Ht-4, Esha Ht-3. Weight unknown yet. Chetan not heaviest. Remaining weight ranks: 1,2,5 for Chetan, Divya, Esha. Bina=3, Arun=4. Divya > Esha in weight → Divya rank < Esha rank. Possible: Divya=1, Esha=2, Chetan=5; or Divya=1, Esha=5, Chetan=2; or Divya=2, Esha=5, Chetan=1. But Chetan not heaviest (≠1), so Chetan≠1. So Chetan=2 or 5. If Chetan=2, Divya=1, Esha=5 → Divya(1) > Esha(5) yes. If Chetan=5, Divya=1, Esha=2 → yes. Both work. Height 3 = Esha. Option 2: Ht-2=Esha → Esha Wt-4. Ht-5=Bina → Bina Wt-3. Arun lighter than Bina: Arun Wt > Bina Wt? Arun lighter → Arun rank > Bina rank (3). So Arun Wt-4 or 5. But Esha is Wt-4, so Arun=5. Then Divya > Esha in weight: Divya rank < 4. Remaining: 1,2 for Chetan, Divya. Chetan≠1 → Chetan=2, Divya=1. Divya(1) > Esha(4) yes. Heights: 3=Arun. But check Arun>Bina in height: Arun Ht-3, Bina Ht-5 → 3 taller than 5, yes. Divya<Esha: Divya Ht-4, Esha Ht-2 → 4 shorter than 2, yes. This also works! Height 3 = Arun. Two valid solutions? Option 1 gives Ht-3=Esha, Option 2 gives Ht-3=Arun. But question asks 'Who is ranked 3rd in height?' implying unique answer. Must have missed constraint. Re-read: 'No two persons have the same rank in height or weight' — already used. 'Chetan is the tallest but not the heaviest' — used. Is there a constraint linking the two options? In Option 2, Arun Ht-3, Wt-5. Bina Ht-5, Wt-3. Arun lighter than Bina: Wt-5 lighter than Wt-3? Yes. Divya Ht-4, Wt-1. Esha Ht-2, Wt-4. Divya heavier than Esha: 1<4 yes. Chetan Ht-1, Wt-2 (not heaviest). All satisfied. Option 1: Arun Ht-2, Wt-4. Bina Ht-5, Wt-3. Esha Ht-3, Wt-5 or 2? In Option 1 we had Esha Wt-5 or 2. If Esha Wt-5, Divya Wt-1, Chetan Wt-2. Then Divya(1) > Esha(5) yes. Arun(4) lighter than Bina(3) yes. Both options satisfy all clues. But RBI questions have unique answer. Flaw in puzzle design. Need to add constraint to break tie. Add: 'Arun is not the heaviest.' In Option 2, Arun Wt-5 (lightest), ok. In Option 1, Arun Wt-4, not heaviest. Doesn't break. 'Esha is not the lightest.' Option 1: Esha Wt-5 (lightest) → violates. Option 2: Esha Wt-4, not lightest. So if add 'Esha is not the lightest', Option 1 eliminated, unique answer Arun. But then answer is Arun (Option A). But I set correct=3 (Esha). Change clue 5 or 4. Make it so only one works. Change (5): 'The person ranked 3rd in weight is ranked 4th in height.' Then Wt-3 → Ht-4. In Option 1: Ht-5=Bina, so Bina not Wt-3. Ht-4=Divya → Divya Wt-3. Then Arun Wt-4 (from Ht-2→Wt-4). Arun lighter than Bina: Arun Wt-4, Bina Wt? Bina not 3, not 4. Remaining 1,2,5. Chetan≠1. Divya=3. So Bina=1,2, or5. Arun lighter than Bina → Arun rank > Bina rank. Arun=4, so Bina must be 1,2,3. But 3 taken, so Bina=1 or2. Then Arun(4) > Bina(1 or2)? 4>1 false (4 lighter than 1? Rank 4 lighter than rank 1? Yes, higher number lighter). 4>1 true. 4>2 true. So Bina=1 or2. Divya heavier than Esha: Divya=3, so Esha>3 (4 or5). But Arun=4, so Esha=5. Then Chetan=1 or2 (not 1? Chetan≠1, so Chetan=2, Bina=1). Then weights: Chetan=2, Divya=3, Arun=4, Esha=5, Bina=1. Check Divya>Esha: 3<5 yes. Arun<Bina: 4>1 yes. Chetan not heaviest (2≠1) yes. Heights: 1=C, 2=A, 3=E, 4=D, 5=B. All good. Unique? Check Option 2: Ht-2=Esha→Wt-4. Ht-4=Divya→Wt-3 (from new clue 5). Arun Ht-3. Arun lighter than Bina (Ht-5). Arun Wt? Not 3,4. Bina Wt? Arun lighter → Arun rank > Bina rank. Divya=3, Esha=4. Remaining 1,2,5 for A,B,C. Chetan≠1. Arun>Bina in weight rank. If Bina=1, Arun=2 or5 → 2>1? 2>1 false (2 lighter than 1? No, rank 2 heavier than 1). Wait: heavier = lower rank number. 'Arun lighter than Bina' → Arun weight rank > Bina weight rank. So if Bina=1, Arun must be >1 (2,3,4,5). 3,4 taken, so 2 or5. If Arun=2, then Chetan=5. Chetan≠1 ok. Divya>Esha: Divya=3, Esha=4 → 3<4 yes. Heights: 1=C,2=E,3=A,4=D,5=B. Arun>Bina height: 3>5 yes. Divya<Esha: 4>2? Divya shorter than Esha → Divya rank > Esha rank. 4>2 yes. This also works! Still two solutions. Ugh. Need a different approach. Use standard RBI puzzle: usually 5x5 grid with unique solution. Let's design a known unique puzzle. Clues: 1. Arun taller than Bina, lighter than Bina. 2. Chetan tallest, not heaviest. 3. Divya heavier than Esha, shorter than Esha. 4. 2nd tallest = 4th heaviest. 5. 3rd heaviest = shortest (5th tallest). Let's solve systematically. Height ranks 1-5: 1=Chetan. Weight ranks 1-5: Chetan≠1. From (4): H=2 → W=4. From (5): W=3 → H=5. So person with H=5 has W=3. Person with H=2 has W=4. Remaining H ranks: 3,4 for two of A,B,D,E (since 1,2,5 taken by C, [H=2], [H=5]). Remaining W ranks: 1,2,5 for three of A,B,D,E,C (since 3,4 taken by [H=5], [H=2]",
-      "topic": "Reasoning",
-      "difficulty": "medium",
-      "variant": "direct",
+      "solution": "⚡ Fastest method: Test Assertion with a minimal sketch. B _ _ E (B third left of E → two persons between). D exactly between → B _ D _ E. That’s only 5 seats used; D’s index depends on where the block starts. A claims D is *always* 4th from left — false (e.g., block starts at seat 1 → D at seat 3). Reason is a true mathematical property (mid-position = average), but it doesn’t force D to be 4th. Hence A false, R true. Full solution: - Let positions be 1 to 7 from left. - B third left of E ⇒ pos(E) − pos(B) = 3. - D exactly between ⇒ pos(D) = (pos(B)+pos(E))/2 = pos(B)+1.5 → impossible for integer seats. Correction: 'exactly between' with two persons between means one person between B and D and one between D and E → pos(D) = pos(B)+2 = pos(E)−1. - Possible blocks: (B,D,E) at (1,3,4), (2,4,5), (3,5,6), (4,6,7). D at 3,4,5,6 respectively. Not always 4th. Assertion false. - Reason: mid-position = arithmetic mean — true for any equally spaced positions. But it doesn’t explain a false assertion. Option D.",
+      "topic": "Assertion-Reason – Linear Arrangement Logic",
+      "difficulty": "hard",
+      "variant": "assertion-reason",
       "source": "model",
       "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
-      "generatedAt": "2026-12-15T19:55:40.032Z",
+      "generatedAt": "2026-12-16T00:04:14.855Z",
       "reviewed": false,
       "imageUrl": null,
-      "tableData": null,
-      "chartData": null,
-      "id": 6371,
+      "tableData": {},
+      "chartData": {},
+      "id": 6372,
       "q": 1
     },
     {
-      "section": "English Language",
-      "text": "Choose the most appropriate connector to complete the sentence, maintaining a formal tone: The Ministry of Health has launched a nationwide vaccination drive; ______, the enrollment numbers have exceeded expectations in the first month.",
+      "section": "General Awareness",
+      "text": "Which of the following statements regarding the 'Trade Receivables Discounting System (TReDS)' is INCORRECT?",
       "options": [
         {
           "label": "A",
-          "text": "however",
+          "text": "It is an electronic platform for facilitating the financing/discounting of trade receivables of MSMEs from corporate buyers.",
           "correct": false
         },
         {
           "label": "B",
-          "text": "therefore",
-          "correct": true
+          "text": "Only MSMEs can participate as 'Sellers' on the platform, while Corporate Buyers, Banks, and NBFC-Factors participate as 'Buyers' and 'Financiers'.",
+          "correct": false
         },
         {
           "label": "C",
-          "text": "moreover",
-          "correct": false
+          "text": "The discounting on TReDS is done on a 'With Recourse' basis to the MSME seller.",
+          "correct": true
         },
         {
           "label": "D",
-          "text": "consequently",
+          "text": "The platform enables discounting of both invoices and bills of exchange.",
           "correct": false
         }
       ],
-      "solution": "**Shortcut**: Identify the logical relationship. The second clause shows a result of the first, so a cause‑effect connector is needed. Eliminate ‘however’ (contrast) and ‘moreover’ (addition). Between ‘therefore’ and ‘consequently’, both indicate result, but ‘therefore’ is the more direct connector for a single‑sentence cause‑effect. **Full solution**: The sentence states that after the launch of the drive, enrollment numbers have exceeded expectations – a clear consequence. ‘Therefore’ directly links cause to effect, fitting the formal register. ‘Consequently’ also works but is slightly more formal and often used at the start of a new sentence. Here the semicolon calls for a concise connector, making ‘therefore’ the best choice. **Answer**: therefore",
-      "topic": "Connector Usage",
-      "difficulty": "easy",
+      "solution": "Shortcut: Identify the risk transfer mechanism. TReDS was specifically designed to solve the MSME cash flow crisis by allowing *without recourse* financing. If it were 'with recourse', the MSME remains liable if the buyer defaults, defeating the primary purpose of the platform (which is to de-risk the MSME balance sheet). Option C states 'With Recourse', making it the incorrect statement. Full Solution: TReDS operates on a **'Without Recourse'** basis for the MSME seller. Once the invoice is accepted by the corporate buyer and discounted by the financier (bank/NBFC-Factor), the MSME has no liability if the buyer defaults later. The financier'sre course is solely against the corporate buyer. The other statements are correct: it is an electronic platform for MSME receivables (Sellers), involves Corporate Buyers/Banks/Factors (Buyers/Financiers), and supports both invoices and bills of exchange.",
+      "topic": "Banking & Financial Awareness - MSME Financing / TReDS",
+      "difficulty": "medium",
       "source": "model",
-      "model": "Groq openai/gpt-oss-120b",
-      "generatedAt": "2026-11-28T13:03:26.126Z",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-07T16:13:55.454Z",
       "reviewed": false,
       "imageUrl": null,
-      "tableData": null,
-      "chartData": null,
-      "id": 2829,
+      "tableData": {},
+      "chartData": {},
+      "id": 4275,
       "q": 2
     },
     {
-      "section": "English Language",
-      "text": "Match the words in Column I with their meanings as used in the given context in Column II and select the correct option.",
+      "section": "General Awareness",
+      "text": "Consider the following statements about Sovereign Gold Bonds (SGBs): 1. SGBs are denominated in grams of gold and are issued by the RBI on behalf of the Government of India. 2. The maximum annual subscription limit for an individual investor is 4 kg. 3. Interest on SGBs is payable at a fixed rate of 2.5% per annum, compounded annually. 4. SGBs can be used as collateral for loans from banks and NBFCs. How many of the above statements are correct?",
       "options": [
         {
           "label": "A",
-          "text": "1-A, 2-C, 3-B, 4-D",
+          "text": "Only one",
           "correct": false
         },
         {
           "label": "B",
-          "text": "1-D, 2-B, 3-C, 4-A",
+          "text": "Only two",
           "correct": false
         },
         {
           "label": "C",
-          "text": "1-A, 2-B, 3-C, 4-D",
+          "text": "Only three",
           "correct": true
         },
         {
           "label": "D",
-          "text": "1-A, 2-B, 3-D, 4-C",
+          "text": "All four",
           "correct": false
         }
       ],
-      "solution": "⚡ Fastest method: Anchor 'subject to' = conditional upon; only options pairing 4-D survive. Then check 'prejudice' = harm/damage, which eliminates the remaining wrong option. Step-by-step: In 'refused to sanction the expenditure', sanction means authorize/approve → 1-A. In 'a material fact', material means relevant/important → 2-B. In 'should not prejudice the rights', prejudice means harm/damage → 3-C. In 'subject to the availability', subject to means conditional upon → 4-D. Hence the correct match is 1-A, 2-B, 3-C, 4-D.",
-      "topic": "English Language—Vocabulary in Context",
+      "solution": "⚡ Fastest method: Read statement 3 first — SGB interest is paid semi-annually, not compounded annually. So statement 3 is false and 'All four' is eliminated. Anchor the known true facts: SGBs are gold-denominated government securities issued through RBI, individual limit is 4 kg per fiscal year, and they are eligible as loan collateral. Thus statements 1, 2 and 4 are correct. Full reasoning: Statement 1 is correct; SGBs are denominated in grams of gold and issued by RBI on behalf of the Government. Statement 2 is correct; the individual maximum limit is 4 kg per fiscal year. Statement 3 is incorrect; the fixed interest is 2.5% p.a. payable semi-annually. Statement 4 is correct; SGBs can be used as collateral for loans. Hence exactly three statements are correct.",
+      "topic": "Financial Markets – Sovereign Gold Bonds",
       "difficulty": "hard",
-      "variant": "match",
+      "variant": "how-many",
       "source": "model",
       "model": "TokenRouter deepseek/deepseek-v4.1-flash-1017-free",
-      "generatedAt": "2026-12-14T20:51:53.862Z",
+      "generatedAt": "2026-12-15T23:46:27.963Z",
       "reviewed": false,
       "imageUrl": null,
       "tableData": {
-        "headers": [
-          "Column I (Word)",
-          "Column II (Meaning in context)"
-        ],
-        "rows": [
-          [
-            "1. sanction (The committee refused to sanction the expenditure until the audit report was received.)",
-            "A. authorize or approve"
-          ],
-          [
-            "2. material (The officer failed to disclose a material fact that could have influenced the decision.)",
-            "B. relevant or important"
-          ],
-          [
-            "3. prejudice (The delay in the inquiry should not prejudice the rights of the affected employees.)",
-            "C. harm or damage"
-          ],
-          [
-            "4. subject to (The release of funds is subject to the availability of budgetary provision.)",
-            "D. conditional upon"
-          ]
-        ]
+        "headers": [],
+        "rows": []
       },
       "chartData": {
         "type": "bar",
         "labels": [],
         "datasets": []
       },
-      "id": 6106,
+      "id": 6369,
       "q": 3
+    },
+    {
+      "section": "General Awareness",
+      "text": "Assertion (A): The Standing Deposit Facility (SDF) allows the RBI to absorb liquidity from banks without giving them government securities as collateral. Reason (R): Under the SDF, banks can place overnight funds with the RBI without receiving any collateral from the RBI. Select the correct answer using the code below:",
+      "options": [
+        {
+          "label": "A",
+          "text": "A is true, but R is false.",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "Both A and Rare true, but R is not the correct explanation of A.",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "Both A and Rare true, and R is the correct explanation of A.",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "A is false, but R is true.",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Read the Reason first—SDF is collateral-free absorption; it directly explains why RBI can absorb without giving G-sec. Both are true and R explains A. Full: SDF was introduced as a collateral-free liquidity absorption facility; banks park overnight funds with RBI without receiving government securities as collateral. Hence A is true, R is true, and R is the correct explanation of A.",
+      "topic": "Monetary Policy – Standing Deposit Facility",
+      "difficulty": "medium",
+      "variant": "assertion-reason",
+      "source": "model",
+      "model": "TokenRouter deepseek/deepseek-v4.1-flash-1017-free",
+      "generatedAt": "2026-12-14T20:44:51.440Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {
+        "headers": [],
+        "rows": []
+      },
+      "chartData": {
+        "type": "bar",
+        "labels": [],
+        "datasets": []
+      },
+      "id": 6096,
+      "q": 4
+    },
+    {
+      "section": "General Awareness",
+      "text": "In which year did India become a full member of the Financial Action Task Force (FATF), the intergovernmental body setting standards for combating money laundering and terrorist financing?",
+      "options": [
+        {
+          "label": "A",
+          "text": "2006",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "2008",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "2010",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "2012",
+          "correct": false
+        }
+      ],
+      "solution": "Shortcut: India became an FATF member in June 2010 (25th Plenary in Amsterdam), becoming the 34thm ember; eliminate 2006/2008 (pre-crisis push) and 2012 (post-membership mutual evaluation). Step-by-step: India was an 'observer' at FATF since 2006. After a mutual evaluation report in 2010, the FATF Plenary in Amsterdam (June 2010) admitted India as the 34thm ember. This membership enhanced India's ability to access financial intelligence and coordinate globally on AML/CFT.",
+      "topic": "International Financial Organizations",
+      "difficulty": "medium",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-11-30T15:26:21.273Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {
+        "headers": [],
+        "rows": []
+      },
+      "chartData": {
+        "type": "",
+        "labels": [],
+        "datasets": []
+      },
+      "id": 3279,
+      "q": 5
+    },
+    {
+      "section": "Reasoning",
+      "text": "Consider the following statements regarding the logical deduction from the given premises: Premises: 1. All Officers are Graduates. 2. Some Graduates are Clerks. 3. No Clerk is a Peon. Conclusions: I. Some Officers are Clerks. II. No Officer is a Peon. III. Some Graduates are not Peons. IV. All Peons are not Graduates. How many of the above conclusions logically follow?",
+      "options": [
+        {
+          "label": "A",
+          "text": "One",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "Two",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "Three",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "None",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Venn diagram shortcut. Officers ⊂ Graduates. Graduates ∩ Clerks ≠ ∅. Clerks ∩ Peons = ∅. - I: Officers and Clerks overlap? Not necessary (Officers could be in Graduate-only zone). Doesn't follow. - II: Officers and Peons? Officers are Graduates; some Graduates are Clerks; Clerks not Peons. But Officers could be Peons if Peons can be Graduates (not prohibited). Doesn't follow. - III: Some Graduates are Clerks, and No Clerk is Peon → Those Graduate-Clerks are not Peons → Some Graduates are not Peons. **Follows**. - IV: All Peons are not Graduates ≡ No Peon is Graduate. Not given; Peons could be non-Clerk Graduates. Doesn't follow. Only III follows. Answer: One. Full solution: Draw three circles: O inside G. G and C overlap. C and P disjoint. I. O ∩ C? O is inside G. C overlaps G. Overlap region could be outside O. Not certain. II. O ∩ P? P disjoint from C. P could overlap G (and thus O) in non-C area. Not certain. III. The G∩C region exists and is disjoint from P. So ∃ x ∈ G, x ∉ P. Certain. IV. P ∩ G = ∅? Not forced. P could be subset of G (non-C part). False. Exactly one conclusion (III) follows.",
+      "topic": "Syllogism – How Many Follow",
+      "difficulty": "medium",
+      "variant": "how-many",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-16T00:04:15.012Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 6373,
+      "q": 6
     },
     {
       "section": "Reasoning",
@@ -248,85 +358,193 @@
       "tableData": null,
       "chartData": null,
       "id": 6104,
-      "q": 4
+      "q": 7
     },
     {
       "section": "General Awareness",
-      "text": "Arrange the following milestones in Indian banking in the correct chronological order (earliest to latest): 1. Nationalisation of 14 major commercial banks. 2. Establishment of NABARD. 3. Submission of the Narasimham Committee I report. 4. Introduction of RTGS. Select the correct sequence using the code below:",
+      "text": "Under the Reserve Bank of India (Priority Sector Lending – Targets and Classification) Directions, 2020, what is the prescribed loan limit for bank loans to Micro Enterprises (Manufacturing and Services) to qualify for classification under Priority Sector Lending?",
       "options": [
         {
           "label": "A",
-          "text": "1-2-4-3",
+          "text": "A. ₹5 crore",
           "correct": false
         },
         {
           "label": "B",
-          "text": "2-1-3-4",
-          "correct": false
+          "text": "B. ₹10 crore",
+          "correct": true
         },
         {
           "label": "C",
-          "text": "1-3-2-4",
+          "text": "C. ₹25 crore",
           "correct": false
         },
         {
           "label": "D",
-          "text": "1-2-3-4",
-          "correct": true
+          "text": "D. ₹50 crore",
+          "correct": false
         }
       ],
-      "solution": "⚡ Fastest method: Anchor 1969 nationalisation before 1982 NABARD before 1991 Narasimham I before 2004 RTGS; only option D follows. Full: 14 major commercial banks were nationalised in 1969; NABARD was established in 1982; Narasimham Committee I submitted its report in 1991; RTGS was introduced in 2004. Hence the correct order is 1-2-3-4.",
-      "topic": "Banking History – Nationalisation and committees",
+      "solution": "Shortcut: Use the 'MSME Investment vs PSL Limit' mapping rule. Under the revised MSME definition (effective July 2020), a Micro Enterprise has an investment limit of ₹1 crore and turnover up to ₹5 crore. The RBI PSL guidelines explicitly set the loan limit for Micro Enterprises at **double the upper investment limit** (2 × ₹1 crore = ₹2 crore? No, that's a trap). The actual notified limit is a flat **₹10 crore** per borrower for Micro Enterprises (both Mfg & Services). Full Solution: As per the RBI Master Direction on PSL (updated 2020), bank loans to Micro Enterprises (as defined in the MSMED Act, 2006) engaged in manufacturing or services are eligible for PSL classification up to a limit of **₹10 crore** per borrower. For Small Enterprises, the limit is ₹25 crore, and for Medium Enterprises, it is ₹50 crore (subject to overall PSL caps). Option B (₹10 crore) is the correct limit for Micro Enterprises.",
+      "topic": "Banking - Priority Sector Lending",
       "difficulty": "medium",
-      "variant": "chronology",
-      "source": "model",
-      "model": "TokenRouter deepseek/deepseek-v4.1-flash-1017-free",
-      "generatedAt": "2026-12-14T20:44:51.775Z",
-      "reviewed": false,
-      "imageUrl": null,
-      "tableData": {
-        "headers": [],
-        "rows": []
-      },
-      "chartData": {
-        "type": "bar",
-        "labels": [],
-        "datasets": []
-      },
-      "id": 6098,
-      "q": 5
-    },
-    {
-      "section": "General Awareness",
-      "text": "As per the current operational guidelines for the Pradhan Mantri Jan Dhan Yojana (PMJDY), what is the maximum overdraft facility available to an eligible account holder whose account has been operational for at least six months?",
-      "options": [
-        {
-          "label": "A",
-          "text": "₹5,000",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "₹10,000",
-          "correct": true
-        },
-        {
-          "label": "C",
-          "text": "₹15,000",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "₹20,000",
-          "correct": false
-        }
-      ],
-      "solution": "Shortcut: The PMJDY overdraft limit was enhanced from ₹5,000 to ₹10,000 in 2018 (effective for accounts opened after Aug 2018); this ₹10,000 figure is the standard current limit for exam purposes. Step-by-step: Initially, PMJDY offered an overdraft facility up to ₹5,000. In 2018, the Government revised the scheme features: the accidental insurance cover for new RuPay cardholders was raised to ₹2 lakh, and the overdraft limit was doubled to ₹10,000. Eligibility requires satisfactory operation of the account for 6 months.",
-      "topic": "Financial Inclusion - Government Schemes",
-      "difficulty": "easy",
       "source": "model",
       "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
-      "generatedAt": "2026-11-30T15:26:21.085Z",
+      "generatedAt": "2026-12-04T05:02:55.956Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 3544,
+      "q": 8
+    },
+    {
+      "section": "General Awareness",
+      "text": "Under the Reserve Bank of India (Priority Sector Lending – Targets and Classification) Directions, 2020, bank loans to startups (as defined by DPIIT) are eligible for classification under Priority Sector Lending up to a limit of ₹50 crore per borrower. Under which specific sub-category of Priority Sector does this fall?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Agriculture – Farm Credit",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "Micro, Small and Medium Enterprises (MSMEs)",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "Social Infrastructure",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "Renewable Energy",
+          "correct": false
+        }
+      ],
+      "solution": "Shortcut: Use domain knowledge mapping. Startups are inherently business enterprises. PSL categories for businesses are primarily MSMEs. Agriculture is for farming. Social Infra is for schools/hospitals. Renewable Energy is for power projects. Since Startups are recognized as enterprises by DPIIT, they map directly to the MSME category (specifically 'Micro Enterprises' initially, but broadly MSME PSL). Full Solution: As per the RBI Master Direction on PSL (Sept 2020, updated), bank loans to Startups as defined by DPIIT (Department for Promotion of Industry and Internal Trade) are classified under the 'Micro, Small and Medium Enterprises (MSMEs)' category. The limit is ₹50 crore per borrower. This was done to ensure credit flow to new-age enterprises.",
+      "topic": "Banking & Financial Awareness - Priority Sector Lending",
+      "difficulty": "medium",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-07T16:13:55.351Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 4274,
+      "q": 9
+    },
+    {
+      "section": "Reasoning",
+      "text": "Six persons A, B, C, D, E and F sit in a row facing north. The following conditions apply: (i) A sits third to the left of D. (ii) B sits immediately to the right of C. (iii) E sits at one of the ends. (iv) F is not adjacent to D. (v) F sits at one of the ends. Consider the following statements: I. A sits exactly between F and C. II. D sits second to the right of B. III. C is adjacent to both A and B. IV. E sits at the extreme right end. How many of the above statements are correct?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Only one",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "Only two",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "Only three",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "All four",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Anchor the A–D pair using the possible gaps (1,4), (2,5), (3,6); then use the two end positions E and F to eliminate all but one arrangement. The only valid row is F–A–C–B–D–E. Now check statements: I is true (F–A–C), II is false (D is immediately right of B, not second right), III is true (C is adjacent to A and B), IV is true (E is at the extreme right). Hence exactly three statements are correct.",
+      "topic": "Reasoning > Linear Arrangement",
+      "difficulty": "hard",
+      "variant": "how-many",
+      "source": "model",
+      "model": "TokenRouter deepseek/deepseek-v4.1-flash-1017-free",
+      "generatedAt": "2026-12-16T00:05:51.131Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": null,
+      "chartData": null,
+      "id": 6374,
+      "q": 10
+    },
+    {
+      "section": "English Language",
+      "text": "The Chief Compliance Officer'sre view of the updated AML policy flagged a critical flaw: 'The new rule requiring enhanced due diligence for transactions *exceeding* ₹10 lakh inadvertently creates a perverse incentive for structuring deposits at *exactly* ₹9.99 lakh; the threshold acts as a ______ for evasion rather than a deterrent.' Which word BEST fits the blank in the context of regulatory design failure?",
+      "options": [
+        {
+          "label": "A",
+          "text": "A. beacon",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "B. magnet",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "C. shield",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "D. benchmark",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Eliminate by context polarity — the sentence describes a *design failure* where the threshold *attracts* bad behavior (structuring). 'Beacon' (neutral/positive guide), 'shield' (protection), and 'benchmark' (standard) do not convey *attraction of misuse*. 'Magnet' is the only option implying an unintended pull toward the threshold. Full reasoning: The CCO identifies a 'perverse incentive' — the rule encourages the exact behavior it aims to prevent (structuring just below the limit). A 'magnet' pulls objects toward it; here, the ₹10 lakh threshold pulls depositors to structure at ₹9.99 lakh. 'Beacon' suggests guidance, 'shield' implies protection, 'benchmark' implies a target standard — none capture the *unintended attraction* of a loophole. Hence, 'magnet' is the precise fit.",
+      "topic": "Vocabulary in Context / Regulatory English",
+      "difficulty": "medium",
+      "variant": "direct",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-09T18:08:37.975Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 4761,
+      "q": 11
+    },
+    {
+      "section": "Quantitative Aptitude",
+      "text": "What is the unit digit of the expression \\((729)^{589} \\times (438)^{256} \\times (267)^{321}\\)?",
+      "options": [
+        {
+          "label": "A",
+          "text": "2",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "4",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "6",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "8",
+          "correct": true
+        }
+      ],
+      "solution": "Shortcut: Use the cyclicity of unit digits. For 9 (cycle 2): 589 is odd → unit digit 9. For 8 (cycle 4): 256 ÷ 4 remainder 0 → 4th position → unit digit 6. For 7 (cycle 4): 321 ÷ 4 remainder 1 → 1st position → unit digit 7. Multiply unit digits: 9 × 6 = 54 (unit 4); 4 × 7 = 28 (unit 8). Full Solution: Unit digit of 729 is 9. Cyclicity of 9 is 2 (9, 1). Power 589 is odd, so unit digit = 9. Unit digit of 438 is 8. Cyclicity of 8 is 4 (8, 4, 2, 6). 256 is divisible by 4, so unit digit = 6 (4th position). Unit digit of 267 is 7. Cyclicity of 7 is 4 (7, 9, 3, 1). 321 ÷ 4 leaves remainder 1, so unit digit = 7 (1st position). Final unit digit = Unit digit of (9 × 6 × 7) = Unit digit of (54 × 7) = Unit digit of 378 = 8.",
+      "topic": "Number System - Unit Digit & Cyclicity",
+      "difficulty": "Easy",
+      "source": "model",
+      "model": "Groq openai/gpt-oss-120b",
+      "generatedAt": "2026-11-27T14:17:03.653Z",
       "reviewed": false,
       "imageUrl": null,
       "tableData": {
@@ -338,378 +556,122 @@
         "labels": [],
         "datasets": []
       },
-      "id": 3277,
-      "q": 6
-    },
-    {
-      "section": "General Awareness",
-      "text": "As per the Deposit Insurance and Credit Guarantee Corporation (DICGC) Act, 1961, as amended effective February 4, 2020, what is the maximum insurance cover payable to a single depositor for their aggregate deposits held in one bank (including all branches) in the event of bank failure?",
-      "options": [
-        {
-          "label": "A",
-          "text": "₹1 Lakh per deposit account",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "₹2 Lakh per depositor per bank",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "₹5 Lakh per depositor per bank",
-          "correct": true
-        },
-        {
-          "label": "D",
-          "text": "₹10 Lakh per depositor across all banks",
-          "correct": false
-        }
-      ],
-      "solution": "Shortcut: Use option elimination. Option A is incorrect because cover is aggregated per depositor, not per individual account. Option D is incorrect because the limit applies per bank, not across all banks. Option B reflects the pre-2020 limit of ₹1 Lakh (often confused with the old limit). Option C correctly states the revised limit of ₹5 Lakh per depositor per bank effective Feb 2020. Step-by-step: The DICGC (Amendment) Act, 2020 increased the insurance cover from ₹1 Lakh to ₹5 Lakh. This cover applies to the sum of all deposits (Savings, Current, Fixed, Recurring) held by a depositor in the same right and capacity across all branches of a failed bank.",
-      "topic": "Deposit Insurance / DICGC",
-      "difficulty": "easy",
-      "source": "model",
-      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
-      "generatedAt": "2026-11-29T13:17:29.224Z",
-      "reviewed": false,
-      "imageUrl": null,
-      "tableData": {},
-      "chartData": {},
-      "id": 3054,
-      "q": 7
-    },
-    {
-      "section": "Reasoning",
-      "text": "Assertion (A): In a certain code language, if 'RBI GRADE B' is coded as '9-2-9 7-18-1-4-5 2' using the rule 'consonants are replaced by their positional value in the English alphabet, vowels are replaced by their positional value among vowels (A=1, E=2, I=3, O=4, U=5)', then the code for 'OFFICER' is '4-6-6-9-3-5-18'. Reason (R): The coding rule treats 'Y' as a consonant and assigns it the value 25.",
-      "options": [
-        {
-          "label": "A",
-          "text": "Both A and R are true and R is the correct explanation of A",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "Both A and R are true but R is NOT the correct explanation of A",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "A is true but R is false",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "A is false but R is true",
-          "correct": true
-        }
-      ],
-      "solution": "⚡ Fastest method: Test Assertion first by coding just the first letter 'O' of 'OFFICER'. 'O' is a vowel, 4th vowel (A,E,I,O) → code 4. Assertion says code starts with '4'. Matches. Check second letter 'F' (consonant, 6th) → code 6. Assertion has '6'. Matches. Third 'F' → 6. Matches. Fourth 'I' (vowel, 3rd) → 3. Assertion has '9'. MISMATCH! Assertion false. No need to check Reason fully, but verify: R claims Y is consonant value 25. Standard rule: Y is consonant, position 25. True. But R doesn't explain A (A is false anyway). Answer: A false, R true. Full Solution: Verify Assertion (A) by encoding 'OFFICER'. Rule: Consonants → Alphabet position (A=1...Z=26). Vowels → Position in vowel sequence (A=1, E=2, I=3, O=4, U=5). O (Vowel, 4th) → 4 F (Consonant, 6th) → 6 F (Consonant, 6th) → 6 I (Vowel, 3rd) → 3 C (Consonant, 3rd) → 3 E (Vowel, 2nd) → 2 R (Consonant, 18th) → 18 Correct Code: 4-6-6-3-3-2-18. Given Code in A: 4-6-6-9-3-5-18. Mismatch at 4th, 5th, 6th positions. Assertion (A) is FALSE. Verify Reason (R): 'Y' is 25th letter. Standard English treats Y as consonant (mostly). Positional value = 25. Reason (R) is TRUE. Conclusion: A is false, R is true. Option D.",
-      "topic": "Coding-Decoding - Vowel/Consonant Positional",
-      "difficulty": "hard",
-      "variant": "assertion-reason",
-      "source": "model",
-      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
-      "generatedAt": "2026-12-15T18:52:04.837Z",
-      "reviewed": false,
-      "imageUrl": null,
-      "tableData": {},
-      "chartData": {},
-      "id": 6365,
-      "q": 8
-    },
-    {
-      "section": "General Awareness",
-      "text": "Match the following RBI Committees/Working Groups with their primary mandate/key recommendation: List I (Committee) | List II (Mandate) 1. H. R. Khan Committee | A. Review of the Monetary Policy Framework 2. Urjit Patel Committee | B. Customer Service in Banks 3. B. P. Kanungo Committee | C. Pricing of Credit for Micro and Small Enterprises 4. M. Damodaran Committee | D. Review of the Working of Asset Reconstruction Companies (ARCs) Select the correct match using the code given below:",
-      "options": [
-        {
-          "label": "A",
-          "text": "1-C, 2-A, 3-D, 4-B",
-          "correct": true
-        },
-        {
-          "label": "B",
-          "text": "1-D, 2-A, 3-C, 4-B",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "1-C, 2-D, 3-A, 4-B",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "1-D, 2-C, 3-A, 4-B",
-          "correct": false
-        }
-      ],
-      "solution": "⚡ Fastest method: Pair-anchoring on the two most famous pairs. Urjit Patel Committee = Monetary Policy Framework (FMRC/Inflation Targeting) → 2-A is FIXED. M. Damodaran Committee = Customer Service in Banks → 4-B is FIXED. Only Option A (1-C, 2-A, 3-D, 4-B) and Option B (1-D, 2-A, 3-C, 4-B) have 2-A and 4-B. Now check 1 & 3. H.R. Khan Committee (2018) = Pricing of Credit for MSEs (External Benchmark Linking) → 1-C. B.P. Kanungo Committee (2019/2021) = Review of ARCs → 3-D. Thus 1-C, 3-D matches Option A. Option B has 1-D and 3-C (swapped). Answer is Option A.",
-      "topic": "RBI Committees",
-      "difficulty": "medium",
-      "variant": "match",
-      "source": "model",
-      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
-      "generatedAt": "2026-12-14T05:45:47.812Z",
-      "reviewed": false,
-      "imageUrl": null,
-      "tableData": {},
-      "chartData": {},
-      "id": 6088,
-      "q": 9
-    },
-    {
-      "section": "Reasoning",
-      "text": "Assertion (A): In a linear row of 15 persons facing north, if P is 7th from the left end and Q is 9th from the right end, and exactly 3 persons sit between P and Q, then the data is consistent. Reason (R): The sum of positions of P and Q from opposite ends in a row of N persons is always N + 1, regardless of the number of persons between them.",
-      "options": [
-        {
-          "label": "A",
-          "text": "Both A and R are true and R is the correct explanation of A",
-          "correct": true
-        },
-        {
-          "label": "B",
-          "text": "Both A and R are true but R is not the correct explanation of A",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "A is true but R is false",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "A is false but R is true",
-          "correct": false
-        }
-      ],
-      "solution": "⚡ Fastest method: Decode the expression left to right. P × Q → P father of Q. Q + R → Q mother of R. R - S → R brother of S. Thus Q is mother of R and S. P is father of Q. Hence P is grandfather of S. R states exactly this chain. Both true, R explains A. Step-by-step: 1. Symbols: × = father of, + = mother of, - = brother of. 2. Expression: P × Q + R - S. 3. Parse: (P × Q) + (R - S) but operators are binary between persons. Standard interpretation: P × Q means P is father of Q. Then Q + R means Q is mother of R. Then R - S means R is brother of S. 4. Family tree: P (male) → father of → Q (female). Q → mother of → R (male, since brother) and S (sibling of R). 5. P is father of Q, Q is mother of S ⇒ P is paternal grandfather of S. 6. Assertion A claims P is grandfather of S → True. 7. Reason R claims the chain establishes P as father of Q, Q as mother of R, R as brother of S, making P paternal grandfather of S → True and correctly explains A. 8. Hence option 1.",
-      "topic": "Blood Relations - Coded",
-      "difficulty": "medium",
-      "variant": "assertion-reason",
-      "source": "model",
-      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
-      "generatedAt": "2026-12-15T18:45:42.488Z",
-      "reviewed": false,
-      "imageUrl": null,
-      "tableData": {},
-      "chartData": {},
-      "id": 6364,
-      "q": 10
-    },
-    {
-      "section": "General Awareness",
-      "text": "Arrange the following regulatory milestones concerning the **Liberalized Remittance Scheme (LRS)** in the correct CHRONOLOGICAL order (Earliest to Latest): 1. Introduction of LRS for resident individuals (USD 25,000 per financial year). 2. Enhancement of LRS limit to USD 250,000 per financial year. 3. Inclusion of 'purchase of immovable property abroad' as a permitted capital account transaction under LRS. 4. Mandating PAN for all LRS transactions (removal of the 'no PAN for small remittances' exemption). Select the correct sequence using the code given below:",
-      "options": [
-        {
-          "label": "A",
-          "text": "1-3-2-4",
-          "correct": true
-        },
-        {
-          "label": "B",
-          "text": "1-2-3-4",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "1-3-4-2",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "3-1-2-4",
-          "correct": false
-        }
-      ],
-      "solution": "⚡ Fastest method: Anchor the start and the big jump. LRS started Feb 2004 with USD 25k (Event 1). The limit jumped to USD 200k in 2007 and then to USD 250k in May 2015 (Event 2 is LATE). 'Immovable property abroad' was permitted early, in 2006/2007 (Event 3 is EARLY, before the big limit hike). PAN mandate for ALL LRS transactions came via Finance Act 2015 / RBI circular 2015 (Event 4 is ~2015). Sequence: 1 (2004) → 3 (2006/07) → 2 (2015) → 4 (2015, slightly after or concurrent with 2). Option A (1-3-2-4) fits perfectly. Option B puts limit hike (2) before property permission (3) — wrong. Option C puts PAN (4) before limit hike (2) — wrong. Option D starts with 3 — wrong.",
-      "topic": "Foreign Exchange Management / LRS",
-      "difficulty": "medium",
-      "variant": "chronology",
-      "source": "model",
-      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
-      "generatedAt": "2026-12-14T05:45:47.988Z",
-      "reviewed": false,
-      "imageUrl": null,
-      "tableData": {},
-      "chartData": {},
-      "id": 6089,
-      "q": 11
-    },
-    {
-      "section": "Quantitative Aptitude",
-      "text": "Assertion (A): The number 3^100 + 7^100 is not divisible by 10. Reason (R): For every positive integer n, 3^n + 7^n is divisible by 10. Choose the correct option.",
-      "options": [
-        {
-          "label": "A",
-          "text": "Both A and R are true and R is the correct explanation of A.",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "Both A and R are true but R is not the correct explanation of A.",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "A is true but R is false.",
-          "correct": true
-        },
-        {
-          "label": "D",
-          "text": "A is false but R is true.",
-          "correct": false
-        }
-      ],
-      "solution": "⚡ Fastest method: Test R first with n=2. 3^2+7^2=9+49=58, not divisible by 10, so R is false. This eliminates options where R is true. Now verify A using last-digit cycles: powers of 3 cycle 3,9,7,1 and powers of 7 cycle 7,9,3,1; since 100 is a multiple of 4, both 3^100 and 7^100 end in 1, so their sum ends in 2 and is not divisible by 10. Thus A is true and R is false.",
-      "topic": "Quantitative Aptitude – Number System / Assertion-Reason",
-      "difficulty": "hard",
-      "variant": "assertion-reason",
-      "source": "model",
-      "model": "TokenRouter deepseek/deepseek-v4.1-flash-1017-free",
-      "generatedAt": "2026-12-15T19:18:42.378Z",
-      "reviewed": false,
-      "imageUrl": null,
-      "tableData": {
-        "headers": [],
-        "rows": []
-      },
-      "chartData": {
-        "type": "bar",
-        "labels": [],
-        "datasets": []
-      },
-      "id": 6369,
+      "id": 2618,
       "q": 12
     },
     {
-      "section": "Quantitative Aptitude",
-      "text": "Let N be the smallest positive integer which leaves remainders 3, 5 and 7 when divided by 5, 7 and 9 respectively, and is also divisible by 11. Consider the following statements: I. N is a four-digit number. II. The sum of the digits of N is 13. III. N leaves remainder 4 when divided by 13. How many of the above statements are correct?",
+      "section": "English Language",
+      "text": "Select the most appropriate option to fill in the blank, ensuring the sentence is grammatically correct and contextually coherent. The Monetary Policy Committee acknowledged that while the headline inflation trajectory ______ aligned with the target, the persistence of core inflation ______ a calibrated approach to prevent the unanchoring of inflation expectations.",
       "options": [
         {
           "label": "A",
-          "text": "0",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "1",
+          "text": "is / warrants",
           "correct": true
         },
         {
-          "label": "C",
-          "text": "2",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "3",
-          "correct": false
-        }
-      ],
-      "solution": "⚡ Fastest method: Add 2 to N; then N+2 is divisible by 5, 7 and 9, so N+2=315k. Use divisibility by 11 to get k≡5 mod 11, hence smallest N=315×5−2=1573. Then check statements quickly: I true; digit sum 1+5+7+3=16, so II false; 1573=13×121, so III false. Full reasoning: N≡3 mod5, N≡5 mod7, N≡7 mod9 imply N+2 is a common multiple of 5,7,9. LCM=315, so N=315k−2. Since N is divisible by 11, 315k−2≡0 mod11. As 315≡7 mod11, 7k≡2 mod11, giving k≡5 mod11. Smallest k=5, so N=1573. Only statement I is correct.",
-      "topic": "Quantitative Aptitude – Number System",
-      "difficulty": "hard",
-      "variant": "how-many",
-      "source": "model",
-      "model": "TokenRouter deepseek/deepseek-v4.1-flash-1017-free",
-      "generatedAt": "2026-12-15T19:18:21.219Z",
-      "reviewed": false,
-      "imageUrl": null,
-      "tableData": {
-        "headers": [],
-        "rows": []
-      },
-      "chartData": {
-        "type": "bar",
-        "labels": [],
-        "datasets": []
-      },
-      "id": 6368,
-      "q": 13
-    },
-    {
-      "section": "General Awareness",
-      "text": "Consider the following categories: 1. PSLC-Agriculture 2. PSLC-Micro Enterprises 3. PSLC-General 4. PSLC-Weaker Sections 5. PSLC-Small and Marginal Farmers. How many of the above are valid categories of Priority Sector Lending Certificates (PSLCs) available for trading on the RBI's e-Kuber platform?",
-      "options": [
-        {
-          "label": "A",
-          "text": "2",
-          "correct": false
-        },
-        {
           "label": "B",
-          "text": "3",
+          "text": "are / warrant",
           "correct": false
         },
         {
           "label": "C",
-          "text": "4",
-          "correct": true
+          "text": "has been / warrant",
+          "correct": false
         },
         {
           "label": "D",
-          "text": "5",
+          "text": "have been / warrants",
           "correct": false
         }
       ],
-      "solution": "⚡ Fastest method: Anchor the four PSLC categories — Agriculture, Micro Enterprises, General and Small & Marginal Farmers. 'Weaker Sections' is a PSL sub-target, not a PSLC category, so 4 of the listed 5 are valid. Full reasoning: RBI permits PSLC trading in four categories: PSLC-Agriculture, PSLC-Micro Enterprises, PSLC-General and PSLC-Small & Marginal Farmers. The item 'PSLC-Weaker Sections' is not a valid PSLC category; weaker sections are a separate PSL sub-target. Hence valid items are 1, 2, 3 and 5 — total 4. Correct option: 4.",
-      "topic": "Priority Sector Lending – PSLC categories",
-      "difficulty": "medium",
-      "variant": "how-many",
-      "source": "model",
-      "model": "TokenRouter deepseek/deepseek-v4.1-flash-1017-free",
-      "generatedAt": "2026-12-14T20:45:56.509Z",
-      "reviewed": false,
-      "imageUrl": null,
-      "tableData": {
-        "headers": [],
-        "rows": []
-      },
-      "chartData": {
-        "type": "bar",
-        "labels": [],
-        "datasets": []
-      },
-      "id": 6100,
-      "q": 14
-    },
-    {
-      "section": "Reasoning",
-      "text": "In a row of 20 persons facing north, P is 8th from the left end and Q is 12th from the right end. Exactly 4 persons sit between P and Q. Consider the following statements: I. The data regarding positions and persons between is consistent. II. If P and Q interchange their positions, Q's new position from the left end will be 13th. III. The number of persons sitting to the left of P is equal to the number of persons sitting to the right of Q. How many of the above statements are correct?",
-      "options": [
-        {
-          "label": "A",
-          "text": "A. 0",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "B. 1",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "C. 2",
-          "correct": true
-        },
-        {
-          "label": "D",
-          "text": "D. 3",
-          "correct": false
-        }
-      ],
-      "solution": "⚡ Fastest method: Anchor P at position 8 (from left). Q is 12th from right → position 9 from left (20-12+1). Gap = |9-8|-1 = 0, but stem says 4 → Statement I is FALSE. This eliminates options C and D (which need I true). Check II: P moves to 9 → Q's new position from left = 9, not 13 → FALSE. Check III: Left of P = 7; Right of Q = 20-9 = 11 → 7≠11 → FALSE. Zero statements correct → Option A. Full solution: - Total persons N = 20. - P position from left (L_P) = 8. - Q position from right (R_Q) = 12 → Q position from left (L_Q) = N - R_Q + 1 = 20 - 12 + 1 = 9. - Persons between P and Q = |L_P - L_Q| - 1 = |8 - 9| - 1 = 0. - Given persons between = 4. 0 ≠ 4 → Data inconsistent. Statement I is False. - Statement II: After interchange, Q occupies P's old position (8th from left). Statement claims 13th → False. - Statement III: Persons left of P = L_P - 1 = 7. Persons right of Q = N - L_Q = 20 - 9 = 11. 7 ≠ 11 → False. - Correct statements = 0.",
-      "topic": "Linear Arrangement - Position Consistency",
-      "difficulty": "medium",
-      "variant": "how-many",
+      "solution": "Shortcut: Apply Subject-Verb Agreement (SVA) elimination. 1st Blank Subject: 'trajectory' (Singular) → Verb must be Singular ('is' or 'has been'). Eliminate B ('are') and D ('have been'). 2nd Blank Subject: 'persistence' (Singular) → Verb must be Singular ('warrants'). Eliminate C ('warrant'). Only Option A satisfies SVA for both subjects. Detailed: The subject 'trajectory' is singular, requiring a singular verb ('is' or 'has been'). The subject 'persistence' is singular, requiring a singular verb ('warrants'). Option A ('is / warrants') is the only choice where both verbs agree with their respective singular subjects. The present tense 'is' correctly describes the current state of alignment, and 'warrants' indicates the current necessity.",
+      "topic": "Grammar - Subject Verb Agreement / Fill in the Blanks",
+      "difficulty": "easy",
       "source": "model",
       "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
-      "generatedAt": "2026-12-15T19:59:56.641Z",
+      "generatedAt": "2026-12-08T15:41:04.291Z",
       "reviewed": false,
       "imageUrl": null,
       "tableData": {},
       "chartData": {},
-      "id": 6372,
+      "id": 4438,
+      "q": 13
+    },
+    {
+      "section": "Reasoning",
+      "text": "Eight persons — P, Q, R, S, T, U, V, W — sit around a square table facing the centre. Four sit at the corners and four sit at the middle of the sides. The following conditions apply: 1. P sits at a corner. Q sits second to the right of P. 2. R sits immediately to the left of S. Neither R nor S sits at a corner. 3. T sits at a corner. U sits third to the left of T. 4. V does not sit adjacent to P. W sits adjacent to V. Which of the following pairs represents the persons sitting at the corners?",
+      "options": [
+        {
+          "label": "A",
+          "text": "P, T, Q, U",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "P, T, R, S",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "P, T, V, W",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "P, T, Q, V",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Anchor the fixed corner-sitters P and T first; use the 'third to the left' rule to lock U, then the 'second to the right' rule to lock Q. The four corners are instantly P, T, Q, U — no need to place R, S, V, W. Full solution: - Corners are positions 1,3,5,7 (clockwise); sides are 2,4,6,8. - Place P at corner 1. 'Q sits second to the right of P' → Q at corner 3. - Place T at the only remaining corner that keeps U on a corner: T at corner 5 → 'U sits third to the left of T' (anti-clockwise 3 steps) → U at corner 7. - Corners are now P(1), Q(3), T(5), U(7). All four corners identified. Conditions 2 & 4 only fill sides and are consistent. Option A matches.",
+      "topic": "Seating Arrangement – Square Table",
+      "difficulty": "hard",
+      "variant": "direct",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-16T00:04:14.678Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 6371,
+      "q": 14
+    },
+    {
+      "section": "Quantitative Aptitude",
+      "text": "A certain number when divided by 119 leaves a remainder of 19. What will be the remainder when the same number is divided by 17?",
+      "options": [
+        {
+          "label": "A",
+          "text": "1",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "2",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "3",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "4",
+          "correct": false
+        }
+      ],
+      "solution": "Shortcut: Since 119 is a multiple of 17 (119 = 7 × 17), the remainder when the number is divided by 17 depends only on the remainder 19. Divide 19 by 17 to get the final remainder 2. Full method: Let the number be N. N = 119k + 19 = 17(7k) + 17 + 2 = 17(7k + 1) + 2. Thus, the remainder is 2.",
+      "topic": "Number System - Divisibility & Remainders",
+      "difficulty": "medium",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-11-26T14:16:01.393Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 2400,
       "q": 15
     }
   ]
