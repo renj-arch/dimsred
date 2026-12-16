@@ -335371,5 +335371,416 @@
       ],
       "sol": "The lesson outlines three phases. Pre-commissioning includes mechanical completion, hydrotesting, pneumatic testing, loop checks, instrument calibration, safety valve testing, and cleaning or pigging. Commissioning includes introducing utilities such as steam, nitrogen, instrument air, and cooling water; equipment run-in; and catalyst loading and reduction or activation. Startup includes introducing feedstock, gradual heat-up, establishing recycle loops, reaching design conditions, and achieving product specification. Therefore, hydrotesting, loop checks, and instrument calibration belong to pre-commissioning, making option C correct."
     }
+  ],
+  "chemical/chemical-process": [
+    {
+      "id": 101,
+      "text": "A rotameter indicates a gas flow of 500 L/min measured at 0 °C and 1 atm. Taking the molar volume as 22.414 L/mol at these conditions, what is the molar flow rate of the gas?",
+      "options": [
+        {
+          "l": "a",
+          "t": "22.3 mol/min",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "500 mol/min",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "22.3 kmol/min",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "11.2 mol/min",
+          "c": false
+        }
+      ],
+      "sol": "At 0 °C and 1 atm the molar volume is 22.414 L/mol, so the volumetric reading converts directly to moles without any weighing: n = 500 L/min ÷ 22.414 L/mol = 22.31 mol/min, i.e. 0.0223 kmol/min. Option 2 simply repeats the volumetric number, which confuses volume with moles; option 3 is wrong by a factor of 1000 because the answer is in mol, not kmol; option 4 halves the correct value. This is exactly the mass-versus-mole confusion the lesson warns is the commonest source of nonsense answers, and it is avoided by carrying units through the division."
+    },
+    {
+      "id": 102,
+      "text": "A feed stream is reported only as 30 wt% A and 70 wt% B, with no flow rate given. Following the lesson's guidance on the basis of calculation, which choice is appropriate and what does it yield?",
+      "options": [
+        {
+          "l": "a",
+          "t": "A basis of 100 kg of feed, giving 30 kg A and 70 kg B",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "A basis of 1 kmol of feed, giving 30 kmol A and 70 kmol B",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "A basis of 22.414 L of feed, giving 30 mol% A",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "No basis can be selected until the feed rate is specified",
+          "c": false
+        }
+      ],
+      "sol": "Because a balance is a linear relationship, the basis may be scaled freely, so the standard practice is to pick one that makes the arithmetic easy. When only compositions are given, a basis of 100 kg or 100 mol of feed is chosen, which converts percentages directly into masses or moles; the answer is then scaled at the end. Since the compositions are given on a mass basis (wt%), the matching basis is 100 kg, giving 30 kg A and 70 kg B. A mole basis would require molar masses to convert, and the basis is never blocked by a missing flow rate."
+    },
+    {
+      "id": 103,
+      "text": "Fresh feed enters a reactor; unreacted material is separated and recycled to the reactor, and a small purge is taken from the recycle loop. An overall balance is written around an envelope that encloses both the reactor and the separator. Which statement is correct?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Both the recycle stream and the purge cancel within the envelope",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "The recycle stream does not appear in the overall balance, but the purge does",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "The recycle stream appears in the overall balance, but the purge cancels",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Neither stream appears, because the envelope encloses both units",
+          "c": false
+        }
+      ],
+      "sol": "A boundary is drawn to eliminate the internal streams you do not care about. The recycle stream crosses the envelope twice — entering and leaving — so it cancels and does not appear in the overall balance. The purge, by contrast, leaves the envelope and carries material out of the system permanently, so it must be counted along with the fresh feed and the product. Forgetting that recycle cancels is listed among the standard error categories, and the cure is to mark the chosen envelope on the flowsheet sketch before writing any equation."
+    },
+    {
+      "id": 104,
+      "text": "For the reaction N2 + 3H2 → 2NH3, a reactor is fed 100 mol of N2 and 250 mol of H2. Which reactant is limiting, and what is the percentage excess of the other?",
+      "options": [
+        {
+          "l": "a",
+          "t": "N2 is limiting and H2 is 20% in excess",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "H2 is limiting and N2 is 20% in excess",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "H2 is limiting and N2 is 25% in excess",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "The two are fed in exact stoichiometric proportion",
+          "c": false
+        }
+      ],
+      "sol": "Stoichiometry requires 3 mol H2 per mol N2, so 100 mol N2 would need 300 mol H2; only 250 mol is supplied, hence H2 is the limiting reactant. The N2 actually required to match the H2 fed is 250/3 = 83.33 mol, so the excess N2 is 100 − 83.33 = 16.67 mol. Percentage excess is always referred to the amount required, not the amount fed: (16.67/83.33) × 100 = 20%. Option 3 divides by the feed instead of the requirement, and option 4 ignores the 3:1 ratio entirely."
+    },
+    {
+      "id": 105,
+      "text": "In a drying problem the material balance and the energy balance are both written on the same basis. Which basis is used, and why?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Total mass of the wet air, because it is conserved across the dryer",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Mass of dry air, because it is a tie component that passes through unchanged and links both balances",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Mass of water vapour, because it is the quantity being transferred to or from the solid",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Mass of the wet solid feed, because it is the stream that is specified",
+          "c": false
+        }
+      ],
+      "sol": "Humidity is defined as the mass of water vapour per unit mass of dry air, and the dry air is a tie component because it never condenses under normal drying conditions. Using the dry-air mass as the common basis therefore makes the material balance and the enthalpy balance consistent with one another, and the enthalpy of the humid stream can be read from a psychrometric chart on the same footing. Wet air mass is not conserved, since water vapour is added or removed; water vapour is the transferred quantity, not a conserved basis; and the wet solid basis does not link to the psychrometric properties."
+    }
+  ],
+  "chemical/plant-design": [
+    {
+      "id": 101,
+      "text": "In the design funnel described in the lesson, which statement best reflects the economics of engineering effort?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Early decisions such as process route and capacity are cheap to change on paper but lock in most capital cost and almost all of the safety profile.",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "Late decisions such as pipe routing and valve position are cheap to change after drawings are issued and have large safety consequences.",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Optimising a pump for three weeks before fixing the process route is the correct allocation of design effort.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "The design basis and flowsheet should be left rough until every equipment detail is finalised.",
+          "c": false
+        }
+      ],
+      "sol": "The lesson states that the earliest decisions cost almost nothing to change on paper but lock in the great majority of eventual capital cost and almost all of the eventual safety profile. The latest decisions are expensive to change once drawings are issued but have small consequences. The correct habit is therefore to spend disproportionate time on the design basis and flowsheet, accepting rough answers on details until the flowsheet is frozen. Option A matches this directly; B reverses the cost and consequence pattern; C inverts the recommended effort; D reverses the required sequence."
+    },
+    {
+      "id": 102,
+      "text": "Which pair correctly distinguishes design margin from cost contingency in the design basis?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Design margin is a financial allowance on the estimate; cost contingency is an equipment capacity allowance for sizing uncertainty.",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Design margin is a deliberate equipment capacity allowance for uncertainty in sizing correlations; cost contingency is a financial allowance for uncertainty in prices and scope.",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Design margin is the difference between nameplate and achievable capacity; cost contingency is the assumed on-stream factor.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Design margin is the utility supply temperature range; cost contingency is the feed impurity range.",
+          "c": false
+        }
+      ],
+      "sol": "The lesson explicitly distinguishes the two: a design margin is a deliberate allowance on equipment capacity to absorb uncertainty in the correlations used for sizing, while a contingency is a financial allowance on the estimate to absorb uncertainty in prices and scope. Option B states this correctly. Option A swaps the definitions. Options C and D confuse design margin and contingency with other design-basis entries such as nameplate versus achievable capacity, on-stream factor, utility conditions and feed impurity range."
+    },
+    {
+      "id": 103,
+      "text": "A capital-rationing committee wants a rapid screening criterion that is biased against long-lived projects and ignores cash flows after payback. Which profitability criterion matches this description?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Simple payback",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "Net present value",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Internal rate of return",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Break-even output",
+          "c": false
+        }
+      ],
+      "sol": "Table 3 in the lesson identifies simple payback as ignoring the time value of money and ignoring cash flows after payback entirely. Its main weakness is that it is biased against long-lived projects, and its best use is rapid screening and risk-averse capital rationing. Net present value fully accounts for the time value of money and includes cash flows to the end of project life. Internal rate of return also accounts for the time value of money, implicitly, and can mislead when comparing projects of different scale. Break-even output identifies the output at which revenue exactly covers total cost, not a payback screening criterion."
+    },
+    {
+      "id": 104,
+      "text": "In a tornado diagram from sensitivity analysis, what is the practical meaning of the longest horizontal bars?",
+      "options": [
+        {
+          "l": "a",
+          "t": "They show variables whose variation produces the largest swing in NPV, indicating where design effort or contractual protection may be worth buying.",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "They show the variables with the smallest effect on NPV, so they can be ignored in design.",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "They show the discount rate at which NPV becomes zero for each alternative.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "They show the output at which revenue exactly covers total cost as a percentage of design capacity.",
+          "c": false
+        }
+      ],
+      "sol": "The lesson states that sensitivity analysis asks which input the project is most exposed to, such as raw material price, selling price, capital cost, construction period or achievable on-stream factor. The results are conventionally displayed as a tornado diagram, with each variable's swing in NPV plotted as a horizontal bar. The longest bars identify where further design effort or contractual protection is worth buying. Therefore the longest bars represent the largest NPV swings, not the smallest effects, the IRR, or the break-even output."
+    },
+    {
+      "id": 105,
+      "text": "Which measure is an example of the inherent-safety principle of substitution as described in the lesson?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Reducing the inventory of hazardous material held in the plant at any moment",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Replacing a hazardous intermediate stored in bulk with one generated on demand in small quantities",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Using a dilute solution instead of a concentrated one",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Removing unnecessary vessels, lines and valves to reduce complexity",
+          "c": false
+        }
+      ],
+      "sol": "The lesson summarises inherently safer design in four principles. Minimisation reduces the inventory of hazardous material at any moment, so option A is minimisation. Substitution replaces a hazardous material with a less hazardous one, or replaces a hazardous intermediate with one generated on demand in small quantities rather than stored in bulk, so option B is substitution. Moderation moves the process to less severe conditions, such as using a dilute solution instead of a concentrated one, so option C is moderation. Simplification removes unnecessary complexity, so option D is simplification."
+    }
+  ],
+  "civil/engineering-mechanics": [
+    {
+      "id": 101,
+      "text": "In the SI system used in civil engineering calculations, which relation correctly defines one newton?",
+      "options": [
+        {
+          "l": "a",
+          "t": "1 N = 1 kg·m/s²",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "1 N = 9.81 kg·m/s²",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "1 N = 1 kg-force",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "1 N = 9.81 kg-force",
+          "c": false
+        }
+      ],
+      "sol": "The lesson states that in SI force is measured in newtons, where 1 N = 1 kg·m/s². The kilogram-force is an older gravitational unit equal to about 9.81 N, so 1 N is not 1 kg-force and certainly not 9.81 kg-force. The standard g = 9.81 m/s² is used for weight calculations, but it does not change the definition of the newton. Hence the only correct relation is 1 N = 1 kg·m/s²."
+    },
+    {
+      "id": 102,
+      "text": "In the expression M = F × d for the moment of a force about a point, what does d represent?",
+      "options": [
+        {
+          "l": "a",
+          "t": "The distance moved by the point of application along the line of action",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "The perpendicular distance from the reference point to the line of action of the force",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "The perpendicular separation between the two equal and opposite forces of a couple",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "The distance from the force to the centroid of the body",
+          "c": false
+        }
+      ],
+      "sol": "The lesson defines the moment of a force about a point as the product of the force and the perpendicular distance from that point to the line of action of the force. Therefore d is not an arbitrary distance along the force, nor the separation of a couple, nor a distance to the centroid. Because this perpendicular distance depends on the chosen reference point, a moment is meaningless unless the reference point is stated. This is why checks such as overturning of a retaining wall are made about a specified point like the toe."
+    },
+    {
+      "id": 103,
+      "text": "Which statement about a couple is correct according to the lesson?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Its resultant force is nonzero, so it can translate a body",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Its moment changes with the reference point chosen in the plane",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "It can both translate and rotate a body because its resultant force is zero",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Its resultant force is zero, and its moment is the same about every point in the plane",
+          "c": true
+        }
+      ],
+      "sol": "A couple is a pair of equal, opposite and parallel forces separated by a perpendicular distance. The lesson states that the resultant force of a couple is zero, so a couple cannot translate a body; it can only rotate it. Its moment equals either force multiplied by the perpendicular separation, and this moment is the same about every point in the plane. That is why a couple is described by its moment alone, with no point of application attached. Thus only the statement that the resultant is zero and the moment is point-independent is correct."
+    },
+    {
+      "id": 104,
+      "text": "In tracing a load path from a slab to the ground, the reactions computed at the base of one free body are used in the next stage as:",
+      "options": [
+        {
+          "l": "a",
+          "t": "Applied loads on the next free body",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "Zero-force members in the next free body",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Permissible stresses in the next member",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Moments of inertia of the next member",
+          "c": false
+        }
+      ],
+      "sol": "The lesson describes the load path as slab to beams, beams to columns, columns to footings, and footings to soil. Free-body diagrams isolate each element in turn, showing forces received from above and transmitted below. The reactions computed at the base of one free body become the applied loads on the next free body, and the chain continues until the ground is reached. They are not stresses, inertias or zero-force members. This is why errors propagate along the chain and the first diagram deserves careful attention."
+    },
+    {
+      "id": 105,
+      "text": "In acceleration analysis of a mechanism, which statement about the normal component of acceleration is correct?",
+      "options": [
+        {
+          "l": "a",
+          "t": "It arises only from change of speed and equals v²/r",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "It arises from change of direction, is directed towards the centre of curvature, and equals v²/r",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "It is zero whenever the speed of the point is constant",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "It appears only when a point slides along a rotating body",
+          "c": false
+        }
+      ],
+      "sol": "The lesson states that acceleration has a tangential component from change of speed and a normal component from change of direction. The normal component is directed towards the centre of curvature and equals v²/r, and it exists even when the speed is constant. Therefore it is not zero at constant speed. The Coriolis component, not the normal component, appears when a point slides along a rotating body. Ignoring the normal component is described as the most common error in mechanism problems."
+    }
   ]
 }
