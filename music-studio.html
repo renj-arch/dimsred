@@ -315,6 +315,22 @@ document.addEventListener('DOMContentLoaded',function(){
           <label style="font-size:.75em;color:var(--muted);text-transform:uppercase">Play chord</label>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px" id="chordButtons"></div>
         </div>
+        <div style="margin-top:20px;border-top:1px solid rgba(255,255,255,.08);padding-top:16px">
+          <h3 style="margin:0 0 8px">🎼 Compose — record a loop &amp; add lyrics</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <button class="btn btn-primary" id="recBtn" onclick="recToggle()">● Record</button>
+            <button class="btn btn-secondary" id="loopBtn" onclick="loopToggle()">▶ Play loop</button>
+            <button class="btn btn-secondary" onclick="recClear()">Clear</button>
+            <span style="color:var(--muted);font-size:.85em" id="recInfo">0 notes</span>
+          </div>
+          <p style="color:var(--muted);font-size:.82em;margin-top:8px">Press Record, then type your melody on the keyboard. Play loop repeats it; press Record again while it plays to layer (overdub) more. Each layer stacks into your track.</p>
+          <label style="display:block;margin-top:14px;font-size:.75em;color:var(--muted);text-transform:uppercase">Lyrics</label>
+          <textarea id="lyricsBox" style="width:100%;min-height:120px;margin-top:6px;padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);color:#e5e7eb;font-family:inherit" placeholder="Write your lyric lines here… one line per bar"></textarea>
+          <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-secondary" onclick="readLyrics()">🎤 Read lyrics</button>
+            <button class="btn btn-secondary" onclick="stopLyrics()">⏹ Stop voice</button>
+          </div>
+        </div>
       </section>
 
       <section id="tab-beat" class="tab-panel panel" style="display:none">
@@ -1173,7 +1189,37 @@ document.addEventListener('keydown', function (e) {
   e.preventDefault();
   if (!audioCtx) { try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch (x) { return; } }
   playNote(n);
+  if (recording) { recNotes.push({ note: n, t: performance.now() - recStart }); recInfo(); }
 });
+
+// --- compose: record / loop / overdub + lyrics ---------------------------
+let recording = false, looping = false, recNotes = [], recStart = 0, loopTimer = null;
+function recInfo() { const el = document.getElementById('recInfo'); if (el) el.textContent = recNotes.length + ' note' + (recNotes.length === 1 ? '' : 's'); }
+function recToggle() {
+  const b = document.getElementById('recBtn');
+  if (!recording) { recording = true; recStart = performance.now(); if (b) { b.textContent = '● Recording…'; b.className = 'btn btn-danger'; } }
+  else { recording = false; if (b) { b.textContent = '● Record'; b.className = 'btn btn-primary'; } recInfo(); }
+}
+function recClear() { recNotes = []; recInfo(); }
+function loopToggle() {
+  const b = document.getElementById('loopBtn');
+  if (looping) { looping = false; clearTimeout(loopTimer); if (b) b.textContent = '▶ Play loop'; return; }
+  if (!recNotes.length) return;
+  looping = true; if (b) b.textContent = '⏹ Stop loop';
+  scheduleLoop();
+}
+function scheduleLoop() {
+  if (!looping) return;
+  const len = Math.max.apply(null, recNotes.map((n) => n.t).concat([400])) + 450;
+  recNotes.forEach((n) => setTimeout(() => { if (looping) playNote(n.note); }, n.t));
+  loopTimer = setTimeout(scheduleLoop, len);
+}
+function readLyrics() {
+  const t = (document.getElementById('lyricsBox') || {}).value || '';
+  if (!t.trim() || !('speechSynthesis' in window)) return;
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.rate = 0.9; u.pitch = 1.1; speechSynthesis.speak(u); } catch (e) {}
+}
+function stopLyrics() { try { speechSynthesis.cancel(); } catch (e) {} }
 
 function initChords() {
   const el = document.getElementById('chordButtons');
