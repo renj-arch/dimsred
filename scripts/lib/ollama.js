@@ -88,6 +88,10 @@ const GROQ_URL = process.env.GROQ_URL || 'https://api.groq.com/openai/v1/chat/co
 const OPENROUTER = process.env.OPENROUTER === '1';
 const OPENROUTER_MODEL = process.env.OPENROUTER_MODEL || 'deepseek/deepseek-chat';
 const OPENROUTER_KEY = process.env.OPENROUTER_API_KEY || '';
+// Several OpenRouter keys may live in the one secret (comma/space separated).
+// Rotate across them so one exhausted/orphaned key does not stop the lane.
+const OPENROUTER_KEYS = String(OPENROUTER_KEY).split(/[,;\s]+/).map(function (s) { return s.trim(); }).filter(Boolean);
+let _orRR = 0;
 const OPENROUTER_URL = process.env.OPENROUTER_URL || 'https://openrouter.ai/api/v1/chat/completions';
 
 // Additional DeepSeek-capable OpenAI-compatible gateways the owner supplied.
@@ -425,15 +429,28 @@ function callGroq(messages, opts) {
   });
 }
 
-function callOpenRouter(messages, opts) {
+async function callOpenRouter(messages, opts) {
   // OpenRouter asks for an identifying referer/title; they are attribution, not
-  // authentication, and are safe to send from CI.
-  return callOpenAICompatible('OpenRouter', OPENROUTER_URL, OPENROUTER_KEY, OPENROUTER_MODEL, messages, opts, {
-    'HTTP-Referer': 'https://vlymbooq.qzz.io',
-    'X-Title': 'vlymbooq study course'
-  }, {
-    reasoning: { effort: opts.reasoningEffort || 'low' }
-  });
+  // authentication, and are safe to send from CI. Rotate keys (a 402 on a
+  // zero-credit key falls through to the next).
+  const n = OPENROUTER_KEYS.length;
+  const start = n ? (_orRR++ % n) : 0;
+  let lastErr = null;
+  for (let k = 0; k < n; k++) {
+    const i = (start + k) % n;
+    try {
+      return await callOpenAICompatible('OpenRouter', OPENROUTER_URL, OPENROUTER_KEYS[i], OPENROUTER_MODEL, messages, opts, {
+        'HTTP-Referer': 'https://vlymbooq.qzz.io',
+        'X-Title': 'vlymbooq study course'
+      }, {
+        reasoning: { effort: opts.reasoningEffort || 'low' }
+      });
+    } catch (e) {
+      lastErr = e;
+      log('OpenRouter key #' + (i + 1) + '/' + n + ' failed (' + e.message + ')');
+    }
+  }
+  throw lastErr || new Error('OpenRouter: no usable key');
 }
 
 function callFastRouter(messages, opts) {
@@ -550,7 +567,7 @@ async function callLLMOnce(messages, opts) {
   // OpenRouter DeepSeek first: a working, reliable DeepSeek (the free routes —
   // TokenHarbor/Zen — are exhausted, and NVIDIA emits junk). Falls through on
   // any failure.
-  if (OPENROUTER && OPENROUTER_KEY) {
+  if (OPENROUTER && OPENROUTER_KEYS.length) {
     try {
       const or = await callOpenRouter(messages, opts);
       LAST_SERVED = 'OpenRouter ' + OPENROUTER_MODEL;
