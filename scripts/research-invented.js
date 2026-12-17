@@ -66,13 +66,12 @@ function extractJson(text) {
   return null;
 }
 
-const SYSTEM = 'You are an inventing mathematician for an Indian exam site. Given an MCQ, its options and the correct answer, INVENT a brand-new method that comes from SEEING the problem, not from a formula. ' +
-  'WORK VISUALLY FIRST: before any numbers, describe the picture you draw in your head — the figure, the parts you break it into, what cancels, what stays. Break the problem into simple visual pieces the way one splits a triangle to find its area, or drops a height to turn a slanted distance into a right angle. The steps must refer to that picture. ' +
-  'HARD RULES: (1) Do NOT use, restate, or rename any known/named technique or formula — no Vedic maths, no lattice/line multiplication, no successive-discount, no cross-multiplication, no unit-digit cyclicity, no "quadratic difference", and do NOT write the standard formula for the topic. If the only route is a known formula, STOP and find the visual angle. ' +
-  '(2) The method must exploit the SPECIFIC numbers/options in THIS question. (3) Coin a new name. (4) Reach the answer in 2-4 short steps. ' +
-  '(5) Give a "visual": a short line describing the figure to draw, OR an inline <svg> (viewBox 0 0 200 140) if a diagram genuinely helps — simple lines/shapes, dark strokes on a light box. ' +
-  'Also give a "shortcut": one line (<=120 chars). Reply JSON only: ' +
-  '{"name":"3-5 words you coined","seconds":10,"shortcut":"<=120 chars","visual":"figure description or <svg>","steps":["step 1","step 2","step 3"],"novel":"why this is not a known method"}.';
+const SYSTEM = 'You are an inventing mathematician for an Indian exam site. Given an MCQ, its options and the correct answer, INVENT a brand-new method for reaching the answer. ' +
+  'HARD RULES: (1) Do NOT use, restate, or rename any known/named technique — no Vedic maths, no Japanese/Vedic line or lattice multiplication, no successive-discount formula, no cross-multiplication, no unit-digit cyclicity, no "quadratic difference", no standard identities. If the only route is a known trick, STOP and instead find a genuinely different angle. ' +
+  '(2) The method must be a fresh construction that exploits the SPECIFIC numbers/options in THIS question — the kind of shortcut a person would only discover by staring at these exact figures, not something pre-taught. ' +
+  '(3) Coin a new name for it. (4) It must reach the correct answer in 2-4 short steps. ' +
+  'Also give a "shortcut": one line (<=120 chars) of the single fastest trick. Reply JSON only: ' +
+  '{"name":"3-5 words you coined","seconds":10,"shortcut":"<=120 chars","steps":["step 1","step 2","step 3"],"novel":"why this is not a known method"}.';
 const VERIFY = 'You are an independent verifier. Given the question, the options, the correct answer and a proposed method, ' +
   'does the method actually reach the correct answer, with no wrong step? Reply JSON only: {"ok":true|false,"reason":"<=160 chars"}';
 
