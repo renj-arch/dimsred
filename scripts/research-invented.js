@@ -42,6 +42,15 @@ function save() {
 
 const store = load(OUT, { updatedAt: null, note: 'Original alternative methods for invented questions. Each is checked against the key by an independent call.', methods: {} });
 if (!store.methods || typeof store.methods !== 'object') store.methods = {};
+// Prune previously-stored entries that are actually known techniques (copies).
+const KNOWN_TECH = /vedic|japanese|line multipl|lattice|successive discount|cross-?multipl|unit ?digit|cyclicit|quadratic difference|synthetic division|alligation|rule of three|bodmas|trachtenberg|abacus|casting out nines/i;
+let _pruned = 0;
+for (const _k of Object.keys(store.methods)) {
+  const _v = store.methods[_k] || {};
+  const _blob = (String(_v.name || '') + ' ' + String(_v.shortcut || '') + ' ' + (_v.steps || []).join(' ')).toLowerCase();
+  if (KNOWN_TECH.test(_blob)) { delete store.methods[_k]; _pruned++; }
+}
+if (_pruned) console.log('pruned ' + _pruned + ' known-method entr(y/ies) from the store');
 
 function extractJson(text) {
   const i = String(text || '').indexOf('{');
