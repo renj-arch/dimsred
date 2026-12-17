@@ -70,6 +70,7 @@ const SYSTEM = 'You are an inventing mathematician for an Indian exam site. Give
   'HARD RULES: (1) Do NOT use, restate, or rename any known/named technique — no Vedic maths, no Japanese/Vedic line or lattice multiplication, no successive-discount formula, no cross-multiplication, no unit-digit cyclicity, no "quadratic difference", no standard identities. If the only route is a known trick, STOP and instead find a genuinely different angle. ' +
   '(2) The method must be a fresh construction that exploits the SPECIFIC numbers/options in THIS question — the kind of shortcut a person would only discover by staring at these exact figures, not something pre-taught. ' +
   '(3) Coin a new name for it. (4) It must reach the correct answer in 2-4 short steps. ' +
+  'SELF-CHECK before replying: mentally run your own steps and confirm they produce EXACTLY the correct answer; if they only approximately work or you are unsure, discard this construction and try a different angle. A method that does not reach the answer is worthless — do not submit it. ' +
   'Also give a "shortcut": one line (<=120 chars) of the single fastest trick. Reply JSON only: ' +
   '{"name":"3-5 words you coined","seconds":10,"shortcut":"<=120 chars","steps":["step 1","step 2","step 3"],"novel":"why this is not a known method"}.';
 const VERIFY = 'You are an independent verifier. Given the question, the options, the correct answer and a proposed method, ' +
