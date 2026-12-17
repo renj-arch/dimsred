@@ -3,6 +3,20 @@
 // Usage: data-exam="upsc" data-paper="upsc-prelims-2023-gs1" on the page body.
 
 (function () {
+  // "Draw your own" sketch pad for the Research-Team method box: a tiny canvas
+  // the reader draws on with mouse or finger (burn-after: the method should be
+  // constructed, not just read).
+  window.__initSketch = function (cv) {
+    if (!cv || cv.__ready) return; cv.__ready = true;
+    var ctx = cv.getContext('2d'); ctx.lineWidth = 2.2; ctx.lineCap = 'round'; ctx.strokeStyle = '#93c5fd';
+    var drawing = false;
+    function pos(e) { var r = cv.getBoundingClientRect(); var p = e.touches ? e.touches[0] : e; return [p.clientX - r.left, p.clientY - r.top]; }
+    function down(e) { drawing = true; var p = pos(e); ctx.beginPath(); ctx.moveTo(p[0], p[1]); e.preventDefault(); }
+    function move(e) { if (!drawing) return; var p = pos(e); ctx.lineTo(p[0], p[1]); ctx.stroke(); e.preventDefault(); }
+    function up() { drawing = false; }
+    cv.addEventListener('mousedown', down); cv.addEventListener('mousemove', move); window.addEventListener('mouseup', up);
+    cv.addEventListener('touchstart', down, { passive: false }); cv.addEventListener('touchmove', move, { passive: false }); cv.addEventListener('touchend', up);
+  };
   // Read data attributes lazily — they are set by the inline config script
   // which runs after this IIFE. Use getters so values are always current.
   function cfg() {
@@ -383,7 +397,11 @@
     if (_res) {
       var _vis = String(_res.visual || '');
       var _visHtml = _vis ? (/<svg[\s>]/i.test(_vis) ? '<div style="margin:6px 0">' + _vis + '</div>' : '<div style="color:#93c5fd;margin:4px 0">\uD83D\uDDBC Visualise: ' + _vis + '</div>') : '';
-      _html += '<div style="margin-top:8px;color:#c4b5fd"><strong>\uD83E\uDDEA Research Team \u2014 ' + (_res.name || 'method') + (_res.seconds ? ' (' + _res.seconds + 's)' : '') + ':</strong>' + (_res.shortcut ? '<div style="color:#f59e0b;margin:4px 0">\u26A1 ' + _res.shortcut + '</div>' : '') + _visHtml + '<ol style="margin:4px 0 0 18px">' + (_res.steps || []).map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol></div>';
+      var _faster = _res.faster ? '<div style="color:#34d399;margin:4px 0">\u23F1 ' + _res.faster + '</div>' : '';
+      var _novel = _res.novel ? '<div style="color:#c4b5fd;margin:4px 0">\u2728 ' + _res.novel + '</div>' : '';
+      var _sid = 'sketch' + state.current;
+      var _sketch = '<div style="margin-top:6px"><button type="button" style="padding:4px 10px;border-radius:8px;border:1px solid #334155;background:transparent;color:#93c5fd;cursor:pointer;font-size:.8em" onclick="(function(c){c.style.display=(c.style.display===\'block\'?\'none\':\'block\');if(window.__initSketch)window.__initSketch(c);})(document.getElementById(\'' + _sid + '\'))">\u270F\uFE0F Draw your own</button><canvas id="' + _sid + '" width="360" height="220" style="display:none;margin-top:6px;background:#0b0b0e;border:1px solid #334155;border-radius:8px;touch-action:none;cursor:crosshair"></canvas></div>';
+      _html += '<div style="margin-top:8px;color:#c4b5fd"><strong>\uD83E\uDDEA Research Team \u2014 ' + (_res.name || 'method') + (_res.seconds ? ' (' + _res.seconds + 's)' : '') + ':</strong>' + (_res.shortcut ? '<div style="color:#f59e0b;margin:4px 0">\u26A1 ' + _res.shortcut + '</div>' : '') + _faster + _novel + _visHtml + '<ol style="margin:4px 0 0 18px">' + (_res.steps || []).map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol>' + _sketch + '</div>';
     }
     var _ex = explainFor(q.text);
     if (_ex) {
