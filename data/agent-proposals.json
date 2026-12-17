@@ -1,17 +1,47 @@
 {
  "meta": {
-  "generatedAt": "2026-12-16T12:55:38.719Z",
+  "generatedAt": "2026-12-17T08:06:48.596Z",
   "model": "qwen3.5:9b",
   "note": "Unreviewed improvement suggestions written by the site's own runner model. The owner approves by filing one as a GitHub issue — nothing is implemented automatically.",
   "count": 60,
   "lastAttempt": {
-   "at": "2026-12-16T12:55:38.719Z",
+   "at": "2026-12-17T08:06:48.596Z",
    "ok": true,
-   "count": 5,
-   "dropped": 0
+   "count": 3,
+   "dropped": 1
   }
  },
  "proposals": [
+  {
+   "id": "prp-mxr9zytw-1",
+   "at": "2026-12-17T08:06:48.596Z",
+   "title": "Add a mixed-difficulty practice set from invented pool",
+   "why": "Only 2 single-click practice sets exist (ssc-je, ssc-je-production, updated 2026-10-18), while the invented pool has 1,081 questions across four levels.",
+   "idea": "Add a Node script that samples 20 questions from data/invented.json (5 per difficulty) and writes a new 'invented-mixed' entry into data/practice-sets.json. Render it as a third card on the practice-sets page with a clear 'unreviewed practice material' label.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mxr9zytw-2",
+   "at": "2026-12-17T08:06:48.596Z",
+   "title": "Show frozen AI batch age on mains page",
+   "why": "The mains page has 221 frozen AI items, the last writer attempt was 40 days ago (2026-11-07), and news/file lanes piped 0 updates.",
+   "idea": "Read the batch timestamp from data/mains.json and render a small badge near the bank: 'AI batch frozen — 40 days old; last writer 2026-11-07'. Keep the existing hand-authored 19-question bank prominent.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mxr9zytw-3",
+   "at": "2026-12-17T08:06:48.596Z",
+   "title": "Add browser speech fallback for failed TTS audio",
+   "why": "The TTS lane has 1 ok/2 fail, with recent edge-tts 403 WSServerHandshakeError failures.",
+   "idea": "On pages that embed generated audio, add a 'Read aloud (browser)' button that calls window.speechSynthesis when the audio file is missing or fails to load. Label it as a fallback and leave the generated audio as the primary option.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
   {
    "id": "prp-mxq4vk67-1",
    "at": "2026-12-16T12:55:38.719Z",
@@ -579,36 +609,6 @@
    "why": "The digest logs a specific failure for 'mental-batch' on 2026-10-27 due to the model hitting a hard cap of 55 minutes, causing the generation to stop prematurely.",
    "idea": "Update the Node script invoking the Ollama model to inject a system prompt or parameter that explicitly limits response generation time (e.g., via temperature adjustments or token limits) to prevent timeouts, and add a retry logic for this specific error code.",
    "effort": "small",
-   "risk": "low",
-   "status": "new"
-  },
-  {
-   "id": "prp-mw3anwlu-2",
-   "at": "2026-11-05T08:39:14.898Z",
-   "title": "Enforce minimum question count in tutor-lane output parser",
-   "why": "A failure on 2026-10-19 occurred because the model only generated 2 valid questions instead of the required 3, causing the 'tutor-questions' lane to fail.",
-   "idea": "Modify the data parsing script to detect when the extracted JSON array has fewer than 3 items. If so, automatically trigger a secondary generation request with adjusted parameters (e.g., higher temperature or different prompt phrasing) until the count requirement is met before saving.",
-   "effort": "small",
-   "risk": "low",
-   "status": "new"
-  },
-  {
-   "id": "prp-mw3anwlu-3",
-   "at": "2026-11-05T08:39:14.898Z",
-   "title": "Resolve 'missing figure' faults for top syllabus topics",
-   "why": "The fault board lists 80 syllabus topics missing figures, which degrades the 'mental' arena experience where visual aids are likely expected.",
-   "idea": "Implement a script that scans the data folder for HTML files lacking image tags or broken figure references. For the top 20 most frequent missing topics, automatically generate placeholder SVG diagrams using a local lightweight library (like svg.js) and save them to an assets folder to be linked in the HTML.",
-   "effort": "medium",
-   "risk": "low",
-   "status": "new"
-  },
-  {
-   "id": "prp-mw3anwlu-4",
-   "at": "2026-11-05T08:39:14.898Z",
-   "title": "Activate daily wiki-fill pipeline for corpus growth",
-   "why": "The fault board shows the 'daily-wiki-fill' pipeline is currently in progress or stalled, contributing to the 14 info items and preventing automatic content enrichment.",
-   "idea": "Update the GitHub Actions workflow configuration to ensure the 'daily-wiki-fill' job runs every midnight. Add a simple Node.js scraper that fetches text from open-licensed educational wikis (like Wikipedia) and formats them into new question banks, automatically pushing updates to the data repository when the pipeline completes.",
-   "effort": "medium",
    "risk": "low",
    "status": "new"
   }
