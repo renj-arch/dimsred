@@ -380,7 +380,11 @@
     var _html = '<strong style="color:#34d399">Answer: ' + String.fromCharCode(65 + q.correct) + ') ' + (q.options[q.correct] || '') + '</strong>';
     if (q.solution) _html += '<br>' + q.solution;
     if (_trick) _html += '<div style="margin-top:8px;color:#f59e0b"><strong>⚡ Quick guess:</strong> ' + _trick + '</div>';
-    if (_res) _html += '<div style="margin-top:8px;color:#c4b5fd"><strong>🧪 Research Team — ' + (_res.name || 'method') + (_res.seconds ? ' (' + _res.seconds + 's)' : '') + ':</strong>' + (_res.shortcut ? '<div style="color:#f59e0b;margin:4px 0">⚡ ' + _res.shortcut + '</div>' : '') + '<ol style="margin:4px 0 0 18px">' + (_res.steps || []).map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol></div>';
+    if (_res) {
+      var _vis = String(_res.visual || '');
+      var _visHtml = _vis ? (/<svg[\s>]/i.test(_vis) ? '<div style="margin:6px 0">' + _vis + '</div>' : '<div style="color:#93c5fd;margin:4px 0">\uD83D\uDDBC Visualise: ' + _vis + '</div>') : '';
+      _html += '<div style="margin-top:8px;color:#c4b5fd"><strong>\uD83E\uDDEA Research Team \u2014 ' + (_res.name || 'method') + (_res.seconds ? ' (' + _res.seconds + 's)' : '') + ':</strong>' + (_res.shortcut ? '<div style="color:#f59e0b;margin:4px 0">\u26A1 ' + _res.shortcut + '</div>' : '') + _visHtml + '<ol style="margin:4px 0 0 18px">' + (_res.steps || []).map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol></div>';
+    }
     var _ex = explainFor(q.text);
     if (_ex) {
       var _cl = String.fromCharCode(65 + q.correct);
