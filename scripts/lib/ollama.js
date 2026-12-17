@@ -480,8 +480,10 @@ function callAbliteration(messages, opts) {
 
 // Ordered strongest-first: FastRouter serves the real DeepSeek V4.1 Flash, the
 // model this site was authored around; the others are DeepSeek-class fallbacks.
+// Ordered fastest-first: FastRouter (premium, fast) leads so a paid/quick key
+// is used before the slow FREE TokenRouter route. TokenRouter is tried later in
+// callLLMOnce, as the reliable fallback when the premium routes are dry.
 const GATEWAYS = [
-  { name: 'TokenRouter', model: TOKENROUTER_MODEL, key: TOKENROUTER_KEY, call: callTokenRouter },
   { name: 'FastRouter', model: FASTROUTER_MODEL, key: FASTROUTER_KEY, call: callFastRouter },
   { name: 'BazaarLink', model: BAZAARLINK_MODEL, key: BAZAARLINK_KEY, call: callBazaarLink },
   { name: 'Abliteration', model: ABLITERATION_MODEL, key: ABLITERATION_KEY, call: callAbliteration }
@@ -556,6 +558,20 @@ async function callLLMOnce(messages, opts) {
       return or;
     } catch (e) {
       log('OpenRouter failed (' + e.message + ') - trying the next backend');
+    }
+  }
+  // TokenRouter (free DeepSeek) — reliable but slow. It is the fallback after the
+  // premium routes (FastRouter / BazaarLink / Abliteration / OpenRouter), so a
+  // fast paid key is always preferred and the free route only carries the load
+  // when nothing better is available.
+  if (TOKENROUTER_KEYS.length) {
+    try {
+      const tr = await callTokenRouter(messages, opts);
+      LAST_SERVED = 'TokenRouter ' + TOKENROUTER_MODEL;
+      log('served by TokenRouter ' + TOKENROUTER_MODEL);
+      return tr;
+    } catch (e) {
+      log('TokenRouter failed (' + e.message + ') - trying the next backend');
     }
   }
   // The owner asked for the free DeepSeek route first. It runs through the
