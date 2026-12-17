@@ -340371,6 +340371,141 @@
         }
       ],
       "sol": "By pattern multiplication, the total field of an array of identical elements is the product of the element pattern and the array factor. For a linear array of N isotropic elements spaced d apart with progressive phase shift α, the array factor is AF(θ) = Σ n=0 to N−1 e^{jn(kd cosθ + α)} = sin(Nψ/2)/sin(ψ/2), where ψ = kd cosθ + α. The other options incorrectly use sinθ, a negative α, or tanθ in the phase term."
+    },
+    {
+      "id": 106,
+      "text": "In a cold magnetized plasma with a static bias field B₀ = B₀ẑ, which statement about the Ordinary (O) mode is correct?",
+      "options": [
+        {
+          "l": "a",
+          "t": "It has E parallel to B₀ and experiences scalar permittivity ε_z.",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "It has E perpendicular to B₀ and couples εᵣ and ε_g.",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "It exhibits a resonance at the upper hybrid frequency.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "It is affected by the magnetic field through ε_g.",
+          "c": false
+        }
+      ],
+      "sol": "The O-mode has E parallel to B₀ and experiences a scalar permittivity ε_z, unaffected by the magnetic field. Its cutoff occurs at the plasma frequency ω_p. The X-mode has E perpendicular to B₀, couples εᵣ and ε_g, and exhibits a resonance at the upper hybrid frequency ω_uh = √(ω_p² + ω_c²). Therefore, option A is correct."
+    },
+    {
+      "id": 107,
+      "text": "Which numerical method is appropriate for analyzing an antenna in free space?",
+      "options": [
+        {
+          "l": "a",
+          "t": "FEM without PML",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "MoM",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "FEM with volumetric mesh",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Both MoM and FEM equally",
+          "c": false
+        }
+      ],
+      "sol": "MoM is for homogeneous background open regions (surface currents); FEM is for inhomogeneous volumes (volumetric fields). An antenna in free space is an open-region problem with a homogeneous background, so MoM is appropriate. FEM without PML would suffer from reflections at the truncation boundary, and FEM with volumetric mesh is not needed for a homogeneous open region. Therefore, B is correct."
+    },
+    {
+      "id": 108,
+      "text": "A high dv/dt voltage edge couples to a victim circuit primarily through which mechanism, and which victim impedance is most susceptible?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Inductive coupling; low-Z victim.",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Capacitive coupling; high-Z victim.",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Inductive coupling; high-Z victim.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Capacitive coupling; low-Z victim.",
+          "c": false
+        }
+      ],
+      "sol": "A high dv/dt (voltage edge) couples capacitively (E-field). The victim impedance determines which is worse: high-Z victim suffers from E-field; low-Z victim suffers from H-field. Therefore, a high dv/dt couples capacitively and is most problematic for a high-Z victim. Option B is correct."
+    },
+    {
+      "id": 109,
+      "text": "In the covariant formulation of electrodynamics, the homogeneous Maxwell equations ∇·B=0 and ∇×E=-∂B/∂t are expressed as:",
+      "options": [
+        {
+          "l": "a",
+          "t": "∂_μ F μν =0",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "∂_μ F̃ μν =0",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "∂_μ F μν = J μ",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "∂_μ F̃ μν = J μ",
+          "c": false
+        }
+      ],
+      "sol": "The homogeneous Maxwell equations ∇·B=0 and ∇×E=-∂B/∂t are expressed using the dual tensor F̃ μν as ∂_μ F̃ μν =0. The equation ∂_μ F μν =0 would incorrectly imply no sources for the inhomogeneous equations, and ∂_μ F μν = J μ is the inhomogeneous equation. Therefore, B is correct."
+    },
+    {
+      "id": 110,
+      "text": "The Born approximation in inverse scattering is generally valid only when:",
+      "options": [
+        {
+          "l": "a",
+          "t": "The contrast |χ| is less than about 0.3 and the electrical size k_b a is less than about 1.",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "The contrast |χ| is greater than 0.3 and the electrical size k_b a is greater than 1.",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "The scatterer is a perfect electric conductor.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "The measurement is performed in the near field.",
+          "c": false
+        }
+      ],
+      "sol": "The Born approximation fails for high contrast (|χ| > ~0.3) or large electrical size (k_b a > ~1). It is valid when both are small. For strong scatterers such as metal objects or high-permittivity dielectrics, iterative methods like DBIM or CSI are needed. Therefore, A is correct."
     }
   ],
   "electrical/power-systems": [
@@ -340508,6 +340643,278 @@
         }
       ],
       "sol": "The lesson states that Wide Area Protection Systems use Phasor Measurement Units synchronized by GPS (IEEE C37.118) to measure voltage and current phasors across the entire network at 30 to 60 samples per second. This real-time visibility enables out-of-step tripping, controlled islanding based on wide-area angle differences, adaptive distance relay reach settings, voltage instability prediction, and remedial action schemes. Electromechanical overcurrent relays, delta-connected CTs, and short-cable pilot wires do not provide the wide-area synchronized phasor measurements described for these applications."
+    },
+    {
+      "id": 106,
+      "text": "In the lesson, the Fast Decoupled Load Flow is stated to fail in distribution systems mainly because:",
+      "options": [
+        {
+          "l": "a",
+          "t": "the R/X ratio is approximately 1, violating the weak P-δ and Q-V coupling assumption",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "the X/R ratio is high, making the [B'] and [B''] matrices singular",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "the network is radial, so Kirchhoff's laws cannot be applied",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "the Jacobian is factorized more than once per iteration",
+          "c": false
+        }
+      ],
+      "sol": "FDLF exploits the weak coupling between P-δ and Q-V in high X/R transmission systems. In distribution networks R/X ≈ 1, so this decoupling assumption is invalid and FDLF fails. Radial topology is not a reason for failure; the Backward-Forward Sweep handles radial feeders naturally. FDLF actually factorizes constant [B'] and [B''] matrices only once, so option D is a feature, not a failure cause."
+    },
+    {
+      "id": 107,
+      "text": "Which statement correctly describes Continuation Power Flow (CPF) as presented in the lesson?",
+      "options": [
+        {
+          "l": "a",
+          "t": "It factorizes constant [B'] and [B''] matrices only once to reduce per-iteration time",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "It uses arc-length parameterization to trace the P-V curve past the saddle-node bifurcation point",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "It linearizes the network with V=1.0 and small δ for contingency ranking",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "It performs backward and forward sweeps using KCL and KVL for radial feeders",
+          "c": false
+        }
+      ],
+      "sol": "CPF uses parameterization, specifically the arc-length method, to trace the P-V curve past the saddle-node bifurcation point associated with voltage collapse. This allows solution of heavily loaded or post-contingency states where standard Newton-Raphson fails. Option A describes FDLF, option C describes DC load flow, and option D describes Backward-Forward Sweep for radial distribution systems."
+    },
+    {
+      "id": 108,
+      "text": "In the OPF formulation described, which of the following is listed as an inequality constraint rather than the objective function or an equality constraint?",
+      "options": [
+        {
+          "l": "a",
+          "t": "ΣC_i(P_Gi) generation cost",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "power balance equations",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "thermal limits |S_line| ≤ S_max and generator limits P_Gmin ≤ P_G ≤ P_Gmax",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "KKT optimality conditions",
+          "c": false
+        }
+      ],
+      "sol": "OPF minimizes total generation cost ΣC_i(P_Gi), which is the objective. Power balance equations are equality constraints. Inequality constraints include generator P/Q limits, voltage limits, thermal limits |S_line| ≤ S_max, transformer tap limits, and phase shifter limits. The KKT conditions provide necessary optimality conditions; they are not themselves an inequality constraint in the stated OPF formulation."
+    },
+    {
+      "id": 109,
+      "text": "For voltage stability assessment, which load model is destabilizing because ∂P/∂V=0 and ∂Q/∂V=0, giving a negative dQ/dV contribution?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Constant impedance Z load, since P∝V²",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Constant current I load",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Constant power P load",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "A ZIP load dominated by the Z component",
+          "c": false
+        }
+      ],
+      "sol": "Constant power P loads have ∂P/∂V=0 and ∂Q/∂V=0, so they contribute negatively to dQ/dV and are destabilizing in voltage stability studies. Constant impedance Z loads are self-stabilizing because P∝V². The lesson notes that the ZIP mix drastically changes the nose point, but the destabilizing element is the constant power portion, not a Z-dominated mix."
+    },
+    {
+      "id": 110,
+      "text": "Which set of measures is identified as defense-in-depth for IEC 61850 protection cyber-physical security?",
+      "options": [
+        {
+          "l": "a",
+          "t": "GOOSE spoofing, SV manipulation, and GPS/PTP time synchronization attacks",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "IEC 62351 TLS for MMS, MACsec for GOOSE/SV, and role-based access control",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Disabling redundant time sources and using a single GNSS receiver",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Removing physics-based KCL/KVL checks to reduce relay processing",
+          "c": false
+        }
+      ],
+      "sol": "The lesson lists defense-in-depth measures including network segmentation, IEC 62351 with TLS for MMS and MACsec for GOOSE/SV, role-based access control, physics-based anomaly detection, redundant time sources, and relay-level hardening. Option A lists attack types, not defenses. Options C and D contradict the recommended measures by removing redundancy and anomaly checks."
+    }
+  ],
+  "workshop/basic-engineering-practices": [
+    {
+      "id": 101,
+      "text": "In general workshop safety, which of the following is prohibited because it presents an entanglement hazard with rotating spindles, drills, and lathe chucks?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Safety glasses worn over the eyes",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Leather aprons used during welding",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Loose clothing, jewelry, and long hair unsecured by a cap or net",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "Safety boots with steel toe caps",
+          "c": false
+        }
+      ],
+      "sol": "The lesson states that loose clothing, jewelry, and long hair unsecured by a cap or net are prohibited because they present entanglement hazards with rotating spindles, drills, and lathe chucks. PPE such as safety glasses, leather aprons, and safety boots are approved protective items, not prohibited. Therefore the prohibited items are the loose clothing, jewelry, and unsecured long hair."
+    },
+    {
+      "id": 102,
+      "text": "On a centre lathe, why must the chuck key never be left in the chuck?",
+      "options": [
+        {
+          "l": "a",
+          "t": "It can damage the tool post alignment",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "It can be ejected with lethal velocity by centrifugal force at operating speeds",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "It prevents the workpiece from being clamped securely",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "It causes the lathe spindle to rotate in reverse",
+          "c": false
+        }
+      ],
+      "sol": "The lesson explicitly states that on a centre lathe the chuck key must never be left in the chuck because the centrifugal force generated at operating speeds can eject the key with lethal velocity. The other options are not given as reasons in the lesson. The safety rule is therefore based on the risk of the key becoming a high-speed projectile."
+    },
+    {
+      "id": 103,
+      "text": "According to the fire prevention guidance, which type of fire extinguisher is specified for electrical fires?",
+      "options": [
+        {
+          "l": "a",
+          "t": "CO2 extinguisher",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "Dry powder extinguisher",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Foam extinguisher",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Water extinguisher",
+          "c": false
+        }
+      ],
+      "sol": "The lesson lists fire extinguishers of the correct class: CO2 for electrical fires, dry powder for general fires, and foam for liquid fires. Therefore CO2 is the specified class for electrical fires. Dry powder and foam are assigned to other fire types in the lesson, and water is not mentioned as an approved class for electrical fires."
+    },
+    {
+      "id": 104,
+      "text": "Which comparator uses a twisted metal strip as a torsion spring and achieves magnification of 5000× with 0.5 µm resolution?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Dial indicator (plunger type)",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Johansson Mikrokator",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Zeiss Ultraoptimeter",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Solex pneumatic gauge",
+          "c": false
+        }
+      ],
+      "sol": "The lesson describes the mechanical comparator, e.g. Johansson Mikrokator, as using a twisted metal strip as a torsion spring; spindle rotation twists the strip and moves a light pointer over a scale, achieving 5000× magnification with 0.5 µm resolution. The dial indicator uses a rack-and-pinion or gear train, the Zeiss Ultraoptimeter is optical, and the Solex gauge is pneumatic using back-pressure."
+    },
+    {
+      "id": 105,
+      "text": "Why does a coordinate measuring machine (CMM) operate in a temperature-controlled metrology lab at 20°C ± 1°C?",
+      "options": [
+        {
+          "l": "a",
+          "t": "To increase the probing speed of the touch-trigger probe",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "To prevent thermal expansion of the machine structure, workpiece, and scale systems from becoming the dominant error source",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "To allow the use of non-contact laser triangulation sensors only",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "To eliminate the need for a datum reference frame",
+          "c": false
+        }
+      ],
+      "sol": "The lesson states that the CMM operates in a temperature-controlled metrology lab at 20°C ± 1°C because thermal expansion of the machine structure, the workpiece, and the scale systems is the dominant error source. Temperature control therefore reduces this error. The other options are not stated: probing speed, sensor type, and datum reference frame are separate aspects of CMM operation."
     }
   ]
 }
