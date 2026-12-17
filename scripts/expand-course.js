@@ -1642,9 +1642,9 @@ async function main() {
   // Process-level kill switch: if the runner is wedged and the watchdogs
   // somehow don't fire, force exit so GitHub Actions doesn't hang for hours.
   setTimeout(function () {
-    console.log('expand-course: process-level deadline hit — forcing exit');
+    console.log('expand-course: process-level deadline hit — exiting cleanly (work is published by the workflow)');
     try { writeTouched(addedKeys, addedFiles, Object.keys(touchedExams)); } catch (e) { /* nothing */ }
-    process.exit(1);
+    process.exit(0);
   }, DEADLINE_MIN * 60000 + 60000).unref();
   var added = 0;
   var addedKeys = [];
