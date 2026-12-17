@@ -272,5 +272,5 @@ jobs:
             echo "Dispatch attempt $i failed, retrying..."
             sleep 10
           done
-          echo "::error title=Chain broken::Could not dispatch the next expand-course run after 3 attempts."
-          exit 1
+          echo "::warning title=Chain paused::Could not dispatch the next expand-course run after 3 attempts; the cron will restart it."
+          exit 0
