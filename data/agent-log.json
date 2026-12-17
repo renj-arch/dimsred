@@ -1,315 +1,6 @@
 {
  "runs": [
   {
-   "at": "2026-12-15T23:59:04.022Z",
-   "model": "hosted-router",
-   "totalFixes": 3,
-   "byAgent": [
-    {
-     "agent": "archive-writer",
-     "count": 3
-    }
-   ],
-   "details": [
-    {
-     "agent": "archive-writer",
-     "fixes": [
-      {
-       "page": "archive (SEBI Press Releases / Indian Economy)",
-       "fix": "Explained \"True or False: Framework for Issuance of Depository Receipts on Units of REITs​.\"",
-       "text": "VERDICT: True — SEBI has framed a framework permitting issuance of depository receipts on units of REITs. WHY: REITs are trusts that own income-producing real estate and whose units trade on exchanges; a depository receipt is a negotiable instrument issued by a depository that represents those underlying units, so an investor can hold REIT exposure in DR form instead of buying units directly. SEBI creating a dedicated framework is exactly what makes the statement correct. TRAPS: The only wrong o"
-      },
-      {
-       "page": "archive (SEBI Press Releases / Indian Economy)",
-       "fix": "Explained \"Appeal No. _____ of 2026 filed by Bhupinder Singh\"",
-       "text": "1) VERDICT: Appeal No. 7123 of 2026 is the one filed by Bhupinder Singh — option A. 2) WHY: In SEBI's appeal numbering, each filing gets its own sequential number, and for this appeal that number is 7123; the year 2026 marks the filing year and is not part of the appeal number itself. 3) TRAPS: 7125, 7124 and 7122 all fail the same way — each shifts a single digit of the same sequence, the classic 'looks identical at a glance' distractor. 4) HOOK: read it as 71-23, two clean halves. Exam-day ale"
-      },
-      {
-       "page": "archive (Seed Science & Technology / Seed Science & Technology)",
-       "fix": "Explained \"What do you know about The Merck Group, branded and commonly called Merck,?\"",
-       "text": "VERDICT: Merck is a German multinational science and technology company headquartered in Darmstadt, with roughly 60,000 employees and a presence in 66 countries. WHY: The two anchors that make the option correct are the German origin and the Darmstadt headquarters — a science and technology company, not merely a drug maker. TRAPS: Options fail by shifting the country (calling it American or Swiss), shifting the city, or narrowing it to a pharma-only firm. HOOK: Remember \"D for Darmstadt, D for D"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "at": "2026-12-16T09:19:49.079Z",
-   "model": "qwen3.5:9b",
-   "totalFixes": 7,
-   "byAgent": [
-    {
-     "agent": "foresight",
-     "count": 0
-    },
-    {
-     "agent": "questions",
-     "count": 7
-    },
-    {
-     "agent": "content",
-     "count": 0
-    },
-    {
-     "agent": "papers",
-     "count": 0
-    },
-    {
-     "agent": "wikisyllabus",
-     "count": 0
-    },
-    {
-     "agent": "questioncats",
-     "count": 0
-    }
-   ],
-   "details": [
-    {
-     "agent": "questions",
-     "fixes": [
-      {
-       "page": "data/questions",
-       "fix": "Found 226319 thin subtopics (< 15 questions)"
-      },
-      {
-       "page": "accounting-auditing.json",
-       "fix": "Generated 6 questions for \"Ledger\" (7 → 13)"
-      },
-      {
-       "page": "accounting-auditing.json",
-       "fix": "Generated 6 questions for \"Subrogation\" (7 → 13)"
-      },
-      {
-       "page": "data/questions",
-       "fix": "Merged 51 overlapping subtopics into correct categories"
-      },
-      {
-       "page": "data/questions",
-       "fix": "Converted 62 fill-in-blank questions to proper Q&A"
-      },
-      {
-       "page": "data/questions",
-       "fix": "Updated 50 question files"
-      },
-      {
-       "page": "data/questions",
-       "fix": "Generated 12 new exam questions via LLM"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "at": "2026-12-16T12:55:38.719Z",
-   "model": "qwen3.5:9b",
-   "totalFixes": 5,
-   "byAgent": [
-    {
-     "agent": "proposals",
-     "count": 5
-    }
-   ],
-   "details": [
-    {
-     "agent": "proposals",
-     "fixes": [
-      {
-       "kind": "proposal",
-       "fix": "Refresh 39-day-stale frozen mains AI batch via the healthy writer lane",
-       "detail": "The mains page's AI batch is 205 items frozen since 2026-11-07 (39.2d ago), while the writer lane shows 6 ok / 0 fail — the most reliable lane in the on-demand log.",
-       "text": "Add a scheduled GitHub Actions job that checks the frozen batch's timestamp in data/*.json and, when older than 30 days, re-invokes the existing writer lane to append a fresh batch. New items keep the 'unreviewed practice material' label and are merged into the mains page JSON without touching the 19 hand-authored questions."
-      },
-      {
-       "kind": "proposal",
-       "fix": "Harden lyrics lane against malformed JSON payloads",
-       "detail": "Lyrics is the worst on-demand lane at 5 ok / 3 fail, with two recent failures being 'payload is not JSON: Unterminated string' and 'Expected property name or }'.",
-       "text": "In the lyrics lane handler, strip markdown code fences and extract the first balanced {...} block before JSON.parse, then retry once with a stricter 'JSON only, no prose' prompt on failure. Log a warn fault with the raw payload snippet when both attempts fail so the pattern is visible on the fault board."
-      },
-      {
-       "kind": "proposal",
-       "fix": "Make TTS lane resilient to edge-tts 403 handshake errors",
-       "detail": "TTS is 1 ok / 2 fail, both failures being aiohttp WSServerHandshakeError 403 from edge-tts — the lane currently dies on the first network rejection.",
-       "text": "Wrap the edge-tts call in a short retry with an alternate voice/region, and after two consecutive failures mark the lane 'degraded' in the on-demand status file instead of emitting a critical fault. Keep the existing failure text in the fault board so the underlying 403 stays visible."
-      },
-      {
-       "kind": "proposal",
-       "fix": "Build a third single-click practice set from the existing invented pool",
-       "detail": "Only 2 practice sets exist (ssc-je, ssc-je-production, last updated 2026-10-18), while the invented pool already holds 1022 questions across easy/moderate/hard/veryhard — no new AI generation needed.",
-       "text": "Add a Node script that samples a balanced set (e.g. 25 easy, 25 moderate, 15 hard, 10 veryhard) from the 1022-question pool and writes a new data/practice-sets/*.json entry, linked from the practice-sets page. Re-run it whenever the pool grows so the set stays fresh without extra model calls."
-      },
-      {
-       "kind": "proposal",
-       "fix": "Add a static pool-health page generated from data/*.json",
-       "detail": "The digest shows uneven pools (easy 368 vs veryhard 171), a 39-day-stale mains batch, and 0 items piped from news/file lanes — none of which is visible on the site today.",
-       "text": "Write a small Node script that reads data/*.json and emits a static pool-health.html listing per-arena/per-difficulty counts, last-updated timestamps, and lane success ratios, wired into the existing GitHub Actions build. This makes thin pools and stale batches discoverable without adding any server or analytics."
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "at": "2026-12-16T14:58:39.565Z",
-   "model": "hosted-router",
-   "totalFixes": 3,
-   "byAgent": [
-    {
-     "agent": "archive-writer",
-     "count": 3
-    }
-   ],
-   "details": [
-    {
-     "agent": "archive-writer",
-     "fixes": [
-      {
-       "page": "archive (Seed Science & Technology / Seed Science & Technology)",
-       "fix": "Explained \"The group includes around 250 companies; the main company is Merck KGaA in _____\"",
-       "text": "VERDICT: Germany. The group of around 250 companies is anchored by Merck KGaA, and its parent house sits in Germany. WHY: The blank asks for the country of the main company, not a city or a branch — the group's identity flows from its German parent, so the answer is the nation itself. TRAPS: A city name fails because the blank wants a country; assuming the group is American fails because a similarly named company elsewhere is a separate entity; naming a country where only a subsidiary operates f"
-      },
-      {
-       "page": "archive (Seed Science & Technology / Seed Science & Technology)",
-       "fix": "Explained \"The company is divided into three business lines: Healthcare, _____ and Electronics\"",
-       "text": "VERDICT: The missing business line is Life Sciences. The company's three lines are Healthcare, Life Sciences and Electronics. WHY: These three are parallel, non-overlapping business segments — each a distinct market the company serves, so the blank must be a segment of the same rank, not a product or a department. Life Sciences covers the bio/pharma-adjacent side, sitting between Healthcare and Electronics. TRAPS: Medical Devices fails because it is a sub-part of Healthcare, not a peer segment. "
-      },
-      {
-       "page": "archive (Seed Science & Technology / Seed Science & Technology)",
-       "fix": "Explained \"Merck was founded in _____ and is the world's oldest operating chemical and pharmaceutical\"",
-       "text": "VERDICT: Merck was founded in 1668. WHY: That single year is what earns Merck its title — the world's oldest operating chemical and pharmaceutical company, still running today and counted among the largest pharma companies globally. The age is the point: the question tests whether you know the founding year, not the company's current size. TRAPS: In a fill-in-the-blank, the usual slip is drifting forward into the 1800s or 1900s, where most modern pharma names sit — that breaks the 'oldest operat"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "at": "2026-12-16T20:16:04.322Z",
-   "model": "rule-based (no LLM)",
-   "totalFixes": 358,
-   "byAgent": [
-    {
-     "agent": "selfcheck",
-     "count": 358
-    }
-   ],
-   "details": [
-    {
-     "agent": "selfcheck",
-     "fixes": [
-      {
-       "page": "Dashboard",
-       "fix": "Runtime: Cannot read properties of undefined (reading 'dashboard.html')",
-       "kind": "runtime"
-      },
-      {
-       "page": "agniveer/papers/practice-set-01.html",
-       "fix": "CSP script-src lacked unsafe-inline while page uses inline scripts — all page JS was dead; added it"
-      },
-      {
-       "page": "agniveer/papers/practice-set-13.html",
-       "fix": "CSP script-src lacked unsafe-inline while page uses inline scripts — all page JS was dead; added it"
-      },
-      {
-       "page": "agniveer/papers/practice-set-14.html",
-       "fix": "CSP script-src lacked unsafe-inline while page uses inline scripts — all page JS was dead; added it"
-      },
-      {
-       "page": "agniveer/papers/practice-set-15.html",
-       "fix": "CSP script-src lacked unsafe-inline while page uses inline scripts — all page JS was dead; added it"
-      },
-      {
-       "page": "agniveer/papers/practice-set-16.html",
-       "fix": "CSP script-src lacked unsafe-inline while page uses inline scripts — all page JS was dead; added it"
-      },
-      {
-       "page": "agniveer/papers/practice-set-17.html",
-       "fix": "CSP script-src lacked unsafe-inline while page uses inline scripts — all page JS was dead; added it"
-      },
-      {
-       "page": "agniveer/papers/practice-set-18.html",
-       "fix": "CSP script-src lacked unsafe-inline while page uses inline scripts — all page JS was dead; added it"
-      },
-      {
-       "page": "agniveer/papers/practice-set-19.html",
-       "fix": "CSP script-src lacked unsafe-inline while page uses inline scripts — all page JS was dead; added it"
-      },
-      {
-       "page": "agniveer/papers/practice-set-20.html",
-       "fix": "CSP script-src lacked unsafe-inline while page uses inline scripts — all page JS was dead; added it"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "at": "2026-12-16T21:26:59.648Z",
-   "model": "qwen3.5:9b",
-   "totalFixes": 5,
-   "byAgent": [
-    {
-     "agent": "foresight",
-     "count": 0
-    },
-    {
-     "agent": "questions",
-     "count": 5
-    },
-    {
-     "agent": "content",
-     "count": 0
-    },
-    {
-     "agent": "papers",
-     "count": 0
-    },
-    {
-     "agent": "wikisyllabus",
-     "count": 0
-    },
-    {
-     "agent": "questioncats",
-     "count": 0
-    }
-   ],
-   "details": [
-    {
-     "agent": "questions",
-     "fixes": [
-      {
-       "page": "data/questions",
-       "fix": "Found 226313 thin subtopics (< 15 questions)"
-      },
-      {
-       "page": "accounting-auditing.json",
-       "fix": "Generated 6 questions for \"Ledger\" (7 → 13)"
-      },
-      {
-       "page": "accounting-auditing.json",
-       "fix": "Generated 6 questions for \"Subrogation\" (7 → 13)"
-      },
-      {
-       "page": "data/questions",
-       "fix": "Merged 51 overlapping subtopics into correct categories"
-      },
-      {
-       "page": "data/questions",
-       "fix": "Generated 12 new exam questions via LLM"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "at": "2026-12-16T23:53:13.958Z",
-   "model": "qwen3.5:9b",
-   "totalFixes": 0,
-   "byAgent": [
-    {
-     "agent": "mainsfresh",
-     "count": 0
-    }
-   ],
-   "details": []
-  },
-  {
    "at": "2026-12-17T00:02:03.288Z",
    "model": "qwen3.5:9b",
    "totalFixes": 1,
@@ -541,8 +232,116 @@
      ]
     }
    ]
+  },
+  {
+   "at": "2026-12-17T02:59:17.152Z",
+   "model": "qwen3.5:9b",
+   "totalFixes": 1,
+   "byAgent": [
+    {
+     "agent": "mainsfresh",
+     "count": 1
+    }
+   ],
+   "details": [
+    {
+     "agent": "mainsfresh",
+     "fixes": [
+      {
+       "page": "data/mains-fresh.json",
+       "kind": "mainsfresh",
+       "fix": "Shipped practice question ci-mxqyw6vd-qvrp (gs2, 10 marks): The National Human Rights Commission is often described as a 'toothless tiger' — high on moral authority, low on enforce",
+       "model": "hosted"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "2026-12-17T03:50:52.815Z",
+   "model": "qwen3.5:9b",
+   "totalFixes": 1,
+   "byAgent": [
+    {
+     "agent": "mainsfresh",
+     "count": 1
+    }
+   ],
+   "details": [
+    {
+     "agent": "mainsfresh",
+     "fixes": [
+      {
+       "page": "data/mains-fresh.json",
+       "kind": "mainsfresh",
+       "fix": "Shipped practice question ci-mxr0pqv4-z251 (gs3, 10 marks): The India Semiconductor Mission (2021) has drawn investment into assembly and testing, but a commercial fabrication base",
+       "model": "hosted"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "2026-12-17T04:03:14.435Z",
+   "model": "qwen3.5:9b",
+   "totalFixes": 0,
+   "byAgent": [
+    {
+     "agent": "mainsfresh",
+     "count": 0
+    }
+   ],
+   "details": []
+  },
+  {
+   "at": "2026-12-17T04:14:32.139Z",
+   "model": "qwen3.5:9b",
+   "totalFixes": 0,
+   "byAgent": [
+    {
+     "agent": "mainsfresh",
+     "count": 0
+    }
+   ],
+   "details": []
+  },
+  {
+   "at": "2026-12-17T04:22:44.149Z",
+   "model": "qwen3.5:9b",
+   "totalFixes": 0,
+   "byAgent": [
+    {
+     "agent": "mainsfresh",
+     "count": 0
+    }
+   ],
+   "details": []
+  },
+  {
+   "at": "2026-12-17T04:29:56.571Z",
+   "model": "qwen3.5:9b",
+   "totalFixes": 0,
+   "byAgent": [
+    {
+     "agent": "mainsfresh",
+     "count": 0
+    }
+   ],
+   "details": []
+  },
+  {
+   "at": "2026-12-17T04:37:41.249Z",
+   "model": "qwen3.5:9b",
+   "totalFixes": 0,
+   "byAgent": [
+    {
+     "agent": "mainsfresh",
+     "count": 0
+    }
+   ],
+   "details": []
   }
  ],
- "lastRun": "2026-12-17T01:44:02.103Z",
+ "lastRun": "2026-12-17T04:37:41.249Z",
  "model": "qwen3.5:9b"
 }
