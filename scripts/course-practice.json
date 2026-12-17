@@ -339582,6 +339582,114 @@
         }
       ],
       "sol": "The lesson states that logarithmic amplifiers use a bipolar junction transistor or a diode in the feedback path to exploit the exponential relationship between collector current and base-emitter voltage. This produces an output voltage proportional to the natural logarithm of the input voltage. Such circuits are used for signal compression in systems with wide dynamic range. The second option matches the stated operating principle."
+    },
+    {
+      "id": 106,
+      "text": "A low-dropout regulator uses a MOSFET pass element. According to the lesson, how should its dropout voltage be treated in design?",
+      "options": [
+        {
+          "l": "a",
+          "t": "It is a fixed datasheet constant independent of load current.",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "It is load-current dependent, approximately I_load × R_DS(on), and must be checked at maximum load.",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "It equals the bandgap reference voltage divided by the load current.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "It is set only by the thermal shutdown threshold.",
+          "c": false
+        }
+      ],
+      "sol": "The lesson explicitly warns not to treat LDO dropout as fixed. For a MOSFET pass element, dropout is V_dropout = I_load × R_DS(on), so it rises with load current. Therefore the worst case occurs at maximum load and must be verified there. Options 0 and 3 contradict this; option 2 invents a relation to bandgap voltage. This is a practical power-supply design check."
+    },
+    {
+      "id": 107,
+      "text": "An amplifier has several independent input-referred noise sources. How is the total input-referred noise voltage determined?",
+      "options": [
+        {
+          "l": "a",
+          "t": "By adding the RMS noise voltages arithmetically.",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "By taking the root-sum-square of all contributing sources referred to the input.",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "By using only the largest noise source and ignoring the rest.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "By multiplying the thermal and shot noise spectral densities.",
+          "c": false
+        }
+      ],
+      "sol": "The lesson states that total input-referred noise voltage is the root-sum-square of all contributing sources referred to the input terminals. Independent noise voltages add in quadrature, not arithmetically, because their powers add. The largest-source-only and product methods are not valid. This RSS procedure applies after each source has been referred to the input."
+    },
+    {
+      "id": 108,
+      "text": "According to the lesson, which data converter architecture has zero-cycle latency, meaning the output is available after conversion?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Pipeline ADC",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "SAR ADC",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "ΣΔ ADC",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Oversampling ΣΔ ADC with digital decimation filter",
+          "c": false
+        }
+      ],
+      "sol": "The lesson contrasts ADC latencies: pipeline ADCs have multi-cycle latency, SAR ADCs have zero-cycle latency with output available after conversion, and ΣΔ ADCs have high latency because of digital decimation filtering. Therefore SAR is the correct choice. The ΣΔ options are high-latency, and pipeline is multi-cycle."
+    },
+    {
+      "id": 109,
+      "text": "For a two-port RF amplifier, which expression gives the Rollett stability factor K?",
+      "options": [
+        {
+          "l": "a",
+          "t": "K = (1 - |S11|^2 - |S22|^2 + |Δ|^2) / (2|S12 S21|), where Δ = S11S22 - S12S21",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "K = (1 + |S11|^2 + |S22|^2 - |Δ|^2) / (2|S12 S21|)",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "K = |S21|^2 / ((1 - |S11|^2)(1 - |S22|^2))",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "K = (1 - |S11|^2)(1 - |S22|^2) / |S12 S21|",
+          "c": false
+        }
+      ],
+      "sol": "The lesson defines the Rollett stability factor as K = (1 - |S11|^2 - |S22|^2 + |Δ|^2)/(2|S12S21|), with Δ = S11S22 - S12S21. This K is used with |Δ| to assess unconditional stability. Option 2 is the unilateral transducer gain formula, not K. Options 1 and 3 alter the signs or denominator and are not the stated expression."
     }
   ],
   "electronics/digital-circuits": [
@@ -339719,6 +339827,141 @@
         }
       ],
       "sol": "The lesson states that digital signals must not cross the analog ground plane split. If they must cross, a bridge capacitor provides a return path for high-frequency components. The analog and digital ground planes should be separated and joined at a single point near the power supply entry or converter ground pins, not at many points. High-frequency decoupling capacitors should be placed as close as possible to each power pin with minimal loop inductance. Therefore the correct practice is to use a bridge capacitor."
+    },
+    {
+      "id": 106,
+      "text": "Which statement correctly distinguishes setup and hold violation fixes in static timing analysis?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Setup violations are independent of clock period and are fixed by inserting delay buffers in the data path.",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Hold violations can always be fixed by increasing the clock period.",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Setup violations can be fixed by reducing combinational delay or increasing clock period, while hold violations require delay buffers and are independent of clock period.",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "Positive clock skew always tightens both setup and hold checks.",
+          "c": false
+        }
+      ],
+      "sol": "The lesson states that the setup check requires T clk ≥ t clk-to-q + t comb + t setup + t skew. Therefore setup violations can be removed by reducing combinational delay, increasing clock period, or retiming. The hold check requires t clk-to-q + t comb ≥ t hold + t skew, so hold violations are independent of clock period and must be fixed by inserting delay buffers in the data path. Positive skew relaxes setup but tightens hold, not both. Hence option C is correct."
+    },
+    {
+      "id": 107,
+      "text": "For a multi-bit data bus crossing from one asynchronous clock domain to another, which approach is recommended to avoid data incoherence?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Use one single flip-flop synchronizer per bit and rely on equal routing delays.",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Use Gray coding when only one bit toggles per transition, or use a handshake protocol or asynchronous FIFO with Gray-coded pointers.",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Connect the bus directly and constrain it as a false path in STA.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Pass the bus through combinational logic before synchronizing each bit separately.",
+          "c": false
+        }
+      ],
+      "sol": "The lesson explains that simple synchronizers on multi-bit buses cause data incoherence because bits resolve at different times. Recommended solutions are: Gray coding the bus so only one bit toggles per transition, then synchronizing the Gray code; a request/acknowledge handshake with the request synchronized to the destination domain; or an asynchronous FIFO with dual-clock memory and Gray-coded read/write pointers. A single flip-flop per bit is not sufficient for control signals and does not solve multi-bit incoherence. Therefore option B is correct."
+    },
+    {
+      "id": 108,
+      "text": "In power gating, what is the correct wake-up sequence for a powered-down domain?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Assert isolation, turn on sleep transistors with a staggered ramp, wait for supply stabilization, release isolation, then restore retained state.",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "Turn on sleep transistors, release isolation, restore retained state, assert isolation, then wait for supply stabilization.",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Restore retained state, assert isolation, release isolation, turn on sleep transistors, then wait for supply stabilization.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Release isolation, turn on sleep transistors, assert isolation, restore retained state, then wait for supply stabilization.",
+          "c": false
+        }
+      ],
+      "sol": "The lesson lists the wake-up sequencing as: (1) asserting isolation, (2) turning on sleep transistors with a staggered ramp to limit inrush current, (3) waiting for supply stabilization, (4) releasing isolation, and (5) restoring retained state. Isolation must be asserted before power is restored so floating outputs from the powered-down domain do not corrupt the powered-up domain. State retention registers preserve critical state but do not replace isolation. Thus option A matches the stated order."
+    },
+    {
+      "id": 109,
+      "text": "Which statement about scan compression in design for testability is correct?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Scan compression changes the functional flip-flop count by replacing them with test-only registers.",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Scan compression removes the need for automatic test pattern generation.",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Scan compression uses multiple short chains with an on-chip decompressor and compactor, reducing test pins and patterns without changing the functional flip-flop count.",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "Scan compression requires all flip-flops to be connected in one long chain to maximize observability.",
+          "c": false
+        }
+      ],
+      "sol": "The lesson states that scan compression uses multiple short chains with an on-chip decompressor/compactor. It does not change the functional flip-flop count, but it reduces test pins and the number of test patterns. It does not eliminate ATPG, and it is not implemented by replacing functional flip-flops with test-only registers. A single long chain is the opposite of compression. Therefore option C is correct."
+    },
+    {
+      "id": 110,
+      "text": "In high-speed SERDES equalization, what are the respective roles of CTLE and DFE?",
+      "options": [
+        {
+          "l": "a",
+          "t": "CTLE is a discrete-time feedback loop cancelling post-cursor ISI, while DFE is a continuous-time analog filter boosting high frequencies.",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "CTLE is a continuous-time analog filter boosting high frequencies, while DFE is a discrete-time feedback loop cancelling post-cursor ISI using decided bits.",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "CTLE and DFE both cancel pre-cursor ISI using analog integration.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "CTLE is used only in the transmitter, while DFE is used only in the clock recovery loop.",
+          "c": false
+        }
+      ],
+      "sol": "The lesson explicitly distinguishes the two: CTLE is a continuous-time analog filter that boosts high frequencies, compensating for channel loss. DFE is a discrete-time feedback loop that cancels post-cursor ISI using previously decided bits. The common mistake is to swap these roles. CTLE is not a discrete-time feedback loop, and DFE is not a continuous-time high-frequency booster. Therefore option B is correct."
     }
   ],
   "mechanical/industrial-engineering": [
@@ -339856,6 +340099,141 @@
         }
       ],
       "sol": "The lesson defines OEE as Availability × Performance × Quality. Availability is Operating Time / Planned Production Time, Quality is Good Count / Total Count, and Performance is (Ideal Cycle Time × Total Count) / Operating Time. Therefore option 2 is the correct expression for Performance. The other options correspond to Availability, Quality, or an inverted time ratio, not Performance."
+    },
+    {
+      "id": 106,
+      "text": "In MTM-1, 1 TMU = 0.0006 minutes. A Reach to a jumbled location (Case E) takes 22 TMU. What is the standard time for this motion?",
+      "options": [
+        {
+          "l": "a",
+          "t": "0.0036 min",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "0.0132 min",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "0.0220 min",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "0.0360 min",
+          "c": false
+        }
+      ],
+      "sol": "1 TMU = 0.0006 min. For Reach Case E, time = 22 × 0.0006 min = 0.0132 min. Equivalently, 22 × 0.036 s = 0.792 s = 0.0132 min. Therefore the correct choice is 0.0132 min."
+    },
+    {
+      "id": 107,
+      "text": "In a multi-echelon supply chain, why is optimizing each echelon with its own local EOQ generally suboptimal?",
+      "options": [
+        {
+          "l": "a",
+          "t": "It assumes infinite production capacity at every echelon",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "It ignores dependent demand and the bullwhip effect from upstream order variance amplification",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "It always selects lot sizes larger than the Wagner-Whitin solution",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "It requires measurement system analysis before lot sizing",
+          "c": false
+        }
+      ],
+      "sol": "In multi-echelon networks, upstream demand is dependent: it is derived from downstream orders, not external customers. A local EOQ optimizes one echelon in isolation and ignores the bullwhip effect, which is the amplification of order variance upstream caused by batching, rationing games, and lead-time variability. MEIO models the network instead. Thus local EOQ is suboptimal because it ignores dependent demand and upstream variance amplification."
+    },
+    {
+      "id": 108,
+      "text": "A process has Cp = 2.0, but its mean is exactly on the upper specification limit. What is the Cpk and approximate scrap level?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Cpk = 2.0 and scrap is negligible",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Cpk = 1.0 and scrap is about 0.3%",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Cpk = 0 and scrap is about 50%",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "Cpk = -1.0 and scrap is about 84%",
+          "c": false
+        }
+      ],
+      "sol": "Cp measures potential capability and ignores centering. Cpk measures actual capability relative to the nearer specification limit. If the mean is exactly on the upper specification limit, the distance to that limit is zero, so Cpk = 0. With the process mean at USL, roughly half the distribution lies above USL, giving about 50% scrap. Hence Cp = 2.0 can coexist with Cpk = 0."
+    },
+    {
+      "id": 109,
+      "text": "For deterministic dynamic demand, which lot-sizing method is exact rather than heuristic?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Silver-Meal",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Part Period Balancing (PPB)",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Wagner-Whitin dynamic programming",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "Single-echelon EOQ",
+          "c": false
+        }
+      ],
+      "sol": "For deterministic dynamic demand, Wagner-Whitin uses dynamic programming and is exact for the lot-sizing problem under the stated assumptions. Silver-Meal and PPB are heuristics and can be suboptimal, especially when holding cost is non-linear or demand is erratic. EOQ is intended for constant demand, not dynamic demand. Therefore Wagner-Whitin is the exact method."
+    },
+    {
+      "id": 110,
+      "text": "What distinguishes a Digital Twin from a Digital Model or Digital Shadow in Industry 4.0?",
+      "options": [
+        {
+          "l": "a",
+          "t": "It is a detailed 3D CAD model of the physical asset",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "It is a static simulation run once during design",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "It requires a live, bidirectional data link and synchronization with the physical asset",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "It stores only historical MES and ERP extracts in a data lake",
+          "c": false
+        }
+      ],
+      "sol": "A Digital Twin is not merely a 3D CAD model or a static simulation. The lesson states that a Digital Twin requires a live, bidirectional data link and synchronization with the physical asset. Without that connection, it is only a Digital Model or Digital Shadow. Therefore the distinguishing feature is the live bidirectional link and synchronization."
     }
   ]
 }

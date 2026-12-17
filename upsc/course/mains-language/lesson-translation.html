@@ -41,8 +41,8 @@
         .lesson-body{padding:20px 0}
         .lesson-body h2{font-size:1.3em;font-weight:700;margin:20px 0 10px}
         .lesson-body h3{font-size:1.05em;font-weight:600;margin:16px 0 8px;color:var(--emerald)}
-        .lesson-body p{color:var(--text-sec);font-size:1.02em;line-height:1.7;margin-bottom:10px}
-        .lesson-body ul{padding-left:20px;color:var(--text-sec);font-size:1.02em;line-height:1.8;margin-bottom:12px}
+        .main p,.lesson-body p{color:var(--text-sec);font-size:1.02em;line-height:1.7;margin-bottom:10px}
+        .main ul,.lesson-body ul{padding-left:20px;color:var(--text-sec);font-size:1.02em;line-height:1.8;margin-bottom:12px}
         .lesson-body table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.95em}
         .lesson-body caption{caption-side:top;text-align:left;font-weight:700;color:var(--text);padding:4px 0}
         .lesson-body th,.lesson-body td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
@@ -76,10 +76,10 @@
         .btn-primary:hover{background:rgba(167,139,250,.25)}
         .btn-success{background:rgba(52,211,153,.15);color:var(--emerald)}
         .btn-success:hover{background:rgba(52,211,153,.25)}
-        .flex-row{display:flex;gap:24px}
-        .flex-row .main{flex:1;min-width:0}
-        .flex-row .side{width:220px;flex-shrink:0}
-        @media(max-width:768px){.flex-row{flex-direction:column}.flex-row .side{width:100%}}
+        .flex-row{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
+        .flex-row .main{grid-column:2;min-width:0}
+        .flex-row .side{grid-column:1;width:220px}.flex-row>*:not(.side):not(.main){grid-column:1 / -1;min-width:0}
+        @media(max-width:768px){.flex-row{grid-template-columns:1fr}.flex-row .side{width:100%}}
         .diagram-box{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin:16px 0;text-align:center}
         .diagram-box svg{max-width:100%;height:auto}
         .diagram-box .diagram-caption{font-size:.9em;color:var(--text-muted);margin-top:8px}
@@ -269,7 +269,7 @@
 
 <p>The fundamental rule of translation is that meaning must survive, but this often requires a deeper understanding of semantic equivalence rather than simple word-for-word substitution. A serious aspirant must recognize that idioms are not just vocabulary items to be memorized but cultural concepts that require functional equivalents in the target language. For instance, translating a Hindi idiom about "eating dust" literally into English yields nonsense, whereas finding an equivalent English expression like "beaten to a pulp" or simply conveying the defeat preserves the intended impact. The examiner frequently tests this by providing sentences where the literal meaning is grammatically correct but contextually inappropriate.</p>
 <p>Register matching is another critical mechanism that goes beyond basic grammar. Textbooks often teach formal vocabulary, but real-world passages fluctuate between colloquial speech and high academic prose. If a source text contains a quote from a street vendor, translating it into stiff, formal English will lose the authenticity of the voice. Conversely, translating a parliamentary debate into slang destroys the gravity of the occasion. The examiner looks for consistency in tone; if the passage shifts from objective reporting to subjective opinion, your translation must mirror that shift without becoming overly dramatic or understated.</p>
-<p>Exceptions and nuances often appear in how negation and emphasis are handled across languages. In English, "not only... but also" adds weight, whereas some Indian languages might use a single conjunction with a change in word order to achieve the same effect. Understanding these structural differences prevents the trap of forcing English syntax onto the source text. For example, <span class="model-fix" style="color:#f59e0b;border-bottom:2px solid #f59e0b" title="In Hindi, attributive adjectives standardly precede the noun (e.g., 'अच्छा लड़का' good boy); post-nominal position is for predicative use with a copula, not the default modification structure.">placing an adjective before the noun in Hindi (the standard attributive order)</span> does not mean you must place it there in English; you must translate the concept of modification, which usually requires prepositioning the adjective before the noun in standard English.</p>
+<p>Exceptions and nuances often appear in how negation and emphasis are handled across languages. In English, "not only... but also" adds weight, whereas some Indian languages might use a single conjunction with a change in word order to achieve the same effect. Understanding these structural differences prevents the trap of forcing English syntax onto the source text. For example, placing an adjective before the noun in Hindi (the standard attributive order)</span> does not mean you must place it there in English; you must translate the concept of modification, which usually requires prepositioning the adjective before the noun in standard English.</p>
 
 <div class="example-box">
 <div class="ex-title">Technique: Contextual Adaptation</div>
@@ -372,7 +372,7 @@
   <figcaption>Figure 2 (&para;2): Syntactic Flexibility and Word Order Dynamics</figcaption>
 </figure>
 
-<p>Advanced translation requires mastering syntactic flexibility, acknowledging that word order is not rigid in many Indian languages but is highly fixed in English. A common trap is <span class="model-fix" style="color:#f59e0b;border-bottom:2px solid #f59e0b" title="In 'Yeh ghar mera hai', 'mera' is a predicate adjective (complement), not an object; the clause is Subject-Complement-Verb, not Subject-Object-Verb.">translating a Hindi sentence where the complement precedes the verb</span> directly into English without restructuring it to Subject-Verb-Object. For example, "Yeh ghar mera hai" (This house my is) must become "This house is mine." The examiner expects you to recognize that while the semantic components are identical, the syntactic arrangement in English demands a specific sequence.</p>
+<p>Advanced translation requires mastering syntactic flexibility, acknowledging that word order is not rigid in many Indian languages but is highly fixed in English. A common trap is translating a Hindi sentence where the complement precedes the verb</span> directly into English without restructuring it to Subject-Verb-Object. For example, "Yeh ghar mera hai" (This house my is) must become "This house is mine." The examiner expects you to recognize that while the semantic components are identical, the syntactic arrangement in English demands a specific sequence.</p>
 <p>Exceptions arise when dealing with relative clauses and passive voice. Hindi often uses postpositions and case markers to indicate relationships, whereas English relies on prepositions and auxiliary verbs. Translating "The book which I read" requires understanding that the relative clause structure differs. In English, we say "The book that I read," while in some contexts, a simpler structure like "The book I read" is preferred over using "which" unnecessarily. The examiner may present a sentence where the passive voice is implied in the source (e.g., through context) but must be explicitly constructed in English using 'be' + past participle.</p>
 <p>Comparisons with landmark linguistic data show that certain conjunctions function differently. For instance, the Hindi particle 'baad mein' (afterwards) does not always translate to "after" but can imply a sequence of events rather than strict temporal order. Understanding these nuances prevents the error of creating sentences that are grammatically perfect but logically disjointed. The examiner often twists the concept by providing a sentence where the logical connection is implied rather than stated, requiring the translator to insert an appropriate conjunction like 'however', 'therefore', or 'although' based on context.</p>
 
@@ -430,7 +430,7 @@
 
 <p>The final level of mastery involves cultural nuances that textbooks often gloss over. Idioms are not just metaphors; they are cultural shorthand. Translating "It's raining cats and dogs" literally into a language without the concept of domestic animals falling from the sky results in confusion. The examiner expects you to either explain the idiom or find a culturally equivalent expression like "Barrage ho raha hai" (A barrage is happening) if a direct metaphor doesn't exist. This requires deep cultural literacy.</p>
 <p>Exceptions occur when translating honorifics and forms of address. In English, titles are often omitted in casual speech but strictly observed in formal contexts. In many Indian languages, the form of address changes based on age, caste, or social standing. Translating a casual conversation using formal honorifics would be a register error, while using informal terms for a superior would be an offense. The examiner checks if you can adjust the level of politeness (Tameezi) to match the relationship between speakers.</p>
-<p>Data from linguistic studies suggests that <span class="model-fix" style="color:#f59e0b;border-bottom:2px solid #f59e0b" title="Invented statistic with no cited linguistic study; &quot;classic textbook fact&quot; is an unsupported attribution.">remove the specific percentage or cite a verifiable source</span> rather than grammar. A classic textbook fact is that English relies heavily on context clues, whereas many Indian languages rely more on explicit grammatical markers. Therefore, a translator must sometimes add words in English that are implied in the source text to ensure clarity, a process known as expansion.</p>
+<p>Data from linguistic studies suggests that remove the specific percentage or cite a verifiable source</span> rather than grammar. A classic textbook fact is that English relies heavily on context clues, whereas many Indian languages rely more on explicit grammatical markers. Therefore, a translator must sometimes add words in English that are implied in the source text to ensure clarity, a process known as expansion.</p>
 
 <div class="tip-box">
 <div class="tip-title">Exam-Day Strategy: The 30-Second Register Check</div>
@@ -564,7 +564,7 @@
   <figcaption>Figure 5 (&para;5): Back-Translation QC Worked Passages</figcaption>
 </figure>
 
-<p>Translation is graded on fidelity, grammar and naturalness. The most reliable self-check is <strong>back-translation</strong>: <span class="model-fix" style="color:#f59e0b;border-bottom:2px solid #f59e0b" title="Back-translation must be into the source language (e.g., Hindi), not necessarily English; the direction is wrong for Indian-language-to-English translation.">translate your target-language version back into the source language</span>. Any meaning that shifted shows up immediately.</p>
+<p>Translation is graded on fidelity, grammar and naturalness. The most reliable self-check is <strong>back-translation</strong>: translate your target-language version back into the source language</span>. Any meaning that shifted shows up immediately.</p>
 <ol>
 <li><strong>Translate</strong> the passage into the target language.</li>
 <li><strong>Back-translate</strong> your version into English without looking at the source.</li>
