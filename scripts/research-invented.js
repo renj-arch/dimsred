@@ -42,6 +42,15 @@ function save() {
 
 const store = load(OUT, { updatedAt: null, note: 'Original alternative methods for invented questions. Each is checked against the key by an independent call.', methods: {} });
 if (!store.methods || typeof store.methods !== 'object') store.methods = {};
+// Prune previously-stored entries that are actually known techniques (copies).
+const KNOWN_TECH = /vedic|japanese|line multipl|lattice|successive discount|cross-?multipl|unit ?digit|cyclicit|quadratic difference|synthetic division|alligation|rule of three|bodmas|trachtenberg|abacus|casting out nines/i;
+let _pruned = 0;
+for (const _k of Object.keys(store.methods)) {
+  const _v = store.methods[_k] || {};
+  const _blob = (String(_v.name || '') + ' ' + String(_v.shortcut || '') + ' ' + (_v.steps || []).join(' ')).toLowerCase();
+  if (KNOWN_TECH.test(_blob)) { delete store.methods[_k]; _pruned++; }
+}
+if (_pruned) console.log('pruned ' + _pruned + ' known-method entr(y/ies) from the store');
 
 function extractJson(text) {
   const i = String(text || '').indexOf('{');
@@ -57,14 +66,12 @@ function extractJson(text) {
   return null;
 }
 
-const SYSTEM = 'You are a methods researcher for an Indian exam site. Given an MCQ, its options and the correct answer, ' +
-  'write an ORIGINAL alternative method that reaches the correct answer by a route a schoolbook never teaches — ' +
-  'exploit the structure of the numbers, a symmetry or invariant, a bounding/ratio insight, a units or dimensional check, ' +
-  'or clean option-elimination. Do NOT restate the standard formula or the textbook derivation; assume the reader knows it. ' +
-  'The method must be the FASTEST safe route a top-rank aspirant could use in the exam hall, and must be verifiable in 2-4 short steps. ' +
-  'Also give a "shortcut": one line (<=120 chars) of the fastest estimation or elimination a topper uses to predict the answer. ' +
-  'Reply JSON only: ' +
-  '{"name":"3-5 words naming the method","seconds":10,"shortcut":"<=120 chars","steps":["step 1","step 2","step 3"]}.';
+const SYSTEM = 'You are an inventing mathematician for an Indian exam site. Given an MCQ, its options and the correct answer, INVENT a brand-new method for reaching the answer. ' +
+  'HARD RULES: (1) Do NOT use, restate, or rename any known/named technique — no Vedic maths, no Japanese/Vedic line or lattice multiplication, no successive-discount formula, no cross-multiplication, no unit-digit cyclicity, no "quadratic difference", no standard identities. If the only route is a known trick, STOP and instead find a genuinely different angle. ' +
+  '(2) The method must be a fresh construction that exploits the SPECIFIC numbers/options in THIS question — the kind of shortcut a person would only discover by staring at these exact figures, not something pre-taught. ' +
+  '(3) Coin a new name for it. (4) It must reach the correct answer in 2-4 short steps. ' +
+  'Also give a "shortcut": one line (<=120 chars) of the single fastest trick. Reply JSON only: ' +
+  '{"name":"3-5 words you coined","seconds":10,"shortcut":"<=120 chars","steps":["step 1","step 2","step 3"],"novel":"why this is not a known method"}.';
 const VERIFY = 'You are an independent verifier. Given the question, the options, the correct answer and a proposed method, ' +
   'does the method actually reach the correct answer, with no wrong step? Reply JSON only: {"ok":true|false,"reason":"<=160 chars"}';
 
@@ -131,6 +138,44 @@ const VERIFY = 'You are an independent verifier. Given the question, the options
       for (const q of inv) { if (q.q && q.a && Array.isArray(q.opts) && q.opts.length >= 2) out.push({ stem: q.q, answer: q.a, options: q.opts, section: q.section || 'lesson', topic: q.section || '', difficulty: '' }); }
     } catch (e) {}
     return out;
+  })()).concat((function () {
+    // EVERY other question bank under data/questions and data/topics — topic
+    // banks, curated, rewritten, topics/*.json, the CA store — so Quant /
+    // Reasoning / English / Math questions get a method wherever they live.
+    // Size-guarded; deduped downstream by normalised stem.
+    const out = [];
+    const SKIP = /archive|search-index|ask-index|papers\.json|-meta\.json$/i;
+    function walk(dir, depth) {
+      if (depth > 3) return;
+      let es; try { es = fs.readdirSync(dir, { withFileTypes: true }); } catch (e) { return; }
+      for (const e of es) {
+        const full = path.join(dir, e.name);
+        if (e.isDirectory()) { walk(full, depth + 1); continue; }
+        if (!/\.json$/.test(e.name) || SKIP.test(e.name)) continue;
+        try { if (fs.statSync(full).size > 25000000) continue; } catch (x) { continue; }
+        let d; try { d = JSON.parse(fs.readFileSync(full, 'utf8').replace(/^\uFEFF/, '')); } catch (x) { continue; }
+        const stack = [d];
+        while (stack.length) {
+          const o = stack.pop();
+          if (Array.isArray(o)) { for (const x of o) stack.push(x); continue; }
+          if (!o || typeof o !== 'object') continue;
+          const text = o.text || o.question || o.q;
+          const opts = Array.isArray(o.options) ? o.options : (Array.isArray(o.opts) ? o.opts : null);
+          if (text && opts && opts.length >= 2) {
+            const os = opts.map((x) => (typeof x === 'string' ? x : (x && (x.text || x.t || x.label)) || ''));
+            let ans = o.answer; if (o.a != null) ans = o.a;
+            if (Array.isArray(o.options)) { const c = o.options.findIndex((x) => x && x.correct === true); if (c >= 0) ans = os[c]; }
+            if (o.correct != null) ans = os[o.correct];
+            if (typeof o.answer === 'number') ans = os[o.answer];
+            if (ans && String(ans).trim()) out.push({ stem: text, answer: String(ans), options: os, section: o.subject || o.category || 'bank', topic: o.topic || '', difficulty: '' });
+          }
+          for (const k of Object.keys(o)) if (o[k] && typeof o[k] === 'object') stack.push(o[k]);
+        }
+      }
+    }
+    walk(path.join(ROOT, 'data', 'questions'), 0);
+    walk(path.join(ROOT, 'data', 'topics'), 0);
+    return out;
   })());
   const seen = new Set();
   return all.filter((q) => {
@@ -163,6 +208,10 @@ const VERIFY = 'You are an independent verifier. Given the question, the options
       ok = !!(v && v.ok === true);
     } catch (e) { console.log('  verify failed: ' + e.message); continue; }
     if (!ok) { console.log('  method rejected for: ' + q.stem.slice(0, 60)); continue; }
+    // Novelty gate: reject anything that is a renamed known technique.
+    const KNOWN = /vedic|japanese|line multipl|lattice|successive discount|cross-?multipl|unit ?digit|cyclicit|quadratic difference|synthetic division|alligation|rule of three|bodmas|trachtenberg|abacus|casting out nines/i;
+    const nov = (String(m.name || '') + ' ' + String(m.shortcut || '') + ' ' + (m.steps || []).join(' ')).toLowerCase();
+    if (KNOWN.test(nov)) { console.log('  rejected (known method): ' + String(m.name || '').slice(0, 50)); continue; }
     store.methods[keyOf(q.stem)] = {
       name: clean(m.name).slice(0, 80),
       seconds: parseInt(m.seconds, 10) || 10,
