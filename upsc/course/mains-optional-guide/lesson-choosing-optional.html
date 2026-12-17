@@ -41,8 +41,8 @@
         .lesson-body{padding:20px 0}
         .lesson-body h2{font-size:1.3em;font-weight:700;margin:20px 0 10px}
         .lesson-body h3{font-size:1.05em;font-weight:600;margin:16px 0 8px;color:var(--emerald)}
-        .lesson-body p{color:var(--text-sec);font-size:1.02em;line-height:1.7;margin-bottom:10px}
-        .lesson-body ul{padding-left:20px;color:var(--text-sec);font-size:1.02em;line-height:1.8;margin-bottom:12px}
+        .main p,.main p,.lesson-body p{color:var(--text-sec);font-size:1.02em;line-height:1.7;margin-bottom:10px}
+        .main ul,.main ul,.lesson-body ul{padding-left:20px;color:var(--text-sec);font-size:1.02em;line-height:1.8;margin-bottom:12px}
         .example-box{background:rgba(96,165,250,.04);border-left:3px solid var(--purple,#a78bfa);padding:14px 16px;margin:12px 0;border-radius:0 8px 8px 0}
         .example-box .ex-title{font-weight:600;font-size:.9em;color:var(--pureple,#a78bfa);margin-bottom:4px}
         .example-box .ex-text{font-size:.9em;color:var(--text-sec);line-height:1.6}
@@ -72,10 +72,10 @@
         .btn-primary:hover{background:rgba(167,139,250,.25)}
         .btn-success{background:rgba(52,211,153,.15);color:var(--emerald)}
         .btn-success:hover{background:rgba(52,211,153,.25)}
-        .flex-row{display:flex;gap:24px}
-        .flex-row .main{flex:1;min-width:0}
-        .flex-row .side{width:220px;flex-shrink:0}
-        @media(max-width:768px){.flex-row{flex-direction:column}.flex-row .side{width:100%}}
+        .flex-row{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
+        .flex-row .main{grid-column:2;min-width:0}
+        .flex-row .side{grid-column:1;width:220px}.flex-row>*:not(.side):not(.main){grid-column:1 / -1;min-width:0}
+        @media(max-width:768px){.flex-row{grid-template-columns:1fr}.flex-row .side{width:100%}}
         .diagram-box{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin:16px 0;text-align:center}
         .diagram-box svg{max-width:100%;height:auto}
         .diagram-box .diagram-caption{font-size:.9em;color:var(--text-muted);margin-top:8px}
@@ -226,7 +226,7 @@
   <figcaption>Figure 2 (&para;2): Choosing an Optional Subject — Framework and Considerations</figcaption>
 </figure>
 
-<p>The optional subject carries 500 marks (2 papers, 250 each) in UPSC Mains — <span class="model-fix" style="color:#f59e0b;border-bottom:2px solid #f59e0b" title="Total marks for UPSC Civil Services Examination is 2025 (Written 1750 + Interview 275), not 3500. The optional's share is ~24.7%, not 14%."><span class="model-fix" style="color:#f59e0b;border-bottom:2px solid #f59e0b" title="Wrong total marks and percentage. UPSC Mains written is 1750 marks, Interview 275, total 2025. Optional is 500 marks. 500/2025 = 24.69% ≈ 24.7%, but the phrase 'total 2025 marks' incorrectly implies the optional is part of a 2025-mark written component. The optional 500 marks are included in the 175"><span class="model-fix" style="color:#f59e0b;border-bottom:2px solid #f59e0b" title="The total marks for UPSC Mains + Interview is 2025 (1750 written + 275 interview). The optional is 500 marks, which is 500/2025 = 24.69% ≈ 24.7%. However, the phrasing &quot;total 2025 marks (Written 1750 including optional 500 + Interview 275)&quot; is confusing: the written total is 1750, which already incl">about 24.7% of the total 2025 marks (Written 1750, which includes optional 500, + Interview 275)</span></span></span>. Choosing wisely can significantly improve your final rank.</p>
+<p>The optional subject carries 500 marks (2 papers, 250 each) in UPSC Mains — about 24.7% of the total 2025 marks (Written 1750, which includes optional 500, + Interview 275)</span></span></span>. Choosing wisely can significantly improve your final rank.</p>
 <ul>
 <li><strong>Key factors in choosing:</strong>
   <ul>
