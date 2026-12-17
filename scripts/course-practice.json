@@ -342797,5 +342797,632 @@
       ],
       "sol": "Minimizing ΔT by increasing area often means smaller flow passages, which increases friction and pressure drop. The total irreversibility has contributions from both finite temperature difference and pressure drop, so the sum ΔT + ΔP has a minimum. Optimizing only for ΔT can lead to excessive pumping power and lower Second Law efficiency. Therefore option 0 is correct; pressure drop is not negligible, and Second Law efficiency depends on total entropy generation, not only ΔT."
     }
+  ],
+  "engineering-foundations/basics-electronics-instrumentation": [
+    {
+      "id": 101,
+      "text": "A linear resistor in an instrumentation circuit has a voltage drop of 12 V across it and a current of 0.25 A through it. Using Ohm's law as stated in the lesson, what is its resistance?",
+      "options": [
+        {
+          "l": "a",
+          "t": "3 Ω",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "12.25 Ω",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "48 Ω",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "0.0208 Ω",
+          "c": false
+        }
+      ],
+      "sol": "Ohm's law states that V = I × R, where V is the voltage drop, I is the current, and R is the resistance. Rearranging gives R = V / I. Substituting the given values: R = 12 V / 0.25 A = 48 Ω. The other options result from incorrect operations such as dividing current by voltage or adding voltage and current. The lesson also notes that resistors limit current and dissipate energy as heat, so the power rating must not be exceeded."
+    },
+    {
+      "id": 102,
+      "text": "A 10 μF capacitor has a voltage across it changing at a rate of 200 V/s. According to the lesson relationship I = C × dV/dt, what current flows through the capacitor?",
+      "options": [
+        {
+          "l": "a",
+          "t": "0.5 mA",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "2 mA",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "20 mA",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "2000 mA",
+          "c": false
+        }
+      ],
+      "sol": "The capacitor current is given by I = C × dV/dt. Here C = 10 μF = 10 × 10^-6 F and dV/dt = 200 V/s. Therefore I = 10 × 10^-6 × 200 = 2 × 10^-3 A = 2 mA. The lesson explains that capacitor current depends on the time rate of change of voltage, which is why capacitors can block direct current while allowing alternating current to pass and can be used in filtering and timing circuits."
+    },
+    {
+      "id": 103,
+      "text": "According to the lesson, an inductor stores electrical energy in which form while current passes through its coil?",
+      "options": [
+        {
+          "l": "a",
+          "t": "An electrostatic field between parallel plates",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "A magnetic field around the coil",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Thermal energy in the dielectric",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Chemical energy in the core material",
+          "c": false
+        }
+      ],
+      "sol": "The lesson states that inductors are passive components formed by winding a conductive wire, often around a ferromagnetic or air core, to create a coil that stores electrical energy in a magnetic field when an electric current passes through it. The electrostatic field between parallel plates describes a capacitor, not an inductor. Thermal energy is associated with resistor heating, and chemical energy is not the storage mechanism described for inductors in the lesson."
+    },
+    {
+      "id": 104,
+      "text": "Which analog-to-digital converter architecture uses a massive array of parallel comparators and resistive voltage dividers to compare the input voltage against all possible reference levels simultaneously in a single clock cycle?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Successive approximation register converter",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Flash analog-to-digital converter",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "R-2R ladder digital-to-analog converter",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Dual-slope integrating converter",
+          "c": false
+        }
+      ],
+      "sol": "The lesson describes the flash analog-to-digital converter as using a massive array of parallel comparators and resistive voltage dividers to compare the input voltage against all possible reference voltage levels simultaneously. It completes the entire conversion in a single clock cycle, at the cost of high power consumption and circuit complexity. The successive approximation register converter uses a binary search algorithm and requires one clock cycle per bit, while the R-2R ladder is a digital-to-analog converter topology, not an ADC architecture."
+    },
+    {
+      "id": 105,
+      "text": "In a 4-20 mA two-wire industrial current loop, why is the zero-scale measurement represented by 4 mA rather than 0 mA?",
+      "options": [
+        {
+          "l": "a",
+          "t": "To increase the loop supply voltage",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "To provide live-zero capability so broken wires or power failures are detected when current falls to zero",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "To allow alternating current to pass through the loop",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "To eliminate the need for shielded twisted-pair cables",
+          "c": false
+        }
+      ],
+      "sol": "The lesson states that setting the zero baseline at 4 mA rather than 0 mA provides live-zero capability. This allows the monitoring system to immediately detect broken wires or power failures when the loop current drops entirely to zero. The 4-20 mA current loop is used because current signals are immune to voltage drops across long cable runs, and shielding is still needed to mitigate electromagnetic interference. The 4 mA baseline is not for increasing supply voltage or allowing alternating current."
+    },
+    {
+      "id": 106,
+      "text": "An op-amp has a slew rate of 0.5 V/µs and is required to produce a 10 V peak-to-peak sinusoidal output. Using f_max = SR/(2πV_p), what is the maximum undistorted frequency?",
+      "options": [
+        {
+          "l": "a",
+          "t": "15.9 kHz",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "31.8 kHz",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "100 kHz",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "1 MHz",
+          "c": false
+        }
+      ],
+      "sol": "For 10 V peak-to-peak, V_p = 5 V. Convert SR: 0.5 V/µs = 0.5 × 10^6 V/s. Then f_max = (0.5 × 10^6)/(2π × 5) = 0.5 × 10^6/31.416 ≈ 15,915 Hz ≈ 15.9 kHz. The lesson notes that a 1 MHz GBW op-amp with 0.5 V/µs cannot output a 10 V pp sine at 100 kHz because that would require 3.14 V/µs; this confirms slew rate, not small-signal GBW, sets the large-signal limit."
+    },
+    {
+      "id": 107,
+      "text": "In a classic three-op-amp instrumentation amplifier, what determines CMRR and what does the external gain resistor R_G tolerance affect?",
+      "options": [
+        {
+          "l": "a",
+          "t": "R_G tolerance dominates CMRR; internal resistors affect only gain accuracy",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "CMRR is set by internal laser-trimmed resistors and matching of the two input-stage gains; R_G tolerance affects gain accuracy, not CMRR",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "CMRR is set by the four external resistors of the output difference stage; R_G sets only bandwidth",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "R_G directly sets CMRR because it controls the input-stage common-mode gain",
+          "c": false
+        }
+      ],
+      "sol": "The lesson states that in a 3-op-amp In-Amp, CMRR is determined by internal laser-trimmed resistors and the matching of the two input-stage gains. The external gain resistor R_G tolerance affects gain accuracy, not CMRR. This is the inverse of a 1-op-amp difference amplifier, where external resistor matching dominates CMRR. Therefore option B is correct; options A and D incorrectly assign CMRR to R_G, and C misstates the output-stage resistor role."
+    },
+    {
+      "id": 108,
+      "text": "For a precision band-pass filter with Q > 10, why does the lesson warn against choosing Sallen-Key merely because it is 'simpler'?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Sallen-Key has lower component count but no sensitivity to tolerance",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "High-Q Sallen-Key designs have extreme sensitivity to component tolerance and op-amp GBW limitations; MFB or state-variable biquad topologies are mandatory for high-Q precision filtering",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Sallen-Key cannot realize any band-pass response",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "MFB and state-variable topologies are only for low-Q filters",
+          "c": false
+        }
+      ],
+      "sol": "The lesson explicitly warns that selecting Sallen-Key for a high-Q (>10) band-pass filter because it is 'simpler' ignores the extreme sensitivity to component tolerance and op-amp GBW limitations. For high-Q precision filtering, MFB or State-Variable (Biquad) topologies are mandatory. Thus option B captures the design constraint. Option A is false because Sallen-Key is sensitive; C is too absolute; D reverses the guidance."
+    },
+    {
+      "id": 109,
+      "text": "Why can an unbuffered voltage reference with high output impedance cause non-linear INL/DNL errors in a SAR ADC?",
+      "options": [
+        {
+          "l": "a",
+          "t": "The SAR reference pin draws dynamic current spikes during conversion, so reference voltage sags differentially per bit decision",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "The reference must be AC-coupled to the SAR input",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "High output impedance improves load regulation and removes bit-decision spikes",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "INL/DNL errors are caused only by digital isolator pulse-width distortion",
+          "c": false
+        }
+      ],
+      "sol": "The lesson states that a SAR ADC reference pin draws dynamic current spikes during conversion. If the voltage reference has poor load regulation or high output impedance without a buffer, the reference voltage sags differentially per bit decision. This creates non-linear INL/DNL errors that calibration cannot easily fix. Option A matches this mechanism. Options B and C contradict the lesson, and D confuses ADC reference behavior with digital isolation timing."
+    },
+    {
+      "id": 110,
+      "text": "In a high-speed SPI link (>20 MHz) that crosses a digital isolation barrier, what timing problem does the lesson identify?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Digital isolators are transparent wires, so no timing budget is needed",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Cascaded isolators double propagation delay, and round-trip delay can violate the MCU's MISO setup time, requiring dummy cycles or a slower clock",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Split ground planes eliminate propagation delay and pulse-width distortion",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Creepage and clearance distances set the SPI clock frequency directly",
+          "c": false
+        }
+      ],
+      "sol": "The lesson notes that isolators have propagation delay (10-50 ns) and pulse-width distortion. Cascading two isolators doubles the delay. In high-speed SPI (>20 MHz), the round-trip delay through isolators can violate the MCU's setup time for MISO data, so dummy cycles or a slower clock may be required. Option B states this. Option A is false because isolators are not transparent; C is false because layout does not remove delay/PWD; D confuses safety spacing with timing."
+    }
+  ],
+  "workshop/digital-workplace": [
+    {
+      "id": 101,
+      "text": "In a workshop workstation, which component provides volatile, high-speed temporary storage for data currently in use, so its contents vanish when power is lost?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Central Processing Unit",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Random Access Memory",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Solid State Drive",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Ethernet switch",
+          "c": false
+        }
+      ],
+      "sol": "The lesson states that Random Access Memory provides volatile, high-speed temporary storage for data currently in use, and all information held in it vanishes when the machine loses power. The Central Processing Unit is the primary calculation engine that executes program instructions. A Solid State Drive is a permanent storage device using flash memory. An Ethernet switch is networking hardware, not temporary memory. Therefore, the correct component is Random Access Memory."
+    },
+    {
+      "id": 102,
+      "text": "A technician is choosing storage for a mobile diagnostic laptop used directly on the workshop floor. According to the lesson, why is a Solid State Drive preferable to a mechanical Hard Disk Drive in this environment?",
+      "options": [
+        {
+          "l": "a",
+          "t": "It stores data permanently without any power source.",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "It has no moving parts and is therefore more resistant to mechanical shock and vibration.",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "It provides volatile temporary storage that clears automatically.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "It eliminates the need for an operating system or device drivers.",
+          "c": false
+        }
+      ],
+      "sol": "The lesson explains that Solid State Drives use flash memory chips and contain no moving parts, unlike mechanical Hard Disk Drives with spinning magnetic platters. Because there are no moving parts, Solid State Drives are considerably more reliable in high-vibration workshop environments where mechanical shocks can damage traditional hard drives. They do not store data without power, they are not volatile temporary storage, and they do not remove the need for an operating system or device drivers. Thus, the correct reason is their resistance to mechanical shock and vibration."
+    },
+    {
+      "id": 103,
+      "text": "Why does the lesson recommend consistent file naming conventions in a digital workshop?",
+      "options": [
+        {
+          "l": "a",
+          "t": "They allow the operating system to replace device drivers automatically.",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "They prevent accidental overwriting of critical manufacturing parameters and help team members locate logs or safety protocols quickly.",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "They convert mechanical hard drives into solid state drives.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "They ensure all data is stored only in volatile RAM.",
+          "c": false
+        }
+      ],
+      "sol": "The lesson states that disciplined file management involves organizing files into a logical hierarchy of folders and subfolders. Establishing consistent naming conventions prevents the accidental overwriting of critical manufacturing parameters and ensures that team members can quickly locate specific maintenance logs or safety protocols during an emergency audit. Naming conventions do not install or replace device drivers, do not change hardware types, and do not cause data to be stored only in volatile RAM. Therefore, the correct purpose is preventing overwrites and enabling quick location of files."
+    },
+    {
+      "id": 104,
+      "text": "A barcode scanner and a label maker are connected to a workshop computer. What must be properly installed to ensure seamless communication between these peripherals and the host operating system?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Matching device drivers",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "A second CPU",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "A cloud backup account",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "A Graphical User Interface only",
+          "c": false
+        }
+      ],
+      "sol": "The lesson states that peripheral devices such as label makers, barcode scanners, and USB-based data acquisition modules must be properly installed with matching device drivers to ensure seamless communication with the host operating system. A second CPU is not required for peripheral communication. A cloud backup account relates to data backup, not device communication. A Graphical User Interface alone does not provide the required driver-level communication. Therefore, matching device drivers are the correct requirement."
+    },
+    {
+      "id": 105,
+      "text": "Which option correctly states the industry-standard backup rule described in the lesson?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Keep one copy on a single storage medium and never test restoration.",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Maintain at least three total copies across two different storage media, with at least one copy off-site or in the cloud.",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Store all backups only on the same workshop terminal to avoid internet use.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Make backups only during operational hours to capture live machine logs.",
+          "c": false
+        }
+      ],
+      "sol": "The lesson describes the industry standard backup rule as maintaining at least three total copies of data, distributed across two different storage media, with at least one copy stored securely off-site or in the cloud. It also states that regular automated backups should be scheduled during non-operational hours and that restoration must be tested periodically. Keeping one copy, storing all backups on the same terminal, or backing up only during operational hours contradicts the lesson. Therefore, the correct statement is the three-two-one arrangement with one off-site or cloud copy."
+    },
+    {
+      "id": 106,
+      "text": "A workshop technician writes an internal automation script for inventory workflows. Which practice is recommended by the lesson for handling macro security and trust?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Enable all macros from any network share so the script runs without prompts.",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Digitally sign the code using an organizational certificate or store macros in trusted repository locations designated by the systems administrator.",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Assume that recording a macro automatically produces secure, robust enterprise code.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Disable macro security settings on all workshop terminals to avoid approval delays.",
+          "c": false
+        }
+      ],
+      "sol": "The lesson explains that macros can execute system-level commands, modify local files, and interact with network shares, so office suites provide macro security settings. Unsigned or untrusted macros are often disabled by default or require explicit approval. Technicians writing internal automation scripts should digitally sign their code using an organizational certificate or store macros in trusted repository locations designated by the systems administrator. The lesson also warns against assuming that a recorded macro is secure and robust without review or optimization. Enabling all macros or disabling security settings increases risk rather than following the recommended trust model."
+    },
+    {
+      "id": 107,
+      "text": "During a multi-station inventory audit, a workshop finds duplicated data records and synchronization errors. The lesson attributes this to confusing flat-file spreadsheet storage with relational database normalization. Which action best addresses the underlying problem?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Rely on manual file-naming conventions such as final_revised.docx to distinguish records.",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Normalize the inventory data into relational tables so that duplication is reduced and synchronization errors are avoided.",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Use file hashes alone to guarantee confidentiality of the inventory records.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Allow standard operator accounts to modify system-level configurations on each station.",
+          "c": false
+        }
+      ],
+      "sol": "The lesson identifies confusing flat-file spreadsheet storage with relational database normalization as a common trap. That confusion leads to duplicated data records and synchronization errors during multi-station inventory audits. Relational normalization structures data to reduce duplication and inconsistency, which directly addresses the audit problem. Manual file-naming conventions are separately criticized because they can cause accidental overwrites and confusion. File hashes alone do not provide confidentiality, and allowing standard operator accounts to modify system-level configurations violates least privilege. Therefore, normalization is the appropriate corrective action."
+    },
+    {
+      "id": 108,
+      "text": "Workshop terminals must exchange proprietary blueprints with an external cloud server. According to the lesson, which measure is needed to protect confidentiality during this communication?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Rely on file hashes alone because they protect the blueprint contents from interception.",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Use encrypted communication protocols such as TLS between the terminals and the cloud server.",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Mount unverified USB storage drives to transfer the blueprints more quickly.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Disable local endpoint security policies to avoid interference with the cloud connection.",
+          "c": false
+        }
+      ],
+      "sol": "The lesson states that connecting workshop terminals to external cloud servers without encrypted communication protocols can expose proprietary blueprints to interception. It specifically notes that encryption such as TLS is needed for confidentiality, and that relying on file hashes alone does not provide confidentiality. Hashes may help verify integrity, but they do not hide the blueprint contents from interception. Mounting unverified USB drives and disabling endpoint security policies are listed as dangerous practices that bypass malware defenses. Therefore, encrypted communication such as TLS is the required measure for confidentiality."
+    }
+  ],
+  "mechanical/fluid-mechanics-me": [
+    {
+      "id": 101,
+      "text": "The continuum hypothesis is valid for engineering analysis when the Knudsen number, defined as the ratio of molecular mean free path to a characteristic physical length scale, is:",
+      "options": [
+        {
+          "l": "a",
+          "t": "much less than unity",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "approximately equal to unity",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "much greater than unity",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "equal to the Reynolds number",
+          "c": false
+        }
+      ],
+      "sol": "The lesson states that the continuum hypothesis holds when the Knudsen number is much less than unity. This means the molecular mean free path is very small compared with the characteristic length, so discrete molecular structure can be ignored and properties such as density, pressure, temperature, and velocity can be treated as continuous field variables."
+    },
+    {
+      "id": 102,
+      "text": "For a U-tube manometer using a manometric fluid of density ρm, the governing hydrostatic relation stated in the lesson is:",
+      "options": [
+        {
+          "l": "a",
+          "t": "p₁ + ρ₁gh₁ = p₂ + ρ₂gh₂ + ρmghm",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "p₁ − ρ₁gh₁ = p₂ − ρ₂gh₂ − ρmghm",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "p₁ + ρmghm = p₂ + ρ₁gh₁ + ρ₂gh₂",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "p₁ = p₂ + (ρm − ρ₁)ghm",
+          "c": false
+        }
+      ],
+      "sol": "The U-tube manometer equation is obtained by balancing hydrostatic pressure through the two legs and the manometric fluid column. The lesson gives p₁ + ρ₁gh₁ = p₂ + ρ₂gh₂ + ρmghm. The other options either reverse signs or omit one of the fluid columns, so they do not represent the stated general manometer relation."
+    },
+    {
+      "id": 103,
+      "text": "For air with γ = 1.4, the critical pressure ratio p*/p₀ at Mach number Ma = 1 is:",
+      "options": [
+        {
+          "l": "a",
+          "t": "0.528",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "0.833",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "0.634",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "1.000",
+          "c": false
+        }
+      ],
+      "sol": "At sonic conditions Ma = 1, the critical pressure ratio is p*/p₀ = [2/(γ+1)]^(γ/(γ−1)). For air, γ = 1.4, so p*/p₀ = [2/2.4]^3.5 = 0.528. The value 0.833 is T*/T₀, 0.634 is ρ*/ρ₀, and 1.000 would correspond to no change from stagnation pressure."
+    },
+    {
+      "id": 104,
+      "text": "A convergent nozzle discharges air from a reservoir. The back pressure is lowered until the throat reaches Ma = 1. If the back pressure is lowered further, the mass flow rate through the nozzle:",
+      "options": [
+        {
+          "l": "a",
+          "t": "remains constant because the flow is choked",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "increases linearly with further pressure reduction",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "decreases toward zero",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "becomes supersonic throughout the convergent nozzle",
+          "c": false
+        }
+      ],
+      "sol": "In one-dimensional isentropic flow, the throat is the only location where Ma = 1 can occur. Once the convergent nozzle reaches Ma = 1 at the throat, the flow is choked. Further reduction in back pressure does not increase the mass flow rate; the maximum mass flow rate per unit area is fixed by the reservoir stagnation conditions and γ."
+    },
+    {
+      "id": 105,
+      "text": "In Fanno flow of a subsonic gas through a constant-area duct, friction causes the Mach number to:",
+      "options": [
+        {
+          "l": "a",
+          "t": "increase toward Ma = 1",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "decrease toward Ma = 0",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "remain constant at the inlet value",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "jump discontinuously to supersonic flow",
+          "c": false
+        }
+      ],
+      "sol": "Fanno flow models adiabatic flow with friction in a constant-area duct. As flow proceeds downstream, entropy increases. For subsonic flow, friction accelerates the flow toward Ma = 1, which is the choking condition; pressure and temperature drop. For supersonic Fanno flow, friction instead decelerates the flow toward Ma = 1."
+    }
   ]
 }
