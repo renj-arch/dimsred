@@ -342416,6 +342416,251 @@
         }
       ],
       "sol": "The lesson describes three operating modes for programmable peripheral chips. Mode zero provides basic input and output without handshaking, using ports as simple latched buffers. Mode one introduces strobed input and output operations with dedicated handshake lines to coordinate transfers. Mode two provides bidirectional bus input-output capability through a single port, relying on complex handshaking protocols to manage bidirectional data flow on a shared set of data lines. Therefore Mode two is the correct answer. Mode three is not described in the lesson, so it cannot be selected from the stated facts."
+    },
+    {
+      "id": 106,
+      "text": "In a multi-master system, which statement best describes parallel priority arbitration as presented in the lesson?",
+      "options": [
+        {
+          "l": "a",
+          "t": "It connects grant outputs to grant inputs in a chain, giving fixed priority by physical position.",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "It provides dedicated request and grant lines per master, with a central priority encoder resolving simultaneous requests in one clock cycle.",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "It eliminates the central arbiter and uses wired-OR arbitration IDs on shared lines.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "It uses separate read and write channels and transaction IDs for out-of-order completion.",
+          "c": false
+        }
+      ],
+      "sol": "Parallel priority arbitration gives each master dedicated request and grant lines. A central priority encoder resolves simultaneous requests in a single clock cycle, so latency is low, but pin count scales poorly. The daisy-chain description is option A, distributed wired-OR arbitration is option C, and separate read/write channels with transaction IDs describe AMBA AXI, not parallel priority arbitration."
+    },
+    {
+      "id": 107,
+      "text": "In the MESI protocol, what does the Exclusive state signify and permit?",
+      "options": [
+        {
+          "l": "a",
+          "t": "The line is dirty and exclusively owned; it must be written back before another master reads it.",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "The line is clean and held by only one cache; a local write can silently upgrade it to Modified without bus traffic.",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "The line is clean and may be present in multiple caches; a write requires an invalidation or upgrade transaction.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "The line is modified but may be shared without immediate write-back under the MOESI extension.",
+          "c": false
+        }
+      ],
+      "sol": "MESI Exclusive means the cache line is clean and present in only one cache. Because no other cache holds a copy, a local write can silently upgrade the line to Modified without issuing a bus transaction. Modified is dirty and exclusive, Shared is clean and possibly in multiple caches requiring invalidation or upgrade on write, and Owned belongs to the MOESI extension, not MESI Exclusive."
+    },
+    {
+      "id": 108,
+      "text": "Which statement correctly distinguishes RAW from WAR/WAW hazards?",
+      "options": [
+        {
+          "l": "a",
+          "t": "RAW is a name dependency often eliminated by register renaming; WAR/WAW are true data dependencies resolved by forwarding.",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "RAW is a true data dependency resolved by forwarding; WAR/WAW are name dependencies often eliminated by register renaming in out-of-order cores.",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "RAW, WAR, and WAW are all true data dependencies and all require forwarding.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "RAW and WAW are name dependencies, while WAR is a true data dependency resolved by forwarding.",
+          "c": false
+        }
+      ],
+      "sol": "RAW is a read-after-write hazard and represents a true data dependency: the later read truly needs the earlier write result, so forwarding can resolve it. WAR and WAW are name dependencies caused by reuse of register names; out-of-order cores often eliminate them by register renaming. Therefore the correct distinction is that RAW is true data dependency resolved by forwarding, while WAR/WAW are name dependencies often removed by renaming."
+    },
+    {
+      "id": 109,
+      "text": "A TLB has 64 entries and the system uses 4 KiB pages. Using the lesson's TLB reach formula, what is the TLB reach, and what happens if larger pages are used?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Reach = 64 / 4 KiB = 16 KiB; larger pages reduce reach.",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Reach = 4 KiB × 64 = 256 KiB; larger pages increase reach without increasing TLB entry count.",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Reach = 64 × 64 = 4 MiB; larger pages require more TLB entries.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Reach is independent of page size and depends only on TLB entries.",
+          "c": false
+        }
+      ],
+      "sol": "The lesson states TLB reach = page size × TLB entries. Here reach = 4 KiB × 64 = 256 KiB. Using larger pages increases the reach without increasing the number of TLB entries, because each entry maps a larger page. Dividing entries by page size, multiplying 64 by 64, or claiming reach is independent of page size all contradict the stated formula."
+    }
+  ],
+  "mechanical/engineering-thermodynamics": [
+    {
+      "id": 101,
+      "text": "A closed system (control mass) is best described as a system that",
+      "options": [
+        {
+          "l": "a",
+          "t": "permits both mass and energy transfer across its boundary",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "permits energy transfer as heat and work but forbids mass transfer",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "permits neither mass nor energy transfer across its boundary",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "permits mass transfer but forbids energy transfer",
+          "c": false
+        }
+      ],
+      "sol": "By definition, a closed system is a control mass: energy may cross its boundary as heat and work, but mass cannot cross. An open system allows both mass and energy transfer, while an isolated system allows neither. Therefore, the correct choice is the one that permits heat and work but forbids mass transfer."
+    },
+    {
+      "id": 102,
+      "text": "According to the state postulate, the state of a simple compressible system is fixed by",
+      "options": [
+        {
+          "l": "a",
+          "t": "any two independent intensive properties",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "any two extensive properties",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "mass and volume only",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "the path followed and the work done",
+          "c": false
+        }
+      ],
+      "sol": "The state postulate states that for a simple compressible system, any two independent intensive properties fix the state. Pressure and temperature are common examples. Extensive properties depend on mass, and path functions such as work do not define a state. Thus, the correct option is any two independent intensive properties."
+    },
+    {
+      "id": 103,
+      "text": "The Zeroth Law of Thermodynamics implies that",
+      "options": [
+        {
+          "l": "a",
+          "t": "temperature is a path function rather than a state property",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "if two systems are each in thermal equilibrium with a third system, they are in thermal equilibrium with each other",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "heat and work are properties contained within a system",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "an isolated system can exchange mass with its surroundings",
+          "c": false
+        }
+      ],
+      "sol": "The Zeroth Law establishes the transitive property of thermal equilibrium: if system A is in thermal equilibrium with C and system B is also in thermal equilibrium with C, then A and B are in thermal equilibrium with each other. This allows C to act as a thermometer and establishes temperature as a property. Heat and work are energy transfers, not properties, and an isolated system exchanges neither mass nor energy."
+    },
+    {
+      "id": 104,
+      "text": "On the Kelvin thermodynamic temperature scale, the triple point of water is assigned exactly",
+      "options": [
+        {
+          "l": "a",
+          "t": "0 K",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "100 K",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "273.16 K",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "373.15 K",
+          "c": false
+        }
+      ],
+      "sol": "The Kelvin scale is defined by assigning the triple point of water the exact value 273.16 K. This makes the Kelvin the SI base unit for thermodynamic temperature. The scale is independent of any particular thermometric substance. The value 0 K is absolute zero, while 373.15 K corresponds approximately to the steam point, not the triple point."
+    },
+    {
+      "id": 105,
+      "text": "In the classical thermodynamics sign convention often attributed to Clausius, which statement is correct?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Work done by the system is negative, and heat transfer to the system is positive.",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Work done by the system is positive, and heat transfer to the system is positive.",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Work done by the system is positive, and heat transfer to the system is negative.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Work done by the system is zero for all closed systems.",
+          "c": false
+        }
+      ],
+      "sol": "The lesson states that heat transfer to the system is taken as positive, and work done by the system on the surroundings is taken as positive in the classical Clausius convention. This reflects the historical focus on heat engines producing work. The other options reverse one or both signs or incorrectly set work to zero for all closed systems."
     }
   ]
 }
