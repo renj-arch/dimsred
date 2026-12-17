@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-17T03:09:08.139Z",
+ "updatedAt": "2026-12-17T05:32:10.250Z",
  "note": "Original alternative methods for invented questions. Each is checked against the key by an independent call.",
  "methods": {
   "choose the most appropriate sentence that improves the one given below original the stock market crash was a real eye waterer for the traders a the stock market": {
@@ -26,19 +26,6 @@
    "answer": "23.5%",
    "verified": true,
    "generatedAt": "2026-11-21T18:55:29.453Z",
-   "model": "hosted"
-  },
-  "identify the next number in the series 2 6 12 20 30": {
-   "name": "Quadratic Difference Method",
-   "seconds": 10,
-   "steps": [
-    "Compute first differences: 4, 6, 8, 10",
-    "Compute second differences: constant 2",
-    "Apply quadratic formula n² + n for n=6 → 42"
-   ],
-   "answer": "42",
-   "verified": true,
-   "generatedAt": "2026-11-21T18:55:57.208Z",
    "model": "hosted"
   },
   "which word is opposite in meaning to mortal": {
@@ -793,19 +780,6 @@
    "verified": true,
    "generatedAt": "2026-11-23T06:38:43.926Z",
    "model": "hosted"
-  },
-  "a class has 30 boys avg 60 kg and 20 girls avg 50 kg find overall average weight": {
-   "name": "Gap-shift (alligation)",
-   "seconds": 6,
-   "steps": [
-    "The overall average must lie between the two group averages: 50 and 60 kg.",
-    "The groups are in the ratio 30:20 = 3:2, so the mean sits 3/5 of the way from 50 towards 60.",
-    "Shift = (3/5) × 10 = 6, so the average is 56 kg. Any option outside 50–60 is automatically wrong."
-   ],
-   "answer": "56 kg",
-   "verified": true,
-   "generatedAt": "2026-11-23T16:21:54.636Z",
-   "model": "seeded"
   },
   "in a specific code language used for railway safety alerts dates are encoded such that the letter corresponds to the sum of the day s position in the month and ": {
    "name": "Reverse Alphabetic Sum",
@@ -3285,18 +3259,88 @@
    "generatedAt": "2026-12-16T11:54:51.855Z",
    "model": "hosted"
   },
-  "in a specific code language used for railway signaling the position of letters in a word is shifted based on their distance from the center for words with an ev": {
-   "name": "Option-Anagram Mirror Check",
+  "identify the next number in the series 2 6 12 20 30": {
+   "name": "Touching-Pair Option Sieve",
    "seconds": 10,
-   "shortcut": "Options are all anagrams of DATA; mirror flip reverses it: DATA→ATAD.",
+   "shortcut": "Each term is a product of touching numbers: 1×2, 2×3, ... so next is 6×7=42; only 42 fits the options.",
    "steps": [
-    "All options use exactly A,A,D,T, so the operative 4-letter word is DATA; MADRAS cannot yield any option (no T).",
-    "For 4 letters, the described mirror swap pairs 1↔4 and 2↔3, which is just reversal.",
-    "Reverse DATA: D-A-T-A → A-T-A-D, matching option 1."
+    "Rewrite the given terms as touching-factor pairs: 2=1×2, 6=2×3, 12=3×4, 20=4×5, 30=5×6.",
+    "The chain's next touching pair is 6×7, giving 42.",
+    "Check the options: 44, 46, and 48 cannot be split into touching whole-number factors, so 42 is forced."
    ],
-   "answer": "ATAD",
+   "answer": "42",
    "verified": true,
-   "generatedAt": "2026-12-17T02:22:32.237Z",
+   "generatedAt": "2026-12-17T04:47:22.508Z",
+   "model": "hosted"
+  },
+  "identify the part of the sentence that contains a grammatical error the committee along with its members are meeting tomorrow to discuss the budget": {
+   "name": "Comma-Fence Decoy Split",
+   "seconds": 10,
+   "shortcut": "Commas fence off 'members'; the unfenced subject 'committee' is one body, so 'are meeting' is the odd part.",
+   "steps": [
+    "Notice option B is exactly the phrase trapped between the two commas, making it the decoy pocket.",
+    "Mentally lift out that comma-fenced pocket: 'The committee are meeting tomorrow...' remains.",
+    "'Committee' reads as one body, but 'are' reads as many, so the clash sits in option C."
+   ],
+   "answer": "C) are meeting tomorrow",
+   "verified": true,
+   "generatedAt": "2026-12-17T05:24:13.118Z",
+   "model": "hosted"
+  },
+  "after the sudden policy reversal the director decided to the initiative realizing that further investment would be futile": {
+   "name": "Futile-Flow Fuse Test",
+   "seconds": 10,
+   "shortcut": "Futile spending means cut the flow; only 'plug' stops power, so pull the plug.",
+   "steps": [
+    "Read 'further investment would be futile' as 'stop the flow of money/effort'.",
+    "Compare the four pull-objects by literal function: plug cuts flow, strings control, wool deceives, trigger starts.",
+    "Match the stop-flow image to the initiative: pull the plug."
+   ],
+   "answer": "pull the plug",
+   "verified": true,
+   "generatedAt": "2026-12-17T05:24:44.952Z",
+   "model": "hosted"
+  },
+  "select the pronoun that correctly completes the sentence the batsman scored more runs in the innings than": {
+   "name": "Echo-Slot Probe",
+   "seconds": 8,
+   "shortcut": "Read it as 'than ___ scored': only 'he' can fill the hidden repeat of 'scored'.",
+   "steps": [
+    "Notice the comparison leaves an unspoken repeat of the sentence's verb after the blank.",
+    "Test each option in that echo slot: him scored / he scored / his scored / himself scored.",
+    "Only 'he' makes the echoed clause stand alone, so choose he."
+   ],
+   "answer": "he",
+   "verified": true,
+   "generatedAt": "2026-12-17T05:25:24.858Z",
+   "model": "hosted"
+  },
+  "the new agricultural scheme was launched with much fanfare the uptake among smallholders remained low experts attribute this to the complex documentation proces": {
+   "name": "Fanfare Friction Lock",
+   "seconds": 8,
+   "shortcut": "Fanfare vs low uptake needs contrast; complex docs breed reluctance, so however+reluctance.",
+   "steps": [
+    "See 'much fanfare' against 'uptake remained low': the blank must flip the tone, leaving however/nevertheless.",
+    "See 'complex documentation' as friction: the second blank must name the resulting hesitation, i.e. reluctance.",
+    "Intersect the surviving first-blank contrast words with the friction-matched second blank: however + reluctance = option 1."
+   ],
+   "answer": "however, reluctance",
+   "verified": true,
+   "generatedAt": "2026-12-17T05:31:24.369Z",
+   "model": "hosted"
+  },
+  "a retailer first raises the marked price of a product by 20 and then offers a discount of 15 on the increased price what is the net percentage change in the sel": {
+   "name": "Gap Bite Adjustment",
+   "seconds": 8,
+   "shortcut": "Visible gap 20−15=5; discount bites 15% of the 20 raise =3; leftover 5−3=2% increase.",
+   "steps": [
+    "Compare the two rates: the raise is 20 points up, the discount is 15 points down, leaving a visible 5-point gap.",
+    "The 15% discount also bites the extra 20% raise: 15% of 20 is 3 points.",
+    "Subtract that bite from the visible gap: 5 − 3 = 2, so the net change is a 2% increase."
+   ],
+   "answer": "A. 2% increase",
+   "verified": true,
+   "generatedAt": "2026-12-17T05:32:10.248Z",
    "model": "hosted"
   }
  }
