@@ -124,7 +124,7 @@ for (const f of sources) {
     const key = q.question.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().slice(0, 120);
     if (seen.has(key)) continue;
     const bucket = (dateTexts[q.pubDate] = dateTexts[q.pubDate] || []);
-    if (bucket.some((t) => jac(t, q.question) >= 0.7)) continue;
+    if (bucket.some((t) => jac(t, q.question) >= 0.62)) continue;
     seen.add(key);
     bucket.push(q.question);
     rows.push(q);
