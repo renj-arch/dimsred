@@ -1,54 +1,6 @@
 {
  "runs": [
   {
-   "at": "2026-12-15T21:32:51.899Z",
-   "model": "qwen3.5:9b",
-   "totalFixes": 5,
-   "byAgent": [
-    {
-     "agent": "proposals",
-     "count": 5
-    }
-   ],
-   "details": [
-    {
-     "agent": "proposals",
-     "fixes": [
-      {
-       "kind": "proposal",
-       "fix": "Harden lyrics lane JSON extraction and repair",
-       "detail": "The lyrics on-demand lane has 5 ok / 3 fail, with the two newest failures being 'payload is not JSON: Unterminated string in JSON at position 26' and 'Expected property name or } in JSON at position 1' (2026-11-18 and 2026-11-17).",
-       "text": "In the lyrics lane's Node handler, before JSON.parse, strip markdown code fences, slice from the first '{' or '[', and attempt a brace-balancing repair pass; if parsing still fails, re-prompt the Ollama model once with an explicit 'return only valid JSON' instruction. Log the raw payload to data/ for the fault board when both attempts fail so the pattern is visible."
-      },
-      {
-       "kind": "proposal",
-       "fix": "Retry and fall back on edge-tts 403 handshake errors",
-       "detail": "The tts lane is 1 ok / 2 fail, both failures being 'aiohttp.client_exceptions.WSServerHandshakeError: 403' from edge-tts (2026-11-17T21:56Z and 21:57Z).",
-       "text": "Wrap the edge-tts call in a small retry loop (2-3 attempts with backoff) and, on persistent 403, retry once with an alternate voice/rate parameter set. If all attempts fail, emit a structured 'tts-degraded' info fault to the fault board instead of a raw traceback so the failure is triaged rather than buried."
-      },
-      {
-       "kind": "proposal",
-       "fix": "Normalize numeric-only category labels causing zero-question faults",
-       "detail": "The fault board (2026-12-15T20:06Z) shows new critical faults 'Category \"0\"', '\"1\"', '\"10\"', '\"11\"' each with only 0 questions, out of 81 critical faults total.",
-       "text": "Add a rule in the rule-based selfcheck script that detects category labels matching /^\\d+$/ and either remaps them to a real subject name via an existing alias map or drops the empty bucket before the coverage check runs. This should convert 4 critical faults into either resolved or a single info-level note, reducing critical noise without weakening real coverage checks."
-      },
-      {
-       "kind": "proposal",
-       "fix": "Refresh stale mains AI batch with scheduled writer run",
-       "detail": "The mains page still serves a frozen AI batch of 205 items whose last writer attempt was 2026-11-07T09:06Z (38.5 days ago), and 0 items have been piped from the news/file lanes.",
-       "text": "Add a weekly GitHub Actions cron that triggers the existing writer lane against the mains target, and add a freshness guard in the selfcheck that raises a warn fault when the frozen batch age exceeds 30 days. Keep the hand-authored 19-question bank untouched and keep the 'unreviewed practice material' label on any new AI items."
-      },
-      {
-       "kind": "proposal",
-       "fix": "Generate more single-click practice sets from invented pool",
-       "detail": "Only 2 single-click practice sets exist (ssc-je, ssc-je-production), last updated 2026-10-18, while the invented pool holds 993 questions across easy 357 / moderate 271 / hard 197 / veryhard 168.",
-       "text": "Write a small Node script that reads the invented pool and emits additional data/*.json practice sets (e.g. an 'easy warm-up' set from the 357 easy items and a 'hard mixed' set from hard+veryhard), each with a fixed question count and stable IDs. Wire them into the existing set index so they appear as single-click options without new pages or servers."
-      }
-     ]
-    }
-   ]
-  },
-  {
    "at": "2026-12-15T23:59:04.022Z",
    "model": "hosted-router",
    "totalFixes": 3,
@@ -565,8 +517,32 @@
      ]
     }
    ]
+  },
+  {
+   "at": "2026-12-17T01:44:02.103Z",
+   "model": "qwen3.5:9b",
+   "totalFixes": 1,
+   "byAgent": [
+    {
+     "agent": "mainsfresh",
+     "count": 1
+    }
+   ],
+   "details": [
+    {
+     "agent": "mainsfresh",
+     "fixes": [
+      {
+       "page": "data/mains-fresh.json",
+       "kind": "mainsfresh",
+       "fix": "Shipped practice question ci-mxqw8ln3-z7yf (gs1, 10 marks): The Quit India Movement of 1942 is often described as the most spontaneous and leaderless phase of India's freedom strug",
+       "model": "hosted"
+      }
+     ]
+    }
+   ]
   }
  ],
- "lastRun": "2026-12-17T01:23:00.887Z",
+ "lastRun": "2026-12-17T01:44:02.103Z",
  "model": "qwen3.5:9b"
 }

@@ -100,6 +100,75 @@ const VERIFY = 'You are an independent verifier. Given the question, the options
       }
     } catch (e) { /* no bank checkout */ }
     return out;
+  })()).concat((function () {
+    // Generated mock papers (papers-data/*.json) — the /mock-test runner. Include
+    // them so the Research Team method appears on paper questions too.
+    const out = [];
+    try {
+      const dir = path.join(ROOT, 'papers-data');
+      for (const f of fs.readdirSync(dir)) {
+        if (!/\.json$/.test(f)) continue;
+        const d = load(path.join(dir, f), null);
+        const arr = Array.isArray(d) ? d : ((d && d.questions) || []);
+        for (const q of arr) {
+          const text = q.text || q.question || q.q;
+          const opts = (q.options || []).map((o) => (typeof o === 'string' ? o : (o && (o.text || o.t || o.label)) || ''));
+          let ans = q.answer;
+          if (Array.isArray(q.options)) { const c = q.options.findIndex((o) => o && o.correct === true); if (c >= 0) ans = opts[c]; }
+          if (q.correct != null) ans = opts[q.correct];
+          if (typeof q.answer === 'number') ans = opts[q.answer];
+          if (text && ans && opts.length >= 2) out.push({ stem: text, answer: ans, options: opts, section: q.section || 'paper', topic: q.section || '', difficulty: '' });
+        }
+      }
+    } catch (e) { /* no papers checkout */ }
+    return out;
+  })()).concat((function () {
+    // Lesson-invented questions (any subject) — include so quant/reasoning/
+    // english questions written from lessons get a method too.
+    const out = [];
+    try {
+      const inv = load(path.join(ROOT, 'data', 'lesson-invented.json'), { questions: [] }).questions || [];
+      for (const q of inv) { if (q.q && q.a && Array.isArray(q.opts) && q.opts.length >= 2) out.push({ stem: q.q, answer: q.a, options: q.opts, section: q.section || 'lesson', topic: q.section || '', difficulty: '' }); }
+    } catch (e) {}
+    return out;
+  })()).concat((function () {
+    // EVERY other question bank under data/questions and data/topics — topic
+    // banks, curated, rewritten, topics/*.json, the CA store — so Quant /
+    // Reasoning / English / Math questions get a method wherever they live.
+    // Size-guarded; deduped downstream by normalised stem.
+    const out = [];
+    const SKIP = /archive|search-index|ask-index|papers\.json|-meta\.json$/i;
+    function walk(dir, depth) {
+      if (depth > 3) return;
+      let es; try { es = fs.readdirSync(dir, { withFileTypes: true }); } catch (e) { return; }
+      for (const e of es) {
+        const full = path.join(dir, e.name);
+        if (e.isDirectory()) { walk(full, depth + 1); continue; }
+        if (!/\.json$/.test(e.name) || SKIP.test(e.name)) continue;
+        try { if (fs.statSync(full).size > 25000000) continue; } catch (x) { continue; }
+        let d; try { d = JSON.parse(fs.readFileSync(full, 'utf8').replace(/^\uFEFF/, '')); } catch (x) { continue; }
+        const stack = [d];
+        while (stack.length) {
+          const o = stack.pop();
+          if (Array.isArray(o)) { for (const x of o) stack.push(x); continue; }
+          if (!o || typeof o !== 'object') continue;
+          const text = o.text || o.question || o.q;
+          const opts = Array.isArray(o.options) ? o.options : (Array.isArray(o.opts) ? o.opts : null);
+          if (text && opts && opts.length >= 2) {
+            const os = opts.map((x) => (typeof x === 'string' ? x : (x && (x.text || x.t || x.label)) || ''));
+            let ans = o.answer; if (o.a != null) ans = o.a;
+            if (Array.isArray(o.options)) { const c = o.options.findIndex((x) => x && x.correct === true); if (c >= 0) ans = os[c]; }
+            if (o.correct != null) ans = os[o.correct];
+            if (typeof o.answer === 'number') ans = os[o.answer];
+            if (ans && String(ans).trim()) out.push({ stem: text, answer: String(ans), options: os, section: o.subject || o.category || 'bank', topic: o.topic || '', difficulty: '' });
+          }
+          for (const k of Object.keys(o)) if (o[k] && typeof o[k] === 'object') stack.push(o[k]);
+        }
+      }
+    }
+    walk(path.join(ROOT, 'data', 'questions'), 0);
+    walk(path.join(ROOT, 'data', 'topics'), 0);
+    return out;
   })());
   const seen = new Set();
   return all.filter((q) => {
