@@ -41,8 +41,8 @@
         .lesson-body{padding:20px 0}
         .lesson-body h2{font-size:1.3em;font-weight:700;margin:20px 0 10px}
         .lesson-body h3{font-size:1.05em;font-weight:600;margin:16px 0 8px;color:var(--emerald)}
-        .lesson-body p{color:var(--text-sec);font-size:1.02em;line-height:1.7;margin-bottom:10px}
-        .lesson-body ul{padding-left:20px;color:var(--text-sec);font-size:1.02em;line-height:1.8;margin-bottom:12px}
+        .main p,.lesson-body p{color:var(--text-sec);font-size:1.02em;line-height:1.7;margin-bottom:10px}
+        .main ul,.lesson-body ul{padding-left:20px;color:var(--text-sec);font-size:1.02em;line-height:1.8;margin-bottom:12px}
         .lesson-body table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.95em}
         .lesson-body caption{caption-side:top;text-align:left;font-weight:700;color:var(--text);padding:4px 0}
         .lesson-body th,.lesson-body td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
@@ -76,10 +76,10 @@
         .btn-primary:hover{background:rgba(167,139,250,.25)}
         .btn-success{background:rgba(52,211,153,.15);color:var(--emerald)}
         .btn-success:hover{background:rgba(52,211,153,.25)}
-        .flex-row{display:flex;gap:24px}
-        .flex-row .main{flex:1;min-width:0}
-        .flex-row .side{width:220px;flex-shrink:0}
-        @media(max-width:768px){.flex-row{flex-direction:column}.flex-row .side{width:100%}}
+        .flex-row{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
+        .flex-row .main{grid-column:2;min-width:0}
+        .flex-row .side{grid-column:1;width:220px}.flex-row>*:not(.side):not(.main){grid-column:1 / -1;min-width:0}
+        @media(max-width:768px){.flex-row{grid-template-columns:1fr}.flex-row .side{width:100%}}
         .diagram-box{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin:16px 0;text-align:center}
         .diagram-box svg{max-width:100%;height:auto}
         .diagram-box .diagram-caption{font-size:.9em;color:var(--text-muted);margin-top:8px}
@@ -451,7 +451,7 @@
 </div>
 
 <h3>1.2 Frequency Insight (General Trend)</h3>
-<p><span class="model-fix" style="color:#f59e0b;border-bottom:2px solid #f59e0b" title="Invented statistical claim presented as established fact; no authoritative public analysis supports this precise two‑thirds breakdown.">No public analysis confirms this specific two‑thirds claim for RC question types.</span> Detail and Tone questions appear regularly but in smaller proportions. Structure and Application items are rarer but high‑yield when they appear.</p>
+<p>No public analysis confirms this specific two‑thirds claim for RC question types.</span> Detail and Tone questions appear regularly but in smaller proportions. Structure and Application items are rarer but high‑yield when they appear.</p>
 
 <div class="example-box">
 <h4>Worked Example – Identifying the Question Type</h4>
