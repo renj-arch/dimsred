@@ -339310,6 +339310,141 @@
         }
       ],
       "sol": "The lesson states that controllability asks whether an input can steer the state from any initial state to any final state in finite time. For complete state controllability, the controllability matrix C_c = [B, AB, A²B, ..., A^(n-1)B] must have full rank n. Rank 1 is insufficient unless n = 1, being square and diagonal is not required, and the number of outputs is relevant to output structure, not this controllability rank condition. Therefore option C is correct."
+    },
+    {
+      "id": 106,
+      "text": "A digital lowpass filter is to be designed by the bilinear transform with sampling period T = 1 s. Its digital cutoff is specified as ω_c = 0.4π rad/sample. What analog cutoff frequency Ω_c must be used for the analog prototype?",
+      "options": [
+        {
+          "l": "a",
+          "t": "2 tan(0.2π)",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "2 tan(0.4π)",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "tan(0.2π)",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "0.4π",
+          "c": false
+        }
+      ],
+      "sol": "The bilinear transform warps frequency according to ωₐ = (2/T) tan(ω_d T/2). To place the digital cutoff at ω_c, pre-warp it as Ω_c = (2/T) tan(ω_c T/2). With T = 1 s and ω_c = 0.4π, Ω_c = 2 tan(0.2π). The other choices either omit the factor 2/T or use the wrong half-angle."
+    },
+    {
+      "id": 107,
+      "text": "A 256-sample record of a signal sampled at f_s = 8 kHz is zero-padded to 1024 samples before computing the DFT. Which statement is correct?",
+      "options": [
+        {
+          "l": "a",
+          "t": "The true frequency resolution improves from 31.25 Hz to 7.8125 Hz.",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Zero-padding interpolates the DTFT samples, but true resolution remains f_s/256 = 31.25 Hz.",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Zero-padding eliminates spectral leakage caused by non-integer periods.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Zero-padding converts the DFT into a radix-2 FFT with bit-reversed input.",
+          "c": false
+        }
+      ],
+      "sol": "Frequency resolution is set by the data record length: Δf = f_s/N = 8000/256 = 31.25 Hz. Zero-padding increases the DFT length and interpolates the spectrum, giving more closely spaced samples of the DTFT, but it does not add information or improve true resolution. Leakage is reduced by windowing, not zero-padding, and FFT is an algorithm, not a consequence of zero-padding."
+    },
+    {
+      "id": 108,
+      "text": "In a decimation-by-M multirate system, why is an anti-aliasing filter placed before the downsampler?",
+      "options": [
+        {
+          "l": "a",
+          "t": "To remove spectral images created by upsampling",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "To limit the input bandwidth so that downsampling does not cause spectral overlap",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "To eliminate zero-input limit cycles in the decimator",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "To pre-warp the cutoff frequency for the bilinear transform",
+          "c": false
+        }
+      ],
+      "sol": "Decimation lowers the sampling rate by M, so frequencies above π/M would fold into the baseband and cause aliasing. The anti-aliasing filter before downsampling limits the signal bandwidth to the new Nyquist band. An anti-imaging filter is used after interpolation, not before decimation. Limit cycles and bilinear pre-warping are unrelated to this multirate filtering requirement."
+    },
+    {
+      "id": 109,
+      "text": "The noncausal Wiener-Hopf solution is H_opt = S_dx/S_x. If a causal realizable Wiener filter is required, what additional operation is necessary?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Spectral factorization of the power spectral density",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "Zero-padding the input data to the next power of two",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Magnitude truncation of the filter coefficients",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Pre-warping the desired frequency response",
+          "c": false
+        }
+      ],
+      "sol": "The Wiener-Hopf expression H_opt = S_dx/S_x gives the unconstrained noncausal optimum. A causal realizable Wiener filter cannot simply use this expression; it requires spectral factorization of the power spectral density to separate the causal part. Zero-padding, magnitude truncation, and pre-warping address DFT interpolation, limit cycles, and bilinear-transform warping, respectively, not causal Wiener filtering."
+    },
+    {
+      "id": 110,
+      "text": "Which statement about limit cycles in fixed-point recursive digital filters is correct?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Zero-input limit cycles occur only when truncation is used; rounding never produces them.",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Magnitude truncation can eliminate zero-input limit cycles in second-order sections.",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Overflow limit cycles are prevented by zero-padding the coefficient word length.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Granular limit cycles are caused by large-amplitude two's complement wrap-around.",
+          "c": false
+        }
+      ],
+      "sol": "The lesson notes that rounding also produces limit cycles, though with smaller amplitude than truncation, so the first option is false. Magnitude truncation can eliminate zero-input limit cycles in second-order sections. Overflow limit cycles are prevented by saturation arithmetic or scaling, not zero-padding. Granular limit cycles occur with small inputs, while large-amplitude wrap-around describes overflow limit cycles."
     }
   ],
   "electronics/analog-circuits": [
