@@ -163,8 +163,10 @@ function inventorPrompt(q, answer) {
     'Return STRICT JSON only:',
     '{"methods":[{"name":"short 2-4 word name","idea":"what makes it fast","kind":"shortcut|mnemonic|estimate|invariant|insight","seconds":5,"steps":["step 1","step 2"],"final":"the answer this method gives"}]}',
     'Rules:',
-    '- At most 3 methods. Each method has 2-6 steps, each step under 200 characters.',
+    '- Give EVERY genuinely distinct method, up to 5. Two methods must not follow the same route; if two would, keep only the faster one.',
+    '- Use different kinds where they genuinely differ: shortcut, mnemonic, estimate, invariant, insight.',
     '- Include exactly ONE method with "kind":"insight": the elegant reason the trick works - the pattern, symmetry or number-play that makes the answer obvious, not a longer calculation.',
+    '- Each method has 2-6 steps, each step under 200 characters.',
     '- "seconds" is a realistic integer 1-60: how long a prepared student really needs. Do not give every method the same value.',
     '- Every method must end at the verified answer above; "final" must be that option letter.',
     '- Do NOT claim a method is world-first, never known, unprecedented or patented.',
@@ -257,8 +259,23 @@ async function investigate(item) {
     { temperature: 0.65, numPredict: 3200 }, 'inventor');
   const rawMethods = inv && Array.isArray(inv.methods) ? inv.methods : [];
   const seen = {};
+  const seenRoute = {};
+  // Two methods that walk the same steps are one method. Keep the faster one.
+  function routeKey(m) {
+    return m.steps.join(' ').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().slice(0, 240);
+  }
   const methods = rawMethods.map(function (m) { return cleanMethod(m, sciAnswer); })
-    .filter(function (m) { if (!m) return false; if (seen[m.name]) return false; seen[m.name] = 1; return true; });
+    .filter(function (m) {
+      if (!m) return false;
+      if (seen[m.name]) return false;
+      seen[m.name] = 1;
+      const rk = routeKey(m);
+      if (seenRoute[rk]) return false;
+      seenRoute[rk] = 1;
+      return true;
+    })
+    .sort(function (a, b) { return a.seconds - b.seconds; })
+    .slice(0, 5);
 
   if (!methods.length) {
     llm.log('  no valid method from inventor - skip');
