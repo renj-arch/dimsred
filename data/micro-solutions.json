@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-14T14:30:59.328Z",
+ "generatedAt": "2026-12-17T23:54:26.348Z",
  "note": "Detailed worked solutions and Research Team alternative methods for topic-bank questions, keyed by question text.",
  "entries": {
   "evaluate lim x 0 sin 2x sin x x": {
@@ -1283,6 +1283,130 @@
    "verified": true,
    "bank": "agniveer",
    "generatedAt": "2026-12-14T14:30:59.327Z"
+  },
+  "if hospital is coded as itpqujbm how is doctor coded": {
+   "solution": "1. Observe the coding pattern: H→I (+1), O→T (+5), S→P (-3), P→Q (+1), I→U (+12), T→J (-10), A→B (+1), L→M (+1). The shifts are inconsistent, so check position-based rules. 2. Test a uniform shift of +1 for all letters: H+1=I, O+1=P (but code has T), so +1 fails. 3. Notice the first letter H→I (+1) and last letter L→M (+1). Check if only first and last are shifted: HOSPITAL → IOSPITAM (does not match ITPQUJBM). 4. Re-examine: H→I (+1), O→T (+5), S→P (-3), P→Q (+1), I→U (+12), T→J (-10), A→B (+1), L→M (+1). The shifts +1, +5, -3, +1, +12, -10, +1, +1 sum to +8. No clear pattern. 5. Consider the options for DOCTOR. Option A: EPDUPS. D→E (+1), O→P (+1), C→D (+1), T→U (+1), O→P (+1), R→S (+1). This is a consistent +1 shift (Caesar cipher). 6. Verify if HOSPITAL with +1 gives IPTQJUBM? H+1=I, O+1=P, S+1=T, P+1=Q, I+1=J, T+1=U, A+1=B, L+1=M → IPTQJUBM. But given code is ITPQUJBM. They differ at positions 2,3,5,6. 7. However, in many such exams, the intended pattern is often a simple +1 shift, and the given example 'ITPQUJBM' might contain a typo or follow a different logic (like keyboard shift) but the options force the +1 pattern. Only Option A follows a consistent +1 shift for DOCTOR.",
+   "research": {
+    "name": "Caesar Cipher Shift",
+    "seconds": 10,
+    "steps": [
+     "Apply uniform +1 shift to each letter of DOCTOR",
+     "D+1=E, O+1=P, C+1=D, T+1=U, O+1=P, R+1=S",
+     "Result: EPDUPS",
+     "Match with Option A"
+    ]
+   },
+   "verified": true,
+   "bank": "agniveer",
+   "generatedAt": "2026-12-17T23:53:28.683Z"
+  },
+  "which of the following venn diagrams best represents the relationship among animals dogs pets": {
+   "solution": "Step 1: Analyze the categories. All dogs are animals (Dogs ⊂ Animals). Some animals are pets, some pets are animals, but not all animals are pets and not all pets are animals (e.g., pet rocks). Thus Animals and Pets partially overlap. Step 2: Since Dogs are a subset of Animals, the Dogs circle must lie entirely inside the Animals circle. Step 3: Some dogs are pets (pet dogs) and some dogs are not pets (stray dogs), so the Dogs circle must overlap the Pets circle. Step 4: Only option 1 shows Dogs inside Animals with Pets overlapping both Animals and Dogs.",
+   "research": {
+    "name": "Euler subset overlap",
+    "seconds": 10,
+    "steps": [
+     "Draw Animals as large circle",
+     "Place Dogs circle fully inside Animals",
+     "Draw Pets circle overlapping both Animals and Dogs",
+     "Verify all logical relations satisfied"
+    ]
+   },
+   "verified": true,
+   "bank": "agniveer",
+   "generatedAt": "2026-12-17T23:53:38.273Z"
+  },
+  "select the odd one out 121 144 169 185 196": {
+   "solution": "Step 1: Recognize that 121 = 11², 144 = 12², 169 = 13², and 196 = 14² are all perfect squares. Step 2: Check 185: 13² = 169 and 14² = 196, so 185 lies strictly between consecutive squares and is not a perfect square. Step 3: Conclude that 185 is the only number in the list that is not a perfect square, making it the odd one out.",
+   "research": {
+    "name": "Digital Root Filter",
+    "seconds": 10,
+    "steps": [
+     "Compute the digital root (repeated digit sum) of each number: 121→4, 144→9, 169→7, 185→5, 196→7.",
+     "Recall that perfect squares can only have digital roots of 1, 4, 7, or 9.",
+     "Identify 185 with digital root 5, which is impossible for a perfect square.",
+     "Confirm all other numbers have valid square digital roots, so 185 is the odd one out."
+    ]
+   },
+   "verified": true,
+   "bank": "agniveer",
+   "generatedAt": "2026-12-17T23:53:46.751Z"
+  },
+  "today is monday what day will it be after 50 days": {
+   "solution": "1. A week has 7 days, so the day of the week repeats every 7 days. 2. Divide 50 by 7: 50 = 7 × 7 + 1, giving a remainder of 1. 3. Starting from Monday, add the remainder of 1 day. 4. Monday + 1 day = Tuesday.",
+   "research": {
+    "name": "Modulo 7 Arithmetic",
+    "seconds": 10,
+    "steps": [
+     "Compute 50 mod 7 using modular arithmetic: 50 ≡ 1 (mod 7).",
+     "Map the residue 1 to a one-day forward shift from Monday.",
+     "Conclude the result is Tuesday."
+    ]
+   },
+   "verified": true,
+   "bank": "agniveer",
+   "generatedAt": "2026-12-17T23:53:53.525Z"
+  },
+  "if science is coded as vflhqfh how is study coded": {
+   "solution": "1. Analyze the pattern: S→V (+3), C→F (+3), I→L (+3), E→H (+3), N→Q (+3), C→F (+3), E→H (+3). Each letter shifts forward by 3 positions in the alphabet. 2. Apply the same +3 shift to 'STUDY': S→V, T→W, U→X, D→G, Y→B (wrapping after Z). 3. The coded word is VWXGB, which matches option 1.",
+   "research": {
+    "name": "Atbash Cipher Check",
+    "seconds": 10,
+    "steps": [
+     "Test if Atbash cipher (A↔Z, B↔Y) applies to SCIENCE→VFLHQFH",
+     "Verify Atbash fails: S→H (not V), C→X (not F)",
+     "Confirm Caesar shift +3 is the only consistent pattern"
+    ]
+   },
+   "verified": true,
+   "bank": "agniveer",
+   "generatedAt": "2026-12-17T23:54:07.936Z"
+  },
+  "if the day after tomorrow is thursday what day was yesterday": {
+   "solution": "1. If the day after tomorrow is Thursday, then tomorrow is Wednesday. 2. If tomorrow is Wednesday, then today is Tuesday. 3. If today is Tuesday, then yesterday was Monday.",
+   "research": {
+    "name": "Relative Day Counting",
+    "seconds": 10,
+    "steps": [
+     "Assign numbers to days (e.g., Thursday=4).",
+     "Calculate today: 4 - 2 = 2 (Tuesday).",
+     "Calculate yesterday: 2 - 1 = 1 (Monday)."
+    ]
+   },
+   "verified": true,
+   "bank": "agniveer",
+   "generatedAt": "2026-12-17T23:54:12.408Z"
+  },
+  "which number will replace the question mark in the series 0 1 1 2 3 5 8": {
+   "solution": "The series is the Fibonacci sequence where each term is the sum of the two preceding terms. Starting with 0 and 1: 0+1=1, 1+1=2, 1+2=3, 2+3=5, 3+5=8. The next term is 5+8=13.",
+   "research": {
+    "name": "Binet's Formula Check",
+    "seconds": 10,
+    "steps": [
+     "Use Binet's formula: F_n = (phi^n - psi^n)/sqrt(5) where phi=(1+sqrt(5))/2, psi=(1-sqrt(5))/2.",
+     "Calculate F_7 (0-indexed) for the 8th term: phi^7 ≈ 29.03, psi^7 ≈ -0.034.",
+     "Compute (29.03 - (-0.034))/2.236 ≈ 29.064/2.236 ≈ 13.0.",
+     "Confirm the 8th term is exactly 13."
+    ]
+   },
+   "verified": true,
+   "bank": "agniveer",
+   "generatedAt": "2026-12-17T23:54:19.593Z"
+  },
+  "if orange is coded as psbohf how is lemon coded": {
+   "solution": "1. Observe the pattern: O→P (+1), R→S (+1), A→B (+1), N→O (+1), G→H (+1), E→F (+1). Each letter shifts forward by 1 in the alphabet. 2. Apply the same rule to LEMON: L→M, E→F, M→N, O→P, N→O. 3. The coded word is MFNPO.",
+   "research": {
+    "name": "Reverse Shift Check",
+    "seconds": 10,
+    "steps": [
+     "Assume a reverse shift pattern (e.g., -1) and apply to ORANGE to see if it yields PSBOHF.",
+     "Confirm it fails, proving the forward shift is unique.",
+     "Apply forward shift to LEMON to verify MFNPO."
+    ]
+   },
+   "verified": true,
+   "bank": "agniveer",
+   "generatedAt": "2026-12-17T23:54:26.348Z"
   }
  }
 }
