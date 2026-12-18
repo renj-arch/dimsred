@@ -35,6 +35,11 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Bond index + fingerprint checks (no model)
+        run: |
+          node scripts/build-bond-index.js
+          node scripts/digital-check-questions.js
+
       - name: Write methods
         env:
           NVAPI: '1'
@@ -65,4 +70,5 @@ jobs:
           git config user.name "dimsred-bot"
           git config user.email "bot@vlymbooq.qzz.io"
           git add -f data/research-invented.json
+          git add -f data/bond-index.json data/digital-checks.json
           bash scripts/ci-push.sh "research: fastest-route methods for invented and course questions"
