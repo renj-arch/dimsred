@@ -40,6 +40,14 @@
   } catch (e) {}
   function _qaKey(t) { return String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().slice(0, 160); }
   function researchFor(t) { return RESEARCH[_qaKey(t)] || null; }
+  // Deterministic fingerprint checks (scripts/digital-check-questions.js):
+  // zero-model elimination of arithmetic-MCQ options via mod 9 / mod 11.
+  var DIGITAL = {};
+  try {
+    fetch('data/digital-checks.json').then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { DIGITAL = (j && j.items) || {}; }).catch(function () {});
+  } catch (e) {}
+  function digitalFor(t) { return DIGITAL[_qaKey(t)] || null; }
   var EXPLAIN = {};
   try {
     fetch('data/question-explain.json').then(function (r) { return r.ok ? r.json() : null; })
@@ -381,6 +389,7 @@
       if (els.options && els.options.parentNode) els.options.parentNode.insertBefore(sol, els.options.nextSibling);
     }
     var _res = researchFor(q.text);
+    var _dc = digitalFor(q.text);
     var _trick = quickTrick(q.text);
     if (q.keyStatus === 'absent') {
       // This paper has no readable answer key: the RRB shifts were ingested from
@@ -394,14 +403,24 @@
     var _html = '<strong style="color:#34d399">Answer: ' + String.fromCharCode(65 + q.correct) + ') ' + (q.options[q.correct] || '') + '</strong>';
     if (q.solution) _html += '<br>' + q.solution;
     if (_trick) _html += '<div style="margin-top:8px;color:#f59e0b"><strong>⚡ Quick guess:</strong> ' + _trick + '</div>';
+    if (_dc) {
+      var _keptTxt = (_dc.options || []).filter(function (o) { return o.keep; }).map(function (o) { return o.text; }).join(', ');
+      var _fpTxt = _dc.fp ? ' (mod 9 = ' + (_dc.fp.m9 == null ? '\u2014' : _dc.fp.m9) + ', mod 11 = ' + (_dc.fp.m11 == null ? '\u2014' : _dc.fp.m11) + ')' : '';
+      _html += '<div style="margin-top:8px;color:#34d399"><strong>\uD83D\uDD22 Fingerprint check \u2014 mod 99, no model:</strong> ' + (_dc.expr ? '<code>' + _dc.expr + '</code> ' : '') + 'eliminates ' + _dc.eliminated + ' of ' + (_dc.options || []).length + ' options \u2014 only <strong>' + _keptTxt + '</strong> survives' + _fpTxt + '</div>';
+    }
     if (_res) {
+      if (_res.status === 'no_shortcut') {
+        _html += '<div style="margin-top:8px;color:#fbbf24"><strong>\uD83D\uDD0E Research Team \u2014 no shortcut exists:</strong>' + (_res.shortcut ? '<div style="margin:4px 0">' + _res.shortcut + '</div>' : '') + (_res.steps && _res.steps.length ? '<ol style="margin:4px 0 0 18px">' + _res.steps.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol>' : '') + '</div>';
+      } else {
       var _vis = String(_res.visual || '');
       var _visHtml = _vis ? (/<svg[\s>]/i.test(_vis) ? '<div style="margin:6px 0">' + _vis + '</div>' : '<div style="color:#93c5fd;margin:4px 0">\uD83D\uDDBC Visualise: ' + _vis + '</div>') : '';
       var _faster = _res.faster ? '<div style="color:#34d399;margin:4px 0">\u23F1 ' + _res.faster + '</div>' : '';
+      var _why = _res.why ? '<div style="color:#a7f3d0;margin:4px 0">\u2713 Why valid: ' + _res.why + '</div>' : '';
       var _novel = _res.novel ? '<div style="color:#c4b5fd;margin:4px 0">\u2728 ' + _res.novel + '</div>' : '';
       var _sid = 'sketch' + state.current;
       var _sketch = '<div style="margin-top:6px"><button type="button" style="padding:4px 10px;border-radius:8px;border:1px solid #334155;background:transparent;color:#93c5fd;cursor:pointer;font-size:.8em" onclick="(function(c){c.style.display=(c.style.display===\'block\'?\'none\':\'block\');if(window.__initSketch)window.__initSketch(c);})(document.getElementById(\'' + _sid + '\'))">\u270F\uFE0F Draw your own</button><canvas id="' + _sid + '" width="360" height="220" style="display:none;margin-top:6px;background:#0b0b0e;border:1px solid #334155;border-radius:8px;touch-action:none;cursor:crosshair"></canvas></div>';
-      _html += '<div style="margin-top:8px;color:#c4b5fd"><strong>\uD83E\uDDEA Research Team \u2014 ' + (_res.name || 'method') + (_res.seconds ? ' (' + _res.seconds + 's)' : '') + ':</strong>' + (_res.shortcut ? '<div style="color:#f59e0b;margin:4px 0">\u26A1 ' + _res.shortcut + '</div>' : '') + _faster + _novel + _visHtml + '<ol style="margin:4px 0 0 18px">' + (_res.steps || []).map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol>' + _sketch + '</div>';
+      _html += '<div style="margin-top:8px;color:#c4b5fd"><strong>\uD83E\uDDEA Research Team \u2014 ' + (_res.status === 'verified' ? '<span style="color:#34d399">\u2705 VERIFIED</span> \u00B7 ' : '') + (_res.name || 'shortcut') + (_res.seconds ? ' (' + _res.seconds + 's)' : '') + ':</strong>' + (_res.shortcut ? '<div style="color:#f59e0b;margin:4px 0">\u26A1 ' + _res.shortcut + '</div>' : '') + _faster + _why + _novel + _visHtml + '<ol style="margin:4px 0 0 18px">' + (_res.steps || []).map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol>' + _sketch + '</div>';
+      }
     }
     var _ex = explainFor(q.text);
     if (_ex) {
@@ -522,7 +541,7 @@
       var optLetters = q.options.map(function (_, j) { return String.fromCharCode(65 + j); });
       var userLetter = state.answers[i] != null ? optLetters[state.answers[i]] : '--';
       var correctLetter = optLetters[q.correct];
-      var _revRes = researchFor(q.text), _revTrick = quickTrick(q.text);
+      var _revRes = researchFor(q.text), _revTrick = quickTrick(q.text), _revDc = digitalFor(q.text);
       var _revEx = explainFor(q.text);
       var _revWrong = '';
       if (_revEx) {
@@ -535,7 +554,8 @@
         '<div class="review-correct">Correct: <strong>' + correctLetter + '</strong> ' + q.options[q.correct] + '</div>' +
         (q.solution ? '<div class="review-sol">Solution: ' + q.solution + '</div>' : '') +
         (_revTrick ? '<div class="review-sol" style="color:#f59e0b">⚡ ' + _revTrick + '</div>' : '') +
-        (_revRes ? '<div class="review-sol" style="color:#c4b5fd">🧪 ' + (_revRes.name || 'Research method') + ': ' + (_revRes.shortcut ? '⚡ ' + _revRes.shortcut + ' — ' : '') + (_revRes.steps || []).join(' → ') + '</div>' : '') +
+        (_revRes ? '<div class="review-sol" style="color:#c4b5fd">🧪 ' + (_revRes.status === 'verified' ? '✅ ' : (_revRes.status === 'no_shortcut' ? '🔎 ' : '')) + (_revRes.name || 'Research method') + ': ' + (_revRes.shortcut ? '⚡ ' + _revRes.shortcut + ' — ' : '') + (_revRes.steps || []).join(' → ') + '</div>' : '') +
+        (_revDc ? '<div class="review-sol" style="color:#34d399">🔢 mod 99: eliminates ' + _revDc.eliminated + ' of ' + (_revDc.options || []).length + ' options — ' + (_revDc.options || []).filter(function (o) { return o.keep; }).map(function (o) { return o.text; }).join(', ') + ' survives</div>' : '') +
         (_revEx ? '<div class="review-sol" style="color:#93c5fd"><strong>Why ' + correctLetter + ' is right:</strong> ' + (_revEx.whyCorrect || '') + '</div>' : '') +
         (_revWrong ? '<div class="review-sol" style="color:#fca5a5"><strong>Why the others are wrong:</strong><ul style="margin:4px 0 0 18px">' + _revWrong + '</ul></div>' : '');
       els.reviewList.appendChild(item);
