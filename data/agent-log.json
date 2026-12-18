@@ -1,18 +1,6 @@
 {
  "runs": [
   {
-   "at": "2026-12-17T21:08:58.283Z",
-   "model": "qwen3.5:9b",
-   "totalFixes": 0,
-   "byAgent": [
-    {
-     "agent": "mainsfresh",
-     "count": 0
-    }
-   ],
-   "details": []
-  },
-  {
    "at": "2026-12-17T21:16:47.973Z",
    "model": "qwen3.5:9b",
    "totalFixes": 0,
@@ -308,8 +296,56 @@
     }
    ],
    "details": []
+  },
+  {
+   "at": "2026-12-18T07:15:45.031Z",
+   "model": "qwen3.5:9b",
+   "totalFixes": 5,
+   "byAgent": [
+    {
+     "agent": "proposals",
+     "count": 5
+    }
+   ],
+   "details": [
+    {
+     "agent": "proposals",
+     "fixes": [
+      {
+       "kind": "proposal",
+       "fix": "Re-validate and refresh the frozen mains AI batch (241 items, 40.9d stale)",
+       "detail": "The mains page still serves a frozen AI batch of 241 items whose last writer attempt was 2026-11-07 (40.9d ago), and 0 items have been piped in from the news/file lanes since. Nothing currently checks whether those 241 items still parse or duplicate the 19 hand-authored questions.",
+       "text": "Add a Node script (scripts/validate-mains-batch.mjs) that runs weekly in the existing Actions workflow: it parses every item in the frozen batch, drops malformed entries, dedupes against the 19 hand-authored questions by normalized text, and writes a report to data/mains-batch-health.json. If the surviving count drops below a threshold (e.g. 200), it queues a single writer-lane request instead of silently serving a shrinking batch. The mains page shows a small 'batch checked date' line so staleness is visible."
+      },
+      {
+       "kind": "proposal",
+       "fix": "Add a third single-click practice set built from invented easy+moderate questions",
+       "detail": "Only 2 practice sets exist (ssc-je, ssc-je-production) and both were last updated 2026-10-18, while the invented pool holds 419 easy and 323 moderate questions that are not exposed as a one-click set.",
+       "text": "Write a Node script that samples a fixed mix (e.g. 20 easy + 20 moderate) from the invented pool, deterministically seeded so the set is stable, and appends a new entry to the practice-sets data file alongside ssc-je. Reuse the existing set page template so no new UI code is needed, and stamp each set with its build date so the 2026-10-18 staleness is visible per set."
+      },
+      {
+       "kind": "proposal",
+       "fix": "Graceful TTS fallback when edge-tts returns a 403 handshake error",
+       "detail": "The tts lane is 1 ok / 2 fail, and both recorded failures are the same edge-tts WSServerHandshakeError 403 — a transport-level rejection, not a content problem, so retrying the identical call is unlikely to help.",
+       "text": "In the tts handler, catch the 403 handshake error specifically and retry once with a different voice/rate parameter; if that also fails, emit a clearly labelled 'audio unavailable for this item' result instead of a hard lane failure, and record the failure kind in the on-demand log. This keeps the lane honest (no fake audio) while stopping one transport error from dominating the failure count."
+      },
+      {
+       "kind": "proposal",
+       "fix": "Instrument the news-to-mains pipe to log why it yields 0 items",
+       "detail": "The digest shows 0 items piped from the news/file lanes into mains, with no indication whether that is because no candidates were found or because every candidate was rejected downstream.",
+       "text": "Add counters to the existing pipe script: candidates seen, rejected by length, rejected by dedupe, rejected by JSON parse, accepted. Write them to a per-run entry in a small data/pipe-stats.json and surface the last run's counts on the fault board as an info line. Once the drop-off point is visible, the fix becomes a targeted one-liner rather than a guess."
+      },
+      {
+       "kind": "proposal",
+       "fix": "Publish a per-page browser-test status table from the 17/23 result",
+       "detail": "The browser test passes 17 of 23 pages with 28 console errors and 1 broken link, but the digest only names Homepage and Ask Engine — the other failing pages are invisible, so nobody knows where the 28 errors live.",
+       "text": "Have the browser-test step write a structured data/browser-test.json containing page name, pass/fail, console-error count and broken-link count per page, then render it as a plain HTML table on an existing status page. No new service needed — just the JSON the test already produces plus a static table, so the 6 failing pages and the error distribution become reviewable at a glance."
+      }
+     ]
+    }
+   ]
   }
  ],
- "lastRun": "2026-12-18T06:27:15.489Z",
+ "lastRun": "2026-12-18T07:15:45.031Z",
  "model": "qwen3.5:9b"
 }
