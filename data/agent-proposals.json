@@ -1,17 +1,67 @@
 {
  "meta": {
-  "generatedAt": "2026-12-17T08:06:48.596Z",
+  "generatedAt": "2026-12-18T07:15:45.031Z",
   "model": "qwen3.5:9b",
   "note": "Unreviewed improvement suggestions written by the site's own runner model. The owner approves by filing one as a GitHub issue — nothing is implemented automatically.",
   "count": 60,
   "lastAttempt": {
-   "at": "2026-12-17T08:06:48.596Z",
+   "at": "2026-12-18T07:15:45.031Z",
    "ok": true,
-   "count": 3,
-   "dropped": 1
+   "count": 5,
+   "dropped": 0
   }
  },
  "proposals": [
+  {
+   "id": "prp-mxsnm5mv-1",
+   "at": "2026-12-18T07:15:45.031Z",
+   "title": "Re-validate and refresh the frozen mains AI batch (241 items, 40.9d stale)",
+   "why": "The mains page still serves a frozen AI batch of 241 items whose last writer attempt was 2026-11-07 (40.9d ago), and 0 items have been piped in from the news/file lanes since. Nothing currently checks whether those 241 items still parse or duplicate the 19 hand-authored questions.",
+   "idea": "Add a Node script (scripts/validate-mains-batch.mjs) that runs weekly in the existing Actions workflow: it parses every item in the frozen batch, drops malformed entries, dedupes against the 19 hand-authored questions by normalized text, and writes a report to data/mains-batch-health.json. If the surviving count drops below a threshold (e.g. 200), it queues a single writer-lane request instead of silently serving a shrinking batch. The mains page shows a small 'batch checked date' line so staleness is visible.",
+   "effort": "medium",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mxsnm5mv-2",
+   "at": "2026-12-18T07:15:45.031Z",
+   "title": "Add a third single-click practice set built from invented easy+moderate questions",
+   "why": "Only 2 practice sets exist (ssc-je, ssc-je-production) and both were last updated 2026-10-18, while the invented pool holds 419 easy and 323 moderate questions that are not exposed as a one-click set.",
+   "idea": "Write a Node script that samples a fixed mix (e.g. 20 easy + 20 moderate) from the invented pool, deterministically seeded so the set is stable, and appends a new entry to the practice-sets data file alongside ssc-je. Reuse the existing set page template so no new UI code is needed, and stamp each set with its build date so the 2026-10-18 staleness is visible per set.",
+   "effort": "medium",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mxsnm5mv-3",
+   "at": "2026-12-18T07:15:45.031Z",
+   "title": "Graceful TTS fallback when edge-tts returns a 403 handshake error",
+   "why": "The tts lane is 1 ok / 2 fail, and both recorded failures are the same edge-tts WSServerHandshakeError 403 — a transport-level rejection, not a content problem, so retrying the identical call is unlikely to help.",
+   "idea": "In the tts handler, catch the 403 handshake error specifically and retry once with a different voice/rate parameter; if that also fails, emit a clearly labelled 'audio unavailable for this item' result instead of a hard lane failure, and record the failure kind in the on-demand log. This keeps the lane honest (no fake audio) while stopping one transport error from dominating the failure count.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mxsnm5mv-4",
+   "at": "2026-12-18T07:15:45.031Z",
+   "title": "Instrument the news-to-mains pipe to log why it yields 0 items",
+   "why": "The digest shows 0 items piped from the news/file lanes into mains, with no indication whether that is because no candidates were found or because every candidate was rejected downstream.",
+   "idea": "Add counters to the existing pipe script: candidates seen, rejected by length, rejected by dedupe, rejected by JSON parse, accepted. Write them to a per-run entry in a small data/pipe-stats.json and surface the last run's counts on the fault board as an info line. Once the drop-off point is visible, the fix becomes a targeted one-liner rather than a guess.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mxsnm5mv-5",
+   "at": "2026-12-18T07:15:45.031Z",
+   "title": "Publish a per-page browser-test status table from the 17/23 result",
+   "why": "The browser test passes 17 of 23 pages with 28 console errors and 1 broken link, but the digest only names Homepage and Ask Engine — the other failing pages are invisible, so nobody knows where the 28 errors live.",
+   "idea": "Have the browser-test step write a structured data/browser-test.json containing page name, pass/fail, console-error count and broken-link count per page, then render it as a plain HTML table on an existing status page. No new service needed — just the JSON the test already produces plus a static table, so the 6 failing pages and the error distribution become reviewable at a glance.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
   {
    "id": "prp-mxr9zytw-1",
    "at": "2026-12-17T08:06:48.596Z",
@@ -559,56 +609,6 @@
    "why": "The digest shows a recent failure in the 'mains-fresh' lane where generated questions lacked two checkable anchors (act, case, committee...), causing validation to reject them.",
    "idea": "Update the Node.js generation script to inject a mandatory template for every new question that includes at least one specific anchor (e.g., 'Scheme X', 'Committee Y') before sending the prompt to Ollama, ensuring the output passes the quality validator automatically.",
    "effort": "medium",
-   "risk": "low",
-   "status": "new"
-  },
-  {
-   "id": "prp-mw7jr9yq-1",
-   "at": "2026-11-08T08:04:53.426Z",
-   "title": "Fix mains-fresh lane generation quality",
-   "why": "The digest reports a recent failure in `mains-fresh` where the model could not write an acceptable question due to missing checkable anchors (act, case, committee...), and the fault board has 60 critical items.",
-   "idea": "Modify the Ollama prompt template for the `mains-fresh` lane to explicitly require at least two specific anchor keywords (e.g., 'scheme', 'report') in every generated question before outputting JSON. Wrap this in a validation loop that retries up to 3 times if anchors are missing.",
-   "effort": "medium",
-   "risk": "low",
-   "status": "new"
-  },
-  {
-   "id": "prp-mw63y92l-1",
-   "at": "2026-11-07T07:54:38.829Z",
-   "title": "Fix transport hard cap timeout",
-   "why": "A recent failure occurred in `mental-batch` due to a 'transport: hard cap 55min' limit, likely caused by long-running generation or processing tasks.",
-   "idea": "Adjust the GitHub Actions workflow timeout settings for the `mental-batch` lane from the default (often 6h) to a more generous value if the model is slow, or split the generation task into smaller chunks that finish within the 55-minute window before re-joining them.",
-   "effort": "medium",
-   "risk": "low",
-   "status": "new"
-  },
-  {
-   "id": "prp-mw63y92l-2",
-   "at": "2026-11-07T07:54:38.829Z",
-   "title": "Add visible Next button to quiz flows",
-   "why": "Browser tests flagged 'flow-skipped' on both Homepage and Ask Engine because no visible Next button exists, preventing users from exercising the quiz flow.",
-   "idea": "Insert a standard HTML `button id='next-btn'Next/button` element into the quiz container templates for both pages and wire it to the existing JavaScript logic that loads the next question from the current pool.",
-   "effort": "small",
-   "risk": "low",
-   "status": "new"
-  },
-  {
-   "id": "prp-mw4q2rsa-1",
-   "at": "2026-11-06T08:38:28.906Z",
-   "title": "Fix Tutor Lane Minimum Count Validation",
-   "why": "Recent failures show the tutor lane sometimes generating only 2 questions instead of the required minimum, and output parsing fails when JSON arrays are missing.",
-   "idea": "Update the Node.js writer script to enforce a strict post-generation check: if the resulting array has fewer than 3 items, automatically retry generation or append fallback questions from the invented pool before saving.",
-   "effort": "small",
-   "risk": "low",
-   "status": "new"
-  },
-  {
-   "id": "prp-mw3anwlu-1",
-   "at": "2026-11-05T08:39:14.898Z",
-   "title": "Fix transport duration cap in mental-batch generation",
-   "why": "The digest logs a specific failure for 'mental-batch' on 2026-10-27 due to the model hitting a hard cap of 55 minutes, causing the generation to stop prematurely.",
-   "idea": "Update the Node script invoking the Ollama model to inject a system prompt or parameter that explicitly limits response generation time (e.g., via temperature adjustments or token limits) to prevent timeouts, and add a retry logic for this specific error code.",
-   "effort": "small",
    "risk": "low",
    "status": "new"
   }
