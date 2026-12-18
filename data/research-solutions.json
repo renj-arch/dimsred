@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T22:28:59.623Z",
+  "updatedAt": "2026-12-18T05:40:10.422Z",
   "note": "Original methods from the Vlymbooq Research Team. Every published method is checked against an independent solve. \"Original\" means original to this lab; no world-first claim is made.",
   "solutions": [
     {
@@ -53433,6 +53433,978 @@
       "note": "",
       "model": "qwen3.5:9b",
       "generatedAt": "2026-12-17T22:28:59.617Z"
+    },
+    {
+      "id": "7dfe803b1079487c",
+      "exam": "cgl",
+      "paperSlug": "full-2026-12-18-cgl-tier1",
+      "paperTitle": "SSC CGL — Tier I (Full Paper)",
+      "paperPath": "cgl/mock-tests/full-2026-12-18-cgl-tier1.html",
+      "paperFile": "full-2026-12-18-cgl-tier1.json",
+      "questionNumber": 1,
+      "section": "General Intelligence & Reasoning",
+      "question": "In a new metro coach display, a station name is coded as follows: letters at odd alphabet positions are replaced by their opposite letters (A↔Z, B↔Y, ...), while letters at even positions are moved two places forward. The resulting letters are then written in reverse order. If the station name is PUNE, what is its code?",
+      "options": [
+        {
+          "label": "A",
+          "text": "VPFR",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "RFPV",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "GMWK",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "VMFK",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "P(16 even) → R; U(21 odd) → F; N(14 even) → P; E(5 odd) → V",
+        "Intermediate result: RFPV",
+        "Reverse the result: VPFR"
+      ],
+      "verifierCheck": "P is the 16th letter (even), so move two forward to R; U is the 21st letter (odd), so replace with its opposite F; N is the 14th letter (even), so move two forward to P; E is the 5th letter (odd), so replace with its opposite V. This gives RFPV, and reversing the order gives VPFR, which matches option A.",
+      "roles": {
+        "solver": "Logician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Last letter first",
+          "idea": "After reversal, E becomes the first coded letter; odd E maps to V, so only A starts with V.",
+          "kind": "insight",
+          "seconds": 4,
+          "steps": [
+            "PUNE ends in E, and reversal makes E's coded form the first letter.",
+            "E is alphabet position 5 (odd), so replace by opposite: V.",
+            "Scan options: only A begins with V.",
+            "Thus the code must be VPFR."
+          ]
+        },
+        {
+          "name": "Endpoint elimination",
+          "idea": "Compute only the first and last coded letters to eliminate all but one option.",
+          "kind": "shortcut",
+          "seconds": 12,
+          "steps": [
+            "Last original E -> odd opposite V, placed first after reversal.",
+            "First original P is even -> move two forward to R, placed last after reversal.",
+            "The code must start with V and end with R.",
+            "Only option A, VPFR, fits."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-18T05:08:23.492Z"
+    },
+    {
+      "id": "73dbc40622c28b89",
+      "exam": "cgl",
+      "paperSlug": "full-2026-12-18-cgl-tier1",
+      "paperTitle": "SSC CGL — Tier I (Full Paper)",
+      "paperPath": "cgl/mock-tests/full-2026-12-18-cgl-tier1.html",
+      "paperFile": "full-2026-12-18-cgl-tier1.json",
+      "questionNumber": 2,
+      "section": "General Intelligence & Reasoning",
+      "question": "In a queue for railway ticket booking, 40 people are standing. Rajesh is 14th from the front. The counter opens and the first 3 people are served and leave. Then 2 people at the end of the queue leave due to long wait. What is Rajesh's new position from the front?",
+      "options": [
+        {
+          "label": "A",
+          "text": "11",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "12",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "14",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "9",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Rajesh is initially 14th from the front.",
+        "The first 3 people leave, so everyone behind them moves forward by 3 positions.",
+        "Rajesh's new position is 14 - 3 = 11th from the front.",
+        "The 2 people leaving from the end do not affect his position from the front."
+      ],
+      "verifierCheck": "Rajesh starts 14th from the front. When the first 3 people are served and leave, everyone behind them moves forward by 3 places, so Rajesh becomes 14 - 3 = 11th from the front. The 2 people who leave from the end are behind Rajesh, so their departure does not change his position from the front. Therefore, his new position is 11th, which is option A.",
+      "roles": {
+        "solver": "Logician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Front-only shift",
+          "idea": "Only departures ahead of Rajesh alter his position from the front.",
+          "kind": "insight",
+          "seconds": 4,
+          "steps": [
+            "Rajesh is 14th from the front.",
+            "The first 3 served are ahead of him, so he moves forward by 3.",
+            "The 2 people leaving from the end do not affect his front position.",
+            "14 - 3 = 11."
+          ]
+        },
+        {
+          "name": "Eliminate end noise",
+          "idea": "Ignore end leavers and count only the three ahead.",
+          "kind": "shortcut",
+          "seconds": 7,
+          "steps": [
+            "Ignore the 2 people leaving at the end; they do not change Rajesh's front count.",
+            "Start from 14th position.",
+            "Three ahead leave, so count back: 13, 12, 11."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-18T05:09:35.436Z"
+    },
+    {
+      "id": "7ff6b3b7ee5fa094",
+      "exam": "cgl",
+      "paperSlug": "full-2026-12-18-cgl-tier1",
+      "paperTitle": "SSC CGL — Tier I (Full Paper)",
+      "paperPath": "cgl/mock-tests/full-2026-12-18-cgl-tier1.html",
+      "paperFile": "full-2026-12-18-cgl-tier1.json",
+      "questionNumber": 3,
+      "section": "General Intelligence & Reasoning",
+      "question": "In a family, A is the father of B. C is the brother of D. E is the sister of F. G is the son of H. If A, B, and Care all deceased, and only their direct descendants (children) remain alive to inherit from them, who among F or G stands in a relationship with D such that they could be considered 'siblings' to each other under this specific inheritance scenario? (Note: Assume standard biological relations unless implied otherwise by the death conditions).",
+      "options": [
+        {
+          "label": "A",
+          "text": "A. Fand D are half-siblings.",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "B. G and D are full siblings.",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "C. Fand G are step-siblings.",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "D. Neither F nor G is a sibling of D.",
+          "correct": true
+        }
+      ],
+      "key": "D",
+      "answer": "D",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "The given relations establish C as D's brother and E as F's sister, but no relation connects F or G to D.",
+        "G is only stated as H's son, and F is only stated as E's sibling.",
+        "The death/inheritance condition does not create a sibling relationship between D and either F or G."
+      ],
+      "verifierCheck": "The given relations establish only that A is B's father, C is D's brother, E is F's sister, and G is H's son. There is no stated biological or legal link connecting F or G to D as a sibling. The deaths of A, B, and C and the inheritance condition about direct descendants do not create a sibling relationship between D and either F or G; at most, a descendant of C would be D's niece/nephew, not D's sibling. Therefore neither F nor G can be considered D's sibling under the stated facts, so option D is best supported.",
+      "roles": {
+        "solver": "Logician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Separate Clue Groups",
+          "idea": "The relation statements form disconnected pairs, so cross-links are not inferable.",
+          "kind": "insight",
+          "seconds": 5,
+          "steps": [
+            "List the given pairs: A-B, C-D, E-F, G-H.",
+            "Notice no pair shares a person between F/G and D.",
+            "Death conditions do not create new biological sibling ties.",
+            "Therefore neither F nor G can be inferred as D's sibling."
+          ]
+        },
+        {
+          "name": "Option Elimination",
+          "idea": "Check each option's claimed sibling link against the given clues.",
+          "kind": "shortcut",
+          "seconds": 8,
+          "steps": [
+            "Read each option as a claimed link between F or G and D.",
+            "The given clues link A-B, C-D, E-F, and G-H only.",
+            "No clue connects F or G to D, so A, B, and C assert unsupported relations."
+          ]
+        },
+        {
+          "name": "Death Condition Check",
+          "idea": "The inheritance note filters survivors but does not add family relations.",
+          "kind": "shortcut",
+          "seconds": 10,
+          "steps": [
+            "Treat the death condition as limiting who remains alive, not creating relations.",
+            "A, B, and C being deceased does not make F or G related to D.",
+            "F is known only as E's sister; G only as H's son.",
+            "Neither has a stated sibling link to D."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-18T05:12:23.608Z"
+    },
+    {
+      "id": "c87bd536bd7bb16d",
+      "exam": "cgl",
+      "paperSlug": "full-2026-12-18-cgl-tier1",
+      "paperTitle": "SSC CGL — Tier I (Full Paper)",
+      "paperPath": "cgl/mock-tests/full-2026-12-18-cgl-tier1.html",
+      "paperFile": "full-2026-12-18-cgl-tier1.json",
+      "questionNumber": 4,
+      "section": "General Intelligence & Reasoning",
+      "question": "In a State PSC written test, eight candidates (A–H) are ranked by the following rules: 1. Higher score gets a better rank. 2. If scores are equal, the younger candidate gets the better rank. 3. If still tied, alphabetical order of the name decides. Scores (out of 100) and ages are: A: 78, 24 B: 85, 26 C: 85, 25 D: 72, 27 E: 78, 23 F: 90, 28 G: 72, 26 H: 85, 24 After the initial ranking, the candidates at positions 3 and 4 swap places, and the candidates at positions 6 and 7 swap places. What is the final rank of candidate C?",
+      "options": [
+        {
+          "label": "A",
+          "text": "3",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "4",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "5",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "6",
+          "correct": false
+        }
+      ],
+      "key": "B",
+      "answer": "B",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Rank by score descending, then younger age, then alphabetical: F, H, C, B, E, A, G, D.",
+        "Swap positions 3 and 4: C and B exchange, so C moves to position 4.",
+        "Swap positions 6 and 7: A and G exchange; this does not affect C.",
+        "Final rank of C is 4, which is option B."
+      ],
+      "verifierCheck": "Initial ranking by score descending, then younger age, then alphabetical: F(90) rank1; among 85s H(age24) rank2, C(age25) rank3, B(age26) rank4; among 78s E(age23) rank5, A(age24) rank6; among 72s G(age26) rank7, D(age27) rank8. So initial order is F,H,C,B,E,A,G,D. Swapping positions 3 and 4 changes C and B, giving F,H,B,C,E,A,G,D. Swapping positions 6 and 7 changes A and G, giving F,H,B,C,E,G,A,D. Candidate C is finally at rank 4, so the correct option is B.",
+      "roles": {
+        "solver": "Logician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "C tie group",
+          "idea": "C's rank depends only on the 85-score tie and the 3/4 swap.",
+          "kind": "insight",
+          "seconds": 6,
+          "steps": [
+            "F alone scores 90, so F is rank 1.",
+            "Among 85s, younger ranks first: H(24), C(25), B(26).",
+            "Before swaps C is rank 3; swapping positions 3 and 4 moves C to rank 4.",
+            "The 6/7 swap is below C, so it cannot affect C."
+          ]
+        },
+        {
+          "name": "Track only C",
+          "idea": "Ignore unrelated candidates and follow only C's position.",
+          "kind": "shortcut",
+          "seconds": 12,
+          "steps": [
+            "Only F and younger 85-scorer H can rank above C.",
+            "C beats B on age, so the relevant initial order is F, H, C, B.",
+            "Swap positions 3 and 4 exchanges C and B; C becomes 4th.",
+            "Positions 6 and 7 swap below C, so final rank is 4."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-18T05:14:14.821Z"
+    },
+    {
+      "id": "60b07e8b7d2c4e3a",
+      "exam": "cgl",
+      "paperSlug": "full-2026-12-18-cgl-tier1",
+      "paperTitle": "SSC CGL — Tier I (Full Paper)",
+      "paperPath": "cgl/mock-tests/full-2026-12-18-cgl-tier1.html",
+      "paperFile": "full-2026-12-18-cgl-tier1.json",
+      "questionNumber": 5,
+      "section": "General Intelligence & Reasoning",
+      "question": "In the following series, three independent alphabetical streams are interleaved (positions 1, 4, 7... form Stream 1; 2, 5, 8... form Stream 2; 3, 6, 9... form Stream 3). Each stream follows its own consistent pattern of forward/backward shifts with step sizes that alternate based on the term'spar ity within the stream. Find the missing cluster (positions 10-12). B, Z, D, F, X, H, J, V, L, ?, ?, ?",
+      "options": [
+        {
+          "label": "A",
+          "text": "N, T, P",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "N, R, P",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "L, T, P",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "N, T, R",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Split into streams: positions 1,4,7,10 = B,F,J,?; positions 2,5,8,11 = Z,X,V,?; positions 3,6,9,12 = D,H,L,?.",
+        "Stream 1 increases by +4: B→F→J→N.",
+        "Stream 2 decreases by -2: Z→X→V→T.",
+        "Stream 3 increases by +4: D→H→L→P.",
+        "Missing cluster is N, T, P, matching option A."
+      ],
+      "verifierCheck": "Splitting the series into the three interleaved streams gives Stream 1 at positions 1,4,7,10: B, F, J, ? with shifts +4, so ? = N. Stream 2 at positions 2,5,8,11: Z, X, V, ? with shifts -2, so ? = T. Stream 3 at positions 3,6,9,12: D, H, L, ? with shifts +4, so ? = P. Therefore positions 10-12 are N, T, P, matching option A.",
+      "roles": {
+        "solver": "Logician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Option Intersection",
+          "idea": "Use only the first two missing slots to eliminate options.",
+          "kind": "shortcut",
+          "seconds": 8,
+          "steps": [
+            "Stream 1: B, F, J -> add 4 each, so position 10 is N.",
+            "Stream 2: Z, X, V -> subtract 2 each, so position 11 is T.",
+            "Options with N at position 10 and T at position 11: only A."
+          ]
+        },
+        {
+          "name": "Every Third Term",
+          "idea": "Interleaving separates the series into three simple letter ladders.",
+          "kind": "insight",
+          "seconds": 15,
+          "steps": [
+            "Read positions 1,4,7,10: B,F,J,N by +4.",
+            "Read positions 2,5,8,11: Z,X,V,T by -2.",
+            "Read positions 3,6,9,12: D,H,L,P by +4.",
+            "The missing cluster is N,T,P, which is option A."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-18T05:16:14.744Z"
+    },
+    {
+      "id": "e269c6fdf0bf3993",
+      "exam": "cgl",
+      "paperSlug": "full-2026-12-18-cgl-tier1",
+      "paperTitle": "SSC CGL — Tier I (Full Paper)",
+      "paperPath": "cgl/mock-tests/full-2026-12-18-cgl-tier1.html",
+      "paperFile": "full-2026-12-18-cgl-tier1.json",
+      "questionNumber": 6,
+      "section": "General Intelligence & Reasoning",
+      "question": "In a certain coding system, the word 'CRICKET' is written as 'ETGEMGV' and 'BATSMAN' is written as 'DCVUOCP'. How will 'WICKETS' be written in the same code?",
+      "options": [
+        {
+          "label": "A",
+          "text": "YKEMGVU",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "YKGMGVU",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "YKEMGUV",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "YKEMGVV",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Compare BATSMAN to DCVUOCP: each letter shifts forward by 2 positions in the alphabet.",
+        "Apply the same +2 shift to WICKETS: W→Y, I→K, C→E, K→M, E→G, T→V, S→U.",
+        "This gives YKEMGVU, which matches option A."
+      ],
+      "verifierCheck": "Applying the consistent +2 alphabet shift seen in BATSMAN (B→D, A→C, T→V, etc.) and in CRICKET except for an apparent typo at the third letter, WICKETS becomes W→Y, I→K, C→E, K→M, E→G, T→V, S→U, giving YKEMGVU. This matches option A; using the anomalous I→G from CRICKET would give YGEMGVU, which is not among the options.",
+      "roles": {
+        "solver": "Logician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Option elimination",
+          "idea": "Use decisive shifted letters to cut options fast",
+          "kind": "shortcut",
+          "seconds": 8,
+          "steps": [
+            "WICKETS ends in S; S+2=U, so eliminate options ending in V (C and D).",
+            "Third letter is C; C+2=E. Option B has G there, while A has E.",
+            "Only A fits both decisive checks."
+          ]
+        },
+        {
+          "name": "Uniform +2 shift",
+          "idea": "The sample BATSMAN shows every letter moves two places forward",
+          "kind": "insight",
+          "seconds": 12,
+          "steps": [
+            "BATSMAN to DCVUOCP: B+2=D, A+2=C, T+2=V, and so on.",
+            "Apply the same +2 shift to WICKETS: W I C K E T S becomes Y K E M G V U.",
+            "YKEMGVU matches option A."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-18T05:20:08.626Z"
+    },
+    {
+      "id": "990887bb3902a9ad",
+      "exam": "cgl",
+      "paperSlug": "full-2026-12-18-cgl-tier1",
+      "paperTitle": "SSC CGL — Tier I (Full Paper)",
+      "paperPath": "cgl/mock-tests/full-2026-12-18-cgl-tier1.html",
+      "paperFile": "full-2026-12-18-cgl-tier1.json",
+      "questionNumber": 7,
+      "section": "General Intelligence & Reasoning",
+      "question": "In a five-player kabaddi match, Amit, Bala, Chetan, Deepa and Esha scored distinct points. It is known that: (i) Chetan scored more than Amit, who scored more than Bala. (ii) Deepa scored more than exactly two players. (iii) Esha scored more than Deepa. Who scored these cond-lowest points?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Amit",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "Bala",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "Chetan",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "Esha",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Deepa scored more than exactly two players, so Deepa is 3rd highest.",
+        "Esha scored more than Deepa, so Esha is 1st or 2nd.",
+        "The chain Chetan > Amit > Bala must place Amit and Bala below Deepa in both possible arrangements.",
+        "Therefore Amit is 4th highest, i.e., second-lowest."
+      ],
+      "verifierCheck": "Deepa scored more than exactly two players, so Deepa is third-highest. Esha scored more than Deepa, so Esha is above Deepa. Since Chetan > Amit > Bala, only Chetan can be the other player above Deepa; if Amit or Bala were above Deepa, then Chetan and Amit/Bala would also be above, giving too many players above Deepa. Therefore the order is Esha/Chetan above Deepa, then Amit, then Bala. Thus Amit scored the second-lowest points.",
+      "roles": {
+        "solver": "Logician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Middle-slot insight",
+          "idea": "D is fixed in the middle, and the chain forces A to lead the two lower players.",
+          "kind": "insight",
+          "seconds": 6,
+          "steps": [
+            "D scored more than exactly two players, so D is 3rd of 5.",
+            "Esha scored more than D, so Esha occupies one of the two slots above D.",
+            "C>A>B cannot place both C and A above D because only one slot above D remains after Esha.",
+            "Thus C is above D, while A and B are the two players below D.",
+            "Since A scored more than B, A is 4th, the second-lowest."
+          ]
+        },
+        {
+          "name": "Option knockout",
+          "idea": "Test each option against D's fixed third rank and eliminate impossible ranks.",
+          "kind": "shortcut",
+          "seconds": 12,
+          "steps": [
+            "D is 3rd, so the second-lowest player is 4th.",
+            "If B were 4th, C>A>B would place A and C above B, creating too many players above B with D and Esha.",
+            "If C were 4th, A and B would both need to be below C, but only one rank below 4 exists.",
+            "If Esha were 4th, Esha>D would force D to 5th, contradicting D having exactly two players below.",
+            "Only Amit remains, so Amit is the second-lowest."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-18T05:22:53.304Z"
+    },
+    {
+      "id": "6e9395adb428532e",
+      "exam": "cgl",
+      "paperSlug": "full-2026-12-18-cgl-tier1",
+      "paperTitle": "SSC CGL — Tier I (Full Paper)",
+      "paperPath": "cgl/mock-tests/full-2026-12-18-cgl-tier1.html",
+      "paperFile": "full-2026-12-18-cgl-tier1.json",
+      "questionNumber": 8,
+      "section": "General Intelligence & Reasoning",
+      "question": "At a railway junction, two platform clocks are set to correct time at 8:00 AM. Thereafter, Clock A gains 3 minutes every hour, while Clock B loses 2 minutes every hour. What is the difference between the times shown by the two clocks at 2:00 PM the same day?",
+      "options": [
+        {
+          "label": "A",
+          "text": "30 minutes",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "18 minutes",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "12 minutes",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "36 minutes",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Elapsed time from 8:00 AM to 2:00 PM is 6 hours.",
+        "Clock A gains 3 minutes per hour: 6 × 3 = 18 minutes, so it shows 2:18 PM.",
+        "Clock B loses 2 minutes per hour: 6 × 2 = 12 minutes, so it shows 1:48 PM.",
+        "Difference = 2:18 PM − 1:48 PM = 30 minutes."
+      ],
+      "verifierCheck": "From 8:00 AM to 2:00 PM is 6 hours. Clock A gains 3 minutes per hour, so it gains 6 × 3 = 18 minutes. Clock B loses 2 minutes per hour, so it loses 6 × 2 = 12 minutes. The difference between their shown times is 18 + 12 = 30 minutes, which matches option A.",
+      "roles": {
+        "solver": "Logician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Opposite Errors Add",
+          "idea": "Errors on opposite sides of correct time add to the gap.",
+          "kind": "insight",
+          "seconds": 5,
+          "steps": [
+            "In 6 hours, A is 18 minutes ahead of correct time.",
+            "In the same 6 hours, B is 12 minutes behind correct time.",
+            "The gap between ahead and behind is 18+12=30 minutes."
+          ]
+        },
+        {
+          "name": "Relative Rate",
+          "idea": "Combine the two clock errors per hour, then multiply by elapsed hours.",
+          "kind": "shortcut",
+          "seconds": 8,
+          "steps": [
+            "8:00 AM to 2:00 PM is 6 hours.",
+            "Clock A gains 3 min/hour and Clock B loses 2 min/hour, so their separation grows by 3+2=5 min/hour.",
+            "Difference = 5 × 6 = 30 minutes."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-18T05:23:47.469Z"
+    },
+    {
+      "id": "c5632b2662f248f0",
+      "exam": "cgl",
+      "paperSlug": "full-2026-12-18-cgl-tier1",
+      "paperTitle": "SSC CGL — Tier I (Full Paper)",
+      "paperPath": "cgl/mock-tests/full-2026-12-18-cgl-tier1.html",
+      "paperFile": "full-2026-12-18-cgl-tier1.json",
+      "questionNumber": 9,
+      "section": "General Intelligence & Reasoning",
+      "question": "In a coding system used for railway security, 'Alpha' refers to personnel who are strictly authorized to enter Zone A. All 'Alpha' personnel are armed. However, the protocol states that any armed personnel in Zone A must carry a shield IF they are not currently on patrol. If an officer is in Zone A and does not have a shield, it logically follows about his status regarding the other conditions.",
+      "options": [
+        {
+          "label": "A",
+          "text": "The officer is definitely NOT on patrol.",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "The officer is definitely on patrol.",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "The officer may or may not be on patrol.",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "None of the above",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "C",
+      "verified": true,
+      "answerAgreesWithKey": false,
+      "canonicalSteps": [
+        "Let A = Alpha, Z = in Zone A, R = armed, P = on patrol, S = has shield.",
+        "Given: A -> R; (R ∧ Z ∧ ¬P) -> S.",
+        "Given: Z ∧ ¬S.",
+        "Contrapositive: (R ∧ Z ∧ ¬S) -> P.",
+        "Since Z and ¬S are true, P follows only if R is true. R is not established because being in Zone A does not imply Alpha/armed.",
+        "Therefore the officer may or may not be on patrol."
+      ],
+      "verifierCheck": "Let Z = in Zone A, S = has shield, P = on patrol, A = armed. The protocol gives (A ∧ Z ∧ ¬P) → S. Contrapositive: ¬S → (¬A ∨ ¬Z ∨ P). Given Z and ¬S, we get ¬A ∨ P. This does not determine P: if A is true then P must be true, but if A is false P can be either true or false. Since the officer is not stated to be armed (being Alpha would imply armed, but being in Zone A does not necessarily make him Alpha), his patrol status may or may not hold. Therefore C.",
+      "roles": {
+        "solver": "Logician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Missing Armed Proof",
+          "idea": "The shield rule only fires for armed personnel; Zone A alone does not prove armed status.",
+          "kind": "insight",
+          "seconds": 8,
+          "steps": [
+            "Rule applies only to armed personnel in Zone A.",
+            "Given: officer is in Zone A and has no shield.",
+            "No fact confirms the officer is armed, so the rule may be inapplicable.",
+            "Therefore patrol status is undetermined; answer C."
+          ]
+        },
+        {
+          "name": "Eliminate Definiteness",
+          "idea": "Both A and B require a definite patrol status not supported by the facts.",
+          "kind": "shortcut",
+          "seconds": 12,
+          "steps": [
+            "A says definitely not on patrol; B says definitely on patrol.",
+            "The shield condition depends on being armed, which is not confirmed.",
+            "Neither definite patrol claim is forced.",
+            "Only C allows either status; answer C."
+          ]
+        },
+        {
+          "name": "Contrapositive Trap",
+          "idea": "The tempting contrapositive needs 'armed' as a premise before it can force patrol.",
+          "kind": "shortcut",
+          "seconds": 15,
+          "steps": [
+            "Tempting step: armed + Zone A + no shield implies on patrol.",
+            "But this requires knowing the officer is armed.",
+            "The officer may be in Zone A without being Alpha/armed.",
+            "So patrol is not fixed; answer C."
+          ]
+        }
+      ],
+      "status": "review",
+      "note": "The lab answer differs from the answer key in the paper; kept for review.",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-18T05:30:27.290Z"
+    },
+    {
+      "id": "ad109bc76ac42afb",
+      "exam": "cgl",
+      "paperSlug": "full-2026-12-18-cgl-tier1",
+      "paperTitle": "SSC CGL — Tier I (Full Paper)",
+      "paperPath": "cgl/mock-tests/full-2026-12-18-cgl-tier1.html",
+      "paperFile": "full-2026-12-18-cgl-tier1.json",
+      "questionNumber": 10,
+      "section": "General Intelligence & Reasoning",
+      "question": "In a coaching institute's mock test, five students A, B, C, D and E secured distinct ranks from 1 to 5 in Maths and Science. The sum of each student's ranks in the two subjects is one of 4, 5, 6, 7, 8, each sum occurring exactly once. Further: A's Maths rank is 2. B's Science rank is 1. C's sum of ranks is 5. D's Maths rank is greater than his Science rank. E's sum of ranks is 8. Who secured rank 1 in Maths?",
+      "options": [
+        {
+          "label": "A",
+          "text": "A",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "B",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "C",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "D",
+          "correct": false
+        }
+      ],
+      "key": "C",
+      "answer": "C",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Let the sums for A, B, C, D, E be a permutation of 4,5,6,7,8, with C=5 and E=8.",
+        "Since A's Maths rank is 2 and B's Science rank is 1, B's sum can only be 4 or 6.",
+        "Testing B=4 leads to A=7, C=(Maths 1, Science 4), D=(4,2), E=(5,3), satisfying all conditions.",
+        "Testing B=6 also forces C's Maths rank to be 1 in the valid arrangement.",
+        "In all valid arrangements, C secured rank 1 in Maths."
+      ],
+      "verifierCheck": "A's Maths rank is 2 and B's Science rank is 1. C's sum is 5, so C can only be (Maths,Science)=(1,4) or (3,2), since (2,3) conflicts with A's Maths rank and (4,1) conflicts with B's Science rank. If C=(3,2), then B must have Maths rank 5 to make an allowed sum of 6, forcing A's Science rank to be 5 and A's sum to be 7; E then must be (4,4), leaving D=(1,3), which violates D's Maths rank being greater than his Science rank. Hence C=(1,4), so C secured rank 1 in Maths. A consistent assignment is A(2,2)=4, B(5,1)=6, C(1,4)=5, D(4,3)=7, E(3,5)=8.",
+      "roles": {
+        "solver": "Logician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Rank-1 blockers",
+          "idea": "Every other student is directly blocked from Maths rank 1.",
+          "kind": "insight",
+          "seconds": 6,
+          "steps": [
+            "A is fixed at Maths rank 2.",
+            "B has Science rank 1, making a Maths rank 1 sum 2, outside 4-8.",
+            "D's Maths rank must exceed Science rank, so Maths rank 1 is impossible.",
+            "E's total 8 cannot pair with Maths rank 1 without Science rank 7.",
+            "Thus the only possible holder of Maths rank 1 is C."
+          ]
+        },
+        {
+          "name": "Option scan",
+          "idea": "Test each option against the fixed clues.",
+          "kind": "shortcut",
+          "seconds": 10,
+          "steps": [
+            "A is already Maths rank 2, so A cannot be rank 1.",
+            "B has Science rank 1; if B had Maths rank 1, sum would be 2, not allowed.",
+            "D's Maths rank is greater than Science rank, so D cannot have Maths rank 1.",
+            "E's sum is 8; Maths rank 1 would require Science rank 7, impossible.",
+            "Only C remains, so C secured rank 1 in Maths."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-18T05:35:55.855Z"
+    },
+    {
+      "id": "41c84f680083ad08",
+      "exam": "cgl",
+      "paperSlug": "full-2026-12-18-cgl-tier1",
+      "paperTitle": "SSC CGL — Tier I (Full Paper)",
+      "paperPath": "cgl/mock-tests/full-2026-12-18-cgl-tier1.html",
+      "paperFile": "full-2026-12-18-cgl-tier1.json",
+      "questionNumber": 11,
+      "section": "General Intelligence & Reasoning",
+      "question": "In a new railway reservation cipher, a keyword is used to form a 26-letter cipher alphabet as follows: take the letters of the keyword, remove repetitions keeping the first occurrence, then write these unique letters in reverse order; after that append the remaining letters of the English alphabet in reverse order. To encode a word, replace each letter by the letter in the cipher alphabet at the same position as the original letter in the normal alphabet. Finally, if the original word has an even number of letters, reverse the entire encoded word; otherwise leave it unchanged. Using the keyword BHARAT, what is the code for DELHI?",
+      "options": [
+        {
+          "label": "A",
+          "text": "HBSXW",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "RTSXW",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "HBJEF",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "WXSBH",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Keyword BHARAT has unique letters B,H,A,R,T; reversed gives T,R,A,H,B.",
+        "Append remaining alphabet letters in reverse order, excluding B,H,A,R,T: Z,Y,X,W,V,U,S,Q,P,O,N,M,L,K,J,I,G,F,E,D,C.",
+        "Cipher alphabet is T R A H B Z Y X W V U S Q P O N M L K J I G F E D C.",
+        "Map DELHI: D→H, E→B, L→S, H→X, I→W, giving HBSXW.",
+        "DELHI has 5 letters (odd), so do not reverse the encoded word."
+      ],
+      "verifierCheck": "Keyword BHARAT has unique letters in first-occurrence order B,H,A,R,T; reversing them gives T,R,A,H,B. Appending the unused English letters in reverse alphabetical order gives cipher alphabet T,R,A,H,B,Z,Y,X,W,V,U,S,Q,P,O,N,M,L,K,J,I,G,F,E,D,C. Encoding DELHI by normal positions D=4,E=5,L=12,H=8,I=9 gives H,B,S,X,W. Since DELHI has 5 letters (odd), no reversal is applied, so the code is HBSXW, matching option A.",
+      "roles": {
+        "solver": "Logician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Odd-Length Boundary",
+          "idea": "Odd length means no reversal; first and last letters alone can eliminate all wrong options.",
+          "kind": "insight",
+          "seconds": 8,
+          "steps": [
+            "DELHI has 5 letters, so the encoded word is not reversed.",
+            "Keyword BHARAT gives unique reverse order T R A H B; normal D is 4th, so D maps to H.",
+            "The remaining reverse alphabet starts Z Y X W..., so normal I is 9th and maps to W.",
+            "Thus code starts H and ends W; only option A is HBSXW."
+          ]
+        },
+        {
+          "name": "Direct Needed Mapping",
+          "idea": "Map only the five letters of DELHI using the cipher alphabet.",
+          "kind": "shortcut",
+          "seconds": 22,
+          "steps": [
+            "Unique BHARAT is B,H,A,R,T; reversed gives T,R,A,H,B as cipher positions 1-5.",
+            "Append remaining reverse letters: Z,Y,X,W,V,U,S,Q,P,O,N,M,L,K,J,I,G,F,E,D,C.",
+            "Map D(4)->H, E(5)->B, L(12)->S, H(8)->X, I(9)->W.",
+            "DELHI has odd length, so do not reverse: HBSXW.",
+            "This matches option A."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-18T05:38:27.695Z"
+    },
+    {
+      "id": "f339ed7344f58b1e",
+      "exam": "cgl",
+      "paperSlug": "full-2026-12-18-cgl-tier1",
+      "paperTitle": "SSC CGL — Tier I (Full Paper)",
+      "paperPath": "cgl/mock-tests/full-2026-12-18-cgl-tier1.html",
+      "paperFile": "full-2026-12-18-cgl-tier1.json",
+      "questionNumber": 12,
+      "section": "General Intelligence & Reasoning",
+      "question": "A cube of side 10 is painted on all faces and cut into unit cubes. How many have at least 1 face painted?",
+      "options": [
+        {
+          "label": "A",
+          "text": "488",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "500",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "512",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "600",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Total unit cubes = 10^3 = 1000.",
+        "Unpainted cubes are strictly interior: (10-2)^3 = 8^3 = 512.",
+        "At least one painted face = 1000 - 512 = 488."
+      ],
+      "verifierCheck": "A 10×10×10 cube contains 1000 unit cubes. The unpainted cubes are those completely inside, forming an 8×8×8 cube after removing the outer layer on every side, so there are 8^3 = 512 unpainted cubes. Therefore, the number with at least one painted face is 1000 − 512 = 488, which matches option A.",
+      "roles": {
+        "solver": "Logician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Unpainted core",
+          "idea": "Only the inner 8×8×8 core has no painted face, so subtract it from all unit cubes.",
+          "kind": "insight",
+          "seconds": 6,
+          "steps": [
+            "Total unit cubes = 10^3 = 1000.",
+            "Only cubes not touching any face form the inner 8×8×8 core.",
+            "Unpainted = 8^3 = 512.",
+            "At least one painted = 1000 - 512 = 488.",
+            "Matches option A."
+          ]
+        },
+        {
+          "name": "Layer perimeter",
+          "idea": "Count the painted shell layer by layer instead of using the full cube formula.",
+          "kind": "shortcut",
+          "seconds": 12,
+          "steps": [
+            "Top and bottom faces contribute 10×10 + 10×10 = 200 painted cubes.",
+            "The 8 middle layers each show a 10×10 perimeter: 10^2 - 8^2 = 36.",
+            "Middle contribution = 8×36 = 288.",
+            "Total = 200 + 288 = 488, so option A."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-18T05:40:10.412Z"
     }
   ]
 }
