@@ -343806,5 +343806,389 @@
       ],
       "sol": "The lesson identifies the Greenberg model as logarithmic, with the equation u = u_m ln(k_j/k), and states that it applies to the congested regime and is asymptotic at jam density k_j. Greenshields is linear and applies over the entire range. Underwood is exponential and applies to the free-flow regime. Therefore, the logarithmic congested-regime model is Greenberg, making option B correct."
     }
+  ],
+  "computer/ai-ml": [
+    {
+      "id": 101,
+      "text": "According to the rational-agent framework, what defines a rational agent?",
+      "options": [
+        {
+          "l": "a",
+          "t": "An agent that selects the action maximizing its expected performance measure, given its percept sequence and built-in knowledge",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "An agent that exactly mimics human cognition in every situation",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "An agent that maximizes immediate reward while ignoring its percept sequence",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "An agent that chooses its own performance measure after observing the environment",
+          "c": false
+        }
+      ],
+      "sol": "The lesson defines rationality as selecting the action that maximizes expected performance measure given the percept sequence observed and built-in knowledge. It explicitly contrasts this with mimicking human cognition, which may be irrational or suboptimal. The performance measure is set externally by the designer, not chosen by the agent, and the agent must use percepts rather than ignore them. Therefore option 0 is the only match."
+    },
+    {
+      "id": 102,
+      "text": "A robot navigation system uses noisy sensors, so it cannot directly access the complete state of the world at each time step. Which environment classification and agent requirement are correctly matched?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Fully observable environment; the agent needs no internal state",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Partially observable environment; the agent must maintain an internal belief state",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Deterministic environment; the agent must use probabilistic transition models",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Episodic environment; the agent must plan ahead because current actions affect future options",
+          "c": false
+        }
+      ],
+      "sol": "Noisy sensors mean the agent lacks complete access to the world state, which is the lesson's definition of partial observability. The lesson states that partially observable environments require the agent to maintain an internal belief state. Fully observable environments provide complete state access, deterministic environments have next states fully determined by current state and action, and episodic environments treat decisions independently rather than requiring planning ahead. Thus only option 1 is correct."
+    },
+    {
+      "id": 103,
+      "text": "In state-space problem formulation, which statement correctly distinguishes a solution from an optimal solution?",
+      "options": [
+        {
+          "l": "a",
+          "t": "A solution is any goal state; an optimal solution is the initial state with the lowest heuristic value",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "A solution is a path from the initial node to a goal node; an optimal solution is the solution with the lowest path cost",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "A solution is the successor function; an optimal solution is the goal test",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "A solution is the set of all reachable states; an optimal solution is the directed graph of actions",
+          "c": false
+        }
+      ],
+      "sol": "The lesson defines the state space as a directed graph with states as nodes and actions as edges. A solution is a path from the initial node to a goal node, while the optimal solution is the one with the lowest path cost. The other options confuse solutions with components such as the successor function, goal test, or the entire state space. Therefore option 1 is correct."
+    },
+    {
+      "id": 104,
+      "text": "Which update rule corresponds to Q-learning as described in the lesson?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Q(s,a) ← Q(s,a) + α[r + γ maxₐ' Q(s',a') - Q(s,a)]",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "Q(s,a) ← Q(s,a) + α[r + γ Q(s',a') - Q(s,a)]",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "V(s) ← V(s) + α[r + γ V(s') - V(s)]",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Q(s,a) ← Q(s,a) + α[r + γ minₐ' Q(s',a') - Q(s,a)]",
+          "c": false
+        }
+      ],
+      "sol": "The lesson states that Q-learning is an off-policy TD algorithm that learns Q* directly using Q(s,a) ← Q(s,a) + α[r + γ maxₐ' Q(s',a') - Q(s,a)]. Option 1 omits the max over next actions and resembles an on-policy SARSA-style update. Option 2 is a value-function TD update, not Q-learning. Option 3 incorrectly uses min instead of max. Hence option 0 is the stated Q-learning rule."
+    },
+    {
+      "id": 105,
+      "text": "To avoid data leakage during model evaluation, how should preprocessing such as scaling, imputation, and feature selection be handled?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Fit preprocessing on the full dataset before splitting into training, validation, and test sets",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Fit preprocessing only on the training fold, then apply the fitted transformation to validation and test folds",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Fit preprocessing on the test set so that the final estimate is unbiased",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Tune hyperparameters on the test set and report the best test score",
+          "c": false
+        }
+      ],
+      "sol": "The lesson identifies data leakage as using test information during training or preprocessing and states that all preprocessing must be fit only on the training fold and applied to validation and test folds. Fitting on the full dataset or test set leaks information, and tuning hyperparameters on the test set violates the role of the test set as an unbiased final estimate. Therefore option 1 is correct."
+    }
+  ],
+  "computer/algorithms": [
+    {
+      "id": 101,
+      "text": "Which assumption is made by the Random Access Machine (RAM) model used for abstract algorithm analysis?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Each basic operation and memory access takes a constant amount of time.",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "Running time must be measured in seconds on a specific processor.",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Memory access time varies with the address because of cache hierarchy.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Only arithmetic operations are counted; control flow is treated as free.",
+          "c": false
+        }
+      ],
+      "sol": "The lesson states that the RAM model assumes each basic operation — arithmetic, data movement, and control flow — takes constant time, and memory access is uniform. This abstraction lets us analyze how resource consumption scales with input size independently of processor speed, compiler optimizations, and background processes. Option 1 contradicts the abstraction by tying analysis to a specific machine. Option 2 introduces non-uniform memory access, which the RAM model does not assume. Option 3 is false because control flow is included among basic operations, not ignored."
+    },
+    {
+      "id": 102,
+      "text": "For merge sort, which statement correctly applies asymptotic notation according to the lesson?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Merge sort is Θ(n²) because insertion sort has worst-case Θ(n²).",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "O(n²) is a correct upper bound for merge sort, but Θ(n log n) is tighter and more informative.",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Ω(n²) is a correct lower bound for merge sort.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "O(n log n) is only a lower bound, not an upper bound.",
+          "c": false
+        }
+      ],
+      "sol": "The lesson states that merge sort achieves Θ(n log n), while insertion sort has worst-case Θ(n²). Big-O gives an asymptotic upper bound, so O(n²) is also a correct upper bound for merge sort, but it is not tight. Big-Theta gives a tight bound and therefore conveys strictly more information than a loose Big-O bound. Option 0 confuses insertion sort with merge sort. Option 2 is wrong because merge sort is not lower-bounded by n². Option 3 reverses the meaning of Big-O, which is an upper bound."
+    },
+    {
+      "id": 103,
+      "text": "In average-case analysis of sorting algorithms, what is the standard probability assumption over inputs?",
+      "options": [
+        {
+          "l": "a",
+          "t": "All n! permutations of the input are equally likely.",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "The input is already sorted.",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "The input is reverse sorted.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "The pivot is always chosen as the median.",
+          "c": false
+        }
+      ],
+      "sol": "The lesson states that for sorting algorithms, the uniform distribution over all n! permutations is the standard assumption for average-case complexity. Average-case analysis then computes the expected running time under that distribution. An already sorted array is given as an example of a highly structured input that often produces best-case behavior, not the standard average-case assumption. Reverse sorted input and always choosing the median pivot are not stated as the standard assumption in the lesson."
+    },
+    {
+      "id": 104,
+      "text": "In the vertex cover 2-approximation that repeatedly picks an arbitrary edge, adds both endpoints to the cover, and removes all incident edges, why is the approximation ratio 2?",
+      "options": [
+        {
+          "l": "a",
+          "t": "The picked edges are disjoint; OPT must include at least one endpoint of each picked edge, while the algorithm includes both endpoints, so the algorithm's cover has at most twice OPT's size.",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "The algorithm always includes exactly one endpoint of every edge, so its cover is optimal.",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "The optimal cover must include both endpoints of every picked edge, so the algorithm exactly matches OPT.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "The ratio follows from the triangle inequality on edge weights, as in the metric traveling salesman problem.",
+          "c": false
+        }
+      ],
+      "sol": "When the algorithm picks an edge and removes all incident edges, the picked edges form a matching: no two share an endpoint. Any valid vertex cover, including an optimal cover OPT, must contain at least one endpoint of each picked edge. Therefore the number of picked edges is at most |OPT|. The algorithm adds both endpoints per picked edge, so its cover size is twice the number of picked edges, which is at most 2|OPT|. Hence the ratio is 2. Option 1 is false because the algorithm adds both endpoints, not one. Option 2 is false because OPT need not take both endpoints. Option 3 confuses this with metric TSP/Christofides."
+    },
+    {
+      "id": 105,
+      "text": "Which statement about vertex cover parameterized by solution size k is correct?",
+      "options": [
+        {
+          "l": "a",
+          "t": "A branching algorithm that picks an edge and branches on including u or v, reducing k by 1, runs in O(2^k · n), so the problem is fixed-parameter tractable.",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "Vertex cover parameterized by k is W[1]-hard, just like clique parameterized by k.",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Fixed-parameter tractability requires time polynomial in n with exponent depending on k, such as n^k.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "The Buss kernel removes all vertices of degree at most k and leaves at most k² edges.",
+          "c": false
+        }
+      ],
+      "sol": "The lesson defines fixed-parameter tractable (FPT) as time f(k) · n^O(1), where f depends only on the parameter k. For vertex cover parameterized by solution size k, the branching algorithm picks an edge (u, v), branches on including u or v, and reduces k by 1. This gives a search tree of size O(2^k) and total time O(2^k · n), so the problem is FPT. Option 1 is wrong because clique parameterized by k is the W[1]-hard example, not vertex cover. Option 2 describes an n^k bound, which is not the FPT form. Option 3 misstates the Buss kernel: it removes vertices of degree greater than k, not at most k."
+    }
+  ],
+  "computer/compiler-design": [
+    {
+      "id": 101,
+      "text": "After the lexical analyzer produces a token stream, what is the parser's primary syntactic task in the compiler pipeline?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Convert the token stream directly into machine code without building any intermediate structure",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Check whether the token stream conforms to the context-free grammar and, if valid, construct a parse tree or abstract syntax tree",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Perform register allocation and instruction scheduling for the target machine",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Remove all semantic errors before any syntax checking is attempted",
+          "c": false
+        }
+      ],
+      "sol": "The lesson states that the lexical analyzer converts characters into tokens, and then the parser checks whether this token stream conforms to the syntactic rules defined by a context-free grammar. If the stream is syntactically valid, the parser constructs a structural representation, usually a parse tree or abstract syntax tree. This tree becomes the primary input for semantic analysis and code generation. The parser also detects and reports syntax errors and may attempt error recovery. Therefore, option B matches the parser's role; the other options describe later compiler phases or incorrect orderings."
+    },
+    {
+      "id": 102,
+      "text": "In a context-free grammar, what is meant by the language generated by the grammar?",
+      "options": [
+        {
+          "l": "a",
+          "t": "The set of all strings of terminals that can be derived from the start symbol by repeatedly applying productions",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "The set of all non-terminals that appear on the left-hand sides of productions",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "The set of all production rules together with the start symbol",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "The set of all token streams that the lexical analyzer can produce from any source file",
+          "c": false
+        }
+      ],
+      "sol": "A context-free grammar consists of terminals, non-terminals, productions, and a distinguished start symbol. The lesson defines the language generated by a grammar as the set of all strings of terminals that can be derived from the start symbol by repeatedly applying productions. Non-terminals are syntactic variables, not the language itself; productions are the rules; and the lexical analyzer produces tokens, not the grammar's language. Thus option A is the precise definition given in the lesson."
+    },
+    {
+      "id": 103,
+      "text": "In data-flow analysis, how is the available expressions problem characterized?",
+      "options": [
+        {
+          "l": "a",
+          "t": "It is a backward, any-path problem using union as the meet operator",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "It is a forward, all-paths problem using intersection as the meet operator",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "It is a backward, all-paths problem using intersection as the meet operator",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "It is a forward, any-path problem using union as the meet operator",
+          "c": false
+        }
+      ],
+      "sol": "The lesson explicitly characterizes available expressions as a forward, all-paths problem whose meet operator is intersection. This means facts are propagated forward through the program, and an expression is available only if it is available along all paths reaching a point. By contrast, live variables is described as a backward, any-path problem using union. The direction and meet operator are determined by the specific data-flow problem, so option B is the correct characterization."
+    },
+    {
+      "id": 104,
+      "text": "Escape analysis is used in interprocedural optimization to determine which of the following?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Whether two pointers can refer to the same memory location",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Which procedures are recursive in the call graph",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Whether an object allocated in a procedure can be accessed outside that procedure, allowing stack allocation instead of heap allocation",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "Whether a constant value passed as an argument can be propagated across procedure calls",
+          "c": false
+        }
+      ],
+      "sol": "The lesson defines escape analysis as determining whether an object allocated in a procedure can be accessed outside that procedure. If it cannot escape, the object can be allocated on the stack instead of the heap, avoiding garbage collection overhead. Option A describes alias analysis, option B relates to call graph construction, and option D describes interprocedural constant propagation. Therefore, option C is the correct description of escape analysis and its optimization benefit."
+    }
   ]
 }
