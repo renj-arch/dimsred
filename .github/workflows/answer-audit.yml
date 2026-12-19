@@ -12,6 +12,10 @@ on:
         description: 'Questions to audit this run'
         required: false
         default: '60'
+      source:
+        description: 'quiz | lesson | paper | all'
+        required: false
+        default: 'all'
 
 permissions:
   contents: write
@@ -53,7 +57,7 @@ jobs:
           FASTROUTER_API_KEY: ${{ secrets.FASTROUTER_API_KEY }}
           GEMINI: '1'
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: node scripts/audit-answers.js --source all --limit "${{ github.event.inputs.limit || '90' }}" 2>&1 | tee /tmp/audit.log
+        run: node scripts/audit-answers.js --source ${{ github.event.inputs.source || 'all' }} --limit "${{ github.event.inputs.limit || '90' }}" 2>&1 | tee /tmp/audit.log
       - name: Turn flagged disagreements into key corrections
         run: node scripts/apply-answer-corrections.js 2>&1 | tee -a /tmp/audit.log
       - name: Publish the audit

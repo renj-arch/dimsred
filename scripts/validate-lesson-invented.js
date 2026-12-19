@@ -26,6 +26,27 @@ try { doc = JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) {
 }
 
 const qs = Array.isArray(doc.questions) ? doc.questions : [];
+
+// Superseded facts: a correct answer or its explanation must not assert a claim
+// that a later event has overturned (see scripts/audit-ca-staleness.js).
+const STALE_CLAIMS = [
+  { id: 'kartarpur', re: /Kartarpur Corridor[^.]{0,120}(remains?|only people-to-people|sole remaining|sole people-to-people)/i, ok: /(suspended|closed|abeyance)/i },
+  { id: 'iwt', re: /Indus Waters? Treaty[^.]{0,160}\bterminated\b/i, ok: /(abeyance|not terminated|not termination|modification)/i },
+  { id: 'loc', re: /LoC ceasefire[^.]{0,80}(has largely held|largely held since)/i, ok: /(breached|collapsed|violated)/i }
+];
+function staleClaim(text) {
+  const plain = String(text || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  for (const w of STALE_CLAIMS) {
+    const re = new RegExp(w.re.source, 'gi');
+    let m;
+    while ((m = re.exec(plain)) !== null) {
+      const sent = plain.slice(Math.max(0, m.index - 40), m.index + m[0].length + 120);
+      if (!w.ok.test(sent)) return w.id;
+    }
+  }
+  return null;
+}
+
 const seen = new Set();
 const problems = [];
 for (const q of qs) {
@@ -34,6 +55,8 @@ for (const q of qs) {
   if (q.opts.indexOf(q.a) === -1) problems.push(id + ': answer not in options');
   if (new Set(q.opts.map((o) => String(o).toLowerCase().trim())).size !== 4) problems.push(id + ': duplicate options');
   if (q.verified !== true) problems.push(id + ': not verified');
+  const stale = staleClaim(String(q.a || '') + ' ' + String(q.solution || ''));
+  if (stale) problems.push(id + ': stale claim (' + stale + ')');
   if (!q.passage || String(q.passage).length < 150) problems.push(id + ': missing passage');
   if (isMetaQuestion(q.q) || isLessonMeta(q.q)) problems.push(id + ': meta question');
   const key = String(q.q).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
