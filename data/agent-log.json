@@ -1,18 +1,6 @@
 {
  "runs": [
   {
-   "at": "2026-12-19T04:29:34.316Z",
-   "model": "qwen3.5:9b",
-   "totalFixes": 0,
-   "byAgent": [
-    {
-     "agent": "mainsfresh",
-     "count": 0
-    }
-   ],
-   "details": []
-  },
-  {
    "at": "2026-12-19T04:34:07.820Z",
    "model": "qwen3.5:9b",
    "totalFixes": 0,
@@ -199,8 +187,44 @@
     }
    ],
    "details": []
+  },
+  {
+   "at": "2026-12-19T06:59:33.431Z",
+   "model": "qwen3.5:9b",
+   "totalFixes": 3,
+   "byAgent": [
+    {
+     "agent": "proposals",
+     "count": 3
+    }
+   ],
+   "details": [
+    {
+     "agent": "proposals",
+     "fixes": [
+      {
+       "kind": "proposal",
+       "fix": "Fix broken link detected in browser test",
+       "detail": "Browser test reports 'brokenLinks 1' among 19/23 pages passed.",
+       "text": "Run a one-off Node script (e.g., scripts/check-links.js) against the built site to list the broken URL, then correct the href in the corresponding HTML file (likely a typo or moved page). Commit the fix."
+      },
+      {
+       "kind": "proposal",
+       "fix": "Add JSON payload validation guard to on-demand lanes (lyrics, tts)",
+       "detail": "Recent on-demand failures: lyrics @2026-11-18 'payload is not JSON: Unterminated string', lyrics @2026-11-17 'Expected property name or \\'}\\'', tts @2026-11-17 edge-tts 403 errors (3 failures total).",
+       "text": "In the on-demand workflow step that receives the model output, insert a try/catch JSON.parse() with a clear error log and a retry (max 2) before marking the run failed. This prevents malformed payloads from crashing the lane."
+      },
+      {
+       "kind": "proposal",
+       "fix": "Grow mains bank by promoting 50 invented-pool questions (balanced difficulties)",
+       "detail": "Mains page has only 19 hand-authored + 248 frozen AI items (last writer attempt 41.9 days ago). Invented pool holds 1226 questions across easy:433, moderate:336, hard:255, veryhard:202 — a ready source.",
+       "text": "Write a Node script (scripts/promote-to-mains.js) that selects 50 questions from invented pool (e.g., 15 easy, 15 moderate, 10 hard, 10 veryhard), strips any metadata not needed, appends to data/mains-bank.json with a 'promoted' tag and date, and logs the IDs. Run manually once, then optionally schedule monthly."
+      }
+     ]
+    }
+   ]
   }
  ],
- "lastRun": "2026-12-19T06:44:13.805Z",
+ "lastRun": "2026-12-19T06:59:33.431Z",
  "model": "qwen3.5:9b"
 }
