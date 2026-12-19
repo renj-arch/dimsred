@@ -67,19 +67,38 @@ function files() {
 const violations = [];
 let scanned = 0;
 
-for (const f of files()) {
-  let text;
-  try { text = fs.readFileSync(f, 'utf8'); } catch (e) { continue; }
-  scanned++;
-  const plain = text.replace(/<[^>]+>/g, ' ').replace(/\\n/g, ' ').replace(/\s+/g, ' ');
+function scanText(plain, rel) {
   for (const w of WATCH) {
     const re = new RegExp(w.stale.source, 'gi');
     let m;
     while ((m = re.exec(plain)) !== null) {
       const sentence = plain.slice(Math.max(0, m.index - 40), m.index + m[0].length + 120);
       if (w.needs.test(sentence)) continue;
-      violations.push({ file: path.relative(ROOT, f), id: w.id, why: w.why, text: sentence.slice(0, 240) });
+      violations.push({ file: rel, id: w.id, why: w.why, text: sentence.slice(0, 240) });
     }
+  }
+}
+
+for (const f of files()) {
+  let text;
+  try { text = fs.readFileSync(f, 'utf8'); } catch (e) { continue; }
+  scanned++;
+  const rel = path.relative(ROOT, f);
+  if (/\.json$/.test(f)) {
+    // A question bank legitimately contains false statements as distractors
+    // ("The Indus Waters Treaty was terminated by India in 2024" is a statement
+    // the student must mark wrong). Only assertion-like fields are checked.
+    let j;
+    try { j = JSON.parse(text); } catch (e) { continue; }
+    const items = Array.isArray(j) ? j : (j.questions || j.items || j.solutions || []);
+    for (const it of items) {
+      if (!it || typeof it !== 'object') continue;
+      const fields = [it.a, it.answer, it.solution, it.why, it.explanation, it.passage].filter(Boolean).map(String);
+      if (!fields.length) continue;
+      scanText(fields.join(' . ').replace(/\\n/g, ' ').replace(/\s+/g, ' '), rel);
+    }
+  } else {
+    scanText(text.replace(/<[^>]+>/g, ' ').replace(/\\n/g, ' ').replace(/\s+/g, ' '), rel);
   }
 }
 
