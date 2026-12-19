@@ -1,0 +1,71 @@
+name: Film queue
+
+# The engine the film lane was missing. film-autopilot picks and claims a topic,
+# but it only runs twice a day and stops when nothing is "ready"; the four
+# storyboards already on the site never got a render because the author run that
+# wrote them was dispatched with render=false. This drains the queue: every 30
+# minutes it finds the first topic that is authored or researched but not yet
+# rendering, and dispatches the author lane with render=true. No confirmation,
+# no manual button.
+
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: film-queue
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  drain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            data/film-slate.json
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Pick the next topic
+        id: pick
+        run: |
+          node -e "
+            const fs = require('fs');
+            let slate = { topics: [] };
+            try { slate = JSON.parse(fs.readFileSync('data/film-slate.json','utf8')); } catch {}
+            const topics = (slate.topics || []);
+            // A topic is workable when it has sources and is not already in a
+            // render lease. Storyboards come first: they are the cheapest to
+            // finish because the writing is done.
+            const workable = topics.filter(t => (t.sources||[]).length >= 5 && t.status !== 'rendering' && t.status !== 'blocked');
+            workable.sort((a,b) => {
+              const rank = s => s === 'storyboard' ? 0 : s === 'research' ? 1 : 2;
+              return rank(a.status) - rank(b.status) || (b.priority||0) - (a.priority||0);
+            });
+            const t = workable[0];
+            const out = process.env.GITHUB_OUTPUT;
+            if (!t) { fs.appendFileSync(out, 'id=\n'); console.log('nothing workable'); process.exit(0); }
+            fs.appendFileSync(out, 'id=' + t.id + '\n');
+            fs.appendFileSync(out, 'title=' + String(t.title||'') + '\n');
+            console.log('next:', t.id, '(' + t.status + ')', t.title);
+          "
+
+      - name: Author and render it
+        if: steps.pick.outputs.id != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FILM: ${{ steps.pick.outputs.id }}
+          TITLE: ${{ steps.pick.outputs.title }}
+        run: |
+          printf '::notice title=Film queue::%s — %s\n' "$FILM" "$TITLE"
+          gh workflow run author.yml --ref main -f film="$FILM" -f render=true -f stub=false

@@ -1,0 +1,39 @@
+name: Archive Audit
+
+# The curated exam archive (data/questions/curated) must stay clean: no
+# duplicates, no missing answers/explanations, no institution/census filler.
+# This is the archive equivalent of the lesson fact audit: deterministic, run
+# on a schedule, and it fails (--strict) on any regression.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '41 5 * * *'
+
+permissions:
+  contents: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Audit the curated archive (strict)
+        run: node scripts/audit-archive.js --strict
+
+      - name: Upload the report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: archive-audit
+          if-no-files-found: warn
+          retention-days: 14
+          path: data/archive-audit.json

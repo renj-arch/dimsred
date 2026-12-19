@@ -1,0 +1,72 @@
+name: Archive Rewrite Fanout
+
+# Dispatches N archive-rewrite runs in parallel (one category file each) so the
+# corpus is rewritten from several directions at once, like the expand-course
+# lanes. Each run has its own concurrency key, so they do not cancel each other.
+
+on:
+  workflow_dispatch:
+    inputs:
+      count:
+        description: 'How many category files to fan out'
+        required: false
+        default: '4'
+      limit:
+        description: 'Batches per run'
+        required: false
+        default: '5'
+      workers:
+        description: 'Parallel batches inside each run'
+        required: false
+        default: '2'
+  schedule:
+    - cron: '*/30 * * * *'
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  fanout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            /*
+            !/data/questions/*
+            /data/questions/archive-cat-index.json
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Dispatch parallel rewrite runs
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          COUNT: ${{ inputs.count || '4' }}
+          LIMIT: ${{ inputs.limit || '5' }}
+          WORKERS: ${{ inputs.workers || '2' }}
+        run: |
+          set -euo pipefail
+          FILES=$(node -e '
+            const fs=require("fs");
+            let idx=[]; try{idx=JSON.parse(fs.readFileSync("data/questions/archive-cat-index.json","utf8"))}catch(e){}
+            let st={cats:{}}; try{st=JSON.parse(fs.readFileSync("data/archive-rewrite-state.json","utf8"))}catch(e){}
+            const slug=(s)=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")||"misc";
+            const curOf=(name)=>{ try{ return JSON.parse(fs.readFileSync("data/archive-rewrite-state/"+slug(name)+".json","utf8")).cursor||0 }catch(e){ return (st.cats&&st.cats[name])||0 } };
+            const fileOf=(c)=>Array.isArray(c.file)?c.file[0]:c.file;
+            const want=Math.max(1, parseInt(process.env.COUNT||"4",10));
+            const out=idx.filter(c=>(c.total||0)>curOf(c.name)).slice(0,want).map(fileOf);
+            console.log(out.join(" "));
+          ')
+          echo "fanout: $FILES"
+          if [ -z "$FILES" ]; then echo "::notice::archive rewrite complete - no category has work."; exit 0; fi
+          n=0
+          for f in $FILES; do
+            gh workflow run archive-rewrite.yml --ref main -f file="$f" -f limit="$LIMIT" -f workers="$WORKERS" && n=$((n+1))
+          done
+          echo "dispatched $n parallel rewrite run(s)"

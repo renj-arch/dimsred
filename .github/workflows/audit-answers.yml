@@ -1,0 +1,60 @@
+name: Audit Answers (key vs solution)
+
+# Removes questions whose solution contradicts the correct option (the NVY case:
+# solution says "Only one", key says "Only two"). Deterministic, idempotent, and
+# runs on every cycle so no contradictory answer ships.
+
+on:
+  schedule:
+    - cron: '37 */4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: audit-answers
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: |
+            /*
+            !/data/questions
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Drop questions whose solution contradicts the key
+        run: node scripts/audit-answers.js 2>&1 | tee /tmp/aa.log
+
+      - name: Publish
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          rm -f .git/config.lock .git/index.lock .git/HEAD.lock
+          git config user.name "dimsred-bot"
+          git config user.email "bot@vlymbooq.qzz.io"
+          git add -f question-bank/*.json 2>/dev/null || true
+          if git diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
+          bash scripts/ci-push.sh "audit-answers: drop questions whose solution contradicts the key"
+
+      - name: Queue the next run
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          DONE=$(grep -oE 'LANE_DONE=[0-9]+' /tmp/aa.log 2>/dev/null | tail -1 | cut -d= -f2)
+          if [ "${DONE:-0}" -le 0 ]; then echo "no contradictions this run"; exit 0; fi
+          gh workflow run audit-answers.yml --ref main || true
