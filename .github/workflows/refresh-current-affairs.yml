@@ -34,6 +34,9 @@ jobs:
       - name: Write the dated block
         run: node scripts/refresh-current-affairs.js
 
+      - name: Audit current-affairs staleness
+        run: node scripts/audit-ca-staleness.js
+
       - name: Publish
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
