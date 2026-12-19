@@ -140,6 +140,9 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: node scripts/oneliners-to-questions.js --days 3 --max 60 2>&1 | tee /tmp/ol-q.log || true
 
+      - name: Audit current-affairs staleness
+        run: node scripts/audit-ca-staleness.js
+
       - name: Rebuild the deployed quiz bank
         run: node scripts/build-ca-quiz.js
 
