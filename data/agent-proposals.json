@@ -1,17 +1,47 @@
 {
  "meta": {
-  "generatedAt": "2026-12-18T07:15:45.031Z",
+  "generatedAt": "2026-12-19T06:59:33.431Z",
   "model": "qwen3.5:9b",
   "note": "Unreviewed improvement suggestions written by the site's own runner model. The owner approves by filing one as a GitHub issue — nothing is implemented automatically.",
   "count": 60,
   "lastAttempt": {
-   "at": "2026-12-18T07:15:45.031Z",
+   "at": "2026-12-19T06:59:33.431Z",
    "ok": true,
-   "count": 5,
-   "dropped": 0
+   "count": 3,
+   "dropped": 2
   }
  },
  "proposals": [
+  {
+   "id": "prp-mxu2h6lz-1",
+   "at": "2026-12-19T06:59:33.431Z",
+   "title": "Fix broken link detected in browser test",
+   "why": "Browser test reports 'brokenLinks 1' among 19/23 pages passed.",
+   "idea": "Run a one-off Node script (e.g., scripts/check-links.js) against the built site to list the broken URL, then correct the href in the corresponding HTML file (likely a typo or moved page). Commit the fix.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mxu2h6lz-2",
+   "at": "2026-12-19T06:59:33.431Z",
+   "title": "Add JSON payload validation guard to on-demand lanes (lyrics, tts)",
+   "why": "Recent on-demand failures: lyrics @2026-11-18 'payload is not JSON: Unterminated string', lyrics @2026-11-17 'Expected property name or \\'}\\'', tts @2026-11-17 edge-tts 403 errors (3 failures total).",
+   "idea": "In the on-demand workflow step that receives the model output, insert a try/catch JSON.parse() with a clear error log and a retry (max 2) before marking the run failed. This prevents malformed payloads from crashing the lane.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mxu2h6lz-3",
+   "at": "2026-12-19T06:59:33.431Z",
+   "title": "Grow mains bank by promoting 50 invented-pool questions (balanced difficulties)",
+   "why": "Mains page has only 19 hand-authored + 248 frozen AI items (last writer attempt 41.9 days ago). Invented pool holds 1226 questions across easy:433, moderate:336, hard:255, veryhard:202 — a ready source.",
+   "idea": "Write a Node script (scripts/promote-to-mains.js) that selects 50 questions from invented pool (e.g., 15 easy, 15 moderate, 10 hard, 10 veryhard), strips any metadata not needed, appends to data/mains-bank.json with a 'promoted' tag and date, and logs the IDs. Run manually once, then optionally schedule monthly.",
+   "effort": "medium",
+   "risk": "low",
+   "status": "new"
+  },
   {
    "id": "prp-mxsnm5mv-1",
    "at": "2026-12-18T07:15:45.031Z",
@@ -578,36 +608,6 @@
    "title": "Resolve Low Priority Faults Automatically",
    "why": "There are 41 warnings and 60 critical faults on the board, including broken links and info items that clutter the interface.",
    "idea": "Develop a Node.js script that parses the fault-board data structure, identifies low-severity issues (like 'info' or specific 'warn' tags), and programmatically patches the static HTML files to remove or fix these entries before rebuilding the site.",
-   "effort": "medium",
-   "risk": "low",
-   "status": "new"
-  },
-  {
-   "id": "prp-mwbv48zt-1",
-   "at": "2026-11-11T08:33:59.177Z",
-   "title": "Resolve broken links in browser test",
-   "why": "The browser test run on 2026-11-11 identified exactly 2 broken links across the site, which degrades user trust and accessibility; these must be fixed to maintain a clean static experience.",
-   "idea": "Run a Node.js script using the site's own sitemap or crawl logic to detect the specific URLs of the 2 broken links (likely dead question IDs or outdated anchor references), then update the corresponding JSON data files to remove them or redirect to valid content.",
-   "effort": "small",
-   "risk": "low",
-   "status": "new"
-  },
-  {
-   "id": "prp-mwagjx8a-1",
-   "at": "2026-11-10T08:58:30.010Z",
-   "title": "Add Missing Figures for Top Syllabus Topics",
-   "why": "The fault board lists 74 syllabus topics missing figures, which degrades the user experience on static pages.",
-   "idea": "Generate a simple HTML template with placeholder SVG graphics or generic diagrams for the top 10 most frequent missing figure categories. Manually review and insert these into the relevant HTML files to reduce the fault count without needing external assets.",
-   "effort": "medium",
-   "risk": "low",
-   "status": "new"
-  },
-  {
-   "id": "prp-mw90trkl-1",
-   "at": "2026-11-09T08:50:29.205Z",
-   "title": "Fix Mains-Fresh Lane Validation Failure",
-   "why": "The digest shows a recent failure in the 'mains-fresh' lane where generated questions lacked two checkable anchors (act, case, committee...), causing validation to reject them.",
-   "idea": "Update the Node.js generation script to inject a mandatory template for every new question that includes at least one specific anchor (e.g., 'Scheme X', 'Committee Y') before sending the prompt to Ollama, ensuring the output passes the quality validator automatically.",
    "effort": "medium",
    "risk": "low",
    "status": "new"
