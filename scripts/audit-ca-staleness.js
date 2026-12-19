@@ -87,6 +87,30 @@ console.log('audit-ca-staleness: scanned ' + scanned + ' file(s), ' + violations
 for (const v of violations.slice(0, 20)) {
   console.log('  [' + v.id + '] ' + v.file + ' :: ' + v.text.slice(0, 160));
 }
+// ---- advisory review list: present-tense claims citing an old year --------
+// These are not hard failures: a sentence like "the scheme remains active
+// (2019)" may still be true. They are the sentences most likely to have gone
+// stale, written out for the fact-audit lane / a human to review.
+const REVIEW_OUT = path.join(ROOT, 'data', 'ca-staleness-review.json');
+const thisYear = new Date().getFullYear();
+const candidates = [];
+for (const f of files().filter((x) => /lesson-current-affairs\.html$/.test(x))) {
+  let text;
+  try { text = fs.readFileSync(f, 'utf8'); } catch (e) { continue; }
+  const plain = text.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  for (const sent of plain.split(/(?<=[.!?])\s+/)) {
+    if (!/\b(remains?|currently|still|continues?|as of|is the only|is the sole)\b/i.test(sent)) continue;
+    if (!/\b(19|20)\d{2}\b/.test(sent)) continue;
+    if (new RegExp('\\b(' + (thisYear - 1) + '|' + thisYear + ')\\b').test(sent)) continue;
+    candidates.push({ file: path.relative(ROOT, f), text: sent.trim().slice(0, 260) });
+  }
+}
+try {
+  fs.mkdirSync(path.dirname(REVIEW_OUT), { recursive: true });
+  fs.writeFileSync(REVIEW_OUT, JSON.stringify({ generatedAt: new Date().toISOString(), count: candidates.length, candidates }, null, 1) + '\n', 'utf8');
+} catch (e) {}
+console.log('audit-ca-staleness: ' + candidates.length + ' present-tense claim(s) citing an old year -> review list data/ca-staleness-review.json');
+
 if (violations.length) {
   console.error('FAIL: update these facts before publishing');
   process.exitCode = 1;
