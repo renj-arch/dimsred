@@ -111,46 +111,63 @@ jobs:
             exit 0
           fi
           git commit -m "research: original methods $(date +'%Y-%m-%d')"
+          # The checkout is shallow and blob-filtered. main moves hundreds of
+          # commits while this job runs, so a depth-100 fetch has no merge base:
+          # `git merge` silently fails and every push is rejected as
+          # non-fast-forward (runs 50394033209, 50343095155, 50292184897 on
+          # 2026-12-18). Fetch the full commit graph without blobs, then replay
+          # our commit on top of the current main.
           pushed=""
           for i in 1 2 3; do
-            # The build step leaves regenerated mock-test HTML and sitemap.xml
-            # unstaged; a plain `pull --rebase` refuses to run with a dirty
-            # tree (2026-11-07 run 42373324262). Autostash carries them
-            # across the rebase instead of losing the publish.
-            timeout 180 git fetch --depth=100 --no-tags origin main 2>/dev/null || echo "shallow fetch timed out - using last-known origin/main"
-            git merge --no-edit -X ours FETCH_HEAD 2>/dev/null || true
+            if [ "$(git rev-parse --is-shallow-repository)" = "true" ]; then
+              timeout 300 git fetch --unshallow --filter=blob:none --no-tags origin main 2>/dev/null \
+                || timeout 300 git fetch --depth=5000 --filter=blob:none --no-tags origin main 2>/dev/null || true
+            else
+              timeout 300 git fetch --filter=blob:none --no-tags origin main 2>/dev/null || true
+            fi
+            if ! git -c rebase.autoStash=true rebase FETCH_HEAD >/dev/null 2>&1; then
+              git rebase --abort >/dev/null 2>&1 || true
+              git merge --no-edit -X ours FETCH_HEAD >/dev/null 2>&1 || true
+            fi
             git add -A 2>/dev/null || true
-            git commit --no-edit 2>/dev/null || true
             if git push origin HEAD:main; then pushed=1; echo "Pushed"; break; fi
             echo "push attempt $i failed, retrying..."
             sleep 5
           done
+          if [ "${pushed:-}" != "1" ]; then
+            echo "::error::research push did not succeed in this step"
+            exit 1
+          fi
 
-      - name: Final publish fallback (merge-with-ours only, no rebase)
+      - name: Final publish fallback (unshallow + replay)
         if: always()
         run: |
           # `pushed` is a shell variable from the previous step and does not
-          # survive into this one, so the old `[ -z "$pushed" ]` test failed
-          # every run even when the push had succeeded (run 43031735754 pushed
-          # 4b8b5c84..4405e5dc, then this step reported "could not be pushed").
-          # Check the remote state instead of a variable we cannot see.
-          timeout 180 git fetch --depth=100 --no-tags origin main 2>/dev/null || echo "shallow fetch timed out - using last-known origin/main"
+          # survive into this one, so check the remote state instead.
+          if [ "$(git rev-parse --is-shallow-repository)" = "true" ]; then
+            timeout 300 git fetch --unshallow --filter=blob:none --no-tags origin main 2>/dev/null \
+              || timeout 300 git fetch --depth=5000 --filter=blob:none --no-tags origin main 2>/dev/null || true
+          else
+            timeout 300 git fetch --filter=blob:none --no-tags origin main 2>/dev/null || true
+          fi
           if git merge-base --is-ancestor HEAD origin/main 2>/dev/null; then
             echo "Already published to main"
             exit 0
           fi
-          git merge --no-edit -X ours FETCH_HEAD 2>/dev/null || true
-          git add -A 2>/dev/null || true
-          git commit --no-edit 2>/dev/null || true
           for i in 1 2 3; do
+            if ! git -c rebase.autoStash=true rebase FETCH_HEAD >/dev/null 2>&1; then
+              git rebase --abort >/dev/null 2>&1 || true
+              git merge --no-edit -X ours FETCH_HEAD >/dev/null 2>&1 || true
+            fi
+            git add -A 2>/dev/null || true
+            git commit --no-edit >/dev/null 2>&1 || true
             if git push origin HEAD:main; then
               echo "Published on attempt $i"
               exit 0
             fi
             echo "push attempt $i failed, retrying..."
             sleep 5
-            timeout 180 git fetch --depth=100 --no-tags origin main 2>/dev/null || echo "shallow fetch timed out - using last-known origin/main"
-            git merge --no-edit -X ours FETCH_HEAD 2>/dev/null || true
+            git fetch --filter=blob:none --no-tags origin main 2>/dev/null || true
           done
           echo "::error::research methods could not be pushed to main"
           exit 1
