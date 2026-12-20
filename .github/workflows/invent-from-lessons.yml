@@ -92,7 +92,7 @@ jobs:
           # Only chain while this run actually wrote questions; otherwise it would
           # loop every few minutes doing nothing (main push storm).
           DONE=$(grep -oE 'invented [0-9]+ verified' /tmp/ifl.log 2>/dev/null | tail -1 | grep -oE '[0-9]+' | head -1)
-          if [ "${DONE:-0}" -le 0 ]; then echo "no questions invented this run - stopping the chain; cron restarts it"; exit 0; fi
+          if [ "${DONE:-0}" -le 0 ]; then echo "::error::invented 0 questions — the model routes produced nothing (see /tmp/ifl.log)"; exit 1; fi
           sleep 30
           for i in 1 2 3; do
             if gh workflow run invent-from-lessons.yml --ref main -f count=30; then echo "queued next invent-from-lessons run"; exit 0; fi
