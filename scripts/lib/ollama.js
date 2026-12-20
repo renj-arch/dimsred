@@ -110,6 +110,9 @@ const BAZAARLINK_URL = process.env.BAZAARLINK_URL || 'https://api.bazaarlink.ai/
 const ABLITERATION_KEY = process.env.ABLITERATION_API_KEY || '';
 const ABLITERATION_MODEL = process.env.ABLITERATION_MODEL || 'abliterated-model';
 const ABLITERATION_URL = process.env.ABLITERATION_URL || 'https://api.abliteration.ai/v1/chat/completions';
+const SANDBASE_KEY = process.env.SANDBASE_API_KEY || '';
+const SANDBASE_MODEL = process.env.SANDBASE_MODEL || 'deepseek/deepseek-v4.1-flash';
+const SANDBASE_URL = process.env.SANDBASE_URL || 'https://api.sandbase.ai/v1/chat/completions';
 
 // TokenRouter (owner-supplied). A second FREE DeepSeek V4.1 Flash gateway,
 // OpenAI-compatible. Verified live 2026-12-14: GET /v1/models lists
@@ -463,6 +466,10 @@ function callBazaarLink(messages, opts) {
   return callOpenAICompatible('BazaarLink', BAZAARLINK_URL, BAZAARLINK_KEY, BAZAARLINK_MODEL, messages, opts, null, null);
 }
 
+function callSandbase(messages, opts) {
+  return callOpenAICompatible('Sandbase', SANDBASE_URL, SANDBASE_KEY, SANDBASE_MODEL, messages, opts, null, null);
+}
+
 function callTokenRouter(messages, opts) {
   // deepseek-v4.1-flash is a reasoning model: a small max_tokens is spent
   // entirely on hidden reasoning and returns no answer. Give it enough to
@@ -501,6 +508,7 @@ function callAbliteration(messages, opts) {
 // is used before the slow FREE TokenRouter route. TokenRouter is tried later in
 // callLLMOnce, as the reliable fallback when the premium routes are dry.
 const GATEWAYS = [
+  { name: 'Sandbase', model: SANDBASE_MODEL, key: SANDBASE_KEY, call: callSandbase },
   { name: 'FastRouter', model: FASTROUTER_MODEL, key: FASTROUTER_KEY, call: callFastRouter },
   { name: 'BazaarLink', model: BAZAARLINK_MODEL, key: BAZAARLINK_KEY, call: callBazaarLink },
   { name: 'Abliteration', model: ABLITERATION_MODEL, key: ABLITERATION_KEY, call: callAbliteration }
