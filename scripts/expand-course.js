@@ -1561,6 +1561,30 @@ function writeTouched(keys, files, exams) {
 
 async function main() {
   var fills = collectGaps();
+
+// Real-exam gaps (scripts/audit-exam-coverage.js): topics an actual paper asked
+// that the lessons did not contain. Merge them into the matching lesson so the
+// prompt asks for them on this pass instead of waiting to be told by hand.
+try {
+  var _cov = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'exam-coverage.json'), 'utf8'));
+  var EXAM_COVERAGE_EXTRA = {};
+  Object.keys(_cov.exams || {}).forEach(function (ek) {
+    (_cov.exams[ek].gaps || []).forEach(function (g) {
+      if (!g.lesson || !g.terms || !g.terms.length) return;
+      EXAM_COVERAGE_EXTRA[g.lesson] = (EXAM_COVERAGE_EXTRA[g.lesson] || []).concat(g.terms);
+    });
+  });
+  fills.forEach(function (f) {
+    var probe = String(f.key || '') + ' ' + String(f.slug || '') + ' ' + JSON.stringify(f.files || []);
+    Object.keys(EXAM_COVERAGE_EXTRA).forEach(function (lessonKey) {
+      var slug = lessonKey.split('/').pop();
+      if (probe.indexOf(slug) !== -1 && f.lesson) {
+        f.lesson.topics = [f.lesson.topics].concat(EXAM_COVERAGE_EXTRA[lessonKey]).join(', ');
+      }
+    });
+  });
+  if (Object.keys(EXAM_COVERAGE_EXTRA).length) console.log('exam-coverage: merged gap topics for ' + Object.keys(EXAM_COVERAGE_EXTRA).length + ' lesson(s)');
+} catch (e) { /* audit not run yet */ }
   var thins = THIN > 0 ? collectThins() : [];
   // Hubs first, then fair-share the hand and generated depth lanes. The hubs
   // are the pages readers land on, so they must not wait behind a generated

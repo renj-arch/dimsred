@@ -89,6 +89,9 @@ jobs:
         run: curl -fsSL https://opencode.ai/install | bash
 
       # EXACT same swap as proven llm-autofix / question-quality (kept as a safety net).
+      - name: Audit real-exam coverage (writes data/exam-coverage.json)
+        run: node scripts/audit-exam-coverage.js 2>&1 | tee /tmp/exam-coverage.log || true
+
       - name: Write course lessons (hosted model as teacher)
         env:
           NVAPI: '1'
@@ -163,7 +166,7 @@ jobs:
         run: |
           [ -f scripts/.course-touched.json ] || { echo "no touched file"; exit 0; }
           KEYS=$(node -e "console.log(require('./scripts/.course-touched.json').keys.join(','))")
-          [ -n "$KEYS" ] || { echo "nothing filled this run"; exit 0; }
+          [ -n "$KEYS" ] || { echo "::warning title=No lessons written::the expander filled nothing this run (model routes or no gap left)"; exit 0; }
           echo "Regenerating: $KEYS"
           test_exams=$(node -e "console.log((require('./scripts/.course-touched.json').exams||[]).join(','))")
           COURSE_ONLY_KEYS="$KEYS" COURSE_EXAMS="$test_exams" node scripts/gen-course.js
