@@ -41,6 +41,7 @@ function methodHtml(m) {
     '<span class="pill">~' + (parseInt(m.seconds, 10) || 10) + 's</span>' +
     (m.kind ? '<span class="kind">' + esc(m.kind) + '</span>' : '') + '</div>' +
     (m.idea ? '<p class="idea">' + esc(m.idea) + '</p>' : '') +
+    (m.visual ? '<pre class="visual" style="white-space:pre-wrap;background:#0b0b0e;border:1px solid #334155;border-radius:8px;padding:8px;color:#93c5fd;font-size:.85em;overflow:auto">' + esc(m.visual) + '</pre>' : '') +
     '<ol class="steps">' + (m.steps || []).map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' +
     '</div>';
 }
