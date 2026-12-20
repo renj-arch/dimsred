@@ -64,6 +64,7 @@ jobs:
           GH_MODELS_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GEMINI: '1'
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SANDBASE_API_KEY: ${{ secrets.SANDBASE_API_KEY }}
         run: |
           set -o pipefail
           ARGS="--count ${{ github.event.inputs.count || '60' }} --batch 8"
@@ -89,6 +90,7 @@ jobs:
           GH_MODELS_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GEMINI: '1'
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SANDBASE_API_KEY: ${{ secrets.SANDBASE_API_KEY }}
         run: node scripts/build-ca-oneliners.js --days 3 2>&1 | tee /tmp/oneliner.log || true
 
       # Coverage: the one-liners panel merges items from the economy /
@@ -114,6 +116,7 @@ jobs:
           GH_MODELS_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GEMINI: '1'
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SANDBASE_API_KEY: ${{ secrets.SANDBASE_API_KEY }}
         run: node scripts/news-to-ca.js --limit 60 --batch 6 2>&1 | tee /tmp/news-ca.log || true
 
       # environment / ... feeds that generate-daily-ca never saw, so the quiz
@@ -138,6 +141,7 @@ jobs:
           GH_MODELS_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GEMINI: '1'
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SANDBASE_API_KEY: ${{ secrets.SANDBASE_API_KEY }}
         run: node scripts/oneliners-to-questions.js --days 3 --max 60 2>&1 | tee /tmp/ol-q.log || true
 
       - name: Audit current-affairs staleness
@@ -162,6 +166,7 @@ jobs:
           GH_MODELS_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GEMINI: '1'
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SANDBASE_API_KEY: ${{ secrets.SANDBASE_API_KEY }}
         run: node scripts/audit-ca-claims.js --limit 20 2>&1 | tee /tmp/ca-claims.log || true
 
       - name: Rebuild the deployed quiz bank
