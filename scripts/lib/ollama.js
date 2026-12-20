@@ -470,6 +470,15 @@ function callSandbase(messages, opts) {
   return callOpenAICompatible('Sandbase', SANDBASE_URL, SANDBASE_KEY, SANDBASE_MODEL, messages, opts, null, null);
 }
 
+// The same Sandbase gateway also serves the open-weight models a local setup
+// would run (Llama 3.3 70B, Qwen, GLM). They are fallbacks for the reasoning
+// routes: cheap, and independent of the DeepSeek quota.
+function callSandbaseModel(model) {
+  return function (messages, opts) {
+    return callOpenAICompatible('Sandbase ' + model, SANDBASE_URL, SANDBASE_KEY, model, messages, opts, null, null);
+  };
+}
+
 function callTokenRouter(messages, opts) {
   // deepseek-v4.1-flash is a reasoning model: a small max_tokens is spent
   // entirely on hidden reasoning and returns no answer. Give it enough to
@@ -509,6 +518,9 @@ function callAbliteration(messages, opts) {
 // callLLMOnce, as the reliable fallback when the premium routes are dry.
 const GATEWAYS = [
   { name: 'Sandbase', model: SANDBASE_MODEL, key: SANDBASE_KEY, call: callSandbase },
+  { name: 'Sandbase Llama-3.3-70B', model: 'meta/llama-3.3-70b-instruct', key: SANDBASE_KEY, call: callSandbaseModel('meta/llama-3.3-70b-instruct') },
+  { name: 'Sandbase Qwen3.5-35B', model: 'alibaba/qwen3.5-35b-a3b', key: SANDBASE_KEY, call: callSandbaseModel('alibaba/qwen3.5-35b-a3b') },
+  { name: 'Sandbase GLM-5.3', model: 'z-ai/glm-5.3', key: SANDBASE_KEY, call: callSandbaseModel('z-ai/glm-5.3') },
   { name: 'FastRouter', model: FASTROUTER_MODEL, key: FASTROUTER_KEY, call: callFastRouter },
   { name: 'BazaarLink', model: BAZAARLINK_MODEL, key: BAZAARLINK_KEY, call: callBazaarLink },
   { name: 'Abliteration', model: ABLITERATION_MODEL, key: ABLITERATION_KEY, call: callAbliteration }
