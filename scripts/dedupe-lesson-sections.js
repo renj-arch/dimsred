@@ -19,6 +19,30 @@ var fs = require('fs');
 var path = require('path');
 var toc = require('./add-lesson-toc');
 
+// Never drop a section that carries a content-baseline marker (an id="..."
+// the deploy guard checks for). 2026-12-20: the dedupe pass removed the
+// environment/economy sections of upsc current-affairs, which failed the
+// content-baseline test and blocked every deploy for a day.
+var BASELINE_PROTECTED = {};
+try {
+  var _bl = JSON.parse(fs.readFileSync(path.join(__dirname, 'content-baseline.json'), 'utf8'));
+  (_bl.pages || []).forEach(function (pg) {
+    BASELINE_PROTECTED[String(pg.path).replace(/\\/g, '/')] = pg.markers || [];
+  });
+} catch (e) { /* no baseline yet */ }
+
+function sectionProtected(fp, start, end, scope) {
+  var rel = path.relative(path.join(__dirname, '..'), fp).replace(/\\/g, '/');
+  var markers = BASELINE_PROTECTED[rel];
+  if (!markers || !markers.length) return false;
+  var from = Math.max(0, start - 1);
+  var h2 = scope.lastIndexOf('<h2', start);
+  if (h2 >= 0 && start - h2 < 2000) from = h2;
+  var chunk = scope.slice(from, end);
+  for (var i = 0; i < markers.length; i++) if (chunk.indexOf(markers[i]) !== -1) return true;
+  return false;
+}
+
 var ROOTS = process.argv.slice(2);
 if (!ROOTS.length) {
   // every exam dir with a course/ folder plus upsc/course
@@ -143,6 +167,8 @@ function processFile(fp) {
     g.sort(function (a, b) { return b.body.length - a.body.length; });
     for (var z = 1; z < g.length; z++) drop.push([g[z].start, g[z].end]);
   });
+  // Baseline-protected sections survive even if they look duplicated.
+  drop = drop.filter(function (d) { return !sectionProtected(fp, d[0], d[1], scope); });
   if (!drop.length) { fs.writeFileSync(fp, head + scope + tail, 'utf8'); return 'clean'; }
 
   // Safety guard: a legitimate dedupe never removes most of a lesson. Exam
