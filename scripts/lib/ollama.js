@@ -570,6 +570,7 @@ async function callLLM(messages, opts) {
 
 // Single attempt through the full backend chain. Extracted from the old
 // callLLM body so the retry wrapper above can call it repeatedly.
+var NVIDIA_DEAD = false;
 async function callLLMOnce(messages, opts) {
   // Owner-supplied DeepSeek gateways first (FastRouter leads: it serves the real
   // deepseek-v4.1-flash). Each is tried only if its key is present.
@@ -658,14 +659,15 @@ async function callLLMOnce(messages, opts) {
       log('Groq failed (' + e.message + ') - trying the next backend');
     }
   }
-  if (NVAPI && NVIDIA_KEY) {
+  if (NVAPI && NVIDIA_KEY && !NVIDIA_DEAD && process.env.NVIDIA_OFF !== '1') {
     try {
       const nv = await callNvidia(messages, opts);
       LAST_SERVED = 'NVIDIA NIM ' + LAST_MODEL_ID;
       log('served by NVIDIA NIM ' + LAST_MODEL_ID);
       return nv;
     } catch (e) {
-      log('NVIDIA NIM failed (' + e.message + ') - trying the next backend');
+      if (/DEGRADED/i.test(String(e.message))) NVIDIA_DEAD = true;
+      log('NVIDIA NIM failed (' + e.message + ') - ' + (NVIDIA_DEAD ? 'disabled for this run' : 'trying the next backend'));
     }
   }
   if (GH_MODELS && GH_TOKEN) {
