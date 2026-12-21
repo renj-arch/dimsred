@@ -212,6 +212,9 @@ jobs:
           node scripts/lib/topic-index-guard.test.js
           node scripts/check-generated-state.js
           node scripts/validate-lesson-invented.js
+          # Claim ratchet: fabricated institutions/policies already in the baseline do not
+          # block the deploy, but a newly introduced hard-error claim fails here.
+          node scripts/audit-lesson-claims.js --ratchet
           node scripts/lib/content-baseline-guard.test.js
           # Flowchart relation store: every arrow must be authored or carry an
           # evidence sentence. A missing or malformed store leaves the page with

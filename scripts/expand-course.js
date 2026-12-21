@@ -33,6 +33,7 @@ var htmlRepair = require('./lib/html-repair');
 var handwritten = require('./lib/handwritten');
 var hosted = require('./lib/hosted');
 var addonStore = require('./lib/course-addons');
+var claimGuard = require('./lib/claim-guard');
 
 var ROOT = path.join(__dirname, '..');
 var CONFIGS_FILE = path.join(__dirname, 'exam-configs.json');
@@ -897,6 +898,7 @@ function deepenPrompt(gap) {
     'IMPORTANT: this text can be injected into sibling exams\' pages that share this lesson key. Never name a specific exam (no "for CLAT", "SSC GD aspirants", "in NDA" etc.) in headings or prose -- write exam-neutral content.',
     'Factual discipline: assert ONLY what you can state with confidence. No invented quotations presented as real, no specific dates/names/events you are unsure of, no "proves that" claims linking artifacts to language or literary origins, no manuscript or archaeological claims without a named source. For literature, prefer framework-level analysis (themes, forms, critical concepts, textual techniques) over unverifiable specifics. A student who memorises a wrong fact loses marks -- accuracy beats coverage.',
     'NO INVENTED SPECIFICS (absolute): name a programme, mission, scheme, committee, satellite/vehicle/missile designation, MoU or exact figure only when it is true and a matter of public record. This matters most in space, defence, security, science and current affairs, where plausible-looking detail is routinely fabricated. When unsure, state the general verifiable fact and omit the detail.',
+    'STATUS DISCIPLINE: distinguish enacted law, government mission/scheme, advisory and proposed/recommended framework. Never describe a proposal, draft, committee recommendation or think-tank idea as an established authority, registry, council or statutory requirement. Do not invent mission outlays, launch dates or project partners.',
     'What the lesson covers: ' + gap.lesson.desc,
     'Key topics: ' + gap.lesson.topics + '.',
     '',
@@ -1220,6 +1222,16 @@ function validateHtml(html, opts) {
   // up at a 902-word average against 58,278 for the hand-built lessons.
   // The reference page (lesson-indian-polity.html) has 44,485 words, 20 <h2>
   // groups, 99 <h3> sub-sections and 33 tables.
+  // Fabricated-policy guard: the depth lane once appended 50 "advanced"
+  // sections full of invented authorities, registries and projects to the
+  // Digital India lesson. Any such claim now rejects the generated chunk.
+  var claimCheck = claimGuard.checkHtml(html);
+  if (claimCheck.errors.length) {
+    return 'fabricated or unverified claim: ' + claimCheck.errors[0].why + ' [' + claimCheck.errors[0].term + ']';
+  }
+  if (claimCheck.warnings.length) {
+    return 'unverified institution name "' + claimCheck.warnings[0].term + '" -- cite a real institution or mark the proposal as proposed';
+  }
   if (opts.fullLesson) {
     var text = stripTags(html);
     var wc = text.split(/\s+/).filter(function (w) { return w.length > 1; }).length;
@@ -1685,6 +1697,15 @@ try {
     }
     var gap = queue[gi];
     var remaining = deadline - Date.now();
+    // Hand-verified lessons carry data-fact-checked on <html>; never let the
+    // expander append unreviewed model sections to them.
+    var lockedFile = (gap.files || []).some(function (f) {
+      try { return fs.readFileSync(path.join(ROOT, f), 'utf8').indexOf('data-fact-checked=') !== -1; } catch (err) { return false; }
+    });
+    if (lockedFile) {
+      console.log('  SKIP ' + gap.key + ': fact-checked page is locked from auto-expansion');
+      continue;
+    }
     try {
       var res = await generateOne(gap, Math.min(remaining, 900000));
       if (gap.role === 'deepen') {

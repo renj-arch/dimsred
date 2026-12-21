@@ -149,6 +149,17 @@ function scientistPrompt(q) {
   ].join('\n');
 }
 
+// Classical method library. These are optional lenses, never labels pasted
+// onto textbook steps: the Inventor names a source only when that classical
+// method genuinely replaces a longer calculation, and omits it otherwise.
+const CLASSICAL_METHODS = [
+  'Vedic / Indian sutras: Nikhilam (complement near a base), Urdhva-Tiryagbhyam (vertical-crosswise multiplication), Ekadhikena Purvena (squares ending in 5, recurring decimals), Anurupyena (proportional base), Yavadunam (deficiency square), Vilokanam (by observation), Sankalana-Vyavakalanabhyam (add/subtract elimination), Purana-Apuranabhyam (completing the square).',
+  'Indian classical: Aryabhata (kuttaka for linear Diophantine equations), Bhaskara / Lilavati (trairashika proportion, inverted operations), Brahmagupta (cyclic quadrilateral).',
+  'Greek: Euclid (gcd by subtraction, similar triangles, prime argument), Archimedes (lever balance, sphere-cylinder ratio), Thales (proportion).',
+  'Chinese: Sunzi (remainder problem = CRT), Nine Chapters (Gougu 3-4-5 right triangle, excess-and-deficit double false position, Fangcheng elimination).',
+  'Other: Al-Khwarizmi (completing the square), Russian peasant multiplication.'
+].join('\n');
+
 function inventorPrompt(q, answer) {
   return [
     'You are the Inventor on the Vlymbooq Research Team, writing for RRB/SSC-grade papers.',
@@ -161,7 +172,7 @@ function inventorPrompt(q, answer) {
     'VERIFIED ANSWER: ' + answer,
     '',
     'Return STRICT JSON only:',
-    '{"methods":[{"name":"short 2-4 word name","idea":"what makes it fast","kind":"shortcut|mnemonic|estimate|invariant|insight","seconds":5,"steps":["step 1","step 2"],"final":"the answer this method gives"}]}',
+    '{"methods":[{"name":"short 2-4 word name","idea":"what makes it fast","kind":"shortcut|mnemonic|estimate|invariant|insight","source":"optional: Vedic Nikhilam | Euclid | Sunzi CRT | Gougu | ...","seconds":5,"steps":["step 1","step 2"],"visual":"optional ASCII diagram or table (<= 1000 chars)","final":"the answer this method gives"}]}',
     'Rules:',
     '- Give EVERY genuinely distinct method, up to 5. Two methods must not follow the same route; if two would, keep only the faster one.',
     '- Use different kinds where they genuinely differ: shortcut, mnemonic, estimate, invariant, insight.',
@@ -170,6 +181,11 @@ function inventorPrompt(q, answer) {
     '- "seconds" is a realistic integer 1-60: how long a prepared student really needs. Do not give every method the same value.',
     '- Every method must end at the verified answer above; "final" must be that option letter.',
     '- Do NOT claim a method is world-first, never known, unprecedented or patented.',
+    '- CLASSICAL METHODS (optional): you may use one of the classical techniques below when it genuinely replaces a longer calculation - e.g. numbers near 100 with Nikhilam, 3-4-5 triangles with Gougu, remainder puzzles with Sunzi/CRT, similar triangles with Euclid, proportion with trairashika. Tag it with "source" (e.g. "Vedic Nikhilam", "Euclid", "Sunzi CRT", "Gougu"). Never relabel an ordinary textbook step as Vedic or classical; if no classical method is actually faster, omit "source".',
+    '- VISUAL (optional): if a compact ASCII diagram, number line, bar model, grid or cancellation layout makes a method easier to follow, include it as "visual" (plain text, <= 1000 characters). Omit "visual" when the steps are already clear.',
+    '',
+    'Classical method reference (use only where genuinely faster):',
+    CLASSICAL_METHODS,
     '- Do not invent facts, formulas or numbers that the question does not support.'
   ].join('\n');
 }
@@ -206,7 +222,17 @@ function cleanMethod(m, answer) {
   if (llm.leak(name + ' ' + idea + ' ' + steps.join(' '))) return null;
   const final = normaliseAnswer(m.final, null) || normaliseAnswer(m.final, [{ label: answer, text: answer }]);
   if (final && final !== answer) return null;
-  return { name: name, idea: idea, kind: kind, seconds: seconds, steps: steps };
+  const sourceRaw = llm.clean(m.source || '');
+  const source = /^[A-Za-z0-9 .&()'\/-]{3,60}$/.test(sourceRaw) && !BANNED_CLAIMS.test(sourceRaw) && !llm.leak(sourceRaw) ? sourceRaw : '';
+  let visual = '';
+  if (typeof m.visual === 'string') {
+    visual = m.visual.replace(/\r\n/g, '\n').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').trim();
+    if (visual.length < 8 || visual.length > 1000 || BANNED_CLAIMS.test(visual) || llm.leak(visual)) visual = '';
+  }
+  const out = { name: name, idea: idea, kind: kind, seconds: seconds, steps: steps };
+  if (source) out.source = source;
+  if (visual) out.visual = visual;
+  return out;
 }
 
 function candidates(examFilter, excludeIds) {
