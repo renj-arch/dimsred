@@ -97,6 +97,10 @@ jobs:
             node scripts/lesson-clarity.js --dir "$d" --limit 6 --paras 3 || true
           done
 
+      - name: Claim audit (advisory report)
+        if: always()
+        run: node scripts/audit-lesson-claims.js --no-fail || true
+
       - name: Publish
         if: always()
         env:
