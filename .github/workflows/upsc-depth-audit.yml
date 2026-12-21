@@ -44,7 +44,7 @@ jobs:
         run: |
           git config user.name "dimsred-bot"
           git config user.email "bot@vlymbooq.qzz.io"
-          git add data/lesson-claim-audit.json data/upsc-lesson-depth.json data/upsc-gap-queue.json upsc/depth-report.html 2>/dev/null || true
+          git add -f data/lesson-claim-audit.json data/upsc-lesson-depth.json data/upsc-gap-queue.json upsc/depth-report.html 2>/dev/null || true
           if git diff --cached --quiet; then echo "no audit changes"; exit 0; fi
           git commit -m "audit: lesson claim + UPSC completeness reports $(date +'%Y-%m-%d')"
           for i in 1 2 3; do
@@ -55,7 +55,7 @@ jobs:
               git rebase --abort >/dev/null 2>&1 || true
               git merge --no-edit -X ours FETCH_HEAD >/dev/null 2>&1 || true
             fi
-            git add data/lesson-claim-audit.json data/upsc-lesson-depth.json data/upsc-gap-queue.json upsc/depth-report.html 2>/dev/null || true
+            git add -f data/lesson-claim-audit.json data/upsc-lesson-depth.json data/upsc-gap-queue.json upsc/depth-report.html 2>/dev/null || true
           done
           echo "::error::could not push audit reports"
           exit 1
