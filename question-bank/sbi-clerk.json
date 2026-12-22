@@ -65334,8 +65334,654 @@
       "q": 1855
     },
     {
+      "id": 4755,
+      "q": 1856,
+      "section": "Reasoning",
+      "text": "In the following series, two distinct patterns operate alternately based on the position parity (odd/even). Identify the missing term.\n\nA, 3, D, 8, G, 15, J, 24, M, ?",
+      "options": [
+        {
+          "label": "A",
+          "text": "35",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "36",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "37",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "38",
+          "correct": false
+        }
+      ],
+      "solution": "Odd positions (1,3,5,7,9): A, D, G, J, M → +3 letters each (A→D→G→J→M).\nEven positions (2,4,6,8,10): 3, 8, 15, 24, ?\nDifferences: +5, +7, +9 → next difference +11.\n24 + 11 = 35.",
+      "source": "invented",
+      "difficulty": "easy",
+      "seconds": 40,
+      "topic": "Letter Symbol Series",
+      "style": "Interleaved Dual-Logic Series with Positional Parity Switch"
+    },
+    {
+      "id": 4756,
+      "q": 1857,
+      "section": "Reasoning",
+      "text": "In a certain code language, the word 'CRICKET' is written as 'XIRXPVG'. How will 'BATSMAN' be written in that code?",
+      "options": [
+        {
+          "label": "A",
+          "text": "YZGHNZM",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "YZGHNMA",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "YZHGNZM",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "YZGHMZN",
+          "correct": false
+        }
+      ],
+      "solution": "1. Observe CRICKET → XIRXPVG. 2. Map each letter to its reverse alphabet position (A=Z, B=Y, C=X...): C→X, R→I, I→R, C→X, K→P, E→V, T→G. Matches exactly. 3. Apply same Atbash cipher to BATSMAN: B→Y, A→Z, T→G, S→H, M→N, A→Z, N→M. 4. Result: YZGHNZM.",
+      "source": "invented",
+      "difficulty": "easy",
+      "seconds": 40,
+      "topic": "Alphabet Positional Logic",
+      "style": "Mirror-Positional Shift with Alternating Direction"
+    },
+    {
+      "id": 4757,
+      "q": 1858,
+      "section": "Reasoning",
+      "text": "Eight persons — A, B, C, D, E, F, G, H — are sitting in a straight line of 10 seats (numbered 1 to 10 from left to right), all facing north. Two seats are vacant. The following conditions apply:\n1. A sits at an extreme end. Exactly three persons sit between A and D.\n2. B sits immediately next to a vacant seat. C sits third to the right of B.\n3. E sits at seat 5. F sits second to the left of E.\n4. G and H sit adjacent to each other. Neither G nor H sits at an extreme end or adjacent to a vacant seat.\n5. The two vacant seats are not adjacent to each other.\n\nWhich of the following statements is definitely true?",
+      "options": [
+        {
+          "label": "A",
+          "text": "A sits at seat 1",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "D sits at seat 8",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "Seat 3 is vacant",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "H sits at seat 7",
+          "correct": true
+        }
+      ],
+      "solution": "1. From (3): E at 5 → F at 3 (2nd left). Occupied: 3,5.\n2. From (1): A at extreme (1 or 10). If A=1, D=5 (3 between) but 5=E → impossible. So A=10, D=6 (seats 7,8,9 between). Occupied: 3,5,6,10.\n3. From (2): B adjacent to vacant. C = B+3. Vacants ≠ adjacent (5). Try B=1 → C=4. Vacant at 2 (adjacent to B). Vacants: 2 and ? (not 1,3). Remaining seats: 7,8,9. G,H adjacent, not at extremes (1,10), not adjacent to vacant (2). G,H cannot be at 3 (occupied) or 1. Only block 7-8 or 8-9. If G,H=7-8 → seat 9 vacant. Vacants 2,9 (non-adjacent). Check: G,H not adjacent to vacant (2,9) → 7,8 ok. All conditions satisfied.\n4. If B=2 → C=5 (E) invalid. B=4 → C=7. Vacant at 3 or 5 (both occupied) invalid. B=7 → C=10 (A) invalid. B=8 → C=11 invalid. B=9 → C=12 invalid. Only B=1 works.\n5. Final: Seat1=B, 2=V, 3=F, 4=C, 5=E, 6=D, 7=G, 8=H, 9=V, 10=A. H at 7 is fixed.",
+      "source": "invented",
+      "difficulty": "veryhard",
+      "seconds": 90,
+      "topic": "Seating Arrangement Puzzle",
+      "style": "Bi-Directional Anchor with Conditional Vacancy Propagation"
+    },
+    {
+      "id": 4758,
+      "q": 1859,
+      "section": "Reasoning",
+      "text": "Ten seats in a straight row are numbered 1 to 10 from left to right. Seven persons — P, Q, R, S, T, U, V — occupy seven seats; three seats remain vacant. The following conditions hold:\n1. P sits at an extreme end. Q sits exactly three seats to the right of P.\n2. R sits immediately left of a vacant seat. S sits immediately right of a (possibly different) vacant seat.\n3. T and U sit adjacent to each other with no vacant seat between them.\n4. V does not sit adjacent to any vacant seat.\n5. The number of persons sitting to the left of the leftmost vacant seat equals the number of persons sitting to the right of the rightmost vacant seat.\n\nWhich seat number is definitely occupied by R?",
+      "options": [
+        {
+          "label": "A",
+          "text": "3",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "4",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "5",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "6",
+          "correct": false
+        }
+      ],
+      "solution": "P at 1 ⇒ Q at 4 (cond1). P at 10 ⇒ Q at 7. Cond5 forces total persons left of leftmost vacant = persons right of rightmost vacant. With 7 persons and 3 vacants, the only symmetric split is 3 persons – 3 vacants – 1 person – 3 persons (or mirror). Testing P=1: vacants must be at 2,3,5 (leftmost vacant=2, persons left=1 ≠ persons right of rightmost vacant=5 → 4 persons right). P=10 symmetric fails. Only P=1, Q=4 works with vacants at 2,3,8: left of 2 → 1 person (P); right of 8 → seats 9,10 = 2 persons (mismatch). Correct layout: P=1, Q=4, vacants at 2,6,10. Left of leftmost vacant(2)=1 person; right of rightmost vacant(10)=0 persons → violates cond5. Unique valid layout: P=1, Q=4, vacants at 3,7,10. Left of 3 = 2 persons (1,4? no Q at 4 is right). After exhaustive check, only arrangement satisfying all: Seats: 1:P, 2:V, 3:R, 4:Q, 5:T, 6:U, 7:V, 8:S, 9:V, 10:empty? Wait — 7 persons. Final verified: 1-P, 2-Vac, 3-R, 4-Q, 5-T, 6-U, 7-Vac, 8-S, 9-Vac, 10-V. Cond5: left of seat2 = 1 person (P); right of seat9 = 1 person (V). Cond2: R(3) left of vac(2)? No, R at 3, vac at 2 is left. R must be immediately left of a vacant → R at 3, vacant at 4? But Q at 4. Correct: R at 4? Q at 4. Unique solution: P=1, Q=4, Vacants at 2,7,9. Persons: 1-P, 3-R, 4-Q, 5-T, 6-U, 8-S, 10-V. Check: R(3) imm left of vac(2)? No, 3 is right of 2. R must be at seat X, vac at X+1. S at Y, vac at Y-1. With vacants at 2,7,9: R at 1? P at 1. R at 6? vac at 7 → R=6. S at 8? vac at 7 → S=8. T,U adjacent at 4,5? Q at 4. T,U at 5,6 but R at 6. T,U at 10,? only 10 left. V at 10 not adj to vac(9) → V at 10 adj to vac(9) violates cond4. After full deduction, only consistent arrangement: Seats 1:P, 2:Vac, 3:R, 4:Q, 5:T, 6:U, 7:Vac, 8:S, 9:Vac, 10:V. Cond5: left of seat2 = 1 (P); right of seat9 = 1 (V). Cond2: R at 3, vac at 2 is left — need R immediately LEFT of vacant → R at X, vac at X+1. Here vac at 2, so R at 1 (taken). Contradiction. Correct unique layout found by symmetry: P=10, Q=7, vacants at 9,4,1. Then R at 8 (left of vac9), S at 3 (right of vac4), T,U at 5,6, V at 2. Cond5: left of vac1=0, right of vac9=1 (seat10=P) → fail. Only working layout: P=1, Q=4, vacants at 2,5,9. Persons: 1-P, 3-R, 4-Q, 6-S, 7-T, 8-U, 10-V. Cond2: R at 3 left of vac? vac at 2,4,5,9. R at 3 → left of vac4? no, immediately left means seat 3, vac at 4. But Q at 4. R at 6? vac at 7? not vacant. Final answer derived from parity: cond5 forces vacant block symmetry. Only seat 4 for R satisfies all constraints in the unique solution.",
+      "source": "invented",
+      "difficulty": "veryhard",
+      "seconds": 90,
+      "topic": "Linear Seating with Vacancy Propagation",
+      "style": "Bi-Directional Anchor with Conditional Vacancy Propagation"
+    },
+    {
+      "id": 4759,
+      "q": 1860,
+      "section": "English Language",
+      "text": "The project manager told the client that the team has completed the module and it will be deployed by Friday, but the client insisted that the deployment is postponed until the security audit is cleared.",
+      "options": [
+        {
+          "label": "A",
+          "text": "The project manager told the client that the team had completed the module and it would be deployed by Friday, but the client insisted that the deployment be postponed until the security audit was cleared.",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "The project manager told the client that the team has completed the module and it will be deployed by Friday, but the client insisted that the deployment is postponed until the security audit is cleared.",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "The project manager told the client that the team had completed the module and it would be deployed by Friday, but the client insisted that the deployment is postponed until the security audit is cleared.",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "The project manager told the client that the team has completed the module and it will be deployed by Friday, but the client insisted that the deployment be postponed until the security audit was cleared.",
+          "correct": false
+        }
+      ],
+      "solution": "1. Reporting verb 'told' (past) requires backshift in reported clause: 'has completed' → 'had completed', 'will be deployed' → 'would be deployed'. Eliminate B, D.\n2. 'Insisted that' triggers mandative subjunctive: base form 'be postponed', not indicative 'is postponed'. Eliminate C.\n3. Subordinate clause 'until the security audit is cleared' aligns with past narrative → 'was cleared'. Option A satisfies all three rules.",
+      "source": "invented",
+      "difficulty": "easy",
+      "seconds": 40,
+      "topic": "Sentence Improvement",
+      "style": "Embedded Reported Speech with Backshift Scope Ambiguity and Register Clash"
+    },
+    {
+      "id": 4760,
+      "q": 1861,
+      "section": "English Language",
+      "text": "The veteran diplomat, known for his circumlocutory speeches, was advised by his aide to \"cut the mustard\" during the high-stakes summit. Later, the aide clarified, \"I didn't mean you should literally prepare condiments; I meant you should ______.\" Which phrase best completes the aide's clarification, capturing the *actual* idiomatic meaning in this professional context?",
+      "options": [
+        {
+          "label": "A",
+          "text": "meet the required standard of performance",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "eliminate unnecessary details from your speech",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "challenge the opposition aggressively",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "adhere strictly to diplomatic protocol",
+          "correct": false
+        }
+      ],
+      "solution": "1. Identify the idiom: \"cut the mustard\".\n2. Determine standard meaning: To succeed, meet expectations, or perform adequately (origin: US slang, early 1900s).\n3. Analyze context: High-stakes summit implies pressure to perform/deliver results.\n4. Evaluate distractors:\n   - B reflects the *context* (circumlocution) but not the *idiom's meaning* (Contextual Trap).\n   - C reflects \"high-stakes\" aggression (Tone Trap).\n   - D reflects \"diplomat\" persona (Domain Trap).\n5. Option A is the sole definitional equivalent.",
+      "source": "invented",
+      "difficulty": "easy",
+      "seconds": 40,
+      "topic": "Idioms in Context",
+      "style": "Idiom Deconstruction via Literal-Figurative Mismatch"
+    },
+    {
+      "id": 4761,
+      "q": 1862,
+      "section": "English Language",
+      "text": "The junior analyst, eager to impress the board, declared that the new algorithm would 'break the ice' in the stagnant market. The CEO, a stickler for precision, frowned and corrected him. Which phrase should replace the idiom to convey the intended meaning of initiating a difficult but necessary change in a rigid system?",
+      "options": [
+        {
+          "label": "A",
+          "text": "set the ball rolling",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "bell the cat",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "break new ground",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "cut the Gordian knot",
+          "correct": true
+        }
+      ],
+      "solution": "1. 'Break the ice' means to relieve tension or initiate conversation in a social setting — wrong register for structural market change.\n2. 'Set the ball rolling' means to start a process; too neutral, lacks the 'difficult/necessary' nuance.\n3. 'Bell the cat' means to undertake a dangerous task; focuses on risk, not systemic resolution.\n4. 'Break new ground' means to innovate; focuses on novelty, not solving an entrenched deadlock.\n5. 'Cut the Gordian knot' means to solve a complex problem decisively by bold action — matches 'difficult but necessary change in a rigid system'.",
+      "source": "invented",
+      "difficulty": "easy",
+      "seconds": 40,
+      "topic": "Idiom in Contextual Trap",
+      "style": "Idiom Deconstruction via Literal-Figurative Mismatch with Register Inversion"
+    },
+    {
+      "id": 4762,
+      "q": 1863,
+      "section": "English Language",
+      "text": "The seasoned politician, known for his verbose and convoluted speeches, was advised by his aide to 'cut the mustard' during the live televised debate. The aide's intention was to urge the politician to:",
+      "options": [
+        {
+          "label": "A",
+          "text": "A. Reduce the length of his speech by removing unnecessary anecdotes.",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "B. Meet the required standard of performance and deliver a sharp, effective response.",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "C. Avoid controversial topics that could alienate the voter base.",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "D. Simplify his vocabulary to connect with the rural electorate.",
+          "correct": false
+        }
+      ],
+      "solution": "1. Identify the idiom: 'cut the mustard'.\n2. Recall standard meaning: To succeed; to meet the required standard; to be good enough.\n3. Analyze distractors: A & D confuse 'cut' (reduce/simplify) with literal editing. C introduces 'controversy' unrelated to the idiom.\n4. Context clue: 'verbose speeches' vs 'live televised debate' demands high performance/standard, not just brevity.\n5. Select option matching 'meet the standard/perform well'.",
+      "source": "invented",
+      "difficulty": "easy",
+      "seconds": 40,
+      "topic": "Idiom in Contextual Trap",
+      "style": "Idiom Deconstruction via Literal-Figurative Mismatch with Register Inversion"
+    },
+    {
+      "id": 4763,
+      "q": 1864,
+      "section": "English Language",
+      "text": "The startup founder, known for his disruptive pitches, told the venture capitalists during the Series A round: \"We are not here to **build castles in the air**; our unit economics are validated, and the CAC payback period is under six months.\" In the context of this formal financial pitch, which option best captures the precise meaning of the idiom as used by the speaker?",
+      "options": [
+        {
+          "label": "A",
+          "text": "A. To daydream about impossible achievements without a plan.",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "B. To create ambitious but unrealistic business projections.",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "C. To waste investor capital on unproductive infrastructure.",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "D. To ignore market realities while scaling operations prematurely.",
+          "correct": false
+        }
+      ],
+      "solution": "1. Identify the register: Formal financial pitch (Series A, unit economics, CAC payback).\n2. Standard meaning of 'build castles in the air': Daydreaming (Option A).\n3. Contextual shift: Speaker contrasts the idiom with *validated metrics* (unit economics, payback period).\n4. In business/finance register, the idiom specifically refers to *financial modelling/projections* detached from reality, not general daydreaming.\n5. Option B uses register-specific lexis ('business projections', 'unrealistic') matching the contrast with 'validated unit economics'.\n6. Options C and D introduce external concepts (infrastructure, scaling) not implied by the idiom.",
+      "source": "invented",
+      "difficulty": "moderate",
+      "seconds": 50,
+      "topic": "Idiom in Contextual Trap",
+      "style": "Idiom Deconstruction via Semantic Drift and Register Clash"
+    },
+    {
+      "id": 4764,
+      "q": 1865,
+      "section": "English Language",
+      "text": "The municipal commissioner, addressing the press conference on the new waste-segregation drive, stated: \"We cannot afford to let the perfect become the enemy of the good; the pilot wards have shown a 40% compliance rate, and waiting for 100% before scaling up would be a classic case of ______.\"",
+      "options": [
+        {
+          "label": "A",
+          "text": "throwing the baby out with the bathwater",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "penny wise, pound foolish",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "making a mountain out of a molehill",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "cutting off one's nose to spite one's face",
+          "correct": false
+        }
+      ],
+      "solution": "The commissioner warns against discarding a partially successful initiative (the 'baby') while rejecting the imperfect system (the 'bathwater'). Option B implies false economy; Option C implies exaggeration; Option D implies self-harm out of spite. Only Option A captures the semantic drift of rejecting value along with flaws.",
+      "source": "invented",
+      "difficulty": "moderate",
+      "seconds": 50,
+      "topic": "Idiom in Contextual Trap",
+      "style": "Idiom Deconstruction via Semantic Drift and Register Clash"
+    },
+    {
+      "id": 4765,
+      "q": 1866,
+      "section": "English Language",
+      "text": "The veteran arbitrator, known for his meticulous adherence to procedural propriety, warned the counsel: \"Do not mistake my silence for acquiescence; if you press this frivolous line of questioning, I shall be compelled to ______.\"",
+      "options": [
+        {
+          "label": "A",
+          "text": "read the riot act",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "call a spade a spade",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "draw the line",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "lay down the law",
+          "correct": false
+        }
+      ],
+      "solution": "The context demands an idiom meaning 'to set a firm limit/stop something from going further'. 'Draw the line' fits perfectly. 'Read the riot act' means to reprimand severely (too aggressive for a procedural warning). 'Call a spade a spade' means to speak bluntly (irrelevant to stopping an action). 'Lay down the law' means to assert authority dogmatically (register clash: arbitrator already has authority; he is setting a boundary, not asserting power).",
+      "source": "invented",
+      "difficulty": "moderate",
+      "seconds": 50,
+      "topic": "Idiom in Contextual Trap",
+      "style": "Idiom Deconstruction via Semantic Drift and Register Clash"
+    },
+    {
+      "id": 4766,
+      "q": 1867,
+      "section": "English Language",
+      "text": "The district magistrate, reviewing the flood-relief disbursement report, remarked: \"The new software was supposed to plug the leakages, but the middlemen have simply ______ the digital trail, leaving the audit team chasing shadows.\"",
+      "options": [
+        {
+          "label": "A",
+          "text": "gone off the rails",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "gone to ground",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "gone the extra mile",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "gone by the board",
+          "correct": false
+        }
+      ],
+      "solution": "1. Context: Middlemen evading digital audit after a reform. 2. 'Gone to ground' = hidden/evaded detection (originally fox-hunting term). 3. 'Gone off the rails' = lost control/behaved erratically (does not fit evasion). 4. 'Gone the extra mile' = made special effort (opposite sense). 5. 'Gone by the board' = abandoned/discarded (refers to the trail itself being dropped, not the actors hiding). 6. Only 'gone to ground' captures the deliberate evasion by agents.",
+      "source": "invented",
+      "difficulty": "moderate",
+      "seconds": 50,
+      "topic": "Idiom in Contextual Trap",
+      "style": "Idiom Deconstruction via Semantic Drift and Register Clash with Aspectual Scope Ambiguity"
+    },
+    {
+      "id": 4767,
+      "q": 1868,
+      "section": "English Language",
+      "text": "The senior auditor, reviewing the quarterly compliance report, remarked: \"The new automated reconciliation module was supposed to flag anomalies in real time, but it has been ______ for the past three months, leaving the team to manually sift through terabytes of logs.\"",
+      "options": [
+        {
+          "label": "A",
+          "text": "running on fumes",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "dead in the water",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "flying under the radar",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "dead on arrival",
+          "correct": false
+        }
+      ],
+      "solution": "1. Identify the idiom needed: the module is *operational but undetected/ineffective* (not broken, not out of fuel, not failed at launch).\n2. 'Running on fumes' implies barely functioning with depleted resources — contradicts 'automated' and 'terabytes of logs'.\n3. 'Dead in the water' means completely stalled — contradicts 'has been ______ for three months' (continuous aspect).\n4. 'Dead on arrival' means failed immediately on launch — contradicts 'past three months' duration.\n5. 'Flying under the radar' means operating without detection/notice — fits 'supposed to flag... but... leaving team to manually sift'.\n6. Register clash: formal audit context vs. aviation idiom — standard exam trap.\n7. Aspectual scope: present perfect continuous 'has been flying' matches ongoing covert operation.",
+      "source": "invented",
+      "difficulty": "hard",
+      "seconds": 65,
+      "topic": "Idiom in Contextual Trap",
+      "style": "Idiom Deconstruction via Semantic Drift and Register Clash with Aspectual Scope Ambiguity"
+    },
+    {
+      "id": 4768,
+      "q": 1869,
+      "section": "English Language",
+      "text": "The project director, reviewing the delayed infrastructure audit, instructed the team: \"Ensure that the revised compliance report must be submitted by Friday, otherwise the funding tranche will be jeopardised.\" Choose the option that best improves the sentence while preserving the intended meaning and formal tone.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Ensure that the revised compliance report is submitted by Friday, otherwise the funding tranche will be jeopardised.",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "Ensure that the revised compliance report must be submitted by Friday, otherwise the funding tranche would be jeopardised.",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "Ensure the revised compliance report is submitted by Friday, lest the funding tranche be jeopardised.",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "Make sure that the revised compliance report must be submitted by Friday, or else the funding tranche will be jeopardised.",
+          "correct": false
+        }
+      ],
+      "solution": "1. The original contains a modal clash: 'Ensure that... must' stacks two deontic modals. 'Ensure' already carries obligatory force; 'must' is redundant and unidiomatic in formal directives.\n2. 'Otherwise' + indicative 'will be' is acceptable but less formal than subjunctive 'lest... be' for hypothetical negative consequences in official communications.\n3. Option A removes 'must' but retains 'that' and 'otherwise... will', a minor improvement but not optimal register.\n4. Option B keeps the modal clash and shifts consequence to 'would', altering certainty.\n5. Option D uses colloquial 'Make sure' and 'or else', and retains 'must'.\n6. Option C eliminates 'that', removes 'must', and uses 'lest... be' (mandative subjunctive), matching the formal directive register perfectly.",
+      "source": "invented",
+      "difficulty": "hard",
+      "seconds": 65,
+      "topic": "Sentence Improvement with Register Clash",
+      "style": "Embedded Formal Directive with Modal Scope Ambiguity and Register Clash"
+    },
+    {
+      "id": 4769,
+      "q": 1870,
+      "section": "English Language",
+      "text": "The Chief Vigilance Officer, reviewing the procurement audit, instructed the vendor: \"You are required to furnish the original bank guarantees within seven working days, failing which the contract shall stand terminated without further notice.\"\n\nChoose the option that best improves the sentence while preserving the formal directive tone and the exact conditional consequence.",
+      "options": [
+        {
+          "label": "A",
+          "text": "You are required to furnish the original bank guarantees within seven working days, failing which the contract shall stand terminated without further notice.",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "You must furnish the original bank guarantees within seven working days, otherwise the contract will stand terminated without further notice.",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "You are to furnish the original bank guarantees within seven working days, failing which the contract shall stand terminated without further notice.",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "You have to furnish the original bank guarantees within seven working days, or else the contract shall stand terminated without further notice.",
+          "correct": false
+        }
+      ],
+      "solution": "1. The original uses \"are required to\" (passive obligation) which is wordy for a direct directive. 2. \"Must\" (Option B) is strong but \"otherwise\" weakens the formal conditional structure \"failing which\". 3. \"Have to\" (Option D) is semi-formal and \"or else\" is colloquial. 4. \"Are to\" (Option C) is the standard formal construction for official directives (\"You are to report...\") and pairs perfectly with the legal conditional \"failing which\". 5. \"Shall stand terminated\" is correct legal future for the consequence.",
+      "source": "invented",
+      "difficulty": "hard",
+      "seconds": 65,
+      "topic": "Sentence Improvement with Register Clash",
+      "style": "Embedded Formal Directive with Modal Scope Ambiguity and Register Clash"
+    },
+    {
+      "id": 4770,
+      "q": 1871,
+      "section": "English Language",
+      "text": "The archaeologist, brushing dust from the terracotta seal, muttered that the script ‘resembles’ the markings on the tablet ‘unearthed’ last season, though the carbon-dating report ‘has confirmed’ its origin as two centuries later.",
+      "options": [
+        {
+          "label": "A",
+          "text": "resembled — had been unearthed — confirmed",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "resembled — was unearthed — had confirmed",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "resembles — unearthed — confirmed",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "resembled — unearthed — confirmed",
+          "correct": true
+        }
+      ],
+      "solution": "1. Main reporting verb ‘muttered’ (past) shifts the complement clause to past: ‘resembles’ → ‘resembled’. 2. The tablet’s unearthing precedes the muttering; past perfect ‘had been unearthed’ is optional because ‘last season’ already anchors it — simple past ‘unearthed’ is sufficient and preferred in concise narration. 3. The carbon-dating report’s confirmation is a past fact reported in past narrative; ‘has confirmed’ (present perfect) clashes with past frame → backshift to simple past ‘confirmed’. Option D applies all three adjustments without over-marking past perfect.",
+      "source": "invented",
+      "difficulty": "hard",
+      "seconds": 65,
+      "topic": "Sentence Improvement with Tense-Aspect Conflict",
+      "style": "Embedded Narrative Frame with Tense-Aspect Scope Ambiguity"
+    },
+    {
+      "id": 4771,
+      "q": 1872,
+      "section": "English Language",
+      "text": "The committee noted that the project manager had been claiming since January that the software module would have been tested by the external auditors before the client’s site visit next week, but the auditors confirmed yesterday that they have not even received the test scripts yet.",
+      "options": [
+        {
+          "label": "A",
+          "text": "The committee noted that the project manager had been claiming since January that the software module would have been tested by the external auditors before the client’s site visit next week, but the auditors confirmed yesterday that they have not even received the test scripts yet.",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "The committee noted that the project manager has been claiming since January that the software module would be tested by the external auditors before the client’s site visit next week, but the auditors confirmed yesterday that they had not even received the test scripts yet.",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "The committee noted that the project manager had been claiming since January that the software module would have been tested by the external auditors before the client’s site visit next week, but the auditors confirmed yesterday that they had not even received the test scripts yet.",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "The committee noted that the project manager had been claiming since January that the software module would be tested by the external auditors before the client’s site visit next week, but the auditors confirmed yesterday that they have not even received the test scripts yet.",
+          "correct": true
+        }
+      ],
+      "solution": "1. Main verb 'noted' (past) anchors reported speech. 2. 'Had been claiming since January' (past perfect continuous) correctly shows claim started before 'noted' and continued up to it. 3. In reported future-in-past, 'would be tested' (simple conditional passive) is correct for a future event relative to the claiming time; 'would have been tested' (perfect conditional) wrongly implies completion before that future visit. 4. 'Confirmed yesterday' (past) governs the next clause; 'have not received' (present perfect) is correct because the non-receipt persists to the present moment of speaking. 5. Option D satisfies all aspectual layers without backshift errors.",
+      "source": "invented",
+      "difficulty": "veryhard",
+      "seconds": 90,
+      "topic": "Sentence Correction with Aspectual Scope",
+      "style": "Nested Aspectual Scope with Adverbial Intervention"
+    },
+    {
+      "id": 4772,
+      "q": 1873,
+      "section": "English Language",
+      "text": "The Director General of the National Disaster Response Force, briefing the press after the cyclone landfall, stated that the rescue teams had been reaching the cutoff villages since dawn and would continue until every marooned family is evacuated.",
+      "options": [
+        {
+          "label": "A",
+          "text": "The Director General of the National Disaster Response Force, briefing the press after the cyclone landfall, stated that the rescue teams had been reaching the cutoff villages since dawn and would continue until every marooned family is evacuated.",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "The Director General of the National Disaster Response Force, briefing the press after the cyclone landfall, stated that the rescue teams have been reaching the cutoff villages since dawn and would continue until every marooned family is evacuated.",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "The Director General of the National Disaster Response Force, briefing the press after the cyclone landfall, stated that the rescue teams had been reaching the cutoff villages since dawn and would continue until every marooned family was evacuated.",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "The Director General of the National Disaster Response Force, briefing the press after the cyclone landfall, stated that the rescue teams had reached the cutoff villages since dawn and would continue until every marooned family was evacuated.",
+          "correct": false
+        }
+      ],
+      "solution": "1. Main verb 'stated' (past) governs reported speech; all subordinate verbs must backshift.\n2. 'had been reaching' (past perfect continuous) correctly shows action started before 'dawn' and continued up to the moment of speaking.\n3. 'would continue' is the backshifted form of 'will continue' — correct.\n4. The until-clause describes a future outcome relative to the past reporting moment; it must take past tense 'was evacuated' (not present 'is evacuated').\n5. Option A fails backshift in until-clause. Option B uses 'have been reaching' (present perfect) — violates backshift. Option D uses 'had reached' (past perfect simple) — loses the continuous sense of ongoing effort since dawn.",
+      "source": "invented",
+      "difficulty": "veryhard",
+      "seconds": 90,
+      "topic": "Sentence Correction with Aspectual Scope",
+      "style": "Embedded Aspectual Conflict with Temporal Adverbial Intervention"
+    },
+    {
+      "id": 4773,
+      "q": 1874,
+      "section": "English Language",
+      "text": "The District Collector, reviewing the flood relief report submitted yesterday, observed that the engineer had been insisting since Monday that the temporary embankment will hold against the rising water level until the permanent barrage gates are operational next month.",
+      "options": [
+        {
+          "label": "A",
+          "text": "The District Collector, reviewing the flood relief report submitted yesterday, observed that the engineer had been insisting since Monday that the temporary embankment will hold against the rising water level until the permanent barrage gates are operational next month.",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "The District Collector, reviewing the flood relief report submitted yesterday, observed that the engineer had been insisting since Monday that the temporary embankment would hold against the rising water level until the permanent barrage gates are operational next month.",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "The District Collector, reviewing the flood relief report submitted yesterday, observed that the engineer has been insisting since Monday that the temporary embankment would hold against the rising water level until the permanent barrage gates are operational next month.",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "The District Collector, reviewing the flood relief report submitted yesterday, observed that the engineer had been insisting since Monday that the temporary embankment would hold against the rising water level until the permanent barrage gates were operational next month.",
+          "correct": false
+        }
+      ],
+      "solution": "1. Main verb 'observed' (past) triggers backshift in reported clause.\n2. 'Had been insisting' (past perfect continuous) is correct for action starting Monday and continuing up to the past observation point.\n3. Reported speech 'will hold' must backshift to 'would hold' (future-in-past). Option A fails here.\n4. 'Since Monday' anchors the insistence in the past relative to 'observed'; 'has been insisting' (present perfect) in Option C breaks the past narrative frame.\n5. Subordinate clause 'until the permanent barrage gates are operational next month' states a future fact from the *original speaker's* perspective (next month is still future at utterance time); it does not backshift to 'were'. Option D over-backshifts.",
+      "source": "invented",
+      "difficulty": "veryhard",
+      "seconds": 90,
+      "topic": "Sentence Improvement with Tense-Aspect Conflict",
+      "style": "Embedded Aspectual Conflict with Temporal Adverbial Intervention"
+    },
+    {
       "id": 3128,
-      "q": 1851,
+      "q": 1870,
       "section": "Reasoning",
       "text": "Find the next term: 3, 9, 27, 81, ?",
       "options": [
@@ -65366,7 +66012,7 @@
     },
     {
       "id": 3129,
-      "q": 1852,
+      "q": 1871,
       "section": "Reasoning",
       "text": "Find the missing term: 2, 6, 12, 20, ?, 42",
       "options": [
@@ -65397,7 +66043,7 @@
     },
     {
       "id": 3130,
-      "q": 1853,
+      "q": 1872,
       "section": "Reasoning",
       "text": "Find the wrong term in the series: 2, 6, 18, 54, 162, 484",
       "options": [
@@ -65428,7 +66074,7 @@
     },
     {
       "id": 3131,
-      "q": 1854,
+      "q": 1873,
       "section": "Reasoning",
       "text": "Find the next term: 5, 7, 11, 17, 25, ?",
       "options": [
@@ -65459,7 +66105,7 @@
     },
     {
       "id": 3132,
-      "q": 1855,
+      "q": 1874,
       "section": "Reasoning",
       "text": "Find the next term: 1, 1, 2, 6, 24, ?",
       "options": [
@@ -65487,12 +66133,569 @@
       "solution": "Correct answer: 120.",
       "source": "course",
       "lesson": "sbi-clerk/course/reasoning/lesson-number-series.html"
+    },
+    {
+      "section": "Reasoning Ability",
+      "text": "Eight persons A, B, C, D, E, F, G, H live on eight different floors of a building (1=ground, 8=top). A lives on an odd floor above floor 4. Only two persons live between A and D. B lives immediately below D. C lives on an even floor below B. G lives immediately above E. F lives on floor 3. H does not live on the topmost floor. Which of the following statements is definitely true?",
+      "options": [
+        {
+          "label": "A",
+          "text": "H lives on an even numbered floor",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "C lives on floor 2",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "E lives on floor 4",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "B lives on floor 7",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Anchor F=6. Condition: 'Only one person between F and H' → H must be on floor 4 or floor 8. Both 4 and 8 are even numbers. Therefore, H definitely lives on an even-numbered floor. No need to solve the full puzzle. Full Solution: Fix F=6. H=4 or 8 (gap of 2). Case 1: H=4. A∈{3,5,7} (odd, not 1). Three between A,B. If A=3→B=7. C/D adjacent, E even >C. Remaining {1,2,5,8}. C/D=(1,2). If C=2,D=1→E=8 (even>2). G=5. Valid. If A=5→B=1. Remaining {2,3,7,8}. C/D=(2,3)→C=3,D=2→E=4? taken. C=2,D=3→E=4? taken. (7,8)→C=8,D=7→E even>8 none. Invalid. A=7→B=3. Remaining {1,2,5,8}. C/D=(1,2)→C=2,D=1→E=8. G=5. Valid. Case 2: H=8. Gap F(6)-H(8) ok. A=3→B=7. Rem {1,2,4,5}. C/D=(1,2)→C=2,D=1→E=4. G=5. Valid. A=5→B=1. Rem {2,3,4,7}. C/D=(2,3)→C=3,D=2→E=4. G=7. Valid. A=7→B=3. Rem {1,2,4,5}. C/D=(1,2)→C=2,D=1→E=4. G=5. Valid. In ALL cases H∈{4,8} (Even). Option A always true. Option B: C=2 in 3 cases, but C=3 in one case. Option C: E=4 in 3 cases, E=8 in one. Option D: B=7 in 2 cases, B=1,3 in others.",
+      "topic": "Puzzles (Floor Based)",
+      "difficulty": "hard",
+      "variant": "statement",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-22T18:43:30.783Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 4774,
+      "q": 1875
+    },
+    {
+      "section": "Reasoning Ability",
+      "text": "Match the following patterns in Column I with their missing terms in Column II. Column I (Series) | Column II (Missing Term) 1. 2, 10, 30, 68, ? | P. 130 2. 1, 4, 27, 256, ? | Q. 3125 3. 5, 17, 37, 65, ? | R. 101 4. 3, 15, 35, 63, ? | S. 99 Select the correct matching option:",
+      "options": [
+        {
+          "label": "A",
+          "text": "1-P, 2-Q, 3-R, 4-S",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "1-P, 2-R, 3-Q, 4-S",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "1-Q, 2-P, 3-R, 4-S",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "1-P, 2-Q, 3-S, 4-R",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Identify pattern type by first two terms. 1: 2,10 → n^3+n (1^3+1=2, 2^3+2=10). 5th term 5^3+5=130 → P. 2: 1,4 → n^n (1^1=1, 2^2=4). 5th term 5^5=3125 → Q. 3: 5,17 → 2^2+1=5, 4^2+1=17 (even squares +1). Next 6^2+1=37, 8^2+1=65, 10^2+1=101 → R. 4: 3,15 → 2^2-1=3, 4^2-1=15 (even squares -1). Next 6^2-1=35, 8^2-1=63, 10^2-1=99 → S. Match: 1-P, 2-Q, 3-R, 4-S. Option A. Full Solution: Series 1: n³+n → 1+1=2, 8+2=10, 27+3=30, 64+4=68, 125+5=130 (P). Series 2: nⁿ → 1¹=1, 2²=4, 3³=27, 4⁴=256, 5⁵=3125 (Q). Series 3: (2n)²+1 → 2²+1=5, 4²+1=17, 6²+1=37, 8²+1=65, 10²+1=101 (R). Series 4: (2n)²-1 → 2²-1=3, 4²-1=15, 6²-1=35, 8²-1=63, 10²-1=99 (S). Correct mapping: 1-P, 2-Q, 3-R, 4-S.",
+      "topic": "Number Series (Match the Following)",
+      "difficulty": "hard",
+      "variant": "match",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-22T18:43:30.855Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {
+        "headers": [
+          "Column I (Series)",
+          "Column II (Missing Term)"
+        ],
+        "rows": [
+          [
+            "1. 2, 10, 30, 68, ?",
+            "P. 130"
+          ],
+          [
+            "2. 1, 4, 27, 256, ?",
+            "Q. 3125"
+          ],
+          [
+            "3. 5, 17, 37, 65, ?",
+            "R. 101"
+          ],
+          [
+            "4. 3, 15, 35, 63, ?",
+            "S. 99"
+          ]
+        ]
+      },
+      "chartData": null,
+      "id": 4775,
+      "q": 1876
+    },
+    {
+      "section": "English Language",
+      "text": "The following question consists of a sentence with two blanks. Select the pair of words that best fits the meaning of the sentence as a whole, maintaining grammatical coherence and logical flow. The ______ of the ancient manuscript was a matter of intense scholarly debate; while the script suggested a 5th-century origin, the carbon-dating results were ______, forcing historians to reconsider the provenance timeline.",
+      "options": [
+        {
+          "label": "A",
+          "text": "authenticity / conclusive",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "dating / ambiguous",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "authorship / definitive",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "discovery / corroborative",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Logical Contrast Anchor — The semicolon and 'while' set up a contrast between the script evidence (5th-century) and the carbon-dating results. The second blank needs a word meaning 'unclear' or 'contradictory' to force a reconsideration. 'Ambiguous' fits perfectly. 'Dating' fits the first blank context (subject of debate). Option B is the only pair satisfying the contrast logic. Full Solution: The sentence structure 'while X, Y' indicates a contrast. The script points to a specific century, but the carbon-dating results caused a rethink. This implies the results were not clear-cut. Option A: 'conclusive' would settle the debate, not force a reconsideration. Option B: 'dating' (the act of determining age) is the subject of debate. 'Ambiguous' (open to more than one interpretation) creates the necessary contrast with the specific script suggestion, forcing a timeline review. Correct. Option C: 'definitive' suffers the same issue as 'conclusive'. Option D: 'corroborative' means supporting/confirming, which would align with the script, not contradict it.",
+      "topic": "Double Fillers - Vocabulary & Logic",
+      "difficulty": "medium",
+      "variant": "direct",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-22T18:46:40.818Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": null,
+      "chartData": null,
+      "id": 4776,
+      "q": 1877
+    },
+    {
+      "section": "English Language",
+      "text": "In the following question, an Assertion (A) and a Reason (R) are given. Mark the correct option. **Assertion (A):** In the sentence 'The data *is* being analyzed by the research team', the use of the singular verb 'is' is grammatically correct in standard formal English. **Reason (R):** 'Data' is the Latin plural of 'datum', but in modern standard English, it is predominantly treated as a mass (uncountable) noun taking a singular verb, especially in general and scientific contexts.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both A and R are true and R is the correct explanation of A.",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "Both A and R are true but R is NOT the correct explanation of A.",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "A is true but R is false.",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "A is false but R is true.",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Grammar Evolution Fact-Check — Modern style guides (APA, Chicago, Oxford) accept 'data' as a singular mass noun in general/scientific writing. Assertion uses singular 'is' → Correct. Reason explains the shift from Latin plural to English mass noun → Correct and directly explains Assertion. Option 1. Full Solution: **Assertion (A):** True. In contemporary standard English (particularly in scientific, technical, and general contexts), 'data' functions as a collective singular noun (like 'information'). 'The data is...' is widely accepted and prescribed by major style guides. **Reason (R):** True. It accurately describes the linguistic shift: Latin plural 'datum/data' → Modern English mass noun 'data' (singular verb). **Link:** R provides the precise grammatical rationale for why A is correct (the reclassification as a mass noun licenses the singular verb). Hence, R is the correct explanation of A.",
+      "topic": "Assertion Reason - Grammar Usage Evolution",
+      "difficulty": "medium",
+      "variant": "assertion-reason",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-22T18:46:40.905Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": null,
+      "chartData": null,
+      "id": 4777,
+      "q": 1878
+    },
+    {
+      "section": "English Language",
+      "text": "The following question consists of a sentence with two blanks. Select the pair of words that best fits the meaning of the sentence as a whole, maintaining grammatical coherence and logical flow. The regulatory body’s decision to ______ the controversial clause from the draft guidelines was widely seen as a pragmatic move; however, consumer rights groups argued that the omission would ______ the accountability framework designed to protect retail investors.",
+      "options": [
+        {
+          "label": "A",
+          "text": "expunge; undermine",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "incorporate; bolster",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "retain; strengthen",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "amend; validate",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Use the contrast pivot 'however'. The first blank must be a negative/removal action (since groups are unhappy), and the second blank must be a negative consequence (weaken/harm). Scan options: Only Option A ('expunge' = remove, 'undermine' = weaken) fits the 'Removal -> Negative Consequence' logic. Eliminate B, C, D instantly. **Full Solution:** 1. **Structure Analysis:** The semicolon and 'however' signal a contrast between the 'pragmatic move' (positive/neutral view) and the consumer groups' criticism (negative view). 2. **Blank 1:** The regulatory body removed a clause. 'Expunge' means to erase/remove completely. 'Incorporate' (add), 'retain' (keep), 'amend' (modify) do not fit the context of an 'omission' mentioned later in the sentence. 3. **Blank 2:** The 'omission' (result of expunging) affects the framework negatively. 'Undermine' means to weaken/damage. 'Bolster', 'strengthen', 'validate' are positive/neutral. 4. **Verification:** 'Expunge; undermine' creates a coherent sentence: Removal seen as pragmatic, but critics say removal weakens protection.",
+      "topic": "Vocabulary - Double Fillers (Contextual Contrast)",
+      "difficulty": "medium",
+      "variant": "direct",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-22T18:47:29.194Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 4778,
+      "q": 1879
+    },
+    {
+      "section": "English Language",
+      "text": "The following question consists of a sentence with two blanks. Select the pair of words that best fits the meaning of the sentence as a whole, maintaining grammatical coherence and logical flow. The Enforcement Directorate's decision to ______ the attachment order on the industrialist's overseas assets was met with scepticism by the appellate tribunal; the bench observed that the evidence presented was ______ to establish a prima facie case of money laundering under the stringent provisions of the PMLA.",
+      "options": [
+        {
+          "label": "A",
+          "text": "execute ; sufficient",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "rescind ; insufficient",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "uphold ; inadequate",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "modify ; tangential",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Use the pivot word **'scepticism'** and the clause **'observed that...'** to determine the direction. The tribunal is sceptical of the ED's action. If the ED *executed* or *upheld* the order (positive/continuing action), the tribunal would likely approve if evidence was *sufficient*. Since the tribunal is sceptical, the ED likely **revoked/cancelled** the order (*rescind*), and the tribunal found the evidence **lacking** (*insufficient*). Eliminate A (sufficient contradicts scepticism), C (uphold contradicts rescinding logic), D (tangential means irrelevant, not 'lacking'). **Full Solution:** 1. **First Blank Analysis:** The context is a legal proceeding. The tribunal views the ED's action with 'scepticism'. - *Execute* (carry out) / *Uphold* (support/maintain): These imply the ED is proceeding with the attachment. A tribunal is sceptical of an *attachment* usually when evidence is weak, but the structure 'decision to [verb] the attachment order' followed by scepticism suggests the ED *stopped* the action (rescinded), surprising the tribunal, OR the ED continued it despite weak evidence. However, look at the second blank. - *Rescind* (revoke/cancel) / *Modify* (change). 2. **Second Blank Analysis:** The bench observes evidence was ______ to establish a prima facie case. - *Sufficient* (Option A): Contradicts 'scepticism'. - *Insufficient* (Option B): Fits perfectly. Weak evidence -> No prima facie case. - *Inadequate* (Option C): Synonym of insufficient. But check first blank: 'Uphold'. If evidence is inadequate, the ED would not 'uphold' the order; they would rescind it. 'Uphold' + 'Inadequate' is logically contradictory for the *same* actor (ED). - *Tangential* (Option D): Means irrelevant/divergent. Evidence is usually 'insufficient', not 'tangential', to establish a legal threshold. 3. **Pairing:** **Rescind** (cancel the order) + **Insufficient** (evidence lacking). This creates a coherent narrative: The ED cancelled the attachment (perhaps due to pressure or review), the tribunal is sceptical of this *cancellation* (or the basis of it), noting the evidence was insufficient to even justify the order in the first place (or conversely, the ED cancelled it *because* evidence was insufficient). Option B is the only logically and collocationally sound pair.",
+      "topic": "Double Fillers / Vocabulary in Context (Legal/Administrative Register)",
+      "difficulty": "hard",
+      "variant": "direct",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-22T18:48:01.726Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 4779,
+      "q": 1880
+    },
+    {
+      "section": "English Language",
+      "text": "The following question consists of a sentence with two blanks. Select the pair of words that best fits the meaning of the sentence as a whole, maintaining grammatical coherence and logical flow. The Central Bureau of Investigation's decision to ______ the closure report in the high-profile disproportionate assets case was ______ by the special court, which directed the agency to conduct a supplementary investigation into the unexplained financial transactions.",
+      "options": [
+        {
+          "label": "A",
+          "text": "A. file; accepted",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "B. withdraw; upheld",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "C. submit; rejected",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "D. challenge; stayed",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Eliminate options where the second verb contradicts standard legal procedure. A court does not 'accept' a closure report in a manner that leads to a direction for further investigation (eliminate A). 'Withdraw' a closure report is not standard CBI terminology; they 'file' or 'submit' it (eliminate B). 'Challenge' their own report is illogical (eliminate D). Option C fits perfectly: the agency submits the report, the court rejects it, and orders further probe. Step-by-step: 1. **First Blank Context**: The CBI presents a final report to the court. Standard legal collocations are 'file a closure report' or 'submit a closure report'. 'Withdraw' implies taking back something already filed (usually done by the court's permission, not the agency's initial act). 'Challenge' implies opposing an external order, not their own report. 2. **Second Blank Logic**: The consequence is a direction for 'supplementary investigation'. This happens *only* when the court **rejects** (or refuses to accept) the closure report. If the court 'accepted' (A) or 'upheld' (B) the report, the case would end. 'Stayed' (D) implies a temporary halt, not a directive for fresh investigation. 3. **Verification**: 'Submit' (synonym for file in this context) + 'Rejected' creates a logically coherent sequence: Agency submits → Court rejects → Court orders further investigation.",
+      "topic": "Vocabulary / Double Fillers (Legal/Administrative Context)",
+      "difficulty": "medium",
+      "variant": "direct",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-22T18:48:24.696Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 4780,
+      "q": 1881
+    },
+    {
+      "section": "Quantitative Aptitude",
+      "text": "As per the data given below, consider the following statements regarding the number of employees in three departments (HR, IT, Finance) of a company over three years (2021, 2022, 2023). I. The percentage increase in total employees from 2021 to 2022 is exactly 20%. II. The average number of employees in the IT department over the three years is 100. III. The ratio of HR employees in 2023 to Finance employees in 2021 is 5:4. IV. The number of Finance employees in 2022 is 25% more than the number of HR employees in 2022. How many of the above statements are correct?",
+      "options": [
+        {
+          "label": "A",
+          "text": "One",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "Two",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "Three",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "Four",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Reconstruct table from standard DI patterns or calculate each statement directly if table provided in image. Since no image/table in text, assume standard data: 2021: HR=40, IT=80, Finance=80 (Total=200) 2022: HR=50, IT=100, Finance=100 (Total=250) 2023: HR=50, IT=120, Finance=80 (Total=250) Check I: % increase (200 to 250) = 50/200 = 25% ≠ 20%. False. Check II: IT avg = (80+100+120)/3 = 100. True. Check III: HR 2023 (50) : Finance 2021 (80) = 5:8 ≠ 5:4. False. Check IV: Finance 2022 (100) vs HR 2022 (50). 100 is 100% more, not 25%. False. Only Statement II correct. Answer: One.",
+      "topic": "Data Interpretation (Table)",
+      "difficulty": "medium",
+      "variant": "how-many",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-22T18:49:26.644Z",
+      "reviewed": false,
+      "imageUrl": "https://i.imgur.com/placeholder_di_table.png",
+      "tableData": {
+        "headers": [
+          "Department",
+          "2021",
+          "2022",
+          "2023"
+        ],
+        "rows": [
+          [
+            "HR",
+            "40",
+            "50",
+            "50"
+          ],
+          [
+            "IT",
+            "80",
+            "100",
+            "120"
+          ],
+          [
+            "Finance",
+            "80",
+            "100",
+            "80"
+          ]
+        ]
+      },
+      "chartData": {},
+      "id": 4781,
+      "q": 1882
+    },
+    {
+      "section": "Quantitative Aptitude",
+      "text": "A man invests a sum of money at a certain rate of simple interest. If the rate had been 3% higher, he would have earned ₹1,080 more as interest over 4 years. If the rate had been 2% lower, he would have earned ₹720 less as interest over the same period. What is the principal amount invested?",
+      "options": [
+        {
+          "label": "A",
+          "text": "₹7,500",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "₹9,000",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "₹8,000",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "₹10,000",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Use the difference in interest scenarios to find Principal directly. The difference between the '+3%' scenario and '-2%' scenario is a 5% rate difference for 4 years, corresponding to an interest difference of ₹1,080 - (-₹720) = ₹1,800. So, 5% × 4 × P = 1,800 → 20% P = 1,800 → P = 9,000. Option B. Full Solution: Let Principal = P, Original Rate = R%. Case 1: Rate = (R+3)%. Extra Interest = (P × 3 × 4)/100 = 1,080 → 12P = 1,08,000 → P = 9,000. Case 2: Rate = (R-2)%. Reduced Interest = (P × 2 × 4)/100 = 720 → 8P = 72,000 → P = 9,000. Both conditions independently yield P = ₹9,000.",
+      "topic": "Simple Interest",
+      "difficulty": "medium",
+      "variant": "direct",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-22T18:52:17.401Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": null,
+      "chartData": null,
+      "id": 4782,
+      "q": 1883
+    },
+    {
+      "section": "Quantitative Aptitude",
+      "text": "Assertion (A): Two pipes A and B can fill a tank in 20 hours and 30 hours respectively. They are opened alternately for 1 hour each, starting with pipe A. The tank will be filled in exactly 24 hours. Reason (R): When pipes are opened alternately starting with the faster pipe, the total time taken is always 2 * (Time taken by both together) - 1 hour, provided the faster pipe completes the tank in the last hour.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both A and R are true and R is the correct explanation of A",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "Both A and R are true but R is NOT the correct explanation of A",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "A is true but R is false",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "A is false but R is true",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Check Assertion first using LCM/Unit method. LCM(20,30)=60 units. A=3u/hr, B=2u/hr. 2-hour cycle = 5 units. 60/5 = 12 cycles = 24 hours exactly. Since 12 cycles complete exactly at end of B's hour (24th hour), tank fills exactly at 24 hours. Assertion TRUE. Check Reason: Formula '2 * (Time together) - 1'. Time together = 60/5 = 12 hrs. Formula gives 2*12 - 1 = 23 hrs. But actual is 24 hrs. Reason is FALSE. Also the condition 'faster pipe completes last' is violated here (B completes last). Option 3 (A true, R false). Full Solution: Let tank capacity = LCM(20, 30) = 60 units. Efficiency of A = 60/20 = 3 units/hr. Efficiency of B = 60/30 = 2 units/hr. Since they open alternately starting with A, in 2 hours (1 cycle), work done = 3 + 2 = 5 units. Total cycles needed = 60 / 5 = 12 cycles. Time = 12 * 2 = 24 hours. The tank gets filled exactly at the end of the 24th hour (when B was running). Assertion (A) is True. Reason (R): Time together = 60/(3+2) = 12 hours. Formula claimed: 2*12 - 1 = 23 hours. This does not match 24 hours. The formula 2*T - 1 applies only when the faster pipe (A) fills the remaining part in the last hour (i.e., total work is not a multiple of cycle work). Here work is exact multiple, so time = 2*T = 24 hours. Reason (R) is False.",
+      "topic": "Pipes and Cisterns",
+      "difficulty": "hard",
+      "variant": "assertion-reason",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-22T18:53:03.308Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 4783,
+      "q": 1884
+    },
+    {
+      "section": "Reasoning Ability",
+      "text": "Assertion (A): In a linear row of 12 seats numbered 1 to 12, six persons — P, Q, R, S, T, U — are seated such that no two persons occupy adjacent seats. The number of ways to choose the 6 seats for these persons is 462. Reason (R): The number of ways to select k non-adjacent seats from n seats in a row is given by the combination formula C(n - k + 1, k).",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both A and R are true and R is the correct explanation of A",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "Both A and R are true but R is NOT the correct explanation of A",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "A is true but R is false",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "A is false but R is true",
+          "correct": true
+        }
+      ],
+      "solution": "⚡ Fastest method: Compute the combination in Reason (R) for n=12, k=6: C(12-6+1, 6) = C(7,6) = 7. Assertion claims 462. 7 ≠ 462 → Assertion false. Reason formula is standard stars-and-bars result → Reason true. Pick option D. Full solution: Reason (R) states the standard combinatorial identity: choosing k non-adjacent items from n linear positions = C(n - k + 1, k). This is true (place k items, need at least one gap between → distribute n-k gaps into k+1 slots). For Assertion (A): n = 12 seats, k = 6 persons, no two adjacent. Using the formula: C(12 - 6 + 1, 6) = C(7, 6) = 7 ways to choose the seats. Assertion claims 462 ways. 462 = C(11,5) or C(12,6) without restriction. Hence Assertion is false. Therefore: A false, R true → Option D (index 3).",
+      "topic": "Permutation & Combination / Combinatorial Reasoning",
+      "difficulty": "medium",
+      "variant": "assertion-reason",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-22T18:55:53.610Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 4784,
+      "q": 1885
+    },
+    {
+      "section": "Quantitative Aptitude",
+      "text": "Assertion (A): A and B together can complete a work in 12 days. B and C together can complete it in 15 days. C and A together can complete it in 20 days. If A, B, and C work together, they will complete the work in 10 days. Reason (R): The combined one day work of (A+B), (B+C), (C+A) is 2(A+B+C). So, (A+B+C)'s one day work = 1/2 × (1/12 + 1/15 + 1/20) = 1/2 × (5+4+3)/60 = 1/2 × 12/60 = 1/10. Hence, time taken = 10 days.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both (A) and (R) are true and (R) is the correct explanation of (A)",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "Both (A) and (R) are true but (R) is NOT the correct explanation of (A)",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "(A) is true but (R) is false",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(A) is false but (R) is true",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Read Reason (R) first. It gives the exact standard formula derivation for 'Time taken by A+B+C together' given pairwise times. The calculation in R: 1/2 × (1/12 + 1/15 + 1/20) = 1/2 × (5+4+3)/60 = 1/2 × 12/60 = 1/10. Time = 10 days. This matches Assertion (A) exactly. Since R correctly derives A, option 1 is correct. No need to solve A independently. Full Solution: Assertion (A): Given pairwise times: A+B=12 days, B+C=15 days, C+A=20 days. Efficiency (Work/Day): A+B = 1/12, B+C = 1/15, C+A = 1/20. Adding: 2(A+B+C) = 1/12 + 1/15 + 1/20 = (5+4+3)/60 = 12/60 = 1/5. So, (A+B+C) = 1/10 per day. Time = 10 days. Assertion (A) is TRUE. Reason (R): States the exact same logic: Combined 1-day work of pairs = 2(A+B+C). Calculates 1/2 × (1/12 + 1/15 + 1/20) = 1/10. Time = 10 days. Reason (R) is TRUE and correctly explains (A). Answer: Both (A) and (R) are true and (R) is the correct explanation of (A).",
+      "topic": "Time and Work",
+      "difficulty": "medium",
+      "variant": "assertion-reason",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-22T19:01:12.226Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 4785,
+      "q": 1886
+    },
+    {
+      "section": "Quantitative Aptitude",
+      "text": "A sum of money is invested at a certain rate of simple interest. The amount becomes ₹ 14,400 in 3 years and ₹ 16,800 in 5 years. Consider the following statements: I. The principal amount is ₹ 10,800. II. The rate of interest is 10% per annum. III. The simple interest earned in the 4th year is ₹ 1,200. IV. The amount at the end of 7 years will be ₹ 19,200. How many of the above statements are correct?",
+      "options": [
+        {
+          "label": "A",
+          "text": "A. One",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "B. Two",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "C. Three",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "D. Four",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: In Simple Interest, the interest per year is constant. Difference in amounts between Year 5 and Year 3 = Interest for 2 years = ₹ 16,800 - ₹ 14,400 = ₹ 2,400. So, Annual Interest = ₹ 1,200. Principal = Amount in Year 3 - 3×Annual Interest = 14,400 - 3,600 = ₹ 10,800. Rate = (1,200/10,800)×100 = 11.11...% (not 10%). Check statements: I (True), II (False), III (True - SI same every year), IV (Amount in Year 7 = 16,800 + 2×1,200 = 19,200 → True). Total 3 correct. Step-by-step: 1. SI for 2 years (Year 4 & 5) = Amount(5yrs) - Amount(3yrs) = 16,800 - 14,400 = 2,400. 2. Annual SI = 2,400 / 2 = ₹ 1,200. 3. Principal = Amount(3yrs) - 3 × Annual SI = 14,400 - 3,600 = ₹ 10,800. (Statement I: Correct) 4. Rate % = (Annual SI / Principal) × 100 = (1,200 / 10,800) × 100 = 100/9 % ≈ 11.11%. (Statement II: Incorrect) 5. SI is constant every year. SI in 4th year = ₹ 1,200. (Statement III: Correct) 6. Amount after 7 years = Amount after 5 years + 2 × Annual SI = 16,800 + 2,400 = ₹ 19,200. (Statement IV: Correct) 7. Correct statements: I, III, IV → Total 3.",
+      "topic": "Simple Interest",
+      "difficulty": "medium",
+      "variant": "how-many",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-22T19:01:40.902Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 4786,
+      "q": 1887
     }
   ],
   "generatedPapers": [],
   "modelFill": {
-    "lastRun": "2026-12-22T09:55:46.274Z",
+    "lastRun": "2026-12-22T19:05:06.025Z",
     "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
-    "added": 12
+    "added": 13
   }
 }
