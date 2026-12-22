@@ -101,6 +101,10 @@ jobs:
         if: always()
         run: node scripts/audit-lesson-claims.js --no-fail || true
 
+      - name: Restore baseline-protected sections dropped by cleanup
+        if: always()
+        run: node scripts/restore-baseline-sections.js || true
+
       - name: Publish
         if: always()
         env:
