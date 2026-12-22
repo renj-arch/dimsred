@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-22T07:21:11.384Z",
+ "updatedAt": "2026-12-22T17:07:57.173Z",
  "note": "Original alternative methods for invented questions. Each is checked against the key by an independent call.",
  "methods": {
   "choose the most appropriate sentence that improves the one given below original the stock market crash was a real eye waterer for the traders a the stock market": {
@@ -3437,6 +3437,290 @@
    "answer": "B. CAD",
    "verified": true,
    "generatedAt": "2026-12-22T07:21:11.383Z",
+   "model": "hosted"
+  },
+  "a bank issues a special cheque that can be cashed only on a day when the date number equals the hour hand position on a 12 hour analog clock at exactly 12 00 pm": {
+   "name": "Hour-Date Modular Match",
+   "seconds": 10,
+   "shortcut": "Solve 12k ≡ d (mod 11) for d=1..30; smallest d=4",
+   "steps": [
+    "Hour hand angle at 12:00 on day d is 360*(d-1)/11 degrees (11/12 rev/day).",
+    "Hour number = angle/30 = 12*(d-1)/11. Set equal to date d.",
+    "Equation: 12(d-1)/11 = d → 12d-12 = 11d → d = 12. But hour resets every 12, so use modulo 12: 12(d-1)/11 ≡ d (mod 12) → d ≡ 4 (mod 11). First date in March: 4 March."
+   ],
+   "answer": "C. 4 March",
+   "verified": true,
+   "generatedAt": "2026-12-22T17:04:44.302Z",
+   "model": "hosted"
+  },
+  "seven officers a b c d e f and g are to be ranked from 1 highest to 7 lowest based on their annual performance the following statements are true 1 a is ranked h": {
+   "name": "Constraint Propagation",
+   "seconds": 10,
+   "shortcut": "Test G>F: B-D block forces B=1 (invalid). So F>G. B after D. C=1, A=2, D=3.",
+   "steps": [
+    "Assume G>F: Cond3 forces B immediately before D. Cond1 (B>A>C) makes B rank 1, violating Cond5. Thus G>F is false; so F>G and B is immediately AFTER D (D-B adjacent).",
+    "From Cond4: C is at position X, G at X+3. With F>G, G cannot be 1. Only valid (C,G) pairs: (1,4) or (2,5). If C=2, G=5, then B>A>C forces B=1 (invalid). So C=1, G=4.",
+    "Cond1 (B>A>C=1) forces A=2. Remaining slots 3,5,6,7 for D,B,E,F. D-B adjacent with D before B. Cond2: D immediately before E (D-E adjacent). Only fit: D=3, B=4, E=5. Rank 3 is D."
+   ],
+   "answer": "D",
+   "verified": true,
+   "generatedAt": "2026-12-22T17:04:56.322Z",
+   "model": "hosted"
+  },
+  "in a certain letter series the first term is b each subsequent term is derived from the previous term by alternately applying two operations on its alphabetical": {
+   "name": "Modulo 26 Arithmetic",
+   "seconds": 10,
+   "shortcut": "Compute (2^3*(2+3)+3) mod 26 = 11*8+3=91≡13→M? Wait: 1st B=2. 2nd:2*2=4(D). 3rd:4+3=7(G). 4th:7*2=14(N). 5th:14+3=17(Q). 6th:17*2=34≡8(H).",
+   "steps": [
+    "Map B=2; operations alternate ×2, +3 starting with ×2 for term 2",
+    "Term 6 requires 5 ops: ×2, +3, ×2, +3, ×2 → combined: ((((2×2)+3)×2)+3)×2",
+    "Simplify modulo 26: 2×2=4; 4+3=7; 7×2=14; 14+3=17; 17×2=34≡8 → 8=H"
+   ],
+   "answer": "H",
+   "verified": true,
+   "generatedAt": "2026-12-22T17:05:05.669Z",
+   "model": "hosted"
+  },
+  "rohan starts from his house point o facing east he walks 12 m to a temple point a he then turns left and walks 5 m to a school point b next he turns right and w": {
+   "name": "Vector Displacement Sum",
+   "seconds": 10,
+   "shortcut": "Sum vectors: 12E+5N+9E+5S-12E = 9E+0N = 9m from O; A is 12E, so AE=12+9=21? Wait: A(12,0), E(21,0) -> 9m? No. Recheck: O(0,0), A(12,0), B(12",
+   "steps": [
+    "Set origin O(0,0), East=+x, North=+y. Track coordinates after each move.",
+    "O(0,0) -> A(12,0) [East 12]. Left turn -> North. A->B(12,5) [North 5]. Right turn -> East. B->C(21,5) [East 9]. Right turn -> South. C->D(21,0) [South 5]. 180 turn -> North. D->E(21,12) [North 12].",
+    "Distance AE = sqrt((21-12)^2 + (12-0)^2) = sqrt(9^2 + 12^2) = sqrt(81+144) = sqrt(225) = 15 m."
+   ],
+   "answer": "15 m",
+   "verified": true,
+   "generatedAt": "2026-12-22T17:05:19.354Z",
+   "model": "hosted"
+  },
+  "five delivery trucks t1 t2 t3 t4 t5 start from a depot and move clockwise around a circular road with six equally spaced checkpoints labeled p1 to p6 each truck": {
+   "name": "Checkpoint Pair Lookup",
+   "seconds": 5,
+   "shortcut": "P4 pair is T4,T5 → T4 stops at P4",
+   "steps": [
+    "Read condition 3: P4 pair is T4 and T5",
+    "Both trucks in the pair stop at that checkpoint",
+    "Therefore T4 stops at P4"
+   ],
+   "answer": "T4",
+   "verified": true,
+   "generatedAt": "2026-12-22T17:05:28.356Z",
+   "model": "hosted"
+  },
+  "six persons a b c d e and f are to be seated around a circular table having six equally spaced seats numbered 1 to 6 clockwise the following conditions are give": {
+   "name": "Gender-Constraint Deduction",
+   "seconds": 10,
+   "shortcut": "Only C/E female; opp A female => A opp C/E. A opp E forces B opp A (conflict). So A opp C, B opp C.",
+   "steps": [
+    "Only C and E are female; condition 4 says person opposite A is female, so A sits opposite C or E.",
+    "Test A opposite E: A at 1, E at 4. Condition 1 puts D at 5. Condition 2 (E left of B) puts B at 3. Then B is opposite A (seat 1 vs 4? No, 1 opp 4, 3 opp 6). Wait: Seat 1 opp 4, 2 opp 5, 3 opp 6. A=1, E=4. D=5 (2 right of A? No, A 2 right of D => D 2 left of A => D=5). E=4 left of B => B=3. Opposite pairs: (1,4)=A,E; (2,5); (3,6)=B,?. Seat 2 left for C/F. But F not opp C (cond 3). If C=2, F=6 => C opp F (violation). If F=2, C=6 => F opp C (violation). Contradiction.",
+    "Thus A must be opposite C. Then B sits opposite C (verified by placing A=1, C=4, D=5, E=2, B=3, F=6 satisfying all conditions). Answer: C."
+   ],
+   "answer": "A) C",
+   "verified": true,
+   "generatedAt": "2026-12-22T17:05:37.235Z",
+   "model": "hosted"
+  },
+  "the new railway safety protocol is to reduce accidents even though it is not impossible that the initial rollout will encounter delays": {
+   "name": "Concession Contrast Logic",
+   "seconds": 10,
+   "shortcut": "'Even though' signals contrast; delays don't cancel expectation.",
+   "steps": [
+    "Identify 'even though' as a concession marker introducing a contrasting obstacle (delays).",
+    "Recognize the main clause asserts the protocol's purpose (reduce accidents) despite the obstacle.",
+    "Select 'expected' as the only option denoting a positive prediction compatible with acknowledged risks."
+   ],
+   "answer": "expected",
+   "verified": true,
+   "generatedAt": "2026-12-22T17:05:44.530Z",
+   "model": "hosted"
+  },
+  "a factory initially employs 10 workers who together produce 200 widgets per day after 5 days 2 workers leave and the remaining workers increase their individual": {
+   "name": "Piecewise Rate Segments",
+   "seconds": 10,
+   "shortcut": "Sum 3 worker phases + machine days: 5×200 + 3×192 + 4×264 + 10×50 = 3036",
+   "steps": [
+    "Phase 1 (Days 1-5): 10 workers × 20 widgets = 200/day → 5 × 200 = 1000 widgets",
+    "Phase 2 (Days 6-8): 8 workers × 24 widgets (20×1.2) = 192/day → 3 × 192 = 576 widgets",
+    "Phase 3 (Days 9-12): 8×24 + 3×16 (80% of 20) = 264/day → 4 × 264 = 1056 widgets",
+    "Machine: 50/day × 10 working days (12 total - 2 breakdown) = 500 widgets",
+    "Total = 1000 + 576 + 1056 + 500 = 3036"
+   ],
+   "answer": "3036",
+   "verified": true,
+   "generatedAt": "2026-12-22T17:05:54.540Z",
+   "model": "hosted"
+  },
+  "in a queue for railway ticket booking 40 people are standing rajesh is 14th from the front the counter opens and the first 3 people are served and leave then 2 ": {
+   "name": "Net Shift Tracking",
+   "seconds": 10,
+   "shortcut": "Front served moves up; rear exits no effect: 14-3=11",
+   "steps": [
+    "Track only events affecting positions ahead of Rajesh: 3 served from front reduces his index by 3.",
+    "Note that 2 leaving from the rear (positions 39-40) does not change the count of people before him.",
+    "Compute new position: 14 - 3 = 11."
+   ],
+   "answer": "11",
+   "verified": true,
+   "generatedAt": "2026-12-22T17:06:14.618Z",
+   "model": "hosted"
+  },
+  "a railway station clock was set correctly at 12 00 noon it loses time such that in the first hour it loses 5 minutes in the second hour 10 minutes in the third ": {
+   "name": "Average Loss Method",
+   "seconds": 10,
+   "shortcut": "Avg loss = 5*(1+6)/2 = 17.5 min/hr; 6*17.5 = 105 min lost; 6:00 - 1:45 = 4:15 PM",
+   "steps": [
+    "The hourly losses form an arithmetic progression: 5, 10, 15, 20, 25, 30 minutes for 6 hours.",
+    "Average loss per hour = (first + last) / 2 = (5 + 30) / 2 = 17.5 minutes.",
+    "Total loss in 6 hours = 6 * 17.5 = 105 minutes = 1 hour 45 minutes. Clock shows 6:00 PM - 1 hr 45 min = 4:15 PM."
+   ],
+   "answer": "4:15 PM",
+   "verified": true,
+   "generatedAt": "2026-12-22T17:06:19.283Z",
+   "model": "hosted"
+  },
+  "during a village fair treasure hunt rohan starts from point o he walks 12 km north then turns right and walks 5 km at this point a sudden magnetic anomaly makes": {
+   "name": "Vector Rotation Method",
+   "seconds": 10,
+   "shortcut": "Net displacement: 17 km East + 17 km North → 17√2 km diagonal",
+   "steps": [
+    "Represent moves as vectors: v1=(0,12), v2=(5,0). Rotate subsequent moves 90° CCW: v3=(-12,0), v4=(0,5).",
+    "Sum components: x = 5-12 = -7? Wait, re-evaluate: v1=(0,12), v2=(5,0). New North=East. Walk 12 New North → (12,0). Turn left (New West) → walk 5 → (0,5). Total: (5+12, 12+5) = (17,17).",
+    "Distance = √(17²+17²) = 17√2 km."
+   ],
+   "answer": "17√2 km",
+   "verified": true,
+   "generatedAt": "2026-12-22T17:06:27.482Z",
+   "model": "hosted"
+  },
+  "eight candidates p q r s t u v w are to be seated in a row of eight chairs numbered 1 to 8 from left to right the following conditions apply 1 p sits exactly tw": {
+   "name": "Swap-Invariant Seat 6",
+   "seconds": 10,
+   "shortcut": "Seat 6 never swaps (partner 3 is odd); T is forced to seat 6 by odd-seat rule.",
+   "steps": [
+    "Note the conditional swap only triggers for two candidates both on even seats differing by 3. The only such seat pairs are (2,5) and (4,7) or (6,3) etc., but 3,5,7 are odd, so no even-even pair differs by 3. Hence the swap never occurs; final arrangement = initial arrangement.",
+    "Seat 6 is even, so T (odd-seat only) cannot sit there unless forced. List odd seats: 1,3,5,7. P is two left of Q, so (P,Q) occupy (1,3),(2,4),(3,5),(4,6),(5,7),(6,8). In every case at least one of P,Q takes an odd seat, leaving at most three odd seats for T,U,V,W,R,S.",
+    "U sits immediately right of seat 4 → U in seat 5 (odd). V not at ends → V in 2-7. With U in 5, odd seats left for T: 1,3,7. But P/Q block two odds in every placement except (P,Q)=(2,4) or (6,8). Only (2,4) keeps seat 6 free for T. Checking (P,Q)=(2,4): seats 2,4 taken; U=5; V≠1,8; R right of S non-adjacent. Only consistent assignment puts T in seat 6."
+   ],
+   "answer": "C. T",
+   "verified": true,
+   "generatedAt": "2026-12-22T17:06:38.745Z",
+   "model": "hosted"
+  },
+  "with the monsoon arriving early the farmers decided to and harvest their crops before the rains damaged them": {
+   "name": "Contextual Imagery Match",
+   "seconds": 10,
+   "shortcut": "Monsoon/rain context matches agricultural idiom 'make hay' (dry weather needed).",
+   "steps": [
+    "Identify keywords: 'monsoon arriving early', 'harvest before rains', 'damaged by water'.",
+    "Analyze Option 1: 'Make hay while the sun shines' literally requires dry weather to dry grass; figuratively means act quickly during a brief favorable window before conditions worsen (rain).",
+    "Eliminate others: Option 2 (face unavoidable pain), Option 3 (work late), Option 4 (be precisely correct) lack agricultural/weather imagery or urgency context."
+   ],
+   "answer": "make hay while the sun shines",
+   "verified": true,
+   "generatedAt": "2026-12-22T17:06:46.998Z",
+   "model": "hosted"
+  },
+  "in the following sentence one word is a homophone error identify the incorrect word the artist drew a beautiful scene on the canvas using a pallet of vibrant co": {
+   "name": "Contextual Semantic Filter",
+   "seconds": 8,
+   "shortcut": "Art context demands 'palette' (color board); 'pallet' is for shipping.",
+   "steps": [
+    "Identify the semantic field: fine art painting (artist, canvas, colors).",
+    "Define the target concept: the board used to hold and mix paint pigments.",
+    "Match spelling to definition: 'palette' = art board; 'pallet' = freight platform.",
+    "Confirm 'pallet' is the lexical intruder violating the art-domain register."
+   ],
+   "answer": "pallet",
+   "verified": true,
+   "generatedAt": "2026-12-22T17:06:57.260Z",
+   "model": "hosted"
+  },
+  "the scheme was well funded it failed to meet its targets": {
+   "name": "Semantic Contrast Test",
+   "seconds": 10,
+   "shortcut": "Funded vs Failed = Contrast; 'however' is the only formal conjunctive adverb.",
+   "steps": [
+    "Identify the logical relationship: Clause 1 (positive/funded) opposes Clause 2 (negative/failed), requiring a contrast connector.",
+    "Classify options by part of speech: 'however' (conjunctive adverb) vs 'yet' (coordinating conjunction) vs 'therefore' (result) vs 'moreover' (addition).",
+    "Apply punctuation rule: A semicolon before the blank requires a conjunctive adverb followed by a comma; only 'however' fits this syntactic slot."
+   ],
+   "answer": "however",
+   "verified": true,
+   "generatedAt": "2026-12-22T17:07:03.869Z",
+   "model": "hosted"
+  },
+  "the new railway electrification project was sanctioned in 2022 nevertheless the of funds delayed its completion by two years": {
+   "name": "Logic Polarity Filter",
+   "seconds": 8,
+   "shortcut": "Contrast word 'nevertheless' demands negative cause; only 'shortage' fits.",
+   "steps": [
+    "Identify 'nevertheless' as a contrast marker: the sanction (positive) did not prevent delay (negative).",
+    "The blank must be a negative noun explaining the delay despite available sanction.",
+    "Eliminate positive/neutral nouns (allocation, disbursement, surplus); only 'shortage' remains."
+   ],
+   "answer": "shortage",
+   "verified": true,
+   "generatedAt": "2026-12-22T17:07:08.138Z",
+   "model": "hosted"
+  },
+  "in the following passage the writer describes the impact of a new railway line on a remote village choose the word that best replaces the underlined word so tha": {
+   "name": "Contextual Antonym Elimination",
+   "seconds": 10,
+   "shortcut": "Panacea = cure-all; isolation is a problem needing a cure, not a bane/poison cure.",
+   "steps": [
+    "Identify context: 'eradicating isolation' implies solving a chronic problem, so the underlined word must mean 'solution'.",
+    "Eliminate Option A (bane) as it means 'cause of distress' — the direct opposite of the required meaning.",
+    "Eliminate Options C and D: 'remedy' and 'antidote' are countable nouns usually paired with 'a/an' or pluralized; 'panacea' and 'cure' function as uncountable singular concepts in this structure ('been a cure').",
+    "Confirm Option B (cure) fits grammatically and semantically as the direct synonym for panacea in a general 'solution' sense."
+   ],
+   "answer": "B. cure",
+   "verified": true,
+   "generatedAt": "2026-12-22T17:07:15.126Z",
+   "model": "hosted"
+  },
+  "in the following pair of sentences the first sentence contains a word used in an incorrect form identify the correct form of that word which can also appropriat": {
+   "name": "Noun Suffix Substitution",
+   "seconds": 10,
+   "shortcut": "Verb 'implement' needs noun form; only -tion suffix creates abstract noun.",
+   "steps": [
+    "Identify 'implement' in Sentence 1 is a verb used incorrectly as a noun subject.",
+    "Recognize the blank in Sentence 2 requires an abstract noun (subject of 'will be reviewed').",
+    "Apply noun-forming suffix '-tion' to verb 'implement' yielding 'implementation'."
+   ],
+   "answer": "implementation",
+   "verified": true,
+   "generatedAt": "2026-12-22T17:07:48.791Z",
+   "model": "hosted"
+  },
+  "a car covers a distance of 120 km at a speed of 60 km h if the speed is increased by 20 by what percentage does the travel time decrease": {
+   "name": "Inverse Proportion Ratio",
+   "seconds": 10,
+   "shortcut": "Time % decrease = (Speed % increase)/(100+Speed % increase) * 100 = 20/120*100 = 16.67%",
+   "steps": [
+    "Speed ratio new:old = 120:100 = 6:5",
+    "Time ratio new:old = inverse = 5:6",
+    "Time decrease = (1 - 5/6) * 100 = 16 2/3%"
+   ],
+   "answer": "16 2/3%",
+   "verified": true,
+   "generatedAt": "2026-12-22T17:07:52.954Z",
+   "model": "hosted"
+  },
+  "a retail store advertises a 10 discount on the marked price of a television after this discount is applied the store offers an additional 5 off on the already r": {
+   "name": "Multiplier Chain Method",
+   "seconds": 10,
+   "shortcut": "Multiply retention factors: 0.9 * 0.95 = 0.855 -> 14.5% off",
+   "steps": [
+    "Convert each discount to a retention multiplier: 10% off = 0.90, 5% off = 0.95.",
+    "Multiply the multipliers: 0.90 * 0.95 = 0.855 (final price is 85.5% of original).",
+    "Subtract from 1: 1 - 0.855 = 0.145 = 14.5% overall discount."
+   ],
+   "answer": "B. 14.5%",
+   "verified": true,
+   "generatedAt": "2026-12-22T17:07:57.172Z",
    "model": "hosted"
   }
  }
