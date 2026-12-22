@@ -24932,12 +24932,597 @@
       "solution": "Correct answer: 0.5.",
       "source": "course",
       "lesson": "gate/course/maths/lesson-probability-statistics.html"
+    },
+    {
+      "section": "Core Subject",
+      "text": "Consider the following statements regarding the **Mohr's Circle for 2D Stress State** at a point: 1. The center of Mohr's circle always lies on the normal stress (σ) axis. 2. The radius of Mohr's circle represents the maximum in-plane shear stress. 3. The angle between the planes of maximum principal stress and maximum in-plane shear stress is 45° on the element (90° on Mohr's circle). 4. If the stress state is pure shear (σ_x = σ_y = 0, τ_xy ≠ 0), the Mohr's circle is centered at the origin. How many of the above statements are correct?",
+      "options": [
+        {
+          "label": "A",
+          "text": "1",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "2",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "3",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "4",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Statement 4 is the anchor — pure shear means zero normal stresses, so center is at (0,0). Statement 2 is definitionally true (radius = τ_max). Statement 3 is standard geometry (45° physical = 90° Mohr). Statement 1 is the trap: center is at (σ_avg, 0), which lies on σ-axis ONLY if σ_avg is real (always true for real stresses), but wait — the σ-axis *is* the horizontal axis. The center is *always* at (σ_avg, 0), so it *always* lies on the σ-axis. All 4 are correct. Full solution: 1. Center coordinates: ( (σ_x+σ_y)/2 , 0 ). Y-coordinate is always 0 → Center lies on σ-axis. **True**. 2. Radius R = √[((σ_x-σ_y)/2)² + τ_xy²] = τ_max (in-plane). **True**. 3. Principal planes and max shear planes are 45° apart physically (90° on circle). **True**. 4. Pure shear: σ_x=σ_y=0 → Center (0,0). **True**. All 4 statements are correct.",
+      "topic": "Mechanics of Materials - Stress Transformation",
+      "difficulty": "medium",
+      "variant": "how-many",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-22T03:20:06.724Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 2392,
+      "q": 694
+    },
+    {
+      "section": "Core Subject",
+      "text": "Assertion (A): In a **Brayton cycle with regeneration**, the thermal efficiency **decreases** as the pressure ratio increases beyond a certain optimum value. Reason (R): The temperature of the turbine exhaust decreases with increasing pressure ratio, reducing the potential for heat recovery in the regenerator, while the compressor exit temperature increases, eventually exceeding the turbine exhaust temperature and making regeneration impossible. Select the correct option:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both A and R are true and R is the correct explanation of A",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "Both A and R are true but R is NOT the correct explanation of A",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "A is true but R is false",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "A is false but R is true",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Regeneration requires T_turbine_exit > T_compressor_exit. As r_p ↑, T_compressor_exit ↑ and T_turbine_exit ↓. They cross at optimum r_p. Beyond this, T_compressor_exit > T_turbine_exit → regeneration impossible → efficiency drops to simple cycle level. R perfectly explains the non-monotonic behavior of A. Full solution: For a regenerative Brayton cycle: η_th = 1 - (T_min/T_max) * (r_p)^((γ-1)/γ) [when regeneration is effective] But regeneration is only effective if T_4 (turbine exit) > T_2 (compressor exit). T_2 = T_1 * (r_p)^((γ-1)/γ) T_4 = T_3 / (r_p)^((γ-1)/γ) Condition: T_3 / (r_p)^((γ-1)/γ) > T_1 * (r_p)^((γ-1)/γ) → r_p < (T_3/T_1)^(γ/(2(γ-1))) Beyond this optimum r_p, T_2 > T_4. Regenerator cannot transfer heat (would need heat flow from cold to hot). Cycle reverts to simple Brayton cycle where η_th increases monotonically with r_p. However, at the *transition point*, the regenerative cycle efficiency peaks and then *drops discontinuously* to the simple cycle value, then rises again. Statement A says \"decreases as pressure ratio increases beyond a certain optimum value\" — this describes the peak and drop. Statement R correctly explains the thermodynamic limit (T_2 > T_4) causing regeneration to cease. Both true, R explains A.",
+      "topic": "Thermodynamics - Gas Power Cycles",
+      "difficulty": "hard",
+      "variant": "assertion-reason",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-22T03:20:06.747Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 2393,
+      "q": 695
+    },
+    {
+      "section": "Core Subject",
+      "text": "Assertion (A): For a **Newtonian fluid** flowing through a **rough pipe** in the **fully rough turbulent regime** (very high Reynolds number), the Darcy friction factor **f** becomes **independent of Reynolds number** and depends **only on relative roughness (ε/D)**. Reason (R): In the fully rough regime, the viscous sublayer is extremely thin compared to the roughness height (δ_v << ε), so the roughness elements protrude completely through the sublayer into the turbulent core, making the flow dynamics independent of viscosity (and hence Re). Select the correct option:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both A and R are true and R is the correct explanation of A",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "Both A and R are true but R is NOT the correct explanation of A",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "A is true but R is false",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "A is false but R is true",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Moody chart knowledge. At very high Re, curves go horizontal (constant f). This is the \"fully rough\" zone. Reason: Viscous sublayer thickness δ_v ∝ 1/√f * ν/u* → decreases with Re. When δ_v < ε, roughness dominates, viscosity irrelevant → f = f(ε/D) only. R is the standard physical explanation for the asymptotic behavior on Moody chart. Full solution: **Assertion (A)**: True. This is the definition of the \"fully rough turbulent regime\" (or \"rough turbulent law\" by Nikuradse/Prandtl-von Kármán). On the Moody chart, the friction factor curves for constant relative roughness (ε/D) become horizontal (constant f) at high Reynolds numbers. **Reason (R)**: True. The viscous sublayer thickness δ_v ≈ 5ν/u* (where u* = √(τ_w/ρ) is friction velocity). As Re increases, u* increases, δ_v decreases. When δ_v << ε (roughness height), the roughness elements penetrate the sublayer. The flow separation and form drag around roughness elements become the dominant resistance mechanism. Viscous effects are confined to tiny pockets and do not influence the overall momentum transfer. Since viscosity (ν) no longer plays a role, the Reynolds number (Re = ρVD/μ) loses relevance. The friction factor depends solely on the geometry of roughness (ε/D). **Conclusion**: R correctly explains the physical mechanism causing A.",
+      "topic": "Fluid Mechanics - Pipe Flow / Turbulence",
+      "difficulty": "hard",
+      "variant": "assertion-reason",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-22T03:20:06.774Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 2394,
+      "q": 696
+    },
+    {
+      "section": "Core Subject",
+      "text": "Match the following **Non-Dimensional Numbers (Group I)** with their **correct Physical Significance / Definition (Group II)**: **Group I** P. Stanton Number (St) Q. Peclet Number (Pe) R. Grashof Number (Gr) S. Weber Number (We) **Group II** 1. Ratio of buoyancy forces to viscous forces squared (Natural convection) 2. Ratio of convective heat transfer to thermal capacity of fluid ($h/\\rho c_p u$) 3. Ratio of inertial forces to surface tension forces 4. Ratio of advective heat transport to conductive heat transport ($Re \\cdot Pr$) Select the correct matching:",
+      "options": [
+        {
+          "label": "A",
+          "text": "P-2, Q-4, R-1, S-3",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "P-4, Q-2, R-1, S-3",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "P-2, Q-4, R-3, S-1",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "P-4, Q-2, R-3, S-1",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Anchor Stanton Number (St). Definition: $St = Nu/(Re \\cdot Pr) = h/(\\rho c_p u)$. This is **Ratio of convective heat transfer to thermal capacity** $\\rightarrow$ **P-2**. Only Option A and C have P-2. Check Peclet (Pe): $Pe = Re \\cdot Pr$ = **Ratio of advection to conduction** $\\rightarrow$ **Q-4**. Both A and C have Q-4. Check Grashof (Gr): Natural convection $\\rightarrow$ **Buoyancy/Viscous$^2$** $\\rightarrow$ **R-1**. Option A has R-1; Option C has R-3 (Weber). **Select A**. **Full Solution:** - **Stanton (St)** = $h/(\\rho c_p u)$ = Convective heat transfer / Thermal capacity $\\rightarrow$ **2**. - **Peclet (Pe)** = $Re \\cdot Pr = (\\rho u L/\\mu)(\\mu c_p/k) = \\rho u c_p L/k$ = Advection / Conduction $\\rightarrow$ **4**. - **Grashof (Gr)** = $g\\beta(T_s-T_\\infty)L^3/\\nu^2$ = Buoyancy / Viscous$^2$ (Natural convection) $\\rightarrow$ **1**. - **Weber (We)** = $\\rho u^2 L/\\sigma$ = Inertia / Surface Tension $\\rightarrow$ **3**. Correct Match: **P-2, Q-4, R-1, S-3**.",
+      "topic": "Heat Transfer - Dimensionless Numbers",
+      "difficulty": "medium",
+      "variant": "match",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-22T03:20:35.047Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 2395,
+      "q": 697
+    },
+    {
+      "section": "Core Subject",
+      "text": "A **solid circular shaft** of diameter **$d$** and length **$L$** is fixed at one end and free at the other. It is subjected to a **torque $T$** at the free end. The maximum shear stress is $\\tau_{max}$ and the angle of twist is $\\theta$. If **both the diameter and length are doubled** (New diameter $= 2d$, New length $= 2L$) while the **applied torque $T$ remains the same**, what are the new maximum shear stress $\\tau'_{max}$ and new angle of twist $\\theta'$? (Assume linear elastic material, $G$ constant)",
+      "options": [
+        {
+          "label": "A",
+          "text": "$\\tau'_{max} = \\tau_{max}/8$, $\\theta' = \\theta/8$",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "$\\tau'_{max} = \\tau_{max}/8$, $\\theta' = \\theta/4$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$\\tau'_{max} = \\tau_{max}/4$, $\\theta' = \\theta/8$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$\\tau'_{max} = \\tau_{max}/8$, $\\theta' = \\theta/2$",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: **Scaling Laws**. $\\tau_{max} = 16T/(\\pi d^3) \\propto 1/d^3$. $d \\to 2d \\implies \\tau' = \\tau/8$. $\\theta = TL/(G J)$, $J = \\pi d^4/32 \\propto d^4$. $\\theta \\propto L/d^4$. $L \\to 2L, d \\to 2d \\implies \\theta' \\propto (2L)/(16 d^4) = (1/8) (L/d^4) = \\theta/8$. **Both reduce by factor 8**. Option A. **Full Solution:** 1. **Max Shear Stress:** $\\tau_{max} = \\frac{T r}{J} = \\frac{T (d/2)}{\\pi d^4/32} = \\frac{16T}{\\pi d^3}$. New: $d' = 2d$. $\\tau'_{max} = \\frac{16T}{\\pi (2d)^3} = \\frac{16T}{8 \\pi d^3} = \\frac{1}{8} \\tau_{max}$. 2. **Angle of Twist:** $\\theta = \\frac{T L}{G J} = \\frac{T L}{G (\\pi d^4/32)} = \\frac{32 T L}{\\pi G d^4}$. New: $L' = 2L, d' = 2d$. $\\theta' = \\frac{32 T (2L)}{\\pi G (2d)^4} = \\frac{64 T L}{\\pi G (16 d^4)} = \\frac{4 T L}{\\pi G d^4}$. Original $\\theta = \\frac{32 T L}{\\pi G d^4}$. Ratio: $\\theta'/\\theta = (4) / (32) = 1/8$. $\\theta' = \\theta/8$. Answer: $\\tau'_{max} = \\tau_{max}/8$, $\\theta' = \\theta/8$.",
+      "topic": "Strength of Materials - Torsion of Shafts",
+      "difficulty": "medium",
+      "variant": "direct",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-22T03:20:35.072Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 2396,
+      "q": 698
+    },
+    {
+      "section": "Core Subject",
+      "text": "Assertion (A): In a **fixed-bed catalytic reactor** operating under **strong pore diffusion limitation** (Thiele modulus Φ >> 1), the **observed (global) reaction rate** becomes **proportional to the square root of the intrinsic rate constant (k)** and **inversely proportional to the square root of the effective diffusivity (D_e)**. Reason (R): For a first-order reaction in a slab catalyst under strong diffusion limitation, the effectiveness factor η ≈ 1/Φ, where Φ = L√(k/D_e). The observed rate r_obs = η · k · C_s, which simplifies to r_obs ∝ √(k·D_e) · C_s / L. Select the correct option:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both (A) and (R) are true and (R) is the correct explanation of (A)",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "Both (A) and (R) are true but (R) is NOT the correct explanation of (A)",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "(A) is true but (R) is false",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(A) is false but (R) is true",
+          "correct": true
+        }
+      ],
+      "solution": "⚡ Fastest method: Check the proportionality in (R)'s conclusion: r_obs ∝ √(k·D_e). But (A) claims r_obs ∝ √k / √D_e = √(k/D_e). These are **opposite** dependencies on D_e! (R) says ∝ √D_e, (A) says ∝ 1/√D_e. So (A) and (R) contradict each other on D_e dependence. Since (R) derives r_obs = η k C_s = (1/Φ) k C_s = (√(D_e/k)/L) k C_s = √(k D_e) C_s / L, (R)'s math is correct for slab geometry. Thus (R) is true, (A) is false. Option D (index 3).",
+      "topic": "Chemical Reaction Engineering - Heterogeneous Catalysis",
+      "difficulty": "hard",
+      "variant": "assertion-reason",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-22T03:20:59.680Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 2397,
+      "q": 699
+    },
+    {
+      "section": "Core Subject",
+      "text": "Arrange the following **phases in the Solidification of a Pure Metal** (cooling curve) in the correct chronological order from **liquid state to complete solid**: 1. **Nucleation** (formation of stable nuclei) 2. **Growth** (dendritic growth of solid phase) 3. **Recalescence** (temperature rise due to latent heat release) 4. **Supercooling** (temperature drops below equilibrium freezing point) 5. **Thermal Arrest** (constant temperature plateau during phase change) 6. **Cooling of Solid** (temperature drops below freezing point) Select the correct sequence:",
+      "options": [
+        {
+          "label": "A",
+          "text": "4 → 1 → 3 → 2 → 5 → 6",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "4 → 1 → 2 → 3 → 5 → 6",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "1 → 4 → 3 → 2 → 5 → 6",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "4 → 2 → 1 → 3 → 5 → 6",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Supercooling (4) **must** occur first (liquid cools below T_f). Nucleation (1) happens *during/after* supercooling to initiate solid. Latent heat release causes Recalescence (3) *immediately after* nucleation, raising temp back to T_f. Then Growth (2) proceeds at constant T_f (Thermal Arrest, 5). Finally solid cools (6). So sequence: 4 → 1 → 3 → 2 → 5 → 6. Option A (index 0). Check: Growth (2) before Recalescence (3)? No, recalescence is the *result* of initial nucleation/growth burst heating the melt. Growth continues *during* thermal arrest. So 3 before 2 is correct for the *onset*. Option A matches.",
+      "topic": "Materials Science - Solidification",
+      "difficulty": "medium",
+      "variant": "chronology",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-22T03:20:59.704Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 2398,
+      "q": 700
+    },
+    {
+      "section": "Core Subject",
+      "text": "Assertion (A): In a **vapor compression refrigeration cycle** using **R-134a**, if the **condenser pressure** increases due to fouling while the **evaporator pressure** remains constant, the **Coefficient of Performance (COP)** decreases. Reason (R): The increase in condenser pressure increases the compressor discharge temperature and the specific work input, while the refrigerating effect ($h_1 - h_4$) decreases because the enthalpy at the condenser exit ($h_4 = h_3$) increases with saturation temperature. Select the correct option:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both (A) and (R) are true and (R) is the correct explanation of (A)",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "Both (A) and (R) are true but (R) is NOT the correct explanation of (A)",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "(A) is true but (R) is false",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(A) is false but (R) is true",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: COP = $q_{in}/w_{net}$. Higher $P_{cond}$ → higher $T_{cond}$ → $h_3=h_4$ increases (subcooling negligible) → $q_{in}=h_1-h_4$ drops. Compression ratio $P_{cond}/P_{evap}$ rises → $w_{comp}=h_2-h_1$ rises. Both numerator ↓ & denominator ↑ → COP ↓ sharply. Reason R lists *exactly* these two mechanisms. Both true, R explains A.",
+      "topic": "Thermodynamics - Refrigeration Cycles",
+      "difficulty": "medium",
+      "variant": "assertion-reason",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-22T03:22:15.722Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 2399,
+      "q": 701
+    },
+    {
+      "section": "Core Subject",
+      "text": "A **Cantilever beam** of length **$L$**, flexural rigidity **$EI$**, carries a **uniformly distributed load $w$** over its **entire span**. The **maximum deflection** is $\\delta_{max}$. If the **same beam** is now **propped at the free end** (making it a propped cantilever) such that the **prop reaction $R$** makes the **deflection at the free end zero**, what is the **new maximum deflection** $\\delta'_{max}$? (Assume linear elasticity, small deflections)",
+      "options": [
+        {
+          "label": "A",
+          "text": "$\\frac{wL^4}{384EI}$",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "$\\frac{wL^4}{192EI}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$\\frac{wL^4}{185EI}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$\\frac{wL^4}{184.6EI}$",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Propped cantilever with UDL is a standard case. Max deflection = $\\frac{wL^4}{185EI}$ (approx) at $x \\approx 0.4215L$. Cantilever max = $\\frac{wL^4}{8EI}$. Ratio $\\approx 1/23$. Option C is the standard textbook coefficient $\\frac{1}{185}$. Option D is a distractor with false precision. Option A is simply supported beam. Option B is fixed-fixed beam.",
+      "topic": "Strength of Materials - Beam Deflection",
+      "difficulty": "hard",
+      "variant": "direct",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-22T03:22:15.744Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 2400,
+      "q": 702
+    },
+    {
+      "section": "Core Subject",
+      "text": "Assertion (A): For a steady, incompressible, laminar boundary layer developing over a flat plate with zero pressure gradient, the displacement thickness (δ*) grows proportionally to x^(1/2) and the momentum thickness (θ) also grows proportionally to x^(1/2). Reason (R): The shape factor H = δ*/θ for the Blasius boundary layer solution is a constant (≈ 2.59), implying both thicknesses must scale identically with the streamwise coordinate x. Select the correct option:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both (A) and (R) are true and (R) is the correct explanation of (A)",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "Both (A) and (R) are true but (R) is NOT the correct explanation of (A)",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "(A) is true but (R) is false",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(A) is false but (R) is true",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Recall the Blasius similarity solution. Both δ* and θ are derived from the same similarity variable η = y√(U/νx). The integrals defining δ* and θ yield constants (1.72 and 0.664) multiplied by √(νx/U). Hence both scale as x^(1/2). Since both scale identically, their ratio H is constant. (R) correctly identifies the constant ratio as the *reason* the scaling is identical — if the ratio is constant, the x-dependence must be the same. This is a direct causal link. Full solution: For the Blasius flat-plate boundary layer: δ* = 1.7208 √(νx/U) ∝ x^(1/2) θ = 0.6641 √(νx/U) ∝ x^(1/2) H = δ*/θ = 1.7208/0.6641 ≈ 2.59 = constant. Since H is constant, δ* = H·θ. If θ ∝ x^(1/2), then δ* ∝ x^(1/2) necessarily. The constancy of H (R) is the mathematical reason why the scaling exponents are identical (A). Both statements are true and (R) explains (A).",
+      "topic": "Fluid Mechanics - Boundary Layer Theory",
+      "difficulty": "hard",
+      "variant": "assertion-reason",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-22T03:22:29.804Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": null,
+      "chartData": null,
+      "id": 2401,
+      "q": 703
+    },
+    {
+      "section": "Core Subject",
+      "text": "Assertion (A): In a steady, incompressible, laminar flow through a horizontal circular pipe (Hagen–Poiseuille flow), the pressure gradient (dp/dx) is constant along the pipe length. Reason (R): The velocity profile is parabolic and fully developed, meaning the velocity distribution does not change with axial distance (∂u/∂x = 0), which implies the net pressure force balances the viscous shear force on a fluid element, requiring a constant pressure gradient. Select the correct option:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both (A) and (R) are true and (R) is the correct explanation of (A)",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "Both (A) and (R) are true but (R) is NOT the correct explanation of (A)",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "(A) is true but (R) is false",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(A) is false but (R) is true",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Recognize the definition of fully developed laminar flow. In fully developed flow, ∂u/∂x = 0 by definition. The x-momentum equation reduces to 0 = -dp/dx + μ(1/r)∂/∂r(r ∂u/∂r). Since the left side (viscous term) is a function of r only and the right side (pressure gradient) is a function of x only, both must equal a constant. Hence dp/dx = constant. (R) correctly derives (A) from the momentum balance. Full Solution: For steady, incompressible, laminar flow in a horizontal circular pipe, the axial momentum equation in cylindrical coordinates simplifies to: 0 = -∂p/∂x + μ(1/r) ∂/∂r (r ∂u/∂r) In the fully developed region, the velocity profile u(r) is independent of x (∂u/∂x = 0). Therefore, the viscous term μ(1/r) ∂/∂r (r ∂u/∂r) is a function of r only. The pressure gradient ∂p/∂x must therefore be a function of x only. For the equation to hold for all r and x, both sides must be equal to a constant. Thus, dp/dx = constant (negative value). Assertion (A) is true. Reason (R) states the velocity profile is fully developed (∂u/∂x=0) and the pressure force balances viscous force, requiring constant pressure gradient. This is the correct physical explanation. Both are true and (R) explains (A).",
+      "topic": "Fluid Mechanics - Internal Viscous Flow",
+      "difficulty": "medium",
+      "variant": "assertion-reason",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-22T03:22:42.772Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 2402,
+      "q": 704
+    },
+    {
+      "section": "Core Subject",
+      "text": "Assertion (A): In a **single-pass cross-flow heat exchanger** with **both fluids unmixed**, the **Correction Factor (F)** for the LMTD method is **always less than 1** for any non-zero heat transfer rate. Reason (R): The **cross-flow arrangement** (both unmixed) creates a **temperature cross** potential internally, resulting in a **lower effective mean temperature difference** compared to a true counter-flow arrangement with the same terminal temperatures, necessitating F < 1. Select the correct option:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both (A) and (R) are true and (R) is the correct explanation of (A)",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "Both (A) and (R) are true but (R) is NOT the correct explanation of (A)",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "(A) is true but (R) is false",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(A) is false but (R) is true",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: F-factor definition: F = (True Mean ΔT) / (Counter-flow LMTD). Counter-flow is the **thermodynamic ideal** (max ΔT for given terminals). Any other arrangement (parallel, cross, shell-and-tube) has *lower* effective ΔT → F < 1 always (except trivial Q=0). Reason correctly identifies cross-flow inefficiency vs counter-flow. Both true, R explains A. **Full Solution**: - **Assertion (A): True.** The LMTD Correction Factor F is defined as the ratio of the true mean temperature difference (ΔT_m) for the actual exchanger configuration to the LMTD of a counter-flow exchanger operating with the same inlet and outlet temperatures (terminal temperatures). Since the counter-flow arrangement yields the **maximum possible mean temperature difference** for a given set of terminal temperatures, any deviation from counter-flow (parallel, cross-flow, multi-pass) results in ΔT_m < LMTD_counter. Hence, **F < 1** for all practical heat exchangers with Q > 0. F = 1 only for pure counter-flow or when Q = 0. - **Reason (R): True.** Cross-flow (both unmixed) is thermodynamically inferior to counter-flow. The fluid particles do not see a monotonically changing temperature difference along a single path; mixing (or lack thereof) and orthogonal flow paths create local temperature differences that are, on average, lower than the counter-flow profile. The phrase \"temperature cross potential internally\" refers to the fact that local temperature differences can vary significantly, and the *average* driving force is reduced. The core physics is that counter-flow maintains the highest possible ΔT along the length. - **Linkage:** (R) correctly explains *why* (A) is true. The fundamental reason F < 1 for cross-flow is precisely that its effective mean temperature difference is lower than the counter-flow ideal for the same terminal temperatures.",
+      "topic": "Heat Exchangers / Thermal Engineering",
+      "difficulty": "medium",
+      "variant": "assertion-reason",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-22T03:23:11.891Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": null,
+      "chartData": null,
+      "id": 2403,
+      "q": 705
+    },
+    {
+      "section": "Core Subject",
+      "text": "Consider the following statements regarding the **Effectiveness-NTU method** for a **parallel-flow heat exchanger**: 1. The maximum possible effectiveness (ε_max) approaches 1 as NTU → ∞, regardless of the capacity rate ratio C_r. 2. For a given NTU, the effectiveness ε decreases monotonically as the capacity rate ratio C_r increases from 0 to 1. 3. When C_r = 1, the effectiveness is given by ε = NTU / (1 + NTU). 4. The rate of change of effectiveness with respect to NTU (dε/dNTU) at NTU = 0 is equal to 1 for all values of C_r. How many of the above statements are correct?",
+      "options": [
+        {
+          "label": "A",
+          "text": "1",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "2",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "3",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "4",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Test Statement 1 with C_r = 1 limit. For parallel flow, ε_max = 1/(1+C_r). If C_r=1, ε_max = 0.5, not 1. Statement 1 is FALSE. Statement 3 gives ε = NTU/(1+NTU) at C_r=1; correct formula is ε = [1 - exp(-2NTU)]/2. Statement 3 is FALSE. Statement 4: Slope at origin is always 1 for any heat exchanger type. Statement 4 is TRUE. Statement 2: For parallel flow, higher C_r means lower ε at fixed NTU. Statement 2 is TRUE. Two statements correct. --- Full Solution: The effectiveness for a parallel-flow heat exchanger is: ε = [1 - exp(-NTU(1 + C_r))] / (1 + C_r) **Statement 1:** As NTU → ∞, exp(-∞) → 0, so ε_max = 1 / (1 + C_r). This equals 1 only if C_r = 0 (condenser/evaporator). For C_r > 0, ε_max < 1. **FALSE**. **Statement 2:** Differentiate ε w.r.t C_r at constant NTU. The denominator (1+C_r) increases and the numerator [1-exp(-NTU(1+C_r))] increases but saturates at 1. The net effect is a monotonic decrease in ε as C_r increases from 0 to 1. **TRUE**. **Statement 3:** Substitute C_r = 1: ε = [1 - exp(-2NTU)] / 2. The given expression NTU/(1+NTU) is the C_r=1 formula for a **counter-flow** heat exchanger (or the limiting case of a single fluid with C_r=0). **FALSE**. **Statement 4:** Use series expansion exp(-x) ≈ 1 - x for small x (NTU→0). ε ≈ [1 - (1 - NTU(1+C_r))] / (1+C_r) = NTU. Thus dε/dNTU |_{NTU=0} = 1, independent of C_r. **TRUE**. Correct statements: 2 and 4. Total = 2.",
+      "topic": "Heat Exchangers - Effectiveness NTU Method",
+      "difficulty": "hard",
+      "variant": "how-many",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-22T03:23:24.981Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 2404,
+      "q": 706
+    },
+    {
+      "section": "General Aptitude",
+      "text": "Assertion (A): In a **counter-flow heat exchanger**, if the **capacity rate ratio $C_r = C_{min}/C_{max}$ is 1** (balanced flow), the **temperature difference** between the hot and cold fluids **remains constant** along the length of the exchanger. Reason (R): For a counter-flow heat exchanger with $C_r = 1$, the **temperature profiles of the hot and cold fluids are parallel straight lines** when plotted against the heat transfer area (or length), implying a constant driving potential $\\Delta T$. Select the correct option:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both (A) and (R) are true and (R) is the correct explanation of (A)",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "Both (A) and (R) are true but (R) is NOT the correct explanation of (A)",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "(A) is true but (R) is false",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(A) is false but (R) is true",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Recall the fundamental property of balanced counter-flow exchangers: $dT_h = -dT_c$ (since $C_h = C_c$), so $d(\\Delta T) = 0$. $\\Delta T$ is constant. Profiles are linear (constant $U$, constant $C$) and parallel. (R) explains (A) directly. **Full Solution:** - **Energy Balance:** For a differential area $dA$, $dQ = U \\Delta T dA$. Also $dQ = -C_h dT_h = C_c dT_c$. - **Given $C_r = 1 \\implies C_h = C_c = C$.** - Then $-dT_h = dT_c \\implies d(T_h - T_c) = 0 \\implies \\Delta T = \\text{constant}$. - **Assertion (A):** True. $\\Delta T$ is constant along the length. - **Reason (R):** Since $\\Delta T$ is constant and $dQ = U \\Delta T dA$, $dQ \\propto dA$. Since $dT_h = -dQ/C_h$ and $dT_c = dQ/C_c$, and $C_h, C_c, U, \\Delta T$ are constants, $dT_h/dA$ and $dT_c/dA$ are constants. Thus temperature profiles are straight lines. Since $\\Delta T = T_h - T_c$ is constant, the lines are parallel. - (R) correctly describes the geometry resulting from the physics in (A). Hence (R) is the correct explanation of (A).",
+      "topic": "Heat Transfer - Heat Exchangers",
+      "difficulty": "medium",
+      "variant": "assertion-reason",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-22T03:23:46.361Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 2405,
+      "q": 707
+    },
+    {
+      "section": "General Aptitude",
+      "text": "Consider the following statements regarding the **logical equivalence** of propositional formulas: 1. The formula $(P \\to Q) \\land (Q \\to P)$ is logically equivalent to $P \\leftrightarrow Q$. 2. The formula $\\neg(P \\lor Q)$ is logically equivalent to $\\neg P \\land \\neg Q$. 3. The formula $P \\to (Q \\to R)$ is logically equivalent to $(P \\land Q) \\to R$. 4. The formula $(P \\to Q) \\lor (Q \\to P)$ is a tautology. How many of the above statements are correct?",
+      "options": [
+        {
+          "label": "A",
+          "text": "1",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "2",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "3",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "4",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Recognize standard equivalences. Statement 1 is the definition of biconditional (True). Statement 2 is De Morgan's Law (True). Statement 3 is the Exportation Law (True). Statement 4: Test P=True, Q=False -> (T->F) v (F->T) = F v T = T. Test P=False, Q=True -> (F->T) v (T->F) = T v F = T. Since an implication with a false antecedent is always true, one of the two implications is always true. Thus it is a tautology (True). All 4 are correct. Detailed Solution: 1. **True.** $(P \\to Q) \\land (Q \\to P)$ is the standard definition of the biconditional $P \\leftrightarrow Q$. 2. **True.** $\\neg(P \\lor Q) \\equiv \\neg P \\land \\neg Q$ is De Morgan's First Law. 3. **True.** $P \\to (Q \\to R) \\equiv \\neg P \\lor (\\neg Q \\lor R) \\equiv (\\neg P \\lor \\neg Q) \\lor R \\equiv \\neg(P \\land Q) \\lor R \\equiv (P \\land Q) \\to R$. This is the Law of Exportation. 4. **True.** For any truth values of P and Q, at least one of $(P \\to Q)$ or $(Q \\to P)$ must be true. If P is true and Q is false, $(Q \\to P)$ is true (False $\\to$ True). If P is false and Q is true, $(P \\to Q)$ is true (False $\\to$ True). If both same, both implications are true. Hence the disjunction is always True (Tautology). All four statements are correct.",
+      "topic": "Propositional Logic / Logical Equivalences",
+      "difficulty": "medium",
+      "variant": "how-many",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-22T03:23:52.548Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 2406,
+      "q": 708
     }
   ],
   "generatedPapers": [],
   "modelFill": {
-    "lastRun": "2026-12-19T14:23:34.849Z",
+    "lastRun": "2026-12-22T03:23:52.548Z",
     "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
-    "added": 14
+    "added": 15
   }
 }
