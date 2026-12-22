@@ -24079,12 +24079,12 @@
       "options": [
         {
           "label": "A",
-          "text": "Both A and R are true and R is the correct explanation of A",
+          "text": "Both A and Rare true and R is the correct explanation of A",
           "correct": true
         },
         {
           "label": "B",
-          "text": "Both A and R are true but R is NOT the correct explanation of A",
+          "text": "Both A and Rare true but R is NOT the correct explanation of A",
           "correct": false
         },
         {
@@ -24098,7 +24098,7 @@
           "correct": false
         }
       ],
-      "solution": "⚡ Fastest method: Regeneration requires T_turbine_exit > T_compressor_exit. As r_p ↑, T_compressor_exit ↑ and T_turbine_exit ↓. They cross at optimum r_p. Beyond this, T_compressor_exit > T_turbine_exit → regeneration impossible → efficiency drops to simple cycle level. R perfectly explains the non-monotonic behavior of A. Full solution: For a regenerative Brayton cycle: η_th = 1 - (T_min/T_max) * (r_p)^((γ-1)/γ) [when regeneration is effective] But regeneration is only effective if T_4 (turbine exit) > T_2 (compressor exit). T_2 = T_1 * (r_p)^((γ-1)/γ) T_4 = T_3 / (r_p)^((γ-1)/γ) Condition: T_3 / (r_p)^((γ-1)/γ) > T_1 * (r_p)^((γ-1)/γ) → r_p < (T_3/T_1)^(γ/(2(γ-1))) Beyond this optimum r_p, T_2 > T_4. Regenerator cannot transfer heat (would need heat flow from cold to hot). Cycle reverts to simple Brayton cycle where η_th increases monotonically with r_p. However, at the *transition point*, the regenerative cycle efficiency peaks and then *drops discontinuously* to the simple cycle value, then rises again. Statement A says \"decreases as pressure ratio increases beyond a certain optimum value\" — this describes the peak and drop. Statement R correctly explains the thermodynamic limit (T_2 > T_4) causing regeneration to cease. Both true, R explains A.",
+      "solution": "⚡ Fastest method: Regeneration requires T_turbine_exit > T_compressor_exit. As r_p ↑, T_compressor_exit ↑ and T_turbine_exit ↓. They cross at optimum r_p. Beyond this, T_compressor_exit > T_turbine_exit → regeneration impossible → efficiency drops to simple cycle level. R perfectly explains then on-monotonic behavior of A. Full solution: For a regenerative Brayton cycle: η_th = 1 - (T_min/T_max) * (r_p)^((γ-1)/γ) [when regeneration is effective] But regeneration is only effective if T_4 (turbine exit) > T_2 (compressor exit). T_2 = T_1 * (r_p)^((γ-1)/γ) T_4 = T_3 / (r_p)^((γ-1)/γ) Condition: T_3 / (r_p)^((γ-1)/γ) > T_1 * (r_p)^((γ-1)/γ) → r_p < (T_3/T_1)^(γ/(2(γ-1))) Beyond this optimum r_p, T_2 > T_4. Regenerator cannot transfer heat (would need heat flow from cold to hot). Cycle reverts to simple Brayton cycle where η_th increases monotonically with r_p. However, at the *transition point*, the regenerative cycle efficiency peaks and then *drops discontinuously* to the simple cycle value, then rises again. Statement A says \"decreases as pressure ratio increases beyond a certain optimum value\" — this describes the peak and drop. Statement R correctly explains the thermodynamic limit (T_2 > T_4) causing regeneration to cease. Both true, R explains A.",
       "topic": "Thermodynamics - Gas Power Cycles",
       "difficulty": "hard",
       "variant": "assertion-reason",
@@ -24111,84 +24111,6 @@
       "chartData": {},
       "id": 2393,
       "q": 695
-    },
-    {
-      "section": "Core Subject",
-      "text": "Assertion (A): For a **Newtonian fluid** flowing through a **rough pipe** in the **fully rough turbulent regime** (very high Reynolds number), the Darcy friction factor **f** becomes **independent of Reynolds number** and depends **only on relative roughness (ε/D)**. Reason (R): In the fully rough regime, the viscous sublayer is extremely thin compared to the roughness height (δ_v << ε), so the roughness elements protrude completely through the sublayer into the turbulent core, making the flow dynamics independent of viscosity (and hence Re). Select the correct option:",
-      "options": [
-        {
-          "label": "A",
-          "text": "Both A and R are true and R is the correct explanation of A",
-          "correct": true
-        },
-        {
-          "label": "B",
-          "text": "Both A and R are true but R is NOT the correct explanation of A",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "A is true but R is false",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "A is false but R is true",
-          "correct": false
-        }
-      ],
-      "solution": "⚡ Fastest method: Moody chart knowledge. At very high Re, curves go horizontal (constant f). This is the \"fully rough\" zone. Reason: Viscous sublayer thickness δ_v ∝ 1/√f * ν/u* → decreases with Re. When δ_v < ε, roughness dominates, viscosity irrelevant → f = f(ε/D) only. R is the standard physical explanation for the asymptotic behavior on Moody chart. Full solution: **Assertion (A)**: True. This is the definition of the \"fully rough turbulent regime\" (or \"rough turbulent law\" by Nikuradse/Prandtl-von Kármán). On the Moody chart, the friction factor curves for constant relative roughness (ε/D) become horizontal (constant f) at high Reynolds numbers. **Reason (R)**: True. The viscous sublayer thickness δ_v ≈ 5ν/u* (where u* = √(τ_w/ρ) is friction velocity). As Re increases, u* increases, δ_v decreases. When δ_v << ε (roughness height), the roughness elements penetrate the sublayer. The flow separation and form drag around roughness elements become the dominant resistance mechanism. Viscous effects are confined to tiny pockets and do not influence the overall momentum transfer. Since viscosity (ν) no longer plays a role, the Reynolds number (Re = ρVD/μ) loses relevance. The friction factor depends solely on the geometry of roughness (ε/D). **Conclusion**: R correctly explains the physical mechanism causing A.",
-      "topic": "Fluid Mechanics - Pipe Flow / Turbulence",
-      "difficulty": "hard",
-      "variant": "assertion-reason",
-      "source": "model",
-      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
-      "generatedAt": "2026-12-22T03:20:06.774Z",
-      "reviewed": false,
-      "imageUrl": null,
-      "tableData": {},
-      "chartData": {},
-      "id": 2394,
-      "q": 696
-    },
-    {
-      "section": "Core Subject",
-      "text": "Match the following **Non-Dimensional Numbers (Group I)** with their **correct Physical Significance / Definition (Group II)**: **Group I** P. Stanton Number (St) Q. Peclet Number (Pe) R. Grashof Number (Gr) S. Weber Number (We) **Group II** 1. Ratio of buoyancy forces to viscous forces squared (Natural convection) 2. Ratio of convective heat transfer to thermal capacity of fluid ($h/\\rho c_p u$) 3. Ratio of inertial forces to surface tension forces 4. Ratio of advective heat transport to conductive heat transport ($Re \\cdot Pr$) Select the correct matching:",
-      "options": [
-        {
-          "label": "A",
-          "text": "P-2, Q-4, R-1, S-3",
-          "correct": true
-        },
-        {
-          "label": "B",
-          "text": "P-4, Q-2, R-1, S-3",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "P-2, Q-4, R-3, S-1",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "P-4, Q-2, R-3, S-1",
-          "correct": false
-        }
-      ],
-      "solution": "⚡ Fastest method: Anchor Stanton Number (St). Definition: $St = Nu/(Re \\cdot Pr) = h/(\\rho c_p u)$. This is **Ratio of convective heat transfer to thermal capacity** $\\rightarrow$ **P-2**. Only Option A and C have P-2. Check Peclet (Pe): $Pe = Re \\cdot Pr$ = **Ratio of advection to conduction** $\\rightarrow$ **Q-4**. Both A and C have Q-4. Check Grashof (Gr): Natural convection $\\rightarrow$ **Buoyancy/Viscous$^2$** $\\rightarrow$ **R-1**. Option A has R-1; Option C has R-3 (Weber). **Select A**. **Full Solution:** - **Stanton (St)** = $h/(\\rho c_p u)$ = Convective heat transfer / Thermal capacity $\\rightarrow$ **2**. - **Peclet (Pe)** = $Re \\cdot Pr = (\\rho u L/\\mu)(\\mu c_p/k) = \\rho u c_p L/k$ = Advection / Conduction $\\rightarrow$ **4**. - **Grashof (Gr)** = $g\\beta(T_s-T_\\infty)L^3/\\nu^2$ = Buoyancy / Viscous$^2$ (Natural convection) $\\rightarrow$ **1**. - **Weber (We)** = $\\rho u^2 L/\\sigma$ = Inertia / Surface Tension $\\rightarrow$ **3**. Correct Match: **P-2, Q-4, R-1, S-3**.",
-      "topic": "Heat Transfer - Dimensionless Numbers",
-      "difficulty": "medium",
-      "variant": "match",
-      "source": "model",
-      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
-      "generatedAt": "2026-12-22T03:20:35.047Z",
-      "reviewed": false,
-      "imageUrl": null,
-      "tableData": {},
-      "chartData": {},
-      "id": 2395,
-      "q": 697
     },
     {
       "section": "Core Subject",
@@ -24215,7 +24137,7 @@
           "correct": false
         }
       ],
-      "solution": "⚡ Fastest method: **Scaling Laws**. $\\tau_{max} = 16T/(\\pi d^3) \\propto 1/d^3$. $d \\to 2d \\implies \\tau' = \\tau/8$. $\\theta = TL/(G J)$, $J = \\pi d^4/32 \\propto d^4$. $\\theta \\propto L/d^4$. $L \\to 2L, d \\to 2d \\implies \\theta' \\propto (2L)/(16 d^4) = (1/8) (L/d^4) = \\theta/8$. **Both reduce by factor 8**. Option A. **Full Solution:** 1. **Max Shear Stress:** $\\tau_{max} = \\frac{T r}{J} = \\frac{T (d/2)}{\\pi d^4/32} = \\frac{16T}{\\pi d^3}$. New: $d' = 2d$. $\\tau'_{max} = \\frac{16T}{\\pi (2d)^3} = \\frac{16T}{8 \\pi d^3} = \\frac{1}{8} \\tau_{max}$. 2. **Angle of Twist:** $\\theta = \\frac{T L}{G J} = \\frac{T L}{G (\\pi d^4/32)} = \\frac{32 T L}{\\pi G d^4}$. New: $L' = 2L, d' = 2d$. $\\theta' = \\frac{32 T (2L)}{\\pi G (2d)^4} = \\frac{64 T L}{\\pi G (16 d^4)} = \\frac{4 T L}{\\pi G d^4}$. Original $\\theta = \\frac{32 T L}{\\pi G d^4}$. Ratio: $\\theta'/\\theta = (4) / (32) = 1/8$. $\\theta' = \\theta/8$. Answer: $\\tau'_{max} = \\tau_{max}/8$, $\\theta' = \\theta/8$.",
+      "solution": "⚡ Fastest method: **Scaling Laws**. $\\tau_{max} = 16T/(\\pid^3) \\propto 1/d^3$. $d \\to 2d \\implies \\tau' = \\tau/8$. $\\theta = TL/(G J)$, $J = \\pid^4/32 \\propto d^4$. $\\theta \\propto L/d^4$. $L \\to 2L, d \\to 2d \\implies \\theta' \\propto (2L)/(16 d^4) = (1/8) (L/d^4) = \\theta/8$. **Both reduce by factor 8**. Option A. **Full Solution:** 1. **Max Shear Stress:** $\\tau_{max} = \\frac{T r}{J} = \\frac{T (d/2)}{\\pid^4/32} = \\frac{16T}{\\pid^3}$. New: $d' = 2d$. $\\tau'_{max} = \\frac{16T}{\\pi (2d)^3} = \\frac{16T}{8 \\pid^3} = \\frac{1}{8} \\tau_{max}$. 2. **Angle of Twist:** $\\theta = \\frac{T L}{G J} = \\frac{T L}{G (\\pid^4/32)} = \\frac{32 T L}{\\pig d^4}$. New: $L' = 2L, d' = 2d$. $\\theta' = \\frac{32 T (2L)}{\\pig (2d)^4} = \\frac{64 T L}{\\pig (16 d^4)} = \\frac{4 T L}{\\pig d^4}$. Original $\\theta = \\frac{32 T L}{\\pig d^4}$. Ratio: $\\theta'/\\theta = (4) / (32) = 1/8$. $\\theta' = \\theta/8$. Answer: $\\tau'_{max} = \\tau_{max}/8$, $\\theta' = \\theta/8$.",
       "topic": "Strength of Materials - Torsion of Shafts",
       "difficulty": "medium",
       "variant": "direct",
@@ -24387,45 +24309,6 @@
     },
     {
       "section": "Core Subject",
-      "text": "Assertion (A): For a steady, incompressible, laminar boundary layer developing over a flat plate with zero pressure gradient, the displacement thickness (δ*) grows proportionally to x^(1/2) and the momentum thickness (θ) also grows proportionally to x^(1/2). Reason (R): The shape factor H = δ*/θ for the Blasius boundary layer solution is a constant (≈ 2.59), implying both thicknesses must scale identically with the streamwise coordinate x. Select the correct option:",
-      "options": [
-        {
-          "label": "A",
-          "text": "Both (A) and (R) are true and (R) is the correct explanation of (A)",
-          "correct": true
-        },
-        {
-          "label": "B",
-          "text": "Both (A) and (R) are true but (R) is NOT the correct explanation of (A)",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "(A) is true but (R) is false",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "(A) is false but (R) is true",
-          "correct": false
-        }
-      ],
-      "solution": "⚡ Fastest method: Recall the Blasius similarity solution. Both δ* and θ are derived from the same similarity variable η = y√(U/νx). The integrals defining δ* and θ yield constants (1.72 and 0.664) multiplied by √(νx/U). Hence both scale as x^(1/2). Since both scale identically, their ratio H is constant. (R) correctly identifies the constant ratio as the *reason* the scaling is identical — if the ratio is constant, the x-dependence must be the same. This is a direct causal link. Full solution: For the Blasius flat-plate boundary layer: δ* = 1.7208 √(νx/U) ∝ x^(1/2) θ = 0.6641 √(νx/U) ∝ x^(1/2) H = δ*/θ = 1.7208/0.6641 ≈ 2.59 = constant. Since H is constant, δ* = H·θ. If θ ∝ x^(1/2), then δ* ∝ x^(1/2) necessarily. The constancy of H (R) is the mathematical reason why the scaling exponents are identical (A). Both statements are true and (R) explains (A).",
-      "topic": "Fluid Mechanics - Boundary Layer Theory",
-      "difficulty": "hard",
-      "variant": "assertion-reason",
-      "source": "model",
-      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
-      "generatedAt": "2026-12-22T03:22:29.804Z",
-      "reviewed": false,
-      "imageUrl": null,
-      "tableData": null,
-      "chartData": null,
-      "id": 2401,
-      "q": 703
-    },
-    {
-      "section": "Core Subject",
       "text": "Assertion (A): In a steady, incompressible, laminar flow through a horizontal circular pipe (Hagen–Poiseuille flow), the pressure gradient (dp/dx) is constant along the pipe length. Reason (R): The velocity profile is parabolic and fully developed, meaning the velocity distribution does not change with axial distance (∂u/∂x = 0), which implies the net pressure force balances the viscous shear force on a fluid element, requiring a constant pressure gradient. Select the correct option:",
       "options": [
         {
@@ -24465,7 +24348,7 @@
     },
     {
       "section": "Core Subject",
-      "text": "Assertion (A): In a **single-pass cross-flow heat exchanger** with **both fluids unmixed**, the **Correction Factor (F)** for the LMTD method is **always less than 1** for any non-zero heat transfer rate. Reason (R): The **cross-flow arrangement** (both unmixed) creates a **temperature cross** potential internally, resulting in a **lower effective mean temperature difference** compared to a true counter-flow arrangement with the same terminal temperatures, necessitating F < 1. Select the correct option:",
+      "text": "Assertion (A): In a **single-pass cross-flow heat exchanger** with **both fluids unmixed**, the **Correction Factor (F)** for the LMTD method is **always less than 1** for anyn on-zero heat transfer rate. Reason (R): The **cross-flow arrangement** (both unmixed) creates a **temperature cross** potential internally, resulting in a **lower effective mean temperature difference** compared to a true counter-flow arrangement with the same terminal temperatures, necessitating F < 1. Select the correct option:",
       "options": [
         {
           "label": "A",
