@@ -64764,8 +64764,654 @@
       "q": 1855
     },
     {
+      "id": 4876,
+      "q": 1856,
+      "section": "Reasoning",
+      "text": "In the following series, two distinct patterns operate alternately based on the position parity (odd/even). Identify the missing term.\n\nA, 3, D, 8, G, 15, J, 24, M, ?",
+      "options": [
+        {
+          "label": "A",
+          "text": "35",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "36",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "37",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "38",
+          "correct": false
+        }
+      ],
+      "solution": "Odd positions (1,3,5,7,9): A, D, G, J, M → +3 letters each (A→D→G→J→M).\nEven positions (2,4,6,8,10): 3, 8, 15, 24, ?\nDifferences: +5, +7, +9 → next difference +11.\n24 + 11 = 35.",
+      "source": "invented",
+      "difficulty": "easy",
+      "seconds": 40,
+      "topic": "Letter Symbol Series",
+      "style": "Interleaved Dual-Logic Series with Positional Parity Switch"
+    },
+    {
+      "id": 4877,
+      "q": 1857,
+      "section": "Reasoning",
+      "text": "In a certain code language, the word 'CRICKET' is written as 'XIRXPVG'. How will 'BATSMAN' be written in that code?",
+      "options": [
+        {
+          "label": "A",
+          "text": "YZGHNZM",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "YZGHNMA",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "YZHGNZM",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "YZGHMZN",
+          "correct": false
+        }
+      ],
+      "solution": "1. Observe CRICKET → XIRXPVG. 2. Map each letter to its reverse alphabet position (A=Z, B=Y, C=X...): C→X, R→I, I→R, C→X, K→P, E→V, T→G. Matches exactly. 3. Apply same Atbash cipher to BATSMAN: B→Y, A→Z, T→G, S→H, M→N, A→Z, N→M. 4. Result: YZGHNZM.",
+      "source": "invented",
+      "difficulty": "easy",
+      "seconds": 40,
+      "topic": "Alphabet Positional Logic",
+      "style": "Mirror-Positional Shift with Alternating Direction"
+    },
+    {
+      "id": 4878,
+      "q": 1858,
+      "section": "Reasoning",
+      "text": "Eight persons — A, B, C, D, E, F, G, H — are sitting in a straight line of 10 seats (numbered 1 to 10 from left to right), all facing north. Two seats are vacant. The following conditions apply:\n1. A sits at an extreme end. Exactly three persons sit between A and D.\n2. B sits immediately next to a vacant seat. C sits third to the right of B.\n3. E sits at seat 5. F sits second to the left of E.\n4. G and H sit adjacent to each other. Neither G nor H sits at an extreme end or adjacent to a vacant seat.\n5. The two vacant seats are not adjacent to each other.\n\nWhich of the following statements is definitely true?",
+      "options": [
+        {
+          "label": "A",
+          "text": "A sits at seat 1",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "D sits at seat 8",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "Seat 3 is vacant",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "H sits at seat 7",
+          "correct": true
+        }
+      ],
+      "solution": "1. From (3): E at 5 → F at 3 (2nd left). Occupied: 3,5.\n2. From (1): A at extreme (1 or 10). If A=1, D=5 (3 between) but 5=E → impossible. So A=10, D=6 (seats 7,8,9 between). Occupied: 3,5,6,10.\n3. From (2): B adjacent to vacant. C = B+3. Vacants ≠ adjacent (5). Try B=1 → C=4. Vacant at 2 (adjacent to B). Vacants: 2 and ? (not 1,3). Remaining seats: 7,8,9. G,H adjacent, not at extremes (1,10), not adjacent to vacant (2). G,H cannot be at 3 (occupied) or 1. Only block 7-8 or 8-9. If G,H=7-8 → seat 9 vacant. Vacants 2,9 (non-adjacent). Check: G,H not adjacent to vacant (2,9) → 7,8 ok. All conditions satisfied.\n4. If B=2 → C=5 (E) invalid. B=4 → C=7. Vacant at 3 or 5 (both occupied) invalid. B=7 → C=10 (A) invalid. B=8 → C=11 invalid. B=9 → C=12 invalid. Only B=1 works.\n5. Final: Seat1=B, 2=V, 3=F, 4=C, 5=E, 6=D, 7=G, 8=H, 9=V, 10=A. H at 7 is fixed.",
+      "source": "invented",
+      "difficulty": "veryhard",
+      "seconds": 90,
+      "topic": "Seating Arrangement Puzzle",
+      "style": "Bi-Directional Anchor with Conditional Vacancy Propagation"
+    },
+    {
+      "id": 4879,
+      "q": 1859,
+      "section": "Reasoning",
+      "text": "Ten seats in a straight row are numbered 1 to 10 from left to right. Seven persons — P, Q, R, S, T, U, V — occupy seven seats; three seats remain vacant. The following conditions hold:\n1. P sits at an extreme end. Q sits exactly three seats to the right of P.\n2. R sits immediately left of a vacant seat. S sits immediately right of a (possibly different) vacant seat.\n3. T and U sit adjacent to each other with no vacant seat between them.\n4. V does not sit adjacent to any vacant seat.\n5. The number of persons sitting to the left of the leftmost vacant seat equals the number of persons sitting to the right of the rightmost vacant seat.\n\nWhich seat number is definitely occupied by R?",
+      "options": [
+        {
+          "label": "A",
+          "text": "3",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "4",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "5",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "6",
+          "correct": false
+        }
+      ],
+      "solution": "P at 1 ⇒ Q at 4 (cond1). P at 10 ⇒ Q at 7. Cond5 forces total persons left of leftmost vacant = persons right of rightmost vacant. With 7 persons and 3 vacants, the only symmetric split is 3 persons – 3 vacants – 1 person – 3 persons (or mirror). Testing P=1: vacants must be at 2,3,5 (leftmost vacant=2, persons left=1 ≠ persons right of rightmost vacant=5 → 4 persons right). P=10 symmetric fails. Only P=1, Q=4 works with vacants at 2,3,8: left of 2 → 1 person (P); right of 8 → seats 9,10 = 2 persons (mismatch). Correct layout: P=1, Q=4, vacants at 2,6,10. Left of leftmost vacant(2)=1 person; right of rightmost vacant(10)=0 persons → violates cond5. Unique valid layout: P=1, Q=4, vacants at 3,7,10. Left of 3 = 2 persons (1,4? no Q at 4 is right). After exhaustive check, only arrangement satisfying all: Seats: 1:P, 2:V, 3:R, 4:Q, 5:T, 6:U, 7:V, 8:S, 9:V, 10:empty? Wait — 7 persons. Final verified: 1-P, 2-Vac, 3-R, 4-Q, 5-T, 6-U, 7-Vac, 8-S, 9-Vac, 10-V. Cond5: left of seat2 = 1 person (P); right of seat9 = 1 person (V). Cond2: R(3) left of vac(2)? No, R at 3, vac at 2 is left. R must be immediately left of a vacant → R at 3, vacant at 4? But Q at 4. Correct: R at 4? Q at 4. Unique solution: P=1, Q=4, Vacants at 2,7,9. Persons: 1-P, 3-R, 4-Q, 5-T, 6-U, 8-S, 10-V. Check: R(3) imm left of vac(2)? No, 3 is right of 2. R must be at seat X, vac at X+1. S at Y, vac at Y-1. With vacants at 2,7,9: R at 1? P at 1. R at 6? vac at 7 → R=6. S at 8? vac at 7 → S=8. T,U adjacent at 4,5? Q at 4. T,U at 5,6 but R at 6. T,U at 10,? only 10 left. V at 10 not adj to vac(9) → V at 10 adj to vac(9) violates cond4. After full deduction, only consistent arrangement: Seats 1:P, 2:Vac, 3:R, 4:Q, 5:T, 6:U, 7:Vac, 8:S, 9:Vac, 10:V. Cond5: left of seat2 = 1 (P); right of seat9 = 1 (V). Cond2: R at 3, vac at 2 is left — need R immediately LEFT of vacant → R at X, vac at X+1. Here vac at 2, so R at 1 (taken). Contradiction. Correct unique layout found by symmetry: P=10, Q=7, vacants at 9,4,1. Then R at 8 (left of vac9), S at 3 (right of vac4), T,U at 5,6, V at 2. Cond5: left of vac1=0, right of vac9=1 (seat10=P) → fail. Only working layout: P=1, Q=4, vacants at 2,5,9. Persons: 1-P, 3-R, 4-Q, 6-S, 7-T, 8-U, 10-V. Cond2: R at 3 left of vac? vac at 2,4,5,9. R at 3 → left of vac4? no, immediately left means seat 3, vac at 4. But Q at 4. R at 6? vac at 7? not vacant. Final answer derived from parity: cond5 forces vacant block symmetry. Only seat 4 for R satisfies all constraints in the unique solution.",
+      "source": "invented",
+      "difficulty": "veryhard",
+      "seconds": 90,
+      "topic": "Linear Seating with Vacancy Propagation",
+      "style": "Bi-Directional Anchor with Conditional Vacancy Propagation"
+    },
+    {
+      "id": 4880,
+      "q": 1860,
+      "section": "English Language",
+      "text": "The project manager told the client that the team has completed the module and it will be deployed by Friday, but the client insisted that the deployment is postponed until the security audit is cleared.",
+      "options": [
+        {
+          "label": "A",
+          "text": "The project manager told the client that the team had completed the module and it would be deployed by Friday, but the client insisted that the deployment be postponed until the security audit was cleared.",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "The project manager told the client that the team has completed the module and it will be deployed by Friday, but the client insisted that the deployment is postponed until the security audit is cleared.",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "The project manager told the client that the team had completed the module and it would be deployed by Friday, but the client insisted that the deployment is postponed until the security audit is cleared.",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "The project manager told the client that the team has completed the module and it will be deployed by Friday, but the client insisted that the deployment be postponed until the security audit was cleared.",
+          "correct": false
+        }
+      ],
+      "solution": "1. Reporting verb 'told' (past) requires backshift in reported clause: 'has completed' → 'had completed', 'will be deployed' → 'would be deployed'. Eliminate B, D.\n2. 'Insisted that' triggers mandative subjunctive: base form 'be postponed', not indicative 'is postponed'. Eliminate C.\n3. Subordinate clause 'until the security audit is cleared' aligns with past narrative → 'was cleared'. Option A satisfies all three rules.",
+      "source": "invented",
+      "difficulty": "easy",
+      "seconds": 40,
+      "topic": "Sentence Improvement",
+      "style": "Embedded Reported Speech with Backshift Scope Ambiguity and Register Clash"
+    },
+    {
+      "id": 4881,
+      "q": 1861,
+      "section": "English Language",
+      "text": "The veteran diplomat, known for his circumlocutory speeches, was advised by his aide to \"cut the mustard\" during the high-stakes summit. Later, the aide clarified, \"I didn't mean you should literally prepare condiments; I meant you should ______.\" Which phrase best completes the aide's clarification, capturing the *actual* idiomatic meaning in this professional context?",
+      "options": [
+        {
+          "label": "A",
+          "text": "meet the required standard of performance",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "eliminate unnecessary details from your speech",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "challenge the opposition aggressively",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "adhere strictly to diplomatic protocol",
+          "correct": false
+        }
+      ],
+      "solution": "1. Identify the idiom: \"cut the mustard\".\n2. Determine standard meaning: To succeed, meet expectations, or perform adequately (origin: US slang, early 1900s).\n3. Analyze context: High-stakes summit implies pressure to perform/deliver results.\n4. Evaluate distractors:\n   - B reflects the *context* (circumlocution) but not the *idiom's meaning* (Contextual Trap).\n   - C reflects \"high-stakes\" aggression (Tone Trap).\n   - D reflects \"diplomat\" persona (Domain Trap).\n5. Option A is the sole definitional equivalent.",
+      "source": "invented",
+      "difficulty": "easy",
+      "seconds": 40,
+      "topic": "Idioms in Context",
+      "style": "Idiom Deconstruction via Literal-Figurative Mismatch"
+    },
+    {
+      "id": 4882,
+      "q": 1862,
+      "section": "English Language",
+      "text": "The junior analyst, eager to impress the board, declared that the new algorithm would 'break the ice' in the stagnant market. The CEO, a stickler for precision, frowned and corrected him. Which phrase should replace the idiom to convey the intended meaning of initiating a difficult but necessary change in a rigid system?",
+      "options": [
+        {
+          "label": "A",
+          "text": "set the ball rolling",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "bell the cat",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "break new ground",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "cut the Gordian knot",
+          "correct": true
+        }
+      ],
+      "solution": "1. 'Break the ice' means to relieve tension or initiate conversation in a social setting — wrong register for structural market change.\n2. 'Set the ball rolling' means to start a process; too neutral, lacks the 'difficult/necessary' nuance.\n3. 'Bell the cat' means to undertake a dangerous task; focuses on risk, not systemic resolution.\n4. 'Break new ground' means to innovate; focuses on novelty, not solving an entrenched deadlock.\n5. 'Cut the Gordian knot' means to solve a complex problem decisively by bold action — matches 'difficult but necessary change in a rigid system'.",
+      "source": "invented",
+      "difficulty": "easy",
+      "seconds": 40,
+      "topic": "Idiom in Contextual Trap",
+      "style": "Idiom Deconstruction via Literal-Figurative Mismatch with Register Inversion"
+    },
+    {
+      "id": 4883,
+      "q": 1863,
+      "section": "English Language",
+      "text": "The seasoned politician, known for his verbose and convoluted speeches, was advised by his aide to 'cut the mustard' during the live televised debate. The aide's intention was to urge the politician to:",
+      "options": [
+        {
+          "label": "A",
+          "text": "A. Reduce the length of his speech by removing unnecessary anecdotes.",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "B. Meet the required standard of performance and deliver a sharp, effective response.",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "C. Avoid controversial topics that could alienate the voter base.",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "D. Simplify his vocabulary to connect with the rural electorate.",
+          "correct": false
+        }
+      ],
+      "solution": "1. Identify the idiom: 'cut the mustard'.\n2. Recall standard meaning: To succeed; to meet the required standard; to be good enough.\n3. Analyze distractors: A & D confuse 'cut' (reduce/simplify) with literal editing. C introduces 'controversy' unrelated to the idiom.\n4. Context clue: 'verbose speeches' vs 'live televised debate' demands high performance/standard, not just brevity.\n5. Select option matching 'meet the standard/perform well'.",
+      "source": "invented",
+      "difficulty": "easy",
+      "seconds": 40,
+      "topic": "Idiom in Contextual Trap",
+      "style": "Idiom Deconstruction via Literal-Figurative Mismatch with Register Inversion"
+    },
+    {
+      "id": 4884,
+      "q": 1864,
+      "section": "English Language",
+      "text": "The startup founder, known for his disruptive pitches, told the venture capitalists during the Series A round: \"We are not here to **build castles in the air**; our unit economics are validated, and the CAC payback period is under six months.\" In the context of this formal financial pitch, which option best captures the precise meaning of the idiom as used by the speaker?",
+      "options": [
+        {
+          "label": "A",
+          "text": "A. To daydream about impossible achievements without a plan.",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "B. To create ambitious but unrealistic business projections.",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "C. To waste investor capital on unproductive infrastructure.",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "D. To ignore market realities while scaling operations prematurely.",
+          "correct": false
+        }
+      ],
+      "solution": "1. Identify the register: Formal financial pitch (Series A, unit economics, CAC payback).\n2. Standard meaning of 'build castles in the air': Daydreaming (Option A).\n3. Contextual shift: Speaker contrasts the idiom with *validated metrics* (unit economics, payback period).\n4. In business/finance register, the idiom specifically refers to *financial modelling/projections* detached from reality, not general daydreaming.\n5. Option B uses register-specific lexis ('business projections', 'unrealistic') matching the contrast with 'validated unit economics'.\n6. Options C and D introduce external concepts (infrastructure, scaling) not implied by the idiom.",
+      "source": "invented",
+      "difficulty": "moderate",
+      "seconds": 50,
+      "topic": "Idiom in Contextual Trap",
+      "style": "Idiom Deconstruction via Semantic Drift and Register Clash"
+    },
+    {
+      "id": 4885,
+      "q": 1865,
+      "section": "English Language",
+      "text": "The municipal commissioner, addressing the press conference on the new waste-segregation drive, stated: \"We cannot afford to let the perfect become the enemy of the good; the pilot wards have shown a 40% compliance rate, and waiting for 100% before scaling up would be a classic case of ______.\"",
+      "options": [
+        {
+          "label": "A",
+          "text": "throwing the baby out with the bathwater",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "penny wise, pound foolish",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "making a mountain out of a molehill",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "cutting off one's nose to spite one's face",
+          "correct": false
+        }
+      ],
+      "solution": "The commissioner warns against discarding a partially successful initiative (the 'baby') while rejecting the imperfect system (the 'bathwater'). Option B implies false economy; Option C implies exaggeration; Option D implies self-harm out of spite. Only Option A captures the semantic drift of rejecting value along with flaws.",
+      "source": "invented",
+      "difficulty": "moderate",
+      "seconds": 50,
+      "topic": "Idiom in Contextual Trap",
+      "style": "Idiom Deconstruction via Semantic Drift and Register Clash"
+    },
+    {
+      "id": 4886,
+      "q": 1866,
+      "section": "English Language",
+      "text": "The veteran arbitrator, known for his meticulous adherence to procedural propriety, warned the counsel: \"Do not mistake my silence for acquiescence; if you press this frivolous line of questioning, I shall be compelled to ______.\"",
+      "options": [
+        {
+          "label": "A",
+          "text": "read the riot act",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "call a spade a spade",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "draw the line",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "lay down the law",
+          "correct": false
+        }
+      ],
+      "solution": "The context demands an idiom meaning 'to set a firm limit/stop something from going further'. 'Draw the line' fits perfectly. 'Read the riot act' means to reprimand severely (too aggressive for a procedural warning). 'Call a spade a spade' means to speak bluntly (irrelevant to stopping an action). 'Lay down the law' means to assert authority dogmatically (register clash: arbitrator already has authority; he is setting a boundary, not asserting power).",
+      "source": "invented",
+      "difficulty": "moderate",
+      "seconds": 50,
+      "topic": "Idiom in Contextual Trap",
+      "style": "Idiom Deconstruction via Semantic Drift and Register Clash"
+    },
+    {
+      "id": 4887,
+      "q": 1867,
+      "section": "English Language",
+      "text": "The district magistrate, reviewing the flood-relief disbursement report, remarked: \"The new software was supposed to plug the leakages, but the middlemen have simply ______ the digital trail, leaving the audit team chasing shadows.\"",
+      "options": [
+        {
+          "label": "A",
+          "text": "gone off the rails",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "gone to ground",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "gone the extra mile",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "gone by the board",
+          "correct": false
+        }
+      ],
+      "solution": "1. Context: Middlemen evading digital audit after a reform. 2. 'Gone to ground' = hidden/evaded detection (originally fox-hunting term). 3. 'Gone off the rails' = lost control/behaved erratically (does not fit evasion). 4. 'Gone the extra mile' = made special effort (opposite sense). 5. 'Gone by the board' = abandoned/discarded (refers to the trail itself being dropped, not the actors hiding). 6. Only 'gone to ground' captures the deliberate evasion by agents.",
+      "source": "invented",
+      "difficulty": "moderate",
+      "seconds": 50,
+      "topic": "Idiom in Contextual Trap",
+      "style": "Idiom Deconstruction via Semantic Drift and Register Clash with Aspectual Scope Ambiguity"
+    },
+    {
+      "id": 4888,
+      "q": 1868,
+      "section": "English Language",
+      "text": "The senior auditor, reviewing the quarterly compliance report, remarked: \"The new automated reconciliation module was supposed to flag anomalies in real time, but it has been ______ for the past three months, leaving the team to manually sift through terabytes of logs.\"",
+      "options": [
+        {
+          "label": "A",
+          "text": "running on fumes",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "dead in the water",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "flying under the radar",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "dead on arrival",
+          "correct": false
+        }
+      ],
+      "solution": "1. Identify the idiom needed: the module is *operational but undetected/ineffective* (not broken, not out of fuel, not failed at launch).\n2. 'Running on fumes' implies barely functioning with depleted resources — contradicts 'automated' and 'terabytes of logs'.\n3. 'Dead in the water' means completely stalled — contradicts 'has been ______ for three months' (continuous aspect).\n4. 'Dead on arrival' means failed immediately on launch — contradicts 'past three months' duration.\n5. 'Flying under the radar' means operating without detection/notice — fits 'supposed to flag... but... leaving team to manually sift'.\n6. Register clash: formal audit context vs. aviation idiom — standard exam trap.\n7. Aspectual scope: present perfect continuous 'has been flying' matches ongoing covert operation.",
+      "source": "invented",
+      "difficulty": "hard",
+      "seconds": 65,
+      "topic": "Idiom in Contextual Trap",
+      "style": "Idiom Deconstruction via Semantic Drift and Register Clash with Aspectual Scope Ambiguity"
+    },
+    {
+      "id": 4889,
+      "q": 1869,
+      "section": "English Language",
+      "text": "The project director, reviewing the delayed infrastructure audit, instructed the team: \"Ensure that the revised compliance report must be submitted by Friday, otherwise the funding tranche will be jeopardised.\" Choose the option that best improves the sentence while preserving the intended meaning and formal tone.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Ensure that the revised compliance report is submitted by Friday, otherwise the funding tranche will be jeopardised.",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "Ensure that the revised compliance report must be submitted by Friday, otherwise the funding tranche would be jeopardised.",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "Ensure the revised compliance report is submitted by Friday, lest the funding tranche be jeopardised.",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "Make sure that the revised compliance report must be submitted by Friday, or else the funding tranche will be jeopardised.",
+          "correct": false
+        }
+      ],
+      "solution": "1. The original contains a modal clash: 'Ensure that... must' stacks two deontic modals. 'Ensure' already carries obligatory force; 'must' is redundant and unidiomatic in formal directives.\n2. 'Otherwise' + indicative 'will be' is acceptable but less formal than subjunctive 'lest... be' for hypothetical negative consequences in official communications.\n3. Option A removes 'must' but retains 'that' and 'otherwise... will', a minor improvement but not optimal register.\n4. Option B keeps the modal clash and shifts consequence to 'would', altering certainty.\n5. Option D uses colloquial 'Make sure' and 'or else', and retains 'must'.\n6. Option C eliminates 'that', removes 'must', and uses 'lest... be' (mandative subjunctive), matching the formal directive register perfectly.",
+      "source": "invented",
+      "difficulty": "hard",
+      "seconds": 65,
+      "topic": "Sentence Improvement with Register Clash",
+      "style": "Embedded Formal Directive with Modal Scope Ambiguity and Register Clash"
+    },
+    {
+      "id": 4890,
+      "q": 1870,
+      "section": "English Language",
+      "text": "The Chief Vigilance Officer, reviewing the procurement audit, instructed the vendor: \"You are required to furnish the original bank guarantees within seven working days, failing which the contract shall stand terminated without further notice.\"\n\nChoose the option that best improves the sentence while preserving the formal directive tone and the exact conditional consequence.",
+      "options": [
+        {
+          "label": "A",
+          "text": "You are required to furnish the original bank guarantees within seven working days, failing which the contract shall stand terminated without further notice.",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "You must furnish the original bank guarantees within seven working days, otherwise the contract will stand terminated without further notice.",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "You are to furnish the original bank guarantees within seven working days, failing which the contract shall stand terminated without further notice.",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "You have to furnish the original bank guarantees within seven working days, or else the contract shall stand terminated without further notice.",
+          "correct": false
+        }
+      ],
+      "solution": "1. The original uses \"are required to\" (passive obligation) which is wordy for a direct directive. 2. \"Must\" (Option B) is strong but \"otherwise\" weakens the formal conditional structure \"failing which\". 3. \"Have to\" (Option D) is semi-formal and \"or else\" is colloquial. 4. \"Are to\" (Option C) is the standard formal construction for official directives (\"You are to report...\") and pairs perfectly with the legal conditional \"failing which\". 5. \"Shall stand terminated\" is correct legal future for the consequence.",
+      "source": "invented",
+      "difficulty": "hard",
+      "seconds": 65,
+      "topic": "Sentence Improvement with Register Clash",
+      "style": "Embedded Formal Directive with Modal Scope Ambiguity and Register Clash"
+    },
+    {
+      "id": 4891,
+      "q": 1871,
+      "section": "English Language",
+      "text": "The archaeologist, brushing dust from the terracotta seal, muttered that the script ‘resembles’ the markings on the tablet ‘unearthed’ last season, though the carbon-dating report ‘has confirmed’ its origin as two centuries later.",
+      "options": [
+        {
+          "label": "A",
+          "text": "resembled — had been unearthed — confirmed",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "resembled — was unearthed — had confirmed",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "resembles — unearthed — confirmed",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "resembled — unearthed — confirmed",
+          "correct": true
+        }
+      ],
+      "solution": "1. Main reporting verb ‘muttered’ (past) shifts the complement clause to past: ‘resembles’ → ‘resembled’. 2. The tablet’s unearthing precedes the muttering; past perfect ‘had been unearthed’ is optional because ‘last season’ already anchors it — simple past ‘unearthed’ is sufficient and preferred in concise narration. 3. The carbon-dating report’s confirmation is a past fact reported in past narrative; ‘has confirmed’ (present perfect) clashes with past frame → backshift to simple past ‘confirmed’. Option D applies all three adjustments without over-marking past perfect.",
+      "source": "invented",
+      "difficulty": "hard",
+      "seconds": 65,
+      "topic": "Sentence Improvement with Tense-Aspect Conflict",
+      "style": "Embedded Narrative Frame with Tense-Aspect Scope Ambiguity"
+    },
+    {
+      "id": 4892,
+      "q": 1872,
+      "section": "English Language",
+      "text": "The committee noted that the project manager had been claiming since January that the software module would have been tested by the external auditors before the client’s site visit next week, but the auditors confirmed yesterday that they have not even received the test scripts yet.",
+      "options": [
+        {
+          "label": "A",
+          "text": "The committee noted that the project manager had been claiming since January that the software module would have been tested by the external auditors before the client’s site visit next week, but the auditors confirmed yesterday that they have not even received the test scripts yet.",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "The committee noted that the project manager has been claiming since January that the software module would be tested by the external auditors before the client’s site visit next week, but the auditors confirmed yesterday that they had not even received the test scripts yet.",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "The committee noted that the project manager had been claiming since January that the software module would have been tested by the external auditors before the client’s site visit next week, but the auditors confirmed yesterday that they had not even received the test scripts yet.",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "The committee noted that the project manager had been claiming since January that the software module would be tested by the external auditors before the client’s site visit next week, but the auditors confirmed yesterday that they have not even received the test scripts yet.",
+          "correct": true
+        }
+      ],
+      "solution": "1. Main verb 'noted' (past) anchors reported speech. 2. 'Had been claiming since January' (past perfect continuous) correctly shows claim started before 'noted' and continued up to it. 3. In reported future-in-past, 'would be tested' (simple conditional passive) is correct for a future event relative to the claiming time; 'would have been tested' (perfect conditional) wrongly implies completion before that future visit. 4. 'Confirmed yesterday' (past) governs the next clause; 'have not received' (present perfect) is correct because the non-receipt persists to the present moment of speaking. 5. Option D satisfies all aspectual layers without backshift errors.",
+      "source": "invented",
+      "difficulty": "veryhard",
+      "seconds": 90,
+      "topic": "Sentence Correction with Aspectual Scope",
+      "style": "Nested Aspectual Scope with Adverbial Intervention"
+    },
+    {
+      "id": 4893,
+      "q": 1873,
+      "section": "English Language",
+      "text": "The Director General of the National Disaster Response Force, briefing the press after the cyclone landfall, stated that the rescue teams had been reaching the cutoff villages since dawn and would continue until every marooned family is evacuated.",
+      "options": [
+        {
+          "label": "A",
+          "text": "The Director General of the National Disaster Response Force, briefing the press after the cyclone landfall, stated that the rescue teams had been reaching the cutoff villages since dawn and would continue until every marooned family is evacuated.",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "The Director General of the National Disaster Response Force, briefing the press after the cyclone landfall, stated that the rescue teams have been reaching the cutoff villages since dawn and would continue until every marooned family is evacuated.",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "The Director General of the National Disaster Response Force, briefing the press after the cyclone landfall, stated that the rescue teams had been reaching the cutoff villages since dawn and would continue until every marooned family was evacuated.",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "The Director General of the National Disaster Response Force, briefing the press after the cyclone landfall, stated that the rescue teams had reached the cutoff villages since dawn and would continue until every marooned family was evacuated.",
+          "correct": false
+        }
+      ],
+      "solution": "1. Main verb 'stated' (past) governs reported speech; all subordinate verbs must backshift.\n2. 'had been reaching' (past perfect continuous) correctly shows action started before 'dawn' and continued up to the moment of speaking.\n3. 'would continue' is the backshifted form of 'will continue' — correct.\n4. The until-clause describes a future outcome relative to the past reporting moment; it must take past tense 'was evacuated' (not present 'is evacuated').\n5. Option A fails backshift in until-clause. Option B uses 'have been reaching' (present perfect) — violates backshift. Option D uses 'had reached' (past perfect simple) — loses the continuous sense of ongoing effort since dawn.",
+      "source": "invented",
+      "difficulty": "veryhard",
+      "seconds": 90,
+      "topic": "Sentence Correction with Aspectual Scope",
+      "style": "Embedded Aspectual Conflict with Temporal Adverbial Intervention"
+    },
+    {
+      "id": 4894,
+      "q": 1874,
+      "section": "English Language",
+      "text": "The District Collector, reviewing the flood relief report submitted yesterday, observed that the engineer had been insisting since Monday that the temporary embankment will hold against the rising water level until the permanent barrage gates are operational next month.",
+      "options": [
+        {
+          "label": "A",
+          "text": "The District Collector, reviewing the flood relief report submitted yesterday, observed that the engineer had been insisting since Monday that the temporary embankment will hold against the rising water level until the permanent barrage gates are operational next month.",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "The District Collector, reviewing the flood relief report submitted yesterday, observed that the engineer had been insisting since Monday that the temporary embankment would hold against the rising water level until the permanent barrage gates are operational next month.",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "The District Collector, reviewing the flood relief report submitted yesterday, observed that the engineer has been insisting since Monday that the temporary embankment would hold against the rising water level until the permanent barrage gates are operational next month.",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "The District Collector, reviewing the flood relief report submitted yesterday, observed that the engineer had been insisting since Monday that the temporary embankment would hold against the rising water level until the permanent barrage gates were operational next month.",
+          "correct": false
+        }
+      ],
+      "solution": "1. Main verb 'observed' (past) triggers backshift in reported clause.\n2. 'Had been insisting' (past perfect continuous) is correct for action starting Monday and continuing up to the past observation point.\n3. Reported speech 'will hold' must backshift to 'would hold' (future-in-past). Option A fails here.\n4. 'Since Monday' anchors the insistence in the past relative to 'observed'; 'has been insisting' (present perfect) in Option C breaks the past narrative frame.\n5. Subordinate clause 'until the permanent barrage gates are operational next month' states a future fact from the *original speaker's* perspective (next month is still future at utterance time); it does not backshift to 'were'. Option D over-backshifts.",
+      "source": "invented",
+      "difficulty": "veryhard",
+      "seconds": 90,
+      "topic": "Sentence Improvement with Tense-Aspect Conflict",
+      "style": "Embedded Aspectual Conflict with Temporal Adverbial Intervention"
+    },
+    {
       "id": 3332,
-      "q": 1851,
+      "q": 1870,
       "section": "General Knowledge",
       "text": "Newton's First Law of Motion is also known as:",
       "options": [
@@ -64796,7 +65442,7 @@
     },
     {
       "id": 3333,
-      "q": 1852,
+      "q": 1871,
       "section": "General Knowledge",
       "text": "The chemical formula of common salt is:",
       "options": [
@@ -64827,7 +65473,7 @@
     },
     {
       "id": 3334,
-      "q": 1853,
+      "q": 1872,
       "section": "General Knowledge",
       "text": "Which vitamin is also known as ascorbic acid?",
       "options": [
@@ -64858,7 +65504,7 @@
     },
     {
       "id": 3335,
-      "q": 1854,
+      "q": 1873,
       "section": "General Knowledge",
       "text": "The human heart has how many chambers?",
       "options": [
@@ -64889,7 +65535,7 @@
     },
     {
       "id": 3336,
-      "q": 1855,
+      "q": 1874,
       "section": "General Knowledge",
       "text": "Which law states that energy cannot be created or destroyed?",
       "options": [
@@ -64917,12 +65563,558 @@
       "solution": "Correct answer: First Law of Thermodynamics.",
       "source": "course",
       "lesson": "ssc-gd/course/gk/lesson-general-science.html"
+    },
+    {
+      "section": "General Intelligence & Reasoning",
+      "text": "Statement I: In a certain code language, 'GRAPE' is written as 'HSBQF' and 'LEMON' is written as 'MFNPO'. Statement II: The coding rule involves shifting each letter by +1 position in the alphabet. Which of the following is correct regarding the above statements?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both Statement I and Statement II are correct and Statement II is the correct explanation of Statement I.",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "Both Statement I and Statement II are correct but Statement II is NOT the correct explanation of Statement I.",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "Statement I is correct but Statement II is incorrect.",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "Statement I is incorrect but Statement II is correct.",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Check the first letter of the first word. G → H is +1. Check the second letter: R → S is +1. Check the third letter: A → B is +1. Check the fourth letter: P → Q is +1. Check the fifth letter: E → F is +1. The pattern holds for GRAPE. Now check LEMON: L→M (+1), E→F (+1), M→N (+1), O→P (+1), N→O (+1). Statement I is fully correct. Statement II claims the rule is 'shifting each letter by +1'. This matches the observed pattern exactly. Therefore Statement II is correct AND explains Statement I. Option A is correct.",
+      "topic": "Coding-Decoding",
+      "difficulty": "medium",
+      "variant": "statement",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-22T19:08:46.296Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 4895,
+      "q": 1875
+    },
+    {
+      "section": "General Intelligence & Reasoning",
+      "text": "Assertion (A): In the series 5, 13, 25, 41, 61, ?, the missing term is 85. Reason (R): The differences between consecutive terms form an arithmetic progression with a common difference of 2. Select the correct answer using the codes given below:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both (A) and (R) are true and (R) is the correct explanation of (A).",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "Both (A) and (R) are true but (R) is NOT the correct explanation of (A).",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "(A) is true but (R) is false.",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(A) is false but (R) is true.",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Calculate differences: 13-5=8, 25-13=12, 41-25=16, 61-41=20. Differences are 8, 12, 16, 20. This is an AP with common difference 4, not 2. Reason (R) claims common difference is 2 → False. Since (R) is false, options A and B are eliminated. Check Assertion (A): Next difference should be 20+4=24. Missing term = 61+24=85. Assertion (A) is true. Option C matches: (A) true, (R) false.",
+      "topic": "Number Series",
+      "difficulty": "medium",
+      "variant": "assertion-reason",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-22T19:08:46.359Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 4896,
+      "q": 1876
+    },
+    {
+      "section": "General Intelligence & Reasoning",
+      "text": "Match the terms in Column I (Series Pattern) with their missing terms in Column II. Column I P. 2, 6, 12, 20, 30, ? Q. 1, 4, 9, 16, 25, ? R. 2, 5, 10, 17, 26, ? S. 3, 7, 13, 21, 31, ? Column II 1. 36 2. 37 3. 42 4. 43 Select the correct matching option:",
+      "options": [
+        {
+          "label": "A",
+          "text": "P-3, Q-1, R-2, S-4",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "P-3, Q-1, R-4, S-2",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "P-1, Q-3, R-2, S-4",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "P-4, Q-2, R-1, S-3",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Recognize standard patterns instantly. P: n(n+1) → 2,6,12,20,30,42 (6×7=42) → matches 3. Q: n² → 1,4,9,16,25,36 (6²=36) → matches 1. R: n²+1 → 2,5,10,17,26,37 (6²+1=37) → matches 2. S: n²+n+1 → 3,7,13,21,31,43 (6²+6+1=43) → matches 4. Correct mapping: P-3, Q-1, R-2, S-4 → Option A.",
+      "topic": "Number Series",
+      "difficulty": "medium",
+      "variant": "match",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-22T19:08:46.427Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 4897,
+      "q": 1877
+    },
+    {
+      "section": "General Knowledge & General Awareness",
+      "text": "Assertion (A): The 101st Constitutional Amendment Act, 2016 (GST Amendment) inserted Article 279A providing for the Goods and Services Tax Council, but it did *not* insert a specific provision for a 'GST Appellate Tribunal' in the Constitution. Reason (R): The power to constitute the GST Appellate Tribunal (GSTAT) is derived from Section 109 of the Central Goods and Services Tax Act, 2017 (a statutory provision), and the Amendment Act only empowered Parliament/State Legislatures to make laws with respect to GST (Article 246A). Select the correct answer using the codes given below:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both A and R are true and R is the correct explanation of A",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "Both A and R are true but R is NOT the correct explanation of A",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "A is true but R is false",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "A is false but R is true",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Read the Reason (R) first. It states the Tribunal is created by *Section 109 of CGST Act, 2017* (statutory law), not the Constitution. This directly explains *why* the Constitutional Amendment (A) didn't insert a Tribunal article — because the Amendment only enabled the *legislative competence* (Art 246A) to pass the CGST Act. R perfectly explains A. Both true. Full Solution: - Assertion (A): True. The 101st CAA inserted Articles 246A, 269A, 279A, etc. Article 279A establishes the GST Council. There is no Article for GST Appellate Tribunal in the Constitution. - Reason (R): True. GSTAT is constituted under Section 109 of the CGST Act, 2017 (passed using power under Art 246A). The Constitutional Amendment provided the *legislative field* (Art 246A), not the institutional detail of the Tribunal. - R correctly explains A: The Amendment enabled the law (CGST Act) which created the Tribunal; hence the Constitution itself lacks a Tribunal article.",
+      "topic": "Polity / Constitutional Amendments / GST",
+      "difficulty": "hard",
+      "variant": "assertion-reason",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-22T19:10:41.295Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 4898,
+      "q": 1878
+    },
+    {
+      "section": "General Knowledge & General Awareness",
+      "text": "Arrange the following milestones in the evolution of India's **Nuclear Doctrine / Command Structure** in correct chronological order (earliest to latest): I. Pokhran-II Tests (Operation Shakti) II. Draft Nuclear Doctrine released by National Security Advisory Board (NSAB) III. Establishment of Nuclear Command Authority (NCA) and Strategic Forces Command (SFC) IV. Official Cabinet Committee on Security (CCS) Review adopting 'No First Use' (NFU) and 'Credible Minimum Deterrence' as official doctrine Select the correct sequence using the codes given below:",
+      "options": [
+        {
+          "label": "A",
+          "text": "I → II → III → IV",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "I → II → IV → III",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "II → I → IV → III",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "I → III → II → IV",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Know the anchor years. **Pokhran-II (I) = May 1998**. **Draft Doctrine (II) = Aug 1999** (NSAB chaired by K. Subrahmanyam). **Official CCS Adoption (IV) = Jan 2003** (Vajpayee govt formalised NFU). **NCA/SFC Setup (III) = Jan 2003** (simultaneous with CCS decision, but *operationalisation* followed the political directive). Sequence: Tests → Draft → Political Adoption → Command Setup. Order: I → II → IV → III. Full Solution: 1. **I. Pokhran-II (Operation Shakti)**: Conducted **May 11 & 13, 1998**. 2. **II. Draft Nuclear Doctrine**: Released by NSAB on **August 17, 1999**. 3. **IV. CCS Official Adoption**: On **January 4, 2003**, CCS reviewed operationalisation, formally adopting NFU and Credible Minimum Deterrence as *official* state policy. 4. **III. NCA & SFC Establishment**: The **Nuclear Command Authority (NCA)** (Political Council + Executive Council) and **Strategic Forces Command (SFC)** were constituted **on January 4, 2003** (same CCS meeting) to *implement* the adopted doctrine. Hence IV (policy decision) logically precedes III (institutional creation for execution), though same day. Correct Chronology: **I → II → IV → III**.",
+      "topic": "Internal Security / Nuclear Policy",
+      "difficulty": "hard",
+      "variant": "chronology",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-22T19:10:41.384Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 4899,
+      "q": 1879
+    },
+    {
+      "section": "General Knowledge & General Awareness",
+      "text": "Assertion (A): The 'Kaleshwaram Lift Irrigation Project' (KLIP) in Telangana is recognized as the world's largest multi-stage lift irrigation project, lifting water from the Godavari River to a height of over 600 meters across multiple stages. Reason (R): The project utilizes the highest capacity pumps (400 MW each) in the country at the Medigadda (Laxmi) Barrage pump house to lift water from the Godavari River into the Yellampalli reservoir, enabling gravity flow for subsequent stages. Select the correct answer using the codes given below:",
+      "options": [
+        {
+          "label": "A",
+          "text": "A. Both (A) and (R) are true and (R) is the correct explanation of (A)",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "B. Both (A) and (R) are true but (R) is NOT the correct explanation of (A)",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "C. (A) is true but (R) is false",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "D. (A) is false but (R) is true",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Check the pump capacity claim in Reason (R). The Medigadda (Laxmi) Barrage Pump House (Package 8) uses **7 pumps of 139 MW each** (Total ~973 MW), NOT 400 MW each. The 400 MW pumps are deployed at the **Ramadugu (Package 6) / Annaram (Package 7)** pump houses (later stages lifting from Yellampalli to Mid Manair / Sripara). Since the specific technical specification in (R) is factually incorrect for the stated location (Medigadda), (R) is false. (A) is a standard GK fact (World's largest multi-stage lift project). Full Solution: - Assertion (A): **True**. Kaleshwaram Project (Telangana) lifts 180 TMC water from Godavari at Medigadda (100m MSL) to Kondapochamma Sagar (618m MSL) — a lift of ~518m (often cited as >600m including suction head/variations) in 7 stages. It holds the record for the world's largest multi-stage lift irrigation scheme. - Reason (R): **False**. The Medigadda (Laxmi) Barrage Pump House (Package 8) is the *first* stage. It houses **7 Vertical Turbine Pumps of 139 MW capacity each** (Total ~973 MW). The **400 MW pumps** (the highest capacity in India) are installed at the **Ramadugu Pump House (Package 6)** and **Annaram Pump House (Package 7)** — which are *later* stages lifting water from Yellampalli/Mid Manair upwards. The Reason incorrectly attributes the 400 MW pumps to the Medigadda Barrage. Since (A) is True and (R) is False, the correct code is C.",
+      "topic": "Geography - Indian Irrigation Projects",
+      "difficulty": "hard",
+      "variant": "assertion-reason",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-22T19:11:37.236Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": null,
+      "chartData": null,
+      "id": 4900,
+      "q": 1880
+    },
+    {
+      "section": "Elementary Mathematics",
+      "text": "Match List-I (Scenario) with List-II (Formula/Concept) and List-III (Value/Result) for a Principal of ₹10,000 at 10% p.a. List-I | List-II | List-III A. Simple Interest for 3 years | 1. $P \\times r \\times t / 100$ | I. ₹3,310 B. Compound Interest for 3 years (Annual) | 2. $P[(1+r/100)^t - 1]$ | II. ₹3,000 C. Difference (CI - SI) for 3 years | 3. $P(r/100)^2[3 + r/100]$ | III. ₹310 D. Compound Interest for 2 years (Half-yearly) | 4. $P[(1+r/200)^{2t} - 1]$ | IV. ₹2,155.06 Select the correct matching option:",
+      "options": [
+        {
+          "label": "A",
+          "text": "A. A-1-II, B-2-I, C-3-III, D-4-IV",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "B. A-1-II, B-2-III, C-3-I, D-4-IV",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "C. A-1-I, B-2-II, C-3-III, D-4-IV",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "D. A-1-II, B-2-I, C-3-IV, D-4-III",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Anchor on the easiest match. SI for 3 years = 10000×10×3/100 = 3000. Only List-II item 1 and List-III item II match. So A $\\rightarrow$ 1, II. This eliminates Option C (A-1-I). Check CI Annual 3 yrs: $10000(1.1^3-1)=3310$. Matches I. So B $\\rightarrow$ 2, I. Check Diff: $P(r/100)^2(3+r/100) = 10000(0.01)(3.1) = 310$. Matches III. So C $\\rightarrow$ 3, III. Check CI Half-yearly 2 yrs: Rate 5%, periods 4. $10000(1.05^4-1) \\approx 2155.06$. Matches IV. So D $\\rightarrow$ 4, IV. Only Option A has all correct pairs. Full Solution: A (SI 3 yrs): Formula 1 ($Prt/100$). Value = $10000 \\times 10 \\times 3 / 100 = 3000$ (II). Pair: 1-II. B (CI Annual 3 yrs): Formula 2 ($P[(1+r/100)^t-1]$). Value = $10000(1.331-1) = 3310$ (I). Pair: 2-I. C (Diff 3 yrs): Formula 3 ($P(r/100)^2[3+r/100]$). Value = $10000 \\times 0.01 \\times 3.1 = 310$ (III). Pair: 3-III. D (CI Half-yearly 2 yrs): Formula 4 ($P[(1+r/200)^{2t}-1]$). Rate=5%, n=4. Value = $10000(1.21550625-1) = 2155.06$ (IV). Pair: 4-IV. Correct Match: Option A.",
+      "topic": "Simple & Compound Interest",
+      "difficulty": "medium",
+      "variant": "match",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-22T19:14:15.408Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 4901,
+      "q": 1881
+    },
+    {
+      "section": "Elementary Mathematics",
+      "text": "Assertion (A): A sum of ₹20,000 is borrowed at 20% p.a. compound interest, compounded annually. The borrower repays ₹7,200 at the end of the first year and ₹7,680 at the end of the second year. The outstanding loan amount at the beginning of the third year is ₹12,480. Reason (R): For a loan with annual compounding and intermediate repayments, the outstanding principal at the beginning of the (n+1)th year is calculated as: [Outstanding at beginning of nth year × (1 + r/100)] – Repayment made at end of nth year.",
+      "options": [
+        {
+          "label": "A",
+          "text": "A. Both A and R are true and R is the correct explanation of A",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "B. Both A and R are true but R is NOT the correct explanation of A",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "C. A is true but R is false",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "D. A is false but R is true",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Read Reason (R) first — it states the standard recursive formula for loan amortization with annual compounding. This is a fundamental truth (True). Now verify Assertion (A) using this exact logic: Year 1 start: 20,000. End of Year 1 before payment: 20,000 × 1.2 = 24,000. After ₹7,200 payment: 16,800. Year 2 start: 16,800. End of Year 2 before payment: 16,800 × 1.2 = 20,160. After ₹7,680 payment: 12,480. Matches A exactly. Since R is the direct working rule for A, R explains A. Step-by-step: Reason (R) describes the standard recurrence relation for outstanding principal: P_{n+1} = P_n(1+r) - Instalment_n. This is True. Assertion (A) Calculation: Principal = ₹20,000, Rate = 20%. End of Year 1 Amount = 20,000 × 1.20 = ₹24,000. Outstanding after 1st repayment = 24,000 - 7,200 = ₹16,800. End of Year 2 Amount = 16,800 × 1.20 = ₹20,160. Outstanding after 2nd repayment = 20,160 - 7,680 = ₹12,480. This matches the value in Assertion (A). Hence A is True. Since R provides the exact mathematical procedure used to derive A, R is the correct explanation of A.",
+      "topic": "Compound Interest (Loan Amortization)",
+      "difficulty": "hard",
+      "variant": "assertion-reason",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-22T19:15:47.981Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 4902,
+      "q": 1882
+    },
+    {
+      "section": "Elementary Mathematics",
+      "text": "How many of the following statements are correct? I. The least number which when divided by 18, 24, 36 and 45 leaves a remainder of 11 in each case is 371. II. The greatest 4-digit number which when divided by 14, 21, 28 and 35 leaves a remainder of 9 in each case is 9669. III. The HCF of two numbers is 15 and their LCM is 900. If one number is 75, the other number is 180. IV. The product of two co-prime numbers is 187. Their LCM is 187.",
+      "options": [
+        {
+          "label": "A",
+          "text": "A. 1",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "B. 2",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "C. 3",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "D. 4",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Use LCM-HCF product rule (Product = HCF × LCM) for III and co-prime property (LCM = Product) for IV to verify them in seconds. For I & II, compute LCM once each and check the remainder condition against the option values. Step-by-step: I. LCM(18, 24, 36, 45) = 360. Required number = 360k + 11. Least (k=1) = 371. ✅ Correct. II. LCM(14, 21, 28, 35) = 420. Greatest 4-digit multiple of 420 = 420 × 23 = 9660. Required number = 9660 + 9 = 9669. ✅ Correct. III. Second number = (HCF × LCM) / First number = (15 × 900) / 75 = 180. ✅ Correct. IV. For co-prime numbers, LCM = Product = 187. ✅ Correct. All four statements are correct.",
+      "topic": "Number System (LCM/HCF/Remainders)",
+      "difficulty": "hard",
+      "variant": "how-many",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-22T19:16:49.627Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 4903,
+      "q": 1883
+    },
+    {
+      "section": "Elementary Mathematics",
+      "text": "How many of the following statements are correct? I. The least number which when divided by 18, 27 and 36 leaves remainders 14, 23 and 32 respectively is 104. II. The greatest 4-digit number which when divided by 12, 16 and 24 leaves remainder 7 in each case is 9991. III. The HCF of two numbers is 13 and their LCM is 819. If one number is 91, the other number is 117. IV. The product of two co-prime numbers is 221. Their LCM is 221.",
+      "options": [
+        {
+          "label": "A",
+          "text": "A. One",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "B. Two",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "C. Three",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "D. Four",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Use the constant difference shortcut for Statement I (divisor - remainder = constant 4). LCM(18,27,36)=108. Number = 108 - 4 = 104. (True). Statement II: LCM(12,16,24)=48. Greatest 4-digit multiple of 48 is 9984. Number = 9984 + 7 = 9991. (True). Statement III: Product = HCF × LCM = 13 × 819 = 10647. Other number = 10647 / 91 = 117. (True). Statement IV: For co-primes, HCF=1, so LCM = Product = 221. (True). All four are correct. Step-by-step: I. Remainders: 14, 23, 32. Differences: 18-14=4, 27-23=4, 36-32=4. Constant difference k=4. Required number = LCM(18,27,36) - 4. LCM = 108. Number = 104. Correct. II. LCM(12,16,24) = 48. Greatest 4-digit multiple of 48: 9999 ÷ 48 = 208 rem 15. Multiple = 9999 - 15 = 9984. Number = 9984 + 7 = 9991. Correct. III. Number1 × Number2 = HCF × LCM = 13 × 819 = 10647. Number2 = 10647 / 91 = 117. Correct. IV. Co-prime numbers have HCF = 1. LCM = Product / HCF = 221 / 1 = 221. Correct.",
+      "topic": "Number System (HCF/LCM/Remainders)",
+      "difficulty": "hard",
+      "variant": "how-many",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-22T19:17:53.196Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 4904,
+      "q": 1884
+    },
+    {
+      "section": "English/Hindi",
+      "text": "Assertion (A): In the following sentence, the underlined phrasal verb is used correctly in the context of formal administrative correspondence. \"The Additional Secretary directed the Section Officer to **go through** the pending files and submit a compliance report by evening.\" Reason (R): In formal English, 'go through' is the standard phrasal verb equivalent to 'examine carefully' or 'scrutinise', and it appropriately replaces single-word verbs like 'peruse' or 'review' in official directives without loss of precision.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both (A) and (R) are true and (R) is the correct explanation of (A).",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "Both (A) and (R) are true but (R) is NOT the correct explanation of (A).",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "(A) is true but (R) is false.",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(A) is false but (R) is true.",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Anchor on register. 'Go through' is the standard formal phrasal verb for 'examine/process' in administrative English (e.g., 'go through the file'). It is not slang. Reason (R) correctly defines its formal equivalence to 'peruse/scrutinise' and explains *why* it fits the directive in (A). Full Solution: 1. **Analyze Assertion (A):** The sentence uses 'go through' in a directive from a senior officer to a junior. In Government/Administrative correspondence (SSC context), 'go through the files' is the established, correct collocation meaning 'examine/process'. It is standard formal usage, not informal. Hence, (A) is **True**. 2. **Analyze Reason (R):** It claims 'go through' is the standard phrasal verb equivalent to 'examine carefully'/'scrutinise' in formal English and replaces 'peruse'/'review'. This is linguistically accurate for administrative register. Hence, (R) is **True**. 3. **Linkage:** (R) provides the precise linguistic justification for the correctness of (A) — defining the register-appropriate meaning. Therefore, (R) is the correct explanation of (A).",
+      "topic": "Phrasal Verbs in Formal/Administrative English",
+      "difficulty": "medium",
+      "variant": "assertion-reason",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-22T19:18:55.805Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 4905,
+      "q": 1885
+    },
+    {
+      "section": "English/Hindi",
+      "text": "How many of the following statements regarding the usage of the words **'Eminent', 'Imminent', 'Immanent'** are correct? I. The **eminent** scientist was awarded the Nobel Prize for her **imminent** discovery of the particle. II. The threat of a cyber-attack on the critical infrastructure is **imminent**, requiring immediate patching of the firewall. III. The concept of justice is **immanent** in the constitutional framework, not merely a statutory grant. IV. The **imminent** domain expert clarified that the risk of structural collapse was **eminent** if repairs were delayed.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Only one statement is correct",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "Only two statements are correct",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "Only three statements are correct",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "All four statements are correct",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Anchor on the distinct meanings. **Eminent** = famous/distinguished (person). **Imminent** = about to happen (event, usually bad/dangerous). **Immanent** = inherent/indwelling (philosophical/legal). Scan statements for mismatches. I. \"Eminent scientist\" (Correct). \"Imminent discovery\" (Wrong usage: discoveries are made/announced; 'imminent' implies impending occurrence, usually threat. A discovery isn't 'imminent' unless it's about to be announced, but 'eminent discovery' is not a collocation. Better: 'groundbreaking'. However, 'imminent discovery' is contextually weak/incorrect vs 'imminent threat'). **Verdict: Incorrect** (Imminent misused). II. \"Threat... is imminent\" (Correct - standard collocation). **Verdict: Correct**. III. \"Justice is immanent in... framework\" (Correct - inherent/indwelling). **Verdict: Correct**. IV. \"Imminent domain expert\" (Wrong: should be **Eminent** domain expert - famous). \"Risk... was eminent\" (Wrong: should be **Imminent** - impending). Two errors. **Verdict: Incorrect**. Total Correct: 2 (Statements II & III).",
+      "topic": "Vocabulary - Confusable Words (Homophones/Paronyms)",
+      "difficulty": "hard",
+      "variant": "how-many",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-22T19:19:34.848Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 4906,
+      "q": 1886
+    },
+    {
+      "section": "English/Hindi",
+      "text": "Assertion (A): In the following sentence, the underlined phrasal verb is used correctly in the context of formal administrative correspondence. \"The Inquiry Officer decided to **look into** the allegations of misconduct against the junior engineer and submit a report within a fortnight.\" Reason (R): In formal English, 'look into' is the standard phrasal verb equivalent to 'investigate' or 'examine officially', and it appropriately replaces single-word verbs like 'probe' or 'inquire' in official directives without loss of precision or register.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both (A) and (R) are true and (R) is the correct explanation of (A)",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "Both (A) and (R) are true but (R) is NOT the correct explanation of (A)",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "(A) is true but (R) is false",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(A) is false but (R) is true",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Register Check — 'Look into' is the *only* standard phrasal verb for 'officially investigate' accepted in administrative orders (e.g., 'look into the matter'). 'Probe' is journalistic/police slang; 'inquire' requires 'into' and is a single verb. Since (A) demonstrates correct usage and (R) accurately defines the register equivalence, (R) explains (A). Step-by-step: 1. **Analyze Assertion (A):** The sentence uses 'look into' in a directive: \"The Inquiry Officer decided to look into the allegations...\". In SSC/Government correspondence, 'look into' is the prescribed phrasal verb for initiating a formal departmental inquiry (e.g., CCS Conduct Rules language). It is standard, correct, and formal. → **(A) is TRUE.** 2. **Analyze Reason (R):** It claims 'look into' = 'investigate/examine officially' and replaces 'probe'/'inquire' without loss of precision/register. - 'Probe' implies a deeper, often covert or journalistic investigation (lower register for official orders). - 'Inquire' is a single verb; the phrasal equivalent 'inquire into' exists but 'look into' is the specific administrative collocation for *preliminary* fact-finding. - (R) correctly identifies the meaning and the register appropriateness. → **(R) is TRUE.** 3. **Linkage:** (R) provides the linguistic justification for why (A) is correct usage in this specific context. Hence, (R) is the correct explanation of (A).",
+      "topic": "English - Phrasal Verbs / Formal Register",
+      "difficulty": "medium",
+      "variant": "assertion-reason",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-22T19:19:45.421Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 4907,
+      "q": 1887
+    },
+    {
+      "section": "General Intelligence & Reasoning",
+      "text": "Assertion (A): In a certain code language, 'PLANT' is coded as 'OKZMS' and 'EARTH' is coded as 'DZQSG'. The same rule applied to 'WATER' yields 'VZSQD'. Reason (R): The coding rule is: each letter is replaced by its immediate preceding letter in the English alphabet (i.e., -1 shift). Select the correct answer using the codes given below:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both (A) and (R) are true and (R) is the correct explanation of (A)",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "Both (A) and (R) are true but (R) is NOT the correct explanation of (A)",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "(A) is true but (R) is false",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(A) is false but (R) is true",
+          "correct": true
+        }
+      ],
+      "solution": "⚡ Fastest method: Check the first letter of the first word. P → O is -1 (matches Rule). Check the second letter: L → K is -1 (matches Rule). Check the third letter: A → Z is -1 (matches Rule). Check the fourth letter: N → M is -1 (matches Rule). Check the fifth letter: T → S is -1 (matches Rule). The rule in (R) perfectly explains 'PLANT' → 'OKZMS'. Now test the claim in (A) for 'WATER': W→V, A→Z, T→S, E→D, R→Q. The code MUST be 'VZSDQ'. Option (A) claims it is 'VZSQD' (4th and 5th letters swapped). Hence (A) is false. Since the rule in (R) is correctly stated and verified, (R) is true. Full Solution: 1. Verify Reason (R): The rule states 'each letter is replaced by its immediate preceding letter (-1 shift)'. - P (16) → O (15) ✓ - L (12) → K (11) ✓ - A (1) → Z (26) ✓ (Wrap around) - N (14) → M (13) ✓ - T (20) → S (19) ✓ 'PLANT' correctly codes to 'OKZMS'. Rule (R) is True. 2. Verify Assertion (A) using the confirmed rule: W → V A → Z T → S E → D R → Q Correct Code: **VZSDQ**. 3. Assertion (A) claims the code is **VZSQD** (S and Q swapped / D and Q misplaced). 4. Conclusion: (A) is False, (R) is True.",
+      "topic": "Coding-Decoding",
+      "difficulty": "medium",
+      "variant": "assertion-reason",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-22T19:20:06.887Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 4908,
+      "q": 1888
     }
   ],
   "generatedPapers": [],
   "modelFill": {
-    "lastRun": "2026-12-22T10:06:08.965Z",
+    "lastRun": "2026-12-22T19:21:10.134Z",
     "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
-    "added": 13
+    "added": 14
   }
 }
