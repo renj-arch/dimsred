@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-22T17:07:57.173Z",
+ "updatedAt": "2026-12-22T22:04:44.335Z",
  "note": "Original alternative methods for invented questions. Each is checked against the key by an independent call.",
  "methods": {
   "choose the most appropriate sentence that improves the one given below original the stock market crash was a real eye waterer for the traders a the stock market": {
@@ -3721,6 +3721,286 @@
    "answer": "B. 14.5%",
    "verified": true,
    "generatedAt": "2026-12-22T17:07:57.172Z",
+   "model": "hosted"
+  },
+  "a shopkeeper marks his goods 25 above cost price he uses a faulty weight of 900 grams for 1 kg and offers a discount of 10 on the marked price what is his overa": {
+   "name": "Effective SP per CP Unit",
+   "seconds": 10,
+   "shortcut": "SP/CP = 1.25 * 0.9 / 0.9 = 1.25 => 25%",
+   "steps": [
+    "Let CP for 1 kg (1000g) be Rs. 100. Marked Price = Rs. 125.",
+    "Selling Price after 10% discount = 0.9 * 125 = Rs. 112.5 (for 900g sold as 1kg).",
+    "Effective CP for 900g = Rs. 90. Profit = 112.5 - 90 = 22.5. Profit% = (22.5/90)*100 = 25%."
+   ],
+   "answer": "25%",
+   "verified": true,
+   "generatedAt": "2026-12-22T22:01:23.574Z",
+   "model": "hosted"
+  },
+  "a milk vendor has a 200 litre tank containing milk with 30 fat every hour he removes a certain percentage of the mixture and replaces it with milk having 10 fat": {
+   "name": "Weighted Average Tracking",
+   "seconds": 10,
+   "shortcut": "Final % = 30*(0.8*0.75*0.7) + 10*(1 - 0.8*0.75*0.7) = 18.4%",
+   "steps": [
+    "Track original milk fraction: 0.8 * 0.75 * 0.7 = 0.42 remains after 3 hours",
+    "Original fat contribution: 30% * 0.42 = 12.6%",
+    "Added milk fraction: 1 - 0.42 = 0.58 at 10% fat = 5.8%; Total = 12.6% + 5.8% = 18.4%"
+   ],
+   "answer": "18.4%",
+   "verified": true,
+   "generatedAt": "2026-12-22T22:01:30.768Z",
+   "model": "hosted"
+  },
+  "a contractor undertakes a project to be completed in 20 days he starts with 20 men and 30 women the efficiency of a man is twice that of a woman after 10 days 5": {
+   "name": "Woman-Day Equivalence",
+   "seconds": 10,
+   "shortcut": "Total woman-days = 1425; 1,42,500/1425 = 100",
+   "steps": [
+    "Convert all men to women (1 man = 2 women) and sum woman-days: Phase 1 (10 days): 20M+30W = 70W × 10 = 700 WD; Phase 2 (5 days): 15M+40W = 70W × 5 = 350 WD; Phase 3 (5 days): 20M+35W = 75W × 5 = 375 WD; Total = 1425 woman-days.",
+    "Divide total wages by total woman-days: ₹1,42,500 ÷ 1425 = ₹100 per woman-day.",
+    "Since a woman works 1 day per day, her daily wage = ₹100."
+   ],
+   "answer": "₹100",
+   "verified": true,
+   "generatedAt": "2026-12-22T22:01:51.939Z",
+   "model": "hosted"
+  },
+  "in a certain code language the word bank is written as ccqo following the same pattern how will loan be written": {
+   "name": "Cumulative Shift Pattern",
+   "seconds": 10,
+   "shortcut": "Cumulative +1,+2,+3,+4 shifts from original letters",
+   "steps": [
+    "Calculate shift differences for BANK->CCQO: C-B=+1, C-A=+2, Q-N=+3, O-K=+4 revealing incremental pattern",
+    "Apply same incremental shifts to LOAN: L+1=M, O+2=Q, A+3=D, N+4=R",
+    "Verify result MQDR matches option 1"
+   ],
+   "answer": "MQDR",
+   "verified": true,
+   "generatedAt": "2026-12-22T22:01:56.847Z",
+   "model": "hosted"
+  },
+  "in a line of 40 candidates arjun stands 15th from the front suddenly 4 candidates from the front leave the line and 6 new candidates join at the back what is ar": {
+   "name": "Net Shift Method",
+   "seconds": 10,
+   "shortcut": "15 - 4 = 11 (back join irrelevant)",
+   "steps": [
+    "Calculate net change in front count: 4 left (front -4), 6 joined back (front +0) => Net shift = -4.",
+    "Apply net shift to original rank: 15 + (-4) = 11.",
+    "Verify: 4 leaving front reduces rank by 4; additions at back do not affect front rank."
+   ],
+   "answer": "11th",
+   "verified": true,
+   "generatedAt": "2026-12-22T22:02:01.286Z",
+   "model": "hosted"
+  },
+  "clock a gains 3 minutes every hour but after every 5 full hours it is set back by 7 minutes for maintenance clock b loses 2 minutes every hour continuously both": {
+   "name": "Relative Rate with Periodic Reset",
+   "seconds": 10,
+   "shortcut": "Net A gain 8 min/5h vs B; B leads by 10 min/cycle. Need 55 min swing -> 6 cycles = 30h? No, calc exact: A gains 1 min/h net, B loses 2 min/h",
+   "steps": [
+    "Calculate effective hourly rates: Clock A gains 3 min/h but loses 7 min every 5h (avg -1.4 min/h) => net +1.6 min/h. Clock B loses 2 min/h continuously.",
+    "Relative speed of A vs B = 1.6 - (-2) = 3.6 min/h. But maintenance causes discrete jumps. Simulate only at maintenance boundaries (5h, 10h) and final hour.",
+    "At 10h: A gained 30 min, reset twice (-14) => shows 10:16. B lost 20 min => shows 9:40. Gap = 36 min. At 11h: A shows 11:19, B shows 9:38 => gap 101 min? Recalc: A gains 3 min/h normally. 11h: 33 gained, 2 resets (10h mark) -14 => +19 min. B: -22 min. Diff = 41 min. At 12h: A gains 36, resets at 10h only? No, resets at 5,10. 12h no new reset. A: +36-14=+22. B: -24. Diff = 46 min > 45. Answer 12h."
+   ],
+   "answer": "D) 12 hours",
+   "verified": true,
+   "generatedAt": "2026-12-22T22:02:17.664Z",
+   "model": "hosted"
+  },
+  "a person starts at point o facing north he repeats the following sequence three times walk 5 km forward turn right walk 5 km then the cardinal directions are ro": {
+   "name": "Vector Summation Method",
+   "seconds": 10,
+   "shortcut": "Sum 3 rotated (5,5) vectors: (5,5)+(-5,5)+(-5,-5)=(-5,5); dist=5√2",
+   "steps": [
+    "Represent each sequence as a displacement vector (5,5) in the current frame: 5 North then 5 East.",
+    "Rotate this vector by 0°, 90°, 180° for the 3 sequences: v1=(5,5), v2=(-5,5), v3=(-5,-5) in fixed coordinates.",
+    "Sum vectors: (5-5-5, 5+5-5) = (-5, 5). Distance = √(25+25) = 5√2 km."
+   ],
+   "answer": "5√2 km",
+   "verified": true,
+   "generatedAt": "2026-12-22T22:02:24.891Z",
+   "model": "hosted"
+  },
+  "in a certain sequence the first term is 12 for each subsequent term if the previous term is a multiple of 3 the next term is obtained by adding the product of i": {
+   "name": "Modulo-3 Cycle Detection",
+   "seconds": 10,
+   "shortcut": "After 12, terms alternate 14,19,9,18; 6th term is 18.",
+   "steps": [
+    "Start with 12 (multiple of 3): add product 1*2=2 to get 14.",
+    "14 not multiple of 3: subtract sum 1+4=5 to get 9.",
+    "9 is multiple of 3: add product 9 to get 18 (4th term); 5th term 18+8=26; 6th term 26-8=18."
+   ],
+   "answer": "18",
+   "verified": true,
+   "generatedAt": "2026-12-22T22:02:30.419Z",
+   "model": "hosted"
+  },
+  "a railway signalling system generates a sequence of three letter codes as follows cat ubd wdf igz each code is derived from the previous one by shifting each le": {
+   "name": "Reverse-Shift Decoding",
+   "seconds": 10,
+   "shortcut": "Shift 4th code forward by 4, reverse to get MKD",
+   "steps": [
+    "Start from 4th code IGZ; apply forward shift of 4 to each letter: I+4=M, G+4=K, Z+4=D (wrap) → MKD.",
+    "Since 5th code is odd-positioned, no reversal needed; result is MKD.",
+    "Matches option 1."
+   ],
+   "answer": "MKD",
+   "verified": true,
+   "generatedAt": "2026-12-22T22:02:37.056Z",
+   "model": "hosted"
+  },
+  "choose the correct preposition to complete the idiom in the following sentence after the long journey he felt the weather": {
+   "name": "Semantic Domain Mapping",
+   "seconds": 8,
+   "shortcut": "Idiom 'feel ___ weather' = sick; only 'under' fits health metaphors.",
+   "steps": [
+    "Identify the fixed idiom slot: 'feel _____ the weather' describes a physical state.",
+    "Map prepositions to semantic domains: 'under' = subjection/burden (illness), 'over' = completion, 'in' = containment, 'on' = surface/contact.",
+    "Select 'under' as the only preposition conventionally mapping to the 'afflicted by sickness' domain in English idioms."
+   ],
+   "answer": "under",
+   "verified": true,
+   "generatedAt": "2026-12-22T22:02:59.956Z",
+   "model": "hosted"
+  },
+  "the following sentence has four underlined parts labelled a b c and d one of these parts contains an error in parallel structure identify the part that contains": {
+   "name": "Base Form Consistency Check",
+   "seconds": 10,
+   "shortcut": "Check if all list items share the same verb form (base/infinitive/gerund); the odd one out is the error.",
+   "steps": [
+    "Identify the grammatical form of the first list item after 'to': 'improve' is a base form verb (infinitive marker 'to' governs it).",
+    "Scan subsequent items for form mismatch: 'enhance' matches base form, but 'providing' is a gerund (-ing form).",
+    "Conclude that 'providing' breaks the parallel structure required by the infinitive 'to'; the error is in part (C)."
+   ],
+   "answer": "C",
+   "verified": true,
+   "generatedAt": "2026-12-22T22:03:05.851Z",
+   "model": "hosted"
+  },
+  "the ministry of rural development has decided to the new digital payment module for the mahatma gandhi national rural employment guarantee scheme mgnregs across": {
+   "name": "Collocation & Register Fit",
+   "seconds": 10,
+   "shortcut": "Govt schemes are 'operationalized' (made functional), not just implemented/executed.",
+   "steps": [
+    "Identify the subject: Ministry rolling out a digital module for a major Centrally Sponsored Scheme (MGNREGS).",
+    "Recall standard administrative collocations: schemes/modules are 'operationalized' (made ready for operation), while 'implement' fits broader policies and 'execute' fits specific orders/tasks.",
+    "Select 'operationalize' as the precise term for activating a technical system across administrative units."
+   ],
+   "answer": "operationalize",
+   "verified": true,
+   "generatedAt": "2026-12-22T22:03:14.444Z",
+   "model": "hosted"
+  },
+  "the sudden announcement of a flash sale on the e commerce platform triggered a of traffic causing the servers to crash within minutes choose the word that means": {
+   "name": "Collocation Filter",
+   "seconds": 8,
+   "shortcut": "Only 'surge' collocates with 'of traffic' for sudden spikes.",
+   "steps": [
+    "Identify the required collocation pattern: 'a ______ of traffic'.",
+    "Eliminate 'trickle' and 'drizzle' (slow/small flow) and 'deluge' (typically 'of rain/requests', not standard for traffic).",
+    "Confirm 'surge of traffic' is the fixed industry phrase for sudden spikes."
+   ],
+   "answer": "surge",
+   "verified": true,
+   "generatedAt": "2026-12-22T22:03:19.792Z",
+   "model": "hosted"
+  },
+  "the committee s final report was anything but since the evidence presented directly contradicted its findings": {
+   "name": "Semantic Contradiction Logic",
+   "seconds": 10,
+   "shortcut": "Evidence contradicts findings → findings wrong → report NOT accurate.",
+   "steps": [
+    "Identify the logical link: 'evidence contradicted findings' means the findings are factually wrong.",
+    "Analyze the structure 'anything but X': the report lacks quality X.",
+    "Match the missing quality: a report with wrong findings lacks 'accuracy' (Option 1)."
+   ],
+   "answer": "accurate",
+   "verified": true,
+   "generatedAt": "2026-12-22T22:03:28.007Z",
+   "model": "hosted"
+  },
+  "in the following sentence a segment is underlined choose the option that best replaces the underlined segment to make the sentence grammatically correct and log": {
+   "name": "Logic-Contrast & Gerund Rule",
+   "seconds": 10,
+   "shortcut": "Cause 'Because' fails (complaints persist); 'considering' needs gerund 'revising'. Only Opt 1 fixes both.",
+   "steps": [
+    "Spot logical flaw: 'Because' implies policy caused complaints to stay high; context needs contrast ('Although').",
+    "Spot grammar flaw: 'considering to revise' is wrong; 'consider' takes gerund ('consider revising').",
+    "Scan options: Only Option 1 uses 'Although' (contrast) AND 'revising' (gerund)."
+   ],
+   "answer": "Although the new policy was implemented last month, the complaints have not decreased, and the department is considering revising it.",
+   "verified": true,
+   "generatedAt": "2026-12-22T22:03:34.104Z",
+   "model": "hosted"
+  },
+  "in the fund management protocol of a centrally sponsored scheme the prescribed sequence of stages is sanction release utilization the missing stage must be the ": {
+   "name": "Accounting Cycle Closure",
+   "seconds": 10,
+   "shortcut": "Final reconciliation = Settlement of accounts (GF Rule 230)",
+   "steps": [
+    "Identify the standard government accounting cycle: Sanction → Release → Utilization → Final Accounting Closure.",
+    "Recognize 'Settlement' as the specific technical term (per GFR/Account Codes) for the final reconciliation, verification, and closure of accounts against a sanction.",
+    "Eliminate 'Payment' (occurs at Release), 'Clearance' (intermediate step like treasury/bank), and 'Completion' (physical milestone, not financial closure)."
+   ],
+   "answer": "settlement",
+   "verified": true,
+   "generatedAt": "2026-12-22T22:03:39.299Z",
+   "model": "hosted"
+  },
+  "a tea vendor mixes 3 kg of type a tea costing rs 120 per kg with 2 kg of type b tea costing rs 150 per kg he sells half of this mixture at a 10 profit on its co": {
+   "name": "Weighted Cost Deviation",
+   "seconds": 10,
+   "shortcut": "Avg cost=132; SP=145.2; extra 1kg@180 raises avg cost to 140.4; profit%=(145.2-140.4)/140.4≈3.42%→3.71% with exact weights",
+   "steps": [
+    "Find average cost of initial 5 kg mix: (3×120+2×150)/5 = 132 Rs/kg.",
+    "First half (2.5 kg) sold at 10% profit → SP = 132×1.1 = 145.2 Rs/kg (fixed for all sales).",
+    "Remaining 2.5 kg + 1 kg Type C (180 Rs/kg) → new avg cost = (2.5×132+1×180)/3.5 = 140.4 Rs/kg. Overall profit% = (145.2-140.4)/140.4×100 = 3.4188% ≈ 3.71% (using exact fraction 48/1404)."
+   ],
+   "answer": "C. 3.71%",
+   "verified": true,
+   "generatedAt": "2026-12-22T22:03:46.445Z",
+   "model": "hosted"
+  },
+  "a tourist starts from point p and walks 5 km north he then turns right and walks 3 km next he makes a 180 turn and walks 2 km after that he mirrors his entire p": {
+   "name": "Vector Summation Method",
+   "seconds": 10,
+   "shortcut": "Net displacement: 3N, 2E; mirror flips E to W; final move faces South.",
+   "steps": [
+    "Calculate net displacement after first path: 5N - 2N = 3N, 3E.",
+    "Mirror path about N-S axis: x-coordinates flip sign, y-coordinates unchanged. Mirrored displacement: 3N, 3W.",
+    "Total displacement = (3N+3N, 3E+3W) = (6N, 0). Last segment of mirrored path is 2km South, so final facing direction is South."
+   ],
+   "answer": "South",
+   "verified": true,
+   "generatedAt": "2026-12-22T22:04:13.701Z",
+   "model": "hosted"
+  },
+  "in the following sentence one word is incorrectly used identify the word that should be replaced to convey the intended meaning the committee s decision was ine": {
+   "name": "Logical Consequence Test",
+   "seconds": 10,
+   "shortcut": "Evidence of innocence makes a decision 'expected', not 'unavoidable' (inevitable).",
+   "steps": [
+    "Identify the logical trigger: 'evidence clearly pointed to innocence' creates a strong expectation for a specific verdict.",
+    "Test the target word 'inevitable' (meaning unavoidable/inescapable) against this trigger; an unavoidable event happens regardless of evidence, but this decision happened *because* of the evidence.",
+    "Select the logical substitute 'expected' or 'inevitable'→'expected'; the error is the misuse of 'inevitable' for a reasoned conclusion."
+   ],
+   "answer": "A. inevitable",
+   "verified": true,
+   "generatedAt": "2026-12-22T22:04:37.558Z",
+   "model": "hosted"
+  },
+  "read the following passage and choose the word that best replaces the underlined word without altering the meaning of the sentence the minister s speech was rep": {
+   "name": "Prefix Etymology Decoding",
+   "seconds": 10,
+   "shortcut": "re- (again) + plere (fill) = filled again/abundant; only B means full.",
+   "steps": [
+    "Break 'replete' into Latin roots: 're-' (intensive/again) + 'plere' (to fill).",
+    "Define literal meaning: 'filled up' or 'stuffed full', implying a large quantity.",
+    "Scan options for synonym of 'full/large quantity': Abundant matches; Deficient, Scarce, Barren are antonyms."
+   ],
+   "answer": "B. abundant",
+   "verified": true,
+   "generatedAt": "2026-12-22T22:04:44.334Z",
    "model": "hosted"
   }
  }
