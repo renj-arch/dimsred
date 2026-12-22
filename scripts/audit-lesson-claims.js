@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 'use strict';
+const guard = require('./lib/claim-guard');
 // Claim audit for lesson pages.
 //
 // The GS-III Digital India lesson carried an entire invented regulatory
@@ -132,32 +133,8 @@ function auditFile(rel) {
   let html;
   try { html = fs.readFileSync(full, 'utf8'); } catch (e) { return null; }
   if (html.length > 6 * 1024 * 1024) return null;
-  const text = htmlToText(html);
-  const errors = [];
-  const warnings = [];
-  for (const rule of KNOWN_FALSE) {
-    rule.re.lastIndex = 0;
-    let m;
-    while ((m = rule.re.exec(text)) !== null) {
-      const start = Math.max(0, m.index - 500);
-      const end = Math.min(text.length, m.index + m[0].length + 500);
-      const window = text.slice(start, end);
-      if (QUALIFY.test(window)) continue;
-      errors.push({ id: rule.id, term: m[0].slice(0, 80), why: rule.why, snippet: text.slice(Math.max(0, m.index - 90), m.index + m[0].length + 90) });
-      if (errors.length > 40) break;
-    }
-  }
-  const instRe = /\bNational\s+[A-Z][A-Za-z]+(?:\s+[A-Z][A-Za-z]+){0,4}\s+(?:Authority|Registry|Council|Board)\b/g;
-  let im;
-  while ((im = instRe.exec(text)) !== null) {
-    const name = im[0].replace(/\s+/g, ' ').trim();
-    if (ALLOWED_INSTITUTIONS.has(name)) continue;
-    const window = text.slice(Math.max(0, im.index - 400), im.index + name.length + 400);
-    if (QUALIFY.test(window)) continue;
-    warnings.push({ id: 'unverified-institution', term: name, why: 'Institution name not in the verified allowlist and not marked as proposed.' });
-    if (warnings.length > 40) break;
-  }
-  return { file: rel, errors, warnings };
+  const res = guard.checkHtml(html);
+  return { file: rel, errors: res.errors, warnings: res.warnings };
 }
 
 function main() {
