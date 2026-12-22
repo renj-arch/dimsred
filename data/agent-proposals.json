@@ -1,16 +1,47 @@
 {
  "meta": {
-  "generatedAt": "2026-12-19T06:59:33.431Z",
+  "generatedAt": "2026-12-22T07:59:53.444Z",
   "model": "qwen3.5:9b",
   "note": "Unreviewed improvement suggestions written by the site's own runner model. The owner approves by filing one as a GitHub issue — nothing is implemented automatically.",
   "count": 60,
   "lastAttempt": {
-   "at": "2026-12-21T08:02:30.375Z",
-   "ok": false,
-   "error": "local Ollama is not reachable at 127.0.0.1:11434 (this runner has no local model installed)"
+   "at": "2026-12-22T07:59:53.444Z",
+   "ok": true,
+   "count": 3,
+   "dropped": 2
   }
  },
  "proposals": [
+  {
+   "id": "prp-mxyeybtw-1",
+   "at": "2026-12-22T07:59:53.444Z",
+   "title": "Expose invented pool difficulty distribution on mains page",
+   "why": "Invented pool has 1,223 questions across four difficulty levels (easy: 423, moderate: 333, hard: 259, veryhard: 208) but mains page only shows 19 hand-authored + 248 frozen AI questions, missing opportunity to surface this structured inventory.",
+   "idea": "Add a collapsible 'Invented Pool Breakdown' section on mains.html showing counts per difficulty with links to filtered mental.html views (e.g., ?difficulty=hard). Use existing data/invented-summary.json generated during build. No new data pipelines needed.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mxyeybtw-2",
+   "at": "2026-12-22T07:59:53.444Z",
+   "title": "Fix homepage and Ask Engine quiz flow 'Next' button visibility for browser tests",
+   "why": "Browser test shows 19/23 pages passed but 'flow-skipped on Homepage — no visible Next button' and 'flow-skipped on Ask Engine — no visible Next button', meaning quiz flows aren't exercised due to missing UI element.",
+   "idea": "Add a visible, accessible 'Next' button (aria-label='Next question') in the quiz container on index.html and ask.html that appears after answer submission. Ensure it's rendered in initial HTML (not JS-only) so headless browser detects it. Reuse existing quiz flow logic — only DOM change needed.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mxyeybtw-3",
+   "at": "2026-12-22T07:59:53.444Z",
+   "title": "Create third single-click practice set from invented pool 'veryhard' tier",
+   "why": "Only 2 practice sets exist (ssc-je, ssc-je-production, last updated 2026-10-18) while invented pool has 208 'veryhard' questions unused in exam sets, representing high-value content for advanced practice.",
+   "idea": "Add a new practice set 'ssc-je-advanced' in data/practice-sets.json pulling 50 random 'veryhard' questions from invented pool. Generate static HTML page ssc-je-advanced.html via existing build script. Update homepage link list. One-time script, then auto-refresh on each corpus fill.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
   {
    "id": "prp-mxu2h6lz-1",
    "at": "2026-12-19T06:59:33.431Z",
@@ -578,36 +609,6 @@
    "why": "Browser tests identified 'flow-skipped' issues on the Ask Engine because there is no visible 'Next' button, preventing users from exercising the quiz flow.",
    "idea": "Locate the Ask Engine HTML template and inject a standard 'Next Question' button that triggers the next state in the quiz logic. Ensure the button is visible by default and handles the transition to the next question object from the current session data.",
    "effort": "small",
-   "risk": "low",
-   "status": "new"
-  },
-  {
-   "id": "prp-mweqonz8-1",
-   "at": "2026-11-13T08:53:12.164Z",
-   "title": "Fix Mains-Fresh Generation Failure Pattern",
-   "why": "The digest lists a recent failure for 'mains-fresh' where the model could not write an acceptable question because validation required 'at least two checkable anchors'. The fault board shows 60 critical faults.",
-   "idea": "Update the prompt template or post-processing filter in the local Ollama workflow to explicitly enforce the inclusion of two specific anchors (e.g., 'committee' and 'scheme') before passing text to the validation regex. This ensures the output meets the strict quality requirement defined in the failure log.",
-   "effort": "medium",
-   "risk": "low",
-   "status": "new"
-  },
-  {
-   "id": "prp-mwdbg785-1",
-   "at": "2026-11-12T08:58:56.789Z",
-   "title": "Fix Missing Figures for Syllabus Topics",
-   "why": "The fault board reports 75 syllabus topics missing a figure, which degrades the user experience on static pages.",
-   "idea": "Implement a script to scan HTML files in the content directory for images or SVGs; generate placeholder SVG diagrams with text labels for those missing visuals and update the corresponding HTML files via file-system operations.",
-   "effort": "medium",
-   "risk": "low",
-   "status": "new"
-  },
-  {
-   "id": "prp-mwdbg785-2",
-   "at": "2026-11-12T08:58:56.789Z",
-   "title": "Resolve Low Priority Faults Automatically",
-   "why": "There are 41 warnings and 60 critical faults on the board, including broken links and info items that clutter the interface.",
-   "idea": "Develop a Node.js script that parses the fault-board data structure, identifies low-severity issues (like 'info' or specific 'warn' tags), and programmatically patches the static HTML files to remove or fix these entries before rebuilding the site.",
-   "effort": "medium",
    "risk": "low",
    "status": "new"
   }
