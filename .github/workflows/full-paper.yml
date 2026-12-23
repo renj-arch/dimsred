@@ -136,6 +136,10 @@ jobs:
           NODE_OPTIONS=--max-old-space-size=4096 node scripts/build-full-papers.js ${SLUG:+--slug="$SLUG"}
           NODE_OPTIONS=--max-old-space-size=4096 node scripts/build-paper-pdf.js ${SLUG:+--slug="$SLUG"}
 
+      - name: Blueprint coverage gate
+        if: steps.lane.outcome == 'success'
+        run: node scripts/audit-paper-blueprints.js --recent-days=2
+
       - name: Update sitemap
         if: steps.lane.outcome == 'success'
         run: NODE_OPTIONS=--max-old-space-size=4096 node scripts/generate-sitemap.js || true

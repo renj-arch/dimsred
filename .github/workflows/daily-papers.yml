@@ -146,6 +146,10 @@ jobs:
           NODE_OPTIONS=--max-old-space-size=4096 node scripts/sanitize-question-text.js
           NODE_OPTIONS=--max-old-space-size=4096 node scripts/generate-papers.js ${{ steps.batch.outputs.exams }}
 
+      - name: Blueprint coverage gate
+        if: always() && steps.batch.outcome == 'success' && steps.batch.outputs.exams != 'skip' && steps.batch.outputs.exams != ''
+        run: node scripts/audit-paper-blueprints.js --recent-days=2
+
       - name: Generate calendar data
         if: always() && steps.batch.outcome == 'success' && steps.batch.outputs.exams != 'skip' && steps.batch.outputs.exams != ''
         run: NODE_OPTIONS=--max-old-space-size=4096 node scripts/generate-calendar-data.js ${{ steps.batch.outputs.exams }}
