@@ -17,6 +17,15 @@ const fs = require('fs');
 const path = require('path');
 const hosted = require('./lib/hosted');
 
+// Pages listed in content-baseline.json carry deploy-gated markers (for
+// example id="chemistry" / id="biology" on lesson-general-science.html).
+// The model dedupe once dropped those sections; never touch these pages.
+const BASELINE_PROTECTED = {};
+try {
+  const _bl = JSON.parse(fs.readFileSync(path.join(__dirname, 'content-baseline.json'), 'utf8'));
+  (_bl.pages || []).forEach(function (pg) { BASELINE_PROTECTED[String(pg.path).replace(/\\/g, '/')] = 1; });
+} catch (e) { /* no baseline */ }
+
 const ROOT = path.resolve(__dirname, '..');
 function arg(n, d) { const i = process.argv.indexOf('--' + n); return i >= 0 && i + 1 < process.argv.length ? process.argv[i + 1] : d; }
 const LIMIT = Math.max(1, parseInt(arg('limit', '20'), 10) || 20);
@@ -34,8 +43,11 @@ const SYSTEM = 'You are a meticulous editor of exam study material. You receive 
   'section and "drop" lists later sections that merely restate it. If none, {"duplicates":[]}.';
 
 async function dedupeFile(fp) {
+  const _rel = path.relative(ROOT, fp).replace(/\\/g, '/');
+  if (BASELINE_PROTECTED[_rel]) return 'protected';
   let html; try { html = fs.readFileSync(fp, 'utf8'); } catch (e) { return 'skip'; }
   if (html.indexOf('lesson-body') === -1) return 'skip';
+  if (html.indexOf('<!-- depth-enrich:start -->') !== -1) return 'protected-enrich';
   // strip the lesson-toc block so the TOC lane can rebuild it.
   html = html.replace(/<!-- lesson-toc --><style>[\s\S]*?<\/style><nav class="lesson-toc">[\s\S]*?<\/nav>\s*/g, '');
   const lb = html.indexOf('<div class="lesson-body"'); if (lb < 0) return 'skip';
