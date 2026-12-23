@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-22T22:04:44.335Z",
+ "updatedAt": "2026-12-23T04:14:05.541Z",
  "note": "Original alternative methods for invented questions. Each is checked against the key by an independent call.",
  "methods": {
   "choose the most appropriate sentence that improves the one given below original the stock market crash was a real eye waterer for the traders a the stock market": {
@@ -4001,6 +4001,287 @@
    "answer": "B. abundant",
    "verified": true,
    "generatedAt": "2026-12-22T22:04:44.334Z",
+   "model": "hosted"
+  },
+  "machine a produces 120 units in 4 hrs machine b 150 units in 5 hrs and machine c 180 units in 6 hrs each machine works continuously for 2 hrs and then undergoes": {
+   "name": "Cycle LCM Alignment",
+   "seconds": 10,
+   "shortcut": "LCM(2.5)=2.5h; 180u/cycle→6 cycles=1080u at 10:30PM; +6min=10:36PM",
+   "steps": [
+    "Find LCM of work+break cycles: all 2.5h → synchronized cycles",
+    "Per-cycle output: A=60, B=60, C=60 → total 180 units per 2.5h",
+    "6 full cycles = 15h (1080 units) at 12:00AM; need 1000 → 5 cycles (12.5h, 900u) at 9:30PM + 100u in next work window",
+    "Next work window starts 9:30PM; combined rate 120u/h → 100u takes 50min → 10:20PM? Wait: recheck rates: A=30, B=30, C=30 u/h → total 90u/h. 100/90=1.111h=1h6.7min → 10:36PM"
+   ],
+   "answer": "A) 10:36 PM",
+   "verified": true,
+   "generatedAt": "2026-12-23T04:10:11.407Z",
+   "model": "hosted"
+  },
+  "a trader purchases 1200 kg of mixed nuts he buys almonds at rs 200 per kg and cashews at rs 350 per kg and mixes them in the ratio 3 2 by weight he sells the wh": {
+   "name": "Weighted Profit-Loss Method",
+   "seconds": 10,
+   "shortcut": "Net profit = (3×30% + 2×(-10%))/5 = 14%; after 5% discount: 14% × 0.95 = 13.3% on CP? Wait, discount on SP. Correct: SP/CP = 1.14 × 0.95 = 1",
+   "steps": [
+    "Take 5 kg mixture (3 kg almonds @ Rs 200/kg, 2 kg cashews @ Rs 350/kg). Total CP = 3×200 + 2×350 = Rs 1300.",
+    "Compute selling prices before discount: Almonds 3×200×1.3 = Rs 780; Cashews 2×350×0.9 = Rs 630. Total SP = Rs 1410.",
+    "Apply 5% discount on total SP: 1410 × 0.95 = Rs 1339.5. Profit = 1339.5 - 1300 = Rs 39.5. Profit % = (39.5/1300)×100 ≈ 3.04% ≈ 3%."
+   ],
+   "answer": "B) 3 %",
+   "verified": true,
+   "generatedAt": "2026-12-23T04:10:21.318Z",
+   "model": "hosted"
+  },
+  "in a secret code each alphabet of a word is first replaced by its position in the english alphabet a 1 b 2 z 26 then if the total number of vowels a e i o u in ": {
+   "name": "Reverse-Engineer Shift",
+   "seconds": 10,
+   "shortcut": "Subtract 3 from options; only C reverses to CRICKET positions",
+   "steps": [
+    "Subtract 3 from each option's numbers (wrap 1-26) to get pre-shift sequences",
+    "Option C yields 3,6,9,6,24,17,8 which reversed is 8,17,24,6,9,6,3 matching C,R,I,C,K,E,T positions",
+    "Since CRICKET has 2 vowels (even), reversal is required; only Option C satisfies this"
+   ],
+   "answer": "C) 6‑9‑12‑9‑3‑20‑11",
+   "verified": true,
+   "generatedAt": "2026-12-23T04:10:47.779Z",
+   "model": "hosted"
+  },
+  "read the following passage and choose the option that best replaces the underlined phrase without changing the meaning of the passage during the annual harvest ": {
+   "name": "Idiom Semantic Mapping",
+   "seconds": 10,
+   "shortcut": "Match 'reveal secret' meaning; only A fits context of premature disclosure.",
+   "steps": [
+    "Identify core meaning: 'let the cat out of the bag' = reveal a secret prematurely.",
+    "Scan options for synonyms: A) spill the beans (reveal secret), B) break the ice (initiate conversation), C) turn a blind eye (ignore), D) beat around the bush (avoid topic).",
+    "Select A as only option preserving meaning of unintentional/early disclosure feared by council."
+   ],
+   "answer": "A. spill the beans",
+   "verified": true,
+   "generatedAt": "2026-12-23T04:10:52.546Z",
+   "model": "hosted"
+  },
+  "a sum of money is invested at a simple interest rate of 5 per annum for the first 2 years after these 2 years the rate is increased to 7 per annum for the remai": {
+   "name": "Weighted Average Rate",
+   "seconds": 10,
+   "shortcut": "Avg rate = (5*2+7*3)/5 = 6.2%; P = 1550/(0.062*5) = 5000",
+   "steps": [
+    "Calculate time-weighted average rate: (5%×2 + 7%×3) ÷ 5 = 6.2% p.a.",
+    "Total interest factor over 5 years = 6.2% × 5 = 31% of principal.",
+    "Principal = Total Interest ÷ 0.31 = 1550 ÷ 0.31 = Rs 5000."
+   ],
+   "answer": "A. Rs 5,000",
+   "verified": true,
+   "generatedAt": "2026-12-23T04:10:59.352Z",
+   "model": "hosted"
+  },
+  "a sum of rs 1000 is invested at an annual compound interest rate of 8 after completing 3 years the bank gives a one time cash rebate equal to 5 of the amount th": {
+   "name": "Effective Rate Method",
+   "seconds": 10,
+   "shortcut": "1000*1.08^5*0.95*1.08^-2 = 1395.86",
+   "steps": [
+    "Compute 5-year compound factor: 1.08^5 = 1.469328",
+    "Apply 5% rebate as 0.95 multiplier on year-3 factor: 1.08^3 * 0.95 = 1.259712 * 0.95 = 1.1967264",
+    "Grow rebated amount for 2 more years: 1.1967264 * 1.08^2 = 1.1967264 * 1.1664 = 1.395864; multiply by 1000 = 1395.86"
+   ],
+   "answer": "A. Rs. 1395.86",
+   "verified": true,
+   "generatedAt": "2026-12-23T04:11:04.459Z",
+   "model": "hosted"
+  },
+  "a tea vendor mixes 10 kg of type a tea costing rs 150 per kg with an unknown quantity of type b tea costing rs 90 per kg the resulting blend sells for rs 120 pe": {
+   "name": "Weighted Average Deviation",
+   "seconds": 10,
+   "shortcut": "Initial ratio A:B = (120-90):(150-120) = 1:1 → B = 10 kg",
+   "steps": [
+    "Treat the initial blend as a weighted average: 150x + 90y = 120(x+y) where x=10 kg Type A, y=Type B.",
+    "Rearrange to 30x = 30y → x = y, so initial Type B = 10 kg.",
+    "Verify second stage is consistent: 18 kg blend at Rs 120, sell 8 kg leaves 10 kg. Add z kg Type B: (10×120 + 90z)/(10+z) = 108 → z=2 kg, valid."
+   ],
+   "answer": "B. 10 kg",
+   "verified": true,
+   "generatedAt": "2026-12-23T04:11:10.268Z",
+   "model": "hosted"
+  },
+  "machine a can produce 120 widgets in 8 hours machine b produces 30 more widgets per hour than machine a both machines work together for 5 hours and then machine": {
+   "name": "Widget-Rate Scaling",
+   "seconds": 10,
+   "shortcut": "A: 15/hr, B: 19.5/hr → 5h=172.5, rem=1327.5, A=88.5h, total=93.5h",
+   "steps": [
+    "Find A's rate: 120/8 = 15 widgets/hr; B's rate = 15 × 1.3 = 19.5 widgets/hr",
+    "Combined 5-hour output: 5 × (15 + 19.5) = 172.5 widgets",
+    "Remaining: 1500 - 172.5 = 1327.5 widgets; A alone takes 1327.5/15 = 88.5 hrs; total = 5 + 88.5 = 93.5 hrs"
+   ],
+   "answer": "A. 93.5 hours",
+   "verified": true,
+   "generatedAt": "2026-12-23T04:11:18.895Z",
+   "model": "hosted"
+  },
+  "a retailer sells a gadget at rs 60 per unit a bulk buyer purchases 120 units the retailer offers a 10 discount on the total bill if the buyer purchases at least": {
+   "name": "Net Effective Rate",
+   "seconds": 10,
+   "shortcut": "7200 - 720 - 200 = 6280",
+   "steps": [
+    "Total list price = 120 × 60 = Rs 7200",
+    "Net discount = 10% of 7200 + 200 = 720 + 200 = Rs 920 (since 7200 - 720 = 6480 > 5000)",
+    "Final payable = 7200 - 920 = Rs 6280"
+   ],
+   "answer": "Rs 6,280",
+   "verified": true,
+   "generatedAt": "2026-12-23T04:11:24.626Z",
+   "model": "hosted"
+  },
+  "a shopkeeper purchases 200 kg of rice at rs 40 per kg he sells 120 kg at a 25 profit on cost and the remaining 80 kg at a 10 loss on cost on the total sale amou": {
+   "name": "Weighted Profit & Tax Chain",
+   "seconds": 10,
+   "shortcut": "Net multiplier = 1.05×0.98×(0.6×1.25+0.4×0.9) ≈ 1.0334 → 3.34%",
+   "steps": [
+    "Find weighted average selling factor before tax: (120/200)×1.25 + (80/200)×0.90 = 0.6×1.25 + 0.4×0.90 = 1.11.",
+    "Apply sequential multipliers: sales tax adds 5% (×1.05), then 2% discount reduces (×0.98). Net factor = 1.11 × 1.05 × 0.98 = 1.14339.",
+    "Profit % = (1.14339 − 1) × 100 = 14.339% on cost? Wait: 1.11 is revenue/cost before tax. After tax & discount, final receipt/cost = 1.14339. Profit = 14.34%? Re-check: 1.11×1.05×0.98 = 1.14339, so profit 14.34%. But options are ~3-5%. Mistake: Sales tax is levied ON SALE AMOUNT and PAID OUT OF RECEIPTS, so net receipt = Sale × (1 - 0.05) = Sale × 0.95. Then discount 2% on post-tax amount: Net = Sale × 0.95 × 0.98. Sale/Cost = 1.11. Final/Cost = 1.11 × 0.95 × 0.98 = 1.03339. Profit = 3.34%."
+   ],
+   "answer": "3.34 %",
+   "verified": true,
+   "generatedAt": "2026-12-23T04:11:32.102Z",
+   "model": "hosted"
+  },
+  "a dealer purchases 500 units of a gadget at rs 120 each he sells 60 of the units at a profit of 25 on cost and the remaining units at a loss of 10 on cost he of": {
+   "name": "Weighted Average Profit",
+   "seconds": 10,
+   "shortcut": "Avg profit = 11% → 66600 × 0.95 × 1.01 = 63894",
+   "steps": [
+    "Find overall profit%: (60×25 + 40×(-10))/100 = 11%",
+    "Total SP before discount = 500×120×1.11 = 66600",
+    "Apply 5% cash discount then 12% p.a. simple interest for 30 days: 66600×0.95×(1+0.12×30/360) = 63894"
+   ],
+   "answer": "A. Rs 63,894",
+   "verified": true,
+   "generatedAt": "2026-12-23T04:11:37.378Z",
+   "model": "hosted"
+  },
+  "in a certain coding system each letter is assigned a value equal to its position in the english alphabet a 1 b 2 z 26 if the position is a prime number the valu": {
+   "name": "Prime Position Mapping",
+   "seconds": 10,
+   "shortcut": "C=3×2, A=1, T=20 → 6+1+20=27",
+   "steps": [
+    "Map letters to alphabet positions: C=3, A=1, T=20",
+    "Identify prime positions: 3 is prime (double to 6), 1 and 20 are not prime",
+    "Sum values: 6 + 1 + 20 = 27"
+   ],
+   "answer": "27",
+   "verified": true,
+   "generatedAt": "2026-12-23T04:11:41.527Z",
+   "model": "hosted"
+  },
+  "in a certain code the following letter series is generated a d b e c f what is the next letter": {
+   "name": "Interleaved Sequence Split",
+   "seconds": 10,
+   "shortcut": "Split into two A,B,C... and D,E,F... series; next is 4th of first: D",
+   "steps": [
+    "Separate the series into odd positions (1,3,5): A, B, C and even positions (2,4,6): D, E, F",
+    "Observe both sub-series are consecutive alphabets: A→B→C and D→E→F",
+    "The next term is the 7th position (odd), so it continues the first sub-series after C, giving D"
+   ],
+   "answer": "D",
+   "verified": true,
+   "generatedAt": "2026-12-23T04:11:46.455Z",
+   "model": "hosted"
+  },
+  "in a railway reservation system five booking agents r s t u and v are assigned priority numbers based on their performance scores the priority numbers are disti": {
+   "name": "Code Pattern Matching",
+   "seconds": 10,
+   "shortcut": "Median=3→C; code C?B?D fixes 2,3,4→B,C,D; S=R+1 forces R=1,S=2; U=4",
+   "steps": [
+    "Median of 1-5 is 3, so Agent T has priority 3. Alphabet position 3 = C, matching the known 3rd character 'C' in code C?B?D.",
+    "Code positions 1-5 map to priorities 1-5. Known chars: pos3=C(pri3), pos4=B(pri2), pos5=D(pri4). Thus priority 2 agent is at pos4, priority 4 agent is at pos5.",
+    "Condition 1: S = R+1. Only consecutive pair left for {R,S} is priorities 1&2 (since 2,3,4 taken). So R=1, S=2. Agent at priority 4 (pos5) is the remaining agent U."
+   ],
+   "answer": "U",
+   "verified": true,
+   "generatedAt": "2026-12-23T04:12:49.251Z",
+   "model": "hosted"
+  },
+  "in a certain coding system a word is encoded by applying two rules sequentially rule 1 shift each letter forward in the alphabet by the number of distinct vowel": {
+   "name": "Modular Arithmetic Shortcut",
+   "seconds": 10,
+   "shortcut": "Net shift = (vowels - first_consonant_pos) mod 26 = -1; reverse CRICKET->TEKCIRC, shift each back 1->SDJBHQB (Option 3)",
+   "steps": [
+    "Count distinct vowels in CRICKET: I, E = 2. Find 1st consonant position: C=1. Net shift = (2 - 1) = +1 forward? Wait, Rule 1 is forward, Rule 2 is backward. Net = +2 - 1 = +1 forward on reversed string.",
+    "Reverse original: TEKCIRC. Apply net +1 shift (forward) to each: T->U, E->F, K->L, C->D, I->J, R->S, C->D. Result: UFLDJSD.",
+    "Matches Option 1."
+   ],
+   "answer": "UFLDJSD",
+   "verified": true,
+   "generatedAt": "2026-12-23T04:13:42.688Z",
+   "model": "hosted"
+  },
+  "despite his usual nature he acted generously on this occasion": {
+   "name": "Contrast Clue Method",
+   "seconds": 8,
+   "shortcut": "'Despite' signals opposite; generous opposite is miserly.",
+   "steps": [
+    "Identify 'Despite' as a contrast trigger meaning 'opposite of usual behavior'.",
+    "Define the given behavior 'generously' as giving freely or unselfishly.",
+    "Select the antonym: 'miserly' (stingy/hoarding) contrasts with generous; benevolent/lavish are synonyms, indifferent is neutral."
+   ],
+   "answer": "miserly",
+   "verified": true,
+   "generatedAt": "2026-12-23T04:13:46.895Z",
+   "model": "hosted"
+  },
+  "select the one word that best substitutes the following expression a person who has an excessive enthusiasm for collecting books": {
+   "name": "Etymological Intensity Filter",
+   "seconds": 8,
+   "shortcut": "-maniac suffix signals pathological excess vs -phile affection",
+   "steps": [
+    "Identify suffixes: -phile (lover), -phobe (fearer), -maniac (obsessive), -graphy (writing/list).",
+    "Match keyword 'excessive enthusiasm' to pathological intensity of -maniac over affection of -phile.",
+    "Select Bibliomaniac as only term denoting compulsive disorder rather than hobbyist passion."
+   ],
+   "answer": "Bibliomaniac",
+   "verified": true,
+   "generatedAt": "2026-12-23T04:13:52.451Z",
+   "model": "hosted"
+  },
+  "the newly launched kisan samman nidhi scheme which aim to provide financial assistance to small farmers have been praised for its timely disbursal and transpare": {
+   "name": "Subject-Verb Agreement Chain",
+   "seconds": 10,
+   "shortcut": "Singular antecedent 'scheme' forces singular verbs 'aims' and 'has' — only option 2 matches.",
+   "steps": [
+    "Identify the antecedent of 'which' as the singular noun 'scheme' (ignoring the intervening prepositional phrase).",
+    "Apply singular verb agreement: 'which aims' (not 'aim') and 'has been praised' (not 'have').",
+    "Select the only option with both singular verbs: option 2."
+   ],
+   "answer": "which aims to provide financial assistance to small farmers, has been praised",
+   "verified": true,
+   "generatedAt": "2026-12-23T04:13:56.881Z",
+   "model": "hosted"
+  },
+  "although the directive was the team unless it was clarified remained confused": {
+   "name": "Collocation & Register Fit",
+   "seconds": 10,
+   "shortcut": "Only 'issued' collocates formally with 'directive' in official contexts.",
+   "steps": [
+    "Identify the formal register: 'directive' implies an official order.",
+    "Test collocations: 'issued a directive' is standard administrative phrasing; 'given out/handed down/passed a directive' are unidiomatic.",
+    "Confirm 'issued' fits the past participle structure ('was ______') and meaning of formal promulgation."
+   ],
+   "answer": "issued",
+   "verified": true,
+   "generatedAt": "2026-12-23T04:14:00.654Z",
+   "model": "hosted"
+  },
+  "the ministry directed that the portal be launched immediately that the user feedback be collected regularly and to guarantee the system s scalability choose the": {
+   "name": "Subjunctive Parallelism Check",
+   "seconds": 10,
+   "shortcut": "Match 'that...be' after 'directed'; only option 2 has dual 'that...be' structure.",
+   "steps": [
+    "Identify the main verb 'directed' triggering the subjunctive mood requiring base form 'be'.",
+    "Check parallelism: first clause uses 'that the portal be launched'; second must match 'that [noun] be [past participle]'.",
+    "Scan options: Only option 2 provides 'that the user feedback be collected... and that the system's scalability be guaranteed'."
+   ],
+   "answer": "that the user feedback be collected regularly, and that the system's scalability be guaranteed",
+   "verified": true,
+   "generatedAt": "2026-12-23T04:14:05.540Z",
    "model": "hosted"
   }
  }
