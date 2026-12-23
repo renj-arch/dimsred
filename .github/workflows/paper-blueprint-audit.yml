@@ -1,0 +1,66 @@
+name: Paper Blueprint Audit
+
+# Checks generated full-length papers and planned practice sets against
+# data/exam-blueprints.json (totals, marks, duration, section quotas, malformed
+# questions) and commits the baseline used by the deploy ratchet.
+on:
+  schedule:
+    - cron: '41 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: paper-blueprint-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.PAT }}
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: |
+            /*
+            !/data/questions
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Repair stale marks/duration fields against blueprints
+        run: node scripts/repair-paper-blueprints.js
+
+      - name: Rebuild repaired paper pages
+        run: |
+          node scripts/build-papers.js || true
+          node scripts/build-full-papers.js || true
+
+      - name: Audit papers against blueprints
+        run: node scripts/audit-paper-blueprints.js --update-baseline || true
+
+      - name: Commit audit report
+        run: |
+          git config user.name "dimsred-bot"
+          git config user.email "bot@vlymbooq.qzz.io"
+          git add -A
+          git add -f data/paper-blueprint-audit.json
+          if git diff --cached --quiet; then echo "no blueprint changes"; exit 0; fi
+          git commit -m "audit: paper blueprint coverage report $(date +'%Y-%m-%d')"
+          for i in 1 2 3; do
+            if git push origin HEAD:main; then echo "pushed"; exit 0; fi
+            sleep 5
+            git fetch origin main --filter=blob:none 2>/dev/null || true
+            if ! git -c rebase.autoStash=true rebase FETCH_HEAD >/dev/null 2>&1; then
+              git rebase --abort >/dev/null 2>&1 || true
+              git merge --no-edit -X ours FETCH_HEAD >/dev/null 2>&1 || true
+            fi
+          done
+          echo "::error::could not push blueprint audit report"
+          exit 1

@@ -215,6 +215,10 @@ jobs:
           # Claim ratchet: fabricated institutions/policies already in the baseline do not
           # block the deploy, but a newly introduced hard-error claim fails here.
           node scripts/audit-lesson-claims.js --ratchet
+
+          # Blueprint ratchet: legacy papers in the baseline do not block, a
+          # newly generated paper that breaks its exam blueprint fails here.
+          node scripts/audit-paper-blueprints.js --ratchet
           node scripts/lib/content-baseline-guard.test.js
           # Flowchart relation store: every arrow must be authored or carry an
           # evidence sentence. A missing or malformed store leaves the page with
