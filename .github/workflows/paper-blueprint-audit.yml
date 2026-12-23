@@ -34,6 +34,14 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Repair stale marks/duration fields against blueprints
+        run: node scripts/repair-paper-blueprints.js
+
+      - name: Rebuild repaired paper pages
+        run: |
+          node scripts/build-papers.js || true
+          node scripts/build-full-papers.js || true
+
       - name: Audit papers against blueprints
         run: node scripts/audit-paper-blueprints.js --update-baseline || true
 
@@ -41,6 +49,7 @@ jobs:
         run: |
           git config user.name "dimsred-bot"
           git config user.email "bot@vlymbooq.qzz.io"
+          git add -A
           git add -f data/paper-blueprint-audit.json
           if git diff --cached --quiet; then echo "no blueprint changes"; exit 0; fi
           git commit -m "audit: paper blueprint coverage report $(date +'%Y-%m-%d')"
