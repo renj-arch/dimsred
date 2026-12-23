@@ -47,6 +47,7 @@ async function dedupeFile(fp) {
   if (BASELINE_PROTECTED[_rel]) return 'protected';
   let html; try { html = fs.readFileSync(fp, 'utf8'); } catch (e) { return 'skip'; }
   if (html.indexOf('lesson-body') === -1) return 'skip';
+  if (html.indexOf('<!-- depth-enrich:start -->') !== -1) return 'protected-enrich';
   // strip the lesson-toc block so the TOC lane can rebuild it.
   html = html.replace(/<!-- lesson-toc --><style>[\s\S]*?<\/style><nav class="lesson-toc">[\s\S]*?<\/nav>\s*/g, '');
   const lb = html.indexOf('<div class="lesson-body"'); if (lb < 0) return 'skip';
