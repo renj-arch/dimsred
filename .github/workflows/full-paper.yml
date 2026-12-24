@@ -137,6 +137,7 @@ jobs:
           NODE_OPTIONS=--max-old-space-size=4096 node scripts/build-paper-pdf.js ${SLUG:+--slug="$SLUG"}
 
       - name: Blueprint coverage gate
+        id: blueprint_gate
         if: steps.lane.outcome == 'success'
         run: node scripts/audit-paper-blueprints.js --recent-days=2
 
@@ -145,7 +146,7 @@ jobs:
         run: NODE_OPTIONS=--max-old-space-size=4096 node scripts/generate-sitemap.js || true
 
       - name: Commit generated papers
-        if: always()
+        if: always() && steps.blueprint_gate.outcome != 'failure'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
