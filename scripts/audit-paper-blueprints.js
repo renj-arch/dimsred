@@ -182,8 +182,12 @@ function main() {
     if (fresh.length) process.exit(1);
     process.exit(0);
   }
-  fs.mkdirSync(path.dirname(REPORT), { recursive: true });
-  fs.writeFileSync(REPORT, JSON.stringify(report, null, 2) + '\n', 'utf8');
+  // Gate runs (e.g. --recent-days=2 in daily-papers) must never overwrite the
+  // committed full baseline report; only the dedicated audit workflow writes it.
+  if (!recentDays) {
+    fs.mkdirSync(path.dirname(REPORT), { recursive: true });
+    fs.writeFileSync(REPORT, JSON.stringify(report, null, 2) + '\n', 'utf8');
+  }
   console.log('[blueprint] scanned=' + report.scanned + ' audited=' + report.audited + ' passed=' + report.passed + ' failed=' + report.failed + ' legacySkipped=' + report.legacySkipped + (recentDays ? ' recentDays=' + recentDays + ' skippedOld=' + skippedRecent : ''));
   for (const r of failed.slice(0, 30)) {
     console.log('  FAIL ' + r.file + ' [' + r.pattern + '] ' + r.errors.map((e) => e.code + ': ' + e.detail).join(' | '));
