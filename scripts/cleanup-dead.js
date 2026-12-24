@@ -1,3 +1,6 @@
+// DISABLED by owner request (2026-12-24): this script deletes or removes content.
+// It exits without changing anything unless ALLOW_CLEANUP=1 is explicitly set.
+if (process.env.ALLOW_CLEANUP !== '1') { console.log('[disabled] ' + require('path').basename(__filename) + ': deletion/cleanup skipped'); process.exit(0); }
 const fs = require('fs');
 const path = require('path');
 
