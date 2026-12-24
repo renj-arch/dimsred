@@ -3248,11 +3248,12 @@ function generateInputOutputQuestion(diff) {
   var step1 = steps[si](nums);
   var step2 = steps[si](step1);
   var step3 = steps[si](step2);
-  var stepsArr = [nums.join(' '), step1.join(' '), step2.join(' '), step3.join(' ')];
+  var step4 = steps[si](step3);
+  var stepsArr = [nums.join(' '), step1.join(' '), step2.join(' '), step3.join(' '), step4.join(' ')];
   var qType = rand(0, 2);
   var q, a, hint;
   if (qType === 0) {
-    var stepN = rand(2, 4);
+    var stepN = rand(3, 4);
     q = 'Input: '+nums.join(' ')+'<br>Step 1: '+step1.join(' ')+'<br>Step 2: '+step2.join(' ')+'<br>What is Step '+stepN+'?';
     a = stepsArr[stepN];
     hint = 'Each step, the '+opDesc[si]+'. Continue the pattern.';
@@ -3275,8 +3276,31 @@ function generateInputOutputQuestion(diff) {
     a = String(c);
     hint = 'Track when the sequence becomes fully sorted.';
   }
-  var opts = [a];
-  for (var _g=0; _g<50 && opts.length<4; _g++) { var r = a + rand(-5, 5); if (opts.indexOf(r) < 0 && r > 0) opts.push(r); }
+  var opts = [String(a)];
+  if (qType === 2) {
+    var base = parseInt(a, 10) || 0;
+    for (var dd = 1; dd <= 12 && opts.length < 4; dd++) {
+      var cands = [base - dd, base + dd];
+      for (var cc = 0; cc < cands.length && opts.length < 4; cc++) {
+        if (cands[cc] > 0 && opts.indexOf(String(cands[cc])) < 0) opts.push(String(cands[cc]));
+      }
+    }
+  } else {
+    for (var k = 0; k < stepsArr.length && opts.length < 4; k++) {
+      if (stepsArr[k] !== String(a) && opts.indexOf(stepsArr[k]) < 0) opts.push(stepsArr[k]);
+    }
+    var parts = String(a).split(' ');
+    for (var tries = 0; opts.length < 4 && tries < 40; tries++) {
+      var p2 = parts.slice();
+      var pidx = rand(0, p2.length - 1);
+      var v2 = parseInt(p2[pidx], 10) + (rand(0, 1) ? 1 : -1) * rand(1, 9);
+      if (!(v2 > 0)) v2 = Math.abs(v2) + 1;
+      p2[pidx] = String(v2);
+      var cand = p2.join(' ');
+      if (opts.indexOf(cand) < 0) opts.push(cand);
+    }
+  }
+  while (opts.length < 4) opts.push('Step ' + (opts.length + 1));
   shuffle(opts);
   return { question: q, answer: a, options: opts, hint: hint, timeLimit: 30, type:'reasoning', techniqueLabel:'Input-Output: '+opDesc[si], intuition:'Each step reverses or applies a consistent operation. Track one element to find the pattern.' };
 }
@@ -3974,6 +3998,8 @@ function generateStatementArgumentQuestion(diff, layer) {
     opts=[item.strong, item.weak, 'Both are strong', 'Neither is strong']; shuffle(opts);
     answer=item.strong; qText='Statement: '+item.stmt+'<br>Which argument is strong?';
   }
+  if (opts.length < 4 && opts.indexOf('Cannot be determined') < 0) opts.push('Cannot be determined');
+  while (opts.length < 4) opts.push('None of these');
   return { question:qText, answer:answer, options:opts, hint:'A strong argument is directly relevant and substantial', timeLimit:12, type:'reasoning', techniqueLabel:'Statement Argument', intuition:'Strong arguments are directly relevant, significant, and based on facts. Weak arguments are vague, emotional, or irrelevant.' };
 }
 
