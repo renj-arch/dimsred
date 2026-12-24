@@ -8,7 +8,10 @@ var dataDir = path.join(root, 'papers-data');
 
 var QUESTION_COUNTS = { cgl: 15, rbi: 15, jee: 15, neet: 15, gate: 15, agniveer: 15, upsc: 15, 'ibps-po': 15, 'sbi-clerk': 15, 'ssc-gd': 15, ctet: 15, nda: 15, cds: 15, clat: 15, apfc: 15 };
 var MIN_BANK_SIZE = { cgl: 30, rbi: 30, jee: 30, neet: 30, gate: 30, agniveer: 30, upsc: 30, 'ibps-po': 30, 'sbi-clerk': 30, 'ssc-gd': 30, ctet: 30, nda: 30, cds: 30, clat: 30, apfc: 40 };
-var EXAMS = ['cgl', 'rbi', 'jee', 'neet', 'gate', 'agniveer', 'upsc', 'ibps-po', 'sbi-clerk', 'ssc-gd', 'ctet', 'nda', 'cds', 'clat', 'apfc'];
+var EXAMS = ['cgl', 'rbi', 'jee', 'neet', 'gate', 'agniveer', 'upsc', 'ibps-po', 'sbi-clerk', 'ssc-gd', 'ctet', 'nda', 'cds', 'clat', 'apfc', 'english', 'rrb-station-master', 'engineering', 'polytechnic'];
+// Exams whose bank is seeded from authored course questions (no model lane yet):
+// allow their source:"course" questions to fill the practice set.
+var COURSE_SOURCE_EXAMS = { english: 1, 'rrb-station-master': 1, engineering: 1, polytechnic: 1 };
 
 function shuffle(arr) {
   for (var i = arr.length - 1; i > 0; i--) {
@@ -82,7 +85,7 @@ function pickQuestions(bank, count) {
 // a short set. Only questions written by the model lane are eligible: a
 // daily set is never padded with older bank or extracted items. If a section
 // pool cannot supply its share the whole paper is skipped, visibly.
-function pickProportionalQuestions(bank, plan) {
+function pickProportionalQuestions(bank, plan, allowCourse) {
   var unused = getUnusedQuestions(bank);
   var picked = [];
   var used = {};
@@ -90,7 +93,7 @@ function pickProportionalQuestions(bank, plan) {
     var p = plan[i];
     var def = { name: p.name, bank: p.bank };
     var candidates = unused.filter(function (q) {
-      if (q.source !== 'model') return false;
+      if (q.source !== 'model' && !(allowCourse && q.source === 'course')) return false;
       return !used[q.id] && examBlueprint.sectionAccepts(def, q.section);
     });
     if (candidates.length < p.count) {
@@ -173,7 +176,7 @@ function generatePaper(folder) {
   var blueprints = examBlueprint.load(root);
   var pattern = examBlueprint.paperForDaily(blueprints, folder, setNumber);
   var plan = examBlueprint.allocate(count, pattern.sections);
-  var questions = pickProportionalQuestions(bank, plan);
+  var questions = pickProportionalQuestions(bank, plan, !!COURSE_SOURCE_EXAMS[folder]);
   if (!questions) {
     console.log('  SKIPPED ' + title + ': section pools are short for the real ' + pattern.name + ' pattern');
     return;
