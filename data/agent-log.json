@@ -1,54 +1,6 @@
 {
  "runs": [
   {
-   "at": "2026-12-23T00:43:07.837Z",
-   "model": "qwen3.5:9b",
-   "totalFixes": 0,
-   "byAgent": [
-    {
-     "agent": "mainsfresh",
-     "count": 0
-    }
-   ],
-   "details": []
-  },
-  {
-   "at": "2026-12-23T00:45:31.161Z",
-   "model": "qwen3.5:9b",
-   "totalFixes": 0,
-   "byAgent": [
-    {
-     "agent": "proposals",
-     "fixes": [
-      {
-       "kind": "proposal",
-       "fix": "Create 3 new single-click practice sets from invented pool difficulty tiers",
-       "detail": "Only 2 exam sets exist (ssc-je, ssc-je-production, updated 2026-10-18). Invented pool has 1,248 questions across 4 difficulty levels (easy: 431, moderate: 339, hard: 264, veryhard: 214) — enough for new curated sets.",
-       "text": "Add a Node script (`scripts/build-practice-sets.js`) that reads `data/invented-pool.json`, filters by difficulty, and generates 3 new static HTML practice sets (e.g., `practice-easy.html`, `practice-mixed.html`, `practice-hard.html`) with 20 questions each. Wire into GitHub Actions `build` step. Update `index.html` with links. No new dependencies."
-      },
-      {
-       "kind": "proposal",
-       "fix": "Automate daily-wiki-fill pipeline restart after 2 consecutive stalled runs",
-       "detail": "Fault board shows 2 active 'Corpus fill run in progress' faults (#853, #851) at 2026-12-23T06:23Z, plus 136 unchanged faults. Pipeline stalls silently without recovery.",
-       "text": "Add a GitHub Actions workflow (`daily-wiki-fill-watchdog.yml`) scheduled every 6 hours that checks `data/faults.json` for `daily-wiki-fill` runs older than 4 hours with 'in progress' status. If found, cancel the run via `gh api` and re-trigger the fill workflow. Log action to `data/agent-log.json`. Uses existing `GITHUB_TOKEN` — no secrets."
-      },
-      {
-       "kind": "proposal",
-       "fix": "Add console error capture to CI browser test and fail on new errors",
-       "detail": "Browser test (2026-12-23T01:40Z) shows 28 consoleErrors across pages but still passes. No mechanism to detect regressions. Homepage and Ask Engine skip quiz flow due to missing Next button (already tracked).",
-       "text": "Modify the Playwright test script (`tests/browser.test.js`) to collect `page.on('console')` errors, filter out known benign ones (e.g., 'env-missing' for writer-model), and fail the job if new error strings appear. Store baseline error signatures in `data/console-error-baseline.json`. Update GitHub Actions `test` job to upload artifact on failure."
-      },
-      {
-       "kind": "proposal",
-       "fix": "Surface invented pool difficulty distribution on mains page as filterable tags",
-       "detail": "Mains page has only 19 hand-authored + 253 frozen AI questions (last writer run 45.9 days ago). Invented pool has 1,248 questions with clear difficulty breakdown (easy: 431, moderate: 339, hard: 264, veryhard: 214) but no UI exposure.",
-       "text": "Add a client-side filter bar to `mains.html` using vanilla JS: read `data/invented-pool-summary.json` (generated at build), render 4 badge buttons (Easy, Moderate, Hard, Very Hard) with counts. On click, fetch and render matching questions from `data/invented-pool.json` via `fetch()` — no server, static files only. Keeps 'unreviewed practice material' label intact."
-      }
-     ]
-    }
-   ]
-  },
-  {
    "at": "2026-12-23T14:51:12.504Z",
    "model": "qwen3.5:9b",
    "totalFixes": 4,
@@ -303,8 +255,90 @@
      ]
     }
    ]
+  },
+  {
+   "at": "2026-12-24T07:54:30.844Z",
+   "model": "qwen3.5:9b",
+   "totalFixes": 0,
+   "byAgent": [
+    {
+     "agent": "proposals",
+     "count": 0
+    }
+   ],
+   "details": [
+    {
+     "agent": "proposals",
+     "fixes": [
+      {
+       "kind": "proposal-error",
+       "fix": "Proposal pass failed — see the run log",
+       "detail": "local Ollama is not reachable at 127.0.0.1:11434 (this runner has no local model installed)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "2026-12-24T08:49:11.406Z",
+   "model": "rule-based (no LLM)",
+   "totalFixes": 564,
+   "byAgent": [
+    {
+     "agent": "selfcheck",
+     "count": 564
+    }
+   ],
+   "details": [
+    {
+     "agent": "selfcheck",
+     "fixes": [
+      {
+       "page": "Dashboard",
+       "fix": "Runtime: Cannot read properties of undefined (reading 'dashboard.html')",
+       "kind": "runtime"
+      },
+      {
+       "page": "agniveer/mock-tests/full-2026-11-07-agniveer-cee.html",
+       "fix": "Nav: \"AGNIVEER\" → /agniveer/ (was ../index.html)"
+      },
+      {
+       "page": "agniveer/mock-tests/full-2026-11-16-agniveer-cee.html",
+       "fix": "Nav: \"AGNIVEER\" → /agniveer/ (was ../index.html)"
+      },
+      {
+       "page": "agniveer/mock-tests/full-2026-12-04-agniveer-cee.html",
+       "fix": "Nav: \"AGNIVEER\" → /agniveer/ (was ../index.html)"
+      },
+      {
+       "page": "agniveer/mock-tests/full-2026-12-21-agniveer-cee.html",
+       "fix": "Nav: \"AGNIVEER\" → /agniveer/ (was ../index.html)"
+      },
+      {
+       "page": "agniveer/papers/practice-set-01.html",
+       "fix": "CSP script-src lacked unsafe-inline while page uses inline scripts — all page JS was dead; added it"
+      },
+      {
+       "page": "agniveer/papers/practice-set-13.html",
+       "fix": "CSP script-src lacked unsafe-inline while page uses inline scripts — all page JS was dead; added it"
+      },
+      {
+       "page": "agniveer/papers/practice-set-14.html",
+       "fix": "CSP script-src lacked unsafe-inline while page uses inline scripts — all page JS was dead; added it"
+      },
+      {
+       "page": "agniveer/papers/practice-set-15.html",
+       "fix": "CSP script-src lacked unsafe-inline while page uses inline scripts — all page JS was dead; added it"
+      },
+      {
+       "page": "agniveer/papers/practice-set-16.html",
+       "fix": "CSP script-src lacked unsafe-inline while page uses inline scripts — all page JS was dead; added it"
+      }
+     ]
+    }
+   ]
   }
  ],
- "lastRun": "2026-12-24T01:25:55.508Z",
+ "lastRun": "2026-12-24T08:49:11.406Z",
  "model": "qwen3.5:9b"
 }
