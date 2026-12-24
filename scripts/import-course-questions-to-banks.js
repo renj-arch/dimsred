@@ -105,8 +105,24 @@ function optionLetter(s) {
 // single "General Studies" bucket gave the micro-test only 3 topics; map each
 // course subject to its own section instead.
 var UPSC_SECTIONS = ['General Studies', 'Polity', 'History', 'Geography', 'Economy', 'Environment & Ecology', 'Science & Technology', 'Art & Culture', 'Governance', 'International Relations', 'Society', 'Ethics', 'Current Affairs', 'CSAT', 'Optional Subjects'];
-function upscSection(subject) {
+function upscSection(subject, lesson) {
   var s = String(subject || '').toLowerCase();
+  var generic = !s || /^(general knowledge|general awareness|general studies|static gk|current affairs)$/.test(s);
+  if (generic) {
+    var lab = String(lesson || '').toLowerCase().split('/').pop().replace(/\.html$/, '');
+    if (/polity|constitution|judiciary|union-executive|constitutional-bodies|parliament|fundamental/.test(lab)) return 'Polity';
+    if (/environment|ecology|climate|biodiversity/.test(lab)) return 'Environment & Ecology';
+    if (/governance|accountability/.test(lab)) return 'Governance';
+    if (/international-relations|(^|-)ir-/.test(lab)) return 'International Relations';
+    if (/social-issues|society/.test(lab)) return 'Society';
+    if (/ethics|human-values|attitude|probity|emotional-intelligence|public-service-values/.test(lab)) return 'Ethics';
+    if (/geograph/.test(lab)) return 'Geography';
+    if (/history|ancient|medieval|modern-india|world-history/.test(lab)) return 'History';
+    if (/econom|fiscal|monetary|inflation|infrastructure|agriculture|external-sector|financial-markets/.test(lab)) return 'Economy';
+    if (/science|technology|digital|space|nuclear|biotech/.test(lab)) return 'Science & Technology';
+    if (/art|culture|heritage|literature|dance|music|architecture/.test(lab)) return 'Art & Culture';
+    if (/current-affairs/.test(lab)) return 'Current Affairs';
+  }
   if (/general knowledge|general awareness|general studies|static gk/.test(s)) return 'General Studies';
   if (/polity|constitution/.test(s)) return 'Polity';
   if (/history/.test(s)) return 'History';
@@ -208,7 +224,7 @@ function main() {
     questions.filter(function (q) { return String(q._exam || '').toLowerCase() === exam; }).forEach(function (q) {
       var text = String(q.q || '').replace(/\s+/g, ' ').trim();
       if (text.length < 8 || used[norm(text)]) { skipped++; return; }
-      var section = exam === 'upsc' ? upscSection(q.subject) : sectionFor(exam, q.subject, sections);
+      var section = exam === 'upsc' ? upscSection(q.subject, q._lesson) : sectionFor(exam, q.subject, sections);
       if (!section) { skipped++; return; }
       var rawOpts = Array.isArray(q.opts) ? q.opts : [];
       if (rawOpts.length < 2 || rawOpts.length > 5) { skipped++; return; }
