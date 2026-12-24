@@ -46,7 +46,11 @@ var EXAM_META = {
   ctet: { name: 'CTET', sections: ['Child Development & Pedagogy', 'Environmental Studies', 'Quantitative Aptitude', 'Language'] },
   nda: { name: 'NDA', sections: ['Mathematics', 'General Knowledge'] },
   cds: { name: 'CDS', sections: ['English Language', 'General Knowledge', 'Mathematics'] },
-  clat: { name: 'CLAT', sections: ['English Language', 'Current Affairs & GK', 'Reasoning', 'Quantitative Aptitude'] }
+  clat: { name: 'CLAT', sections: ['English Language', 'Current Affairs & GK', 'Reasoning', 'Quantitative Aptitude'] },
+  english: { name: 'English Language', sections: ['English Language'] },
+  'rrb-station-master': { name: 'RRB Station Master', sections: ['General Awareness', 'Mathematics', 'Reasoning'] },
+  engineering: { name: 'Engineering', sections: ['Engineering'] },
+  polytechnic: { name: 'Polytechnic', sections: ['Polytechnic'] }
 };
 
 // Course questions carry the lesson's subject label. Map those labels onto the
