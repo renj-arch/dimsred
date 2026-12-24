@@ -23,7 +23,12 @@ function badQuestion(q) {
   if (opts.some((o) => !o)) return 'empty option';
   if (new Set(opts.map(norm)).size !== opts.length) return 'duplicate options';
   var letters = opts.map(function (o) { return String(o).trim().toUpperCase(); });
-  if (letters.join('') === 'ABCD') return 'placeholder options';
+  if (letters.join('') === 'ABCD') {
+    // Options A/B/C/D are legitimate when the stem asks which labelled part /
+    // person (A, B, C, D) is the answer (error-spotting, ranking, seating).
+    const labelled = /\bA\b/.test(text) && /\bB\b/.test(text) && /\bC\b/.test(text) && /\bD\b/.test(text);
+    if (!labelled) return 'placeholder options';
+  }
   // "1, 2, 3, 4" is a legitimate option set for "how many statements are correct" questions.
   if (opts.every(function (o) { return /^option [a-d]$/i.test(String(o).trim()); })) return 'placeholder options';
   if (!raw.some((o) => o && o.correct === true) && q.correct == null && q.answer == null) return 'no answer key';
