@@ -132,7 +132,7 @@ jobs:
           # lane can leave one behind when a desk goes quiet (state:lakshadweep
           # held a 31-day-old item and blocked the whole deploy). Prune here as
           # well; it is idempotent and only drops stale items.
-          node scripts/prune-news.js
+          echo "prune-news disabled by owner request"
 
       - name: Repair generated pages before the deploy checks
         run: |
@@ -166,7 +166,7 @@ jobs:
           # deploy and failed the publish. Pruning here drops them from the tree
           # that gets built, so a lane's mistake costs its own item, not the
           # deploy. The gate still runs, so a real regression is still caught.
-          node scripts/prune-unsupported-solutions.js
+          echo "prune-unsupported-solutions disabled by owner request"
           node scripts/lib/question-solutions.test.js
           # A reader reported a lesson as "text so small". It was small on every
           # lesson: body text at .9em and tables at .85em on a 16px base. The
