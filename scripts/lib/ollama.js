@@ -666,8 +666,8 @@ async function callLLMOnce(messages, opts) {
       log('served by NVIDIA NIM ' + LAST_MODEL_ID);
       return nv;
     } catch (e) {
-      if (/DEGRADED/i.test(String(e.message))) NVIDIA_DEAD = true;
-      log('NVIDIA NIM failed (' + e.message + ') - ' + (NVIDIA_DEAD ? 'disabled for this run' : 'trying the next backend'));
+      if (/DEGRADED|HTTP 404|playground-only/i.test(String(e.message))) NVIDIA_DEAD = true;
+      log('NVIDIA NIM failed (' + e.message + ') - trying the next backend' + (NVIDIA_DEAD ? ' (NVIDIA disabled for this run)' : ''));
     }
   }
   if (GH_MODELS && GH_TOKEN) {
