@@ -78,6 +78,10 @@ jobs:
           # openrouter route disables it (to isolate that route).
           NVAPI: ${{ inputs.route != 'openrouter' && '1' || '' }}
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          SANDBASE_API_KEY: ${{ secrets.SANDBASE_API_KEY }}
+          GEMINI: '1'
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-2.5-flash' }}
           NVIDIA_MODEL: ${{ inputs.model }}
           OPENROUTER: '1'
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}

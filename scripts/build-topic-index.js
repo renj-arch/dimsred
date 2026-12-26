@@ -20,7 +20,9 @@ var EXAM_NAMES = {
   cgl: 'SSC CGL', rbi: 'RBI Grade B', jee: 'JEE Main', neet: 'NEET UG',
   gate: 'GATE', upsc: 'UPSC CSE', 'ibps-po': 'IBPS PO', 'sbi-clerk': 'SBI Clerk',
   'ssc-gd': 'SSC GD', ctet: 'CTET', agniveer: 'Agniveer', nda: 'NDA',
-  cds: 'CDS', clat: 'CLAT', apfc: 'UPSC APFC'
+  cds: 'CDS', clat: 'CLAT', apfc: 'UPSC APFC',
+  english: 'English Language', 'rrb-station-master': 'RRB Station Master',
+  engineering: 'Engineering', polytechnic: 'Polytechnic'
 };
 
 var previous = null;
@@ -48,13 +50,15 @@ for (var f of files) {
 
   var sections = {};
   for (var q of raw.questions) {
+    if (!q || !q.text) continue;
     var sec = q.section || 'General';
     if (!sections[sec]) sections[sec] = [];
+    var qOpts = Array.isArray(q.options) ? q.options : [];
     sections[sec].push({
       id: q.id,
       text: q.text,
-      options: q.options.map(function(o) { return { label: o.label, text: o.text }; }),
-      answer: q.options.findIndex(function(o) { return o.correct; }),
+      options: qOpts.map(function(o) { o = o || {}; return { label: o.label, text: o.text || o.t || '' }; }),
+      answer: qOpts.findIndex(function(o) { return o && o.correct; }),
       solution: q.solution || ''
     });
   }
