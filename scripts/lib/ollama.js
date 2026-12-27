@@ -139,11 +139,42 @@ let _trRR = 0;
 // Opt in per lane with GEMINI=1.
 const GEMINI = process.env.GEMINI === '1';
 const GEMINI_KEY = process.env.GEMINI_API_KEY || '';
-const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+// Ordered model fallback: if one Gemini model is retired (404 / no longer
+// available), the router automatically tries the next reliable/newest model
+// and remembers the working one for the rest of the run. Set GEMINI_MODEL
+// to pin a model if needed; it is tried first and falls back on retirement.
+const GEMINI_DEFAULT_MODELS = ['gemini-3.5-flash-lite', 'gemini-3-flash-preview', 'gemini-3.5-flash', 'gemini-3.8-flash'];
+const GEMINI_MODELS = (function () {
+  const env = String(process.env.GEMINI_MODEL || '').trim();
+  const list = [];
+  if (env) list.push(env);
+  GEMINI_DEFAULT_MODELS.forEach(function (m) { if (list.indexOf(m) === -1) list.push(m); });
+  return list;
+})();
+let GEMINI_MODEL = GEMINI_MODELS[0];
 const GEMINI_URL = process.env.GEMINI_URL ||
   'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions';
-function callGemini(messages, opts) {
-  return callOpenAICompatible('Gemini', GEMINI_URL, GEMINI_KEY, GEMINI_MODEL, messages, opts, null, null);
+async function callGemini(messages, opts) {
+  let lastErr = null;
+  const order = [GEMINI_MODEL].concat(GEMINI_MODELS.filter(function (m) { return m !== GEMINI_MODEL; }));
+  for (let i = 0; i < order.length; i++) {
+    const model = order[i];
+    try {
+      const out = await callOpenAICompatible('Gemini', GEMINI_URL, GEMINI_KEY, model, messages, opts, null, null);
+      if (GEMINI_MODEL !== model) log('Gemini: using ' + model + ' (reliable/latest available)');
+      GEMINI_MODEL = model;
+      return out;
+    } catch (e) {
+      lastErr = e;
+      const msg = String(e.message || '');
+      if (/404|not found|no longer available|not available|models\/gemini|unsupported/i.test(msg)) {
+        log('Gemini model ' + model + ' unavailable - trying next model');
+        continue;
+      }
+      throw e;
+    }
+  }
+  throw lastErr || new Error('Gemini: no available model');
 }
 
 // Optional Refuseless backend (credit-based, OpenAI-compatible). Gated behind
