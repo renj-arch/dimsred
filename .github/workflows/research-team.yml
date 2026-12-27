@@ -25,7 +25,10 @@ on:
         default: ''
 
 concurrency:
-  group: model-lane
+  # Own group (the header comment always said so): sharing model-lane meant a
+  # scheduled run was cancelled whenever any other model lane queued behind it,
+  # so the research/classical-method lane never ran after 2026-12-22.
+  group: research-team
   cancel-in-progress: false
 
 permissions:
