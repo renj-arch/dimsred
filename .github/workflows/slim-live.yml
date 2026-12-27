@@ -348,6 +348,9 @@ jobs:
           # reference; pages are published without re-injection.
           # node scripts/apply-fact-corrections.js .
           node scripts/inject-audit-legend.js . || true
+          # Unlock text selection/copy for the owner account only
+          # (red835699@gmail.com); other accounts keep the existing restriction.
+          node scripts/inject-owner-copy-unlock.js .
           node scripts/apply-question-fixes.js .
           # Flatten corrupted nested .model-fix spans - DISABLED: this removed the
           # green/amber markers from the live tree. The hardened audit no longer
