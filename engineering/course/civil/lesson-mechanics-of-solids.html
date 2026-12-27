@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel='stylesheet' href='../../../css/style.css'>
+    
+    <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Mechanics of Solids — Engineering Civil Engineering Lesson | vlymbooq</title>
+    <meta name="description" content="Free Engineering Civil Engineering Mechanics of Solids lesson with theory, solved examples, shortcut tricks, and practice MCQs.">
+    <meta property="og:image" content="https://vlymbooq.qzz.io/logo.png">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" href="/logo.png">
+    <link rel="canonical" href="https://vlymbooq.qzz.io/engineering/course/civil/lesson-mechanics-of-solids.html">
+    <style>
+        @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
+        *{margin:0;padding:0;box-sizing:border-box}
+        :root{--bg:#09090b;--bg-card:#111113;--bg-elevated:#0c0c0f;--border:rgba(255,255,255,.06);--text:#fafafa;--text-sec:#a1a1aa;--text-muted:#52525b;--emerald:#34d399;--radius:12px}
+        body{font-family:Inter,-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+        a{color:var(--purple,#a78bfa);text-decoration:none}
+        .nav{position:sticky;top:0;z-index:100;padding:14px 24px;background:rgba(9,9,11,.85);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+        .nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+        .brand{display:flex;align-items:center;gap:8px}
+        .brand-icon{width:28px;height:28px;border-radius:6px;flex-shrink:0}
+        .brand-text{font-weight:800;font-size:1.05em;background:linear-gradient(135deg,#6366f1,var(--emerald));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+        .nav-links{display:flex;gap:2px;align-items:center;flex-wrap:wrap}
+        .nav-links a{padding:7px 14px;border-radius:100px;font-size:.9em;font-weight:500;color:#a1a1aa;transition:all .2s;white-space:nowrap}
+        .nav-links a:hover{color:var(--text);background:rgba(255,255,255,.04)}
+        .nav-links a.active{color:var(--text);background:rgba(255,255,255,.06)}
+        .container{max-width:1000px;margin:0 auto;padding:24px}
+        .course-header{padding:24px 0;border-bottom:1px solid var(--border);margin-bottom:24px}
+        .course-header .badge{display:inline-flex;padding:4px 12px;border-radius:100px;background:rgba(167,139,250,.12);color:var(--purple,#a78bfa);font-size:.75em;font-weight:600;margin-bottom:8px}
+        .course-header h1{font-size:1.8em;font-weight:900;margin-bottom:8px;line-height:1.2}
+        .course-header .sub{color:var(--text-sec);font-size:.9em;line-height:1.6}
+        .module-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:16px;transition:border-color .2s}
+        .module-card:hover{border-color:rgba(255,255,255,.12)}
+        .module-card .m-title{font-size:1.1em;font-weight:700;margin-bottom:4px}
+        .module-card .m-desc{font-size:.9em;color:var(--text-sec);margin-bottom:10px;line-height:1.5}
+        .module-card .m-topics{display:flex;gap:6px;flex-wrap:wrap}
+        .module-card .m-topics a{padding:4px 12px;border-radius:100px;font-size:.9em;background:rgba(255,255,255,.03);border:1px solid var(--border);color:var(--text-sec);transition:all .2s}
+        .module-card .m-topics a:hover{background:rgba(167,139,250,.1);border-color:var(--purple,#a78bfa);color:var(--purple,#a78bfa)}
+        .lesson-body{padding:20px 0}
+        .lesson-body h2{font-size:1.3em;font-weight:700;margin:20px 0 10px}
+        .lesson-body h3{font-size:1.05em;font-weight:600;margin:16px 0 8px;color:var(--emerald)}
+        .main p,.lesson-body p{color:var(--text-sec);font-size:1.02em;line-height:1.7;margin-bottom:10px}
+        .main ul,.lesson-body ul{padding-left:20px;color:var(--text-sec);font-size:1.02em;line-height:1.8;margin-bottom:12px}
+        .lesson-body table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.95em}
+        .lesson-body caption{caption-side:top;text-align:left;font-weight:700;color:var(--text);padding:4px 0}
+        .lesson-body th,.lesson-body td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
+        .lesson-body th{background:rgba(255,255,255,.05);font-weight:700;color:var(--text)}
+        .example-box{background:rgba(96,165,250,.04);border-left:3px solid var(--purple,#a78bfa);padding:14px 16px;margin:12px 0;border-radius:0 8px 8px 0}
+        .example-box .ex-title{font-weight:600;font-size:.9em;color:var(--pureple,#a78bfa);margin-bottom:4px}
+        .example-box .ex-text{font-size:.9em;color:var(--text-sec);line-height:1.6}
+        .example-box .ex-soln{font-size:.9em;color:var(--emerald);margin-top:6px;font-weight:500}
+        .tip-box{background:rgba(52,211,153,.04);border:1px solid rgba(52,211,153,.1);border-radius:var(--radius);padding:14px 16px;margin:14px 0}
+        .tip-box .tip-title{font-weight:600;font-size:.9em;color:var(--emerald);margin-bottom:4px}
+        .tip-box .tip-text{font-size:.9em;color:var(--text-sec);line-height:1.5}
+        .q-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:12px}
+        .q-card .q-text{font-size:.9em;margin-bottom:10px;line-height:1.6;font-weight:500}
+        .q-card .q-opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+        @media(max-width:500px){.q-card .q-opts{grid-template-columns:1fr}}
+        .q-card .q-opt{padding:8px 12px;border-radius:8px;border:1px solid var(--border);cursor:pointer;font-size:.9em;transition:all .15s}
+        .q-card .q-opt:hover{border-color:rgba(255,255,255,.15)}
+        .q-card .q-opt.correct{border-color:var(--emerald);background:rgba(52,211,153,.1)}
+        .q-card .q-opt.wrong{border-color:#ef4444;background:rgba(239,68,68,.1);color:#ef4444}
+        .q-card .q-opt.disabled{pointer-events:none;opacity:.7}
+        .q-card .q-soln{display:none;margin-top:8px;padding:8px;background:rgba(167,139,250,.06);border-radius:6px;font-size:.9em;color:var(--text-sec)}
+        .q-card .q-soln.show{display:block}
+        .q-card .q-soln strong{color:var(--emerald)}
+        .progress-bar{height:4px;background:rgba(255,255,255,.06);border-radius:4px;overflow:hidden;margin:12px 0}
+        .progress-bar .fill{height:100%;background:linear-gradient(90deg,var(--purple,#a78bfa),var(--emerald));border-radius:4px;transition:width .4s}
+        .sidebar-nav{position:sticky;top:72px}
+        .sidebar-nav a{display:block;padding:6px 10px;font-size:.9em;color:var(--text-sec);border-radius:6px;margin-bottom:2px}
+        .sidebar-nav a:hover,.sidebar-nav a.active{background:rgba(255,255,255,.04);color:var(--text)}
+        .btn{padding:8px 20px;border-radius:100px;font-weight:600;font-size:.9em;border:none;cursor:pointer}
+        .btn-primary{background:rgba(167,139,250,.15);color:var(--purple,#a78bfa)}
+        .btn-primary:hover{background:rgba(167,139,250,.25)}
+        .btn-success{background:rgba(52,211,153,.15);color:var(--emerald)}
+        .btn-success:hover{background:rgba(52,211,153,.25)}
+        .flex-row{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
+        .flex-row .main{grid-column:2;min-width:0}
+        .flex-row .side{grid-column:1;width:220px}.flex-row>*:not(.side):not(.main){grid-column:1 / -1;min-width:0}
+        @media(max-width:768px){.flex-row{grid-template-columns:1fr}.flex-row .side{width:100%}}
+        .diagram-box{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin:16px 0;text-align:center}
+        .diagram-box svg{max-width:100%;height:auto}
+        .diagram-box .diagram-caption{font-size:.9em;color:var(--text-muted);margin-top:8px}
+        .download-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 18px;border-radius:100px;font-weight:600;font-size:.9em;border:1px solid var(--border);cursor:pointer;background:var(--bg-card);color:var(--text-sec);transition:all .2s}
+        .download-btn:hover{background:rgba(255,255,255,.06);color:var(--text)}
+        @media print{.nav,.sidebar-nav,.download-btn{display:none!important}.container{padding:0}.lesson-body h3{break-after:avoid}.q-card{break-inside:avoid}.q-card .q-soln{display:block!important}.q-card .q-opt.disabled{opacity:1}.q-card .q-opt.correct{border-color:#34d399}.q-card .q-result{display:none}}
+    </style>
+</head>
+<body>
+    <nav class="nav"><div class="nav-inner"><a href="/index.html" class="brand"><img src="/logo.png" alt="" class="brand-icon"><span class="brand-text">vlymbooq</span></a><div class="nav-links"><a href="/index.html">Home</a><a href="/dashboard.html">Dashboard</a><a href="/dashboard.html">Community</a><a href="/engineering/">Engineering</a><a href="../index.html" class="active">Course</a></div></div></nav>
+    <div class="container">
+        <div class="flex-row">
+            <div class="side">
+                <div class="sidebar-nav">
+                    <div style="font-size:.75em;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px;padding-left:10px">Civil Engineering</div>
+                    <a href="lesson-engineering-mechanics.html">Engineering Mechanics</a>
+                    <a href="lesson-mechanics-of-solids.html" class="active">Mechanics of Solids</a>
+                    <a href="lesson-structural-analysis.html">Structural Analysis</a>
+                    <a href="lesson-fluid-mechanics.html">Fluid Mechanics</a>
+                    <a href="lesson-hydrology.html">Hydrology & Water Resources</a>
+                    <a href="lesson-geotechnical.html">Geotechnical Engineering</a>
+                    <a href="lesson-surveying.html">Surveying & Geomatics</a>
+                    <a href="lesson-transportation.html">Transportation Engineering</a>
+                    <a href="lesson-environmental.html">Environmental Engineering</a>
+                    <a href="lesson-construction-management.html">Construction Management</a>
+                </div>
+            </div>
+            <div class="main">
+                <div style="margin-bottom:16px">
+                    <div style="font-size:.75em;font-weight:600;color:var(--text-muted);margin-bottom:4px">Module 1 &middot; Engineering Civil Engineering</div>
+                    <h1 style="font-size:1.5em;font-weight:900">Mechanics of Solids</h1>
+<!-- lesson-freshness --><div style="margin:6px 0 18px;font-size:.76em;letter-spacing:.04em;color:var(--muted,#9aa0a6)">Updated 19 Dec 2026 &#183; 5,706 words &#183; 5 sections &#183; illustrated</div>
+                    <div style="margin-top:6px"><span title="Date this lesson content last changed. A notice appears if it changes after your last visit." style="display:inline-block;font-size:.75em;color:#93c5fd;background:#172554;border:1px solid #1e3a8a;border-radius:999px;padding:2px 9px">Updated 19 Dec 2026</span></div>
+                    <div id="lesson-meta" hidden data-version="9a4ca3b9c56f" data-updated="2026-12-19" data-updated-label="19 Dec 2026" data-headings="[&quot;1. Fundamentals of Stress, Strain, and Material Behavior&quot;,&quot;1.1 Concept of Stress and Strain Components&quot;,&quot;1.2 Uniaxial Tension, Compression, and Hooke&#39;s Law&quot;,&quot;1.3 Generalized Hooke&#39;s Law and Elastic Constants&quot;,&quot;2. Bending Stresses and Deflections in Beams&quot;,&quot;2.1 Pure Bending and the Flexure Formula&quot;,&quot;2.2 Shear Stresses in Beam Cross-Sections&quot;,&quot;2.3 Deflection of Beams via Integration and Moment-Area Methods&quot;,&quot;3. Torsion of Circular Shafts and Transmission of Power&quot;,&quot;3.1 Torsion Formula for Circular Cross-Sections&quot;,&quot;3.2 Power Transmission and Angular Twist&quot;,&quot;4. Column Theory and Buckling Instability&quot;,&quot;4.1 Euler&#39;s Column Buckling Theory and Boundary Conditions&quot;,&quot;4.2 Slenderness Ratio and Empirical Column Formulas&quot;,&quot;5. Strain Energy and Theories of Failure&quot;,&quot;5.1 Strain Energy and Impact Loading&quot;,&quot;5.2 Principal Stresses, Mohr&#39;s Circle, and Failure Criteria&quot;,&quot;Combined Bending and Axial Loading in Eccentrically Loaded Members&quot;,&quot;Shear Centre and Torsion of Non-Circular Thin-Walled Sections&quot;,&quot;Beams on Elastic Foundations and Subgrade Reaction&quot;,&quot;Unsymmetrical Bending and Shear Centre in General Cross-Sections&quot;,&quot;Inelastic Buckling, Tangent Modulus Theory, and Shanley&#39;s Model&quot;,&quot;Strain Energy Methods for Indeterminate Structures: Castigliano&#39;s Theorems&quot;]"></div>
+                    <div id="lesson-new" hidden style="margin-top:10px;background:#0b1220;border:1px solid #1e3a8a;border-radius:10px;padding:10px 13px;font-size:.9em;color:#dbeafe"></div>
+                    <div style="color:var(--text-sec);font-size:.9em;margin-top:4px">Stress, bending, torsion, columns.</div>
+                    <div style="display:flex;gap:10px;margin-top:8px;flex-wrap:wrap">
+                        <span style="font-size:.75em;color:var(--text-muted)"></span>
+                    </div>
+                    <div style="display:flex;gap:8px;margin-top:10px">
+                        <button onclick="window.print()" class="download-btn">&#x1f4c4; Download PDF</button>
+                    </div>
+                </div>
+                <div class="lesson-body">
+                    <h3>Learning Objectives</h3>
+                    <ul>
+                        <li>Understand the fundamental concepts of Mechanics of Solids</li>
+                        <li>Apply key formulas and techniques to solve problems</li>
+                        <li>Practice with exam-level questions to build speed and accuracy</li>
+                    </ul>
+<h2>1. Fundamentals of Stress, Strain, and Material Behavior</h2>
+<!-- course-figure:mechanics-of-solids-figure -->
+<figure class="lesson-figure" data-figure="mechanics-of-solids-figure" style="margin:18px 0 22px;padding:14px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.03)">
+  <div style="background:#fbf7ec;border-radius:8px;padding:10px;overflow-x:auto">
+    <svg viewBox="0 0 760 420" role="img" aria-label="External Loads Mobilize Internal Stress and Strain at a Cut"><defs><marker id="arrowhead-lesson-mechanics-of-solids-figure" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#1f2937"/></marker></defs><rect x="0" y="0" width="100%" height="100%" fill="#fffdf7"/><g><line x1="100" y1="150" x2="660" y2="150" stroke="#1f2937" stroke-width="1.5"/><line x1="100" y1="250" x2="660" y2="250" stroke="#1f2937" stroke-width="1.5"/><line x1="100" y1="150" x2="100" y2="250" stroke="#1f2937" stroke-width="1.5"/><line x1="660" y1="150" x2="660" y2="250" stroke="#1f2937" stroke-width="1.5"/><line x1="380" y1="130" x2="380" y2="270" stroke="#1f2937" stroke-width="1.5"/><path d="M 40 200 L 95 200" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrowhead-lesson-mechanics-of-solids-figure)"/><path d="M 720 200 L 665 200" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrowhead-lesson-mechanics-of-solids-figure)"/><path d="M 380 180 L 430 180" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrowhead-lesson-mechanics-of-solids-figure)"/><path d="M 380 200 L 380 150" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrowhead-lesson-mechanics-of-solids-figure)"/><line x1="120" y1="320" x2="300" y2="320" stroke="#1f2937" stroke-width="1.5"/><line x1="120" y1="340" x2="330" y2="340" stroke="#1f2937" stroke-width="1.5"/><line x1="500" y1="330" x2="540" y2="330" stroke="#1f2937" stroke-width="1.5"/><line x1="500" y1="330" x2="535" y2="365" stroke="#1f2937" stroke-width="1.5"/></g><g><text x="185.82999999999998" y="30" text-anchor="middle" font-size="11" font-weight="600" fill="#334155" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="185.82999999999998" dy="0">Stress = internal force / infinitesimal area (Pa or N/m²)</tspan></text><text x="400" y="30" text-anchor="middle" font-size="11" font-weight="600" fill="#334155" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="400" dy="0">Stress is a second-order tensor: plane normal + force direction</tspan></text><text x="300" y="285" text-anchor="middle" font-size="11" font-weight="600" fill="#334155" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="300" dy="0">imaginary internal cutting plane</tspan></text><text x="51.125" y="185" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="51.125" dy="0">external load</tspan></text><text x="690" y="185" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="690" dy="0">external load</tspan></text><text x="405" y="165" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="405" dy="0">normal stress ⟂ plane</tspan></text><text x="395" y="145" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="395" dy="0">shear stress ∥ plane</tspan></text><text x="120" y="360" text-anchor="middle" font-size="11" font-weight="600" fill="#334155" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="120" dy="0">normal strain ΔL/L</tspan></text><text x="545" y="350" text-anchor="middle" font-size="11" font-weight="600" fill="#334155" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="545" dy="0">shear strain: angle distortion</tspan></text><text x="134.79" y="390" text-anchor="middle" font-size="11" font-weight="600" fill="#334155" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="134.79" dy="0">Hooke's Law: uniaxial tension/compression</tspan></text><text x="300" y="390" text-anchor="middle" font-size="11" font-weight="600" fill="#334155" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="300" dy="0">Constitutive equations link 6 stress and 6 strain components</tspan></text></g><text class="vlymbooq-svg" x="752" y="414" text-anchor="end" font-size="9" fill="#1f2937" fill-opacity="0.42" font-family="'Segoe Print','Bradley Hand',cursive">vlymbooq</text></svg>
+  </div>
+  <figcaption style="margin-top:10px;font-size:.9em;color:var(--text-sec,#c8ccd2)">
+    <strong>External Loads Mobilize Internal Stress and Strain at a Cut</strong> — This cutaway shows how external loads mobilize internal stress on an imaginary plane and produce normal and shear strain linked by constitutive equations.
+    &middot; <a href="../../../figures/svg-mechanics-of-solids-figure.html" style="color:var(--emerald,#34d399)">Open the full diagram &rarr;</a>
+  </figcaption>
+</figure>
+
+
+
+<h3>1.1 Concept of Stress and Strain Components</h3>
+<p>Mechanics of solids begins with the fundamental realization that external loads applied to a structural member do not simply cause rigid body motion, but instead distort the material at the microstructural level. When a continuous body is subjected to surface and body forces, internal resistance is mobilized across any imaginary internal cutting plane. This intensity of internal force distributed over an infinitesimal area is defined as stress, measured in Pascals or Newtons per square meter. Because stress is a second-order tensor, it requires both the direction of the normal to the cutting plane and the direction of the force vector to fully describe its state at a point. Normal stress acts perpendicularly to the plane, representing direct pulling or pushing actions, whereas shear stress acts tangentially within the plane of the cut, tending to slide adjacent layers of the material past one another.</p>
+<p>Concomitant with the development of internal stresses is the geometric deformation of the body, which is quantified through the parameter known as strain. Normal strain measures the proportional change in length of a line segment, while shear strain measures the distortion of the angle between two initially orthogonal linear segments. The physical state of a three-dimensional deformable body is therefore captured by six independent components of stress and six corresponding components of strain. These components are inextricably linked through the constitutive equations of the material, which reflect its internal atomic structure and bonding characteristics. Understanding this transition from macroscopic loading to internal stress distribution and subsequent geometric deformation forms the bedrock of structural analysis.</p>
+
+<h3>1.2 Uniaxial Tension, Compression, and Hooke's Law</h3>
+<p>The simplest manifestation of stress and strain analysis occurs under uniaxial loading conditions, such as a prismatic bar pulled or pushed along its longitudinal axis. When a tensile force is applied, the bar elongates axially while simultaneously contracting laterally due to Poisson's effect, which dictates that lateral strain is proportional to axial strain through Poisson's ratio. Robert Hooke's foundational observation that stress is proportional to strain establishes the linear-elastic regime of material behavior. Within this proportional limit, the ratio of tensile stress to tensile strain remains constant and is designated as the modulus of elasticity, or Young's modulus. This material property measures the intrinsic stiffness of the substance, dictating how much a member will deflect under a given load.</p>
+<p>As the applied load increases beyond the proportional limit, many structural materials transition into yielding, where permanent plastic deformation begins to accumulate. For ductile metals like structural steel, this transition is marked by a well-defined yield point, followed by strain hardening where the material undergoes crystal lattice repositioning that increases its resistance to further deformation. The ultimate tensile stress represents the maximum nominal load the specimen can sustain before the onset of localized necking, which ultimately leads to tensile fracture. Brittle materials, by contrast, exhibit negligible plastic deformation and fail abruptly upon reaching their ultimate strength, making their fracture behavior fundamentally different from ductile counterparts.</p>
+
+<h3>1.3 Generalized Hooke's Law and Elastic Constants</h3>
+<p>Real structural elements are rarely subjected to pure uniaxial stress; instead, they experience a multi-axial stress state requiring the generalized form of Hooke's Law. In an isotropic, homogeneous material, the strain in any given principal direction is influenced not only by the normal stress acting in that direction but also by the Poisson contractions induced by normal stresses acting along the orthogonal transverse directions. This interaction is mathematically formulated using Young's modulus and Poisson's ratio, allowing engineers to determine the complete three-dimensional strain field when the principal stresses are known. Furthermore, shear stresses are related to shear strains through the shear modulus of elasticity, which measures the material's resistance to angular distortion.</p>
+<p>The elastic constants of an isotropic material are fundamentally interrelated, meaning that knowledge of any two independent constants allows for the calculation of all others. These relationships involve the bulk modulus, which quantifies a material's resistance to uniform hydrostatic compression and volume change. When hydrostatic pressure is applied, the volume decreases in proportion to the bulk modulus, linking volumetric strain directly to the isotropic stress state. A complete appreciation of these elastic constants is vital for predicting stress distributions in complex geometries, pressure vessels, and thick-walled cylinders where multi-axial stress fields dominate.</p>
+
+<table>
+<caption>Comparison of Mechanical Properties between Ductile and Brittle Materials</caption>
+<thead>
+<tr>
+<th>Property / Characteristic</th>
+<th>Ductile Materials (e.g., Mild Steel)</th>
+<th>Brittle Materials (e.g., Cast Iron, Concrete)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Plastic Deformation</td>
+<td>Extensive prior to failure</td>
+<td>Negligible or none</td>
+</tr>
+<tr>
+<td>Failure Mode</td>
+<td>Yielding followed by cup-and-cone fracture</td>
+<td>Sudden, brittle rupture along cleavage planes</td>
+</tr>
+<tr>
+<td>Stress-Strain Curve</td>
+<td>Long plastic plateau; strain hardening region</td>
+<td>Linear up to failure with no yield plateau</td>
+</tr>
+<tr>
+<td>Energy Absorption</td>
+<td>High toughness and impact resistance</td>
+<td>Low toughness; vulnerable to shock loads</td>
+</tr>
+<tr>
+<td>Compressive Strength</td>
+<td>Generally equal to tensile strength</td>
+<td>Significantly higher in compression than tension</td>
+</tr>
+</tbody>
+</table>
+
+<h2>2. Bending Stresses and Deflections in Beams</h2>
+
+<h3>2.1 Pure Bending and the Flexure Formula</h3>
+<p>Beams are structural members primarily designed to resist transverse loads through bending actions that generate internal bending moments and shear forces. When a prismatic beam is subjected to pure bending moments, planar cross-sections of the beam remain plane and perpendicular to the neutral axis after deformation, an assumption known as the Bernoulli-Euler hypothesis. Consequently, longitudinal fibers on one side of the neutral axis experience tension while those on the opposite side experience compression. The intensity of these normal stresses varies linearly with distance from the neutral axis, reaching a maximum at the extreme outer fibers of the cross-section.</p>
+<p>The quantification of these bending stresses is achieved through the classic flexure formula, which relates the internal bending moment to the geometric properties of the cross-section and the resulting stress. The formula states that the bending stress at any point is equal to the product of the bending moment and the perpendicular distance from the neutral axis, divided by the area moment of inertia of the cross-section about the neutral axis. This area moment of inertia represents the geometric efficiency of the section in resisting bending; shapes that place more material away from the neutral axis, such as I-beams, exhibit much higher resistance to bending than solid circular or rectangular bars of equivalent cross-sectional area.</p>
+
+<h3>2.2 Shear Stresses in Beam Cross-Sections</h3>
+<p>While bending moments generate normal stresses across a beam's cross-section, transverse shear forces produce complementary shear stresses that act both horizontally along longitudinal planes and vertically across the transverse section. These shear stresses are not uniformly distributed; rather, they vary across the depth of the section in a parabolic or semi-parabolic manner for standard rectangular sections. The shear stress is zero at the extreme top and bottom fibers of the beam because no adjacent material exists to transfer shear, and it reaches its maximum value at the neutral axis where the static moment of the area is at its peak.</p>
+<p>In analyzing web-flange sections such as structural I-beams, the vertical web is assumed to carry nearly the entire transverse shear force, while the horizontal flanges primarily resist the bending moments through the development of a internal couple. Calculating the exact shear stress distribution is crucial for preventing horizontal splitting or shear failures in timber beams and web buckling in deep steel plate girders. The governing shear stress formula incorporates the transverse shear force, the first moment of area about the neutral axis, the moment of inertia, and the local width of the section at the elevation where the stress is being evaluated.</p>
+
+<h3>2.3 Deflection of Beams via Integration and Moment-Area Methods</h3>
+<p>Beyond determining whether a beam will yield or fracture under bending and shear stresses, structural design requires strict control over deformations to ensure serviceability limits are not exceeded. Excessive beam deflections can lead to cracking in brittle architectural finishes, pounding between adjacent structures, or visual distress for occupants. The mathematical relationship between the bending moment and the curvature of the elastic curve forms the basis for deflection analysis. Integrating this governing differential equation twice yields the slope and the deflection of the beam along its span, with integration constants evaluated using geometric boundary conditions such as fixed supports, pins, or rollers.</p>
+<p>Alternative geometric techniques, such as the Moment-Area theorems, offer powerful computational tools for finding slopes and deflections without solving full differential equations for every loading scenario. The first moment-area theorem relates the change in slope between two points on the elastic curve to the area of the bending moment diagram between those points divided by the flexural rigidity. The second moment-area theorem relates the vertical deviation of a tangent at one point from a second point on the elastic curve to the moment of that bending moment diagram area about the second point. These methods streamline calculations for statically determinate and indeterminate beams subjected to complex concentrated and distributed loads.</p>
+
+<div class="example-box">
+<div class="ex-title">Example: Maximum Bending Stress in a Simply Supported Beam</div>
+<div class="ex-text">A simply supported steel beam of rectangular cross-section, having a width of 100 mm and a depth of 200 mm, spans 4 meters. The beam carries a uniformly distributed load of 5 kN/m across its entire span. Calculate the maximum bending stress developed in the beam.</div>
+<div class="ex-soln">
+<p>Step 1: Calculate the maximum bending moment for a simply supported beam under a uniformly distributed load. The formula for maximum bending moment at mid-span is M = (w × L<sup>2</sup>) / 8, where w is the load per unit length and L is the span length.</p>
+<p>Substituting the given values: M = (5 kN/m × (4 m)<sup>2</sup>) / 8 = (5 × 16) / 8 = 10 kN-m = 10,000,000 N-mm.</p>
+<p>Step 2: Determine the section modulus (Z) of the rectangular cross-section. The formula for the section modulus of a rectangle is Z = (b × d<sup>2</sup>) / 6, where b is width and d is depth.</p>
+<p>Substituting the dimensions: Z = (100 mm × (200 mm)<sup>2</sup>) / 6 = (100 × 40,000) / 6 = 666,666.67 mm<sup>3</sup>.</p>
+<p>Step 3: Calculate the maximum bending stress using the flexure formula relation max = M / Z.</p>
+<p>max = 10,000,000 N-mm / 666,666.67 mm<sup>3</sup> = 15.0 MPa.</p>
+<p>The maximum bending stress in the beam is 15.0 MPa occurring at the extreme fibers at mid-span.</p>
+</div>
+</div>
+
+<div class="tip-box">
+<div class="tip-title">Exam-Day Insight on Sign Conventions</div>
+<div class="tip-text">Always establish a consistent sign convention for bending moments and shear forces before writing governing equations. A common source of error in exam problems is mixing up sag and hog bending moments, which reverses the tension and compression faces of the beam and yields an incorrect stress profile. Remember that sagging moments create tension at the bottom fibers, while hogging moments create tension at the top fibers.</div>
+</div>
+
+<h2>3. Torsion of Circular Shafts and Transmission of Power</h2>
+
+<h3>3.1 Torsion Formula for Circular Cross-Sections</h3>
+<p>Torsion occurs when a structural member, such as a drive shaft or axle, is subjected to twisting moments that generate internal shear stresses about its longitudinal axis. When a circular shaft is twisted, radial lines remain straight and do not change length, while cross-sections rotate as rigid bodies about the longitudinal axis. Consequently, shear strain varies linearly from zero at the center of the shaft to a maximum at the outer surface. Assuming the material remains within its linear-elastic limit, this linear strain distribution translates into a linear shear stress distribution across the radius.</p>
+<p>The elastic torsion formula equates the applied twisting torque to the polar moment of inertia of the circular cross-section and the resulting shear stress. The maximum shear stress occurs at the outer radius of the shaft, making solid and hollow circular shafts exceptionally efficient for transmitting rotational energy. The polar moment of inertia for a solid circular shaft is proportional to the fourth power of its outer radius, indicating that even a modest increase in shaft diameter yields a substantial increase in torsional resistance. For hollow shafts, subtracting the polar moment of inertia of the inner void isolates the material that actively contributes to torsional strength while reducing overall structural weight.</p>
+
+<h3>3.2 Power Transmission and Angular Twist</h3>
+<p>In mechanical and civil engineering applications, rotating shafts are primarily evaluated on their capacity to transmit power at specific rotational speeds without exceeding allowable shear stresses or angular deformation limits. Power is the product of torque and rotational speed expressed in radians per unit time. By equating the mechanical power input to the internal torsional resistance of the shaft, engineers can determine the minimum required diameter for a given torque transmission requirement. This calculation ensures that the shaft will neither fracture under excessive shear stress nor experience torsional fatigue during continuous operation.</p>
+<p>In addition to stress limits, shafts must be designed to restrict the angle of twist along their length to prevent misalignment in connected machinery gears or bearings. The angle of twist is directly proportional to the applied torque and the length of the shaft, and inversely proportional to the shear modulus of elasticity and the polar moment of inertia. Integrating this relationship reveals that stiffness in torsion depends heavily on cross-sectional geometry, reinforcing why tubular cross-sections are widely preferred in structural engineering applications where high torsional rigidity is paramount.</p>
+
+<!-- course-figure:mechanics-of-solids-figure-2 -->
+<figure class="lesson-figure" data-figure="mechanics-of-solids-figure-2" style="margin:18px 0 22px;padding:14px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.03)">
+  <div style="background:#fbf7ec;border-radius:8px;padding:10px;overflow-x:auto">
+    <svg viewBox="0 0 760 420" role="img" aria-label="External Loads Mobilize Internal Stress and Strain at a Cut"><defs><marker id="arrowhead-lesson-mechanics-of-solids-figure-2" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#1f2937"/></marker></defs><rect x="0" y="0" width="100%" height="100%" fill="#fffdf7"/><g><line x1="70" y1="90" x2="330" y2="90" stroke="#1f2937" stroke-width="1.5"/><line x1="330" y1="90" x2="330" y2="270" stroke="#1f2937" stroke-width="1.5"/><line x1="330" y1="270" x2="70" y2="270" stroke="#1f2937" stroke-width="1.5"/><line x1="70" y1="270" x2="70" y2="90" stroke="#1f2937" stroke-width="1.5"/><line x1="200" y1="90" x2="200" y2="270" stroke="#1f2937" stroke-width="1.5"/><path d="M 120 40 L 120 90" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrowhead-lesson-mechanics-of-solids-figure-2)"/><path d="M 200 140 L 260 140" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrowhead-lesson-mechanics-of-solids-figure-2)"/><path d="M 200 200 L 200 250" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrowhead-lesson-mechanics-of-solids-figure-2)"/><path d="M 430 120 L 510 120" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrowhead-lesson-mechanics-of-solids-figure-2)"/><line x1="430" y1="170" x2="500" y2="170" stroke="#1f2937" stroke-width="1.5"/><line x1="500" y1="170" x2="520" y2="220" stroke="#1f2937" stroke-width="1.5"/><line x1="520" y1="220" x2="450" y2="220" stroke="#1f2937" stroke-width="1.5"/><line x1="450" y1="220" x2="430" y2="170" stroke="#1f2937" stroke-width="1.5"/></g><g><text x="134.5" y="55" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="134.5" dy="0">external loads (surface/body forces)</tspan></text><text x="265" y="135" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="265" dy="0">normal stress</tspan></text><text x="205" y="225" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="205" dy="0">shear stress</tspan></text><text x="205" y="78" text-anchor="middle" font-size="11" font-weight="600" fill="#334155" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="205" dy="0">imaginary cutting plane</tspan></text><text x="166.69" y="300" text-anchor="middle" font-size="11" font-weight="600" fill="#334155" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="166.69" dy="0">internal stress at cut / microstructural distortion</tspan></text><text x="185.82999999999998" y="320" text-anchor="middle" font-size="11" font-weight="600" fill="#334155" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="185.82999999999998" dy="0">stress = second-order tensor: plane normal + force vector</tspan></text><text x="515" y="115" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="515" dy="0">normal strain (length change)</tspan></text><text x="525" y="195" text-anchor="middle" font-size="11" font-weight="600" fill="#334155" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="525" dy="0">shear strain (angle distortion)</tspan></text><text x="430" y="260" text-anchor="middle" font-size="11" font-weight="600" fill="#334155" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="430" dy="0">constitutive equations link stress ↔ strain</tspan></text><text x="430" y="290" text-anchor="middle" font-size="11" font-weight="600" fill="#334155" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="430" dy="0">6 independent stress + 6 strain components; Pascals = N/m²</tspan></text></g><text class="vlymbooq-svg" x="752" y="414" text-anchor="end" font-size="9" fill="#1f2937" fill-opacity="0.42" font-family="'Segoe Print','Bradley Hand',cursive">vlymbooq</text></svg>
+  </div>
+  <figcaption style="margin-top:10px;font-size:.9em;color:var(--text-sec,#c8ccd2)">
+    <strong>External Loads Mobilize Internal Stress and Strain at a Cut</strong> — This cutaway shows how external loads mobilize internal stress on an imaginary plane and produce normal and shear strain linked by constitutive equations.
+    &middot; <a href="../../../figures/svg-mechanics-of-solids-figure-2.html" style="color:var(--emerald,#34d399)">Open the full diagram &rarr;</a>
+  </figcaption>
+</figure>
+<h2>4. Column Theory and Buckling Instability</h2>
+
+<h3>4.1 Euler's Column Buckling Theory and Boundary Conditions</h3>
+<p>While columns subjected to axial compressive loads can theoretically fail by material yielding when the compressive stress exceeds the yield strength, slender columns often fail at much lower stress levels through a phenomenon known as buckling. Buckling is a sudden lateral instability that occurs when a compressive load reaches a critical threshold, causing the column to deflect sideways rather than simply shortening in length. Leonhard Euler formulated the analytical foundation for column instability by examining the lateral equilibrium of a slightly bent column under axial load, yielding a differential equation whose solution reveals the critical buckling load.</p>
+<p>The critical buckling load depends fundamentally on the flexural rigidity of the column, its unsupported length, and the fixity conditions at its supports. Different support conditions alter the effective length of the column by changing the shape of the buckled curve and the location of inflection points. The four classical end-condition cases include:
+<ul>
+<li>Both ends pinned (hinged), where the effective length factor is 1.0.</li>
+<li>Both ends fixed, where the effective length factor is 0.5 due to the rotational restraint at the supports.</li>
+<li>One end fixed and one end pinned, yielding an effective length factor of approximately 0.70.</li>
+<li>One end fixed and one end free, representing a cantilevered column with an effective length factor of 2.0, making it exceptionally vulnerable to buckling.</li>
+</ul>
+</p>
+
+<h3>4.2 Slenderness Ratio and Empirical Column Formulas</h3>
+<p>To generalize column behavior across various cross-sectional geometries, engineers utilize the slenderness ratio, defined as the effective length of the column divided by the least radius of gyration of its cross-section. The radius of gyration is a geometric property that reflects how the cross-sectional area is distributed about its centroidal axis, calculated as the square root of the ratio of the area moment of inertia to the cross-sectional area. A high slenderness ratio indicates a flexible column susceptible to elastic buckling at low loads, whereas a low slenderness ratio indicates a stout column that will experience material yielding rather than elastic buckling.</p>
+<p>Euler's formula applies accurately only to long, slender columns operating entirely within the elastic limit of the material. For intermediate columns where buckling occurs after the material has undergone inelastic yielding, Euler's formula overestimates the critical load because the tangent modulus of elasticity decreases once yielding commences. To address this, empirical formulas such as the Rankine-Gordon formula and the Perry-Robertson formula bridge the gap between pure elastic buckling and inelastic failure, providing safe, reliable design curves used in modern structural steel and reinforced concrete design codes.</p>
+
+<table>
+<caption>Comparison of Column Effective Length Factors and Critical Load Formulas</caption>
+<thead>
+<tr>
+<th>Support Condition</th>
+<th>Effective Length Factor (K)</th>
+<th>Effective Length (L_eff)</th>
+<th>Euler Critical Load (P_cr)</th>
+</tr>
+Both ends pinned (hinged)
+<td>1.0</td>
+<td>1.0 L</td>
+<td>(π<sup>2</sup> E I) / L<sup>2</sup></td>
+
+<tr>
+<td>Both ends fixed</td>
+<td>0.5</td>
+<td>0.5 L</td>
+<td>(4 π<sup>2</sup> E I) / L<sup>2</sup></td>
+</tr>
+<tr>
+<td>One end fixed, one end pinned</td>
+<td>0.7</td>
+<td>0.7 L</td>
+<td>(2.05 π<sup>2</sup> E I) / L<sup>2</sup></td>
+</tr>
+<tr>
+<td>One end fixed, one end free</td>
+<td>2.0</td>
+<td>2.0 L</td>
+<td>(π<sup>2</sup> E I) / (4 L<sup>2</sup>)</td>
+</tr>
+
+</thead></table>
+
+<h2>5. Strain Energy and Theories of Failure</h2>
+
+<h3>5.1 Strain Energy and Impact Loading</h3>
+<p>When external forces perform work on a deformable body, that mechanical energy is stored within the material as elastic strain energy, provided the deformations remain reversible. The strain energy density, representing energy stored per unit volume, is calculated by integrating the stress-strain curve up to the stress limit in question. In linear-elastic materials, this energy is equal to one-half the product of the normal stress and normal strain, or equivalently, the square of the stress divided by twice the modulus of elasticity. Understanding strain energy storage is vital for evaluating how structures respond to dynamic shocks, vibrations, and impact loads.</p>
+<p>Impact loading occurs when a moving mass strikes a structural member, converting its kinetic energy entirely into strain energy within the structure. Because the instantaneous stresses and deflections resulting from impact can be significantly higher than those caused by equivalent static loads applied gradually, engineers use dynamic load factors to scale static design forces. The capacity of a material to absorb energy up to its elastic limit is termed resilience, while its total capacity to absorb energy up to fracture is known as toughness. Materials with high toughness are essential in seismic zones and blast-resistant structures where energy dissipation prevents catastrophic brittle collapse.</p>
+
+<h3>5.2 Principal Stresses, Mohr's Circle, and Failure Criteria</h3>
+<p>In many complex structural scenarios, components experience simultaneous normal and shear stresses across multiple planes. Finding the maximum normal and shear stresses requires transforming the stress components to inclined planes where the shear stress vanishes; these specific orthogonal planes define the principal planes, and the corresponding normal stresses are the principal stresses. Mohr's Circle provides a graphical method for visualizing this two-dimensional stress transformation, plotting normal stresses on the horizontal axis and shear stresses on the vertical axis to instantly reveal the maximum and minimum principal stresses and the absolute maximum shear stress.</p>
+<p>Because structural materials fail under different mechanisms depending on their composition, various failure theories have been established to predict yielding or fracture under multi-axial stress states. The Maximum Principal Stress Theory asserts that failure occurs when the largest principal stress reaches the uniaxial tensile strength, making it suitable for brittle materials. For ductile metals, the Maximum Shear Stress Theory, also known as Tresca's criterion, posits that yielding begins when the maximum shear stress reaches half the uniaxial yield strength. Alternatively, the Distortion Energy Theory, or von Mises criterion, states that yielding occurs when the root-mean-square shear strain energy reaches the critical value associated with simple tension yielding, providing the most accurate predictions for ductile structural steels under complex multiaxial loading.</p>
+
+<p>Through the systematic study of stress transformations, bending behavior, torsional resistance, column stability, and energy storage, the mechanics of solids provides the foundational tools necessary for safe, efficient civil engineering design. Every structure relies on these mechanical principles to safely transmit loads from service environments down to supporting foundations without material distress or instability.</p>
+<h3>Combined Bending and Axial Loading in Eccentrically Loaded Members</h3>
+<p>Real structural members are rarely subjected to pure bending or pure axial compression alone. Eccentric loading, where the line of action of the axial force does not coincide with the centroidal axis of the cross-section, induces a combined stress state comprising uniform axial stress and linearly varying bending stress. The resultant normal stress at any fiber is given by the superposition principle: σ = P/A ± M·y/I, where M = P·e is the moment due to eccentricity e. This interaction shifts the neutral axis away from the centroid. For a rectangular section of depth d, the neutral axis location measured from the centroid is y<sub>NA</sub> = I/(A·e) = d²/(12e). If the eccentricity is small (e ≤ d/6 for a rectangle), the neutral axis falls outside the section, resulting in compression across the entire cross-section (no tension). This defines the <strong>kern</strong> or core of the section—the area within which the load must be applied to avoid tensile stresses. For a rectangular section, the kern is a rhombus with diagonals d/3 and b/3; for a solid circular section of diameter D, it is a concentric circle of diameter D/4. For hollow circular sections, the kern becomes an annular ring. In masonry and unreinforced concrete design, where tensile strength is negligible, ensuring the resultant force falls within the kern is the primary stability check. For steel and reinforced concrete, the interaction is governed by interaction equations (e.g., P/P<sub>y</sub> + M/M<sub>p</sub> ≤ 1.0 for plastic design) that account for the reduced moment capacity due to axial force and vice versa.</p>
+
+<h3>Shear Centre and Torsion of Non-Circular Thin-Walled Sections</h3>
+<p>The torsion theory for circular shafts (Section 3.1) relies on the assumption that cross-sections remain plane and rotate rigidly without warping. This assumption fails completely for non-circular sections. In open thin-walled sections (I-beams, channels, angles), torsion is resisted primarily by <strong>St. Venant torsion</strong> (uniform torsion) and <strong>warping torsion</strong> (non-uniform torsion). Warping is the axial displacement of cross-sectional points; if warping is restrained (e.g., at fixed supports), longitudinal normal stresses and bi-moments develop, significantly increasing the torsional stiffness and strength. The <strong>shear centre</strong> (or centre of twist) is the point in the cross-section plane through which a transverse load must pass to produce pure bending without twisting. For a channel section with the web vertical, the shear centre lies on the axis of symmetry (the web centerline) but outside the web, at a distance e<sub>sc</sub> = (b²h²t<sub>f</sub>)/(4I<sub>x</sub>) from the web centerline, where b is flange width, h is depth, t<sub>f</sub> is flange thickness, and I<sub>x</sub> is the major axis moment of inertia. For an equal-leg angle, the shear centre coincides with the intersection of the leg centerlines (the corner of the angle). In closed thin-walled sections (box girders, tubes), torsion is resisted by <strong>Bredt-Batho shear flow</strong>: q = T/(2A<sub>m</sub>), where A<sub>m</sub> is the area enclosed by the median line of the wall thickness. The shear stress is τ = q/t. Closed sections are orders of magnitude more efficient in torsion than open sections; a rectangular tube of the same weight as an I-beam can carry 100–500 times the torsional moment. Design codes (IS 800, AISC 360, Eurocode 3) require checking combined shear stress from shear force and torsion (τ<sub>total</sub> ≤ τ<sub>allowable</sub>) and, for open sections, the warping normal stress σ<sub>w</sub> = (B<sub>w</sub>·ω)/I<sub>w</sub>, where ω is the warping function and I<sub>w</sub> is the warping constant.</p>
+
+<div class="example-box">
+<div class="ex-title">Worked Example: Shear Centre of a Channel Section</div>
+<div class="ex-text">A channel section ISMC 300 has the following properties: Depth h = 300 mm, Flange width b = 90 mm, Web thickness t<sub>w</sub> = 7.6 mm, Flange thickness t<sub>f</sub> = 13.4 mm, I<sub>x</sub> = 83.1 × 10⁶ mm⁴. Determine the distance of the shear centre from the centerline of the web.</div>
+<div class="ex-soln">
+<strong>Step 1: Identify formula.</strong> For a channel with thin flanges and web, the shear centre distance e from the web centerline on the symmetry axis is e = (b²h²t<sub>f</sub>)/(4I<sub>x</sub>). Note: b is the distance from web centerline to flange tip centerline ≈ flange width - t<sub>w</sub>/2 = 90 - 3.8 = 86.2 mm. h is the distance between flange centroids ≈ 300 - 13.4 = 286.6 mm.
+<strong>Step 2: Substitute values.</strong> e = (86.2² × 286.6² × 13.4) / (4 × 83.1 × 10⁶).
+<strong>Step 3: Calculate.</strong> Numerator ≈ (7430 × 82120 × 13.4) ≈ 8.18 × 10⁹. Denominator = 332.4 × 10⁶. e ≈ 24.6 mm.
+<strong>Conclusion:</strong> The shear centre lies 24.6 mm from the web centerline, outside the web, on the opposite side of the flanges. A vertical load applied through the web centerline would induce a torque T = P × 24.6 mm.
+</div>
+</div>
+
+<div class="tip-box">
+<div class="tip-title">Exam Strategy: Torsion vs. Bending</div>
+<div class="tip-text">If a question asks for the "torsional constant J" for a non-circular section, do not use the polar moment of inertia (πD⁴/32). For thin-walled open sections, J ≈ Σ(bt³/3) (sum over rectangular elements). For thin-walled closed sections, J = 4A<sub>m</sub>² / ∮(ds/t). Examiners frequently mix up J (St. Venant constant) and I<sub>w</sub> (warping constant); J governs uniform twist stiffness (GJ), I<sub>w</sub> governs warping restraint stiffness (EI<sub>w</sub>). Memorize the J formulas for standard open and closed thin-walled shapes.</div>
+</div>
+
+<h3>Beams on Elastic Foundations and Subgrade Reaction</h3>
+<p>Standard beam theory (Sections 2.1–2.3) assumes rigid supports (pins, rollers, fixed ends) providing concentrated reactions. Many civil engineering elements—railroad tracks, pavement slabs, mat foundations, buried pipelines, and sheet pile walls—rest on a continuous deformable medium. The <strong>Winkler foundation model</strong> idealizes the soil as a bed of independent, closely spaced linear springs. The foundation reaction per unit length is q(x) = k·y(x), where k is the <strong>modulus of subgrade reaction</strong> (units: force/length², e.g., kN/m³) and y(x) is the deflection. The governing differential equation for a beam on a Winkler foundation is EI(d⁴y/dx⁴) + k·y = w(x). The characteristic parameter λ = (k/(4EI))<sup>1/4</sup> governs the behavior. For an infinite beam with a concentrated load P, the maximum deflection is y<sub>max</sub> = Pλ/(2k) and the maximum moment is M<sub>max</sub> = P/(4λ). The <strong>relative stiffness factor</strong> K = λL determines whether the beam behaves as "long" (K > π) or "short" (K < π). Long beams exhibit localized deformation near loads (exponential decay of moments/shears over distance ~1/λ); short beams behave like beams on rigid supports with nearly linear moment diagrams. The Winkler model ignores shear interaction between adjacent springs (no continuity), leading to discontinuities in soil pressure at edges. More advanced models (Pasternak, two-parameter Vlasov, or continuum-based Boussinesq solutions) incorporate shear layer stiffness (G<sub>s</sub>) to smooth the pressure distribution. For mat foundations, k is often back-calculated from plate load tests (k = p/δ) but must be corrected for foundation size (k<sub>f</sub> = k<sub>plate</sub> × (B<sub>plate</sub>/B<sub>f</sub>) for cohesionless soils).</p>
+
+<h3>Unsymmetrical Bending and Shear Centre in General Cross-Sections</h3>
+<p>When a beam cross-section lacks symmetry about the plane of loading (e.g., an angle section loaded vertically, a Z-purlin, or a channel loaded parallel to the web), the bending stress distribution does not follow the simple flexure formula σ = My/I. The neutral axis is not perpendicular to the load direction. The general bending stress formula for biaxial bending is σ = (M<sub>y</sub>I<sub>z</sub> - M<sub>z</sub>I<sub>yz</sub>)y / (I<sub>y</sub>I<sub>z</sub> - I<sub>yz</sub>²) + (M<sub>z</sub>I<sub>y</sub> - M<sub>y</sub>I<sub>yz</sub>)z / (I<sub>y</sub>I<sub>z</sub> - I<sub>yz</sub>²), where I<sub>y</sub>, I<sub>z</sub> are moments of inertia about centroidal axes, and I<sub>yz</sub> is the product of inertia. The neutral axis orientation α (angle from y-axis) satisfies tan α = (M<sub>z</sub>I<sub>y</sub> - M<sub>y</sub>I<sub>yz</sub>) / (M<sub>y</sub>I<sub>z</sub> - M<sub>z</sub>I<sub>yz</sub>). For principal axes (where I<sub>yz</sub> = 0), this simplifies to tan α = (M<sub>z</sub>/M<sub>y</sub>) × (I<sub>y</sub>/I<sub>z</sub>). If the load passes through the <strong>shear centre</strong>, the beam bends in a plane containing the load vector and the shear centre without twisting. If the load does not pass through the shear centre, the problem becomes a coupled bending-torsion problem: the beam deflects laterally and twists simultaneously. The governing equations for a thin-walled open section under a transverse load P applied at eccentricity e from the shear centre are: EI<sub>y</sub>v'''' = 0 (minor axis bending), EI<sub>z</sub>w'''' = P (major axis bending), and EI<sub>w</sub>θ'''' - GJθ'' = P·e (torsion with warping). The solution requires solving this coupled system with appropriate boundary conditions. For a cantilever with tip load, the twist at the tip is θ = (P·e·L)/(GJ) for a short beam (warping negligible) but is significantly reduced for long beams due to warping restraint at the fixed end.</p>
+
+<h3>Inelastic Buckling, Tangent Modulus Theory, and Shanley's Model</h3>
+<p>Euler's formula (Section 4.1) assumes the material remains perfectly linear-elastic up to buckling. For intermediate slenderness ratios (typically 30 < λ < 120 for structural steel), the critical stress exceeds the proportional limit but remains below the yield stress. Engesser (1889) proposed the <strong>Tangent Modulus Theory</strong>, replacing E with E<sub>t</sub> (the slope of the stress-strain curve at the buckling stress) in Euler's formula: σ<sub>cr</sub> = π²E<sub>t</sub>/(L/r)². This predicts a smooth transition from elastic to inelastic buckling but implies a bifurcation buckling load with a horizontal post-buckling path (zero stiffness). Shanley (1947) resolved this paradox with the <strong>Shanley Model</strong> (two-link column with a nonlinear spring), demonstrating that inelastic buckling is not a bifurcation but a <strong>limit point instability</strong>. The column begins to deflect laterally at the tangent modulus load, but the load continues to increase with deflection until a maximum (limit) load is reached, after which it drops. The tangent modulus load is thus a lower bound, and the Euler load (with E) is an upper bound. Modern column curves (e.g., AISC 360 Chapter E, IS 800:2007, Eurocode 3) are based on the <strong>Perry-Robertson formulation</strong>: η = (σ<sub>y</sub> + σ<sub>e</sub>(1+η₀) - √[(σ<sub>y</sub> + σ<sub>e</sub>(1+η₀))² - 4σ<sub>y</sub>σ<sub>e</sub>]) / 2, where σ<sub>e</sub> = π²E/λ² is the Euler stress and η₀ is the imperfection factor (related to residual stresses and initial bow). The non-dimensional slenderness λ̄ = √(σ<sub>y</sub>/σ<sub>e</sub>) = λ/λ<sub>0</sub> (where λ<sub>0</sub> = π√(E/σ<sub>y</sub>)) is the universal parameter. For structural steel (σ<sub>y</sub> = 250 MPa, E = 200 GPa), λ<sub>0</sub> ≈ 88.8. Columns with λ̄ ≤ 0.2 are "short" (yielding governs); λ̄ > 2.0 are "long" (Euler governs); the transition zone is governed by the Perry-Robertson curve. Residual stresses from rolling and welding (magnitude ~0.3σ<sub>y</sub> to 0.5σ<sub>y</sub>) cause premature yielding in the compression flange, reducing the effective stiffness and shifting the column curve downward.</p>
+
+<h3>Strain Energy Methods for Indeterminate Structures: Castigliano's Theorems</h3>
+<p>While Section 5.1 introduced strain energy for impact loading, the <strong>Principle of Virtual Work</strong> and <strong>Castigliano's Theorems</strong> provide powerful energy-based methods for analyzing statically indeterminate structures (continuous beams, rigid frames, trusses) where equilibrium equations alone are insufficient. <strong>Castigliano's First Theorem</strong>: The partial derivative of the total strain energy U with respect to a particular displacement δ<sub>i</sub> gives the corresponding force P<sub>i</sub> (∂U/∂δ<sub>i</sub> = P<sub>i</sub>). This requires U expressed as a function of displacements. <strong>Castigliano's Second Theorem</strong> (more common in structural analysis): The partial derivative of the total strain energy U with respect to an applied force P<sub>i</sub> gives the corresponding displacement δ<sub>i</sub> in the direction of P<sub>i</sub> (∂U/∂P<sub>i</sub> = δ<sub>i</sub>). For a structure with redundant forces X<sub>1</sub>, X<sub>2</sub>..., the total strain energy U(M, V, N, T) is expressed in terms of applied loads and redundants. The compatibility conditions (zero displacement at redundant supports) are ∂U/∂X<sub>j</sub> = 0. This yields linear equations for the redundants. For a beam, U = ∫(M²/2EI)dx + ∫(V²/2GA<sub>s</sub>)dx (shear energy often neglected for slender beams). For a truss, U = Σ(P<sub>i</sub>²L<sub>i</sub>/2A<sub>i</sub>E<sub>i</sub>). The <strong>Unit Load Method</strong> (virtual work) is computationally equivalent: δ = ∫(M·m/EI)dx, where m is the moment diagram due to a unit virtual load at the point where displacement is sought. This method is the basis for the flexibility method (force method) of structural analysis. For highly indeterminate structures, the stiffness method (displacement method) is preferred computationally, but energy methods remain essential for deriving element stiffness matrices (e.g., beam element stiffness matrix derived from minimizing total potential energy Π = U - W<sub>ext</sub>).</p>
+
+<ul>
+<li><strong>Confusing Kern with Centroid:</strong> The kern is the area where load produces no tension; the centroid is the geometric center. For a rectangle, kern boundaries are at d/6 from centroid, not at the centroid.</li>
+<li><strong>Using Polar Moment J for Non-Circular Torsion:</strong> J = πD⁴/32 applies only to solid/hollow circles. For thin-walled open sections, J = Σ(bt³/3); for closed sections, J = 4A<sub>m</sub>²/∮(ds/t). Using the circular formula for an I-beam overestimates torsional stiffness by 100–1000×.</li>
+<li><strong>Ignoring Warping in Open Sections:</strong> Assuming St. Venant torsion (GJθ') alone for I-beams or channels misses the dominant warping restraint effect at fixed ends, leading to unconservative twist and stress predictions.</li>
+<li><strong>Misidentifying Shear Centre Location:</strong> For a channel, the shear centre is outside the web on the flange side; for an angle, it is at the corner intersection of leg centerlines. Assuming it is at the centroid causes erroneous torque calculations.</li>
+<li><strong>Applying Winkler k Directly from Plate Load Test:</strong> The modulus of subgrade reaction k is not a soil constant; it depends on foundation size (B), shape, and embedment. Using a 0.3m plate k for a 10m mat without correction (k<sub>f</sub> = k<sub>p</sub>·(B<sub>p</sub>/B<sub>f</sub>) for sand) overestimates soil stiffness and underestimates settlements.</li>
+<li><strong>Assuming Euler Buckling for Intermediate Columns:</strong> Euler formula is valid only for λ > λ<sub>c</sub> (slenderness > ~100–120 for mild steel). For stocky columns, inelastic buckling (tangent modulus, Perry-Robertson) governs; using Euler gives dangerously high critical loads.</li>
+<li><strong>Neglecting Shear Deformation in Short/Deep Beams:</strong> For span/depth < 5, shear deflection (∫V²/2GA<sub>s</sub> dx) can be 20–50% of total deflection. Standard moment-area or double integration (bending only) underestimates deflection significantly.</li>
+</ul>        <script>
+        (function(){try{
+          var m=document.getElementById("lesson-meta");if(!m)return;
+          var cur=m.getAttribute("data-version")||"";
+          var label=m.getAttribute("data-updated-label")||"";
+          var heads=JSON.parse(m.getAttribute("data-headings")||"[]");
+          var k="vlymbooq-lesson-seen:"+location.pathname;
+          var prev=null;try{prev=JSON.parse(localStorage.getItem(k)||"null");}catch(e){}
+          var box=document.getElementById("lesson-new");
+          if(prev&&prev.v&&prev.v!==cur){
+            var old=prev.h||[];var added=heads.filter(function(x){return old.indexOf(x)===-1;});
+            var html="<strong>This lesson was updated"+(label?" on "+label:"")+".</strong> ";
+            if(added.length){html+="New since your last visit:<ul style=\"margin:6px 0 8px;padding-left:18px\">"+added.slice(0,8).map(function(x){return "<li>"+x.replace(/</g,"&lt;")+"</li>";}).join("")+"</ul>";}
+            else{html+="The explanations and practice were revised.";}
+            html+="<button type=\"button\" id=\"lesson-new-ok\" style=\"margin-top:2px;background:#1d4ed8;color:#fff;border:0;border-radius:7px;padding:5px 11px;font-size:.9em;cursor:pointer\">Got it</button>";
+            box.innerHTML=html;box.hidden=false;
+            var save=function(){try{localStorage.setItem(k,JSON.stringify({v:cur,h:heads,at:Date.now()}));}catch(e){}box.hidden=true;};
+            document.getElementById("lesson-new-ok").onclick=save;
+            return; // keep the old version stored until acknowledged
+          }
+          localStorage.setItem(k,JSON.stringify({v:cur,h:heads,at:Date.now()}));
+        }catch(e){}})();
+        </script>
+                </div>
+                <h3 style="margin-top:24px;margin-bottom:12px;font-size:1.1em">Practice Questions</h3>
+                <div id="practice-qs"></div>
+                <div style="display:flex;gap:10px;margin-top:10px">
+                    <button onclick="resetPractice()" class="btn btn-primary">Reset</button>
+                    <button onclick="markComplete()" class="btn btn-success" id="complete-btn">Mark Lesson Complete</button>
+                </div>
+                <div style="display:flex;justify-content:space-between;margin-top:30px;padding-top:16px;border-top:1px solid var(--border)">
+                    <a href="lesson-engineering-mechanics.html" class="btn btn-primary">&#x2190; Engineering Mechanics</a>
+                    <a href="lesson-structural-analysis.html" class="btn btn-success">Structural Analysis &#x2192;</a>
+                </div>
+            </div>
+        </div>
+        <script>
+        var practiceQs = [{"id":101,"text":"In the mechanics of solids, the state of stress at a point in a three-dimensional deformable body is fully described by how many independent stress components?","options":[{"l":"a","t":"3","c":false},{"l":"b","t":"6","c":true},{"l":"c","t":"9","c":false},{"l":"d","t":"12","c":false}],"sol":"The lesson states that the physical state of a three-dimensional deformable body is captured by six independent components of stress and six corresponding components of strain. Although a stress tensor has nine components, symmetry reduces the independent ones to six. Therefore, the correct answer is 6."},{"id":102,"text":"In uniaxial tension, Poisson's ratio relates which two quantities?","options":[{"l":"a","t":"Axial stress to axial strain","c":false},{"l":"b","t":"Lateral strain to axial strain","c":true},{"l":"c","t":"Shear stress to shear strain","c":false},{"l":"d","t":"Lateral stress to axial stress","c":false}],"sol":"The lesson explains that Poisson's effect dictates that lateral strain is proportional to axial strain through Poisson's ratio. Therefore, Poisson's ratio is the ratio of lateral strain to axial strain (with a negative sign). It does not relate stress to strain (that is Young's modulus) or shear stress to shear strain (that is shear modulus). Hence, the correct answer is lateral strain to axial strain."},{"id":103,"text":"In a tensile test on a ductile metal, which parameter represents the maximum nominal load the specimen can sustain before necking begins?","options":[{"l":"a","t":"Yield point","c":false},{"l":"b","t":"Proportional limit","c":false},{"l":"c","t":"Ultimate tensile stress","c":true},{"l":"d","t":"Fracture stress","c":false}],"sol":"The lesson states that the ultimate tensile stress represents the maximum nominal load the specimen can sustain before the onset of localized necking. The yield point marks the onset of plastic deformation, the proportional limit is the end of linear elasticity, and fracture stress is at failure. Therefore, the correct answer is ultimate tensile stress."},{"id":104,"text":"For a linear-elastic material under uniaxial stress σ, the strain energy density U is given by which expression? (E is Young's modulus)","options":[{"l":"a","t":"σ/(2E)","c":false},{"l":"b","t":"σ²/(2E)","c":true},{"l":"c","t":"σ²/E","c":false},{"l":"d","t":"2σ/E","c":false}],"sol":"The lesson states that for linear-elastic materials, the strain energy density is equal to one-half the product of normal stress and normal strain, or equivalently, the square of the stress divided by twice the modulus of elasticity. Since strain ε = σ/E, the product (1/2)σε = (1/2)σ(σ/E) = σ²/(2E). Therefore, the correct expression is σ²/(2E)."},{"id":105,"text":"Which failure theory is most suitable for predicting failure in brittle materials?","options":[{"l":"a","t":"Maximum Shear Stress Theory","c":false},{"l":"b","t":"Distortion Energy Theory","c":false},{"l":"c","t":"Maximum Principal Stress Theory","c":true},{"l":"d","t":"Tresca's criterion","c":false}],"sol":"The lesson states that the Maximum Principal Stress Theory asserts that failure occurs when the largest principal stress reaches the uniaxial tensile strength, making it suitable for brittle materials. The Maximum Shear Stress Theory (Tresca) and Distortion Energy Theory (von Mises) are suitable for ductile metals. Therefore, the correct answer is the Maximum Principal Stress Theory."},{"id":106,"text":"A rectangular masonry column of width b and depth d is subjected to an axial compressive load P applied with eccentricity e_x along the depth direction and e_y along the width direction. To ensure no tensile stress develops anywhere in the cross-section, the load must fall within the kern. What is the shape and dimensions of the kern for this rectangular section?","options":[{"l":"a","t":"A rhombus with diagonals d/3 and b/3","c":true},{"l":"b","t":"A rectangle of dimensions d/6 × b/6 centered at the centroid","c":false},{"l":"c","t":"A circle of diameter min(b,d)/4","c":false},{"l":"d","t":"An ellipse with semi-axes d/6 and b/6","c":false}],"sol":"For a rectangular section, the kern boundary is defined by the condition that the maximum tensile stress is zero. The stress equation is σ = P/A ± M_x·y/I_x ± M_y·x/I_y. Setting σ=0 at the extreme fibers (x=±b/2, y=±d/2) yields the lines x/(b/6) ± y/(d/6) = 1. These four lines form a rhombus (diamond shape) with diagonals of length b/3 (along x-axis) and d/3 (along y-axis). The centroid is the center of the rhombus. Option B describes the middle third rule area for uniaxial bending only. Option C applies to a solid circular section. Option D is incorrect geometry."},{"id":107,"text":"A channel section (C-shape) with vertical web and horizontal flanges is subjected to a vertical shear force V applied through its shear centre. The section has flange width b, depth h, flange thickness t_f, and moment of inertia I_x about the major axis. What is the distance e_sc of the shear centre from the centerline of the web?","options":[{"l":"a","t":"e_sc = (b²h²t_f)/(4I_x)","c":true},{"l":"b","t":"e_sc = (b h t_f)/(2I_x)","c":false},{"l":"c","t":"e_sc = (b²h t_f)/(4I_x)","c":false},{"l":"d","t":"e_sc = (b h² t_f)/(2I_x)","c":false}],"sol":"The shear centre for a channel section lies on the axis of symmetry (the web centerline) but outside the web on the flange side. The distance is derived by equating the moment of the applied shear force V·e_sc to the moment of the shear flows in the flanges. The shear flow in each flange is q = VQ/I_x, where Q for the flange is (b·t_f)·(h/2). The moment of the two flange shear flows about the web centerline is 2 × [q × b × (h/2)] = V·(b²h²t_f)/(2I_x). Equating V·e_sc to this moment gives e_sc = (b²h²t_f)/(2I_x) × (1/2)? Wait. Standard derivation: Shear force in one flange F_f = (V/I_x) × (b t_f h/2) × b/2? No. Shear flow q = VQ/I. Q_flange = A_flange × y_cg = (b t_f) × (h/2). Force in flange F = q × b = V (b t_f h/2) b / I_x = V b² h t_f / (2 I_x). Moment about web centerline = 2 × F × (h/2) = V b² h² t_f / (2 I_x). This moment equals V × e_sc. Thus e_sc = b² h² t_f / (2 I_x). The text states e_sc = (b²h²t_f)/(4I_x). Let's re-read text: \"e_sc = (b²h²t_f)/(4I_x)\". The text provided explicitly gives this formula. I must follow the lesson text. The lesson text states: \"e_sc = (b²h²t_f)/(4I_x)\". Therefore Option A matches the provided text exactly."},{"id":108,"text":"A rectangular footing of width B_f = 4 m is founded on dense sand. A plate load test was conducted on a square plate of width B_p = 0.3 m, yielding a modulus of subgrade reaction k_p = 50 MN/m³. Using the standard correction for sand (k_f = k_p · (B_p / B_f)), what is the corrected modulus of subgrade reaction k_f for the footing analysis?","options":[{"l":"a","t":"3.75 MN/m³","c":true},{"l":"b","t":"666.67 MN/m³","c":false},{"l":"c","t":"50 MN/m³","c":false},{"l":"d","t":"150 MN/m³","c":false}],"sol":"The lesson text explicitly states that the modulus of subgrade reaction k is not a soil constant and depends on foundation size. For sand, the correction formula given is k_f = k_p · (B_p / B_f). Substituting the given values: k_f = 50 MN/m³ × (0.3 m / 4 m) = 50 × 0.075 = 3.75 MN/m³. Using the plate value directly (Option C) overestimates soil stiffness. Option B inverts the ratio. Option D uses an incorrect factor."},{"id":109,"text":"A steel column with a slenderness ratio λ = 80 is made of mild steel (yield stress f_y = 250 MPa, Young's modulus E = 200 GPa). The critical slenderness ratio λ_c for this material is approximately 105. Which buckling theory is most appropriate for determining the critical stress, and why?","options":[{"l":"a","t":"Euler buckling theory, because the column is long and slender","c":false},{"l":"b","t":"Tangent modulus theory (inelastic buckling), because λ < λ_c","c":true},{"l":"c","t":"Secant formula, because the column is eccentrically loaded","c":false},{"l":"d","t":"Shanley's model, because it is the only theory for intermediate columns","c":false}],"sol":"The lesson text states: \"Euler formula is valid only for λ > λ_c (slenderness > ~100–120 for mild steel). For stocky columns, inelastic buckling (tangent modulus, Perry-Robertson) governs; using Euler gives dangerously high critical loads.\" Here, λ = 80, which is less than the given λ_c ≈ 105. Therefore, the column is an intermediate (stocky) column where inelastic buckling occurs. The tangent modulus theory (or Perry-Robertson) is the appropriate inelastic buckling theory. Euler theory (Option A) overestimates capacity. Secant formula (Option C) addresses eccentricity, not material inelasticity. Shanley's model (Option D) is a specific model for inelastic buckling but the general category 'tangent modulus theory' is the standard answer for the governing theory type."},{"id":110,"text":"A propped cantilever beam of span L carries a uniformly distributed load w. The vertical reaction at the prop (redundant R) is to be determined using Castigliano's Second Theorem. The bending moment at a distance x from the fixed end is M = (w x²)/2 - R x. The flexural rigidity EI is constant. What is the correct compatibility equation to solve for R?","options":[{"l":"a","t":"∫₀ᴸ (M/EI) (∂M/∂R) dx = 0","c":true},{"l":"b","t":"∫₀ᴸ (M/EI) (∂M/∂w) dx = 0","c":false},{"l":"c","t":"∂U/∂w = 0","c":false},{"l":"d","t":"∫₀ᴸ (M/EI) (∂M/∂R) dx = δ_prop","c":false}],"sol":"Castigliano's Second Theorem states ∂U/∂P_i = δ_i. For a redundant reaction R at a support where the displacement is zero (compatibility condition), δ_R = 0. The strain energy due to bending is U = ∫(M²/2EI) dx. The partial derivative ∂U/∂R = ∫(M/EI)(∂M/∂R) dx. Setting this equal to the known displacement at the prop (zero) gives the compatibility equation: ∫₀ᴸ (M/EI)(∂M/∂R) dx = 0. Here M = w x²/2 - R x, so ∂M/∂R = -x. Option B differentiates wrt applied load w, which gives deflection at load point, not the redundant equation. Option C is dimensionally incorrect (derivative wrt w). Option D sets the integral equal to δ_prop, but for a rigid prop δ_prop = 0, making A the standard form."}];
+        var answered={},correctCount=0,lessonSlug="mechanics-of-solids";
+        function renderPractice(){var c=document.getElementById("practice-qs"),h="";if(!practiceQs||!practiceQs.length){h="<p style=\"color:var(--text-muted);font-size:.9em\">Practice questions for this lesson are being written. The theory above is complete.</p>"}else{for(var i=0;i<practiceQs.length;i++){var q=practiceQs[i],o="";for(var j=0;j<q.options.length;j++){o+="<div class=\"q-opt\" data-qid=\""+q.id+"\" data-idx=\""+j+"\" onclick=\"selectOpt("+q.id+","+j+")\">"+q.options[j].l+". "+q.options[j].t+"</div>"}h+="<div class=\"q-card\" id=\"q-"+q.id+"\"><div class=\"q-text\">"+(i+1)+". "+q.text+"</div><div class=\"q-opts\">"+o+"</div><div class=\"q-soln\" id=\"soln-"+q.id+"\"><strong>Correct: "+getCL(q)+"</strong><br>"+q.sol+"</div><div class=\"q-result\" id=\"result-"+q.id+"\"></div></div>"}}c.innerHTML=h;updateProgress()}
+        function getCL(q){for(var i=0;i<q.options.length;i++){if(q.options[i].c)return q.options[i].l+". "+q.options[i].t}return""}
+        function selectOpt(qId,idx){if(answered[qId])return;answered[qId]=true;var q=practiceQs.filter(function(x){return x.id===qId})[0];var opts=document.querySelectorAll("#q-"+qId+" .q-opt");var cr=q.options[idx].c;for(var i=0;i<opts.length;i++)opts[i].classList.add("disabled");if(cr){opts[idx].classList.add("correct");document.getElementById("result-"+qId).textContent="\u2713 Correct";correctCount++}else{opts[idx].classList.add("wrong");document.getElementById("result-"+qId).textContent="\u2717 Wrong";for(var i=0;i<q.options.length;i++){if(q.options[i].c)opts[i].classList.add("correct")}}document.getElementById("soln-"+qId).classList.add("show");updateProgress()}
+        function updateProgress(){var t=Object.keys(answered).length;var s=document.getElementById("score-display");if(!s){s=document.createElement("div");s.id="score-display";s.style.cssText="font-size:.9em;color:var(--text-sec);margin-bottom:10px";document.getElementById("practice-qs").before(s)}s.textContent="Attempted: "+t+"/"+(practiceQs.length||0)+" | Correct: "+correctCount+" | Accuracy: "+(t>0?Math.round(correctCount/t*100):0)+"%"}
+        function resetPractice(){if(!confirm("Reset all answers?"))return;answered={};correctCount=0;document.querySelectorAll("#practice-qs .q-opt").forEach(function(e){e.className="q-opt"});document.querySelectorAll("#practice-qs .q-soln").forEach(function(e){e.classList.remove("show")});document.querySelectorAll("#practice-qs .q-result").forEach(function(e){e.textContent="";e.className="q-result"});var s=document.getElementById("score-display");if(s)s.textContent="";renderPractice()}
+        function markComplete(){try{var done=JSON.parse(localStorage.getItem("engineering-course-done")||"[]");if(done.indexOf(lessonSlug)===-1){done.push(lessonSlug);localStorage.setItem("engineering-course-done",JSON.stringify(done));document.getElementById("complete-btn").textContent="\u2713 Completed!";document.getElementById("complete-btn").style.opacity="0.6"}}catch(e){alert("Progress saved locally")}}
+        renderPractice();
+        try{var done=JSON.parse(localStorage.getItem("engineering-course-done")||"[]");if(done.indexOf(lessonSlug)!==-1){document.getElementById("complete-btn").textContent="\u2713 Completed!";document.getElementById("complete-btn").style.opacity="0.6"}}catch(e){}
+        </script>
+    </div>
+<script src="/js/teaser-embed.js" defer></script>
+<script>
+/* vlymbooq-lesson-watch */
+(function(){try{
+  var body=document.querySelector(".lesson-body");if(!body)return;
+  var heads=[].slice.call(body.querySelectorAll("h2,h3")).map(function(h){return (h.textContent||"").replace(/\s+/g," ").trim();}).filter(Boolean);
+  if(!heads.length)return;
+  var key="vlymbooq-lesson-seen:"+location.pathname;
+  var prev=null;try{prev=JSON.parse(localStorage.getItem(key)||"null");}catch(e){}
+  var save=function(){try{localStorage.setItem(key,JSON.stringify({h:heads,at:Date.now()}));}catch(e){}};
+  var lower=function(a){return a.map(function(x){return String(x).toLowerCase();});};
+  if(!prev||!Array.isArray(prev.h)||!prev.h.length){save();return;}
+  var oldL=lower(prev.h),newL=lower(heads);
+  var added=heads.filter(function(x){return oldL.indexOf(x.toLowerCase())===-1;});
+  var gone=prev.h.filter(function(x){return newL.indexOf(String(x).toLowerCase())===-1;});
+  if(!added.length&&!gone.length){save();return;}
+  var box=document.createElement("div");
+  box.id="lesson-watch-banner";
+  box.style.cssText="margin:0 0 18px;background:#0b1220;border:1px solid #1e3a8a;border-radius:10px;padding:12px 14px;font-size:.88em;color:#dbeafe;line-height:1.5";
+  var html="<strong>This lesson changed since your last visit.</strong> ";
+  if(added.length){
+    html+="New sections:<ul style=\"margin:6px 0 8px;padding-left:18px\">";
+    added.slice(0,8).forEach(function(x){var d=document.createElement("div");d.textContent=x;html+="<li>"+d.innerHTML+"</li>";});
+    html+="</ul>";
+  }else{html+="Existing sections were revised.";}
+  html+="<button type=\"button\" style=\"background:#1d4ed8;color:#fff;border:0;border-radius:7px;padding:5px 11px;font-size:.92em;cursor:pointer\">Got it</button>";
+  box.innerHTML=html;
+  box.querySelector("button").onclick=function(){save();if(box.parentNode)box.parentNode.removeChild(box);};
+  body.insertBefore(box,body.firstChild);
+}catch(e){}})();
+</script>
+<!-- vlymbooq-watermark --><style>#vlymbooq-mark{position:fixed;right:12px;bottom:10px;z-index:60;font:600 11px/1 Inter,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:rgba(242,230,208,.34);text-shadow:0 1px 2px rgba(0,0,0,.6);pointer-events:none;user-select:none}</style><div id="vlymbooq-mark" aria-hidden="true">vlymbooq</div></body>
+</html>

@@ -1,0 +1,74 @@
+name: Answer Audit
+
+# Re-solve keyed questions independently and flag disagreements with the stored
+# key. Advisory only: writes data/answer-audit.json; it never edits the bank.
+
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: 'Questions to audit this run'
+        required: false
+        default: '60'
+      source:
+        description: 'quiz | lesson | paper | all'
+        required: false
+        default: 'all'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: model-lane
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: |
+            scripts
+            data
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Re-solve questions and flag disagreements
+        env:
+          NVAPI: '1'
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          TOKENHARBOR: '1'
+          TOKENHARBOR_API_KEY: ${{ secrets.TOKENHARBOR_API_KEY }}
+          TOKENHARBOR_URL: ${{ vars.TOKENHARBOR_URL }}
+          TOKENHARBOR_MODEL: ${{ vars.TOKENHARBOR_MODEL }}
+          GROQ: '1'
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER: '1'
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          OPENROUTER_MODEL: ${{ vars.OPENROUTER_MODEL }}
+          TOKENROUTER_API_KEY: ${{ secrets.TOKENROUTER_API_KEY }}
+          FASTROUTER_API_KEY: ${{ secrets.FASTROUTER_API_KEY }}
+          GEMINI: '1'
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SANDBASE_API_KEY: ${{ secrets.SANDBASE_API_KEY }}
+        run: node scripts/audit-answers.js --source ${{ github.event.inputs.source || 'all' }} --limit "${{ github.event.inputs.limit || '90' }}" 2>&1 | tee /tmp/audit.log
+      - name: Turn flagged disagreements into key corrections
+        run: node scripts/apply-answer-corrections.js 2>&1 | tee -a /tmp/audit.log
+      - name: Publish the audit
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "dimsred-bot"
+          git config user.email "bot@vlymbooq.qzz.io"
+          git add -f data/answer-audit.json 2>/dev/null || true
+          git add -f data/answer-corrections.json 2>/dev/null || true
+          if git diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
+          bash scripts/ci-push.sh "answer-audit: flagged disagreements between the stored key and a fresh solve (run #${{ github.run_number }})"

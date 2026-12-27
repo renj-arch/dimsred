@@ -1,0 +1,643 @@
+{
+  "folder": "gate",
+  "slug": "practice-set-29",
+  "title": "GATE Practice Set 29",
+  "pageTitle": "GATE Practice Set 29 — Solved Paper",
+  "pageDesc": "Free GATE practice paper set 29 with detailed solutions. Pattern: Paper.",
+  "meta": "15 Q · 42 min · 23 marks · Paper pattern",
+  "timerMinutes": 42,
+  "totalMarks": 23,
+  "createdDate": "2026-12-12",
+  "blueprint": {
+    "paper": "paper1",
+    "name": "Paper",
+    "total": 65,
+    "marks": 100,
+    "duration": 180,
+    "negative": 0.33,
+    "source": "GATE: 65 questions, 100 marks, 180 minutes; General Aptitude 10 questions (15 marks), core 55 questions (85 marks).",
+    "provisional": false,
+    "sections": [
+      {
+        "name": "Core Subject",
+        "count": 13,
+        "bank": [
+          "Core Subject",
+          "Engineering Mathematics",
+          "Structural",
+          "Geotechnical",
+          "Water",
+          "Data Structures & Algorithms",
+          "Computer Organization & OS",
+          "Theory of Computation",
+          "DS & Algorithms",
+          "CO & OS",
+          "Networks",
+          "Analog",
+          "Digital",
+          "Thermodynamics",
+          "Strength of Materials",
+          "Production"
+        ]
+      },
+      {
+        "name": "General Aptitude",
+        "count": 2,
+        "bank": [
+          "General Aptitude"
+        ]
+      }
+    ]
+  },
+  "sections": [
+    {
+      "name": "Core Subject",
+      "color": "#6366f1"
+    },
+    {
+      "name": "General Aptitude",
+      "color": "#a855f7"
+    }
+  ],
+  "questions": [
+    {
+      "section": "Core Subject",
+      "text": "Assertion (A): In a Pelton wheel turbine, the bucket speed for maximum hydraulic efficiency is approximately half the jet velocity. Reason (R): The hydraulic efficiency of a Pelton wheel is given by η_h = 2(V_b/V_j)(1 - cos β)(1 - V_b/V_j), where V_b is bucket speed, V_j is jet velocity, and β is the bucket outlet angle. For β = 180°, η_h is maximized when V_b/V_j = 0.5. Select the correct option:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both (A) and (R) are true and (R) is the correct explanation of (A)",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "Both (A) and (R) are true but (R) is NOT the correct explanation of (A)",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "(A) is true but (R) is false",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(A) is false but (R) is true",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Check formula and optimization. Efficiency η ∝ (V_b/V_j)(1 - V_b/V_j) for β=180°. This is a quadratic in u = V_b/V_j: u(1-u) = u - u². Max at u = 0.5. So R correctly derives A. Both true, R explains A. Full solution: - For Pelton wheel, relative velocity at outlet ≈ inlet (neglecting friction). Velocity triangle gives work done per unit mass = (V_j - V_b)(1 - cos β)V_b. - Hydraulic efficiency η_h = Work / (0.5 V_j²) = 2(V_b/V_j)(1 - cos β)(1 - V_b/V_j). - For β = 180°, cos β = -1 ⇒ (1 - cos β) = 2. So η_h = 4(V_b/V_j)(1 - V_b/V_j). - Let u = V_b/V_j. η_h = 4u(1-u) = 4(u - u²). dη_h/du = 4(1 - 2u) = 0 ⇒ u = 0.5. - Thus max efficiency at V_b = 0.5 V_j. Assertion (A) is correct. - Reason (R) states the correct formula and correctly identifies the condition for maximum. Hence (R) is true and correctly explains (A).",
+      "topic": "Fluid Machinery - Impulse Turbines",
+      "difficulty": "medium",
+      "variant": "assertion-reason",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-11T20:54:38.184Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 2246,
+      "q": 1
+    },
+    {
+      "section": "Core Subject",
+      "text": "A simply supported beam of length L carries a uniformly distributed load w per unit length over the entire span. The maximum bending moment is M_max. If the same beam is fixed at both ends and carries the same load w, the maximum bending moment (hogging at supports) is M_fixed. The ratio M_max (simply supported) / M_fixed (fixed ends) is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "A. 1.5",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "B. 2.0",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "C. 3.0",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "D. 4.0",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Memorize standard BM coefficients. Simply supported: wL²/8. Fixed ends (support hogging): wL²/12. Ratio = (1/8) / (1/12) = 12/8 = 1.5. Wait — check options. 1.5 is Option A. Re-read question: 'Ratio M_max (simply supported) / M_fixed (fixed ends)'. M_ss = wL²/8. M_fixed = wL²/12. Ratio = 1.5. Option A. Full Solution: - Simply Supported Beam (UDL w, Span L): Maximum bending moment (sagging at midspan) M_ss = wL² / 8. - Fixed-Fixed Beam (UDL w, Span L): Maximum bending moment (hogging at supports) M_fixed = wL² / 12. (Midspan moment is wL²/24). - Required Ratio = M_ss / M_fixed = (wL²/8) / (wL²/12) = 12/8 = 3/2 = 1.5. Correct Option: A.",
+      "topic": "Strength of Materials - Bending Moment in Beams",
+      "difficulty": "easy",
+      "variant": "direct",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-10T20:23:26.589Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 2234,
+      "q": 2
+    },
+    {
+      "section": "Core Subject",
+      "text": "Consider the following statements regarding the properties of a perfect gas: 1. The internal energy of a perfect gas depends only on temperature. 2. The enthalpy of a perfect gas depends only on temperature. 3. The specific heats (c_p and c_v) of a perfect gas are constant. 4. The Joule-Thomson coefficient for a perfect gas is zero. How many of the above statements are correct?",
+      "options": [
+        {
+          "label": "A",
+          "text": "1",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "2",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "3",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "4",
+          "correct": true
+        }
+      ],
+      "solution": "⚡ Fastest method: Recall the definition of a perfect gas (ideal gas with constant specific heats). Statements 1, 2, and 4 are fundamental thermodynamic properties of ideal/perfect gases (u=u(T), h=h(T), μ_JT=0). Statement 3 distinguishes a 'perfect gas' from a general 'ideal gas'; a perfect gas *by definition* has constant specific heats. All four are correct. Full solution: For a perfect gas: 1. Internal energy u = f(T) only (Joule's law). True. 2. Enthalpy h = u + RT = f(T) only. True. 3. A perfect gas is defined as an ideal gas with constant specific heats (c_p, c_v constants). True. 4. Joule-Thomson coefficient μ = (∂T/∂P)_h. For ideal gas, h=f(T), so constant h implies constant T, hence μ=0. True. All 4 statements are correct.",
+      "topic": "Thermodynamics - Perfect Gas Properties",
+      "difficulty": "easy",
+      "variant": "how-many",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-11T20:55:46.418Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 2248,
+      "q": 3
+    },
+    {
+      "section": "Core Subject",
+      "text": "Assertion (A): In a single-acting reciprocating pump with an air vessel fitted on the delivery side, the rate of flow into the air vessel during the delivery stroke is constant. Reason (R): The air vessel reduces the acceleration head in the delivery pipe by storing excess fluid during the initial part of the delivery stroke and supplying it during the later part. Select the correct option:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both A and Rare true and R is the correct explanation of A",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "Both A and Rare true but R is NOT the correct explanation of A",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "A is true but R is false",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "A is false but R is true",
+          "correct": true
+        }
+      ],
+      "solution": "⚡ Fastest method: Check Assertion first. Flow rate into air vessel = Q_piston - Q_pipe. Piston flow varies sinusoidally; pipe flow is nearly constant (mean flow). Their difference is NOT constant → A is false. Reason correctly describes the function of an air vessel (accumulator) → R is true. Answer: A false, R true. Full solution: - Single-acting pump discharge: Q_piston = A_p × v_piston = A_p × (ωr sin ωt + ...). It varies with crank angle. - Air vessel maintains near-constant discharge Q_pipe ≈ Q_mean. - Flow into vessel = Q_piston - Q_pipe. Since Q_piston varies sinusoidally and Q_pipe is constant, the difference varies → Rate of flow into vessel is NOT constant. Assertion is FALSE. - Reason: Air vessel acts as a capacitor; stores fluid when Q_piston > Q_pipe (initial stroke) and releases when Q_piston < Q_pipe (later stroke), thereby reducing acceleration head (inertia pressure fluctuations). Reason is TRUE. Correct option: A is false but R is true.",
+      "topic": "Fluid Machinery - Reciprocating Pumps",
+      "difficulty": "hard",
+      "variant": "assertion-reason",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-10T20:27:27.863Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 2240,
+      "q": 4
+    },
+    {
+      "section": "Core Subject",
+      "text": "Consider the following statements regarding the properties of a refrigerant used in a vapour compression refrigeration system: 1. The freezing point of the refrigerant should be lower than the lowest operating evaporator temperature. 2. The thermal conductivity of the refrigerant in the liquid state should be as low as possible to minimize heat transfer losses. 3. The dielectric strength of the refrigerant should be high for hermetic compressor motor cooling. 4. The viscosity of the refrigerant should be low to reduce pressure drops in the system. How many of the above statements are correct?",
+      "options": [
+        {
+          "label": "A",
+          "text": "A. 1",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "B. 2",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "C. 3",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "D. 4",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Eliminate Statement 2 immediately — liquid thermal conductivity must be HIGH for better heat exchanger performance, not low. Statement 3 is a defining requirement for hermetic compressors (motor immersed in refrigerant). Statements 1 and 4 are standard textbook desirable properties. Three statements are correct. Full Solution: - Statement 1: Correct. If the freezing point is above the evaporator temperature, the refrigerant will solidify and block the flow. - Statement 2: Incorrect. High thermal conductivity in the liquid phase improves the heat transfer coefficient in the condenser and evaporator, allowing smaller heat exchangers. Low conductivity is undesirable. - Statement 3: Correct. In hermetic compressors, the refrigerant vapor cools the electric motor windings; high dielectric strength prevents electrical breakdown/short circuits. - Statement 4: Correct. Low viscosity reduces frictional pressure drops in pipes, valves, and heat exchangers, improving COP. Correct count = 3 (Statements 1, 3, 4).",
+      "topic": "Refrigeration and Air Conditioning - Refrigerant Properties",
+      "difficulty": "medium",
+      "variant": "how-many",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-10T20:23:26.510Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 2230,
+      "q": 5
+    },
+    {
+      "section": "Core Subject",
+      "text": "In a vapour compression refrigeration cycle, the refrigerant enters the compressor as saturated vapour at -10°C (h = 392 kJ/kg) and leaves the compressor at 70°C (h = 430 kJ/kg). The refrigerant leaves the condenser as saturated liquid at 30°C (h = 240 kJ/kg). The COP of the cycle is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "3.5",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "4.0",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "4.5",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "5.0",
+          "correct": false
+        }
+      ],
+      "solution": "Shortcut: COP = Refrigeration Effect / Work Input = (h1 - h4) / (h2 - h1). h1 = 392, h2 = 430, h3 = h4 = 240 (throttling). RE = 392 - 240 = 152 kJ/kg. WI = 430 - 392 = 38 kJ/kg. COP = 152 / 38 = 4.0. Option B.",
+      "topic": "Refrigeration and Air Conditioning - VCRS",
+      "difficulty": "medium",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-07T16:18:47.110Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 2197,
+      "q": 6
+    },
+    {
+      "section": "Core Subject",
+      "text": "Consider the following statements regarding the effect of supercharging on a four-stroke diesel engine: 1. The volumetric efficiency of the engine increases. 2. The mean effective pressure (MEP) increases. 3. The specific fuel consumption (SFC) always decreases. 4. The maximum pressure and temperature during the cycle increase. How many of the above statements are correct?",
+      "options": [
+        {
+          "label": "A",
+          "text": "One",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "Two",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "Three",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "Four",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Eliminate Statement 3 immediately. Supercharging increases air density, but SFC does not *always* decrease; at high boost, increased heat losses, friction, and potential knocking/retarded timing often cause SFC to rise or remain flat. Statements 1, 2, and 4 are direct, inevitable consequences of forcing more charge into the cylinder. Answer: Three. Full Solution: 1. **Volumetric Efficiency**: Supercharging supplies air at pressure > atmospheric. Volumetric efficiency (actual mass inducted / theoretical mass at atmospheric density) increases significantly, often exceeding 100%. **Correct.** 2. **MEP**: More air allows more fuel to be burnt per cycle, increasing work output per displacement volume. MEP rises proportionally. **Correct.** 3. **SFC**: While moderate supercharging improves SFC via better combustion and reduced pumping losses, excessive supercharging increases mechanical friction, heat transfer losses, and may require enrichment/retard for knock control, worsening SFC. The word \"always\" makes this **Incorrect.** 4. **Max Pressure/Temperature**: Higher initial charge density and mass of fuel lead to higher peak combustion pressure and temperature. **Correct.** Total correct = 3.",
+      "topic": "IC Engines - Supercharging",
+      "difficulty": "medium",
+      "variant": "how-many",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-11T20:58:07.121Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": null,
+      "chartData": null,
+      "id": 2256,
+      "q": 7
+    },
+    {
+      "section": "General Aptitude",
+      "text": "A shopkeeper marks his goods 40% above the cost price and allows a discount of 15% on the marked price. What is his profit percentage?",
+      "options": [
+        {
+          "label": "A",
+          "text": "21%",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "19%",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "20%",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "18%",
+          "correct": false
+        }
+      ],
+      "solution": "Shortcut: Use the successive percentage change formula: Net % = a + b + ab/100 = 40 - 15 + (40×-15)/100 = 25 - 6 = 19%. Full: Assume CP = 100. MP = 140. SP = 140 × 0.85 = 119. Profit % = (119-100)/100 × 100 = 19%.",
+      "topic": "Profit and Loss",
+      "difficulty": "easy",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-11-30T16:48:34.641Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 2170,
+      "q": 8
+    },
+    {
+      "section": "Core Subject",
+      "text": "Match the following non-dimensional numbers (Group I) with their corresponding physical significance / definition (Group II): Group I P. Nusselt Number (Nu) Q. Prandtl Number (Pr) R. Grashof Number (Gr) S. Stanton Number (St) Group II 1. Ratio of momentum diffusivity to thermal diffusivity 2. Ratio of convective heat transfer to conductive heat transfer 3. Ratio of buoyancy force to viscous force 4. Ratio of heat transferred to fluid to heat capacity of fluid Select the correct matching:",
+      "options": [
+        {
+          "label": "A",
+          "text": "P-2, Q-1, R-3, S-4",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "P-1, Q-2, R-3, S-4",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "P-2, Q-3, R-1, S-4",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "P-4, Q-1, R-3, S-2",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Anchor known pairs. Prandtl Number (Pr) = ν/α = Momentum diffusivity / Thermal diffusivity → Q-1. Only Option A has Q-1. Verify others: Nu = hL/k = Convection/Conduction → P-2. Gr = gβΔTL³/ν² = Buoyancy/Viscous → R-3. St = h/(ρVc_p) = Nu/(Re Pr) = Heat transferred / Thermal capacity → S-4. All match Option A.",
+      "topic": "Heat Transfer - Dimensionless Numbers",
+      "difficulty": "easy",
+      "variant": "match",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-09T18:26:52.971Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 2215,
+      "q": 9
+    },
+    {
+      "section": "Core Subject",
+      "text": "A simply supported beam of length L carries a uniformly distributed load w over its entire span. The maximum bending moment is M_udl. The same beam carries a concentrated load P = wL at a distance L/3 from the left support. The maximum bending moment is M_pl. The ratio M_udl / M_pl is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "5/8",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "8/5",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "3/5",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "5/3",
+          "correct": false
+        }
+      ],
+      "solution": "Shortcut: Memorize standard deflection ratios. For simply supported beam: δ_point (center) = PL³/48EI. δ_udl = 5wL⁴/384EI. Substitute w = P/L → δ_udl = 5PL³/384EI. Ratio δ_udl / δ_point = (5/384) / (1/48) = (5/384) * (48/1) = 5/8. Full Solution: δ₁ = PL³/(48EI). δ₂ = 5wL⁴/(384EI) = 5(P/L)L⁴/(384EI) = 5PL³/(384EI). Ratio δ₂/δ₁ = [5PL³/(384EI)] / [PL³/(48EI)] = 5/384 × 48/1 = 5/8.",
+      "topic": "Strength of Materials - Beam Deflection",
+      "difficulty": "easy",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-08T16:07:36.785Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 2207,
+      "q": 10
+    },
+    {
+      "section": "Core Subject",
+      "text": "Match the following mechanisms (Group I) with the number of links and number of lower pairs (Group II) required to form the basic kinematic chain: Group I P. Four-bar chain Q. Single slider-crank chain R. Double slider-crank chain Group II 1. 4 links, 4 turning pairs 2. 4 links, 3 turning pairs + 1 sliding pair 3. 4 links, 2 turning pairs + 2 sliding pairs Select the correct matching:",
+      "options": [
+        {
+          "label": "A",
+          "text": "P-1, Q-2, R-3",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "P-1, Q-3, R-2",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "P-2, Q-1, R-3",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "P-3, Q-2, R-1",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Anchor the Four-bar chain (P). It has 4 links and 4 turning pairs (revolute joints) → matches 1. Only Option A and Bhave P-1. Check Single Slider-Crank (Q): 4 links, 3 turning + 1 sliding → matches 2. Option A has Q-2. Double Slider-Crank (R) automatically matches 3. Select Option A. Full solution: - Four-bar chain: 4 links connected by 4 revolute (turning) pairs. → Group II (1). - Single slider-crank chain: 4 links (crank, connecting rod, slider, frame). Joints: 3 revolute (crank-frame, crank-rod, rod-slider) + 1 prismatic (slider-frame). → Group II (2). - Double slider-crank chain: 4 links. Joints: 2 revolute + 2 prismatic. → Group II (3). Correct matching: P-1, Q-2, R-3.",
+      "topic": "Theory of Machines - Kinematic Chains",
+      "difficulty": "easy",
+      "variant": "match",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-11T20:55:46.435Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 2249,
+      "q": 11
+    },
+    {
+      "section": "General Aptitude",
+      "text": "Two pipes A and B can fill a tank in 12 hours and 15 hours respectively. A third pipe C can empty the full tank in 20 hours. If all three pipes are opened simultaneously, how much time will it take to fill the empty tank?",
+      "options": [
+        {
+          "label": "A",
+          "text": "A 8 hours",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "B 10 hours",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "C 12 hours",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "D 15 hours",
+          "correct": false
+        }
+      ],
+      "solution": "Shortcut (LCM Method): Assume tank capacity = LCM(12, 15, 20) = 60 units. Efficiency of A = 60/12 = 5 units/hr. Efficiency of B = 60/15 = 4 units/hr. Efficiency of C = -60/20 = -3 units/hr (negative for emptying). Net efficiency = 5 + 4 - 3 = 6 units/hr. Time = 60/6 = 10 hours. Full Method: Part filled in 1 hour = (1/12) + (1/15) - (1/20) = (5+4-3)/60 = 6/60 = 1/10. Time required = 1 / (1/10) = 10 hours.",
+      "topic": "Pipes and Cisterns / Time and Work",
+      "difficulty": "easy",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-07T16:19:15.356Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 2203,
+      "q": 12
+    },
+    {
+      "section": "Core Subject",
+      "text": "A hole of diameter 50 mm is to be punched in a 5 mm thick steel sheet. The ultimate shear strength of the sheet material is 400 MPa. The punching force required (in kN) is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "314",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "628",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "942",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "1256",
+          "correct": false
+        }
+      ],
+      "solution": "Shortcut: Punching Force = Perimeter × Thickness × Shear Strength = (π × d) × t × τ. = π × 50 × 5 × 400 N. = π × 100000 N = 314159 N ≈ 314 kN. Option A.",
+      "topic": "Manufacturing Engineering - Sheet Metal Operations",
+      "difficulty": "easy",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-07T16:18:47.125Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 2198,
+      "q": 13
+    },
+    {
+      "section": "Core Subject",
+      "text": "Consider the following statements regarding the design of a V-belt drive: 1. The included angle of the V-groove in the pulley is typically smaller than the included angle of the belt cross-section. 2. The power transmitting capacity of a V-belt increases with an increase in the coefficient of friction between belt and pulley. 3. For a given centre distance, the use of a larger pulley diameter reduces the belt creep. 4. The effect of centrifugal tension is to increase the maximum tension in the belt without increasing the power transmitted. How many of the above statements are correct?",
+      "options": [
+        {
+          "label": "A",
+          "text": "A. 1",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "B. 2",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "C. 3",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "D. 4",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Spot the geometric trap in Statement 1. Pulley groove angle is SMALLER (e.g., 34°-38°) than belt angle (40°) to ensure wedging action on the sides, not bottom. Statement 1 says 'smaller' — this is CORRECT. Statement 3 is FALSE: Creep depends on tension ratio and friction, not directly on pulley diameter for a given centre distance (larger pulley increases arc of contact, reducing slip, but 'creep' is inherent elastic stretch). Statements 2 and 4 are standard theory. Three statements correct. Full Solution: - Statement 1: Correct. Standard V-belt angle is 40°. Pulley groove angle is 34°–38° (smaller) to force the belt to wedge on the flanks (wedge action), increasing normal force and friction grip. If groove angle ≥ belt angle, belt bottoms out and loses wedging. - Statement 2: Correct. Power ∝ (T1 - T2)v. T1/T2 = e^(μθ/sin(β/2)). Higher μ increases tension ratio, increasing (T1 - T2) for a given T1. - Statement 3: Incorrect. Creep (relative motion due to elastic stretch) occurs on both tight and slack sides. It depends on tension difference and belt modulus. Larger pulley increases arc of contact (reducing *slip*), but does not directly reduce *creep* for a fixed centre distance. - Statement 4: Correct. Centrifugal tension Tc = mv² adds to both T1 and T2. Max tension T_max = T1 + Tc increases. But effective tension (T1 - T2) remains unchanged, so power transmitted does not increase due to Tc; it merely reduces the allowable initial tension before T_max limit is reached. Correct count = 3 (Statements 1, 2, 4).",
+      "topic": "Design of Machine Elements - Belt Drives",
+      "difficulty": "hard",
+      "variant": "how-many",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-10T20:23:26.572Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 2233,
+      "q": 14
+    },
+    {
+      "section": "Core Subject",
+      "text": "A solid cylindrical riser of diameter 100 mm and height 100 mm is used to feed a steel casting. Using Chvorinov's rule with the same mold constant, what is the solidification time (in minutes) for a solid cylindrical riser of diameter 50 mm and height 50 mm, if the larger riser solidifies in 16 minutes?",
+      "options": [
+        {
+          "label": "A",
+          "text": "2 minutes",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "4 minutes",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "8 minutes",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "16 minutes",
+          "correct": false
+        }
+      ],
+      "solution": "Shortcut: For geometrically similar shapes, solidification time t ∝ (Volume/Surface Area)² ∝ (Linear Dimension)². Since the linear dimension (D or H) is halved (ratio 1:2), the time ratio is (1/2)² = 1/4. Thus, t_small = 16 × (1/4) = 4 minutes. Full Solution: Chvorinov's rule states t = B(V/A)². For a cylinder with H = D, V = πD³/4 and A = 3πD²/2. The modulus M = V/A = D/6. Thus t ∝ D². For D₁ = 100 mm, t₁ = 16 min. For D₂ = 50 mm, t₂ = t₁ × (D₂/D₁)² = 16 × (50/100)² = 16 × 1/4 = 4 minutes.",
+      "topic": "Metal Casting - Solidification Time",
+      "difficulty": "medium",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-04T05:21:41.003Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 2178,
+      "q": 15
+    }
+  ]
+}

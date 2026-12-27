@@ -1,0 +1,649 @@
+{
+  "folder": "gate",
+  "slug": "practice-set-39",
+  "title": "GATE Practice Set 39",
+  "pageTitle": "GATE Practice Set 39 — Solved Paper",
+  "pageDesc": "Free GATE practice paper set 39 with detailed solutions. Pattern: Paper.",
+  "meta": "15 Q · 42 min · 23 marks · Paper pattern",
+  "timerMinutes": 42,
+  "totalMarks": 23,
+  "createdDate": "2026-12-22",
+  "blueprint": {
+    "paper": "paper1",
+    "name": "Paper",
+    "total": 65,
+    "marks": 100,
+    "duration": 180,
+    "negative": 0.33,
+    "source": "GATE: 65 questions, 100 marks, 180 minutes; General Aptitude 10 questions (15 marks), core 55 questions (85 marks).",
+    "provisional": false,
+    "sections": [
+      {
+        "name": "Core Subject",
+        "count": 13,
+        "bank": [
+          "Core Subject",
+          "Engineering Mathematics",
+          "Structural",
+          "Geotechnical",
+          "Water",
+          "Data Structures & Algorithms",
+          "Computer Organization & OS",
+          "Theory of Computation",
+          "DS & Algorithms",
+          "CO & OS",
+          "Networks",
+          "Analog",
+          "Digital",
+          "Thermodynamics",
+          "Strength of Materials",
+          "Production"
+        ]
+      },
+      {
+        "name": "General Aptitude",
+        "count": 2,
+        "bank": [
+          "General Aptitude"
+        ]
+      }
+    ]
+  },
+  "sections": [
+    {
+      "name": "Core Subject",
+      "color": "#6366f1"
+    },
+    {
+      "name": "General Aptitude",
+      "color": "#a855f7"
+    }
+  ],
+  "questions": [
+    {
+      "section": "Core Subject",
+      "text": "Assertion (A): For a **Newtonian fluid** flowing through a **rough pipe** in the **fully rough turbulent regime** (very high Reynolds number), the Darcy friction factor **f** becomes **independent of Reynolds number** and depends **only on relative roughness (ε/D)**. Reason (R): In the fully rough regime, the viscous sublayer is extremely thin compared to the roughness height (δ_v << ε), so the roughness elements protrude completely through the sublayer into the turbulent core, making the flow dynamics independent of viscosity (and hence Re). Select the correct option:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both A and R are true and R is the correct explanation of A",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "Both A and R are true but R is NOT the correct explanation of A",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "A is true but R is false",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "A is false but R is true",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Moody chart knowledge. At very high Re, curves go horizontal (constant f). This is the \"fully rough\" zone. Reason: Viscous sublayer thickness δ_v ∝ 1/√f * ν/u* → decreases with Re. When δ_v < ε, roughness dominates, viscosity irrelevant → f = f(ε/D) only. R is the standard physical explanation for the asymptotic behavior on Moody chart. Full solution: **Assertion (A)**: True. This is the definition of the \"fully rough turbulent regime\" (or \"rough turbulent law\" by Nikuradse/Prandtl-von Kármán). On the Moody chart, the friction factor curves for constant relative roughness (ε/D) become horizontal (constant f) at high Reynolds numbers. **Reason (R)**: True. The viscous sublayer thickness δ_v ≈ 5ν/u* (where u* = √(τ_w/ρ) is friction velocity). As Re increases, u* increases, δ_v decreases. When δ_v << ε (roughness height), the roughness elements penetrate the sublayer. The flow separation and form drag around roughness elements become the dominant resistance mechanism. Viscous effects are confined to tiny pockets and do not influence the overall momentum transfer. Since viscosity (ν) no longer plays a role, the Reynolds number (Re = ρVD/μ) loses relevance. The friction factor depends solely on the geometry of roughness (ε/D). **Conclusion**: R correctly explains the physical mechanism causing A.",
+      "topic": "Fluid Mechanics - Pipe Flow / Turbulence",
+      "difficulty": "hard",
+      "variant": "assertion-reason",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-22T03:20:06.774Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 2394,
+      "q": 1
+    },
+    {
+      "section": "Core Subject",
+      "text": "Consider the following statements regarding the **Miller indices (hkl)** of crystal planes in a **cubic** crystal system: 1. A plane with Miller indices (hkl) is perpendicular to the direction [hkl]. 2. The interplanar spacing d_hkl for planes (hkl) is given by d_hkl = a / √(h² + k² + l²), where 'a' is the lattice parameter. 3. The angle θ between two planes (h₁k₁l₁) and (h₂k₂l₂) is given by cos θ = (h₁h₂ + k₁k₂ + l₁l₂) / [√(h₁²+k₁²+l₁²) √(h₂²+k₂²+l₂²)]. 4. All planes parallel to a given direction [uvw] satisfy the Weiss zone law: hu + kv + lw = 0. How many of the above statements are correct?",
+      "options": [
+        {
+          "label": "A",
+          "text": "1",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "2",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "3",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "4",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Recall the fundamental cubic symmetry property: **plane normal || direction indices**. Statement 1 is the definition. Statement 2 is the standard d-spacing formula. Statement 3 uses the dot product of normals (which are [hkl]), so it is correct. Statement 4 is the Weiss zone law for a direction *lying in* the plane, not parallel to it. A plane *parallel* to [uvw] has its normal perpendicular to [uvw], so hu+kv+lw=0 is the condition for the direction to *lie in* the plane. The statement says \"parallel to a given direction\", which implies the direction lies in the plane. Wait: \"All planes parallel to a given direction [uvw]\" -> The plane contains the direction. Condition: hu+kv+lw=0. This is correct. Re-evaluating Statement 4: \"All planes parallel to a given direction [uvw] satisfy... hu+kv+lw=0\". If a plane is parallel to a direction, the direction lies in the plane. The condition for [uvw] to lie in (hkl) is hu+kv+lw=0. This is correct. All 4 statements are standard textbook definitions for cubic systems. Full Solution: 1. **True**. In cubic systems, the normal to plane (hkl) is parallel to vector [hkl]. 2. **True**. Standard formula for interplanar spacing in cubic crystals. 3. **True**. Angle between planes = angle between their normals. Normals are [h₁k₁l₁] and [h₂k₂l₂]. Dot product formula yields the given expression. 4. **True**. Weiss Zone Law: A direction [uvw] lies in plane (hkl) iff hu+kv+lw=0. \"Plane parallel to direction\" means direction lies in plane. All 4 are correct.",
+      "topic": "Material Science - Crystallography",
+      "difficulty": "medium",
+      "variant": "how-many",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-19T14:13:31.860Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": null,
+      "chartData": null,
+      "id": 2382,
+      "q": 2
+    },
+    {
+      "section": "General Aptitude",
+      "text": "Assertion (A): In a simply supported beam of length L carrying a uniformly distributed load w per unit length, the maximum bending moment is wL²/8 and occurs at mid-span. Reason (R): The shear force diagram for this loading is a straight line varying from +wL/2 at the left support to -wL/2 at the right support, crossing zero at mid-span where the bending moment is maximum. Select the correct option:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both (A) and (R) are true and (R) is the correct explanation of (A)",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "Both (A) and (R) are true but (R) is NOT the correct explanation of (A)",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "(A) is true but (R) is false",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(A) is false but (R) is true",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: For a simply supported beam with UDL, V = wL/2 - wx. V=0 at x=L/2 ⇒ M_max there. The zero-shear location directly gives max moment (dM/dx = V). So (R) correctly explains (A). Option A. Step-by-step: - Reactions: R_A = R_B = wL/2. - Shear force: V(x) = wL/2 - wx (linear, zero at x=L/2). - Bending moment: M(x) = ∫V dx = wLx/2 - wx²/2. dM/dx = V = 0 at x=L/2 ⇒ M_max = wL²/8. - (R) states the SFD is linear crossing zero at mid-span where BM is max. This is the fundamental relationship dM/dx = V. Hence (R) correctly explains (A).",
+      "topic": "Strength of Materials – Shear Force & Bending Moment",
+      "difficulty": "medium",
+      "variant": "assertion-reason",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-19T03:24:30.928Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 2374,
+      "q": 3
+    },
+    {
+      "section": "Core Subject",
+      "text": "Consider the following statements regarding the **Mohr's Circle for 2D Stress State** at a point: 1. The center of Mohr's circle always lies on the normal stress (σ) axis. 2. The radius of Mohr's circle represents the maximum in-plane shear stress. 3. The angle between the planes of maximum principal stress and maximum in-plane shear stress is 45° on the element (90° on Mohr's circle). 4. If the stress state is pure shear (σ_x = σ_y = 0, τ_xy ≠ 0), the Mohr's circle is centered at the origin. How many of the above statements are correct?",
+      "options": [
+        {
+          "label": "A",
+          "text": "1",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "2",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "3",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "4",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Statement 4 is the anchor — pure shear means zero normal stresses, so center is at (0,0). Statement 2 is definitionally true (radius = τ_max). Statement 3 is standard geometry (45° physical = 90° Mohr). Statement 1 is the trap: center is at (σ_avg, 0), which lies on σ-axis ONLY if σ_avg is real (always true for real stresses), but wait — the σ-axis *is* the horizontal axis. The center is *always* at (σ_avg, 0), so it *always* lies on the σ-axis. All 4 are correct. Full solution: 1. Center coordinates: ( (σ_x+σ_y)/2 , 0 ). Y-coordinate is always 0 → Center lies on σ-axis. **True**. 2. Radius R = √[((σ_x-σ_y)/2)² + τ_xy²] = τ_max (in-plane). **True**. 3. Principal planes and max shear planes are 45° apart physically (90° on circle). **True**. 4. Pure shear: σ_x=σ_y=0 → Center (0,0). **True**. All 4 statements are correct.",
+      "topic": "Mechanics of Materials - Stress Transformation",
+      "difficulty": "medium",
+      "variant": "how-many",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-22T03:20:06.724Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 2392,
+      "q": 4
+    },
+    {
+      "section": "Core Subject",
+      "text": "Match the following **Non-Dimensional Numbers (Group I)** with their **correct Physical Significance / Definition (Group II)**: **Group I** P. Stanton Number (St) Q. Peclet Number (Pe) R. Grashof Number (Gr) S. Weber Number (We) **Group II** 1. Ratio of buoyancy forces to viscous forces squared (Natural convection) 2. Ratio of convective heat transfer to thermal capacity of fluid ($h/\\rho c_p u$) 3. Ratio of inertial forces to surface tension forces 4. Ratio of advective heat transport to conductive heat transport ($Re \\cdot Pr$) Select the correct matching:",
+      "options": [
+        {
+          "label": "A",
+          "text": "P-2, Q-4, R-1, S-3",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "P-4, Q-2, R-1, S-3",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "P-2, Q-4, R-3, S-1",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "P-4, Q-2, R-3, S-1",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Anchor Stanton Number (St). Definition: $St = Nu/(Re \\cdot Pr) = h/(\\rho c_p u)$. This is **Ratio of convective heat transfer to thermal capacity** $\\rightarrow$ **P-2**. Only Option A and C have P-2. Check Peclet (Pe): $Pe = Re \\cdot Pr$ = **Ratio of advection to conduction** $\\rightarrow$ **Q-4**. Both A and C have Q-4. Check Grashof (Gr): Natural convection $\\rightarrow$ **Buoyancy/Viscous$^2$** $\\rightarrow$ **R-1**. Option A has R-1; Option C has R-3 (Weber). **Select A**. **Full Solution:** - **Stanton (St)** = $h/(\\rho c_p u)$ = Convective heat transfer / Thermal capacity $\\rightarrow$ **2**. - **Peclet (Pe)** = $Re \\cdot Pr = (\\rho u L/\\mu)(\\mu c_p/k) = \\rho u c_p L/k$ = Advection / Conduction $\\rightarrow$ **4**. - **Grashof (Gr)** = $g\\beta(T_s-T_\\infty)L^3/\\nu^2$ = Buoyancy / Viscous$^2$ (Natural convection) $\\rightarrow$ **1**. - **Weber (We)** = $\\rho u^2 L/\\sigma$ = Inertia / Surface Tension $\\rightarrow$ **3**. Correct Match: **P-2, Q-4, R-1, S-3**.",
+      "topic": "Heat Transfer - Dimensionless Numbers",
+      "difficulty": "medium",
+      "variant": "match",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-22T03:20:35.047Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 2395,
+      "q": 5
+    },
+    {
+      "section": "Core Subject",
+      "text": "Consider the following statements regarding the **Effectiveness-NTU method** for a **parallel-flow heat exchanger**: 1. The maximum possible effectiveness (ε_max) approaches 1 as NTU → ∞, regardless of the capacity rate ratio C_r. 2. For a given NTU, the effectiveness ε decreases monotonically as the capacity rate ratio C_r increases from 0 to 1. 3. When C_r = 1, the effectiveness is given by ε = NTU / (1 + NTU). 4. The rate of change of effectiveness with respect to NTU (dε/dNTU) at NTU = 0 is equal to 1 for all values of C_r. How many of the above statements are correct?",
+      "options": [
+        {
+          "label": "A",
+          "text": "1",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "2",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "3",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "4",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Test Statement 1 with C_r = 1 limit. For parallel flow, ε_max = 1/(1+C_r). If C_r=1, ε_max = 0.5, not 1. Statement 1 is FALSE. Statement 3 gives ε = NTU/(1+NTU) at C_r=1; correct formula is ε = [1 - exp(-2NTU)]/2. Statement 3 is FALSE. Statement 4: Slope at origin is always 1 for any heat exchanger type. Statement 4 is TRUE. Statement 2: For parallel flow, higher C_r means lower ε at fixed NTU. Statement 2 is TRUE. Two statements correct. --- Full Solution: The effectiveness for a parallel-flow heat exchanger is: ε = [1 - exp(-NTU(1 + C_r))] / (1 + C_r) **Statement 1:** As NTU → ∞, exp(-∞) → 0, so ε_max = 1 / (1 + C_r). This equals 1 only if C_r = 0 (condenser/evaporator). For C_r > 0, ε_max < 1. **FALSE**. **Statement 2:** Differentiate ε w.r.t C_r at constant NTU. The denominator (1+C_r) increases and the numerator [1-exp(-NTU(1+C_r))] increases but saturates at 1. The net effect is a monotonic decrease in ε as C_r increases from 0 to 1. **TRUE**. **Statement 3:** Substitute C_r = 1: ε = [1 - exp(-2NTU)] / 2. The given expression NTU/(1+NTU) is the C_r=1 formula for a **counter-flow** heat exchanger (or the limiting case of a single fluid with C_r=0). **FALSE**. **Statement 4:** Use series expansion exp(-x) ≈ 1 - x for small x (NTU→0). ε ≈ [1 - (1 - NTU(1+C_r))] / (1+C_r) = NTU. Thus dε/dNTU |_{NTU=0} = 1, independent of C_r. **TRUE**. Correct statements: 2 and 4. Total = 2.",
+      "topic": "Heat Exchangers - Effectiveness NTU Method",
+      "difficulty": "hard",
+      "variant": "how-many",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-22T03:23:24.981Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 2404,
+      "q": 6
+    },
+    {
+      "section": "Core Subject",
+      "text": "Assertion (A): In a **single-pass cross-flow heat exchanger** with **both fluids unmixed**, the **Correction Factor (F)** for the LMTD method is **always less than 1** for any non-zero heat transfer rate. Reason (R): The **cross-flow arrangement** (both unmixed) creates a **temperature cross** potential internally, resulting in a **lower effective mean temperature difference** compared to a true counter-flow arrangement with the same terminal temperatures, necessitating F < 1. Select the correct option:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both (A) and (R) are true and (R) is the correct explanation of (A)",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "Both (A) and (R) are true but (R) is NOT the correct explanation of (A)",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "(A) is true but (R) is false",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(A) is false but (R) is true",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: F-factor definition: F = (True Mean ΔT) / (Counter-flow LMTD). Counter-flow is the **thermodynamic ideal** (max ΔT for given terminals). Any other arrangement (parallel, cross, shell-and-tube) has *lower* effective ΔT → F < 1 always (except trivial Q=0). Reason correctly identifies cross-flow inefficiency vs counter-flow. Both true, R explains A. **Full Solution**: - **Assertion (A): True.** The LMTD Correction Factor F is defined as the ratio of the true mean temperature difference (ΔT_m) for the actual exchanger configuration to the LMTD of a counter-flow exchanger operating with the same inlet and outlet temperatures (terminal temperatures). Since the counter-flow arrangement yields the **maximum possible mean temperature difference** for a given set of terminal temperatures, any deviation from counter-flow (parallel, cross-flow, multi-pass) results in ΔT_m < LMTD_counter. Hence, **F < 1** for all practical heat exchangers with Q > 0. F = 1 only for pure counter-flow or when Q = 0. - **Reason (R): True.** Cross-flow (both unmixed) is thermodynamically inferior to counter-flow. The fluid particles do not see a monotonically changing temperature difference along a single path; mixing (or lack thereof) and orthogonal flow paths create local temperature differences that are, on average, lower than the counter-flow profile. The phrase \"temperature cross potential internally\" refers to the fact that local temperature differences can vary significantly, and the *average* driving force is reduced. The core physics is that counter-flow maintains the highest possible ΔT along the length. - **Linkage:** (R) correctly explains *why* (A) is true. The fundamental reason F < 1 for cross-flow is precisely that its effective mean temperature difference is lower than the counter-flow ideal for the same terminal temperatures.",
+      "topic": "Heat Exchangers / Thermal Engineering",
+      "difficulty": "medium",
+      "variant": "assertion-reason",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-22T03:23:11.891Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": null,
+      "chartData": null,
+      "id": 2403,
+      "q": 7
+    },
+    {
+      "section": "Core Subject",
+      "text": "Arrange the following **phases in the Solidification of a Pure Metal** (cooling curve) in the correct chronological order from **liquid state to complete solid**: 1. **Nucleation** (formation of stable nuclei) 2. **Growth** (dendritic growth of solid phase) 3. **Recalescence** (temperature rise due to latent heat release) 4. **Supercooling** (temperature drops below equilibrium freezing point) 5. **Thermal Arrest** (constant temperature plateau during phase change) 6. **Cooling of Solid** (temperature drops below freezing point) Select the correct sequence:",
+      "options": [
+        {
+          "label": "A",
+          "text": "4 → 1 → 3 → 2 → 5 → 6",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "4 → 1 → 2 → 3 → 5 → 6",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "1 → 4 → 3 → 2 → 5 → 6",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "4 → 2 → 1 → 3 → 5 → 6",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Supercooling (4) **must** occur first (liquid cools below T_f). Nucleation (1) happens *during/after* supercooling to initiate solid. Latent heat release causes Recalescence (3) *immediately after* nucleation, raising temp back to T_f. Then Growth (2) proceeds at constant T_f (Thermal Arrest, 5). Finally solid cools (6). So sequence: 4 → 1 → 3 → 2 → 5 → 6. Option A (index 0). Check: Growth (2) before Recalescence (3)? No, recalescence is the *result* of initial nucleation/growth burst heating the melt. Growth continues *during* thermal arrest. So 3 before 2 is correct for the *onset*. Option A matches.",
+      "topic": "Materials Science - Solidification",
+      "difficulty": "medium",
+      "variant": "chronology",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-22T03:20:59.704Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 2398,
+      "q": 8
+    },
+    {
+      "section": "General Aptitude",
+      "text": "Consider the following two statements: Statement (I): The function f(x) = |x - 1| + |x - 2| + |x - 3| attains its minimum value at x = 2. Statement (II): For any odd number of distinct real data points, the sum of absolute deviations is minimized at the median of the data points. Which of the following is correct?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both Statement (I) and Statement (II) are true, and Statement (II) is the correct explanation for Statement (I).",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "Both Statement (I) and Statement (II) are true, but Statement (II) is NOT the correct explanation for Statement (I).",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "Statement (I) is true but Statement (II) is false.",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "Statement (I) is false but Statement (II) is true.",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Recognize the property — sum of absolute deviations is minimized at the median. For 3 points (1, 2, 3), median is 2. Statement (II) states the general theorem; Statement (I) is a specific instance. Hence (II) explains (I). Full solution: The function f(x) = Σ |x - a_i| for a set of points {a_i} is minimized at the median of the set. Here the points are 1, 2, 3. Since n=3 (odd), the median is the middle value, which is 2. Thus f(x) is minimum at x=2. Statement (I) is true. Statement (II) states the general statistical property: for an odd number of distinct data points, the sum of absolute deviations is minimized at the median. This is a standard result in statistics/optimization. Statement (II) is true. Since Statement (II) provides the general principle that directly explains why Statement (I) holds, Statement (II) is the correct explanation for Statement (I).",
+      "topic": "Statistics / Optimization",
+      "difficulty": "medium",
+      "variant": "assertion-reason",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-19T14:05:54.199Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 2379,
+      "q": 9
+    },
+    {
+      "section": "Core Subject",
+      "text": "Match the following **Mechanism / Follower Motion Laws (Group I)** used in cam design with their **correct Expressions for Maximum Acceleration (Group II)** for a total lift **h** during cam angle **β** (radians) at constant cam speed **ω**. Assume standard notation. **Group I** P. Simple Harmonic Motion (SHM) Q. Constant Acceleration (Parabolic) / Uniform Acceleration and Retardation R. Cycloidal Motion S. 3-4-5 Polynomial Motion **Group II** 1. 2π²ω²h / β² 2. 4ω²h / β² 3. (2π²/3) ω²h / β² ≈ 6.58 ω²h / β² 4. 4π²ω²h / β² ≈ 39.48 ω²h / β² Select the correct matching:",
+      "options": [
+        {
+          "label": "A",
+          "text": "P-1, Q-2, R-4, S-3",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "P-1, Q-2, R-3, S-4",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "P-2, Q-1, R-4, S-3",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "P-4, Q-2, R-1, S-3",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Anchor the easiest pair. **Parabolic (Q)** has constant accel a = 4h/β² (rad²) → a_max = 4ω²h/β². Matches **2**. Only Option A and Bhave Q-2. Check **SHM (P)**: y = h/2(1-cosπθ/β). a_max = (π²/4)(h/β²)ω²? No. y = h/2 - h/2 cos(πθ/β). v = (hπ/2β)ω sin(πθ/β). a = (hπ²/2β²)ω² cos(πθ/β). Max a = π²ω²h / (2β²)? Standard formula: a_max = (π²/4) * (h/β²) * ω²? Let's derive: θ = ωt. y = (h/2)[1 - cos(πωt/β)]",
+      "topic": "Core Subject",
+      "difficulty": "medium",
+      "variant": "match",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-19T14:19:46.399Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": null,
+      "chartData": null,
+      "id": 2385,
+      "q": 10
+    },
+    {
+      "section": "Core Subject",
+      "text": "A **Cantilever beam** of length **$L$**, flexural rigidity **$EI$**, carries a **uniformly distributed load $w$** over its **entire span**. The **maximum deflection** is $\\delta_{max}$. If the **same beam** is now **propped at the free end** (making it a propped cantilever) such that the **prop reaction $R$** makes the **deflection at the free end zero**, what is the **new maximum deflection** $\\delta'_{max}$? (Assume linear elasticity, small deflections)",
+      "options": [
+        {
+          "label": "A",
+          "text": "$\\frac{wL^4}{384EI}$",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "$\\frac{wL^4}{192EI}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$\\frac{wL^4}{185EI}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$\\frac{wL^4}{184.6EI}$",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Propped cantilever with UDL is a standard case. Max deflection = $\\frac{wL^4}{185EI}$ (approx) at $x \\approx 0.4215L$. Cantilever max = $\\frac{wL^4}{8EI}$. Ratio $\\approx 1/23$. Option C is the standard textbook coefficient $\\frac{1}{185}$. Option D is a distractor with false precision. Option A is simply supported beam. Option B is fixed-fixed beam.",
+      "topic": "Strength of Materials - Beam Deflection",
+      "difficulty": "hard",
+      "variant": "direct",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-22T03:22:15.744Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 2400,
+      "q": 11
+    },
+    {
+      "section": "Core Subject",
+      "text": "Assertion (A): In a **fixed-bed catalytic reactor** operating under **strong pore diffusion limitation** (Thiele modulus Φ >> 1), the **observed (global) reaction rate** becomes **proportional to the square root of the intrinsic rate constant (k)** and **inversely proportional to the square root of the effective diffusivity (D_e)**. Reason (R): For a first-order reaction in a slab catalyst under strong diffusion limitation, the effectiveness factor η ≈ 1/Φ, where Φ = L√(k/D_e). The observed rate r_obs = η · k · C_s, which simplifies to r_obs ∝ √(k·D_e) · C_s / L. Select the correct option:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both (A) and (R) are true and (R) is the correct explanation of (A)",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "Both (A) and (R) are true but (R) is NOT the correct explanation of (A)",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "(A) is true but (R) is false",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(A) is false but (R) is true",
+          "correct": true
+        }
+      ],
+      "solution": "⚡ Fastest method: Check the proportionality in (R)'s conclusion: r_obs ∝ √(k·D_e). But (A) claims r_obs ∝ √k / √D_e = √(k/D_e). These are **opposite** dependencies on D_e! (R) says ∝ √D_e, (A) says ∝ 1/√D_e. So (A) and (R) contradict each other on D_e dependence. Since (R) derives r_obs = η k C_s = (1/Φ) k C_s = (√(D_e/k)/L) k C_s = √(k D_e) C_s / L, (R)'s math is correct for slab geometry. Thus (R) is true, (A) is false. Option D (index 3).",
+      "topic": "Chemical Reaction Engineering - Heterogeneous Catalysis",
+      "difficulty": "hard",
+      "variant": "assertion-reason",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-22T03:20:59.680Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 2397,
+      "q": 12
+    },
+    {
+      "section": "Core Subject",
+      "text": "Assertion (A): In a steady, incompressible, laminar flow through a horizontal circular pipe (Hagen–Poiseuille flow), the pressure gradient (dp/dx) is constant along the pipe length. Reason (R): The velocity profile is parabolic and fully developed, meaning the velocity distribution does not change with axial distance (∂u/∂x = 0), which implies the net pressure force balances the viscous shear force on a fluid element, requiring a constant pressure gradient. Select the correct option:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both (A) and (R) are true and (R) is the correct explanation of (A)",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "Both (A) and (R) are true but (R) is NOT the correct explanation of (A)",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "(A) is true but (R) is false",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(A) is false but (R) is true",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Recognize the definition of fully developed laminar flow. In fully developed flow, ∂u/∂x = 0 by definition. The x-momentum equation reduces to 0 = -dp/dx + μ(1/r)∂/∂r(r ∂u/∂r). Since the left side (viscous term) is a function of r only and the right side (pressure gradient) is a function of x only, both must equal a constant. Hence dp/dx = constant. (R) correctly derives (A) from the momentum balance. Full Solution: For steady, incompressible, laminar flow in a horizontal circular pipe, the axial momentum equation in cylindrical coordinates simplifies to: 0 = -∂p/∂x + μ(1/r) ∂/∂r (r ∂u/∂r) In the fully developed region, the velocity profile u(r) is independent of x (∂u/∂x = 0). Therefore, the viscous term μ(1/r) ∂/∂r (r ∂u/∂r) is a function of r only. The pressure gradient ∂p/∂x must therefore be a function of x only. For the equation to hold for all r and x, both sides must be equal to a constant. Thus, dp/dx = constant (negative value). Assertion (A) is true. Reason (R) states the velocity profile is fully developed (∂u/∂x=0) and the pressure force balances viscous force, requiring constant pressure gradient. This is the correct physical explanation. Both are true and (R) explains (A).",
+      "topic": "Fluid Mechanics - Internal Viscous Flow",
+      "difficulty": "medium",
+      "variant": "assertion-reason",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-22T03:22:42.772Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 2402,
+      "q": 13
+    },
+    {
+      "section": "Core Subject",
+      "text": "Arrange the following **stages of creep deformation** in a typical **creep curve (Strain vs Time)** for a metal at constant elevated temperature and stress, in the correct chronological order: 1. Tertiary Creep (Accelerated creep rate leading to rupture) 2. Primary Creep (Transient creep, decreasing strain rate) 3. Steady-State / Secondary Creep (Constant minimum creep rate) 4. Instantaneous Elastic/Anelastic Deformation (at t=0, load application) Select the correct sequence:",
+      "options": [
+        {
+          "label": "A",
+          "text": "4 → 2 → 3 → 1",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "2 → 4 → 3 → 1",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "4 → 3 → 2 → 1",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "2 → 3 → 4 → 1",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Anchor the start and end. Stage 4 (Instantaneous strain) happens immediately at t=0 (Load ON). Stage 1 (Tertiary/Rupture) is the FINAL stage before failure. Only Option A and Cst art with 4 and end with 1. Middle stages: Primary (2) has decreasing strain rate (work hardening). Secondary (3) has constant rate (balance hardening/softening). Order MUST be Primary → Secondary → Tertiary. Sequence: 4 → 2 → 3 → 1. Option A.",
+      "topic": "Mechanical Behavior of Materials - Creep",
+      "difficulty": "medium",
+      "variant": "chronology",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-19T14:21:09.320Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 2387,
+      "q": 14
+    },
+    {
+      "section": "Core Subject",
+      "text": "Assertion (A): In a counter-flow heat exchanger, the Log Mean Temperature Difference (LMTD) is always greater than the LMTD for a parallel-flow heat exchanger operating with the same inlet and outlet temperatures of the hot and cold fluids. Reason (R): For the same terminal temperatures, the temperature difference at the two ends of a counter-flow arrangement are more uniform (less widely spaced) compared to a parallel-flow arrangement, resulting in a higher logarithmic mean. Select the correct option:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both (A) and (R) are true and (R) is the correct explanation of (A)",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "Both (A) and (R) are true but (R) is NOT the correct explanation of (A)",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "(A) is true but (R) is false",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(A) is false but (R) is true",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Anchor the definition of LMTD = (ΔT₁ - ΔT₂)/ln(ΔT₁/ΔT₂). For fixed ΔT₁ and ΔT₂ (terminal differences), LMTD increases as the ratio ΔT₁/ΔT₂ approaches 1 (more uniform). In counter-flow, ΔT₁ and ΔT₂ are the two terminal differences (Thi-Tco and Tho-Tci). In parallel-flow, they are (Thi-Tci and Tho-Tco). Since Thi > Tho and Tco > Tci, the parallel-flow differences are (Large - Small) and (Small - Large) effectively, making them wider apart (one very large, one very small) than counter-flow. Hence counter-flow LMTD > parallel-flow LMTD. Reason (R) correctly explains this mathematical property of the logarithmic mean. Full Solution: Let hot fluid inlet/outlet be Thi, Tho and cold fluid be Tci, Tco. For Counter-flow: ΔT₁ = Thi - Tco, ΔT₂ = Tho - Tci. For Parallel-flow: ΔT₁' = Thi - Tci, ΔT₂' = Tho - Tco. Since Thi > Tho and Tco > Tci, we have ΔT₁' > ΔT₁ and ΔT₂' < ΔT₂ (assuming Tho > Tci). The spread (ΔT₁'/ΔT₂') > (ΔT₁/ΔT₂). Since LMTD is a mean that increases as the ratio approaches 1, LMTD_cf > LMTD_pf. (R) states the differences are 'more uniform' (ratio closer to 1) in counter-flow, which is the correct mathematical reason.",
+      "topic": "Heat Exchangers",
+      "difficulty": "hard",
+      "variant": "assertion-reason",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-19T14:15:29.048Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 2384,
+      "q": 15
+    }
+  ]
+}

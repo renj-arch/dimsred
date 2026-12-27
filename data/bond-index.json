@@ -1,0 +1,4496 @@
+{
+ "updatedAt": "2026-12-17T20:47:40.009Z",
+ "note": "Number-bonds mined from the question banks. A bond is a parameter signature that reliably maps to one answer; a rule is an identity fitted to those bonds and scored by hit rate. Failing shapes are published as negatives.",
+ "config": {
+  "minCoverage": 2,
+  "minRuleRate": 0.7,
+  "minRuleTested": 4,
+  "maxParams": 5
+ },
+ "stats": {
+  "harvested": 2625,
+  "numericQuestions": 2625,
+  "bonds": 172,
+  "singletonSignatures": 1575,
+  "confirmedRules": 6,
+  "negativeShapes": 22,
+  "insufficientShapes": 13,
+  "families": {
+   "speed": 488,
+   "profit": 502,
+   "age": 83,
+   "number": 298,
+   "ratio": 185,
+   "work": 351,
+   "percent": 222,
+   "interest": 329,
+   "mixture": 167
+  }
+ },
+ "rules": [
+  {
+   "family": "interest",
+   "sub": "ci-si-diff",
+   "arity": 3,
+   "rule": "CI−SI gap → principal  d / ((1+r/100)^t − 1 − tr/100)",
+   "tested": 4,
+   "questionsTested": 17,
+   "questionsMatched": 17,
+   "matched": 4,
+   "hitRate": 1,
+   "questionHitRate": 1,
+   "stableOrder": null,
+   "exemplars": [
+    {
+     "signature": "2,10,50",
+     "order": "50,10,2",
+     "answer": 5000,
+     "predicted": 5000,
+     "coverage": 8
+    },
+    {
+     "signature": "2,10,100",
+     "order": "100,10,2",
+     "answer": 10000,
+     "predicted": 10000,
+     "coverage": 2
+    },
+    {
+     "signature": "2,10,120",
+     "order": "120,10,2",
+     "answer": 12000,
+     "predicted": 12000,
+     "coverage": 4
+    }
+   ]
+  },
+  {
+   "family": "interest",
+   "sub": "ci-rate",
+   "arity": 4,
+   "rule": "rate from two amounts  100((A2/A1)^(1/(t2−t1)) − 1)",
+   "tested": 5,
+   "questionsTested": 16,
+   "questionsMatched": 16,
+   "matched": 5,
+   "hitRate": 1,
+   "questionHitRate": 1,
+   "stableOrder": null,
+   "exemplars": [
+    {
+     "signature": "3,4,13310,14641",
+     "order": "3,4,13310,14641",
+     "answer": 10,
+     "predicted": 10,
+     "coverage": 3
+    },
+    {
+     "signature": "2,3,14520,15972",
+     "order": "2,3,14520,15972",
+     "answer": 10,
+     "predicted": 10,
+     "coverage": 3
+    },
+    {
+     "signature": "2,3,7200,8640",
+     "order": "2,3,7200,8640",
+     "answer": 20,
+     "predicted": 20,
+     "coverage": 2
+    }
+   ]
+  },
+  {
+   "family": "work",
+   "sub": "pipe-leak",
+   "arity": 3,
+   "rule": "two-fill-one-leak (biggest is the leak)",
+   "tested": 1,
+   "questionsTested": 7,
+   "questionsMatched": 7,
+   "matched": 1,
+   "hitRate": 1,
+   "questionHitRate": 1,
+   "stableOrder": "12,15,20",
+   "exemplars": [
+    {
+     "signature": "12,15,20",
+     "order": "12,15,20",
+     "answer": 10,
+     "predicted": 10,
+     "coverage": 7
+    }
+   ]
+  },
+  {
+   "family": "work",
+   "sub": "work-efficiency",
+   "arity": 2,
+   "rule": "percent change  100|a-b|/a",
+   "tested": 1,
+   "questionsTested": 5,
+   "questionsMatched": 5,
+   "matched": 1,
+   "hitRate": 1,
+   "questionHitRate": 1,
+   "stableOrder": "15,12",
+   "exemplars": [
+    {
+     "signature": "12,15",
+     "order": "15,12",
+     "answer": 20,
+     "predicted": 20,
+     "coverage": 5
+    }
+   ]
+  },
+  {
+   "family": "interest",
+   "sub": "si",
+   "arity": 3,
+   "rule": "simple interest  a*b*c/100",
+   "tested": 1,
+   "questionsTested": 4,
+   "questionsMatched": 4,
+   "matched": 1,
+   "hitRate": 1,
+   "questionHitRate": 1,
+   "stableOrder": "2,5,1000",
+   "exemplars": [
+    {
+     "signature": "2,5,1000",
+     "order": "2,5,1000",
+     "answer": 100,
+     "predicted": 100,
+     "coverage": 4
+    }
+   ]
+  },
+  {
+   "family": "profit",
+   "sub": "discount",
+   "arity": 2,
+   "rule": "markup then discount  100×((1+a/100)(1−b/100)−1)",
+   "tested": 8,
+   "questionsTested": 29,
+   "questionsMatched": 27,
+   "matched": 7,
+   "hitRate": 0.875,
+   "questionHitRate": 0.931,
+   "stableOrder": null,
+   "exemplars": [
+    {
+     "signature": "10,30",
+     "order": "30,10",
+     "answer": 17,
+     "predicted": 17,
+     "coverage": 2
+    },
+    {
+     "signature": "25,40",
+     "order": "40,25",
+     "answer": 5,
+     "predicted": 5,
+     "coverage": 4
+    },
+    {
+     "signature": "10,40",
+     "order": "40,10",
+     "answer": 26,
+     "predicted": 26,
+     "coverage": 7
+    }
+   ]
+  }
+ ],
+ "negatives": [
+  {
+   "family": "speed",
+   "sub": "speed-other",
+   "arity": 2,
+   "tested": 8,
+   "questionsTested": 33,
+   "bestRule": "average speed  2ab/(a+b)",
+   "bestHitRate": 0.545,
+   "note": "no identity cleared the threshold — answers are question-specific, do not look for a trick"
+  },
+  {
+   "family": "number",
+   "sub": "number-other",
+   "arity": 3,
+   "tested": 6,
+   "questionsTested": 14,
+   "bestRule": "men-days / rate  a*b/c",
+   "bestHitRate": 0.5,
+   "note": "no identity cleared the threshold — answers are question-specific, do not look for a trick"
+  },
+  {
+   "family": "profit",
+   "sub": "profit-other",
+   "arity": 2,
+   "tested": 5,
+   "questionsTested": 12,
+   "bestRule": "percent change  100|a-b|/a",
+   "bestHitRate": 0.333,
+   "note": "no identity cleared the threshold — answers are question-specific, do not look for a trick"
+  },
+  {
+   "family": "speed",
+   "sub": "train",
+   "arity": 4,
+   "tested": 4,
+   "questionsTested": 10,
+   "bestRule": "rate from two amounts  100((A2/A1)^(1/(t2−t1)) − 1)",
+   "bestHitRate": 0,
+   "note": "no identity cleared the threshold — answers are question-specific, do not look for a trick"
+  },
+  {
+   "family": "work",
+   "sub": "work-other",
+   "arity": 2,
+   "tested": 6,
+   "questionsTested": 21,
+   "bestRule": "fill-with-leak  ab/|a-b|",
+   "bestHitRate": 0.381,
+   "note": "no identity cleared the threshold — answers are question-specific, do not look for a trick"
+  },
+  {
+   "family": "work",
+   "sub": "work-other",
+   "arity": 3,
+   "tested": 10,
+   "questionsTested": 28,
+   "bestRule": "harmonic of all three 1/(1/a+1/b-1/c) fixed order",
+   "bestHitRate": 0.179,
+   "note": "no identity cleared the threshold — answers are question-specific, do not look for a trick"
+  },
+  {
+   "family": "work",
+   "sub": "pipe-fill",
+   "arity": 2,
+   "tested": 2,
+   "questionsTested": 4,
+   "bestRule": "fill-with-leak  ab/|a-b|",
+   "bestHitRate": 0.5,
+   "note": "no identity cleared the threshold — answers are question-specific, do not look for a trick"
+  },
+  {
+   "family": "speed",
+   "sub": "train",
+   "arity": 2,
+   "tested": 4,
+   "questionsTested": 8,
+   "bestRule": "average speed  2ab/(a+b)",
+   "bestHitRate": 0.25,
+   "note": "no identity cleared the threshold — answers are question-specific, do not look for a trick"
+  },
+  {
+   "family": "speed",
+   "sub": "speed-other",
+   "arity": 4,
+   "tested": 6,
+   "questionsTested": 21,
+   "bestRule": "rate from two amounts  100((A2/A1)^(1/(t2−t1)) − 1)",
+   "bestHitRate": 0,
+   "note": "no identity cleared the threshold — answers are question-specific, do not look for a trick"
+  },
+  {
+   "family": "number",
+   "sub": "number-other",
+   "arity": 2,
+   "tested": 3,
+   "questionsTested": 6,
+   "bestRule": "difference  |a-b|",
+   "bestHitRate": 0.333,
+   "note": "no identity cleared the threshold — answers are question-specific, do not look for a trick"
+  },
+  {
+   "family": "profit",
+   "sub": "discount",
+   "arity": 3,
+   "tested": 5,
+   "questionsTested": 14,
+   "bestRule": "CI−SI gap → principal  d / ((1+r/100)^t − 1 − tr/100)",
+   "bestHitRate": 0.286,
+   "note": "no identity cleared the threshold — answers are question-specific, do not look for a trick"
+  },
+  {
+   "family": "profit",
+   "sub": "profit-other",
+   "arity": 3,
+   "tested": 3,
+   "questionsTested": 8,
+   "bestRule": "three-fill  1/(1/a+1/b+1/c)",
+   "bestHitRate": 0,
+   "note": "no identity cleared the threshold — answers are question-specific, do not look for a trick"
+  },
+  {
+   "family": "speed",
+   "sub": "speed-other",
+   "arity": 3,
+   "tested": 4,
+   "questionsTested": 8,
+   "bestRule": "harmonic of all three 1/(1/a+1/b-1/c) fixed order",
+   "bestHitRate": 0.5,
+   "note": "no identity cleared the threshold — answers are question-specific, do not look for a trick"
+  },
+  {
+   "family": "mixture",
+   "sub": "mixture-other",
+   "arity": 2,
+   "tested": 6,
+   "questionsTested": 18,
+   "bestRule": "harmonic  ab/(a+b)",
+   "bestHitRate": 0,
+   "note": "no identity cleared the threshold — answers are question-specific, do not look for a trick"
+  },
+  {
+   "family": "profit",
+   "sub": "profit-other",
+   "arity": 4,
+   "tested": 5,
+   "questionsTested": 12,
+   "bestRule": "rate from two amounts  100((A2/A1)^(1/(t2−t1)) − 1)",
+   "bestHitRate": 0,
+   "note": "no identity cleared the threshold — answers are question-specific, do not look for a trick"
+  },
+  {
+   "family": "interest",
+   "sub": "ci-rate",
+   "arity": 3,
+   "tested": 2,
+   "questionsTested": 5,
+   "bestRule": "three-fill  1/(1/a+1/b+1/c)",
+   "bestHitRate": 0,
+   "note": "no identity cleared the threshold — answers are question-specific, do not look for a trick"
+  },
+  {
+   "family": "percent",
+   "sub": "percent-other",
+   "arity": 2,
+   "tested": 3,
+   "questionsTested": 13,
+   "bestRule": "percent of  a×b/100",
+   "bestHitRate": 0.692,
+   "note": "no identity cleared the threshold — answers are question-specific, do not look for a trick"
+  },
+  {
+   "family": "speed",
+   "sub": "train",
+   "arity": 3,
+   "tested": 3,
+   "questionsTested": 6,
+   "bestRule": "three-fill  1/(1/a+1/b+1/c)",
+   "bestHitRate": 0,
+   "note": "no identity cleared the threshold — answers are question-specific, do not look for a trick"
+  },
+  {
+   "family": "interest",
+   "sub": "ci-other",
+   "arity": 3,
+   "tested": 2,
+   "questionsTested": 4,
+   "bestRule": "compound interest  P((1+r/100)^t − 1)",
+   "bestHitRate": 0.5,
+   "note": "no identity cleared the threshold — answers are question-specific, do not look for a trick"
+  },
+  {
+   "family": "work",
+   "sub": "work-other",
+   "arity": 4,
+   "tested": 2,
+   "questionsTested": 4,
+   "bestRule": "rate from two amounts  100((A2/A1)^(1/(t2−t1)) − 1)",
+   "bestHitRate": 0,
+   "note": "no identity cleared the threshold — answers are question-specific, do not look for a trick"
+  },
+  {
+   "family": "speed",
+   "sub": "boat",
+   "arity": 3,
+   "tested": 2,
+   "questionsTested": 4,
+   "bestRule": "three-fill  1/(1/a+1/b+1/c)",
+   "bestHitRate": 0,
+   "note": "no identity cleared the threshold — answers are question-specific, do not look for a trick"
+  },
+  {
+   "family": "ratio",
+   "sub": "ratio-other",
+   "arity": 2,
+   "tested": 2,
+   "questionsTested": 4,
+   "bestRule": "sum  a+b",
+   "bestHitRate": 0.5,
+   "note": "no identity cleared the threshold — answers are question-specific, do not look for a trick"
+  }
+ ],
+ "insufficient": [
+  {
+   "family": "work",
+   "sub": "men-days",
+   "arity": 3,
+   "questionsTested": 2,
+   "bestRule": "men-days / rate  a*b/c",
+   "bestHitRate": 1
+  },
+  {
+   "family": "interest",
+   "sub": "si",
+   "arity": 2,
+   "questionsTested": 2,
+   "bestRule": "harmonic  ab/(a+b)",
+   "bestHitRate": 0
+  },
+  {
+   "family": "interest",
+   "sub": "ci-rate",
+   "arity": 2,
+   "questionsTested": 3,
+   "bestRule": "rate from growth ratio  100(R^(1/t) − 1)",
+   "bestHitRate": 1
+  },
+  {
+   "family": "number",
+   "sub": "number-other",
+   "arity": 4,
+   "questionsTested": 2,
+   "bestRule": "rate from two amounts  100((A2/A1)^(1/(t2−t1)) − 1)",
+   "bestHitRate": 0
+  },
+  {
+   "family": "interest",
+   "sub": "ci-principal",
+   "arity": 3,
+   "questionsTested": 2,
+   "bestRule": "amount → principal  A/(1+r/100)^t",
+   "bestHitRate": 1
+  },
+  {
+   "family": "age",
+   "sub": "age-other",
+   "arity": 4,
+   "questionsTested": 3,
+   "bestRule": "rate from two amounts  100((A2/A1)^(1/(t2−t1)) − 1)",
+   "bestHitRate": 0
+  },
+  {
+   "family": "percent",
+   "sub": "percent-other",
+   "arity": 3,
+   "questionsTested": 2,
+   "bestRule": "three-fill  1/(1/a+1/b+1/c)",
+   "bestHitRate": 0
+  },
+  {
+   "family": "percent",
+   "sub": "percent-other",
+   "arity": 4,
+   "questionsTested": 2,
+   "bestRule": "rate from two amounts  100((A2/A1)^(1/(t2−t1)) − 1)",
+   "bestHitRate": 0
+  },
+  {
+   "family": "work",
+   "sub": "pipe-switch-leak",
+   "arity": 4,
+   "questionsTested": 2,
+   "bestRule": "rate from two amounts  100((A2/A1)^(1/(t2−t1)) − 1)",
+   "bestHitRate": 0
+  },
+  {
+   "family": "mixture",
+   "sub": "mixture-other",
+   "arity": 4,
+   "questionsTested": 2,
+   "bestRule": "rate from two amounts  100((A2/A1)^(1/(t2−t1)) − 1)",
+   "bestHitRate": 0
+  },
+  {
+   "family": "mixture",
+   "sub": "mixture-other",
+   "arity": 3,
+   "questionsTested": 2,
+   "bestRule": "sum  a+b+c",
+   "bestHitRate": 1
+  },
+  {
+   "family": "interest",
+   "sub": "ci-principal",
+   "arity": 4,
+   "questionsTested": 2,
+   "bestRule": "principal from two amounts  A1/(1+r/100)^t1",
+   "bestHitRate": 1
+  },
+  {
+   "family": "age",
+   "sub": "age-other",
+   "arity": 2,
+   "questionsTested": 2,
+   "bestRule": "harmonic  ab/(a+b)",
+   "bestHitRate": 0
+  }
+ ],
+ "bonds": [
+  {
+   "family": "age",
+   "sub": "age-other",
+   "signature": "2,3,3,4",
+   "answer": 15,
+   "coverage": 3,
+   "consistency": 1,
+   "rule": null,
+   "units": [],
+   "sample": "The present ages of A and Bare in the ratio 3:4. Five years ago, the ratio of their ages was 2:3. What is the present age of A?"
+  },
+  {
+   "family": "age",
+   "sub": "age-other",
+   "signature": "2,4,7,9,10",
+   "answer": 35,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "years"
+   ],
+   "sample": "The ratio of the present ages of a father and son is 7:2. After 10 years, the ratio will be 9:4. What is the present age of the father?"
+  },
+  {
+   "family": "age",
+   "sub": "age-other",
+   "signature": "3,5,5,6,7",
+   "answer": 9,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "years"
+   ],
+   "sample": "Ratio ages A:B=3:5. After 6 years 5:7. A's current age?"
+  },
+  {
+   "family": "age",
+   "sub": "age-other",
+   "signature": "3,4,17,19,23",
+   "answer": 20.38,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "years"
+   ],
+   "sample": "Three batches of students have average ages 17, 19, and 23 years respectively. If their numbers are in the ratio 3: 4: 6, what is the overall average age of all the students?"
+  },
+  {
+   "family": "age",
+   "sub": "age-other",
+   "signature": "4,8",
+   "answer": 44,
+   "coverage": 2,
+   "consistency": 0.5,
+   "rule": null,
+   "units": [
+    "years",
+    "years"
+   ],
+   "sample": "A school teacher observes that 4 years ago, her age was three times the age of her daughter at that time. 8 years from now, the teacher’s age will be twice her daughter’s age. What is the present age of the teacher?"
+  },
+  {
+   "family": "interest",
+   "sub": "ci-si-diff",
+   "signature": "2,10,50",
+   "answer": 5000,
+   "coverage": 8,
+   "consistency": 1,
+   "rule": "CI−SI gap → principal  d / ((1+r/100)^t − 1 − tr/100)",
+   "units": [
+    "years",
+    "%"
+   ],
+   "sample": "The difference between CI and SI for 2 years at 10% per annum on a certain sum is Rs. 50. Find the sum."
+  },
+  {
+   "family": "interest",
+   "sub": "ci-rate",
+   "signature": "2,3,4840,5324",
+   "answer": 10,
+   "coverage": 5,
+   "consistency": 1,
+   "rule": "rate from two amounts  100((A2/A1)^(1/(t2−t1)) − 1)",
+   "units": [
+    "years",
+    "years"
+   ],
+   "sample": "A sum of money invested at compound interest amounts to Rs. 4,840 in 2 years and Rs. 5,324 in 3 years. The rate of interest per annum is:"
+  },
+  {
+   "family": "interest",
+   "sub": "ci-si-diff",
+   "signature": "2,10,120",
+   "answer": 12000,
+   "coverage": 4,
+   "consistency": 1,
+   "rule": "CI−SI gap → principal  d / ((1+r/100)^t − 1 − tr/100)",
+   "units": [
+    "%",
+    "years"
+   ],
+   "sample": "The difference between Compound Interest and Simple Interest on a certain sum at 10% per annum for 2 years is Rs. 120. Find the principal sum."
+  },
+  {
+   "family": "interest",
+   "sub": "si",
+   "signature": "2,5,1000",
+   "answer": 100,
+   "coverage": 4,
+   "consistency": 0.5,
+   "rule": "simple interest  a*b*c/100",
+   "units": [
+    "%",
+    "years"
+   ],
+   "sample": "The simple interest on ₹1000 at 5% per annum for 2 years is:"
+  },
+  {
+   "family": "interest",
+   "sub": "ci-rate",
+   "signature": "1.44,2",
+   "answer": 20,
+   "coverage": 3,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "years"
+   ],
+   "sample": "A sum of money becomes 1.44 times itself in 2 years at compound interest compounded annually. What is the annual rate of interest?"
+  },
+  {
+   "family": "interest",
+   "sub": "ci-rate",
+   "signature": "3,4,13310,14641",
+   "answer": 10,
+   "coverage": 3,
+   "consistency": 1,
+   "rule": "rate from two amounts  100((A2/A1)^(1/(t2−t1)) − 1)",
+   "units": [
+    "years",
+    "years"
+   ],
+   "sample": "A sum of money becomes Rs. 13,310 in 3 years and Rs. 14,641 in 4 years at compound interest compounded annually. What is the rate of interest per annum?"
+  },
+  {
+   "family": "interest",
+   "sub": "ci-rate",
+   "signature": "3,8,64",
+   "answer": 6,
+   "coverage": 3,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "years"
+   ],
+   "sample": "A sum of money becomes 8 times itself in 3 years at compound interest, compounded annually. In how many years will the same sum become 64 times itself at the same rate of interest?"
+  },
+  {
+   "family": "interest",
+   "sub": "ci-rate",
+   "signature": "2,3,14520,15972",
+   "answer": 10,
+   "coverage": 3,
+   "consistency": 1,
+   "rule": "rate from two amounts  100((A2/A1)^(1/(t2−t1)) − 1)",
+   "units": [
+    "years",
+    "years"
+   ],
+   "sample": "A sum of money amounts to ₹ 14,520 in 2 years and ₹ 15,972 in 3 years at compound interest, compounded annually. What is the rate of interest per annum?"
+  },
+  {
+   "family": "interest",
+   "sub": "ci-si-diff",
+   "signature": "2,10,125",
+   "answer": 12500,
+   "coverage": 3,
+   "consistency": 1,
+   "rule": "CI−SI gap → principal  d / ((1+r/100)^t − 1 − tr/100)",
+   "units": [
+    "years",
+    "%"
+   ],
+   "sample": "The difference between compound interest and simple interest on a certain sum for 2 years at 10% per annum is Rs. 125. Find the sum."
+  },
+  {
+   "family": "interest",
+   "sub": "ci-rate",
+   "signature": "2,3,6400,8000",
+   "answer": 25,
+   "coverage": 3,
+   "consistency": 1,
+   "rule": "rate from two amounts  100((A2/A1)^(1/(t2−t1)) − 1)",
+   "units": [
+    "years",
+    "years"
+   ],
+   "sample": "A sum of money becomes Rs. 6,400 in 2 years and Rs. 8,000 in 3 years at compound interest compounded annually. What is the rate of interest per annum?"
+  },
+  {
+   "family": "interest",
+   "sub": "si",
+   "signature": "3,5",
+   "answer": 300,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "%",
+    "years"
+   ],
+   "sample": "Find simple interest on Rs. 2000 at 5% per annum for 3 years."
+  },
+  {
+   "family": "interest",
+   "sub": "ci-rate",
+   "signature": "2,3,7200,8640",
+   "answer": 20,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": "rate from two amounts  100((A2/A1)^(1/(t2−t1)) − 1)",
+   "units": [
+    "years",
+    "years"
+   ],
+   "sample": "A sum of money amounts to Rs. 7,200 in 2 years and to Rs. 8,640 in 3 years at compound interest, compounded annually. What is the rate of interest per annum?"
+  },
+  {
+   "family": "interest",
+   "sub": "ci-si-diff",
+   "signature": "2,10,100",
+   "answer": 10000,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": "CI−SI gap → principal  d / ((1+r/100)^t − 1 − tr/100)",
+   "units": [
+    "years",
+    "%"
+   ],
+   "sample": "The difference between Compound Interest and Simple Interest on a certain sum of money for 2 years at 10% per annum is ₹100. What is the principal sum?"
+  },
+  {
+   "family": "interest",
+   "sub": "si",
+   "signature": "2,2,8,10,10000",
+   "answer": 21100,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "%",
+    "years",
+    "years",
+    "%"
+   ],
+   "sample": "A person deposits Rs 10,000 in a bank offering simple interest at 8% per annum for the first 2 years. After 2 years the rate changes to 10% per annum for the next 3 years. At the end of the 2nd year he deposits an additional Rs 5,000. What is the total amount at the end of 5 years?"
+  },
+  {
+   "family": "interest",
+   "sub": "ci-rate",
+   "signature": "3,8000,9261",
+   "answer": 5,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "years"
+   ],
+   "sample": "A sum of ₹8,000 amounts to ₹9,261 in 3 years at compound interest compounded annually. What is the annual rate of interest?"
+  },
+  {
+   "family": "interest",
+   "sub": "si",
+   "signature": "2,10,12,15000,50000",
+   "answer": 64372,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "%",
+    "years",
+    "%"
+   ],
+   "sample": "A man borrows Rs 50,000 from a bank at 12% per annum simple interest for the first 2 years. Thereafter the interest rate is revised to 10% per annum compounded annually on the outstanding amount. He repays Rs 15,000 at the end of the 3rd year. What amount must he pay at the end of the 5th year to clear the loan?"
+  },
+  {
+   "family": "interest",
+   "sub": "ci-amount",
+   "signature": "1,2,10,5000,20000",
+   "answer": 25570,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "%",
+    "year",
+    "years"
+   ],
+   "sample": "A person borrows ₹20,000 at 10% per annum compound interest, compounded annually. After 1 year he repays ₹5,000. The remaining amount continues at the same rate compounded annually for another 2 years. What is the total amount he pays at the end of 3 years (including the ₹5,000 repayment)?"
+  },
+  {
+   "family": "interest",
+   "sub": "ci-principal",
+   "signature": "3,10,1331",
+   "answer": 1000,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "years",
+    "%"
+   ],
+   "sample": "Sum becomes 1331 in 3 years at 10% CI. Principal?"
+  },
+  {
+   "family": "interest",
+   "sub": "ci-other",
+   "signature": "2,5,8000",
+   "answer": 820,
+   "coverage": 2,
+   "consistency": 0.5,
+   "rule": null,
+   "units": [
+    "%",
+    "years"
+   ],
+   "sample": "CI on `8000 at 5% for 2 years?"
+  },
+  {
+   "family": "interest",
+   "sub": "si",
+   "signature": "2,10,15,3000,12000",
+   "answer": 6000,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "%",
+    "%",
+    "years"
+   ],
+   "sample": "A sum of Rs. 12,000 is invested partly at 10% per annum and the remaining at 15% per annum simple interest. If the total interest received after 2 years is Rs. 3,000, what is the amount invested at 10%?"
+  },
+  {
+   "family": "interest",
+   "sub": "ci-other",
+   "signature": "1,10,12000",
+   "answer": 1230,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "%",
+    "year"
+   ],
+   "sample": "A man invests ₹12,000 in a scheme offering compound interest at 10% per annum, compounded half-yearly. What will be the total interest earned (in ₹) at the end of 1 year?"
+  },
+  {
+   "family": "interest",
+   "sub": "ci-rate",
+   "signature": "3,4,50,6655,7320",
+   "answer": 10,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "years",
+    "years"
+   ],
+   "sample": "A sum of money invested at compound interest amounts to ₹6,655 in 3 years and ₹7,320.50 in 4 years. What is the rate of interest per annum?"
+  },
+  {
+   "family": "interest",
+   "sub": "ci-principal",
+   "signature": "2,3,12100,13310",
+   "answer": 10000,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [],
+   "sample": "A sum of money invested at compound interest amounts to ₹12,100 at the end of the 2ndy ear and ₹13,310 at the end of the 3rd year. What is the principal amount?"
+  },
+  {
+   "family": "interest",
+   "sub": "ci-rate",
+   "signature": "3,4,10,1331,1464",
+   "answer": 10,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "years",
+    "years"
+   ],
+   "sample": "A sum of money invested at compound interest amounts to Rs 1,331 in 3 years and Rs 1,464.10 in 4 years. The rate of interest per annum is:"
+  },
+  {
+   "family": "mixture",
+   "sub": "mixture-other",
+   "signature": "4,40",
+   "answer": 29.16,
+   "coverage": 6,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "litres",
+    "litres"
+   ],
+   "sample": "A vessel contains 40 litres of pure milk. 4 litres of milk is taken out and replaced with water. This process is repeated two more times (three times in total). What is the final quantity of milk (in litres) left in the vessel?"
+  },
+  {
+   "family": "mixture",
+   "sub": "mixture-other",
+   "signature": "1,1,2,2,60",
+   "answer": 60,
+   "coverage": 4,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "litres"
+   ],
+   "sample": "In a mixture of 60 litres, the ratio of milk to water is 2:1. How much water must be added to make the ratio 1:2?"
+  },
+  {
+   "family": "mixture",
+   "sub": "mixture-other",
+   "signature": "3,5,7,7,10",
+   "answer": 50,
+   "coverage": 3,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "litres"
+   ],
+   "sample": "A mixture contains milk and water in the ratio 7:3. If 10 litres of water is added, the ratio becomes 7:5. Find the initial quantity of the mixture."
+  },
+  {
+   "family": "mixture",
+   "sub": "mixture-other",
+   "signature": "16,80",
+   "answer": 40.96,
+   "coverage": 3,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "litres",
+    "litres"
+   ],
+   "sample": "A vessel contains 80 litres of pure milk. 16 litres of milk is taken out and replaced with water. This process is repeated two more times. What is the quantity of milk left in the vessel?"
+  },
+  {
+   "family": "mixture",
+   "sub": "mixture-other",
+   "signature": "8,80",
+   "answer": 58.32,
+   "coverage": 3,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "litres",
+    "litres"
+   ],
+   "sample": "A vessel contains 80 litres of pure milk. 8 litres of milk is taken out and replaced with water. This process is repeated two more times. What is the final quantity of milk in the vessel?"
+  },
+  {
+   "family": "mixture",
+   "sub": "mixture-other",
+   "signature": "1,10",
+   "answer": 3,
+   "coverage": 2,
+   "consistency": 0.5,
+   "rule": null,
+   "units": [],
+   "sample": "What is the pH of a 1 × 10⁻³ M hydrochloric acid (HCl) solution?"
+  },
+  {
+   "family": "mixture",
+   "sub": "mixture-other",
+   "signature": "5,50",
+   "answer": 36.45,
+   "coverage": 2,
+   "consistency": 0.5,
+   "rule": null,
+   "units": [
+    "litres",
+    "litres"
+   ],
+   "sample": "A vessel contains 50 litres of pure milk. 5 litres of milk is taken out and replaced with water. This process is repeated two more times. What is the quantity of milk left in the vessel finally?"
+  },
+  {
+   "family": "mixture",
+   "sub": "mixture-other",
+   "signature": "0.26,0.52,6,100",
+   "answer": 120,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "g",
+    "g"
+   ],
+   "sample": "6 g of anon -electrolyte solute dissolved in 100 g of water elevates the boiling point by 0.26 K. The molar mass of the solute is: (Kb for water = 0.52 K kg mol⁻¹)"
+  },
+  {
+   "family": "mixture",
+   "sub": "mixture-other",
+   "signature": "0.1,0.1,3,3,4.74",
+   "answer": 4.74,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "m",
+    "m"
+   ],
+   "sample": "A buffer solution is prepared by mixing 0.1 Mac etic acid (CH3COOH) and 0.1 M sodium acetate (CH3COONa). The pKa of acetic acid is 4.74. What is the pH of the buffer solution?"
+  },
+  {
+   "family": "mixture",
+   "sub": "mixture-other",
+   "signature": "18,100,178.2,180,760",
+   "answer": 752.4,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "g",
+    "g",
+    "m",
+    "g"
+   ],
+   "sample": "18 g of glucose (C₆H₁₂O₆) is dissolved in 178.2 g of water. The vapour pressure of pure water at 100°C is 760 mmhg. The vapour pressure of the solution is approximately: (Molar mass: glucose = 180 g mol⁻¹, water = 18 g mol⁻¹)"
+  },
+  {
+   "family": "mixture",
+   "sub": "mixture-other",
+   "signature": "0.1,0.2,4.74",
+   "answer": 5.04,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "m",
+    "m"
+   ],
+   "sample": "A buffer solution is prepared by mixing 0.1 Mac etic acid (CH₃COOH) and 0.2 M sodium acetate (CH₃COONa). Given that the pKa of acetic acid is 4.74, what is the pH of this buffer solution?"
+  },
+  {
+   "family": "mixture",
+   "sub": "mixture-other",
+   "signature": "0.1,0.1,4.74,100,200",
+   "answer": 5.04,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "m",
+    "m",
+    "m",
+    "m"
+   ],
+   "sample": "A buffer solution is prepared by mixing 100 mL of 0.1 Mac etic acid (pKa = 4.74) with 200 mL of 0.1 M sodium acetate. The pH of the resulting buffer solution is:"
+  },
+  {
+   "family": "mixture",
+   "sub": "mixture-other",
+   "signature": "9,54",
+   "answer": 31.25,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "litres"
+   ],
+   "sample": "From a 54-litre container of pure milk, 9 litres are removed and replaced by water. This process is repeated three times in total. What is the final quantity of milk left in the container?"
+  },
+  {
+   "family": "number",
+   "sub": "number-other",
+   "signature": "3,7,58,95",
+   "answer": 7,
+   "coverage": 5,
+   "consistency": 0.4,
+   "rule": null,
+   "units": [],
+   "sample": "Find the unit digit of the product (7^95 × 3^58)."
+  },
+  {
+   "family": "number",
+   "sub": "number-other",
+   "signature": "2,3,7,58,95",
+   "answer": 4,
+   "coverage": 4,
+   "consistency": 0.25,
+   "rule": null,
+   "units": [],
+   "sample": "Find the unit digit of the expression \\(7^{95} + 3^{58} - 2^{47}\\)."
+  },
+  {
+   "family": "number",
+   "sub": "number-other",
+   "signature": "12,18,24",
+   "answer": 72,
+   "coverage": 3,
+   "consistency": 1,
+   "rule": null,
+   "units": [],
+   "sample": "Find the LCM of 12, 18, and 24."
+  },
+  {
+   "family": "number",
+   "sub": "number-other",
+   "signature": "12,60,360",
+   "answer": 72,
+   "coverage": 3,
+   "consistency": 1,
+   "rule": null,
+   "units": [],
+   "sample": "The HCF of two numbers is 12 and their LCM is 360. If one of the numbers is 60, what is the other number?"
+  },
+  {
+   "family": "number",
+   "sub": "number-other",
+   "signature": "7,95",
+   "answer": 3,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [],
+   "sample": "What is the unit digit of 7^95?"
+  },
+  {
+   "family": "number",
+   "sub": "number-other",
+   "signature": "6,30,180",
+   "answer": 36,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [],
+   "sample": "The LCM of two numbers is 180 and their HCF is 6. If one number is 30, find the other number."
+  },
+  {
+   "family": "number",
+   "sub": "number-other",
+   "signature": "3,7",
+   "answer": 4,
+   "coverage": 2,
+   "consistency": 0.5,
+   "rule": null,
+   "units": [],
+   "sample": "What is the unit digit of (7^2023 + 3^2024)?"
+  },
+  {
+   "family": "number",
+   "sub": "number-other",
+   "signature": "1,2,3,4",
+   "answer": 4,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [],
+   "sample": "Consider the following statements regarding the properties of HCF and LCM for two positive integers a and b: 1. HCF(a, b) × LCM(a, b) = a × b 2. HCF(a, b) is always a factor of LCM(a, b) 3. If a and b are co-prime, then LCM(a, b) = a × b 4. LCM(a, b) is always a multiple of HCF(a, b) How many of the above statements are correct?"
+  },
+  {
+   "family": "number",
+   "sub": "number-other",
+   "signature": "12,36,144",
+   "answer": 48,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [],
+   "sample": "The HCF of two numbers is 12 and their LCM is 144. If one of the numbers is 36, find the other number."
+  },
+  {
+   "family": "number",
+   "sub": "number-other",
+   "signature": "2,7,100",
+   "answer": 2,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [],
+   "sample": "What is the remainder when 2^100 is divided by 7?"
+  },
+  {
+   "family": "number",
+   "sub": "number-other",
+   "signature": "11,200,350",
+   "answer": 275,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [],
+   "sample": "What is the average of all integers between 200 and 350 that are exactly divisible by 11?"
+  },
+  {
+   "family": "number",
+   "sub": "number-other",
+   "signature": "1,1,2,2,3",
+   "answer": 7,
+   "coverage": 2,
+   "consistency": 0.5,
+   "rule": null,
+   "units": [],
+   "sample": "Find the unit digit of the expression \\((1!)^1 + (2!)^2 + (3!)^3 + (4!)^4 + (5!)^5 + \\dots + (100!)^{100}\\)."
+  },
+  {
+   "family": "number",
+   "sub": "number-other",
+   "signature": "4,6",
+   "answer": 4,
+   "coverage": 2,
+   "consistency": 0.5,
+   "rule": null,
+   "units": [],
+   "sample": "Find the remainder when 4⁵⁰ is divided by 6."
+  },
+  {
+   "family": "number",
+   "sub": "number-other",
+   "signature": "317,341,625,1793,6374",
+   "answer": 0,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [],
+   "sample": "What is the unit digit of the product (6374)^1793 × (625)^317 × (341)^491?"
+  },
+  {
+   "family": "percent",
+   "sub": "percent-other",
+   "signature": "20,20",
+   "answer": 4,
+   "coverage": 9,
+   "consistency": 0.667,
+   "rule": null,
+   "units": [
+    "%",
+    "%"
+   ],
+   "sample": "If the price of an item is increased by 20% and then decreased by 20%, what is the net percentage change in the final price compared to the original?"
+  },
+  {
+   "family": "percent",
+   "sub": "percent-other",
+   "signature": "10,20",
+   "answer": 8,
+   "coverage": 5,
+   "consistency": 0.2,
+   "rule": null,
+   "units": [
+    "%",
+    "%"
+   ],
+   "sample": "The length of a rectangle is increased by 20% and its breadth is decreased by 10%. What is the percentage change in the area of the rectangle?"
+  },
+  {
+   "family": "percent",
+   "sub": "percent-other",
+   "signature": "20,25",
+   "answer": 20,
+   "coverage": 3,
+   "consistency": 0.333,
+   "rule": null,
+   "units": [
+    "%",
+    "%"
+   ],
+   "sample": "The radius of a right circular cylinder is decreased by 20% and its height is increased by 25%. The percentage change in the volume of the cylinder is:"
+  },
+  {
+   "family": "percent",
+   "sub": "percent-other",
+   "signature": "1,2",
+   "answer": 4,
+   "coverage": 2,
+   "consistency": 0.5,
+   "rule": null,
+   "units": [
+    "cm",
+    "cm"
+   ],
+   "sample": "The radius of a circle is increasing at 1 cm/s. Rate of area increase when r=2 cm:"
+  },
+  {
+   "family": "percent",
+   "sub": "percent-other",
+   "signature": "10,15,20",
+   "answer": 12.2,
+   "coverage": 2,
+   "consistency": 0.5,
+   "rule": null,
+   "units": [
+    "%",
+    "%",
+    "%"
+   ],
+   "sample": "Item price increased 10%, then 20%, then decreased 15%. Net percentage change?"
+  },
+  {
+   "family": "percent",
+   "sub": "percent-other",
+   "signature": "400,500",
+   "answer": 25,
+   "coverage": 2,
+   "consistency": 0.5,
+   "rule": null,
+   "units": [],
+   "sample": "If a company's revenue rose from ₹400 crore to ₹500 crore, the percentage increase is:"
+  },
+  {
+   "family": "percent",
+   "sub": "percent-other",
+   "signature": "80,100,100,120,150",
+   "answer": 2021,
+   "coverage": 2,
+   "consistency": 0.5,
+   "rule": null,
+   "units": [],
+   "sample": "The table below shows the production (in tonnes) of three companies over three years. In which year was the percentage increase in total production over the previous year the highest? | Year | Company A | Company B | Company C | |------|-----------|-----------|-----------| | 2020 | 120 | 80 | 100 | | 2021 | 150 | 100 | 120 | | 2022 | 180 | 120 | 140 |"
+  },
+  {
+   "family": "percent",
+   "sub": "percent-other",
+   "signature": "1,2,3,4",
+   "answer": 3,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [],
+   "sample": "Consider the following statements regarding the properties of moulding sand: 1. Permeability decreases with an increase in the fineness number of the sand. 2. Green strength increases with an increase in clay content up to an optimum value, beyond which it decreases. 3. Collapsibility is improved by adding organic additives like wood flour or sea coal. 4. Refractoriness is primarily determined by the clay binder content. How many of the above statements are correct?"
+  },
+  {
+   "family": "profit",
+   "sub": "discount",
+   "signature": "15,40",
+   "answer": 19,
+   "coverage": 8,
+   "consistency": 1,
+   "rule": "markup then discount  100×((1+a/100)(1−b/100)−1)",
+   "units": [
+    "%",
+    "%"
+   ],
+   "sample": "A shopkeeper marks his goods 40% above the cost price and allows a discount of 15% on the marked price. What is his profit percentage?"
+  },
+  {
+   "family": "profit",
+   "sub": "discount",
+   "signature": "10,40",
+   "answer": 26,
+   "coverage": 7,
+   "consistency": 0.857,
+   "rule": "markup then discount  100×((1+a/100)(1−b/100)−1)",
+   "units": [
+    "%",
+    "%"
+   ],
+   "sample": "A shopkeeper marks his goods 40% above cost price and then allows a discount of 10%. What is his effective profit percent?"
+  },
+  {
+   "family": "profit",
+   "sub": "discount",
+   "signature": "25,40",
+   "answer": 5,
+   "coverage": 4,
+   "consistency": 1,
+   "rule": "markup then discount  100×((1+a/100)(1−b/100)−1)",
+   "units": [
+    "%",
+    "%"
+   ],
+   "sample": "A shopkeeper marks his goods 40% above the cost price and allows a discount of 25% on the marked price. What is his profit percentage?"
+  },
+  {
+   "family": "profit",
+   "sub": "discount",
+   "signature": "10,20,40",
+   "answer": 0.8,
+   "coverage": 4,
+   "consistency": 0.75,
+   "rule": null,
+   "units": [
+    "%",
+    "%",
+    "%"
+   ],
+   "sample": "A shopkeeper marks his goods 40% above the cost price. He allows two successive discounts of 20% and 10% on the marked price. What is his profit or loss percentage?"
+  },
+  {
+   "family": "profit",
+   "sub": "profit-other",
+   "signature": "20,20",
+   "answer": 4,
+   "coverage": 4,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "%",
+    "%"
+   ],
+   "sample": "If the price of an article increases by 20% and its consumption decreases by 20%, what is the net effect on the expenditure?"
+  },
+  {
+   "family": "profit",
+   "sub": "discount",
+   "signature": "1,5,10,20,900",
+   "answer": 1000,
+   "coverage": 4,
+   "consistency": 0.75,
+   "rule": null,
+   "units": [
+    "%",
+    "kg",
+    "g",
+    "%",
+    "%"
+   ],
+   "sample": "A dishonest shopkeeper sells rice at a price that would give him a 20% profit on cost price if he used correct weight. He uses a faulty weight that reads 1 kg for every 900 g actual. He then offers a 10% discount on the marked price and charges 5% GST on the discounted price. If a customer pays ₹1,134 for what the shopkeeper claims is 1 kg, what is the actual cost price per kg of the rice?"
+  },
+  {
+   "family": "profit",
+   "sub": "discount",
+   "signature": "10,20,50",
+   "answer": 8,
+   "coverage": 4,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "%",
+    "%",
+    "%"
+   ],
+   "sample": "A shopkeeper marks his goods 50% above the cost price. He allows two successive discounts of 20% and 10% on the marked price. What is his profit percentage?"
+  },
+  {
+   "family": "profit",
+   "sub": "profit-other",
+   "signature": "10,20,800",
+   "answer": 576,
+   "coverage": 3,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "%",
+    "%"
+   ],
+   "sample": "A product marked at ₹800 is sold after two successive discounts of 20% and 10%. What is the selling price?"
+  },
+  {
+   "family": "profit",
+   "sub": "profit-other",
+   "signature": "2,20,20,960",
+   "answer": 4,
+   "coverage": 3,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "%",
+    "%"
+   ],
+   "sample": "A man sells two articles for Rs. 960 each. On one he gains 20% and on the other he loses 20%. What is his overall profit or loss percentage in the whole transaction?"
+  },
+  {
+   "family": "profit",
+   "sub": "profit-other",
+   "signature": "2,10,10,990",
+   "answer": 1,
+   "coverage": 3,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "%",
+    "%"
+   ],
+   "sample": "A man sells two articles for Rs 990 each. On one he gains 10% and on the other he loses 10%. What is his overall gain or loss percent?"
+  },
+  {
+   "family": "profit",
+   "sub": "profit-other",
+   "signature": "1,10,800",
+   "answer": 12.5,
+   "coverage": 3,
+   "consistency": 0.667,
+   "rule": null,
+   "units": [
+    "%",
+    "g",
+    "kg"
+   ],
+   "sample": "A shopkeeper sells goods at 10% profit but uses 800g weight instead of 1kg. Find his actual profit percentage."
+  },
+  {
+   "family": "profit",
+   "sub": "profit-other",
+   "signature": "500,600",
+   "answer": 20,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [],
+   "sample": "A shopkeeper buys an article for Rs. 500 and sells it for Rs. 600. What is the profit percentage?"
+  },
+  {
+   "family": "profit",
+   "sub": "discount",
+   "signature": "10,30",
+   "answer": 17,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": "markup then discount  100×((1+a/100)(1−b/100)−1)",
+   "units": [
+    "%",
+    "%"
+   ],
+   "sample": "A trader marks his goods 30% above CP and gives a discount of 10%. Find his profit percentage."
+  },
+  {
+   "family": "profit",
+   "sub": "discount",
+   "signature": "10,20,500",
+   "answer": 360,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "%",
+    "%"
+   ],
+   "sample": "A shopkeeper gives two successive discounts of 20% and 10% on a marked price of ₹500. What is the selling price?"
+  },
+  {
+   "family": "profit",
+   "sub": "profit-other",
+   "signature": "2,10,10,9900",
+   "answer": 1,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "%",
+    "%"
+   ],
+   "sample": "A man sells two articles for ₹ 9,900 each. On one he gains 10% and on the other he loses 10%. What is his overall gain or loss percentage in the whole transaction?"
+  },
+  {
+   "family": "profit",
+   "sub": "profit-other",
+   "signature": "6,14",
+   "answer": 21,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [],
+   "sample": "The Right to Education for children aged 6-14 is a Fundamental Right under which article?"
+  },
+  {
+   "family": "profit",
+   "sub": "profit-other",
+   "signature": "800,960",
+   "answer": 20,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [],
+   "sample": "If the cost price of an item is ₹800 and it is sold for ₹960, what is the profit percentage?"
+  },
+  {
+   "family": "profit",
+   "sub": "profit-other",
+   "signature": "2,20,20,12000",
+   "answer": 4,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "%",
+    "%"
+   ],
+   "sample": "A man sells two articles for ₹12,000 each. On one he gains 20% and on the other he loses 20%. What is his overall gain or loss percentage on the whole transaction?"
+  },
+  {
+   "family": "profit",
+   "sub": "discount",
+   "signature": "10,25,800",
+   "answer": 15,
+   "coverage": 2,
+   "consistency": 0.5,
+   "rule": null,
+   "units": [
+    "%",
+    "%"
+   ],
+   "sample": "A retailer buys an article for Rs. 800. He marks it up by 25% and then offers a discount of 10% on the cost price (instead of the marked price). What is his profit percent?"
+  },
+  {
+   "family": "profit",
+   "sub": "discount",
+   "signature": "15,20",
+   "answer": 2,
+   "coverage": 2,
+   "consistency": 0.5,
+   "rule": "markup then discount  100×((1+a/100)(1−b/100)−1)",
+   "units": [
+    "%",
+    "%"
+   ],
+   "sample": "A retailer first raises the marked price of a product by 20% and then offers a discount of 15% on the increased price. What is the net percentage change in the selling price of the product with respect to its original marked price?"
+  },
+  {
+   "family": "profit",
+   "sub": "discount",
+   "signature": "1,4,20,30,50",
+   "answer": 8,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "%"
+   ],
+   "sample": "A merchant blends two varieties of rice: Variety A costing ₹20 per kg and Variety B costing ₹30 per kg in the ratio 1:4. He marks up the mixture by 50% on cost price. During a festival sale, he offers a 20% cash discount on the marked price and an additional 10% bulk discount for purchases above 40 kg. A customer buys 50 kg of the mixture, pays cash, and avails both discounts. What is the merchant's effective profit percentage on this transaction?"
+  },
+  {
+   "family": "profit",
+   "sub": "profit-other",
+   "signature": "1,2,3,4,5",
+   "answer": 16000,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "months"
+   ],
+   "sample": "Three friends A, B and C start a partnership business on 1st January with capitals in the ratio 5:3:2. After 4 months, A withdraws half of his capital. After 6 months, B adds an amount equal to 50% of his initial capital. After 8 months, C leaves the business and a new partner D joins with a capital equal to 40% of the total initial capital of A, B and C. At the end of the year, the total profit is ₹1,17,000. What is D's share of the profit?"
+  },
+  {
+   "family": "profit",
+   "sub": "discount",
+   "signature": "10,20",
+   "answer": 28,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": "markup then discount  100×((1+a/100)(1−b/100)−1)",
+   "units": [
+    "%",
+    "%"
+   ],
+   "sample": "A shopkeeper offers two successive discounts of 20% and 10% on an article. What is the equivalent single discount percentage?"
+  },
+  {
+   "family": "profit",
+   "sub": "profit-other",
+   "signature": "3,9,20000,40000,60000",
+   "answer": 54000,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "months",
+    "months"
+   ],
+   "sample": "Three partners A, B and C start a business. A invests ₹60,000 for the whole year. B invests ₹40,000 for the first 9 months and then adds ₹20,000 for the remaining 3 months. C invests ₹30,000 for the first 6 months, withdraws ₹10,000 and continues with the reduced capital for the next 6 months. At the end of the year the total profit is ₹1,56,000. What is B’s share of the profit?"
+  },
+  {
+   "family": "profit",
+   "sub": "profit-other",
+   "signature": "3,6,30000,40000,50000",
+   "answer": 31680,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "months",
+    "months"
+   ],
+   "sample": "Three friends A, B and C start a business. A invests Rs. 50,000 at the beginning. B invests Rs. 40,000 after 3 months. C joins after 6 months with Rs. 30,000. At the end of the year, the total profit is Rs. 1,14,000. As per agreement, A, being the managing partner, receives a commission of 12% of the total profit before the remaining profit is distributed in proportion to their capital-time contributions. What is B's share of the profit?"
+  },
+  {
+   "family": "profit",
+   "sub": "discount",
+   "signature": "20,50",
+   "answer": 20,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": "markup then discount  100×((1+a/100)(1−b/100)−1)",
+   "units": [
+    "%",
+    "%"
+   ],
+   "sample": "A shopkeeper marks his goods 50% above the cost price and offers a discount of 20% on the marked price. What is his profit percentage?"
+  },
+  {
+   "family": "profit",
+   "sub": "profit-other",
+   "signature": "9,12,40000,60000,80000",
+   "answer": 108000,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "months",
+    "months"
+   ],
+   "sample": "Three partners A, B and C start a business. A invests Rs. 40,000 for 12 months, B invests Rs. 60,000 for 9 months and C invests Rs. 80,000 for 6 months. A, being a working partner, is entitled to a monthly salary of Rs. 5,000 from the profits. The partnership deed states that if the profit remaining after paying A's salary exceeds Rs. 2,00,000, the salary clause becomes void and the entire profit is distributed in the ratio of their capital-time contributions. At the end of the year, the total profit is Rs. 3,00,000. What is B's share?"
+  },
+  {
+   "family": "profit",
+   "sub": "profit-other",
+   "signature": "4,6,20000,20000,30000",
+   "answer": 45000,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "months",
+    "months"
+   ],
+   "sample": "Three partners A, B and C start a business. A invests ₹20,000 for the whole year. B invests ₹30,000 initially but after 4 months withdraws ₹20,000. C joins after 6 months with ₹40,000. At the end of the year, the total profit is ₹1,70,000. They agree that A receives 10% of the profit as a management fee, and the remaining profit is divided in proportion to their capital-time contributions. How much does B receive?"
+  },
+  {
+   "family": "profit",
+   "sub": "profit-other",
+   "signature": "4,10000,10000,20000,30000",
+   "answer": 17600,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "months"
+   ],
+   "sample": "A and B start a business with capitals of ₹30,000 and ₹20,000 respectively. After 4 months, A withdraws ₹10,000 and B invests an additional ₹10,000. At the end of the year, the total profit is ₹45,000. A receives a monthly salary of ₹1,000 for managing the business, which is deducted from the profit before distribution. What is B's share of the profit?"
+  },
+  {
+   "family": "profit",
+   "sub": "profit-other",
+   "signature": "1,8,12,50000,75000",
+   "answer": 59400,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "months",
+    "months"
+   ],
+   "sample": "Three partners A, B and C start a business. A invests ₹50,000 for 12 months, B invests ₹75,000 for 8 months and C invests ₹1,00,000 for 6 months. At the end of the year the total profit is ₹1,80,000. A, being a working partner, receives a management fee of 10% of the total profit before any distribution. After deducting the management fee, if the remaining profit exceeds ₹1,20,000, B receives a performance bonus of 5% of that remaining profit. The rest of the profit is then divided among A, B and C in proportion to their capital-time contributions. What is B's total share (including bonus, if any)?"
+  },
+  {
+   "family": "profit",
+   "sub": "profit-other",
+   "signature": "1,1,20,900,1100",
+   "answer": 46.67,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "%",
+    "kg",
+    "g",
+    "kg",
+    "g"
+   ],
+   "sample": "A dishonest grocer sells rice at a price that is 20% above his cost price. He uses a faulty balance that shows 1 kg when the actual weight is 900 g while buying from the wholesaler, and shows 1 kg when the actual weight is 1100 g while selling to customers. What is his overall profit percentage?"
+  },
+  {
+   "family": "profit",
+   "sub": "profit-other",
+   "signature": "8,5000,20000,25000,30000",
+   "answer": 49200,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "months"
+   ],
+   "sample": "Three partners A, B and C start a business. A invests ₹20,000 for the whole year. B invests ₹25,000 for the first 8 months and then withdraws ₹5,000. C invests ₹30,000 for the first 6 months and then adds ₹20,000. B, being the working partner, is paid ₹10,000 as honorarium from the annual profit before the remaining profit is divided in proportion to capital-months. If the annual profit before deducting the honorarium is ₹1,50,000, what is B's total earning (honorarium + profit share)?"
+  },
+  {
+   "family": "profit",
+   "sub": "profit-other",
+   "signature": "20,50,75,400,600",
+   "answer": 738,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "kg",
+    "kg",
+    "%"
+   ],
+   "sample": "A wholesaler buys 75 kg of Assam tea at ₹400/kg and 50 kg of Darjeeling tea at ₹600/kg. He blends them thoroughly. While packing, 20% of the blend is lost as dust and spillage. He spends ₹15 per kg of the packed blend on packaging. If he wants a profit of 20% on his total cost (tea + packaging), what should be the selling price per kg of the packed blend?"
+  },
+  {
+   "family": "profit",
+   "sub": "profit-other",
+   "signature": "1,900",
+   "answer": 11.11,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "g"
+   ],
+   "sample": "A shopkeeper sells 900 grams of goods as 1 kilogram at the cost price. What is his profit percent?"
+  },
+  {
+   "family": "profit",
+   "sub": "profit-other",
+   "signature": "0,1,2,2,12",
+   "answer": 0,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [],
+   "sample": "In a local cricket tournament, four teams — A, B, Cand D — play each other exactly once. A win earns 2 points, a loss 0 points, and there are no tied matches. At the end of the tournament the total points of all four teams sum to 12. The following information is known:\n1. Team A finished with more points than Team B.\n2. Team C did not lose any match.\n3. Team D lost exactly two matches.\n4. No match ended in a tie.\nHow many points did Team Bsc ore?"
+  },
+  {
+   "family": "profit",
+   "sub": "discount",
+   "signature": "20,40",
+   "answer": 12,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": "markup then discount  100×((1+a/100)(1−b/100)−1)",
+   "units": [
+    "%",
+    "%"
+   ],
+   "sample": "A shopkeeper marks his goods 40% above the cost price and allows a discount of 20% on the marked price. Find his profit percentage."
+  },
+  {
+   "family": "profit",
+   "sub": "discount",
+   "signature": "10,15,40",
+   "answer": 7.1,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "%",
+    "%",
+    "%"
+   ],
+   "sample": "A shopkeeper marks his goods 40% above the cost price. He allows a discount of 15% on the marked price and then offers an additional discount of 10% on the discounted price. What is his profit percentage?"
+  },
+  {
+   "family": "profit",
+   "sub": "profit-other",
+   "signature": "2,20,20,1200",
+   "answer": 4,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "%",
+    "%"
+   ],
+   "sample": "A man sells two articles for Rs. 1200 each. On one he gains 20% and on the other he loses 20%. His overall gain or loss percentage on the whole transaction is:"
+  },
+  {
+   "family": "profit",
+   "sub": "profit-other",
+   "signature": "15,20,25",
+   "answer": 15,
+   "coverage": 2,
+   "consistency": 0.5,
+   "rule": null,
+   "units": [
+    "%",
+    "%",
+    "%"
+   ],
+   "sample": "The price of an article increases by 25%, then decreases by 20%, and finally increases by 15%. What is the overall percentage change in the price?"
+  },
+  {
+   "family": "ratio",
+   "sub": "ratio-other",
+   "signature": "1,1,2,300,450",
+   "answer": 1.5,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [],
+   "sample": "According to the ideal gas law, at constant volume, pressure is directly proportional to temperature (in Kelvin). If a sealed container initially at 300 Khas pressure 1.0 atm, what is the pressure when the temperature is raised to 450 K? Use the shortcut ratio P2/P1 = T2/T1."
+  },
+  {
+   "family": "ratio",
+   "sub": "ratio-other",
+   "signature": "15,26",
+   "answer": 41,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [],
+   "sample": "As per the recommendations of the 15th Finance Commission (for the award period 2021-26), what is the share of States in the net proceeds of Union taxes (Vertical Devolution)?"
+  },
+  {
+   "family": "ratio",
+   "sub": "ratio-other",
+   "signature": "6,12",
+   "answer": 24,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [],
+   "sample": "Find the third proportional to 6 and 12."
+  },
+  {
+   "family": "speed",
+   "sub": "speed-other",
+   "signature": "40,60",
+   "answer": 48,
+   "coverage": 18,
+   "consistency": 0.944,
+   "rule": null,
+   "units": [
+    "km/h",
+    "km/h"
+   ],
+   "sample": "If a car travels from city A to city B at an average speed of 60 km/h and returns at an average speed of 40 km/h, what is the average speed of the car for the entire trip?"
+  },
+  {
+   "family": "speed",
+   "sub": "speed-other",
+   "signature": "6,6,8,8",
+   "answer": 20,
+   "coverage": 9,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "km",
+    "km",
+    "km",
+    "km"
+   ],
+   "sample": "Rohan walks 6 kmno rth, turns right and walks 8 km, turns left and walks 6 km, then turns right and walks 8 km. What is the straight-line distance from his starting point?"
+  },
+  {
+   "family": "speed",
+   "sub": "train",
+   "signature": "40,60,150,200",
+   "answer": 12.6,
+   "coverage": 4,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "m",
+    "m",
+    "km/h",
+    "km/h"
+   ],
+   "sample": "Two trains 150 m and 200 m long run at 60 km/h and 40 km/h respectively opposite directions. Find time to cross each other."
+  },
+  {
+   "family": "speed",
+   "sub": "speed-other",
+   "signature": "50,60",
+   "answer": 54.55,
+   "coverage": 3,
+   "consistency": 0.333,
+   "rule": null,
+   "units": [
+    "km/h",
+    "km/h"
+   ],
+   "sample": "If a car travels from city A to city B at an average speed of 50 km/h and returns at an average speed of 60 km/h, what is the average speed of the car for the entire trip?"
+  },
+  {
+   "family": "speed",
+   "sub": "speed-other",
+   "signature": "20,30",
+   "answer": 60,
+   "coverage": 3,
+   "consistency": 0.667,
+   "rule": null,
+   "units": [
+    "cm",
+    "cm"
+   ],
+   "sample": "An object is placed at a distance of 30 cm from a convex lens of focal length 20 cm. What is the nature and position of the image formed?"
+  },
+  {
+   "family": "speed",
+   "sub": "speed-other",
+   "signature": "10,10,15,15",
+   "answer": 20,
+   "coverage": 3,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "km",
+    "km",
+    "km",
+    "km"
+   ],
+   "sample": "A man walks 10 km North, then turns right and walks 15 km. He then turns left and walks 10 km. Finally, he turns left and walks 15 km. What is the straight-line distance between his final position and the starting point?"
+  },
+  {
+   "family": "speed",
+   "sub": "speed-other",
+   "signature": "10,20",
+   "answer": -1,
+   "coverage": 3,
+   "consistency": 0.333,
+   "rule": null,
+   "units": [
+    "cm",
+    "cm"
+   ],
+   "sample": "An object is placed at a distance of 20 cm from a convex lens of focal length 10 cm. What is the magnification produced by the lens?"
+  },
+  {
+   "family": "speed",
+   "sub": "boat",
+   "signature": "10,30,40,44,55",
+   "answer": 8,
+   "coverage": 3,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "km",
+    "km",
+    "hours",
+    "km",
+    "km"
+   ],
+   "sample": "A boat travels 30 km upstream and 44 km downstream in 10 hours. It can travel 40 km upstream and 55 km downstream in 13 hours. Find the speed of the boat in still water (in km/h)."
+  },
+  {
+   "family": "speed",
+   "sub": "speed-other",
+   "signature": "5,5,12,12",
+   "answer": 26,
+   "coverage": 3,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "m",
+    "m",
+    "m",
+    "m"
+   ],
+   "sample": "Rahul starts from point X and walks 12m East to point Y. He turns right and walks 5m to point Z. He turns left and walks 12m to point P. He turns right and walks 5m to point Q. What is the shortest distance between point X and point Q?"
+  },
+  {
+   "family": "speed",
+   "sub": "speed-other",
+   "signature": "5,20",
+   "answer": 25,
+   "coverage": 2,
+   "consistency": 0.5,
+   "rule": null,
+   "units": [
+    "km/h",
+    "km/h"
+   ],
+   "sample": "If a bicycle is traveling at 20 km/h and the wind is blowing at 5 km/h in the same direction, what is the effective speed of the bicycle?"
+  },
+  {
+   "family": "speed",
+   "sub": "speed-other",
+   "signature": "4,240",
+   "answer": 16.67,
+   "coverage": 2,
+   "consistency": 0.5,
+   "rule": null,
+   "units": [
+    "km",
+    "hours"
+   ],
+   "sample": "A car covers a distance of 240 km in 4 hours. Find its speed in m/s."
+  },
+  {
+   "family": "speed",
+   "sub": "speed-other",
+   "signature": "3,180",
+   "answer": 60,
+   "coverage": 2,
+   "consistency": 0.5,
+   "rule": null,
+   "units": [
+    "km",
+    "hours"
+   ],
+   "sample": "A car travels 180 km in 3 hours. What is its speed in km/h?"
+  },
+  {
+   "family": "speed",
+   "sub": "train",
+   "signature": "9,60",
+   "answer": 150,
+   "coverage": 2,
+   "consistency": 0.5,
+   "rule": null,
+   "units": [
+    "km/h"
+   ],
+   "sample": "A train running at the speed of 60 km/h crosses a pole in 9 seconds. What is the length of the train?"
+  },
+  {
+   "family": "speed",
+   "sub": "speed-other",
+   "signature": "5,10,10,10",
+   "answer": 15,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "km",
+    "km",
+    "km",
+    "km"
+   ],
+   "sample": "Rahul walks 10 km North, turns right and walks 5 km, turns right and walks 10 km, then turns left and walks 10 km. What is the straight-line distance between his final position and the starting point?"
+  },
+  {
+   "family": "speed",
+   "sub": "speed-other",
+   "signature": "20,30,60",
+   "answer": 30,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "km/h",
+    "km/h",
+    "km/h"
+   ],
+   "sample": "A person covers one-third of his journey at 20 km/h, the next one-third at 30 km/h, and the remaining one-third at 60 km/h. What is his average speed for the whole journey?"
+  },
+  {
+   "family": "speed",
+   "sub": "speed-other",
+   "signature": "10,15",
+   "answer": 30,
+   "coverage": 2,
+   "consistency": 0.5,
+   "rule": null,
+   "units": [
+    "cm",
+    "cm"
+   ],
+   "sample": "An object is placed at a distance of 15 cm from a convex lens of focal length 10 cm. What is the nature and position of the image formed?"
+  },
+  {
+   "family": "speed",
+   "sub": "train",
+   "signature": "40,60",
+   "answer": 48,
+   "coverage": 2,
+   "consistency": 0.5,
+   "rule": null,
+   "units": [
+    "km/h",
+    "km/h"
+   ],
+   "sample": "A train travels a certain distance at an average speed of 60 km/h and returns over the same distance at an average speed of 40 km/h. What is the average speed for the entire round trip?"
+  },
+  {
+   "family": "speed",
+   "sub": "train",
+   "signature": "60,150",
+   "answer": 3,
+   "coverage": 2,
+   "consistency": 0.5,
+   "rule": null,
+   "units": [
+    "km/h",
+    "km"
+   ],
+   "sample": "A train travels at a constant speed of 60 km/h. How much time will it take to cover a distance of 150 km?"
+  },
+  {
+   "family": "speed",
+   "sub": "speed-other",
+   "signature": "6,16",
+   "answer": 10,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "cm",
+    "cm"
+   ],
+   "sample": "A chord of length 16 cm is at a distance of 6 cm from the centre of a circle. What is the radius of the circle?"
+  },
+  {
+   "family": "speed",
+   "sub": "speed-other",
+   "signature": "5,12",
+   "answer": 13,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "cm",
+    "cm"
+   ],
+   "sample": "From a point P outside a circle of radius 5 cm, the length of the tangent drawn to the circle is 12 cm. Find the distance of P from the centre of the circle."
+  },
+  {
+   "family": "speed",
+   "sub": "train",
+   "signature": "15,30,150",
+   "answer": 150,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "m"
+   ],
+   "sample": "A train 150 m long crosses a pole in 15 seconds and a platform in 30 seconds. What is the length of the platform?"
+  },
+  {
+   "family": "speed",
+   "sub": "train",
+   "signature": "10,150",
+   "answer": 54,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "m"
+   ],
+   "sample": "A train of length 150 m crosses a telegraph post in 10 seconds. What is the speed of the train in km/h?"
+  },
+  {
+   "family": "speed",
+   "sub": "train",
+   "signature": "0,6,7,9,30",
+   "answer": 2,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [],
+   "sample": "Four trains A, B, C and D depart from a station at 06:00, 07:30, 09:00 and 10:30 (not necessarily in that order) and use four distinct platforms 1, 2, 3, 4. The following clues are given:\n1. The train departing at 07:30 uses platform 3.\n2. Train A departs earlier than the train that uses platform 2.\n3. Train C departs at 09:00.\n4. The train that uses platform 1 departs immediately after train B.\n5. Train D does not use platform 4.\nWhich train departs at 10:30 and what is its platform?"
+  },
+  {
+   "family": "speed",
+   "sub": "speed-other",
+   "signature": "30,40,60",
+   "answer": 40,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "km/h",
+    "km/h",
+    "km/h"
+   ],
+   "sample": "A person covers one-third of the distance at 30 km/h, one-third at 40 km/h and the remaining at 60 km/h. Find the average speed."
+  },
+  {
+   "family": "speed",
+   "sub": "train",
+   "signature": "2,3,4,480",
+   "answer": 80,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "hours",
+    "km"
+   ],
+   "sample": "The ratio of the speeds of two trains is 3:4. The slower train takes 2 hours more than the faster train to cover a distance of 480 km. What is the speed of the faster train?"
+  },
+  {
+   "family": "speed",
+   "sub": "speed-other",
+   "signature": "0.2,20,1450",
+   "answer": 68,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "m",
+    "m"
+   ],
+   "sample": "A centrifugal pump running at 1450 rpm delivers a discharge of 0.2 m³/saga inst a head of 20 m. The specific speed (Nₛ) of the pump in SI units (N in rpm, Q in m³/s, H in m) is approximately:"
+  },
+  {
+   "family": "speed",
+   "sub": "speed-other",
+   "signature": "0.1,50,1500",
+   "answer": 25,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "m",
+    "m"
+   ],
+   "sample": "A centrifugal pump runs at 1500 rpm, delivers 0.1 m³/saga inst a head of 50 m. The specific speed (SI units) of the pump is approximately:"
+  },
+  {
+   "family": "speed",
+   "sub": "train",
+   "signature": "3,4,6,480",
+   "answer": 60,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "km",
+    "hours"
+   ],
+   "sample": "The ratio of the speeds of two trains is 3:4. The second train covers 480 km in 6 hours. What is the speed of the first train?"
+  },
+  {
+   "family": "speed",
+   "sub": "speed-other",
+   "signature": "5,5,10,10",
+   "answer": 0,
+   "coverage": 2,
+   "consistency": 0.5,
+   "rule": null,
+   "units": [
+    "m",
+    "m",
+    "m",
+    "m"
+   ],
+   "sample": "Point A is 10m north of Point B. Point C is 5m east of Point A. Point D is 10m south of Point C. Point E is 5m west of Point D. What is the distance between Point B and Point E?"
+  },
+  {
+   "family": "speed",
+   "sub": "boat",
+   "signature": "2,4,6",
+   "answer": 10,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "hours",
+    "hours",
+    "km/h"
+   ],
+   "sample": "A motorboat covers a certain distance downstream in 4 hours and returns upstream to the starting point in 6 hours. If the speed of the stream is 2 km/h, what is the speed of the boat in still water?"
+  },
+  {
+   "family": "speed",
+   "sub": "speed-other",
+   "signature": "3,3,9,12",
+   "answer": 15,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "m",
+    "m",
+    "m",
+    "m"
+   ],
+   "sample": "Starting from point X, Rahul walks 9 mno rth, turns right and walks 12 m, turns left and walks 3 m, turns left and walks 3 m. What is the straight‑line distance between his final position and point X?"
+  },
+  {
+   "family": "speed",
+   "sub": "train",
+   "signature": "60,90,450",
+   "answer": 180,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "km/h",
+    "km/h",
+    "km"
+   ],
+   "sample": "Two trains start simultaneously from stations A and Bto wards each other. Train X travels at 60 km/h and Train Y at 90 km/h. The distance between A and B is 450 km. At what distance from station A will they meet?"
+  },
+  {
+   "family": "speed",
+   "sub": "train",
+   "signature": "54,72,150,200",
+   "answer": 10,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "m",
+    "m",
+    "km/h",
+    "km/h"
+   ],
+   "sample": "Two trains of lengths 150 m and 200 m run in opposite directions at speeds of 54 km/h and 72 km/h respectively. What is the time taken by them to cross each other completely?"
+  },
+  {
+   "family": "speed",
+   "sub": "boat",
+   "signature": "2,3,36",
+   "answer": 15,
+   "coverage": 2,
+   "consistency": 0.5,
+   "rule": null,
+   "units": [
+    "km",
+    "hours",
+    "hours"
+   ],
+   "sample": "A boat travels 36 km downstream in 2 hours and returns the same distance upstream in 3 hours. What is the speed of the boat in still water?"
+  },
+  {
+   "family": "speed",
+   "sub": "train",
+   "signature": "18,30,72",
+   "answer": 240,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "km/h"
+   ],
+   "sample": "A train travelling at 72 km/h crosses a platform in 30 seconds and a man standing on the platform in 18 seconds. What is the length of the platform (in metres)?"
+  },
+  {
+   "family": "work",
+   "sub": "work-other",
+   "signature": "12,20",
+   "answer": 30,
+   "coverage": 8,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "days",
+    "days"
+   ],
+   "sample": "A and B together can do a work in 12 days. B alone can do it in 20 days. In how many days can A alone do it?"
+  },
+  {
+   "family": "work",
+   "sub": "pipe-leak",
+   "signature": "12,15,20",
+   "answer": 10,
+   "coverage": 7,
+   "consistency": 1,
+   "rule": "two-fill-one-leak (biggest is the leak)",
+   "units": [
+    "hours",
+    "hours",
+    "hours"
+   ],
+   "sample": "Two pipes A and B can fill a tank in 12 hours and 15 hours respectively. A third pipe C can empty the full tank in 20 hours. If all three pipes are opened simultaneously, in how much time will the tank be filled?"
+  },
+  {
+   "family": "work",
+   "sub": "work-other",
+   "signature": "12,15,20",
+   "answer": 30,
+   "coverage": 5,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "days",
+    "days",
+    "days"
+   ],
+   "sample": "A and B together can complete a work in 12 days. B and C together can complete it in 15 days. C and A together can complete it in 20 days. In how many days can A alone complete the work?"
+  },
+  {
+   "family": "work",
+   "sub": "work-other",
+   "signature": "4,12,18",
+   "answer": 8,
+   "coverage": 5,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "days",
+    "days",
+    "days"
+   ],
+   "sample": "A can complete a piece of work in 12 days and B can complete the same work in 18 days. They start working together but after 4 days A leaves. In how many days will B alone finish the remaining work?"
+  },
+  {
+   "family": "work",
+   "sub": "work-efficiency",
+   "signature": "12,15",
+   "answer": 20,
+   "coverage": 5,
+   "consistency": 1,
+   "rule": "percent change  100|a-b|/a",
+   "units": [
+    "days",
+    "days"
+   ],
+   "sample": "A and B together can complete a work in 12 days. B and C together can complete it in 15 days. If A is twice as efficient as C, then in how many days can B alone complete the work?"
+  },
+  {
+   "family": "work",
+   "sub": "work-other",
+   "signature": "1.4,8",
+   "answer": 56.5,
+   "coverage": 5,
+   "consistency": 0.4,
+   "rule": null,
+   "units": [],
+   "sample": "An ideal air-standard Otto cycle operates with a compression ratio of 8. If the ratio of specific heats (γ) is 1.4, the thermal efficiency of the cycle (in %) is approximately:"
+  },
+  {
+   "family": "work",
+   "sub": "work-other",
+   "signature": "10,15",
+   "answer": 6,
+   "coverage": 4,
+   "consistency": 0.5,
+   "rule": null,
+   "units": [
+    "days",
+    "days"
+   ],
+   "sample": "A can do a work in 15 days and B in 10 days. In how many days can they complete the work together?"
+  },
+  {
+   "family": "work",
+   "sub": "work-other",
+   "signature": "4,10,15",
+   "answer": 5,
+   "coverage": 3,
+   "consistency": 0.667,
+   "rule": null,
+   "units": [
+    "days",
+    "days",
+    "days"
+   ],
+   "sample": "A can do a work in 10 days, B in 15 days. They work together for 4 days, then A leaves. In how many days will B finish the remaining work?"
+  },
+  {
+   "family": "work",
+   "sub": "work-other",
+   "signature": "300,600",
+   "answer": 50,
+   "coverage": 3,
+   "consistency": 1,
+   "rule": null,
+   "units": [],
+   "sample": "A Carnot engine operates between a hot reservoir at 600 K and a cold reservoir at 300 K. What is its maximum theoretical efficiency?"
+  },
+  {
+   "family": "work",
+   "sub": "work-other",
+   "signature": "1.4,2,16",
+   "answer": 61,
+   "coverage": 3,
+   "consistency": 0.667,
+   "rule": null,
+   "units": [],
+   "sample": "An ideal air-standard Diesel cycle has a compression ratio of 16 and a cut-off ratio of 2. If the ratio of specific heats γ = 1.4, the thermal efficiency (in %) is approximately:"
+  },
+  {
+   "family": "work",
+   "sub": "work-other",
+   "signature": "300,500",
+   "answer": 40,
+   "coverage": 3,
+   "consistency": 0.333,
+   "rule": null,
+   "units": [],
+   "sample": "The efficiency of a Carnot engine operating between 500 K and 300 K is:"
+  },
+  {
+   "family": "work",
+   "sub": "men-days",
+   "signature": "6,9,12",
+   "answer": 8,
+   "coverage": 2,
+   "consistency": 0.5,
+   "rule": null,
+   "units": [
+    "m",
+    "days",
+    "days"
+   ],
+   "sample": "If 6 men can do a work in 12 days, how many men are needed to do the same work in 9 days?"
+  },
+  {
+   "family": "work",
+   "sub": "pipe-fill",
+   "signature": "6,8",
+   "answer": 24,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "hours",
+    "hours"
+   ],
+   "sample": "A pipe can fill a tank in 6 hours and another can empty it in 8 hours. If both are opened together, how long to fill the tank?"
+  },
+  {
+   "family": "work",
+   "sub": "men-days",
+   "signature": "3,3,10,15,30,48000",
+   "answer": 34400,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "days",
+    "days"
+   ],
+   "sample": "A contractor secures a job worth Rs 48,000. Three workers A, B and C can complete the whole job alone in 10, 15 and 30 days respectively. They start together and work for 3 days, after which A leaves. B and C finish the remaining work in 4 more days. The daily wage for each worker present is Rs 800. What is the contractor’s profit after paying the wages?"
+  },
+  {
+   "family": "work",
+   "sub": "work-other",
+   "signature": "2,3,4,12,18",
+   "answer": 18,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "days",
+    "days",
+    "days",
+    "m",
+    "days"
+   ],
+   "sample": "A and B can complete a piece of work in 12 days and 18 days respectively. They start working together. After 4 days, A leaves and B continues alone for 2 more days. Then C joins B and together they finish the remaining work in 3 days. In how many days can C alone complete the whole work?"
+  },
+  {
+   "family": "work",
+   "sub": "pipe-switch",
+   "signature": "3,4,12,15,20",
+   "answer": 1.5,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "hrs",
+    "hrs",
+    "hrs",
+    "hrs",
+    "hrs"
+   ],
+   "sample": "Three pumps A, B and C can fill a water tank in 12 hrs, 15 hrs and 20 hrs respectively when operating alone. They start filling the tank together. After 4 hrs pump B breaks down. After another 3 hrs pump C’s efficiency drops by 25 % (i.e., it now takes 25 % longer to pump the same amount). Assuming pump A continues at its original rate, how many more hours will be required from the moment pump B breaks down to completely fill the tank?"
+  },
+  {
+   "family": "work",
+   "sub": "men-days",
+   "signature": "2,3,4,12,15,20",
+   "answer": 0.8,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "days",
+    "days",
+    "days",
+    "days",
+    "days"
+   ],
+   "sample": "Three workers A, B and C can complete a piece of work in 12 days, 15 days and 20 days respectively when working alone. They start together. After 2 days, B stops working. After another 4 days, C also stops working. How many more days will A need to finish the remaining work?"
+  },
+  {
+   "family": "work",
+   "sub": "work-other",
+   "signature": "12,50",
+   "answer": 8,
+   "coverage": 2,
+   "consistency": 0.5,
+   "rule": null,
+   "units": [
+    "days",
+    "%"
+   ],
+   "sample": "A can do a work in 12 days. B is 50% more efficient than A. In how many days can B alone do the same work?"
+  },
+  {
+   "family": "work",
+   "sub": "pipe-fill",
+   "signature": "0.1,10",
+   "answer": 10,
+   "coverage": 2,
+   "consistency": 0.5,
+   "rule": null,
+   "units": [],
+   "sample": "A steam pipe is insulated with a material of thermal conductivity 0.1 W/m·K. The outer surface convection heat transfer coefficient is 10 W/m²·K. The critical radius of insulation (in mm) is approximately:"
+  },
+  {
+   "family": "work",
+   "sub": "work-other",
+   "signature": "0.15,30,1200,1800",
+   "answer": 67.5,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "m",
+    "m"
+   ],
+   "sample": "A centrifugal pump operating at 1200 rpm delivers a flow rate of 0.15 m³/saga inst a head of 30 m. If the pump speed is increased to 1800 rpm while maintaining the same impeller diameter and efficiency, what is the new head developed by the pump? (Use the pump affinity law H ∝ N²)"
+  },
+  {
+   "family": "work",
+   "sub": "work-other",
+   "signature": "10,85,500,1200",
+   "answer": 1020,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "m",
+    "%"
+   ],
+   "sample": "Steam enters an adiabatic turbine at 10 MPa and 500°C with an isentropic enthalpy drop of 1200 kJ/kg. If the isentropic efficiency of the turbine is 85%, the actual work output perk gof steam (in kJ/kg) is approximately:"
+  },
+  {
+   "family": "work",
+   "sub": "work-other",
+   "signature": "1.4,8,10",
+   "answer": 6.6,
+   "coverage": 2,
+   "consistency": 0.5,
+   "rule": null,
+   "units": [],
+   "sample": "An ideal air-standard Otto cycle has a compression ratio of 8. If the compression ratio is increased to 10, what is the percentage increase in thermal efficiency? (Take γ = 1.4)"
+  },
+  {
+   "family": "work",
+   "sub": "work-other",
+   "signature": "300,500,600",
+   "answer": 10,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [],
+   "sample": "A Carnot engine operates between a hot reservoir at 500 K and a cold reservoir at 300 K. If the hot reservoir temperature is raised to 600 Kwh ile the cold reservoir temperature remains unchanged, the increase in thermal efficiency (in percentage points) is:"
+  },
+  {
+   "family": "work",
+   "sub": "pipe-fill",
+   "signature": "2,4,5,10,10",
+   "answer": 0.002,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [],
+   "sample": "The chart below shows the variation of friction factor f with Reynolds number Ref or smooth pipes (Colebrook‑White approximation). As Re increases from 5×10^4 to 2×10^5, what is the approximate change in f? {\"type\":\"line\",\"labels\":[\"5e4\",\"1e5\",\"2e5\"],\"datasets\":[{\"label\":\"f\",\"data\":[0.018,0.016,0.014]}]}"
+  },
+  {
+   "family": "work",
+   "sub": "pipe-switch-leak",
+   "signature": "4,12,15,20",
+   "answer": 7,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "hours",
+    "hours",
+    "hours",
+    "hours"
+   ],
+   "sample": "Pipe A can fill a tank in 12 hours and Pipe B can fill it in 15 hours. An outlet pipe C can empty the full tank in 20 hours. If all three pipes are opened simultaneously, but pipe C is closed after 4 hours, how much total time will it take to fill the tank completely?"
+  },
+  {
+   "family": "work",
+   "sub": "work-other",
+   "signature": "300,500,1000",
+   "answer": 400,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [],
+   "sample": "A Carnot engine operates between a hot reservoir at 500 K and a cold reservoir at 300 K. If the engine absorbs 1000 J of heat from the hot reservoir in each cycle, the work done per cycle is:"
+  },
+  {
+   "family": "work",
+   "sub": "work-other",
+   "signature": "40,300",
+   "answer": 500,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "%"
+   ],
+   "sample": "A Carnot engine has an efficiency of 40%. If the temperature of the cold reservoir is 300 K, the temperature of the hot reservoir is:"
+  },
+  {
+   "family": "work",
+   "sub": "work-other",
+   "signature": "5,10",
+   "answer": 50,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [],
+   "sample": "The work done in moving a charge of 5 Cac ross two points with potential difference 10 V is:"
+  },
+  {
+   "family": "work",
+   "sub": "work-other",
+   "signature": "50,300,500",
+   "answer": 0.3,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [],
+   "sample": "A Carnot engine operates between a hot reservoir at 500 K and a cold reservoir at 300 K. If the temperature of the cold reservoir is increased by 50 Kwh ile the hot reservoir temperature remains unchanged, the new efficiency of the engine becomes:"
+  },
+  {
+   "family": "work",
+   "sub": "work-other",
+   "signature": "40,100,300",
+   "answer": 50,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "%"
+   ],
+   "sample": "A Carnot engine operates with a sink at 300 K and has an efficiency of 40%. If the temperature of the source is increased by 100 Kwh ile the sink temperature remains unchanged, the new efficiency of the engine will be:"
+  },
+  {
+   "family": "work",
+   "sub": "work-other",
+   "signature": "2,6,12",
+   "answer": 6,
+   "coverage": 2,
+   "consistency": 1,
+   "rule": null,
+   "units": [
+    "days",
+    "days",
+    "days"
+   ],
+   "sample": "A and B can complete a piece of work in 12 days and 6 days, respectively. Both work together for 2 days and then A leaves. B completes the remaining work alone. In how many days is the whole work completed?"
+  }
+ ],
+ "sources": {
+  "question-bank/agniveer.json": {
+   "questions": 1268,
+   "usable": 202
+  },
+  "question-bank/apfc.json": {
+   "questions": 1902,
+   "usable": 162
+  },
+  "question-bank/cds.json": {
+   "questions": 1112,
+   "usable": 288
+  },
+  "question-bank/cgl.json": {
+   "questions": 2841,
+   "usable": 317
+  },
+  "question-bank/clat.json": {
+   "questions": 1442,
+   "usable": 47
+  },
+  "question-bank/ctet.json": {
+   "questions": 1321,
+   "usable": 36
+  },
+  "question-bank/gate.json": {
+   "questions": 575,
+   "usable": 135
+  },
+  "question-bank/ibps-po.json": {
+   "questions": 1472,
+   "usable": 124
+  },
+  "question-bank/jee.json": {
+   "questions": 1195,
+   "usable": 93
+  },
+  "question-bank/nda.json": {
+   "questions": 1169,
+   "usable": 26
+  },
+  "question-bank/neet.json": {
+   "questions": 1033,
+   "usable": 78
+  },
+  "question-bank/rbi.json": {
+   "questions": 3570,
+   "usable": 92
+  },
+  "question-bank/sbi-clerk.json": {
+   "questions": 1366,
+   "usable": 95
+  },
+  "question-bank/ssc-gd.json": {
+   "questions": 1406,
+   "usable": 68
+  },
+  "question-bank/upsc.json": {
+   "questions": 4209,
+   "usable": 194
+  },
+  "papers-data/agniveer-full-2026-11-07-agniveer-cee.json": {
+   "questions": 48,
+   "usable": 1
+  },
+  "papers-data/agniveer-full-2026-11-16-agniveer-cee.json": {
+   "questions": 50,
+   "usable": 0
+  },
+  "papers-data/agniveer-full-2026-12-04-agniveer-cee.json": {
+   "questions": 50,
+   "usable": 0
+  },
+  "papers-data/agniveer-practice-set-01.json": {
+   "questions": 14,
+   "usable": 0
+  },
+  "papers-data/agniveer-practice-set-13.json": {
+   "questions": 14,
+   "usable": 0
+  },
+  "papers-data/agniveer-practice-set-14.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/agniveer-practice-set-15.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/agniveer-practice-set-16.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/agniveer-practice-set-17.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/agniveer-practice-set-18.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/agniveer-practice-set-19.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/agniveer-practice-set-20.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/agniveer-practice-set-21.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/agniveer-practice-set-22.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/agniveer-practice-set-23.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/agniveer-practice-set-24.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/agniveer-practice-set-25.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/agniveer-practice-set-26.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/agniveer-practice-set-27.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/agniveer-practice-set-28.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/agniveer-practice-set-29.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/agniveer-practice-set-30.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/agniveer-practice-set-31.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/agniveer-practice-set-32.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/agniveer-practice-set-33.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/agniveer-practice-set-34.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/apfc-di-practice-set-01.json": {
+   "questions": 8,
+   "usable": 0
+  },
+  "papers-data/apfc-full-2026-12-06-apfc-rt.json": {
+   "questions": 160,
+   "usable": 0
+  },
+  "papers-data/apfc-full-2026-12-12-apfc-rt.json": {
+   "questions": 160,
+   "usable": 0
+  },
+  "papers-data/apfc-practice-set-01.json": {
+   "questions": 30,
+   "usable": 0
+  },
+  "papers-data/apfc-practice-set-02.json": {
+   "questions": 30,
+   "usable": 0
+  },
+  "papers-data/apfc-practice-set-03.json": {
+   "questions": 30,
+   "usable": 0
+  },
+  "papers-data/apfc-practice-set-04.json": {
+   "questions": 30,
+   "usable": 0
+  },
+  "papers-data/apfc-practice-set-05.json": {
+   "questions": 30,
+   "usable": 0
+  },
+  "papers-data/apfc-practice-set-06.json": {
+   "questions": 30,
+   "usable": 0
+  },
+  "papers-data/apfc-practice-set-07.json": {
+   "questions": 30,
+   "usable": 0
+  },
+  "papers-data/apfc-practice-set-08.json": {
+   "questions": 30,
+   "usable": 0
+  },
+  "papers-data/cds-full-2026-11-23-cds-maths.json": {
+   "questions": 100,
+   "usable": 0
+  },
+  "papers-data/cds-full-2026-11-30-cds-gk.json": {
+   "questions": 120,
+   "usable": 0
+  },
+  "papers-data/cds-full-2026-12-05-cds-english.json": {
+   "questions": 120,
+   "usable": 0
+  },
+  "papers-data/cds-full-2026-12-06-cds-maths.json": {
+   "questions": 100,
+   "usable": 0
+  },
+  "papers-data/cds-full-2026-12-11-cds-english.json": {
+   "questions": 120,
+   "usable": 0
+  },
+  "papers-data/cds-practice-set-01.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/cds-practice-set-02.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/cds-practice-set-03.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/cds-practice-set-04.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/cds-practice-set-05.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/cds-practice-set-06.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/cds-practice-set-07.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/cds-practice-set-08.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/cds-practice-set-09.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/cds-practice-set-10.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/cds-practice-set-11.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/cds-practice-set-12.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/cds-practice-set-13.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/cds-practice-set-14.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/cds-practice-set-15.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/cds-practice-set-16.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/cds-practice-set-17.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/cds-practice-set-18.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/cgl-13-sep-2025-s1.json": {
+   "questions": 69,
+   "usable": 2
+  },
+  "papers-data/cgl-di-practice-set-01.json": {
+   "questions": 8,
+   "usable": 0
+  },
+  "papers-data/cgl-full-2026-11-07-cgl-tier1.json": {
+   "questions": 98,
+   "usable": 7
+  },
+  "papers-data/cgl-full-2026-11-07-cgl-tier2.json": {
+   "questions": 136,
+   "usable": 7
+  },
+  "papers-data/cgl-full-2026-11-12-cgl-tier1.json": {
+   "questions": 96,
+   "usable": 0
+  },
+  "papers-data/cgl-full-2026-11-26-cgl-tier1.json": {
+   "questions": 100,
+   "usable": 0
+  },
+  "papers-data/cgl-practice-set-01.json": {
+   "questions": 76,
+   "usable": 1
+  },
+  "papers-data/cgl-practice-set-02.json": {
+   "questions": 11,
+   "usable": 0
+  },
+  "papers-data/cgl-practice-set-03.json": {
+   "questions": 9,
+   "usable": 1
+  },
+  "papers-data/cgl-practice-set-10.json": {
+   "questions": 14,
+   "usable": 1
+  },
+  "papers-data/cgl-practice-set-11.json": {
+   "questions": 15,
+   "usable": 4
+  },
+  "papers-data/cgl-practice-set-12.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/cgl-practice-set-13.json": {
+   "questions": 15,
+   "usable": 1
+  },
+  "papers-data/cgl-practice-set-14.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/cgl-practice-set-15.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/cgl-practice-set-16.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/cgl-practice-set-17.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/cgl-practice-set-18.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/cgl-practice-set-19.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/cgl-practice-set-20.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/cgl-practice-set-21.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/cgl-practice-set-22.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/cgl-practice-set-23.json": {
+   "questions": 15,
+   "usable": 1
+  },
+  "papers-data/cgl-practice-set-24.json": {
+   "questions": 15,
+   "usable": 1
+  },
+  "papers-data/cgl-practice-set-25.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/cgl-practice-set-26.json": {
+   "questions": 15,
+   "usable": 1
+  },
+  "papers-data/cgl-practice-set-27.json": {
+   "questions": 15,
+   "usable": 1
+  },
+  "papers-data/cgl-practice-set-28.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/cgl-practice-set-29.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/cgl-practice-set-30.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/cgl-practice-set-31.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/cgl-practice-set-32.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/cgl-practice-set-33.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/clat-practice-set-01.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/clat-practice-set-02.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/clat-practice-set-03.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/clat-practice-set-04.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/clat-practice-set-05.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/clat-practice-set-06.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/clat-practice-set-07.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/clat-practice-set-08.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/clat-practice-set-09.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/clat-practice-set-10.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/clat-practice-set-11.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/ctet-di-practice-set-01.json": {
+   "questions": 8,
+   "usable": 0
+  },
+  "papers-data/ctet-full-2026-11-07-ctet-paper1.json": {
+   "questions": 107,
+   "usable": 0
+  },
+  "papers-data/ctet-full-2026-11-08-ctet-paper2-social.json": {
+   "questions": 150,
+   "usable": 0
+  },
+  "papers-data/ctet-full-2026-11-08-ctet-paper2.json": {
+   "questions": 150,
+   "usable": 0
+  },
+  "papers-data/ctet-full-2026-11-27-ctet-paper2.json": {
+   "questions": 150,
+   "usable": 0
+  },
+  "papers-data/ctet-full-2026-12-03-ctet-paper2.json": {
+   "questions": 150,
+   "usable": 0
+  },
+  "papers-data/ctet-full-2026-12-08-ctet-paper2.json": {
+   "questions": 150,
+   "usable": 0
+  },
+  "papers-data/ctet-practice-set-04.json": {
+   "questions": 14,
+   "usable": 0
+  },
+  "papers-data/ctet-practice-set-05.json": {
+   "questions": 14,
+   "usable": 0
+  },
+  "papers-data/ctet-practice-set-06.json": {
+   "questions": 14,
+   "usable": 0
+  },
+  "papers-data/ctet-practice-set-07.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/ctet-practice-set-08.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/ctet-practice-set-09.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/ctet-practice-set-10.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/ctet-practice-set-11.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/ctet-practice-set-12.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/ctet-practice-set-13.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/ctet-practice-set-14.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/ctet-practice-set-15.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/ctet-practice-set-16.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/ctet-practice-set-17.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/ctet-practice-set-18.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/ctet-practice-set-19.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/ctet-practice-set-20.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/ctet-practice-set-21.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/ctet-practice-set-22.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/ctet-practice-set-23.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/ctet-practice-set-24.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/ctet-practice-set-25.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/gate-full-2026-11-07-gate-paper1.json": {
+   "questions": 59,
+   "usable": 0
+  },
+  "papers-data/gate-full-2026-11-15-gate-paper1.json": {
+   "questions": 65,
+   "usable": 0
+  },
+  "papers-data/gate-full-2026-11-28-gate-paper1.json": {
+   "questions": 65,
+   "usable": 0
+  },
+  "papers-data/gate-full-2026-12-04-gate-paper1.json": {
+   "questions": 65,
+   "usable": 0
+  },
+  "papers-data/gate-full-2026-12-09-gate-paper1.json": {
+   "questions": 65,
+   "usable": 0
+  },
+  "papers-data/gate-practice-set-09.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/gate-practice-set-10.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/gate-practice-set-11.json": {
+   "questions": 13,
+   "usable": 0
+  },
+  "papers-data/gate-practice-set-12.json": {
+   "questions": 14,
+   "usable": 0
+  },
+  "papers-data/gate-practice-set-13.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/gate-practice-set-14.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/gate-practice-set-15.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/gate-practice-set-16.json": {
+   "questions": 15,
+   "usable": 1
+  },
+  "papers-data/gate-practice-set-17.json": {
+   "questions": 15,
+   "usable": 1
+  },
+  "papers-data/gate-practice-set-18.json": {
+   "questions": 15,
+   "usable": 1
+  },
+  "papers-data/gate-practice-set-19.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/gate-practice-set-20.json": {
+   "questions": 15,
+   "usable": 1
+  },
+  "papers-data/gate-practice-set-21.json": {
+   "questions": 15,
+   "usable": 3
+  },
+  "papers-data/gate-practice-set-22.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/gate-practice-set-23.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/gate-practice-set-24.json": {
+   "questions": 15,
+   "usable": 1
+  },
+  "papers-data/gate-practice-set-25.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/gate-practice-set-26.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/gate-practice-set-27.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/gate-practice-set-28.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/gate-practice-set-29.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/ibps-po-di-practice-set-01.json": {
+   "questions": 8,
+   "usable": 0
+  },
+  "papers-data/ibps-po-full-2026-11-07-ibps-po-prelims.json": {
+   "questions": 87,
+   "usable": 0
+  },
+  "papers-data/ibps-po-full-2026-11-26-ibps-po-prelims.json": {
+   "questions": 100,
+   "usable": 0
+  },
+  "papers-data/ibps-po-full-2026-12-02-ibps-po-prelims.json": {
+   "questions": 100,
+   "usable": 0
+  },
+  "papers-data/ibps-po-practice-set-04.json": {
+   "questions": 14,
+   "usable": 0
+  },
+  "papers-data/ibps-po-practice-set-05.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/ibps-po-practice-set-06.json": {
+   "questions": 13,
+   "usable": 0
+  },
+  "papers-data/ibps-po-practice-set-07.json": {
+   "questions": 14,
+   "usable": 0
+  },
+  "papers-data/ibps-po-practice-set-08.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/ibps-po-practice-set-09.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/ibps-po-practice-set-10.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/ibps-po-practice-set-11.json": {
+   "questions": 14,
+   "usable": 0
+  },
+  "papers-data/ibps-po-practice-set-12.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/ibps-po-practice-set-13.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/ibps-po-practice-set-14.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/ibps-po-practice-set-15.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/ibps-po-practice-set-16.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/ibps-po-practice-set-17.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/ibps-po-practice-set-18.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/ibps-po-practice-set-19.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/ibps-po-practice-set-20.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/ibps-po-practice-set-21.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/ibps-po-practice-set-22.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/ibps-po-practice-set-23.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/ibps-po-practice-set-24.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/ibps-po-practice-set-25.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/jee-full-2026-11-07-jee-paper1.json": {
+   "questions": 59,
+   "usable": 0
+  },
+  "papers-data/jee-full-2026-11-08-jee-paper2b.json": {
+   "questions": 100,
+   "usable": 0
+  },
+  "papers-data/jee-full-2026-11-12-jee-paper1.json": {
+   "questions": 75,
+   "usable": 0
+  },
+  "papers-data/jee-full-2026-11-13-jee-paper2b.json": {
+   "questions": 100,
+   "usable": 0
+  },
+  "papers-data/jee-full-2026-11-28-jee-paper1.json": {
+   "questions": 75,
+   "usable": 0
+  },
+  "papers-data/jee-full-2026-11-28-jee-paper2b.json": {
+   "questions": 100,
+   "usable": 0
+  },
+  "papers-data/jee-full-2026-12-09-jee-paper2b.json": {
+   "questions": 100,
+   "usable": 0
+  },
+  "papers-data/jee-practice-set-10.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/jee-practice-set-11.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/jee-practice-set-12.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/jee-practice-set-13.json": {
+   "questions": 15,
+   "usable": 2
+  },
+  "papers-data/jee-practice-set-14.json": {
+   "questions": 15,
+   "usable": 1
+  },
+  "papers-data/jee-practice-set-15.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/jee-practice-set-16.json": {
+   "questions": 15,
+   "usable": 1
+  },
+  "papers-data/jee-practice-set-17.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/jee-practice-set-18.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/jee-practice-set-19.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/jee-practice-set-20.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/jee-practice-set-21.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/jee-practice-set-22.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/jee-practice-set-23.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/jee-practice-set-24.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/jee-practice-set-25.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/jee-practice-set-26.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/jee-practice-set-27.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/jee-practice-set-28.json": {
+   "questions": 15,
+   "usable": 1
+  },
+  "papers-data/nda-full-2026-11-07-nda-maths.json": {
+   "questions": 115,
+   "usable": 0
+  },
+  "papers-data/nda-full-2026-11-19-nda-maths.json": {
+   "questions": 120,
+   "usable": 0
+  },
+  "papers-data/nda-full-2026-11-20-nda-gat.json": {
+   "questions": 150,
+   "usable": 0
+  },
+  "papers-data/nda-full-2026-11-29-nda-maths.json": {
+   "questions": 120,
+   "usable": 0
+  },
+  "papers-data/nda-full-2026-12-05-nda-maths.json": {
+   "questions": 120,
+   "usable": 0
+  },
+  "papers-data/nda-practice-set-01.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/nda-practice-set-02.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/nda-practice-set-03.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/nda-practice-set-04.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/nda-practice-set-05.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/nda-practice-set-06.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/nda-practice-set-07.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/nda-practice-set-08.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/nda-practice-set-09.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/nda-practice-set-10.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/nda-practice-set-11.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/nda-practice-set-12.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/nda-practice-set-13.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/nda-practice-set-14.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/nda-practice-set-15.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/nda-practice-set-16.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/nda-practice-set-17.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/nda-practice-set-18.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/nda-practice-set-19.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/nda-practice-set-20.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/nda-practice-set-21.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/nda-practice-set-22.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/neet-full-2026-11-07-neet-paper1.json": {
+   "questions": 136,
+   "usable": 1
+  },
+  "papers-data/neet-practice-set-09.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/neet-practice-set-11.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/neet-practice-set-12.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/neet-practice-set-13.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/neet-practice-set-14.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/neet-practice-set-15.json": {
+   "questions": 15,
+   "usable": 1
+  },
+  "papers-data/neet-practice-set-16.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/neet-practice-set-17.json": {
+   "questions": 15,
+   "usable": 1
+  },
+  "papers-data/neet-practice-set-18.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/neet-practice-set-19.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/neet-practice-set-20.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/neet-practice-set-21.json": {
+   "questions": 15,
+   "usable": 1
+  },
+  "papers-data/neet-practice-set-22.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/neet-practice-set-23.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/neet-practice-set-24.json": {
+   "questions": 15,
+   "usable": 1
+  },
+  "papers-data/neet-practice-set-25.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/neet-practice-set-26.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/neet-practice-set-27.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/neet-practice-set-28.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/rbi-full-2026-12-07-rbi-phase1.json": {
+   "questions": 200,
+   "usable": 0
+  },
+  "papers-data/rbi-full-2026-12-13-rbi-phase1.json": {
+   "questions": 200,
+   "usable": 0
+  },
+  "papers-data/rbi-practice-set-10.json": {
+   "questions": 15,
+   "usable": 1
+  },
+  "papers-data/rbi-practice-set-11.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/rbi-practice-set-12.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/rbi-practice-set-13.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/rbi-practice-set-14.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/rbi-practice-set-15.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/rbi-practice-set-16.json": {
+   "questions": 15,
+   "usable": 1
+  },
+  "papers-data/rbi-practice-set-17.json": {
+   "questions": 15,
+   "usable": 1
+  },
+  "papers-data/rbi-practice-set-18.json": {
+   "questions": 15,
+   "usable": 2
+  },
+  "papers-data/rbi-practice-set-19.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/rbi-practice-set-20.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/rbi-practice-set-21.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/rbi-practice-set-22.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/rbi-practice-set-23.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/rbi-practice-set-24.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/rbi-practice-set-25.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/rbi-practice-set-26.json": {
+   "questions": 15,
+   "usable": 1
+  },
+  "papers-data/rrb-ntpc-2025-cbt-1-set-1-07-may-2026-12-45-pm-2-15-pm.json": {
+   "questions": 98,
+   "usable": 0
+  },
+  "papers-data/rrb-ntpc-2025-cbt-1-set-10-13-jun-2026-12-45-pm-2-15-pm.json": {
+   "questions": 94,
+   "usable": 0
+  },
+  "papers-data/rrb-ntpc-2025-cbt-1-set-11-13-jun-2026-4-30-pm-6-00-pm.json": {
+   "questions": 98,
+   "usable": 0
+  },
+  "papers-data/rrb-ntpc-2025-cbt-1-set-12-14-jun-2026-12-45-pm-2-15-pm.json": {
+   "questions": 97,
+   "usable": 0
+  },
+  "papers-data/rrb-ntpc-2025-cbt-1-set-13-14-jun-2026-4-30-pm-6-00-pm.json": {
+   "questions": 98,
+   "usable": 0
+  },
+  "papers-data/rrb-ntpc-2025-cbt-1-set-14-14-jun-2026-9-00-am-10-30-am.json": {
+   "questions": 97,
+   "usable": 0
+  },
+  "papers-data/rrb-ntpc-2025-cbt-1-set-15-15-jun-2026-12-45-pm-2-15-pm.json": {
+   "questions": 98,
+   "usable": 0
+  },
+  "papers-data/rrb-ntpc-2025-cbt-1-set-16-15-jun-2026-4-30-pm-6-00-pm.json": {
+   "questions": 98,
+   "usable": 0
+  },
+  "papers-data/rrb-ntpc-2025-cbt-1-set-17-15-jun-2026-9-00-am-10-30-am.json": {
+   "questions": 98,
+   "usable": 0
+  },
+  "papers-data/rrb-ntpc-2025-cbt-1-set-18-16-jun-2026-12-45-pm-2-15-pm.json": {
+   "questions": 96,
+   "usable": 0
+  },
+  "papers-data/rrb-ntpc-2025-cbt-1-set-19-16-jun-2026-4-30-pm-6-00-pm.json": {
+   "questions": 97,
+   "usable": 0
+  },
+  "papers-data/rrb-ntpc-2025-cbt-1-set-2-07-may-2026-4-30-pm-6-00-pm.json": {
+   "questions": 97,
+   "usable": 0
+  },
+  "papers-data/rrb-ntpc-2025-cbt-1-set-20-16-jun-2026-9-00-am-10-30-am.json": {
+   "questions": 99,
+   "usable": 0
+  },
+  "papers-data/rrb-ntpc-2025-cbt-1-set-21-17-jun-2026-12-45-pm-2-15-pm.json": {
+   "questions": 96,
+   "usable": 0
+  },
+  "papers-data/rrb-ntpc-2025-cbt-1-set-22-17-jun-2026-4-30-pm-6-00-pm.json": {
+   "questions": 97,
+   "usable": 0
+  },
+  "papers-data/rrb-ntpc-2025-cbt-1-set-23-17-jun-2026-9-00-am-10-30-am.json": {
+   "questions": 97,
+   "usable": 0
+  },
+  "papers-data/rrb-ntpc-2025-cbt-1-set-24-18-jun-2026-12-45-pm-2-15-pm.json": {
+   "questions": 97,
+   "usable": 0
+  },
+  "papers-data/rrb-ntpc-2025-cbt-1-set-25-18-jun-2026-4-30-pm-6-00-pm.json": {
+   "questions": 97,
+   "usable": 0
+  },
+  "papers-data/rrb-ntpc-2025-cbt-1-set-26-18-jun-2026-9-00-am-10-30-am.json": {
+   "questions": 96,
+   "usable": 0
+  },
+  "papers-data/rrb-ntpc-2025-cbt-1-set-27-19-jun-2026-12-45-pm-2-15-pm.json": {
+   "questions": 98,
+   "usable": 0
+  },
+  "papers-data/rrb-ntpc-2025-cbt-1-set-28-19-jun-2026-4-30-pm-6-00-pm.json": {
+   "questions": 96,
+   "usable": 0
+  },
+  "papers-data/rrb-ntpc-2025-cbt-1-set-29-19-jun-2026-9-00-am-10-30-am.json": {
+   "questions": 96,
+   "usable": 0
+  },
+  "papers-data/rrb-ntpc-2025-cbt-1-set-3-07-may-2026-9-00-am-10-30-am.json": {
+   "questions": 97,
+   "usable": 0
+  },
+  "papers-data/rrb-ntpc-2025-cbt-1-set-30-20-jun-2026-12-45-pm-2-15-pm.json": {
+   "questions": 97,
+   "usable": 0
+  },
+  "papers-data/rrb-ntpc-2025-cbt-1-set-31-20-jun-2026-4-30-pm-6-00-pm.json": {
+   "questions": 97,
+   "usable": 0
+  },
+  "papers-data/rrb-ntpc-2025-cbt-1-set-32-20-jun-2026-9-00-am-10-30-am.json": {
+   "questions": 98,
+   "usable": 0
+  },
+  "papers-data/rrb-ntpc-2025-cbt-1-set-4-08-may-2026-12-45-pm-2-15-pm.json": {
+   "questions": 98,
+   "usable": 0
+  },
+  "papers-data/rrb-ntpc-2025-cbt-1-set-5-08-may-2026-4-30-pm-6-00-pm.json": {
+   "questions": 97,
+   "usable": 0
+  },
+  "papers-data/rrb-ntpc-2025-cbt-1-set-6-08-may-2026-9-00-am-10-30-am.json": {
+   "questions": 97,
+   "usable": 0
+  },
+  "papers-data/rrb-ntpc-2025-cbt-1-set-7-09-may-2026-12-45-pm-2-15-pm.json": {
+   "questions": 97,
+   "usable": 0
+  },
+  "papers-data/rrb-ntpc-2025-cbt-1-set-8-09-may-2026-4-30-pm-6-00-pm.json": {
+   "questions": 96,
+   "usable": 0
+  },
+  "papers-data/rrb-ntpc-2025-cbt-1-set-9-09-may-2026-9-00-am-10-30-am.json": {
+   "questions": 95,
+   "usable": 0
+  },
+  "papers-data/rrb-ntpc-2026-cbt-1-question-bank-with-answers.json": {
+   "questions": 2108,
+   "usable": 536
+  },
+  "papers-data/sbi-clerk-di-practice-set-01.json": {
+   "questions": 8,
+   "usable": 0
+  },
+  "papers-data/sbi-clerk-full-2026-11-07-sbi-clerk-prelims.json": {
+   "questions": 77,
+   "usable": 0
+  },
+  "papers-data/sbi-clerk-full-2026-11-27-sbi-clerk-prelims.json": {
+   "questions": 100,
+   "usable": 0
+  },
+  "papers-data/sbi-clerk-full-2026-12-08-sbi-clerk-prelims.json": {
+   "questions": 100,
+   "usable": 0
+  },
+  "papers-data/sbi-clerk-practice-set-04.json": {
+   "questions": 14,
+   "usable": 0
+  },
+  "papers-data/sbi-clerk-practice-set-05.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/sbi-clerk-practice-set-06.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/sbi-clerk-practice-set-07.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/sbi-clerk-practice-set-08.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/sbi-clerk-practice-set-09.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/sbi-clerk-practice-set-10.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/sbi-clerk-practice-set-11.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/sbi-clerk-practice-set-12.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/sbi-clerk-practice-set-13.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/sbi-clerk-practice-set-14.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/sbi-clerk-practice-set-15.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/sbi-clerk-practice-set-16.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/sbi-clerk-practice-set-17.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/sbi-clerk-practice-set-18.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/sbi-clerk-practice-set-19.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/sbi-clerk-practice-set-20.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/sbi-clerk-practice-set-21.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/ssc-cgl-2026-10-oct-2026-shift-1.json": {
+   "questions": 645,
+   "usable": 63
+  },
+  "papers-data/ssc-gd-full-2026-11-07-ssc-gd-cbt.json": {
+   "questions": 58,
+   "usable": 0
+  },
+  "papers-data/ssc-gd-practice-set-05.json": {
+   "questions": 14,
+   "usable": 0
+  },
+  "papers-data/ssc-gd-practice-set-06.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/ssc-gd-practice-set-07.json": {
+   "questions": 14,
+   "usable": 0
+  },
+  "papers-data/ssc-gd-practice-set-08.json": {
+   "questions": 14,
+   "usable": 0
+  },
+  "papers-data/ssc-gd-practice-set-09.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/ssc-gd-practice-set-10.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/ssc-gd-practice-set-11.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/ssc-gd-practice-set-12.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/ssc-gd-practice-set-13.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/ssc-gd-practice-set-14.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/ssc-gd-practice-set-15.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/ssc-gd-practice-set-16.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/ssc-gd-practice-set-17.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/ssc-gd-practice-set-18.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/ssc-gd-practice-set-19.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/ssc-gd-practice-set-20.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/ssc-gd-practice-set-21.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/ssc-gd-practice-set-22.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/ssc-gd-practice-set-23.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/ssc-gd-practice-set-24.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/ssc-gd-practice-set-25.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/upsc-di-practice-set-01.json": {
+   "questions": 8,
+   "usable": 0
+  },
+  "papers-data/upsc-full-2026-11-07-upsc-csat.json": {
+   "questions": 45,
+   "usable": 0
+  },
+  "papers-data/upsc-full-2026-11-07-upsc-gs1.json": {
+   "questions": 72,
+   "usable": 0
+  },
+  "papers-data/upsc-full-2026-11-17-upsc-gs1.json": {
+   "questions": 100,
+   "usable": 0
+  },
+  "papers-data/upsc-full-2026-11-18-upsc-csat.json": {
+   "questions": 79,
+   "usable": 0
+  },
+  "papers-data/upsc-full-2026-11-29-upsc-gs1.json": {
+   "questions": 100,
+   "usable": 0
+  },
+  "papers-data/upsc-full-2026-12-05-upsc-csat.json": {
+   "questions": 80,
+   "usable": 0
+  },
+  "papers-data/upsc-full-2026-12-10-upsc-csat.json": {
+   "questions": 80,
+   "usable": 0
+  },
+  "papers-data/upsc-practice-set-04.json": {
+   "questions": 14,
+   "usable": 0
+  },
+  "papers-data/upsc-practice-set-05.json": {
+   "questions": 14,
+   "usable": 0
+  },
+  "papers-data/upsc-practice-set-06.json": {
+   "questions": 13,
+   "usable": 0
+  },
+  "papers-data/upsc-practice-set-07.json": {
+   "questions": 11,
+   "usable": 0
+  },
+  "papers-data/upsc-practice-set-08.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/upsc-practice-set-09.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/upsc-practice-set-10.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/upsc-practice-set-11.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/upsc-practice-set-12.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/upsc-practice-set-13.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/upsc-practice-set-14.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/upsc-practice-set-15.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/upsc-practice-set-16.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/upsc-practice-set-17.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/upsc-practice-set-18.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/upsc-practice-set-19.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/upsc-practice-set-20.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/upsc-practice-set-21.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/upsc-practice-set-22.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/upsc-practice-set-23.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/upsc-practice-set-24.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/upsc-practice-set-25.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/upsc-practice-set-26.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/upsc-practice-set-27.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/upsc-practice-set-28.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "papers-data/upsc-practice-set-29.json": {
+   "questions": 15,
+   "usable": 0
+  },
+  "data/invented": {
+   "questions": 947,
+   "usable": 0
+  },
+  "data/course-questions": {
+   "questions": 6992,
+   "usable": 16
+  }
+ }
+}

@@ -1,0 +1,64 @@
+name: UPSC Lesson Completeness Audit
+
+# Layer 4 gap detector + claim audit. Runs the completeness framework over
+# every UPSC lesson, refreshes the verified-claim baseline and publishes a
+# static coverage dashboard at upsc/depth-report.html.
+on:
+  schedule:
+    - cron: '37 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: upsc-depth-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.PAT }}
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: |
+            /*
+            !/data/questions
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Claim audit (refresh baseline)
+        run: node scripts/audit-lesson-claims.js --update-baseline || true
+
+      - name: Lesson completeness audit (Layer 4)
+        run: node scripts/audit-lesson-depth.js || true
+
+      - name: Refresh scientists discoveries section
+        run: node scripts/build-scientists-discoveries.js || true
+
+      - name: Commit audit reports
+        run: |
+          git config user.name "dimsred-bot"
+          git config user.email "bot@vlymbooq.qzz.io"
+          git add -f data/lesson-claim-audit.json data/upsc-lesson-depth.json data/upsc-gap-queue.json upsc/depth-report.html scientists.html 2>/dev/null || true
+          if git diff --cached --quiet; then echo "no audit changes"; exit 0; fi
+          git commit -m "audit: lesson claim + UPSC completeness reports $(date +'%Y-%m-%d')"
+          for i in 1 2 3; do
+            if git push origin HEAD:main; then echo "pushed audit reports"; exit 0; fi
+            sleep 5
+            git fetch origin main --filter=blob:none 2>/dev/null || true
+            if ! git -c rebase.autoStash=true rebase FETCH_HEAD >/dev/null 2>&1; then
+              git rebase --abort >/dev/null 2>&1 || true
+              git merge --no-edit -X ours FETCH_HEAD >/dev/null 2>&1 || true
+            fi
+            git add -f data/lesson-claim-audit.json data/upsc-lesson-depth.json data/upsc-gap-queue.json upsc/depth-report.html scientists.html 2>/dev/null || true
+          done
+          echo "::error::could not push audit reports"
+          exit 1

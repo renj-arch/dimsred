@@ -1,0 +1,615 @@
+{
+ "meta": {
+  "generatedAt": "2026-12-23T07:52:08.473Z",
+  "model": "qwen3.5:9b",
+  "note": "Unreviewed improvement suggestions written by the site's own runner model. The owner approves by filing one as a GitHub issue — nothing is implemented automatically.",
+  "count": 60,
+  "lastAttempt": {
+   "at": "2026-12-26T07:52:44.182Z",
+   "ok": false,
+   "error": "local Ollama is not reachable at 127.0.0.1:11434 (this runner has no local model installed)"
+  }
+ },
+ "proposals": [
+  {
+   "id": "prp-mxzu47q1-1",
+   "at": "2026-12-23T07:52:08.473Z",
+   "title": "Create 3 new single-click practice sets from invented pool difficulty tiers",
+   "why": "Only 2 exam sets exist (ssc-je, ssc-je-production, updated 2026-10-18). Invented pool has 1,248 questions across 4 difficulty levels (easy: 431, moderate: 339, hard: 264, veryhard: 214) — enough for new curated sets.",
+   "idea": "Add a Node script (`scripts/build-practice-sets.js`) that reads `data/invented-pool.json`, filters by difficulty, and generates 3 new static HTML practice sets (e.g., `practice-easy.html`, `practice-mixed.html`, `practice-hard.html`) with 20 questions each. Wire into GitHub Actions `build` step. Update `index.html` with links. No new dependencies.",
+   "effort": "medium",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mxzu47q1-2",
+   "at": "2026-12-23T07:52:08.473Z",
+   "title": "Automate daily-wiki-fill pipeline restart after 2 consecutive stalled runs",
+   "why": "Fault board shows 2 active 'Corpus fill run in progress' faults (#853, #851) at 2026-12-23T06:23Z, plus 136 unchanged faults. Pipeline stalls silently without recovery.",
+   "idea": "Add a GitHub Actions workflow (`daily-wiki-fill-watchdog.yml`) scheduled every 6 hours that checks `data/faults.json` for `daily-wiki-fill` runs older than 4 hours with 'in progress' status. If found, cancel the run via `gh api` and re-trigger the fill workflow. Log action to `data/agent-log.json`. Uses existing `GITHUB_TOKEN` — no secrets.",
+   "effort": "medium",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mxzu47q1-3",
+   "at": "2026-12-23T07:52:08.473Z",
+   "title": "Add console error capture to CI browser test and fail on new errors",
+   "why": "Browser test (2026-12-23T01:40Z) shows 28 consoleErrors across pages but still passes. No mechanism to detect regressions. Homepage and Ask Engine skip quiz flow due to missing Next button (already tracked).",
+   "idea": "Modify the Playwright test script (`tests/browser.test.js`) to collect `page.on('console')` errors, filter out known benign ones (e.g., 'env-missing' for writer-model), and fail the job if new error strings appear. Store baseline error signatures in `data/console-error-baseline.json`. Update GitHub Actions `test` job to upload artifact on failure.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mxzu47q1-4",
+   "at": "2026-12-23T07:52:08.473Z",
+   "title": "Surface invented pool difficulty distribution on mains page as filterable tags",
+   "why": "Mains page has only 19 hand-authored + 253 frozen AI questions (last writer run 45.9 days ago). Invented pool has 1,248 questions with clear difficulty breakdown (easy: 431, moderate: 339, hard: 264, veryhard: 214) but no UI exposure.",
+   "idea": "Add a client-side filter bar to `mains.html` using vanilla JS: read `data/invented-pool-summary.json` (generated at build), render 4 badge buttons (Easy, Moderate, Hard, Very Hard) with counts. On click, fetch and render matching questions from `data/invented-pool.json` via `fetch()` — no server, static files only. Keeps 'unreviewed practice material' label intact.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mxyeybtw-1",
+   "at": "2026-12-22T07:59:53.444Z",
+   "title": "Expose invented pool difficulty distribution on mains page",
+   "why": "Invented pool has 1,223 questions across four difficulty levels (easy: 423, moderate: 333, hard: 259, veryhard: 208) but mains page only shows 19 hand-authored + 248 frozen AI questions, missing opportunity to surface this structured inventory.",
+   "idea": "Add a collapsible 'Invented Pool Breakdown' section on mains.html showing counts per difficulty with links to filtered mental.html views (e.g., ?difficulty=hard). Use existing data/invented-summary.json generated during build. No new data pipelines needed.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mxyeybtw-2",
+   "at": "2026-12-22T07:59:53.444Z",
+   "title": "Fix homepage and Ask Engine quiz flow 'Next' button visibility for browser tests",
+   "why": "Browser test shows 19/23 pages passed but 'flow-skipped on Homepage — no visible Next button' and 'flow-skipped on Ask Engine — no visible Next button', meaning quiz flows aren't exercised due to missing UI element.",
+   "idea": "Add a visible, accessible 'Next' button (aria-label='Next question') in the quiz container on index.html and ask.html that appears after answer submission. Ensure it's rendered in initial HTML (not JS-only) so headless browser detects it. Reuse existing quiz flow logic — only DOM change needed.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mxyeybtw-3",
+   "at": "2026-12-22T07:59:53.444Z",
+   "title": "Create third single-click practice set from invented pool 'veryhard' tier",
+   "why": "Only 2 practice sets exist (ssc-je, ssc-je-production, last updated 2026-10-18) while invented pool has 208 'veryhard' questions unused in exam sets, representing high-value content for advanced practice.",
+   "idea": "Add a new practice set 'ssc-je-advanced' in data/practice-sets.json pulling 50 random 'veryhard' questions from invented pool. Generate static HTML page ssc-je-advanced.html via existing build script. Update homepage link list. One-time script, then auto-refresh on each corpus fill.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mxu2h6lz-1",
+   "at": "2026-12-19T06:59:33.431Z",
+   "title": "Fix broken link detected in browser test",
+   "why": "Browser test reports 'brokenLinks 1' among 19/23 pages passed.",
+   "idea": "Run a one-off Node script (e.g., scripts/check-links.js) against the built site to list the broken URL, then correct the href in the corresponding HTML file (likely a typo or moved page). Commit the fix.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mxu2h6lz-2",
+   "at": "2026-12-19T06:59:33.431Z",
+   "title": "Add JSON payload validation guard to on-demand lanes (lyrics, tts)",
+   "why": "Recent on-demand failures: lyrics @2026-11-18 'payload is not JSON: Unterminated string', lyrics @2026-11-17 'Expected property name or \\'}\\'', tts @2026-11-17 edge-tts 403 errors (3 failures total).",
+   "idea": "In the on-demand workflow step that receives the model output, insert a try/catch JSON.parse() with a clear error log and a retry (max 2) before marking the run failed. This prevents malformed payloads from crashing the lane.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mxu2h6lz-3",
+   "at": "2026-12-19T06:59:33.431Z",
+   "title": "Grow mains bank by promoting 50 invented-pool questions (balanced difficulties)",
+   "why": "Mains page has only 19 hand-authored + 248 frozen AI items (last writer attempt 41.9 days ago). Invented pool holds 1226 questions across easy:433, moderate:336, hard:255, veryhard:202 — a ready source.",
+   "idea": "Write a Node script (scripts/promote-to-mains.js) that selects 50 questions from invented pool (e.g., 15 easy, 15 moderate, 10 hard, 10 veryhard), strips any metadata not needed, appends to data/mains-bank.json with a 'promoted' tag and date, and logs the IDs. Run manually once, then optionally schedule monthly.",
+   "effort": "medium",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mxsnm5mv-1",
+   "at": "2026-12-18T07:15:45.031Z",
+   "title": "Re-validate and refresh the frozen mains AI batch (241 items, 40.9d stale)",
+   "why": "The mains page still serves a frozen AI batch of 241 items whose last writer attempt was 2026-11-07 (40.9d ago), and 0 items have been piped in from the news/file lanes since. Nothing currently checks whether those 241 items still parse or duplicate the 19 hand-authored questions.",
+   "idea": "Add a Node script (scripts/validate-mains-batch.mjs) that runs weekly in the existing Actions workflow: it parses every item in the frozen batch, drops malformed entries, dedupes against the 19 hand-authored questions by normalized text, and writes a report to data/mains-batch-health.json. If the surviving count drops below a threshold (e.g. 200), it queues a single writer-lane request instead of silently serving a shrinking batch. The mains page shows a small 'batch checked date' line so staleness is visible.",
+   "effort": "medium",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mxsnm5mv-2",
+   "at": "2026-12-18T07:15:45.031Z",
+   "title": "Add a third single-click practice set built from invented easy+moderate questions",
+   "why": "Only 2 practice sets exist (ssc-je, ssc-je-production) and both were last updated 2026-10-18, while the invented pool holds 419 easy and 323 moderate questions that are not exposed as a one-click set.",
+   "idea": "Write a Node script that samples a fixed mix (e.g. 20 easy + 20 moderate) from the invented pool, deterministically seeded so the set is stable, and appends a new entry to the practice-sets data file alongside ssc-je. Reuse the existing set page template so no new UI code is needed, and stamp each set with its build date so the 2026-10-18 staleness is visible per set.",
+   "effort": "medium",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mxsnm5mv-3",
+   "at": "2026-12-18T07:15:45.031Z",
+   "title": "Graceful TTS fallback when edge-tts returns a 403 handshake error",
+   "why": "The tts lane is 1 ok / 2 fail, and both recorded failures are the same edge-tts WSServerHandshakeError 403 — a transport-level rejection, not a content problem, so retrying the identical call is unlikely to help.",
+   "idea": "In the tts handler, catch the 403 handshake error specifically and retry once with a different voice/rate parameter; if that also fails, emit a clearly labelled 'audio unavailable for this item' result instead of a hard lane failure, and record the failure kind in the on-demand log. This keeps the lane honest (no fake audio) while stopping one transport error from dominating the failure count.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mxsnm5mv-4",
+   "at": "2026-12-18T07:15:45.031Z",
+   "title": "Instrument the news-to-mains pipe to log why it yields 0 items",
+   "why": "The digest shows 0 items piped from the news/file lanes into mains, with no indication whether that is because no candidates were found or because every candidate was rejected downstream.",
+   "idea": "Add counters to the existing pipe script: candidates seen, rejected by length, rejected by dedupe, rejected by JSON parse, accepted. Write them to a per-run entry in a small data/pipe-stats.json and surface the last run's counts on the fault board as an info line. Once the drop-off point is visible, the fix becomes a targeted one-liner rather than a guess.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mxsnm5mv-5",
+   "at": "2026-12-18T07:15:45.031Z",
+   "title": "Publish a per-page browser-test status table from the 17/23 result",
+   "why": "The browser test passes 17 of 23 pages with 28 console errors and 1 broken link, but the digest only names Homepage and Ask Engine — the other failing pages are invisible, so nobody knows where the 28 errors live.",
+   "idea": "Have the browser-test step write a structured data/browser-test.json containing page name, pass/fail, console-error count and broken-link count per page, then render it as a plain HTML table on an existing status page. No new service needed — just the JSON the test already produces plus a static table, so the 6 failing pages and the error distribution become reviewable at a glance.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mxr9zytw-1",
+   "at": "2026-12-17T08:06:48.596Z",
+   "title": "Add a mixed-difficulty practice set from invented pool",
+   "why": "Only 2 single-click practice sets exist (ssc-je, ssc-je-production, updated 2026-10-18), while the invented pool has 1,081 questions across four levels.",
+   "idea": "Add a Node script that samples 20 questions from data/invented.json (5 per difficulty) and writes a new 'invented-mixed' entry into data/practice-sets.json. Render it as a third card on the practice-sets page with a clear 'unreviewed practice material' label.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mxr9zytw-2",
+   "at": "2026-12-17T08:06:48.596Z",
+   "title": "Show frozen AI batch age on mains page",
+   "why": "The mains page has 221 frozen AI items, the last writer attempt was 40 days ago (2026-11-07), and news/file lanes piped 0 updates.",
+   "idea": "Read the batch timestamp from data/mains.json and render a small badge near the bank: 'AI batch frozen — 40 days old; last writer 2026-11-07'. Keep the existing hand-authored 19-question bank prominent.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mxr9zytw-3",
+   "at": "2026-12-17T08:06:48.596Z",
+   "title": "Add browser speech fallback for failed TTS audio",
+   "why": "The TTS lane has 1 ok/2 fail, with recent edge-tts 403 WSServerHandshakeError failures.",
+   "idea": "On pages that embed generated audio, add a 'Read aloud (browser)' button that calls window.speechSynthesis when the audio file is missing or fails to load. Label it as a fallback and leave the generated audio as the primary option.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mxq4vk67-1",
+   "at": "2026-12-16T12:55:38.719Z",
+   "title": "Refresh 39-day-stale frozen mains AI batch via the healthy writer lane",
+   "why": "The mains page's AI batch is 205 items frozen since 2026-11-07 (39.2d ago), while the writer lane shows 6 ok / 0 fail — the most reliable lane in the on-demand log.",
+   "idea": "Add a scheduled GitHub Actions job that checks the frozen batch's timestamp in data/*.json and, when older than 30 days, re-invokes the existing writer lane to append a fresh batch. New items keep the 'unreviewed practice material' label and are merged into the mains page JSON without touching the 19 hand-authored questions.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mxq4vk67-2",
+   "at": "2026-12-16T12:55:38.719Z",
+   "title": "Harden lyrics lane against malformed JSON payloads",
+   "why": "Lyrics is the worst on-demand lane at 5 ok / 3 fail, with two recent failures being 'payload is not JSON: Unterminated string' and 'Expected property name or }'.",
+   "idea": "In the lyrics lane handler, strip markdown code fences and extract the first balanced {...} block before JSON.parse, then retry once with a stricter 'JSON only, no prose' prompt on failure. Log a warn fault with the raw payload snippet when both attempts fail so the pattern is visible on the fault board.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mxq4vk67-3",
+   "at": "2026-12-16T12:55:38.719Z",
+   "title": "Make TTS lane resilient to edge-tts 403 handshake errors",
+   "why": "TTS is 1 ok / 2 fail, both failures being aiohttp WSServerHandshakeError 403 from edge-tts — the lane currently dies on the first network rejection.",
+   "idea": "Wrap the edge-tts call in a short retry with an alternate voice/region, and after two consecutive failures mark the lane 'degraded' in the on-demand status file instead of emitting a critical fault. Keep the existing failure text in the fault board so the underlying 403 stays visible.",
+   "effort": "small",
+   "risk": "medium",
+   "status": "new"
+  },
+  {
+   "id": "prp-mxq4vk67-4",
+   "at": "2026-12-16T12:55:38.719Z",
+   "title": "Build a third single-click practice set from the existing invented pool",
+   "why": "Only 2 practice sets exist (ssc-je, ssc-je-production, last updated 2026-10-18), while the invented pool already holds 1022 questions across easy/moderate/hard/veryhard — no new AI generation needed.",
+   "idea": "Add a Node script that samples a balanced set (e.g. 25 easy, 25 moderate, 15 hard, 10 veryhard) from the 1022-question pool and writes a new data/practice-sets/*.json entry, linked from the practice-sets page. Re-run it whenever the pool grows so the set stays fresh without extra model calls.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mxq4vk67-5",
+   "at": "2026-12-16T12:55:38.719Z",
+   "title": "Add a static pool-health page generated from data/*.json",
+   "why": "The digest shows uneven pools (easy 368 vs veryhard 171), a 39-day-stale mains batch, and 0 items piped from news/file lanes — none of which is visible on the site today.",
+   "idea": "Write a small Node script that reads data/*.json and emits a static pool-health.html listing per-arena/per-difficulty counts, last-updated timestamps, and lane success ratios, wired into the existing GitHub Actions build. This makes thin pools and stale batches discoverable without adding any server or analytics.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mxp7wuv0-1",
+   "at": "2026-12-15T21:32:51.899Z",
+   "title": "Harden lyrics lane JSON extraction and repair",
+   "why": "The lyrics on-demand lane has 5 ok / 3 fail, with the two newest failures being 'payload is not JSON: Unterminated string in JSON at position 26' and 'Expected property name or } in JSON at position 1' (2026-11-18 and 2026-11-17).",
+   "idea": "In the lyrics lane's Node handler, before JSON.parse, strip markdown code fences, slice from the first '{' or '[', and attempt a brace-balancing repair pass; if parsing still fails, re-prompt the Ollama model once with an explicit 'return only valid JSON' instruction. Log the raw payload to data/ for the fault board when both attempts fail so the pattern is visible.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mxp7wuv0-2",
+   "at": "2026-12-15T21:32:51.899Z",
+   "title": "Retry and fall back on edge-tts 403 handshake errors",
+   "why": "The tts lane is 1 ok / 2 fail, both failures being 'aiohttp.client_exceptions.WSServerHandshakeError: 403' from edge-tts (2026-11-17T21:56Z and 21:57Z).",
+   "idea": "Wrap the edge-tts call in a small retry loop (2-3 attempts with backoff) and, on persistent 403, retry once with an alternate voice/rate parameter set. If all attempts fail, emit a structured 'tts-degraded' info fault to the fault board instead of a raw traceback so the failure is triaged rather than buried.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mxp7wuv0-3",
+   "at": "2026-12-15T21:32:51.899Z",
+   "title": "Normalize numeric-only category labels causing zero-question faults",
+   "why": "The fault board (2026-12-15T20:06Z) shows new critical faults 'Category \"0\"', '\"1\"', '\"10\"', '\"11\"' each with only 0 questions, out of 81 critical faults total.",
+   "idea": "Add a rule in the rule-based selfcheck script that detects category labels matching /^\\d+$/ and either remaps them to a real subject name via an existing alias map or drops the empty bucket before the coverage check runs. This should convert 4 critical faults into either resolved or a single info-level note, reducing critical noise without weakening real coverage checks.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mxp7wuv0-4",
+   "at": "2026-12-15T21:32:51.899Z",
+   "title": "Refresh stale mains AI batch with scheduled writer run",
+   "why": "The mains page still serves a frozen AI batch of 205 items whose last writer attempt was 2026-11-07T09:06Z (38.5 days ago), and 0 items have been piped from the news/file lanes.",
+   "idea": "Add a weekly GitHub Actions cron that triggers the existing writer lane against the mains target, and add a freshness guard in the selfcheck that raises a warn fault when the frozen batch age exceeds 30 days. Keep the hand-authored 19-question bank untouched and keep the 'unreviewed practice material' label on any new AI items.",
+   "effort": "medium",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mxp7wuv0-5",
+   "at": "2026-12-15T21:32:51.899Z",
+   "title": "Generate more single-click practice sets from invented pool",
+   "why": "Only 2 single-click practice sets exist (ssc-je, ssc-je-production), last updated 2026-10-18, while the invented pool holds 993 questions across easy 357 / moderate 271 / hard 197 / veryhard 168.",
+   "idea": "Write a small Node script that reads the invented pool and emits additional data/*.json practice sets (e.g. an 'easy warm-up' set from the 357 easy items and a 'hard mixed' set from hard+veryhard), each with a fixed question count and stable IDs. Wire them into the existing set index so they appear as single-click options without new pages or servers.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mxlz3df3-1",
+   "at": "2026-12-13T15:02:40.815Z",
+   "title": "Handle tts lane 403 handshake errors with retry and clear tag",
+   "why": "The on-demand lane shows tts at 1 ok / 2 fail, and the newest failures are edge-tts WSServerHandshakeError 403 with an aiohttp traceback. Two of the three tts attempts failing means the lane is effectively unusable, but the cause is a transient handshake from a free service.",
+   "idea": "In the tts lane script, catch WSServerHandshakeError/403 (and aiohttp ClientError generally) and retry up to 2 times with 20-30s backoff. If it still fails, record the failure with a short tag like 'tts-transient' and a one-line message instead of dumping the Python traceback into the on-demand failure list, so genuine code faults stay visible.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mxlz3df3-2",
+   "at": "2026-12-13T15:02:40.815Z",
+   "title": "Repair lyrics lane JSON before parsing",
+   "why": "The on-demand lane shows lyrics at 5 ok / 3 fail, and the two recent failures are JSON parse errors ('Unterminated string in JSON at position 26', 'Expected property name or } at position 1') from raw model output. That is a parser problem, not a model-quality problem.",
+   "idea": "Add a shared sanitize step in the lyrics lane parser: strip markdown fences/prose before the first '{', extract the first balanced JSON object via brace matching, and drop trailing commas or unterminated string tails before JSON.parse. On success log 'repaired' so the failure rate reflects real breakage rather than formatting noise.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mxlz3df3-3",
+   "at": "2026-12-13T15:02:40.815Z",
+   "title": "Add difficulty filter to the invented pool page",
+   "why": "mental.html's invented arena already holds 947 questions split easy 344 / moderate 260 / hard 186 / veryhard 157, but there is no stated way to browse by band, so 543 non-easy items are hard to reach.",
+   "idea": "Add a simple client-side filter row (All / Easy / Moderate / Hard / Very hard) on the invented arena that shows the per-band counts from the same data file and filters the rendered list. Optionally deep-link each band with a hash (e.g. #veryhard) so links can be shared, with no new data files or build steps.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mxlz3df3-4",
+   "at": "2026-12-13T15:02:40.815Z",
+   "title": "Bucket browser-test console errors by page and message",
+   "why": "The browser test run at 2026-12-12T18:54Z reports 28 consoleErrors across 18/23 pages and 1 brokenLink, but the digest only gives totals, so recurring noise can mask a new regression.",
+   "idea": "Have the browser-test script group consoleErrors into {page, normalized message, count} entries and write them to the test report, comparing against the previous run to flag only newly appearing buckets. Keep the raw count too, but surface 'new since last run' separately so a fix can be verified.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mxlz3df3-5",
+   "at": "2026-12-13T15:02:40.815Z",
+   "title": "Show generation-date badges on frozen mains content",
+   "why": "The mains page still serves a 205-item frozen AI batch whose last writer attempt was 2026-11-07 (36.2 days before this digest), and the two single-click practice sets were last updated 2026-10-18 — readers have no way to see that age.",
+   "idea": "Read the batch timestamp from the existing data/*.json and render a small honest label such as 'AI batch generated 2026-11-07' next to the frozen items and the updated date next to each practice set. This is a display-only change from data already present, and it makes the staleness visible without altering the 'unreviewed practice material' labels.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mxj9f3bu-1",
+   "at": "2026-12-11T17:28:25.242Z",
+   "title": "Fix JSON parsing failures in lyrics and TTS on-demand lanes",
+   "why": "The digest shows 3 lyrics failures and 2 TTS failures in the last 48 hours, all due to JSON parsing errors (unterminated strings, invalid JSON structure) and edge-tts 403 errors.",
+   "idea": "Add input validation and sanitization before JSON.parse() in the lyrics and TTS lane handlers. Wrap edge-tts calls in try-catch with retry logic and fallback to a local TTS alternative (e.g., espeak-ng) if edge-tts fails with 403. Log raw payloads on failure for debugging.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mxj9f3bu-2",
+   "at": "2026-12-11T17:28:25.242Z",
+   "title": "Fix missing Next button in quiz flows on Homepage and Ask Engine",
+   "why": "Browser test shows 'flow-skipped' on Homepage and Ask Engine due to 'no visible Next button', preventing quiz flow exercise. This affects user interaction on two key pages.",
+   "idea": "Add a visible, accessible 'Next' button to the quiz flow component used on Homepage and Ask Engine. Ensure it appears after question render, is keyboard-focusable, and triggers the existing next-question logic. Test with Playwright in CI.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mxhqtlm9-1",
+   "at": "2026-12-10T16:00:03.249Z",
+   "title": "Fix TTS lane edge-tts 403 authentication failures",
+   "why": "TTS lane failed twice on 2026-11-17 with 'WSServerHandshakeError: 403 Invalid response' from edge-tts CLI — indicates authentication/voice access issue.",
+   "idea": "Add voice availability check before synthesis: run `edge-tts --list-voices` in workflow, filter to working voices, fallback to known-good voice (e.g., 'en-US-AriaNeural'). Wrap TTS call in retry with exponential backoff (max 3 attempts) and log voice used per request.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mxhqtlm9-2",
+   "at": "2026-12-10T16:00:03.249Z",
+   "title": "Add retry logic with backoff to all on-demand lanes",
+   "why": "Multiple lanes show failures: lyrics (3/5), tts (2/3), mental-batch (1/3), tutor-questions (2/10), mains-fresh (1/7) — transient failures not retried.",
+   "idea": "Wrap each on-demand lane handler in retry wrapper: max 3 attempts, 30s/60s/120s backoff, catch JSON parse errors, network errors, model timeouts. Log attempt number and error type. Only mark lane as failed after all retries exhausted.",
+   "effort": "medium",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mxeo6u97-1",
+   "at": "2026-12-08T12:23:03.595Z",
+   "title": "Seed Mains bank from Invented pool to reduce staleness",
+   "why": "The Mains page has only 19 hand-authored + 167 frozen AI questions (last writer attempt 31 days ago), while the Invented pool has 809 fresh questions across difficulty levels that could feed it.",
+   "idea": "Create a weekly GitHub Action that samples 20-30 high-quality questions from the Invented pool (filtered by difficulty, topic tags, and review status) and appends them to the Mains bank JSON, tagged as 'auto-promoted' with date. Keep the 'unreviewed practice material' label intact.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mxd4sz70-1",
+   "at": "2026-12-07T10:32:37.932Z",
+   "title": "Add retry logic for on-demand lanes with JSON output",
+   "why": "Multiple on-demand lanes show failures: mental-batch (1 fail), tutor-questions (2 fail), mains-fresh (1 fail), lyrics (3 fail), tts (2 fail) — many likely transient (JSON parsing, network) and would succeed on retry.",
+   "idea": "Wrap each on-demand lane's generation step in a retry loop (max 3 attempts, 10s delay) in the GitHub Actions workflow; on final failure, write the raw model output to an artifact for debugging instead of failing silently.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mxd4sz70-2",
+   "at": "2026-12-07T10:32:37.932Z",
+   "title": "Resolve 128 unchanged faults on fault board",
+   "why": "Fault board shows 128 unchanged faults (76 critical, 41 warn, 14 info) — indicating stale issues not being triaged or fixed, while the Site Agent ran 3 times recently with 0 fixes.",
+   "idea": "Add a weekly scheduled workflow that: (1) fetches fault board, (2) filters faults older than 14 days with no recent activity, (3) auto-closes info/warn faults with a 'stale' label, (4) creates a GitHub Issue for each critical fault older than 14 days for owner triage.",
+   "effort": "medium",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mxbnix3t-1",
+   "at": "2026-12-06T09:41:09.017Z",
+   "title": "Seed mains bank from invented pool to grow hand-authored content",
+   "why": "Mains page has only 19 hand-authored questions and a frozen AI batch from 29 days ago (2026-11-07), while invented pool holds 770 questions across difficulties.",
+   "idea": "Add a GitHub Action step that samples 50-100 high-quality questions from invented pool (mental.html) by difficulty mix, converts to mains format, and appends to data/mains-bank.json with 'unreviewed practice material' label. Run weekly via workflow_dispatch or schedule.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mxbnix3t-2",
+   "at": "2026-12-06T09:41:09.017Z",
+   "title": "Add visible Next button to Homepage and Ask Engine quiz flows",
+   "why": "Browser test shows 'flow-skipped on Homepage — no visible Next button' and same for Ask Engine; 18/23 pages passed but quiz flows unexercised due to missing UI element.",
+   "idea": "Ensure quiz container renders a 'Next' button with data-testid='quiz-next' on both pages. Add minimal CSS to make it visible (not hidden by z-index or opacity). Update browser test to click and verify navigation. No logic change, only DOM guarantee.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mx8dd0ya-1",
+   "at": "2026-12-04T02:33:19.378Z",
+   "title": "Fix lyrics lane JSON parsing failures",
+   "why": "Two recent lyrics lane failures (2026-11-18, 2026-11-17) show 'payload is not JSON' errors with unterminated strings and malformed JSON, indicating the Ollama model outputs invalid JSON that breaks the parser.",
+   "idea": "Add a JSON repair step in the lyrics lane workflow: use a lightweight Node script with jsonrepair or similar to fix common issues (trailing commas, unescaped quotes, truncated strings) before parsing. Log both raw and repaired output for debugging.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mx8dd0ya-2",
+   "at": "2026-12-04T02:33:19.378Z",
+   "title": "Fix TTS lane edge-tts 403 errors",
+   "why": "Two TTS lane failures (2026-11-17) show edge-tts failing with 'WSServerHandshakeError: 403, message=Invalid response', suggesting Microsoft's TTS service is blocking the runner's IP or requires updated headers.",
+   "idea": "Add retry logic with exponential backoff (3 attempts) and rotate user-agent strings in the TTS workflow. If all retries fail, mark the request as failed gracefully and log the error without crashing the workflow. Test with a manual workflow dispatch.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mx8dd0ya-3",
+   "at": "2026-12-04T02:33:19.378Z",
+   "title": "Expand single-click practice sets beyond 2 exams",
+   "why": "Only 2 practice sets exist (ssc-je, ssc-je-production, last updated 2026-10-18), while the invented pool has 759 questions and corpus has 16M+ questions across 1245 subjects — vast untapped potential for new exam sets.",
+   "idea": "Create 3 new practice sets (e.g., banking, railways, state PSC) by writing a Node script that pulls 50-100 questions per set from high-coverage corpus categories, formats them as static HTML/JS pages, and adds them to the single-click index. Run as a one-off Action.",
+   "effort": "medium",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mx8dd0ya-4",
+   "at": "2026-12-04T02:33:19.378Z",
+   "title": "Add Next button to homepage and Ask Engine for quiz flow",
+   "why": "Browser tests show 'flow-skipped on Homepage — no visible Next button' and 'flow-skipped on Ask Engine — no visible Next button', meaning the core quiz interaction is untested and likely broken for users.",
+   "idea": "Add a visible 'Next' button to both pages' quiz containers with proper aria-labels and click handlers that advance the question index. Ensure the button appears only when a question is loaded. Verify with a local browser test run before committing.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mwq5yxpg-1",
+   "at": "2026-11-21T08:46:33.508Z",
+   "title": "Add explicit Next button to homepage quiz flow",
+   "why": "Browser test shows ‘flow-skipped on Homepage — no visible Next button’ (19/22 pages passed but quiz flow not exercised).",
+   "idea": "Insert a clearly styled Next button element after each question container in the homepage HTML/JS, and update the quiz‑flow script to listen for its click event to advance to the next question. Ensure the button is always rendered even when JavaScript is delayed.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mwq5yxpg-2",
+   "at": "2026-11-21T08:46:33.508Z",
+   "title": "Retry and log on‑demand lane failures for lyrics and tts",
+   "why": "Recent on‑demand failures: lyrics payload JSON errors (2) and tts edge‑tts errors (2) indicate transient or formatting issues.",
+   "idea": "Wrap the lyrics and tts generation steps in a retry loop (max 2 attempts) and capture the raw payload/error to a log file in data/failed‑on‑demand/*.json. Add a simple GitHub Action step that re‑runs failed jobs automatically on the next workflow run.",
+   "effort": "medium",
+   "risk": "medium",
+   "status": "new"
+  },
+  {
+   "id": "prp-mwq5yxpg-3",
+   "at": "2026-11-21T08:46:33.508Z",
+   "title": "Expose inventory of invented‑pool difficulty levels on mains page",
+   "why": "Invented pool holds 412 questions with a detailed difficulty breakdown, but mains page only shows 19 hand‑authored + 45 AI‑batch items.",
+   "idea": "Create a collapsible summary widget on the mains page that reads mental.html’s JSON and displays counts per difficulty (easy, moderate, hard, veryhard). Link each count to a filtered view of those questions, making the large pool discoverable without altering existing content.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mwq5yxpg-4",
+   "at": "2026-11-21T08:46:33.508Z",
+   "title": "Automate daily wiki fill pipeline restart on stall",
+   "why": "Fault board notes ‘Corpus fill run in progress — daily-wiki-fill #700, #699’, suggesting the pipeline may be stuck.",
+   "idea": "Add a GitHub Action step that checks the status of the daily‑wiki‑fill workflow; if it remains running beyond a threshold (e.g., 2 hours), cancel and re‑trigger it. Log the action in the workflow run summary.",
+   "effort": "medium",
+   "risk": "medium",
+   "status": "new"
+  },
+  {
+   "id": "prp-mwq5yxpg-5",
+   "at": "2026-11-21T08:46:33.508Z",
+   "title": "Add sanity check for on‑demand JSON payloads before processing",
+   "why": "Multiple on‑demand failures stem from malformed JSON payloads (lyrics lane).",
+   "idea": "Before invoking the model, validate the incoming payload with a lightweight JSON schema (required fields: prompt, type). Reject and record malformed inputs, returning a user‑friendly error message instead of crashing the lane.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mwncnh39-1",
+   "at": "2026-11-19T09:30:17.541Z",
+   "title": "Add fallback JSON validation for on‑demand lanes",
+   "why": "Recent on‑demand failures show malformed JSON in lyrics lane (2 fails) and TTS lane (2 fails) per the digest.",
+   "idea": "Wrap each on‑demand lane's output parsing in a try/catch that validates JSON with a lightweight schema; on failure, log the raw payload and return a user‑friendly error page instead of breaking the workflow. Update the GitHub Action step that invokes the lane to include this wrapper script.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mwncnh39-2",
+   "at": "2026-11-19T09:30:17.541Z",
+   "title": "Expose a simple \"Next\" button on homepage quiz flow",
+   "why": "Browser test reports \"flow-skipped on Homepage — no visible Next button\" meaning the quiz flow isn’t exercised.",
+   "idea": "Add a minimal Next button element to the homepage quiz container with an `onclick` that triggers the existing quiz progression function. Ensure the button is always rendered (e.g., via a CSS fallback) and update the test script to assert its presence.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mwncnh39-3",
+   "at": "2026-11-19T09:30:17.541Z",
+   "title": "Automate periodic sanity check of on‑demand lane success rates",
+   "why": "Owner on‑demand lane shows 38 requests with 6 failures across lyrics, tts, etc.; tracking trends would help prioritize fixes.",
+   "idea": "Create a new GitHub Action that runs nightly, parses the on‑demand lane logs, computes failure percentages per lane, and writes a summary JSON to `data/on-demand-stats.json`. Add a simple HTML page that reads this file and displays a table of success rates.",
+   "effort": "medium",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mwncnh39-4",
+   "at": "2026-11-19T09:30:17.541Z",
+   "title": "Increase coverage of the invented pool into mains bank",
+   "why": "Invented pool holds 269 questions but mains bank only has 19 hand‑authored + 42 AI batch items; seeding more would grow the core content.",
+   "idea": "Add a GitHub Action step that selects up to 30 random “easy” and “moderate” questions from `invented/mental.html` and appends them to `data/mains-bank.json` each week, marking them with a “seeded‑invented” tag for later review.",
+   "effort": "medium",
+   "risk": "medium",
+   "status": "new"
+  },
+  {
+   "id": "prp-mwncnh39-5",
+   "at": "2026-11-19T09:30:17.541Z",
+   "title": "Add console error monitoring to CI",
+   "why": "Browser test logged 1 console error but no details; catching such errors early prevents regressions.",
+   "idea": "Enhance the existing Playwright test workflow to capture console messages, fail the job if any error‑level messages appear, and output them in the CI log. No code changes to the site itself are needed.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mwkiahxp-1",
+   "at": "2026-11-17T09:44:51.277Z",
+   "title": "Add fallback generation for mental‑batch on‑demand failures",
+   "why": "The on‑demand mental‑batch lane has 1 recent failure (hard cap 55 min) and overall 2 ok/1 fail, indicating timeout issues.",
+   "idea": "Wrap the mental‑batch generation step in a retry loop with a reduced max‑tokens/temperature setting to finish within the 55 min cap; if still failing, fall back to selecting existing invented‑pool questions of matching difficulty and tag them as \"generated fallback\". Implement via a small Node script invoked in the on‑demand workflow.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mwkiahxp-2",
+   "at": "2026-11-17T09:44:51.277Z",
+   "title": "Increase invented pool coverage for hard/veryhard levels",
+   "why": "Invented pool holds 201 questions but only 33 hard and 27 veryhard items, limiting source material for high‑difficulty sets.",
+   "idea": "Run a scheduled GitHub Action that prompts the local qwen3.5 model to create additional hard and veryhard questions (target +20 each) using the existing template prompts, then append them to data/invented‑pool.json after passing the existing validation checks.",
+   "effort": "medium",
+   "risk": "medium",
+   "status": "new"
+  },
+  {
+   "id": "prp-mwkiahxp-3",
+   "at": "2026-11-17T09:44:51.277Z",
+   "title": "Expose Next button on homepage quiz flow for browser tests",
+   "why": "Browser test reports flow‑skipped on Homepage due to no visible Next button, causing 3 of 23 pages to miss quiz flow verification.",
+   "idea": "Add a CSS rule or small JS snippet that ensures the Next button is rendered and focusable on page load; update the homepage HTML to include an aria‑label for accessibility. Verify with a quick unit test in the CI workflow.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mwkiahxp-4",
+   "at": "2026-11-17T09:44:51.277Z",
+   "title": "Add sanity check for tutor‑questions JSON array output",
+   "why": "Recent failures show tutor‑questions lane produced no JSON array or insufficient items (2 of 5 valid).",
+   "idea": "Insert a pre‑validation step in the tutor‑questions lane that parses the model output; if the result is not a JSON array with at least 3 items, automatically request a regeneration with a stricter prompt. Implement as a shell script called before committing the output.",
+   "effort": "medium",
+   "risk": "low",
+   "status": "new"
+  }
+ ]
+}

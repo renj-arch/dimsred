@@ -1,0 +1,64 @@
+name: RAG Answer
+
+# Answer a question strictly from the site's verified corpus (lesson paragraphs,
+# previous-year questions with solutions, dated news headlines), with citations.
+# Retrieval is local BM25; only the generation call is remote. An answer that
+# cites no retrieved chunk is marked unsupported.
+
+on:
+  workflow_dispatch:
+    inputs:
+      question:
+        description: 'Question to answer from the corpus'
+        required: true
+      k:
+        description: 'Chunks to retrieve (default 8)'
+        required: false
+        default: '8'
+  schedule:
+    # Nightly corpus rebuild so a stale index is visible (and the build fails
+    # loudly if a source directory disappears).
+    - cron: '17 4 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: model-lane
+  cancel-in-progress: false
+
+jobs:
+  rag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Build the retrieval corpus
+        run: node scripts/build-rag-corpus.js
+
+      - name: Answer from the corpus
+        if: ${{ github.event.inputs.question != '' }}
+        env:
+          NVAPI: '1'
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          SANDBASE_API_KEY: ${{ secrets.SANDBASE_API_KEY }}
+          GEMINI: '1'
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TOKENHARBOR: '1'
+          TOKENHARBOR_API_KEY: ${{ secrets.TOKENHARBOR_API_KEY }}
+          TOKENHARBOR_URL: ${{ vars.TOKENHARBOR_URL }}
+          TOKENHARBOR_MODEL: ${{ vars.TOKENHARBOR_MODEL }}
+          OPENROUTER: '1'
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GROQ: '1'
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GH_MODELS: '1'
+          GH_MODELS_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/rag-answer.js --json --k "${{ github.event.inputs.k || '8' }}" "${{ github.event.inputs.question }}"

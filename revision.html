@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="description" content="Verified UPSC revision notes — Polity, History, Geography, Economy, Environment, Science & Technology, IR, Ethics, current-affairs facts and answer-writing frameworks, plus a searchable topic explorer.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UPSC Revision Notes — Verified Quick Revision | vlymbooq</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<style>
+:root{--bg:#09090b;--card:#12121c;--border:rgba(255,255,255,.08);--purple:#a78bfa;--emerald:#34d399;--amber:#f59e0b;--cyan:#22d3ee;--text:#fafafa;--text-sec:#a1a1aa}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;line-height:1.6}
+.nav{position:sticky;top:0;z-index:100;padding:14px 24px;background:rgba(9,9,11,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800}
+.nav-links{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.nav-links a{color:var(--text-sec);text-decoration:none;font-size:.9em;font-weight:600;padding:6px 12px;border-radius:100px;white-space:nowrap}
+.nav-links a:hover{color:var(--text);background:rgba(255,255,255,.04)}
+.nav-links a.active{color:var(--purple);background:rgba(167,139,250,.1)}
+.container{max-width:900px;margin:0 auto;padding:24px 16px 80px}
+.header{margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid var(--border)}
+h1{font-size:1.8em;font-weight:800;margin-bottom:8px;background:linear-gradient(135deg,var(--purple),var(--emerald));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.search-bar{width:100%;padding:12px 16px;border-radius:12px;background:var(--card);border:1px solid var(--border);color:var(--text);font-size:1em;margin-bottom:20px;outline:none}
+.search-bar:focus{border-color:var(--purple)}
+.topic-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-bottom:24px}
+.topic-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;cursor:pointer;transition:all .2s}
+.topic-card:hover{border-color:var(--purple);transform:translateY(-2px)}
+.topic-card h3{font-size:1.1em;font-weight:700;margin-bottom:8px;color:var(--text)}
+.topic-card p{font-size:.9em;color:var(--text-sec);margin-bottom:12px}
+.revision-modal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.8);z-index:1000;overflow:auto;padding:20px}
+.revision-modal.active{display:block}
+.modal-content{max-width:800px;margin:40px auto;background:var(--bg);border-radius:16px;padding:24px;border:1px solid var(--border)}
+.close-btn{float:right;font-size:1.5em;cursor:pointer;color:var(--text-sec);margin-bottom:16px}
+.close-btn:hover{color:var(--text)}
+.modal-actions{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.modal-btn{background:var(--card);border:1px solid var(--border);color:var(--text);font:inherit;font-size:.9em;font-weight:700;padding:7px 13px;border-radius:9px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.modal-btn:hover:not(:disabled){border-color:var(--purple);color:var(--purple)}
+.modal-btn:disabled{opacity:.55;cursor:default}
+.modal-btn.added{border-color:rgba(52,211,153,.4);color:var(--emerald);background:rgba(52,211,153,.08)}
+.modal-btn.ghost{background:transparent;color:var(--purple);border-color:rgba(167,139,250,.35)}
+.section-title{font-size:1.2em;font-weight:700;margin:20px 0 12px;color:var(--purple)}
+.summary-box{background:var(--card);padding:16px;border-radius:8px;border-left:4px solid var(--emerald);margin-bottom:20px}
+.bullets{list-style:none;padding:0}
+.bullets li{padding:8px 0;border-bottom:1px solid var(--border);font-size:.95em}
+.bullets li:last-child{border-bottom:none}
+.bullets li strong{color:var(--cyan);font-weight:700}
+.bullets li.none{color:var(--text-sec);font-style:italic}
+p.none{color:var(--text-sec);font-style:italic}
+.card-badge{margin-top:6px;font-size:.75em;letter-spacing:.04em;text-transform:uppercase;opacity:.65}
+.fact-type{font-size:.75em;text-transform:uppercase;letter-spacing:.05em;opacity:.75;margin-left:6px}
+.section-note{font-size:.75em;text-transform:none;letter-spacing:0;font-weight:400;opacity:.7;margin-left:6px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.fact-tag{background:var(--card);padding:6px 12px;border-radius:20px;font-size:.9em;border:1px solid var(--border)}
+.comparison-table{width:100%;border-collapse:collapse;margin:16px 0}
+.comparison-table th,.comparison-table td{padding:10px;text-align:left;border-bottom:1px solid var(--border)}
+.comparison-table th{color:var(--purple);font-weight:700}
+.load-btn{display:block;margin:20px auto 0;padding:10px 20px;border-radius:10px;background:var(--card);border:1px solid var(--border);color:var(--text);font-size:.9em;cursor:pointer}
+.load-btn:hover{border-color:var(--purple)}
+@media(max-width:600px){
+  .topic-grid{grid-template-columns:1fr}
+  .modal-content{margin:20px;padding:16px}
+}
+
+.note-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;margin:14px 0 30px}
+.note-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 18px}
+.note-card h3{font-size:1.03em;font-weight:800;margin-bottom:8px;color:var(--text)}
+.note-card ul{padding-left:18px;margin:8px 0}
+.note-card li{font-size:.9em;color:var(--text-sec);margin-bottom:5px;line-height:1.55}
+.note-card li strong{color:var(--text)}
+.note-card .trap,.note-card .mains{margin-top:10px;font-size:.9em;line-height:1.55;padding:8px 10px;border-radius:8px}
+.note-card .trap{background:rgba(245,158,11,.07);border-left:3px solid var(--amber);color:var(--text-sec)}
+.note-card .mains{background:rgba(52,211,153,.07);border-left:3px solid var(--emerald);color:var(--text-sec)}
+.note-card .trap b{color:var(--amber)}.note-card .mains b{color:var(--emerald)}
+.sec-head{font-size:1.35em;font-weight:800;margin:26px 0 6px;color:var(--text)}
+.sec-sub{color:var(--text-sec);font-size:.9em;margin-bottom:12px}
+.verified-banner{background:rgba(52,211,153,.06);border:1px solid rgba(52,211,153,.2);border-radius:12px;padding:12px 16px;margin:0 0 18px;font-size:.9em;color:var(--text-sec)}
+.verified-banner b{color:var(--emerald)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}
+.chip{font-size:.9em;padding:5px 11px;border-radius:100px;border:1px solid var(--border);background:var(--card);color:var(--text-sec);text-decoration:none}
+.chip:hover{border-color:var(--purple);color:var(--purple)}
+.hidden{display:none!important}
+</style>
+</head>
+<body id="main">
+<a href="#main" style="position:absolute;left:-9999px" onfocus="this.style.left='0'" onblur="this.style.left='-9999px'">Skip to content</a>
+<nav class="nav"><div class="nav-inner"><div class="brand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--purple)"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span class="brand-text">vlymbooq</span></div><div class="nav-links"><a href="index.html">Home</a><a href="ca-quiz.html">Quiz</a><a href="dashboard.html">Dashboard</a><a href="archive.html">Archive</a><a href="map.html">Map</a>
+                <a href="figures/index.html">Figures</a><a href="ask.html">Ask</a><a class="active" href="revision.html">Revision</a><a href="recall.html">Recall Deck</a><a href="mains.html">Mains</a><a href="about.html">About</a></div></div></nav>
+<div class="container">
+  <div class="header">
+    <h1>UPSC Revision Notes — Verified</h1>
+    <p style="color:var(--text-sec)">Exam-ready revision cards across GS-I to GS-IV, with Prelims traps and Mains angles — followed by the searchable topic explorer.</p>
+  </div>
+
+  <div class="verified-banner"><b>Fact-check policy:</b> every specific figure, mission, Act and date in these notes is traceable to an official source (PIB, MeitY, DST, DBT, MoEFCC, RBI, NPCI, UIDAI, Supreme Court, World Bank, UNFCCC). If a fact is unverified, it is omitted rather than presented as settled. Found an error? Use the contact page and include a source.</div>
+
+  <input type="text" class="search-bar" id="search" placeholder="Search revision notes and topics (e.g., 'preamble', 'monsoon', 'NQM', 'DPDP')...">
+
+  <div class="chips"><a class="chip" href="#note-polity">Polity & Constitution</a><a class="chip" href="#note-history">History</a><a class="chip" href="#note-art">Art, Culture & Heritage</a><a class="chip" href="#note-geography">Geography</a><a class="chip" href="#note-economy">Economy</a><a class="chip" href="#note-environment">Environment, Ecology & Disaster Management</a><a class="chip" href="#note-scitech">Science & Technology</a><a class="chip" href="#note-ir">International Relations</a><a class="chip" href="#note-society">Society, Social Justice & Governance</a><a class="chip" href="#note-ethics">Ethics, Integrity & Aptitude (GS-IV)</a><a class="chip" href="#note-ca">Current Affairs</a><a class="chip" href="#note-strategy">Prelims & Mains Strategy</a><a class="chip" href="#topic-explorer">Topic explorer ↓</a></div>
+
+  <section id="verified-notes" aria-labelledby="verified-heading">
+    <h2 class="sec-head" id="verified-heading">Verified UPSC Revision Notes</h2>
+    <p class="sec-sub" id="noteCount">Showing 12 revision cards.</p>
+    <div class="note-grid" id="noteGrid">
+<article class="note-card" id="note-polity" data-text="polity &amp; constitution polity constitution preamble fundamental rights dpsp parliament judiciary federalism amendments basic structure articles preamble: 42nd amendment (1976) added “socialist”, “secular” and “integrity”; it is part of the constitution (kesavananda bharati, 1973) and reflects the basic structure. fundamental rights (part iii, arts 12–35): justiciable; art 32 (supreme court) and art 226 (high courts) enforce them. art 21 includes privacy (k.s. puttaswamy, 2017). dpsps (part iv, arts 36–51): non-justiciable but fundamental in governance; directive principles can prevail in limited areas over arts 14/19 (art 31c, post-kesavananda). fundamental duties (part iva, art 51a): added by the 42nd amendment (1976) on the swaran singh committee recommendation; non-justiciable. parliament: president + rajya sabha + lok sabha; money bill under art 110; joint sitting under art 108 does not apply to money bills; art 368 amendment requires special majority (and state ratification for specified matters). judiciary: integrated single system; collegium system from the second judges case (1993) and third judges case (1998); njac (99th amendment) struck down in 2015. federalism: union list, state list, concurrent list (7th schedule); residuary powers with the union (art 248); finance commission (art 280); gst council (art 279a); inter-state council (art 263). constitutional bodies: election commission (art 324), upsc/spsc (arts 315–323), cag (art 148), attorney general (art 76), finance commission (art 280); statutory bodies such as nhrc, cic, lokpal are not constitutional. art 32 is a fundamental right; art 226 is not a fundamental right. money bill certification by the speaker is not immune from judicial review of the legislative procedure (rojer mathew, 2019). link frs to dpsps for the “rights vs welfare” debate; evaluate cooperative federalism through finance commission transfers, gst and inter-state water disputes."><h3>Polity & Constitution</h3><ul><li><strong>Preamble:</strong> 42nd Amendment (1976) added “socialist”, “secular” and “integrity”; it is part of the Constitution (Kesavananda Bharati, 1973) and reflects the basic structure.</li><li><strong>Fundamental Rights (Part III, Arts 12–35):</strong> justiciable; Art 32 (Supreme Court) and Art 226 (High Courts) enforce them. Art 21 includes privacy (K.S. Puttaswamy, 2017).</li><li><strong>DPSPs (Part IV, Arts 36–51):</strong> non-justiciable but fundamental in governance; Directive Principles can prevail in limited areas over Arts 14/19 (Art 31C, post-Kesavananda).</li><li><strong>Fundamental Duties (Part IVA, Art 51A):</strong> added by the 42nd Amendment (1976) on the Swaran Singh Committee recommendation; non-justiciable.</li><li><strong>Parliament:</strong> President + Rajya Sabha + Lok Sabha; Money Bill under Art 110; joint sitting under Art 108 does not apply to Money Bills; Art 368 amendment requires special majority (and state ratification for specified matters).</li><li><strong>Judiciary:</strong> integrated single system; collegium system from the Second Judges Case (1993) and Third Judges Case (1998); NJAC (99th Amendment) struck down in 2015.</li><li><strong>Federalism:</strong> Union List, State List, Concurrent List (7th Schedule); residuary powers with the Union (Art 248); Finance Commission (Art 280); GST Council (Art 279A); Inter-State Council (Art 263).</li><li><strong>Constitutional bodies:</strong> Election Commission (Art 324), UPSC/SPSC (Arts 315–323), CAG (Art 148), Attorney General (Art 76), Finance Commission (Art 280); statutory bodies such as NHRC, CIC, Lokpal are not constitutional.</li></ul><div class="trap"><b>Prelims traps:</b> Art 32 is a fundamental right; Art 226 is not a fundamental right. Money Bill certification by the Speaker is not immune from judicial review of the legislative procedure (Rojer Mathew, 2019).</div><div class="mains"><b>Mains angle:</b> Link FRs to DPSPs for the “rights vs welfare” debate; evaluate cooperative federalism through Finance Commission transfers, GST and inter-state water disputes.</div></article>
+<article class="note-card" id="note-history" data-text="history — ancient to modern history ancient medieval modern indus vedic maurya gupta mughal sultanate 1857 congress gandhi movements independence ancient: indus valley civilisation (mature phase c. 2600–1900 bce); vedic period; mahajanapadas; mauryan empire (ashoka, 268–232 bce); gupta period; sangam literature; chola local self-government (uttaramerur inscriptions). medieval: delhi sultanate (1206–1526); vijayanagara (1336); bahmani and deccan sultanates; mughal rule from the first battle of panipat (1526); maratha expansion; bhakti and sufi movements. modern milestones: revolt of 1857; inc founded 1885; partition of bengal (1905); lucknow pact (1916); rowlatt satyagraha and jallianwala bagh (1919); non-cooperation (1920–22); dandi march and civil disobedience (1930); government of india act 1935; quit india (1942); azad hind (1943); cabinet mission (1946); mountbatten plan and indian independence act (1947). post-independence: integration of princely states, linguistic reorganisation of states (1956), land reforms, green revolution, liberalisation (1991). historiography: colonial, nationalist, marxist, subaltern and cambridge schools — useful for mains analysis. sources: inscriptions, coins, archaeological sites, sanskrit/pali/persian/tamil literature and travellers’ accounts. inc founded 1885 (a.o. hume), not 1857; the 1857 revolt was not a single coordinated “first war of independence” in the modern nationalist sense; the 1935 act introduced provincial autonomy, not independence. frame the national movement through mass mobilisation, leadership, ideology and the colonial economy. use post-1857 administrative changes to discuss continuity with colonial governance."><h3>History — Ancient to Modern</h3><ul><li><strong>Ancient:</strong> Indus Valley Civilisation (mature phase c. 2600–1900 BCE); Vedic period; Mahajanapadas; Mauryan Empire (Ashoka, 268–232 BCE); Gupta period; Sangam literature; Chola local self-government (Uttaramerur inscriptions).</li><li><strong>Medieval:</strong> Delhi Sultanate (1206–1526); Vijayanagara (1336); Bahmani and Deccan sultanates; Mughal rule from the First Battle of Panipat (1526); Maratha expansion; Bhakti and Sufi movements.</li><li><strong>Modern milestones:</strong> Revolt of 1857; INC founded 1885; Partition of Bengal (1905); Lucknow Pact (1916); Rowlatt Satyagraha and Jallianwala Bagh (1919); Non-Cooperation (1920–22); Dandi March and Civil Disobedience (1930); Government of India Act 1935; Quit India (1942); Azad Hind (1943); Cabinet Mission (1946); Mountbatten Plan and Indian Independence Act (1947).</li><li><strong>Post-independence:</strong> integration of princely states, linguistic reorganisation of states (1956), land reforms, Green Revolution, liberalisation (1991).</li><li><strong>Historiography:</strong> colonial, nationalist, Marxist, subaltern and Cambridge schools — useful for Mains analysis.</li><li><strong>Sources:</strong> inscriptions, coins, archaeological sites, Sanskrit/Pali/Persian/Tamil literature and travellers’ accounts.</li></ul><div class="trap"><b>Prelims traps:</b> INC founded 1885 (A.O. Hume), not 1857; the 1857 revolt was not a single coordinated “first war of independence” in the modern nationalist sense; the 1935 Act introduced provincial autonomy, not independence.</div><div class="mains"><b>Mains angle:</b> Frame the national movement through mass mobilisation, leadership, ideology and the colonial economy. Use post-1857 administrative changes to discuss continuity with colonial governance.</div></article>
+<article class="note-card" id="note-art" data-text="art, culture &amp; heritage art culture dance music architecture temple unesco heritage painting festivals classical dances: bharatanatyam (tamil nadu), kathak (north india), kathakali and mohiniyattam (kerala), kuchipudi (andhra pradesh), odissi (odisha), manipuri (manipur), sattriya (assam, recognised in 2000). music: hindustani and carnatic traditions; natya shastra as a foundational text; gharanas and raga-tala systems. architecture: harappan urban planning; mauryan pillars and stupas (sanchi); rock-cut caves (ajanta, ellora); nagara (north) and dravida (south) temple styles; mughal architecture (agra fort, taj mahal, fatehpur sikri). unesco world heritage: examples include ajanta, ellora, taj mahal, qutb minar, hampi, khajuraho, konark, sundarbans and the western ghats (natural). intangible heritage: yoga, kumbh mela, durga puja of kolkata and garba of gujarat are on unesco’s representative list. paintings: madhubani, warli, pattachitra, kalamkari, phad and mughal miniatures. sattriya was recognised by the sangeet natak akademi in 2000 (not among the original seven “classical” forms). nagara temples generally lack boundary walls/pillared corridors typical of dravida temples. use art and heritage to discuss cultural nationalism, soft power, tourism and the balance between preservation and development."><h3>Art, Culture & Heritage</h3><ul><li><strong>Classical dances:</strong> Bharatanatyam (Tamil Nadu), Kathak (north India), Kathakali and Mohiniyattam (Kerala), Kuchipudi (Andhra Pradesh), Odissi (Odisha), Manipuri (Manipur), Sattriya (Assam, recognised in 2000).</li><li><strong>Music:</strong> Hindustani and Carnatic traditions; Natya Shastra as a foundational text; gharanas and raga-tala systems.</li><li><strong>Architecture:</strong> Harappan urban planning; Mauryan pillars and stupas (Sanchi); rock-cut caves (Ajanta, Ellora); Nagara (north) and Dravida (south) temple styles; Mughal architecture (Agra Fort, Taj Mahal, Fatehpur Sikri).</li><li><strong>UNESCO World Heritage:</strong> examples include Ajanta, Ellora, Taj Mahal, Qutb Minar, Hampi, Khajuraho, Konark, Sundarbans and the Western Ghats (natural).</li><li><strong>Intangible heritage:</strong> Yoga, Kumbh Mela, Durga Puja of Kolkata and Garba of Gujarat are on UNESCO’s Representative List.</li><li><strong>Paintings:</strong> Madhubani, Warli, Pattachitra, Kalamkari, Phad and Mughal miniatures.</li></ul><div class="trap"><b>Prelims traps:</b> Sattriya was recognised by the Sangeet Natak Akademi in 2000 (not among the original seven “classical” forms). Nagara temples generally lack boundary walls/pillared corridors typical of Dravida temples.</div><div class="mains"><b>Mains angle:</b> Use art and heritage to discuss cultural nationalism, soft power, tourism and the balance between preservation and development.</div></article>
+<article class="note-card" id="note-geography" data-text="geography — physical, india &amp; world geography himalaya monsoon rivers soils crops minerals climate earthquake cyclone physiographic divisions: himalayas (himadri, himachal, shiwalik), northern plains, peninsular plateau, indian desert, coastal plains and islands. monsoon: south-west monsoon (june–september) and north-east monsoon (october–december); rainfall variability and el niño/la niña influence. rivers: himalayan (indus, ganga, brahmaputra — antecedent drainage) and peninsular (mostly east-flowing: mahanadi, godavari, krishna, cauvery; narmada and tapi flow west through rift valleys). soils: alluvial, black (regur), red and yellow, laterite, arid and saline; soil erosion and conservation. agriculture: rice, wheat, cotton, sugarcane, tea, coffee, pulses and oilseeds — link to agro-climatic zones and irrigation. minerals and energy: iron ore, coal, bauxite, manganese, limestone; renewable-energy potential (solar, wind, hydro). hazards: earthquakes (himalayan belt), cyclones (bay of bengal and arabian sea), floods, droughts and landslides. narmada and tapi are west-flowing peninsular rivers (rift valleys), not east-flowing. the western ghats and eastern ghats meet at the nilgiris; the highest peak is k2 (pok) and the highest peak in india proper is kangchenjunga. connect physical geography to monsoon-dependent agriculture, disaster vulnerability, regional inequality and water disputes."><h3>Geography — Physical, India & World</h3><ul><li><strong>Physiographic divisions:</strong> Himalayas (Himadri, Himachal, Shiwalik), Northern Plains, Peninsular Plateau, Indian Desert, Coastal Plains and islands.</li><li><strong>Monsoon:</strong> south-west monsoon (June–September) and north-east monsoon (October–December); rainfall variability and El Niño/La Niña influence.</li><li><strong>Rivers:</strong> Himalayan (Indus, Ganga, Brahmaputra — antecedent drainage) and Peninsular (mostly east-flowing: Mahanadi, Godavari, Krishna, Cauvery; Narmada and Tapi flow west through rift valleys).</li><li><strong>Soils:</strong> alluvial, black (regur), red and yellow, laterite, arid and saline; soil erosion and conservation.</li><li><strong>Agriculture:</strong> rice, wheat, cotton, sugarcane, tea, coffee, pulses and oilseeds — link to agro-climatic zones and irrigation.</li><li><strong>Minerals and energy:</strong> iron ore, coal, bauxite, manganese, limestone; renewable-energy potential (solar, wind, hydro).</li><li><strong>Hazards:</strong> earthquakes (Himalayan belt), cyclones (Bay of Bengal and Arabian Sea), floods, droughts and landslides.</li></ul><div class="trap"><b>Prelims traps:</b> Narmada and Tapi are west-flowing peninsular rivers (rift valleys), not east-flowing. The Western Ghats and Eastern Ghats meet at the Nilgiris; the highest peak is K2 (PoK) and the highest peak in India proper is Kangchenjunga.</div><div class="mains"><b>Mains angle:</b> Connect physical geography to monsoon-dependent agriculture, disaster vulnerability, regional inequality and water disputes.</div></article>
+<article class="note-card" id="note-economy" data-text="economy — core concepts &amp; policy economy gdp fiscal monetary inflation rbi budget gst trade bop fdi sebi financial inclusion national income: gdp, gnp, gva; nominal vs real; deflator; gdp is domestic production, gnp adds net factor income from abroad. fiscal policy: union budget (revenue and capital accounts); fiscal deficit = total expenditure − total receipts excluding borrowings; frbm act 2003; n.k. singh committee (2017) on debt anchors. monetary policy: rbi; repo, reverse repo, crr, slr and open market operations; monetary policy committee — six members (three rbi including the governor, three government nominees), inflation target 4% with a ±2% band. inflation: cpi (combined, base 2012) and wpi (base 2011–12); demand-pull vs cost-push; core inflation excludes food and fuel. external sector: balance of payments (current and capital accounts), current account deficit, fdi vs fpi, exchange-rate regimes, neer/reer; wto and trade agreements. financial sector: sebi (statutory since 1992), rbi, irdai, pfrda; ibc 2016; banks, nbfcs and payment systems (upi/npci). inclusion: jam trinity (jan dhan, aadhaar, mobile), dbt, microfinance, mudra; multidimensional poverty (niti aayog–oxford mpi). repo rate is the rate at which banks borrow from the rbi against securities; reverse repo is the opposite. cpi uses base 2012, wpi 2011–12. gnp = gdp + net factor income from abroad (not the reverse). link inflation to monetary-fiscal coordination; evaluate frbm flexibility, gst reform, trade agreements and financial inclusion against inclusion and stability."><h3>Economy — Core Concepts & Policy</h3><ul><li><strong>National income:</strong> GDP, GNP, GVA; nominal vs real; deflator; GDP is domestic production, GNP adds net factor income from abroad.</li><li><strong>Fiscal policy:</strong> Union Budget (revenue and capital accounts); fiscal deficit = total expenditure − total receipts excluding borrowings; FRBM Act 2003; N.K. Singh Committee (2017) on debt anchors.</li><li><strong>Monetary policy:</strong> RBI; repo, reverse repo, CRR, SLR and open market operations; Monetary Policy Committee — six members (three RBI including the Governor, three government nominees), inflation target 4% with a ±2% band.</li><li><strong>Inflation:</strong> CPI (Combined, base 2012) and WPI (base 2011–12); demand-pull vs cost-push; core inflation excludes food and fuel.</li><li><strong>External sector:</strong> balance of payments (current and capital accounts), current account deficit, FDI vs FPI, exchange-rate regimes, NEER/REER; WTO and trade agreements.</li><li><strong>Financial sector:</strong> SEBI (statutory since 1992), RBI, IRDAI, PFRDA; IBC 2016; banks, NBFCs and payment systems (UPI/NPCI).</li><li><strong>Inclusion:</strong> JAM trinity (Jan Dhan, Aadhaar, Mobile), DBT, microfinance, MUDRA; multidimensional poverty (NITI Aayog–Oxford MPI).</li></ul><div class="trap"><b>Prelims traps:</b> Repo rate is the rate at which banks borrow from the RBI against securities; reverse repo is the opposite. CPI uses base 2012, WPI 2011–12. GNP = GDP + net factor income from abroad (not the reverse).</div><div class="mains"><b>Mains angle:</b> Link inflation to monetary-fiscal coordination; evaluate FRBM flexibility, GST reform, trade agreements and financial inclusion against inclusion and stability.</div></article>
+<article class="note-card" id="note-environment" data-text="environment, ecology &amp; disaster management environment ecology climate unccf paris cop biodiversity pollution eia disaster ndma sendai legal framework: wildlife (protection) act 1972; water act 1974; air act 1981; environment (protection) act 1986; forest (conservation) act 1980 (amended 2023); biological diversity act 2002; national green tribunal 2010. eia: environmental impact assessment notification 2006; coastal regulation zone notifications; public consultation and appraisal process. climate diplomacy: unfccc (1992), kyoto protocol (1997), paris agreement (2015), cop28 dubai (first global stocktake; loss and damage fund) and cop29 baku (new collective quantified goal — developed countries to lead with usd 300 billion/year by 2035). india’s climate targets: net zero by 2070; reduce emissions intensity of gdp by 45% from 2005 levels by 2030; about 50% installed electric-power capacity from non-fossil sources by 2030. biodiversity: cbd, nagoya and cartagena protocols; ramsar wetlands; project tiger and project elephant; iucn red list categories. disaster management: disaster management act 2005; ndma (pm), sdma (cm), ddma (district magistrate); ndrf; sendai framework 2015–2030; shift from relief to risk reduction. paris agreement is under the unfccc (not a separate treaty); “net zero by 2070” is india’s target, not 2050. eia 2006 is a notification under the epa 1986. use the environment vs development tension, climate finance/equity, eia reform, disaster risk reduction and local community participation."><h3>Environment, Ecology & Disaster Management</h3><ul><li><strong>Legal framework:</strong> Wildlife (Protection) Act 1972; Water Act 1974; Air Act 1981; Environment (Protection) Act 1986; Forest (Conservation) Act 1980 (amended 2023); Biological Diversity Act 2002; National Green Tribunal 2010.</li><li><strong>EIA:</strong> Environmental Impact Assessment Notification 2006; Coastal Regulation Zone notifications; public consultation and appraisal process.</li><li><strong>Climate diplomacy:</strong> UNFCCC (1992), Kyoto Protocol (1997), Paris Agreement (2015), COP28 Dubai (first global stocktake; Loss and Damage Fund) and COP29 Baku (New Collective Quantified Goal — developed countries to lead with USD 300 billion/year by 2035).</li><li><strong>India’s climate targets:</strong> net zero by 2070; reduce emissions intensity of GDP by 45% from 2005 levels by 2030; about 50% installed electric-power capacity from non-fossil sources by 2030.</li><li><strong>Biodiversity:</strong> CBD, Nagoya and Cartagena Protocols; Ramsar wetlands; Project Tiger and Project Elephant; IUCN Red List categories.</li><li><strong>Disaster management:</strong> Disaster Management Act 2005; NDMA (PM), SDMA (CM), DDMA (District Magistrate); NDRF; Sendai Framework 2015–2030; shift from relief to risk reduction.</li></ul><div class="trap"><b>Prelims traps:</b> Paris Agreement is under the UNFCCC (not a separate treaty); “net zero by 2070” is India’s target, not 2050. EIA 2006 is a notification under the EPA 1986.</div><div class="mains"><b>Mains angle:</b> Use the environment vs development tension, climate finance/equity, EIA reform, disaster risk reduction and local community participation.</div></article>
+<article class="note-card" id="note-scitech" data-text="science &amp; technology — verified facts science technology space isro quantum ai semiconductor biotech digital india nuclear defence national quantum mission: approved 19 april 2023; ₹6,003.65 crore for 2023–24 to 2030–31; hubs — iisc bengaluru (computing), iit madras (communication), iit delhi (sensing and metrology), iit bombay (materials and devices). indiaai mission: approved 7 march 2024; ₹10,371.92 crore for five years; pillars include compute, datasets, innovation centre, application development, futureskills, startup financing and safe &amp; trusted ai. semiconductors: india semiconductor mission, december 2021, ₹76,000 crore; tata electronics–psmc fab at dholera; micron atmp at sanand; cg power–renesas–stars osat at sanand; tata osat at morigaon; hcl–foxconn osat at jewar. data protection: dpdp act 2023; dpdp rules notified 14 november 2025 with phased implementation; data protection board; penalties up to ₹250 crore. genome editing (2022): sdn-1 and sdn-2 edits follow a simplified pathway subject to molecular characterisation and ibsc review; sdn-3 (foreign dna insertion) follows the full geac pathway. space: chandrayaan-3 landed near the lunar south pole in august 2023; aditya-l1 entered its halo orbit around l1 in january 2024; indian space policy 2023. nuclear doctrine: credible minimum deterrence, no first use (nfu) and civilian control through the nuclear command authority. nqm was not announced in budget 2020–21 with ₹8,000 crore — that is a common error. india has no comprehensive statutory ai act; claims of a “national ai authority” or “national ai registry” are unverified. balance technology missions with regulatory capacity, privacy, safety, talent and supply-chain resilience; cite only verified missions and projects."><h3>Science & Technology — Verified Facts</h3><ul><li><strong>National Quantum Mission:</strong> approved 19 April 2023; ₹6,003.65 crore for 2023–24 to 2030–31; hubs — IISc Bengaluru (computing), IIT Madras (communication), IIT Delhi (sensing and metrology), IIT Bombay (materials and devices).</li><li><strong>IndiaAI Mission:</strong> approved 7 March 2024; ₹10,371.92 crore for five years; pillars include compute, datasets, innovation centre, application development, FutureSkills, startup financing and Safe & Trusted AI.</li><li><strong>Semiconductors:</strong> India Semiconductor Mission, December 2021, ₹76,000 crore; Tata Electronics–PSMC fab at Dholera; Micron ATMP at Sanand; CG Power–Renesas–Stars OSAT at Sanand; Tata OSAT at Morigaon; HCL–Foxconn OSAT at Jewar.</li><li><strong>Data protection:</strong> DPDP Act 2023; DPDP Rules notified 14 November 2025 with phased implementation; Data Protection Board; penalties up to ₹250 crore.</li><li><strong>Genome editing (2022):</strong> SDN-1 and SDN-2 edits follow a simplified pathway subject to molecular characterisation and IBSC review; SDN-3 (foreign DNA insertion) follows the full GEAC pathway.</li><li><strong>Space:</strong> Chandrayaan-3 landed near the lunar south pole in August 2023; Aditya-L1 entered its halo orbit around L1 in January 2024; Indian Space Policy 2023.</li><li><strong>Nuclear doctrine:</strong> credible minimum deterrence, no first use (NFU) and civilian control through the Nuclear Command Authority.</li></ul><div class="trap"><b>Prelims traps:</b> NQM was not announced in Budget 2020–21 with ₹8,000 crore — that is a common error. India has no comprehensive statutory AI Act; claims of a “National AI Authority” or “National AI Registry” are unverified.</div><div class="mains"><b>Mains angle:</b> Balance technology missions with regulatory capacity, privacy, safety, talent and supply-chain resilience; cite only verified missions and projects.</div></article>
+<article class="note-card" id="note-ir" data-text="international relations international relations neighbourhood china pakistan quad brics sco g20 un diaspora soft power imec neighbourhood: neighbourhood first policy; special relationships with bhutan and the maldives; complex ties with china (border dispute, lac) and pakistan (terrorism, indus waters treaty disputes); bangladesh, nepal, sri lanka and myanmar are priority partners. groupings: quad, brics, sco, g20, bimstec, iora, ipef, i2u2; india hosted the g20 leaders’ summit in new delhi in 2023, where the african union joined the g20. institutions: un and unsc reform; imf, world bank and wto; iaea; commonwealth and nam as historical platforms. connectivity: international north–south transport corridor (instc) and the india–middle east–europe economic corridor (imec), announced alongside the 2023 g20 summit. soft power and diaspora: indian diaspora, itec, cultural diplomacy through iccr and yoga; development cooperation through exim bank lines of credit. strategic autonomy: multi-alignment, issue-based coalitions and strategic partnerships; counter-terrorism and maritime security. quad is a strategic dialogue (india, us, japan, australia), not a military alliance. bimstec excludes myanmar? no — myanmar is a member; the brics expansion has added new members since 2024. evaluate multi-alignment, neighbourhood policy, indo-pacific strategy and global south leadership; balance strategic autonomy with issue-based partnerships."><h3>International Relations</h3><ul><li><strong>Neighbourhood:</strong> Neighbourhood First policy; special relationships with Bhutan and the Maldives; complex ties with China (border dispute, LAC) and Pakistan (terrorism, Indus Waters Treaty disputes); Bangladesh, Nepal, Sri Lanka and Myanmar are priority partners.</li><li><strong>Groupings:</strong> QUAD, BRICS, SCO, G20, BIMSTEC, IORA, IPEF, I2U2; India hosted the G20 Leaders’ Summit in New Delhi in 2023, where the African Union joined the G20.</li><li><strong>Institutions:</strong> UN and UNSC reform; IMF, World Bank and WTO; IAEA; Commonwealth and NAM as historical platforms.</li><li><strong>Connectivity:</strong> International North–South Transport Corridor (INSTC) and the India–Middle East–Europe Economic Corridor (IMEC), announced alongside the 2023 G20 summit.</li><li><strong>Soft power and diaspora:</strong> Indian diaspora, ITEC, cultural diplomacy through ICCR and Yoga; development cooperation through EXIM Bank lines of credit.</li><li><strong>Strategic autonomy:</strong> multi-alignment, issue-based coalitions and strategic partnerships; counter-terrorism and maritime security.</li></ul><div class="trap"><b>Prelims traps:</b> QUAD is a strategic dialogue (India, US, Japan, Australia), not a military alliance. BIMSTEC excludes Myanmar? No — Myanmar is a member; the BRICS expansion has added new members since 2024.</div><div class="mains"><b>Mains angle:</b> Evaluate multi-alignment, neighbourhood policy, Indo-Pacific strategy and Global South leadership; balance strategic autonomy with issue-based partnerships.</div></article>
+<article class="note-card" id="note-society" data-text="society, social justice &amp; governance society social justice reservation women children transgender disability health education poverty governance reservation jurisprudence: indra sawhney (1992) capped reservation at 50% and excluded the “creamy layer” for obcs; the 103rd amendment (2019) introduced 10% ews reservation, upheld in janhit abhiyan v union of india (2022). gender and vulnerable groups: nalsa v union of india (2014) recognised transgender persons as a third gender; protection of women from domestic violence act 2005; posh act 2013; prohibition of child marriage act 2006. disability: rights of persons with disabilities act 2016 expands the list of disabilities and mandates accessibility and inclusive education. education: rte act 2009 (6–14 years); national education policy 2020; samagra shiksha. health: national health mission; ayushman bharat pm-jay (health insurance) and ayushman bharat digital mission; cowin/universal immunisation. poverty and welfare: niti aayog–oxford multidimensional poverty index; mgnrega; national food security act 2013; one nation one ration card; direct benefit transfer. ews reservation was introduced by the 103rd amendment (2019), not the 102nd (which gave constitutional status to the ncbc). “creamy layer” applies to obcs; the supreme court has not extended it to sc/st reservation as a general rule. link social justice to constitutional morality, dignity and equality; evaluate welfare schemes on targeting, exclusion errors, federalism and fiscal capacity."><h3>Society, Social Justice & Governance</h3><ul><li><strong>Reservation jurisprudence:</strong> Indra Sawhney (1992) capped reservation at 50% and excluded the “creamy layer” for OBCs; the 103rd Amendment (2019) introduced 10% EWS reservation, upheld in Janhit Abhiyan v Union of India (2022).</li><li><strong>Gender and vulnerable groups:</strong> NALSA v Union of India (2014) recognised transgender persons as a third gender; Protection of Women from Domestic Violence Act 2005; POSH Act 2013; Prohibition of Child Marriage Act 2006.</li><li><strong>Disability:</strong> Rights of Persons with Disabilities Act 2016 expands the list of disabilities and mandates accessibility and inclusive education.</li><li><strong>Education:</strong> RTE Act 2009 (6–14 years); National Education Policy 2020; Samagra Shiksha.</li><li><strong>Health:</strong> National Health Mission; Ayushman Bharat PM-JAY (health insurance) and Ayushman Bharat Digital Mission; CoWIN/universal immunisation.</li><li><strong>Poverty and welfare:</strong> NITI Aayog–Oxford Multidimensional Poverty Index; MGNREGA; National Food Security Act 2013; One Nation One Ration Card; direct benefit transfer.</li></ul><div class="trap"><b>Prelims traps:</b> EWS reservation was introduced by the 103rd Amendment (2019), not the 102nd (which gave constitutional status to the NCBC). “Creamy layer” applies to OBCs; the Supreme Court has not extended it to SC/ST reservation as a general rule.</div><div class="mains"><b>Mains angle:</b> Link social justice to constitutional morality, dignity and equality; evaluate welfare schemes on targeting, exclusion errors, federalism and fiscal capacity.</div></article>
+<article class="note-card" id="note-ethics" data-text="ethics, integrity &amp; aptitude (gs-iv) ethics integrity aptitude values probity emotional intelligence case study gandhi ambedkar core values: integrity, objectivity, impartiality, empathy, tolerance, compassion, accountability, transparency and probity in governance. foundations: consequentialist, deontological and virtue-ethics approaches;gandhi’s trusteeship and means–ends; ambedkar’s constitutional morality; kautilya on statecraft and welfare. emotional intelligence: self-awareness, self-regulation, motivation, empathy and social skills (goleman); relevance to administration and conflict resolution. public service values: dedication to public service, empathy for the weaker sections, impartiality and non-partisanship, objectivity, integrity and accountability. case-study method: identify stakeholders → facts and constraints → ethical issues → options with pros/cons → decision with justification → safeguards and implementation. probity and corruption: prevention of corruption act 1988 (amended 2018); lokpal and lokayuktas act 2013; rti act 2005; whistle-blower protection debates. do not confuse emotional intelligence with emotional quotient or eq tests; do not present one ethical theory as the only correct answer. in case studies, avoid extreme options and justify the balanced choice with values and rules. use concrete examples from public administration and day-to-day dilemmas; keep answers balanced, structured and rooted in constitutional values."><h3>Ethics, Integrity & Aptitude (GS-IV)</h3><ul><li><strong>Core values:</strong> integrity, objectivity, impartiality, empathy, tolerance, compassion, accountability, transparency and probity in governance.</li><li><strong>Foundations:</strong> consequentialist, deontological and virtue-ethics approaches;Gandhi’s trusteeship and means–ends; Ambedkar’s constitutional morality; Kautilya on statecraft and welfare.</li><li><strong>Emotional intelligence:</strong> self-awareness, self-regulation, motivation, empathy and social skills (Goleman); relevance to administration and conflict resolution.</li><li><strong>Public service values:</strong> dedication to public service, empathy for the weaker sections, impartiality and non-partisanship, objectivity, integrity and accountability.</li><li><strong>Case-study method:</strong> identify stakeholders → facts and constraints → ethical issues → options with pros/cons → decision with justification → safeguards and implementation.</li><li><strong>Probity and corruption:</strong> Prevention of Corruption Act 1988 (amended 2018); Lokpal and Lokayuktas Act 2013; RTI Act 2005; whistle-blower protection debates.</li></ul><div class="trap"><b>Prelims traps:</b> Do not confuse emotional intelligence with emotional quotient or EQ tests; do not present one ethical theory as the only correct answer. In case studies, avoid extreme options and justify the balanced choice with values and rules.</div><div class="mains"><b>Mains angle:</b> Use concrete examples from public administration and day-to-day dilemmas; keep answers balanced, structured and rooted in constitutional values.</div></article>
+<article class="note-card" id="note-ca" data-text="current affairs — how to revise &amp; verified anchors current affairs schemes reports indices policy revision verified facts revise in three buckets: (1) static-link ca (schemes, laws, institutions), (2) data and reports (source + date), (3) editorial themes and debates. verified anchors: dpdp act 2023 and dpdp rules 2025 (14 november 2025); indiaai mission (7 march 2024); national quantum mission (19 april 2023); india semiconductor mission (december 2021). reports and indices: always note the publishing body, year and indicator before quoting a rank or value. prefer pib, ministry releases and official reports over social-media summaries. schemes: record ministry, launch year, objective, beneficiaries, funding pattern and current status — distinguish announced, approved and operational. source discipline: if a fact cannot be traced to a primary source, do not quote it in a mains answer; describe the concept instead. do not quote a scheme’s outlay or launch date from memory without verifying; fabricated or outdated figures are a common cause of lost marks. distinguish proposed policies from enacted laws. link every current-affairs item to a syllabus theme and prepare one 150-word answer and two prelims facts per item."><h3>Current Affairs — How to Revise & Verified Anchors</h3><ul><li><strong>Revise in three buckets:</strong> (1) static-link CA (schemes, laws, institutions), (2) data and reports (source + date), (3) editorial themes and debates.</li><li><strong>Verified anchors:</strong> DPDP Act 2023 and DPDP Rules 2025 (14 November 2025); IndiaAI Mission (7 March 2024); National Quantum Mission (19 April 2023); India Semiconductor Mission (December 2021).</li><li><strong>Reports and indices:</strong> always note the publishing body, year and indicator before quoting a rank or value. Prefer PIB, ministry releases and official reports over social-media summaries.</li><li><strong>Schemes:</strong> record ministry, launch year, objective, beneficiaries, funding pattern and current status — distinguish announced, approved and operational.</li><li><strong>Source discipline:</strong> if a fact cannot be traced to a primary source, do not quote it in a Mains answer; describe the concept instead.</li></ul><div class="trap"><b>Prelims traps:</b> Do not quote a scheme’s outlay or launch date from memory without verifying; fabricated or outdated figures are a common cause of lost marks. Distinguish proposed policies from enacted laws.</div><div class="mains"><b>Mains angle:</b> Link every current-affairs item to a syllabus theme and prepare one 150-word answer and two prelims facts per item.</div></article>
+<article class="note-card" id="note-strategy" data-text="prelims &amp; mains strategy strategy prelims mains answer writing revision elimination mcq prelims: revise ncerts and standard books first; use elimination for statement-based questions; watch for absolutes (“always”, “never”), chronological order and “all of the above” traps. mains: structure answers with an introduction, body (dimensions: constitutional/legal, economic, social, environmental, institutional, way forward) and conclusion; use headings and bullets for 10/15-mark answers. model answers: state the directive word, define the key term, give 2–3 data points with sources, balance counter-arguments and end with a forward-looking conclusion. essay: choose a theme you can sustain; use a clear thesis, dimensions and examples; avoid controversial unsupported claims. interview: prepare daf-based questions, current affairs opinions and situational questions with calm, balanced reasoning. revision cycle: revise notes at 1 day, 7 days and 30 days; use active recall and spaced repetition instead of re-reading. do not rely only on current-affairs compilations for prelims; static basics dominate. in mains, avoid excessive length without structure and do not invent committee names or reports. practice timed answer writing; get answers evaluated; maintain an error log for both prelims and mains."><h3>Prelims & Mains Strategy</h3><ul><li><strong>Prelims:</strong> revise NCERTs and standard books first; use elimination for statement-based questions; watch for absolutes (“always”, “never”), chronological order and “all of the above” traps.</li><li><strong>Mains:</strong> structure answers with an introduction, body (dimensions: constitutional/legal, economic, social, environmental, institutional, way forward) and conclusion; use headings and bullets for 10/15-mark answers.</li><li><strong>Model answers:</strong> state the directive word, define the key term, give 2–3 data points with sources, balance counter-arguments and end with a forward-looking conclusion.</li><li><strong>Essay:</strong> choose a theme you can sustain; use a clear thesis, dimensions and examples; avoid controversial unsupported claims.</li><li><strong>Interview:</strong> prepare DAF-based questions, current affairs opinions and situational questions with calm, balanced reasoning.</li><li><strong>Revision cycle:</strong> revise notes at 1 day, 7 days and 30 days; use active recall and spaced repetition instead of re-reading.</li></ul><div class="trap"><b>Prelims traps:</b> Do not rely only on current-affairs compilations for Prelims; static basics dominate. In Mains, avoid excessive length without structure and do not invent committee names or reports.</div><div class="mains"><b>Mains angle:</b> Practice timed answer writing; get answers evaluated; maintain an error log for both Prelims and Mains.</div></article>
+    </div>
+  </section>
+
+  <section id="topic-explorer" aria-labelledby="explorer-heading">
+    <h2 class="sec-head" id="explorer-heading">Topic Explorer</h2>
+    <p class="sec-sub" id="topicCount">Loading topics…</p>
+    <div class="topic-grid" id="topicGrid"></div>
+    <button class="load-btn" id="loadMore" style="display:none">Load more topics</button>
+    <p class="footer-note" id="footerNote" style="color:var(--text-sec);font-size:.9em;text-align:center;margin-top:24px"></p>
+  </section>
+</div>
+
+<div class="revision-modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-content">
+    <span class="close-btn" id="closeBtn" onclick="closeModal()" role="button" aria-label="Close">×</span>
+    <h2 id="modalTitle"></h2>
+    <div class="modal-actions">
+      <button class="modal-btn" id="listenBtn" type="button" onclick="toggleListen()">🔊 Listen</button>
+      <button class="modal-btn" id="recallBtn" type="button" onclick="addCurrentTopic()">🧠 Add to Recall Deck</button>
+      <a class="modal-btn ghost" id="recallOpen" href="recall.html" hidden>Review deck →</a>
+    </div>
+    
+    <div class="section-title">📝 Quick Summary</div>
+    <div class="summary-box" id="modalSummary"></div>
+
+    <div class="section-title">✅ Primary Facts <span class="section-note">verified as being about this entity</span></div>
+    <ul class="bullets" id="modalBullets"></ul>
+
+    <div class="section-title">🔗 Direct Relationships</div>
+    <ul class="bullets" id="modalRelationships"></ul>
+
+    <div class="section-title">🧩 Context</div>
+    <ul class="bullets" id="modalContext"></ul>
+
+    <div class="section-title">🧠 Connected Notes <span class="section-note">verified facts about related entities, not this one</span></div>
+    <ul class="bullets" id="modalConnected"></ul>
+
+    <div class="section-title">🗂 Neighbor Entities <span class="section-note">graph links, not facts</span></div>
+    <div class="facts" id="modalNeighbors"></div>
+
+    <div class="section-title">🔄 Related Topics</div>
+    <div id="modalComparisons"></div>
+  </div>
+</div>
+
+<script src="js/recall-deck.js"></script>
+<script>
+var revisionData = {};
+var allTopics = [];
+var filteredTopics = [];
+var visibleCount = 50;
+var PAGE = 50;
+var currentTopic = null;
+
+function escapeHtml(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+function matchesQuery(topicName, data, q) {
+  if (topicName.toLowerCase().includes(q)) return true;
+  // Index the verified facts, not the legacy summary/bullet blobs: searching
+  // should not surface a topic because of text that is not about it.
+  var hay = '';
+  (data.primaryFacts || []).forEach(function (f) { hay += ' ' + (f.fact || ''); });
+  (data.connectedNotes || []).forEach(function (n) {
+    hay += ' ' + (n.entity || '') + ' ' + (n.fact || '');
+  });
+  (data.neighbors || []).forEach(function (n) { hay += ' ' + (n.entity || ''); });
+  return hay.toLowerCase().includes(q);
+}
+
+// Load revision content
+fetch('data/revision-content.json')
+  .then(function(r) { return r.json(); })
+  .then(function(data) {
+    revisionData = data;
+    allTopics = Object.keys(data).sort(function(a, b) { return a.localeCompare(b); });
+    filteredTopics = allTopics;
+    var genAt = '';
+    for (var k in data) {
+      if (data[k].generatedAt) { genAt = data[k].generatedAt; break; }
+    }
+    document.getElementById('topicCount').textContent = 'Revision content for ' + allTopics.length + ' UPSC topics';
+    document.getElementById('footerNote').textContent = genAt ? 'Generated ' + new Date(genAt).toUTCString() : '';
+    renderTopics();
+
+    // Deep link from the Recall Deck: revision.html?topic=salt%20march
+    try {
+      var wanted = new URLSearchParams(location.search).get('topic');
+      if (wanted && revisionData[wanted]) openModal(wanted);
+    } catch (e) { /* URLSearchParams unavailable */ }
+  })
+  .catch(function(e) {
+    console.error('Failed to load revision data:', e);
+    document.getElementById('topicGrid').innerHTML = '<p style="color:var(--text-sec)">Failed to load revision data. Please ensure data/revision-content.json exists.</p>';
+  });
+
+function renderTopics() {
+  var grid = document.getElementById('topicGrid');
+  grid.innerHTML = '';
+
+  var shown = filteredTopics.slice(0, visibleCount);
+
+  shown.forEach(function(topicName) {
+    var data = revisionData[topicName];
+    if (!data) return;
+
+    var card = document.createElement('div');
+    card.className = 'topic-card';
+
+    var h3 = document.createElement('h3');
+    h3.textContent = topicName;
+    var owned = data.primaryFacts || [];
+    var p = document.createElement('p');
+    var connected = data.connectedNotes || [];
+    // Derived from verified facts, so a card can never advertise text that is
+    // not about the entity. Connected notes are named as such, never merged
+    // into the topic summary.
+    p.textContent = owned.length
+      ? owned.slice(0, 2).map(function (f) { return f.fact; }).join(' ')
+      : (connected.length
+          ? 'No verified fact about this entity yet. ' + connected.length +
+            ' verified notes about connected entities are shown inside.'
+          : 'No verified fact for this entity yet.');
+    if (!owned.length) p.className = 'none';
+    var badge = document.createElement('div');
+    badge.className = 'card-badge';
+    badge.textContent = owned.length + (owned.length === 1 ? ' fact' : ' facts') +
+      ' \u00b7 ' + connected.length + ' connected \u00b7 ' +
+      (data.neighbors || []).length + ' links';
+    card.appendChild(h3);
+    card.appendChild(p);
+    card.appendChild(badge);
+    card.onclick = function() { openModal(topicName); };
+    grid.appendChild(card);
+  });
+
+  var loadBtn = document.getElementById('loadMore');
+  if (filteredTopics.length > visibleCount) {
+    loadBtn.style.display = 'block';
+    loadBtn.textContent = 'Load more (' + (filteredTopics.length - visibleCount) + ' more)';
+  } else {
+    loadBtn.style.display = 'none';
+  }
+
+  if (shown.length === 0) {
+    grid.innerHTML = '<p style="color:var(--text-sec);grid-column:1/-1;text-align:center">No topics match your search.</p>';
+  }
+}
+
+document.getElementById('loadMore').onclick = function() {
+  visibleCount += PAGE;
+  renderTopics();
+};
+
+function setListenLabel(on) {
+  var btn = document.getElementById('listenBtn');
+  btn.textContent = on ? '⏹ Stop listening' : '🔊 Listen';
+  btn.classList.toggle('added', !!on);
+}
+
+function toggleListen() {
+  if (!window.RecallDeck || !currentTopic) return;
+  if (RecallDeck.isSpeaking()) {
+    RecallDeck.stopSpeaking();
+    setListenLabel(false);
+    return;
+  }
+  var data = revisionData[currentTopic];
+  if (!data) return;
+  var facts = (data.primaryFacts || []).map(function (f) {
+    return String(f && f.fact ? f.fact : '').trim();
+  }).filter(Boolean).slice(0, 6);
+  var text = facts.length
+    ? currentTopic + '. ' + facts.join(' ')
+    : currentTopic + '. ' + (data.summary || 'No verified fact yet.');
+  if (!RecallDeck.canSpeak()) {
+    var btn = document.getElementById('listenBtn');
+    btn.textContent = '🔇 Not supported here';
+    setTimeout(function () { if (!RecallDeck.isSpeaking()) setListenLabel(false); }, 1800);
+    return;
+  }
+  var ok = RecallDeck.speak(text, { onend: function () { setListenLabel(false); } });
+  setListenLabel(ok);
+}
+
+function addCurrentTopic() {
+  if (!window.RecallDeck || !currentTopic) return;
+  var result = RecallDeck.add(currentTopic, revisionData[currentTopic]);
+  var btn = document.getElementById('recallBtn');
+  if (result.ok || result.reason === 'exists') {
+    btn.textContent = result.ok && result.saved === false ? '✓ Added (not saved)' : '✓ In Recall Deck';
+    if (result.ok && result.saved === false) btn.title = 'This browser blocked local storage; the card will be lost on reload.';
+    btn.classList.add('added');
+    btn.disabled = true;
+    document.getElementById('recallOpen').hidden = false;
+    return;
+  }
+  if (result.reason === 'no-facts' || result.reason === 'no-data') {
+    btn.textContent = 'No verified fact yet';
+    btn.title = 'This topic has no verified fact to recall.';
+    setTimeout(function () {
+      btn.textContent = '🧠 Add to Recall Deck';
+    }, 1800);
+  }
+}
+
+function openModal(topicName) {
+  var data = revisionData[topicName];
+  if (!data) return;
+
+  document.getElementById('modalTitle').textContent = topicName;
+  currentTopic = topicName;
+  if (window.RecallDeck) RecallDeck.stopSpeaking();
+  setListenLabel(false);
+
+  // The add control is fail-closed: a topic with no verified fact cannot
+  // enter the deck, and an already-added topic points at the deck instead.
+  var factCount = (data.primaryFacts || []).filter(function (f) { return f && f.fact; }).length;
+  var inDeck = window.RecallDeck ? RecallDeck.has(topicName) : false;
+  var recallBtn = document.getElementById('recallBtn');
+  recallBtn.disabled = inDeck || factCount === 0;
+  recallBtn.classList.toggle('added', inDeck);
+  recallBtn.textContent = inDeck ? '✓ In Recall Deck' : (factCount ? '🧠 Add to Recall Deck' : 'No verified fact yet');
+  recallBtn.title = factCount ? '' : 'No verified fact to recall for this topic yet.';
+  document.getElementById('recallOpen').hidden = !inDeck;
+
+  // Quick summary is derived from the primary facts only, so it can never
+  // inherit a neighbour's biography.
+  var owned = data.primaryFacts || [];
+  var connected = data.connectedNotes || [];
+  document.getElementById('modalSummary').textContent =
+    owned.length ? owned.slice(0, 2).map(function (f) { return f.fact; }).join(' ')
+                 : (connected.length
+                     ? 'No verified fact about this entity yet. The connected notes below are verified facts about related entities, each attributed to its own subject.'
+                     : 'No verified fact for this entity yet.');
+
+  function list(items, render, empty) {
+    if (!items || !items.length) return '<li>' + escapeHtml(empty) + '</li>';
+    return items.map(render).join('');
+  }
+
+  document.getElementById('modalBullets').innerHTML =
+    owned.length
+      ? owned.map(function (f) {
+          var tag = (f.factType && f.factType !== 'CORE_FACT')
+            ? ' <span class="fact-type">' + escapeHtml(String(f.factType).toLowerCase()) + '</span>' : '';
+          return '<li>' + escapeHtml(f.fact) + tag + '</li>';
+        }).join('')
+      : '<li class="none">No verified fact for this entity yet.</li>';
+
+  document.getElementById('modalRelationships').innerHTML =
+    list(data.directRelationships, function (r) {
+      return '<li>' + escapeHtml(r.entity || '') +
+        ' <span class="fact-type">' + escapeHtml(r.rel || 'related') + '</span></li>';
+    }, 'No direct relationships recorded');
+
+  document.getElementById('modalContext').innerHTML =
+    list(data.context, function (c) {
+      return '<li>' + escapeHtml(c.fact || c.text || '') + '</li>';
+    }, 'No additional context');
+
+  function prettyName(s) {
+    return String(s || '').replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+  }
+  document.getElementById('modalConnected').innerHTML =
+    list(connected, function (n) {
+      return '<li><strong>' + escapeHtml(prettyName(n.entity || '')) + '</strong>' +
+        ' <span class="fact-type">' + escapeHtml(n.rel || 'connected') + '</span><br>' +
+        escapeHtml(n.fact || '') + '</li>';
+    }, 'No verified notes about connected entities yet');
+
+  var nb = data.neighbors || [];
+  document.getElementById('modalNeighbors').innerHTML = nb.length
+    ? nb.map(function (n) {
+        return '<span class="fact-tag" title="' + escapeHtml(n.rel || '') + '">' +
+          escapeHtml(n.entity || n.name || '') + '</span>';
+      }).join('')
+    : '<span class="fact-tag">No neighbors</span>';
+
+  var compHTML = '';
+  if (data.comparisons && data.comparisons.length > 0) {
+    data.comparisons.forEach(function(comp) {
+      compHTML += '<p style="margin-bottom:8px;color:var(--text-sec)">' + escapeHtml(comp.title) + '</p>';
+      compHTML += '<table class="comparison-table"><thead><tr><th>Topic</th><th>Key Point</th></tr></thead><tbody>';
+      (comp.table || []).forEach(function(row) {
+        compHTML += '<tr><td>' + escapeHtml(row.topic) + '</td><td>' + escapeHtml(row.keyPoint) + '</td></tr>';
+      });
+      compHTML += '</tbody></table>';
+    });
+  } else {
+    compHTML = '<p style="color:var(--text-sec)">No related topics available</p>';
+  }
+  document.getElementById('modalComparisons').innerHTML = compHTML;
+
+  document.getElementById('modal').classList.add('active');
+  document.getElementById('closeBtn').focus();
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('active');
+  currentTopic = null;
+  if (window.RecallDeck) RecallDeck.stopSpeaking();
+  setListenLabel(false);
+}
+
+// Search functionality
+function filterNoteCards(query) {
+  var cards = document.querySelectorAll('#noteGrid .note-card');
+  var shown = 0;
+  cards.forEach(function(card) {
+    var hit = query.length < 2 || (card.getAttribute('data-text') || '').indexOf(query) !== -1;
+    card.classList.toggle('hidden', !hit);
+    if (hit) shown++;
+  });
+  var count = document.getElementById('noteCount');
+  if (count) count.textContent = 'Showing ' + shown + ' of ' + cards.length + ' revision cards.';
+}
+
+document.getElementById('search').addEventListener('input', function(e) {
+  var query = e.target.value.trim().toLowerCase();
+  visibleCount = PAGE;
+
+  filterNoteCards(query);
+
+  if (query.length < 2) {
+    filteredTopics = allTopics;
+  } else {
+    filteredTopics = allTopics.filter(function(topic) {
+      return matchesQuery(topic, revisionData[topic], query);
+    });
+  }
+  renderTopics();
+});
+
+// Close modal on outside click
+document.getElementById('modal').addEventListener('click', function(e) {
+  if (e.target.id === 'modal') {
+    closeModal();
+  }
+});
+
+// Close modal on Escape
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    closeModal();
+  }
+});
+</script>
+<!-- vlymbooq-watermark --><style>#vlymbooq-mark{position:fixed;right:12px;bottom:10px;z-index:60;font:600 11px/1 Inter,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:rgba(242,230,208,.34);text-shadow:0 1px 2px rgba(0,0,0,.6);pointer-events:none;user-select:none}</style><div id="vlymbooq-mark" aria-hidden="true">vlymbooq</div></body>
+</html>
