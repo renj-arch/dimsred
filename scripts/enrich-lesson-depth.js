@@ -261,7 +261,7 @@ function processFile(fp, apply) {
     else if (v === 'partial') { score += Math.round(d.weight * 0.5); if (d.id === 'conceptual') missing.push('partial:conceptual'); else missing.push(d.id); }
     else missing.push(d.id);
   }
-  if (score >= TARGET) return { score, changed: false };
+  if (score >= TARGET && !missing.length) return { score, changed: false };
   const h1 = (clean.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i) || [])[1];
   const title = h1 ? plain(h1) : path.basename(fp, '.html').replace(/^lesson-/, '').replace(/-/g, ' ');
   // evaluate missing includes partial entries; buildBlock expects plain ids
