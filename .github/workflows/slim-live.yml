@@ -302,9 +302,11 @@ jobs:
           # live tree reached 20,114 files (cartoons 14,394 + scripts/papers-data
           # /question-bank/.github), over Cloudflare Pages' 20,000-file limit:
           # every production build failed at asset validation while the site
-          # kept serving its 24 Dec build. Keep these out of the live tree so
-          # both the default build command and direct upload stay under the cap.
-          for p in .github scripts papers-data question-bank; do
+          # kept serving its 24 Dec build. Keep these dev trees out of the live
+          # tree so the default build command and direct upload stay under the
+          # cap. NOTE: scripts/ MUST stay — flowchart.html and map.html load
+          # scripts/lib/graph-core.js (and sibling helpers) at runtime.
+          for p in .github papers-data question-bank; do
             git rm -r -q --cached --sparse --ignore-unmatch -- "$p" || true
           done
           # Question-quality sweep state (cursor + tallies, tens of MB) now
@@ -401,6 +403,9 @@ jobs:
           fail=0
           for p in index.html ask.html mains.html revision.html CNAME _redirects _headers \
                    robots.txt sitemap.xml sw.js figures/index.html js css upsc/index.html \
+                   scripts/lib/graph-core.js scripts/lib/graph-type-overrides.js \
+                   scripts/lib/entity-gazetteer.js scripts/lib/type-authority.js \
+                   scripts/lib/graph-edge-curation.js \
                    data/ask-qb/manifest.json data/ask-qb/dir.json data/ask-qb/entities.tsv \
                    data/ask-qb/concepts.json data/ask-qb/bucket/buckets.json; do
             git cat-file -e "$LIVE_TREE:$p" 2>/dev/null || { echo "MISSING required: $p"; fail=1; }
@@ -408,7 +413,7 @@ jobs:
           for p in data/questions topics.txt upsc_sorted_topics.csv; do
             git cat-file -e "$LIVE_TREE:$p" 2>/dev/null && { echo "UNEXPECTED present: $p"; fail=1; }
           done
-          for p in .github scripts papers-data question-bank; do
+          for p in .github papers-data question-bank; do
             git cat-file -e "$LIVE_TREE:$p" 2>/dev/null && { echo "UNEXPECTED dev tree present: $p"; fail=1; }
           done
           # Hard Cloudflare Pages limit: no asset may exceed 25 MiB. The
