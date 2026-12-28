@@ -167,7 +167,7 @@ async function callGemini(messages, opts) {
     } catch (e) {
       lastErr = e;
       const msg = String(e.message || '');
-      if (/404|not found|no longer available|not available|models\/gemini|unsupported/i.test(msg)) {
+      if (/404|429|rate.?limit|quota|resource.?exhausted|not found|no longer available|not available|models\/gemini|unsupported/i.test(msg)) {
         log('Gemini model ' + model + ' unavailable - trying next model');
         continue;
       }
