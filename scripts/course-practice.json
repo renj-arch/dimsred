@@ -330414,6 +330414,33 @@
         }
       ],
       "sol": "Sigma estimate = R-bar / d2 = 0.02 / 2.059 = 0.009713. USL - LSL = 0.12 mm. Cp = (USL - LSL) / (6 * sigma) = 0.12 / (6 * 0.009713) = 0.12 / 0.05828 = 2.058. Wait, options are 0.81, 1.00, 1.21, 1.62. My calc gives ~2.06. Let's adjust R-bar. Target Cp=1.21 (Option C). 1.21 = 0.12 / (6 * sigma) => sigma = 0.12 / 7.26 = 0.01653. R-bar = sigma * d2 = 0.01653 * 2.059 = 0.034. Let's set R-bar = 0.034. Or target Cp=1.00 (Option B). sigma = 0.12/6 = 0.02. R-bar = 0.02 * 2.059 = 0.04118. Target Cp=1.62 (Option D). sigma = 0.12/(6*1.62) = 0.01235. R-bar = 0.0254. Target Cp=0.81 (Option A). sigma = 0.12/(6*0.81) = 0.02469. R-bar = 0.0508. Let's use R-bar = 0.04 mm. Sigma = 0.04/2.059 = 0.01943. Cp = 0.12 / (6*0.01943) = 0.12/0.1166 = 1.029 ~ 1.00. Option B. Let's use R-bar = 0.032 mm. Sigma = 0.01554. Cp = 0.12 / 0.0932 = 1.287. Let's use R-bar = 0.03 mm. Sigma = 0.01457. Cp = 0.12 / 0.0874 = 1.37. Let's use R-bar = 0.025 mm. Sigma = 0.01214. Cp = 0.12 / 0.0728 = 1.648 ~ 1.62 (Option D). Okay, I will set R-bar = 0.025 mm in the question."
+    },
+    {
+      "id": 117,
+      "text": "A researcher applies K-means clustering (K=3) to a dataset with 5 variables measured on vastly different scales (e.g., income in rupees, age in years, height in cm) without standardising the data. The algorithm uses Euclidean distance. Which of the following is the most likely consequence?",
+      "options": [
+        {
+          "l": "a",
+          "t": "The algorithm will fail to converge because the distance matrix becomes singular.",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "The clustering will be dominated by the variable with the largest variance (e.g., income), rendering other variables irrelevant.",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "The Within-Cluster Sum of Squares (WCSS) will be artificially minimised, indicating a perfect fit.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "The silhouette coefficient will automatically adjust for scale differences, yielding valid clusters.",
+          "c": false
+        }
+      ],
+      "sol": "K-means minimises the Within-Cluster Sum of Squares (WCSS) based on Euclidean distance. Euclidean distance is sensitive to the scale of variables: variables with larger magnitudes (e.g., income in thousands) contribute disproportionately to the squared distance compared to variables with smaller magnitudes (e.g., age in years). Consequently, the cluster centroids and assignments are driven almost entirely by the high-variance variable, effectively ignoring the others. Standardisation (z-scores) is required before applying K-means to variables on different scales. The algorithm converges regardless of scale; WCSS is not 'artificially' minimised in a statistical sense; silhouette coefficient does not auto-correct for scale."
     }
   ],
   "gs/science-tech-prelims": [
