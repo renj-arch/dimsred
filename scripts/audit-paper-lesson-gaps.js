@@ -3,10 +3,19 @@
 // Paper-to-lesson gap audit.
 //
 // Exam seriousness: a single uncovered question is a lost mark. For every
-// generated/past paper in papers-data/, compare each question against the
-// matching course's lesson text and report questions whose key entities or
-// figures do not appear in any lesson. This is a heuristic triage queue for
-// the expander/human reviewer, not proof of teaching quality.
+// generated/past paper in papers-data/, compare each knowledge question
+// against the matching course's lesson text and report questions whose key
+// entities (proper names, schemes, laws, acronyms, years) do not appear in any
+// lesson. This is a heuristic triage queue for the expander/human reviewer,
+// not proof of teaching quality.
+//
+// Noise control:
+//   - Mathematics / Reasoning / Mental Ability / English sections are skipped:
+//     their numbers and vocabulary are question data, not lesson topics.
+//   - Numeric quantities (12 cm, 60 km, 2400) are never treated as gaps.
+//   - Common question/instruction words are ignored.
+//   - A multi-word entity counts as covered when the lesson has the phrase or
+//     every content word of the phrase (order/wording can differ in teaching).
 const fs = require('fs');
 const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
@@ -14,38 +23,121 @@ const PAPER_DIR = path.join(ROOT, 'papers-data');
 const OUT = path.join(ROOT, 'data', 'paper-lesson-gaps.json');
 const QUEUE = path.join(ROOT, 'data', 'paper-gap-queue.json');
 
-const STOP = new Set(('the a an and or of in on for to from by with as is are was were be been being that this these those it its their his her they them we our you your which who whom whose what when where why how not no nor but if then than so such can could may might must shall should will would do does did done have has had having into about over under between among during before after above below up down out off again further once here there all any both each few more most other some only own same too very just also very').split(/\s+/));
-function esc(s) { return String(s || ''); }
-function normWord(w) { return w.toLowerCase().replace(/[^a-z0-9]/g, ''); }
-function keyTerms(text) {
-  const out = new Set();
-  // quoted phrases / Capitalized phrases / acronyms / years / numbers with units
-  const s = String(text || '');
-  for (const m of s.matchAll(/\b(?:[A-Z][A-Za-z0-9.-]{2,})(?:\s+[A-Z][A-Za-z0-9.-]{2,}){0,3}\b/g)) {
-    const phrase = m[0].replace(/\s+/g, ' ').trim();
-    if (phrase.length >= 4 && !/^(Which|What|Who|When|Where|Why|How|Consider|Following|Statement|Statements|India|Indian|Select|Choose|Correct|Answer|Question)$/i.test(phrase)) out.add(phrase);
-  }
-  for (const m of s.matchAll(/\b(?:19|20)\d\d\b|\b\d{2,}(?:\.\d+)?\s*(?:%|percent|crore|lakh|million|billion|km|kg|m|cm|mm|GW|MW|kWh|tonnes?|years?)?\b/g)) {
-    out.add(m[0].trim());
-  }
-  return [...out];
+const SKIP_SECTION = /^(english|mathematics|maths|math|reasoning|mental ability|quantitative aptitude|quant|aptitude|general intelligence|logical reasoning|verbal|verbal ability|numerical ability|csat)\b/i;
+
+const STOP_WORDS = new Set(('the a an and or of in on for to from by with as is are was were be been being that this these those it its their his her they them we our you your which who whom whose what when where why how not no nor but if then than so such can could may might must shall should will would do does did done have has had having into about over under between among during before after above below up down out off again further once here there all any both each few more most other some only own same too very just also if given following consider select choose correct answer question arrange identify read according complete context recent new below above match list pair assertion reason find calculate solve statement statements option options true false regarding described passage extract circular directive ministry government national state supreme court act scheme yojana mission report committee commission india indian year years').split(/\s+/));
+
+// Words that appear capitalized at sentence starts or inside question stems but
+// are not knowledge entities. Kept deliberately broad; anything remaining that
+// is still missing from the lessons is worth a human look.
+const COMMON_CAP = new Set(('which what who whom whose when where why how consider following statement statements select choose correct answer question arrange identify read according complete context recent new given below above match list pair assertion reason find calculate solve true false regarding described passage extract circular directive ministry government national state supreme court act scheme yojana mission report committee commission india indian year years first second third fourth fifth last next previous other another same such these those this that they them their there here also only both each some most many more less few all any no not none one two three four five six seven eight nine ten option options true false not given above below into from with without within about between among during before after under over after before since until while whereas because therefore however moreover further thus hence').split(/\s+/));
+
+const SECTION_PRIORITY = { upsc: 0, apfc: 1 };
+
+// Single capitalised words that are usually ordinary English nouns/adjectives
+// or generic exam phrasing, not knowledge entities.
+const COMMON_WORD_SUFFIX = /(?:s|es|ed|ing|ly|tion|sion|ment|ness|ity|ence|ance|able|ible|ive|ous|ic|ical|al|ary|ory|ist|ism|ize|ise|ify|ate|ant|ent|er|or|ar|dom|ship|hood|less|ful|ward|wise|ways|man|men|land|work|line|side|time|room|house|field|board|point|level|rate|plan|policy|order|system|report|office|department|ministry|committee|commission|council|court|government|national|state|indian|india)$/i;
+
+function isNoiseSingle(w) {
+  if (COMMON_CAP.has(w.toLowerCase()) || STOP_WORDS.has(w.toLowerCase())) return true;
+  if (/^(list|statement|option|column|passage|question|section|part|group|case|table|figure)[-–]?[ivx]+$/i.test(w)) return true;
+  if (/^[A-Z]\d+$/.test(w)) return true;
+  if (COMMON_WORD_SUFFIX.test(w)) return true;
+  return false;
 }
+
 function htmlText(html) {
-  return html.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ').replace(/<svg[\s\S]*?<\/svg>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ').replace(/\s+/g, ' ').trim();
+  return html.replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<svg[\s\S]*?<\/svg>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&[a-z#0-9]+;/gi, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
 }
+
 function walk(dir, out) {
-  let ents; try { ents = fs.readdirSync(dir, { withFileTypes: true }); } catch (e) { return; }
+  let ents;
+  try { ents = fs.readdirSync(dir, { withFileTypes: true }); } catch (e) { return; }
   for (const e of ents) {
     const f = path.join(dir, e.name);
     if (e.isDirectory()) walk(f, out);
     else if (e.name.endsWith('.html') && /lesson-.*\.html$/.test(e.name)) out.push(f);
   }
 }
+
+function cleanPhrase(p) {
+  let s = String(p || '').replace(/\s+/g, ' ').trim();
+  // strip leading instruction / article words repeatedly
+  for (let i = 0; i < 3; i++) {
+    const m = /^([A-Za-z][A-Za-z'’-]*)\s+(.*)$/.exec(s);
+    if (!m) break;
+    const first = m[1].toLowerCase();
+    if (STOP_WORDS.has(first) || COMMON_CAP.has(first)) s = m[2];
+    else break;
+  }
+  return s.replace(/^[\s,.;:()]+|[\s,.;:()]+$/g, '');
+}
+
+function candidateTerms(text) {
+  const s = String(text || '').replace(/\s+/g, ' ').trim();
+  const out = new Set();
+  // Years (historical / policy dates) are strong knowledge signals.
+  for (const m of s.matchAll(/\b(1[5-9]\d\d|20\d\d)\b/g)) out.add(m[0]);
+  // Acronyms / short capitalised codes (BNSS, TPDS, UNESCO, L1...)
+  for (const m of s.matchAll(/\b[A-Z][A-Z0-9]{1,7}\b/g)) {
+    const t = m[0];
+    if (/^(I|II|III|IV|V|VI|VII|VIII|IX|X|XI|XII|A|B|C|D|P|Q|R|S|T|U|V|W|X|Y|Z)$/.test(t)) continue;
+    if (/^\d+$/.test(t)) continue;
+    if (/^[A-Z]\d+$/.test(t)) continue;
+    if (t.length >= 3 || /^[A-Z]{2}$/.test(t)) out.add(t);
+  }
+  // Capitalised phrases, including connector words: "Gateway of India",
+  // "National Food Security Act", "Bhanubhakta Acharya".
+  const phraseRe = /\b[A-Z][A-Za-z0-9'’-]+(?:\s+(?:(?:of|the|and|for|on|in|de|da|van|von)\s+)?[A-Z][A-Za-z0-9'’-]+)*\b/g;
+  for (const m of s.matchAll(phraseRe)) {
+    const raw = m[0].replace(/\s+/g, ' ').trim();
+    const cleaned = cleanPhrase(raw);
+    if (!cleaned) continue;
+    const words = cleaned.split(/\s+/);
+    if (words.length >= 2) {
+      if (words.every((w) => STOP_WORDS.has(w.toLowerCase()) || COMMON_CAP.has(w.toLowerCase()))) continue;
+      if (cleaned.length >= 5) out.add(cleaned);
+    } else {
+      const w = words[0];
+      const lw = w.toLowerCase();
+      if (w.length < 4) continue;
+      if (isNoiseSingle(w)) continue;
+      // require an interior capital or a recognisable proper-noun shape
+      if (!/^[A-Z][a-z]{2,}/.test(w)) continue;
+      out.add(w);
+    }
+  }
+  // Drop numeric-only and pure-unit tokens; drop years that are just part of
+  // an arithmetic question would already be skipped by section.
+  return [...out].filter((t) => !/^\d+(?:\.\d+)?\s*(?:cm|mm|km|m|kg|g|%|percent|crore|lakh|million|billion|hours?|years?)?$/i.test(t) || /^(1[5-9]\d\d|20\d\d)$/.test(t));
+}
+
+const FUNCTION_WORDS = new Set(('the a an and or of in on for to from by with as is are was were be been being that this these those it its their his her they them we our you your which who whom whose what when where why how not no nor but if then than so such can could may might must shall should will would do does did done have has had having into about over under between among during before after above below up down out off again further once here there all any both each few more most other some only own same too very just also').split(/\s+/));
+
+const GENERIC_WORDS = new Set(('national state indian india government act scheme yojana mission report committee commission court supreme ministry department council board policy plan programme program system order rule rules law laws rights development welfare service services authority institution institutions bank committee').split(/\s+/));
+
+function isCovered(term, text) {
+  const t = term.toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, ' ').trim();
+  if (!t) return true;
+  if (text.includes(t)) return true;
+  // Multi-word entity: accept if every distinctive content word appears
+  // somewhere in the course text (wording/order may differ in teaching).
+  const words = t.split(/\s+/).filter((w) => w.length >= 4 && !FUNCTION_WORDS.has(w) && !GENERIC_WORDS.has(w));
+  if (words.length >= 1 && words.every((w) => text.includes(w))) return true;
+  return false;
+}
+
 function main() {
   if (!fs.existsSync(PAPER_DIR)) { console.log('[paper-gaps] no papers-data'); process.exit(0); }
   const courseCache = {};
   function courseText(folder) {
-    if (courseCache[folder]) return courseCache[folder];
+    if (courseCache[folder] !== undefined) return courseCache[folder];
     const dir = path.join(ROOT, folder, 'course');
     const files = [];
     walk(dir, files);
@@ -56,9 +148,12 @@ function main() {
   }
   const files = fs.readdirSync(PAPER_DIR).filter((f) => f.endsWith('.json')).sort();
   const byExam = {};
+  const byTerm = {};
   const gaps = [];
+  let questionsScanned = 0;
   for (const f of files) {
-    let data; try { data = JSON.parse(fs.readFileSync(path.join(PAPER_DIR, f), 'utf8')); } catch (e) { continue; }
+    let data;
+    try { data = JSON.parse(fs.readFileSync(path.join(PAPER_DIR, f), 'utf8')); } catch (e) { continue; }
     const folder = data.folder || '';
     if (!folder || !fs.existsSync(path.join(ROOT, folder, 'course'))) continue;
     const text = courseText(folder);
@@ -66,26 +161,63 @@ function main() {
     const qs = Array.isArray(data.questions) ? data.questions : [];
     let flagged = 0;
     for (const q of qs) {
+      const section = String(q.section || '');
+      if (SKIP_SECTION.test(section)) continue;
       const qtext = String(q.text || q.question || '');
       if (qtext.length < 12) continue;
-      const terms = keyTerms(qtext);
-      const missing = terms.filter((t) => !text.includes(t.toLowerCase()));
-      const significant = terms.filter((t) => /^[A-Z]/.test(t) || /\d/.test(t));
-      // Flag when at least two significant entities are absent (single common
-      // words can be phrasing noise); a missing proper noun with a number is
-      // a strong signal of an uncovered fact.
-      const strong = missing.filter((t) => significant.includes(t));
-      if (strong.length >= 2 || (strong.length >= 1 && /\d/.test(strong[0]))) {
+      // Data-interpretation questions carry their own table/figure data; the
+      // table headers are not syllabus topics.
+      if (/\b(table below|as per the table|given table|following table|table given|graph below|chart below)\b/i.test(qtext)) continue;
+      questionsScanned++;
+      const terms = candidateTerms(qtext);
+      const missing = terms.filter((t) => !isCovered(t, text));
+      // Strong signal: a missing entity with >= 2 words, an acronym, a year,
+      // or a single proper noun alongside another missing entity.
+      const strong = missing.filter((t) => {
+        if (/^(1[5-9]\d\d|20\d\d)$/.test(t)) return true;
+        if (/^[A-Z0-9]{2,}$/.test(t) && !/^[A-Z][a-z]/.test(t)) return true;
+        if (t.split(/\s+/).length >= 2) return true;
+        return true;
+      });
+      if (strong.length >= 1) {
         flagged++;
-        gaps.push({ exam: folder, paper: f, q: q.q || null, section: q.section || '', text: qtext.replace(/\s+/g, ' ').slice(0, 280), missing: strong.slice(0, 6) });
+        for (const t of strong) byTerm[t] = (byTerm[t] || 0) + 1;
+        gaps.push({
+          exam: folder,
+          paper: f,
+          q: q.q || null,
+          section,
+          text: qtext.replace(/\s+/g, ' ').slice(0, 280),
+          missing: strong.slice(0, 6),
+        });
       }
     }
-    byExam[folder] = (byExam[folder] || 0) + flagged;
+    if (flagged) byExam[folder] = (byExam[folder] || 0) + flagged;
   }
-  const report = { generatedAt: new Date().toISOString(), papersScanned: files.length, gaps: gaps.length, byExam, sample: gaps.slice(0, 80) };
+  gaps.sort((a, b) => {
+    const pa = SECTION_PRIORITY[a.exam] === undefined ? 9 : SECTION_PRIORITY[a.exam];
+    const pb = SECTION_PRIORITY[b.exam] === undefined ? 9 : SECTION_PRIORITY[b.exam];
+    if (pa !== pb) return pa - pb;
+    if (a.exam !== b.exam) return a.exam.localeCompare(b.exam);
+    if (a.paper !== b.paper) return a.paper.localeCompare(b.paper);
+    return (a.q || 0) - (b.q || 0);
+  });
+  const topTerms = Object.entries(byTerm).sort((a, b) => b[1] - a[1]).slice(0, 40).map(([term, count]) => ({ term, count }));
+  const report = {
+    generatedAt: new Date().toISOString(),
+    papersScanned: files.length,
+    questionsScanned,
+    gaps: gaps.length,
+    byExam,
+    topMissingTerms: topTerms,
+    sample: gaps.slice(0, 120),
+  };
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
   fs.writeFileSync(OUT, JSON.stringify(report, null, 2) + '\n', 'utf8');
-  fs.writeFileSync(QUEUE, JSON.stringify({ generatedAt: report.generatedAt, count: gaps.length, queue: gaps.slice(0, 300) }, null, 2) + '\n', 'utf8');
-  console.log('[paper-gaps] papers=' + files.length + ' flagged=' + gaps.length + ' byExam=' + JSON.stringify(byExam).slice(0, 300));
+  fs.writeFileSync(QUEUE, JSON.stringify({ generatedAt: report.generatedAt, count: gaps.length, queue: gaps.slice(0, 500) }, null, 2) + '\n', 'utf8');
+  console.log('[paper-gaps] papers=' + files.length + ' questions=' + questionsScanned + ' flagged=' + gaps.length + ' byExam=' + JSON.stringify(byExam).slice(0, 300));
+  console.log('[paper-gaps] top missing terms: ' + topTerms.slice(0, 12).map((x) => x.term + '(' + x.count + ')').join(', '));
 }
+
 if (require.main === module) main();
+module.exports = { candidateTerms, isCovered };
