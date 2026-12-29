@@ -79,9 +79,51 @@ function cleanPhrase(p) {
   return s.replace(/^[\s,.;:()]+|[\s,.;:()]+$/g, '');
 }
 
+const NUM_WORDS = {
+  one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10,
+  eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19,
+  twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90,
+};
+const ORDINAL_WORDS = {
+  first: 1, second: 2, third: 3, fourth: 4, fifth: 5, sixth: 6, seventh: 7, eighth: 8, ninth: 9, tenth: 10,
+  eleventh: 11, twelfth: 12, thirteenth: 13, fourteenth: 14, fifteenth: 15, sixteenth: 16, seventeenth: 17, eighteenth: 18, nineteenth: 19,
+  twentieth: 20, thirtieth: 30, fortieth: 40, fiftieth: 50, sixtieth: 60, seventieth: 70, eightieth: 80, ninetieth: 90,
+};
+
+// "Forty-fourth Amendment" -> "44th Amendment", "Hundred and Twenty-Eighth"
+// -> "128th". Lessons write digits, question papers often write words.
+function normalizeNumbers(s) {
+  const ordinal = '(?:st|nd|rd|th)';
+  const W = '(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|eleventh|twelfth|thirteenth|fourteenth|fifteenth|sixteenth|seventeenth|eighteenth|nineteenth|twentieth|thirtieth|fortieth|fiftieth|sixtieth|seventieth|eightieth|ninetieth)';
+  const re = new RegExp('\\b(' + W + '(?:[\\s-]+(?:and[\\s-]+)?' + W + ')*)((?:st|nd|rd|th)?)\\b', 'gi');
+  return String(s || '').replace(re, (full, words, suffix) => {
+    const parts = words.toLowerCase().split(/[\s-]+/).filter((w) => w && w !== 'and');
+    let total = 0;
+    let current = 0;
+    let lastOrdinalWord = '';
+    for (const p of parts) {
+      if (p === 'hundred') { current = (current || 1) * 100; total += current; current = 0; lastOrdinalWord = ''; }
+      else if (ORDINAL_WORDS[p]) { current += ORDINAL_WORDS[p]; lastOrdinalWord = p; }
+      else if (NUM_WORDS[p]) { current += NUM_WORDS[p]; lastOrdinalWord = ''; }
+    }
+    total += current;
+    if (!total) return full;
+    if (suffix) return total + suffix.toLowerCase();
+    if (lastOrdinalWord) {
+      const om = /(st|nd|rd|th)$/.exec(lastOrdinalWord);
+      return total + (om ? om[1] : 'th');
+    }
+    return String(total);
+  });
+}
+
 function candidateTerms(text) {
-  const s = String(text || '').replace(/\s+/g, ' ').trim();
+  const s = normalizeNumbers(String(text || '')).replace(/\s+/g, ' ').trim();
   const out = new Set();
+  // Ordinal amendments / committees written as digits after normalisation.
+  for (const m of s.matchAll(/\b(\d{1,3}(?:st|nd|rd|th)\s+(?:Amendment|Schedule|Plan|Finance Commission|Report))\b/gi)) {
+    out.add(m[1]);
+  }
   // Years (historical / policy dates) are strong knowledge signals.
   for (const m of s.matchAll(/\b(1[5-9]\d\d|20\d\d)\b/g)) out.add(m[0]);
   // Acronyms / short capitalised codes (BNSS, TPDS, UNESCO, L1...)
@@ -101,7 +143,7 @@ function candidateTerms(text) {
     if (!cleaned) continue;
     const words = cleaned.split(/\s+/);
     if (words.length >= 2) {
-      if (words.every((w) => STOP_WORDS.has(w.toLowerCase()) || COMMON_CAP.has(w.toLowerCase()))) continue;
+      if (words.every((w) => STOP_WORDS.has(w.toLowerCase()) || COMMON_CAP.has(w.toLowerCase()) || GENERIC_WORDS.has(w.toLowerCase()))) continue;
       if (cleaned.length >= 5) out.add(cleaned);
     } else {
       const w = words[0];
@@ -120,7 +162,7 @@ function candidateTerms(text) {
 
 const FUNCTION_WORDS = new Set(('the a an and or of in on for to from by with as is are was were be been being that this these those it its their his her they them we our you your which who whom whose what when where why how not no nor but if then than so such can could may might must shall should will would do does did done have has had having into about over under between among during before after above below up down out off again further once here there all any both each few more most other some only own same too very just also').split(/\s+/));
 
-const GENERIC_WORDS = new Set(('national state indian india government act scheme yojana mission report committee commission court supreme ministry department council board policy plan programme program system order rule rules law laws rights development welfare service services authority institution institutions bank committee').split(/\s+/));
+const GENERIC_WORDS = new Set(('national state indian india government act amendment bill scheme yojana mission report committee commission court supreme ministry department council board policy plan programme program system order rule rules law laws rights development welfare service services authority institution institutions bank table figure graph chart question answer option options statement statement-ii passage').split(/\s+/));
 
 function isCovered(term, text) {
   const t = term.toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, ' ').trim();
@@ -220,4 +262,4 @@ function main() {
 }
 
 if (require.main === module) main();
-module.exports = { candidateTerms, isCovered };
+module.exports = { candidateTerms, isCovered, normalizeNumbers };
