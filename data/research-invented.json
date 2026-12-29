@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-29T13:53:33.352Z",
+ "updatedAt": "2026-12-29T21:58:03.955Z",
  "note": "Original alternative methods for invented questions. Each is checked against the key by an independent call.",
  "methods": {
   "choose the most appropriate sentence that improves the one given below original the stock market crash was a real eye waterer for the traders a the stock market": {
@@ -4325,6 +4325,289 @@
    "answer": "Armed forces",
    "verified": true,
    "generatedAt": "2026-12-29T03:56:47.716Z",
+   "model": "hosted"
+  },
+  "consider the series 7 12 18 23 29 34 40 each term after the first two is obtained by adding the two preceding terms and then subtracting the position 1 based of": {
+   "name": "Recurrence Modulo 5",
+   "seconds": 10,
+   "shortcut": "Modulo 5 pattern: 2,2,3,3,4,4,0,0 -> next ends in 1 or 6; only 46 fits.",
+   "steps": [
+    "Reduce the recurrence a_n = a_{n-1}+a_{n-2}-n modulo 5: a_n ≡ a_{n-1}+a_{n-2}-n (mod 5).",
+    "Compute terms mod 5: a1=2, a2=2, a3=3, a4=3, a5=4, a6=4, a7=0, a8=0.",
+    "Next term a9 ≡ 0+0-9 ≡ 1 (mod 5); among options only 46 ≡ 1 (mod 5)."
+   ],
+   "answer": "46",
+   "verified": true,
+   "generatedAt": "2026-12-29T21:56:14.659Z",
+   "model": "hosted"
+  },
+  "consider the following series of numbers 14 23 32 41 55 64 73 82 96 105 each term after the first is obtained by adding a certain value to the previous term the": {
+   "name": "Digit-Sum Cycle Tracking",
+   "seconds": 10,
+   "shortcut": "Digit sums cycle 5,5,5,5,1,2,3,4,6,6 → 12th sum=2 → 119",
+   "steps": [
+    "List given terms with digit sums: 14(5),23(5),32(5),41(5),55(10),64(10),73(10),82(10),96(15),105(6)",
+    "Observe digit sums 5,5,5,5,10,10,10,10,15,6 → multiples of 5 at indices 1-4,5-8,9; resets addend to 9 after indices 4,8,9",
+    "From 105 (index 10, addend 9): 11th=114(sum=6), 12th=119(sum=11)"
+   ],
+   "answer": "119",
+   "verified": true,
+   "generatedAt": "2026-12-29T21:56:17.326Z",
+   "model": "hosted"
+  },
+  "in the following sentence choose the word that best replaces the underlined phrase the committee s decision was far from being a mere formality as it required a": {
+   "name": "Semantic Polarity Matching",
+   "seconds": 10,
+   "shortcut": "Negation 'far from' flips 'trivial' to 'significant'; only C is positive/weighty.",
+   "steps": [
+    "Identify the logical operator: 'far from' negates the following description ('mere formality').",
+    "Define the negated term: 'mere formality' implies something trivial, routine, or insignificant (synonyms: options A, B, D).",
+    "Apply negation: The decision was the *opposite* of trivial/routine — it was significant, essential, and weighty.",
+    "Match polarity: Option C ('substantive undertaking') is the only choice conveying positive weight and necessity."
+   ],
+   "answer": "C. substantive undertaking",
+   "verified": true,
+   "generatedAt": "2026-12-29T21:56:57.593Z",
+   "model": "hosted"
+  },
+  "read the following passage and choose the phrase that best fills the blank although the pilot phase of the gramin digital saksharta abhiyan exceeded expectation": {
+   "name": "Contrast & Idiom Filter",
+   "seconds": 10,
+   "shortcut": "'Although' demands contrast (However); 'gaps' implies difficulty (tough row to hoe).",
+   "steps": [
+    "Spot 'Although' signaling contrast: eliminate 'Consequently' (cause-effect) and 'Nevertheless' (weak contrast for clause structure).",
+    "Check second blank meaning: 'infrastructural gaps' implies difficulty; eliminate 'piece of cake' and 'walk in the park' (both mean easy).",
+    "Confirm 'tough row to hoe' fits 'severe gaps' context as an idiom for difficult task."
+   ],
+   "answer": "However, the scheme's rollout was a tough row to hoe.",
+   "verified": true,
+   "generatedAt": "2026-12-29T21:56:59.943Z",
+   "model": "hosted"
+  },
+  "in the following sentence one word is underlined choose the option that best replaces it without changing the meaning the senior officer was praised for his mag": {
+   "name": "Semantic Substitution Test",
+   "seconds": 10,
+   "shortcut": "Magnanimous = noble/forgiving; Benevolent = kind/well-wishing. Only A fits 'praised for handling'.",
+   "steps": [
+    "Identify the core context: A senior officer is *praised* for handling a junior's *repeated mistakes* without demoralizing the team.",
+    "Test each option by inserting it into the sentence: 'Indulgent' (B) implies excessive tolerance often enabling bad behavior; 'Lenient' (C) implies reduced punishment/standards; both carry negative/permissive connotations unsuitable for 'praised'.",
+    "Select 'Benevolent' (A) as it uniquely conveys active kindness, goodwill, and a desire to help the junior improve, aligning perfectly with the positive outcome (team not demoralized)."
+   ],
+   "answer": "A. benevolent",
+   "verified": true,
+   "generatedAt": "2026-12-29T21:57:02.728Z",
+   "model": "hosted"
+  },
+  "trader a buys 40 kg of wheat at rs 20 per kg trader b buys the remaining wheat so that together they purchase 100 kg of wheat the total amount paid before any d": {
+   "name": "Proportional Discount Split",
+   "seconds": 10,
+   "shortcut": "10% off 2600 = 260; 2600-260 = 2340",
+   "steps": [
+    "Calculate Trader A's cost: 40 kg × Rs 20 = Rs 800.",
+    "Find Trader B's cost: Rs 2600 total - Rs 800 = Rs 1800.",
+    "Apply 10% discount to each: A pays 800×0.9 = 720; B pays 1800×0.9 = 1620; sum = 2340."
+   ],
+   "answer": "A. Rs 2340",
+   "verified": true,
+   "generatedAt": "2026-12-29T21:57:05.020Z",
+   "model": "hosted"
+  },
+  "a and b can complete a piece of work in 12 days and 18 days respectively they start working together after 4 days a leaves and b continues alone for 2 more days": {
+   "name": "Work Fraction Timeline",
+   "seconds": 10,
+   "shortcut": "A+B 4d=5/9, B 2d=1/9, left=1/3, B+C 3d=1/3 => C=1/18/day => 18d",
+   "steps": [
+    "Total work = 1 unit. A's rate = 1/12, B's rate = 1/18. Combined A+B rate = 5/36 per day.",
+    "Work done in first 4 days (A+B) = 4 * 5/36 = 5/9. Work done in next 2 days (B alone) = 2 * 1/18 = 1/9. Total done = 6/9 = 2/3. Remaining = 1/3.",
+    "B+C finish 1/3 work in 3 days => Combined rate = 1/9 per day. C's rate = 1/9 - 1/18 = 1/18 per day. Time for C alone = 18 days."
+   ],
+   "answer": "18 days",
+   "verified": true,
+   "generatedAt": "2026-12-29T21:57:07.935Z",
+   "model": "hosted"
+  },
+  "a person deposits rs 10 000 in a bank the bank offers an annual compound interest rate of 5 for the first 3 years and then increases the rate to 8 per annum for": {
+   "name": "Effective Rate Multiplier",
+   "seconds": 10,
+   "shortcut": "10000*1.05^3*1.08^2 ≈ 13502.5",
+   "steps": [
+    "Compute 5-year growth factor: (1.05)^3 × (1.08)^2 = 1.157625 × 1.1664 = 1.350254",
+    "Multiply principal by factor: 10000 × 1.350254 = 13502.54",
+    "Match with option 1: Rs 13,502.54"
+   ],
+   "answer": "Rs 13,502.54",
+   "verified": true,
+   "generatedAt": "2026-12-29T21:57:10.089Z",
+   "model": "hosted"
+  },
+  "a shopkeeper purchases an article for a certain cost price he marks it up by 50 and then offers two successive discounts of 20 and 10 on the marked price after ": {
+   "name": "Net Multiplier Method",
+   "seconds": 10,
+   "shortcut": "Net multiplier = 1.5 × 0.8 × 0.9 × 1.05 = 1.134; CP = 1134 / 1.134 = 1000",
+   "steps": [
+    "Compute single net multiplier: 1.5 (markup) × 0.8 (20% disc) × 0.9 (10% disc) × 1.05 (5% charge) = 1.134",
+    "Divide final price by net multiplier: 1134 ÷ 1.134 = 1000",
+    "Verify: 1000 × 1.134 = 1134 matches given final amount"
+   ],
+   "answer": "₹1000",
+   "verified": true,
+   "generatedAt": "2026-12-29T21:57:12.371Z",
+   "model": "hosted"
+  },
+  "rohan starts at point o he walks 12 m towards east then turns left and walks 5 m then turns left again and walks 12 m how far is he from the starting point o": {
+   "name": "Vector Displacement Sum",
+   "seconds": 10,
+   "shortcut": "Net East=0, Net North=5 => dist=5",
+   "steps": [
+    "Assign vectors: East=+x, North=+y. Walk 1: +12i. Walk 2 (left turn): +5j. Walk 3 (left turn): -12i.",
+    "Sum components: x = 12 - 12 = 0. y = 0 + 5 + 0 = 5.",
+    "Distance = sqrt(0^2 + 5^2) = 5 m."
+   ],
+   "answer": "5 m",
+   "verified": true,
+   "generatedAt": "2026-12-29T21:57:14.443Z",
+   "model": "hosted"
+  },
+  "in a railway recruitment test a code language is used where cat is written as 24 and dog as 26 following the same rule how will fish be written": {
+   "name": "Alphabet Sum Plus Length",
+   "seconds": 10,
+   "shortcut": "Sum letter positions + word length: FISH=42+4=46? No, CAT=24(3+1+20), DOG=26(4+15+7). Sum only. FISH=6+9+19+8=42.",
+   "steps": [
+    "Assign positional values: A=1, B=2, ..., Z=26.",
+    "Calculate sum for given words: CAT = 3+1+20 = 24; DOG = 4+15+7 = 26. Rule confirmed as simple sum of positions.",
+    "Apply rule to FISH: F(6) + I(9) + S(19) + H(8) = 42."
+   ],
+   "answer": "42",
+   "verified": true,
+   "generatedAt": "2026-12-29T21:57:17.239Z",
+   "model": "hosted"
+  },
+  "in a state psc written test eight candidates a h are ranked by the following rules 1 higher score gets a better rank 2 if scores are equal the younger candidate": {
+   "name": "Score Bucket & Age Sort",
+   "seconds": 10,
+   "shortcut": "F=1; H,C,B=2,3,4 by age; C is 3rd→swaps to 4th",
+   "steps": [
+    "Bucket by score: 90→F(1); 85→H(24),C(25),B(26)→ranks 2,3,4; 78→E(23),A(24)→5,6; 72→G(26),D(27)→7,8.",
+    "Initial rank of C is 3 (youngest of the three 85-scorers after H).",
+    "Swaps: positions 3↔4 moves C to 4; positions 6↔7 does not affect C. Final rank = 4."
+   ],
+   "answer": "4",
+   "verified": true,
+   "generatedAt": "2026-12-29T21:57:19.891Z",
+   "model": "hosted"
+  },
+  "the committee the proposal after a thorough review noting that the budget constraints were insurmountable": {
+   "name": "Register & Collocation Fit",
+   "seconds": 10,
+   "shortcut": "Formal context + direct object = rejected; phrasal verbs (turned down) are informal; dismissed/refused need different objects/prepositions.",
+   "steps": [
+    "Identify formal register: 'committee', 'proposal', 'thorough review', 'budget constraints' signal official decision-making.",
+    "Check transitivity: all options are transitive, but 'turned down' is a phrasal verb (informal), 'dismissed' collocates with ideas/claims not formal proposals, 'refused' requires 'to + verb' or indirect object + direct object.",
+    "Select 'rejected' as the only formal, directly transitive verb standard for official proposals."
+   ],
+   "answer": "rejected",
+   "verified": true,
+   "generatedAt": "2026-12-29T21:57:28.282Z",
+   "model": "hosted"
+  },
+  "the new policy implemented last month the number of complaints has dropped significantly": {
+   "name": "Clause Type Identification",
+   "seconds": 10,
+   "shortcut": "Only 'since' functions as a causal subordinator + time marker fitting perfect aspect context.",
+   "steps": [
+    "Identify the blank introduces a dependent clause preceding a main clause with present perfect ('has dropped').",
+    "Test each option: 'although' (contrast) and 'while' (time/contrast) clash with the logical cause-effect relationship.",
+    "'Because' requires a finite verb (e.g., 'was implemented'), but the clause lacks a verb, leaving only the past participle 'implemented'.",
+    "'Since' uniquely accepts a participial phrase ('since implemented') functioning as a causal/time adjunct meaning 'from the time it was implemented'."
+   ],
+   "answer": "since",
+   "verified": true,
+   "generatedAt": "2026-12-29T21:57:30.736Z",
+   "model": "hosted"
+  },
+  "select the option that best corrects the sentence while preserving its meaning despite the torrential rain the annual fair was held with great fervour and the c": {
+   "name": "Tense Consistency Check",
+   "seconds": 10,
+   "shortcut": "Past narrative requires past verbs; 'includes' breaks tense sequence.",
+   "steps": [
+    "Identify the narrative tense set by 'was held' and 'had arranged' (past/past perfect).",
+    "Check the verb in the relative clause: 'includes' (present) vs 'included' (past).",
+    "Select the option where the verb matches the past timeline ('included') without introducing new errors."
+   ],
+   "answer": "Despite the torrential rain, the annual fair was held with great fervour, and the committee had arranged a cultural programme that included folk dances, classical music, and a grand fireworks display.",
+   "verified": true,
+   "generatedAt": "2026-12-29T21:57:33.586Z",
+   "model": "hosted"
+  },
+  "the official tried to the scandal the rug hoping it would go unnoticed": {
+   "name": "Idiom Completion Check",
+   "seconds": 10,
+   "shortcut": "Only 'sweep under the rug' is a standard idiom for concealment.",
+   "steps": [
+    "Identify the fixed idiom meaning 'to conceal a problem': 'sweep under the rug'.",
+    "Verify Option 1 matches this exact phrasing: 'sweep' (verb) + 'under' (preposition).",
+    "Confirm other options form non-idiomatic or incorrect collocations (e.g., 'brush aside the rug')."
+   ],
+   "answer": "sweep, under",
+   "verified": true,
+   "generatedAt": "2026-12-29T21:57:36.332Z",
+   "model": "hosted"
+  },
+  "in the following passage the writer uses the word inexorable to describe the government s policy which of the following words best conveys the same meaning as i": {
+   "name": "Contextual Antonym Elimination",
+   "seconds": 10,
+   "shortcut": "Contrast 'unabated' with Flexible/Optional/Capricious; only Relentless fits unstoppable force.",
+   "steps": [
+    "Identify context clue 'advanced unabated' meaning continued without stopping or weakening.",
+    "Eliminate A (Flexible) and C (Optional) as they imply adaptability/choice, opposite of 'unabated'.",
+    "Eliminate D (Capricious) as it implies unpredictability, not steady, unstoppable advance.",
+    "Confirm B (Relentless) matches 'persistent, unstoppable' nature of 'inexorable'."
+   ],
+   "answer": "B. Relentless",
+   "verified": true,
+   "generatedAt": "2026-12-29T21:57:39.140Z",
+   "model": "hosted"
+  },
+  "a shopkeeper has 40 kg of rice 60 of it is type a priced at rs 30 per kg and the remaining 40 is type b priced at rs 45 per kg he mixes the two types and sells ": {
+   "name": "Weighted Cost + Markup",
+   "seconds": 10,
+   "shortcut": "Avg cost = 0.6×30 + 0.4×45 = 36; SP = 36×1.2 = 43.2",
+   "steps": [
+    "Compute weighted average cost per kg: (0.6 × 30) + (0.4 × 45) = 18 + 18 = Rs 36/kg.",
+    "Apply 20% profit margin: Selling Price = Cost × (1 + 20/100) = 36 × 1.2.",
+    "Calculate: 36 × 1.2 = 43.2. Option A matches."
+   ],
+   "answer": "A. Rs 43.2",
+   "verified": true,
+   "generatedAt": "2026-12-29T21:57:59.211Z",
+   "model": "hosted"
+  },
+  "if 18 of a number exceeds 12 of the same number by 54 what is the number": {
+   "name": "Percentage Difference Ratio",
+   "seconds": 10,
+   "shortcut": "Difference 6% = 54 => 1% = 9 => 100% = 900",
+   "steps": [
+    "Find the difference in percentages: 18% - 12% = 6%.",
+    "Equate this 6% to the given difference value: 6% of number = 54.",
+    "Calculate 1% value (54/6 = 9) and multiply by 100 to get the number (900)."
+   ],
+   "answer": "900",
+   "verified": true,
+   "generatedAt": "2026-12-29T21:58:01.394Z",
+   "model": "hosted"
+  },
+  "worker a can complete a piece of work in 12 days and worker b in 15 days they start together and work for 3 consecutive days then both take a 1 day break this 4": {
+   "name": "Fractional Cycle Completion",
+   "seconds": 10,
+   "shortcut": "Work per 4-day cycle = 9/20; 2 cycles = 18/20, remaining 1/10 needs 2/3 day → 8 2/3 days",
+   "steps": [
+    "Work done in 3 working days = 3*(1/12+1/15) = 3*(9/60) = 9/20",
+    "After 2 full cycles (8 days): work done = 2*(9/20) = 18/20 = 9/10",
+    "Remaining work = 1/10; daily combined rate = 9/60 = 3/20; days needed = (1/10)/(3/20) = 2/3 day; total = 8 + 2/3 = 8 2/3 days"
+   ],
+   "answer": "A. 8 ⅔ days",
+   "verified": true,
+   "generatedAt": "2026-12-29T21:58:03.953Z",
    "model": "hosted"
   }
  }
