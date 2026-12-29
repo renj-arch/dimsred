@@ -339,8 +339,50 @@ function thinSet() {
 }
 function itemThin(item) {
   var s = thinSet();
-  for (var i = 0; i < (item.users || []).length; i++) { if (s[item.users[i].dir + '|' + item.mk]) return true; }
+  var pg = paperGapSet();
+  for (var i = 0; i < (item.users || []).length; i++) {
+    var dir = item.users[i].dir;
+    if (s[dir + '|' + item.mk] || pg[dir]) return true;
+  }
   return false;
+}
+
+// Paper-gap evidence from data/paper-gap-queue.json (built by
+// audit-paper-lesson-gaps.js): actual exam-paper questions whose key entities
+// are absent from the course. Those lessons are prioritised and the prompt is
+// told the exact missing terms so the writer covers them (or leaves them to
+// the right lesson) instead of producing another generic chapter.
+var _paperGapCache = null;
+function paperGapData() {
+  if (_paperGapCache) return _paperGapCache;
+  _paperGapCache = {};
+  try {
+    var q = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'paper-gap-queue.json'), 'utf8'));
+    (q.queue || []).forEach(function (g) {
+      var exam = g.exam;
+      if (!exam) return;
+      var terms = _paperGapCache[exam] || (_paperGapCache[exam] = {});
+      (g.missing || []).forEach(function (t) { terms[t] = (terms[t] || 0) + 1; });
+    });
+  } catch (e) { /* no queue yet: no boost */ }
+  return _paperGapCache;
+}
+function paperGapSet() {
+  var data = paperGapData();
+  var out = {};
+  Object.keys(data).forEach(function (k) { out[k] = 1; });
+  return out;
+}
+function paperGapHints(gap) {
+  var data = paperGapData();
+  var seen = {}, terms = [];
+  (gap.users || []).forEach(function (u) {
+    var counts = data[u.dir] || {};
+    Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; }).forEach(function (t) {
+      if (!seen[t]) { seen[t] = 1; terms.push(t); }
+    });
+  });
+  return terms.slice(0, 25).join(', ');
 }
 
 // Thin lessons: content exists but is a brief stub. The enrich role rewrites
@@ -787,6 +829,12 @@ function theoryPrompt(gap) {
     '',
     'Do not append a practice-question JSON or a ===QUESTIONS=== marker; practice questions are generated in a separate pass.'
   ];
+  var pgHints = paperGapHints(gap);
+  if (pgHints) {
+    lines.push('');
+    lines.push('PAPER-GAP EVIDENCE (terms from actual exam-paper questions that no lesson in this exam currently covers): ' + pgHints + '.');
+    lines.push('If any of these belong to this lesson\'s scope, cover them accurately with verified facts. If they belong to another lesson, do not pad this lesson with them. Never invent facts to match a term.');
+  }
 
   if (gap.role === 'enrich') {
     lines.push('');
@@ -939,6 +987,12 @@ function deepenPrompt(gap) {
     '',
     'Do not append a practice-question JSON or a ===QUESTIONS=== marker; practice questions are generated in a separate pass.'
   ];
+  var pgHints = paperGapHints(gap);
+  if (pgHints) {
+    lines.push('');
+    lines.push('PAPER-GAP EVIDENCE (terms from actual exam-paper questions that no lesson in this exam currently covers): ' + pgHints + '.');
+    lines.push('If any of these belong to this lesson\'s scope, add verified sections on them. If they belong to another lesson, do not pad this lesson with them. Never invent facts to match a term.');
+  }
   return lines.join('\n');
 }
 
