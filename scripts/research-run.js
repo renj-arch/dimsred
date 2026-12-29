@@ -181,6 +181,7 @@ function inventorPrompt(q, answer) {
     '- "seconds" is a realistic integer 1-60: how long a prepared student really needs. Do not give every method the same value.',
     '- Every method must end at the verified answer above; "final" must be that option letter.',
     '- Do NOT claim a method is world-first, never known, unprecedented or patented.',
+    '- EXAM SERIOUSNESS (Research Team): the student is preparing for a high-stakes exam and loses marks for every missing or wrong method. Check every step against the verified answer; if no genuine shortcut exists, say so honestly instead of padding. A wrong method is worse than no shortcut.',
     '- CLASSICAL METHODS (optional): you may use one of the classical techniques below when it genuinely replaces a longer calculation - e.g. numbers near 100 with Nikhilam, 3-4-5 triangles with Gougu, remainder puzzles with Sunzi/CRT, similar triangles with Euclid, proportion with trairashika. Tag it with "source" (e.g. "Vedic Nikhilam", "Euclid", "Sunzi CRT", "Gougu"). Never relabel an ordinary textbook step as Vedic or classical; if no classical method is actually faster, omit "source".',
     '- VISUAL (optional): if a compact ASCII diagram, number line, bar model, grid or cancellation layout makes a method easier to follow, include it as "visual" (plain text, <= 1000 characters). Omit "visual" when the steps are already clear.',
     '',
