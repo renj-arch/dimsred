@@ -178,9 +178,11 @@ function isCovered(term, text) {
   const t = normSurface(term).toLowerCase().trim();
   if (!t) return true;
   if (text.includes(t)) return true;
+  const t2 = t.replace(/-/g, ' ');
+  if (t2 !== t && text.includes(t2)) return true;
   // Multi-word entity: accept if every distinctive content word appears
   // somewhere in the course text (wording/order may differ in teaching).
-  const words = t.split(/\s+/).map((w) => w.replace(/^[^a-z0-9]+|[^a-z0-9]+$/g, '')).filter((w) => w.length >= 4 && !FUNCTION_WORDS.has(w) && !GENERIC_WORDS.has(w));
+  const words = t2.split(/[^a-z0-9]+/).filter((w) => w.length >= 4 && !FUNCTION_WORDS.has(w) && !GENERIC_WORDS.has(w));
   if (words.length >= 1 && words.every((w) => text.includes(w))) return true;
   return false;
 }
