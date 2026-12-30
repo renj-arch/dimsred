@@ -1,16 +1,47 @@
 {
  "meta": {
-  "generatedAt": "2026-12-23T07:52:08.473Z",
+  "generatedAt": "2026-12-30T08:43:53.064Z",
   "model": "qwen3.5:9b",
   "note": "Unreviewed improvement suggestions written by the site's own runner model. The owner approves by filing one as a GitHub issue — nothing is implemented automatically.",
   "count": 60,
   "lastAttempt": {
-   "at": "2026-12-29T08:51:06.496Z",
-   "ok": false,
-   "error": "local Ollama is not reachable at 127.0.0.1:11434 (this runner has no local model installed)"
+   "at": "2026-12-30T08:43:53.064Z",
+   "ok": true,
+   "count": 3,
+   "dropped": 0
   }
  },
  "proposals": [
+  {
+   "id": "prp-my9w1pwo-1",
+   "at": "2026-12-30T08:43:53.064Z",
+   "title": "Address critical items on the fault board",
+   "why": "The fault board currently lists 79 critical and 44 warn items out of 135 unchanged faults.",
+   "idea": "Review the fault board logs on the runner to triage and resolve the 79 critical warnings and errors, reducing overall site noise and improving stability.",
+   "effort": "medium",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-my9w1pwo-2",
+   "at": "2026-12-30T08:43:53.064Z",
+   "title": "Unfreeze mains page AI batch generation",
+   "why": "The mains page has 269 frozen items with the last writer attempt 53 days ago on 2026-11-07.",
+   "idea": "Trigger or resume the scheduled mains-fresh pipeline to generate fresh items using the local qwen3.5:9b model and pipe them into the mains bank.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-my9w1pwo-3",
+   "at": "2026-12-30T08:43:53.064Z",
+   "title": "Add browser test flow-skipped remediation",
+   "why": "Browser tests report a flow-skipped issue on the Homepage due to no visible Next button preventing quiz flow exercises.",
+   "idea": "Examine the homepage quiz initialization script to ensure the Next button element is rendered properly when questions load, allowing browser test coverage to succeed.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
   {
    "id": "prp-mxzu47q1-1",
    "at": "2026-12-23T07:52:08.473Z",
@@ -578,36 +609,6 @@
    "why": "The on‑demand mental‑batch lane has 1 recent failure (hard cap 55 min) and overall 2 ok/1 fail, indicating timeout issues.",
    "idea": "Wrap the mental‑batch generation step in a retry loop with a reduced max‑tokens/temperature setting to finish within the 55 min cap; if still failing, fall back to selecting existing invented‑pool questions of matching difficulty and tag them as \"generated fallback\". Implement via a small Node script invoked in the on‑demand workflow.",
    "effort": "small",
-   "risk": "low",
-   "status": "new"
-  },
-  {
-   "id": "prp-mwkiahxp-2",
-   "at": "2026-11-17T09:44:51.277Z",
-   "title": "Increase invented pool coverage for hard/veryhard levels",
-   "why": "Invented pool holds 201 questions but only 33 hard and 27 veryhard items, limiting source material for high‑difficulty sets.",
-   "idea": "Run a scheduled GitHub Action that prompts the local qwen3.5 model to create additional hard and veryhard questions (target +20 each) using the existing template prompts, then append them to data/invented‑pool.json after passing the existing validation checks.",
-   "effort": "medium",
-   "risk": "medium",
-   "status": "new"
-  },
-  {
-   "id": "prp-mwkiahxp-3",
-   "at": "2026-11-17T09:44:51.277Z",
-   "title": "Expose Next button on homepage quiz flow for browser tests",
-   "why": "Browser test reports flow‑skipped on Homepage due to no visible Next button, causing 3 of 23 pages to miss quiz flow verification.",
-   "idea": "Add a CSS rule or small JS snippet that ensures the Next button is rendered and focusable on page load; update the homepage HTML to include an aria‑label for accessibility. Verify with a quick unit test in the CI workflow.",
-   "effort": "small",
-   "risk": "low",
-   "status": "new"
-  },
-  {
-   "id": "prp-mwkiahxp-4",
-   "at": "2026-11-17T09:44:51.277Z",
-   "title": "Add sanity check for tutor‑questions JSON array output",
-   "why": "Recent failures show tutor‑questions lane produced no JSON array or insufficient items (2 of 5 valid).",
-   "idea": "Insert a pre‑validation step in the tutor‑questions lane that parses the model output; if the result is not a JSON array with at least 3 items, automatically request a regeneration with a stricter prompt. Implement as a shell script called before committing the output.",
-   "effort": "medium",
    "risk": "low",
    "status": "new"
   }
