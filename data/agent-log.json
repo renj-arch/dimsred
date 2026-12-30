@@ -1,18 +1,6 @@
 {
  "runs": [
   {
-   "at": "2026-12-30T05:06:36.738Z",
-   "model": "qwen3.5:9b",
-   "totalFixes": 0,
-   "byAgent": [
-    {
-     "agent": "mainsfresh",
-     "count": 0
-    }
-   ],
-   "details": []
-  },
-  {
    "at": "2026-12-30T05:09:50.830Z",
    "model": "qwen3.5:9b",
    "totalFixes": 1,
@@ -301,18 +289,66 @@
    ]
   },
   {
-   "at": "2026-12-30T08:39:15.648Z",
+   "at": "2026-12-30T08:43:53.064Z",
    "model": "qwen3.5:9b",
-   "totalFixes": 0,
+   "totalFixes": 3,
+   "byAgent": [
+    {
+     "agent": "proposals",
+     "count": 3
+    }
+   ],
+   "details": [
+    {
+     "agent": "proposals",
+     "fixes": [
+      {
+       "kind": "proposal",
+       "fix": "Address critical items on the fault board",
+       "detail": "The fault board currently lists 79 critical and 44 warn items out of 135 unchanged faults.",
+       "text": "Review the fault board logs on the runner to triage and resolve the 79 critical warnings and errors, reducing overall site noise and improving stability."
+      },
+      {
+       "kind": "proposal",
+       "fix": "Unfreeze mains page AI batch generation",
+       "detail": "The mains page has 269 frozen items with the last writer attempt 53 days ago on 2026-11-07.",
+       "text": "Trigger or resume the scheduled mains-fresh pipeline to generate fresh items using the local qwen3.5:9b model and pipe them into the mains bank."
+      },
+      {
+       "kind": "proposal",
+       "fix": "Add browser test flow-skipped remediation",
+       "detail": "Browser tests report a flow-skipped issue on the Homepage due to no visible Next button preventing quiz flow exercises.",
+       "text": "Examine the homepage quiz initialization script to ensure the Next button element is rendered properly when questions load, allowing browser test coverage to succeed."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "2026-12-30T08:48:27.610Z",
+   "model": "qwen3.5:9b",
+   "totalFixes": 1,
    "byAgent": [
     {
      "agent": "mainsfresh",
-     "count": 0
+     "count": 1
     }
    ],
-   "details": []
+   "details": [
+    {
+     "agent": "mainsfresh",
+     "fixes": [
+      {
+       "page": "data/mains-fresh.json",
+       "kind": "mainsfresh",
+       "fix": "Shipped practice question ci-my9w7ea4-s1gj (gs1, 10 marks): The Scheduled Tribes and Other Traditional Forest Dwellers (Recognition of Forest Rights) Act, 2006 aimed to undo histor",
+       "model": "hosted"
+      }
+     ]
+    }
+   ]
   }
  ],
- "lastRun": "2026-12-30T08:39:15.648Z",
+ "lastRun": "2026-12-30T08:48:27.610Z",
  "model": "qwen3.5:9b"
 }
