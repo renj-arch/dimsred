@@ -45429,11 +45429,603 @@
       "solution": "Correct answer: material time derivative of strain energy density W.",
       "source": "course",
       "lesson": "jee/course/physics/lesson-work-energy-power.html"
+    },
+    {
+      "section": "Physics",
+      "text": "Match the thermodynamic processes in List-I with their corresponding correct analytical expressions for entropy change ($\\Delta S$) of an ideal gas (with constant molar heat capacity $C_v$) in List-2: List-I (Process) (A) Isothermal expansion from volume $V_1$ to $V_2$ (B) Isobaric heating from temperature $T_1$ to $T_2$ (C) Isochoric cooling from temperature $T_1$ to $T_2$ (D) Adiabatic reversible expansion from $(P_1, V_1)$ to $(P_2, V_2)$ List-II (Entropy Change $\\Delta S$) (1) $n C_v \\ln(T_2/T_1)$ (2) $n R \\ln(V_2/V_1)$ (3) Zero (4) $n C_p \\ln(T_2/T_1)$ Choose the correct match:",
+      "options": [
+        {
+          "label": "A",
+          "text": "A-(2), B-(4), C-(1), D-(3)",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "A-(2), B-(1), C-(4), D-(3)",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "A-(4), B-(2), C-(1), D-(3)",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "A-(2), B-(4), C-(3), D-(1)",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Adiabatic reversible process is isentropic, so D matches with (3) [Zero]. Look at the options: only option 0 and option 1 have D-(3). Next, Isothermal expansion ($\\Delta T = 0$) gives $\\Delta S = nR \\ln(V_2/V_1)$, so A matches with (2). This immediately isolates option 0. Detailed Step-by-Step: 1. For an isothermal process of an ideal gas: $\\Delta S = \\int \\frac{dQ}{T} = \\frac{1}{T} \\int dW = \\frac{p \\Delta V}{T} = nR \\ln(V_2/V_1)$. Thus, A $\\to$ (2). 2. For an isobaric process: $dQ = n C_p dT \\implies \\Delta S = \\int n C_p \\frac{dT}{T} = n C_p \\ln(T_2/T_1)$. Thus, B $\\to$ (4). 3. For an isochoric process: $dQ = n C_v dT \\implies \\Delta S = \\int n C_v \\frac{dT}{T} = n C_v \\ln(T_2/T_1)$. Thus, C $\\to$ (1). 4. For a reversible adiabatic process: $dQ_{rev} = 0 \\implies \\Delta S = 0$. Thus, D $\\to$ (3). Hence, the correct mapping is A-(2), B-(4), C-(1), D-(3).",
+      "topic": "Thermodynamics",
+      "difficulty": "medium",
+      "variant": "match",
+      "source": "model",
+      "model": "Gemini gemini-3.5-flash-lite",
+      "generatedAt": "2026-12-30T09:23:16.542Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {
+        "headers": [
+          "List-I (Process)",
+          "List-II (Entropy Change)"
+        ],
+        "rows": [
+          [
+            "(A) Isothermal expansion ($V_1 \\to V_2$)",
+            "(1) $n C_v \\ln(T_2/T_1)$"
+          ],
+          [
+            "(B) Isobaric heating ($T_1 \\to T_2$)",
+            "(2) $n R \\ln(V_2/V_1)$"
+          ],
+          [
+            "(C) Isochoric cooling ($T_1 \\to T_2$)",
+            "(3) Zero"
+          ],
+          [
+            "(D) Adiabatic reversible expansion",
+            "(4) $n C_p \\ln(T_2/T_1)$"
+          ]
+        ]
+      },
+      "chartData": null,
+      "id": 3291,
+      "q": 1321
+    },
+    {
+      "section": "Physics",
+      "text": "Assertion (A): When an unpolarized light beam is incident normally on a stack of ideal polarizers whose transmission axes are successively rotated by a small angle $\\theta$, the transmitted intensity drops significantly slower than predicted by Malus's law if $\\theta$ is very small. Reason (R): Malus's law applies strictly to the transmission of polarized light through a polarizer, and unpolarized light passing through the first polarizer becomes partially polarized with intensity $I_0/2$, after which successive relative rotations obey $I_n = I_{n-1} \\cos^2 \\theta$.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both (A) and (R) are true and (R) is the correct explanation of (A).",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "Both (A) and (R) are true but (R) is NOT the correct explanation of (A).",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "(A) is true but (R) is false.",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(A) is false and (R) is true.",
+          "correct": true
+        }
+      ],
+      "solution": "⚡ fastest method: Look at Assertion (A): it claims intensity drops *slower* than predicted by Malus's law for small angles. But by successive polarizers with small angles $\\cos^2\\theta \\approx (1-\\theta^2/2)^2 \\approx 1 - \\theta^2$, the drop is completely standard. Actually, let's evaluate the physical statement: unpolarized light through a polarizer of transmission axis $\\theta_1$ drops to $I_0/2$. Then successive axes rotated by $\\theta$ follow $I = \\frac{I_0}{2} \\cos^{2n}(\\theta)$. Assertion (A) is factually false because the intensity drop follows standard cosine-squared compounding, and there is no anomaly making it drop 'slower than predicted'. Reason (R) correctly states that Malus's law applies to polarized light and gives the $I_n = I_{n-1}\\cos^2\\theta$ relation. Detailed Step-by-Step: 1. Unpolarized light incident on a polarizer emerges with intensity $I_1 = I_0/2$ and is completely plane-polarized. 2. When this polarized light passes through subsequent polarizers oriented at successive angles $\\theta$, the transmitted intensity follows Malus's law precisely: $I = I_1 \\cos^{2N}(\\theta)$. 3. Assertion (A) states it drops significantly *slower* than predicted, which is incorrect; it drops exactly as predicted by Malus's law applied recursively. 4. Reason (R) accurately describes the initial reduction to $I_0/2$ and the subsequent application of Malus's law $I_n = I_{n-1} \\cos^2 \\theta$. Thus, (A) is false and (R) is true.",
+      "topic": "Wave Optics (Polarization)",
+      "difficulty": "hard",
+      "variant": "assertion-reason",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-30T09:23:53.189Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": null,
+      "chartData": null,
+      "id": 3292,
+      "q": 1322
+    },
+    {
+      "section": "Physics",
+      "text": "Identify the odd-one-out among the following characteristic phenomena associated with wave-particle duality and quantum mechanics: (A) Davisson-Germer electron diffraction experiment confirming de Broglie wavelength. (B) Compton scattering of X-rays by loosely bound electrons demonstrating particle momentum of photons. (C) Photoelectric effect showing discrete energy packets (photons) ejecting electrons instantaneously. (D) Classical Maxwellian continuous electromagnetic wave propagation through a refractive medium.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Davisson-Germer electron diffraction",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "Compton scattering",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "Photoelectric effect",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "Classical Maxwellian continuous wave propagation",
+          "correct": true
+        }
+      ],
+      "solution": "⚡ Fastest method: Options (A), (B), and (C) are landmark experimental proofs of quantum mechanics and wave-particle duality (matter waves, photon momentum, photon energy packets). Option (D) represents classical continuous electrodynamics, which fails to explain quantum phenomena. Detailed Step-by-Step: 1. Davisson-Germer experiment proved the wave nature of electrons via crystal diffraction ($\\lambda = h/p$). 2. Compton scattering proved that photons carry relativistic momentum $p = h\\nu/c$ and collide like particles. 3. Photoelectric effect established the quantum particle nature of light ($E = h\\nu$). 4. Classical Maxwellian wave propagation is strictly a classical continuum theory that treats light as continuous fields, making it the odd-one-out in the context of quantum mechanical dualities.",
+      "topic": "Dual Nature of Radiation and Matter",
+      "difficulty": "easy",
+      "variant": "odd-one",
+      "source": "model",
+      "model": "Gemini gemini-3.5-flash-lite",
+      "generatedAt": "2026-12-30T09:23:58.568Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": null,
+      "chartData": null,
+      "id": 3293,
+      "q": 1323
+    },
+    {
+      "section": "Physics",
+      "text": "Chronologically arrange the following monumental discoveries/experiments in physics from the earliest to the latest: (I) Discovery of X-rays by Wilhelm Roentgen (II) Discovery of the Electron by J.J. Thomson (III) Discovery of Natural Radioactivity by Henri Becquerel (IV) Discovery of the Neutron by James Chadwick Choose the correct chronological order:",
+      "options": [
+        {
+          "label": "A",
+          "text": "(I) $\\to$ (III) $\\to$ (II) $\\to$ (IV)",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "(I) $\\to$ (II) $\\to$ (III) $\\to$ (IV)",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "(III) $\\to$ (I) $\\to$ (II) $\\to$ (IV)",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(II) $\\to$ (I) $\\to$ (III) $\\to$ (IV)",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ fastest method: Recall the exact years: Roentgen discovered X-rays in late 1895 (I). Prompted by this, Becquerel discovered radioactivity in early 1896 while investigating uranium salts (III). J.J. Thomson discovered the electron via cathode rays in 1897 (II). James Chadwick discovered the neutron much later in 1932 (IV). Thus, the order is (I) $\\to$ (III) $\\to$ (II) $\\to$ (IV). Detailed Step-by-Step: 1. November 1895: Wilhelm Roentgen discovers X-rays (I). 2. February 1896: Henri Becquerel discovers natural radioactivity from uranium salts (III). 3. 1897: J.J. Thomson measures the charge-to-mass ratio and confirms the existence of the electron (II). 4. 1932: James Chadwick discovers the neutron via $\\alpha$-particle bombardment on beryllium (IV). 5. Combining these yields: (I) $\\to$ (III) $\\to$ (II) $\\to$ (IV).",
+      "topic": "Modern Physics",
+      "difficulty": "medium",
+      "variant": "chronology",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-30T09:24:01.232Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": null,
+      "chartData": null,
+      "id": 3294,
+      "q": 1324
+    },
+    {
+      "section": "Chemistry",
+      "text": "Given below are two statements: one is labelled as Assertion (A) and the other is labelled as Reason (R). Assertion (A): $Cr^{2+}$ is a strong reducing agent, whereas $Mn^{3+}$ is a strong oxidizing agent, even though both have a $d^4$ electronic configuration. Reason (R): $Cr^{2+}$ is converted to $Cr^{3+}$, which has a highly stable half-filled $t_{2g}^3$ configuration in aqueous medium, while $Mn^{3+}$ is converted to $Mn^{2+}$, which has a stable half-filled $d^5$ configuration. In the light of the above statements, choose the correct answer from the options given below:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both (A) and (R) are true and (R) is the correct explanation of (A)",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "Both (A) and (R) are true but (R) is NOT the correct explanation of (A)",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "(A) is true but (R) is false",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(A) is false but (R) is true",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Recall crystal field splitting ($t_{2g}$ vs $e_g$) in aqueous solutions for $d$-block cations. $Cr^{3+}$ ($d^3$) has half-filled $t_{2g}^3$ stability, driving oxidation of $Cr^{2+}$. $Mn^{2+}$ ($d^5$) has half-filled $3d^5$ stability, driving reduction of $Mn^{3+}$. Reason directly explains Assertion. Step-by-step detailed solution: 1. Electronic configurations of ions: - $Cr^{2+}$: $[Ar] 3d^4$ - $Mn^{3+}$: $[Ar] 3d^4$ 2. Oxidation/Reduction tendencies: - When $Cr^{2+}$ acts as a reducing agent, it loses an electron to form $Cr^{3+}$ ($3d^3$). In aqueous solution, octahedral coordination causes crystal field splitting into $t_{2g}$ and $e_g$. $Cr^{3+}$ has a $t_{2g}^3 e_g^0$ configuration, which is exceptionally stable because the lower-energy $t_{2g}$ subshell is half-filled. - When $Mn^{3+}$ acts as an oxidizing agent, it gains an electron to form $Mn^{2+}$ ($3d^5$). $Mn^{2+}$ possesses a half-filled $3d^5$ shell, giving it extra exchange-energy stability. 3. Conclusion: Both Assertion (A) and Reason (R) are correct, and (R) correctly explains why $Cr^{2+}$ prefers oxidation while $Mn^{3+}$ prefers reduction.",
+      "topic": "d- and f-Block Elements",
+      "difficulty": "hard",
+      "variant": "assertion-reason",
+      "source": "model",
+      "model": "Gemini gemini-3.8-flash",
+      "generatedAt": "2026-12-30T09:31:56.630Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": null,
+      "chartData": null,
+      "id": 3295,
+      "q": 1325
+    },
+    {
+      "section": "Chemistry",
+      "text": "Match the transition metal ions/complexes in Column I with their correct electronic configuration (in octahedral field) and magnetic behavior in Column II. Column I (A) [Fe(CN)₆]⁴⁻ (B) [CoF₆]³⁻ (C) [Ni(CN)₄]²⁻ (D) [Mn(CN)₆]³⁻ Column II (P) t₂g⁶ eg⁰, Diamagnetic (Q) t₂g⁴ eg², Paramagnetic (4 unpaired e⁻) (R) dsp², Square planar, Diamagnetic (S) t₂g⁴ eg⁰, Paramagnetic (2 unpaired e⁻) (T) t₂g⁵ eg⁰, Paramagnetic (1 unpaired e⁻) Select the correct matching code:",
+      "options": [
+        {
+          "label": "A",
+          "text": "A→P, B→Q, C→R, D→S",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "A→P, B→Q, C→R, D→T",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "A→Q, B→P, C→R, D→S",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "A→P, B→S, C→R, D→Q",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Anchor known pairs. CN⁻ is strong field → low spin. F⁻ is weak field → high spin. [Ni(CN)₄]²⁻ is d⁸ square planar (dsp²) diamagnetic → C→R fixed. [Fe(CN)₆]⁴⁻ is Fe²⁺ d⁶ low spin t₂g⁶ → diamagnetic → A→P. [CoF₆]³⁻ is Co³⁺ d⁶ high spin t₂g⁴ eg² → 4 unpaired → B→Q. [Mn(CN)₆]³⁻ is Mn³⁺ d⁴ low spin t₂g⁴ → 2 unpaired → D→S. Only Option 2 matches all. Full Solution: (A) [Fe(CN)₆]⁴⁻: Fe oxidation state +2 (d⁶). CN⁻ strong field ligand ⇒ Low spin octahedral. Configuration: t₂g⁶ eg⁰. All paired ⇒ Diamagnetic. Matches (P). (B) [CoF₆]³⁻: Co oxidation state +3 (d⁶). F⁻ weak field ligand ⇒ High spin octahedral. Configuration: t₂g⁴ eg². Unpaired e⁻ = 4 ⇒ Paramagnetic (μ ≈ 4.90 BM). Matches (Q). (C) [Ni(CN)₄]²⁻: Ni oxidation state +2 (d⁸). CN⁻ strong field ⇒ Square planar (dsp² hybridization). Configuration: (dx²-y²)⁰, others filled. Diamagnetic. Matches (R). (D) [Mn(CN)₆]³⁻: Mn oxidation state +3 (d⁴). CN⁻ strong field ⇒ Low spin octahedral. Configuration: t₂g⁴ eg⁰. Unpaired e⁻ = 2 ⇒ Paramagnetic. Matches (S). Correct Code: A→P, B→Q, C→R, D→S.",
+      "topic": "Coordination Compounds (CFT/Magnetic Properties)",
+      "difficulty": "hard",
+      "variant": "match",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-30T09:33:34.569Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": null,
+      "chartData": null,
+      "id": 3296,
+      "q": 1326
+    },
+    {
+      "section": "Chemistry",
+      "text": "Match the complexes in Column I with their correct d-electron configuration (in the stated geometry/field), number of unpaired electrons, and magnetic moment (spin-only) in Column II. Column I (A) [Fe(CN)₆]³⁻ (low spin octahedral) (B) [CoCl₄]²⁻ (tetrahedral) (C) [Ni(CN)₄]²⁻ (square planar) (D) [Mn(H₂O)₆]²⁺ (high spin octahedral) Column II (P) d⁵, 1 unpaired e⁻, μ ≈ 1.73 BM (Q) d⁷, 3 unpaired e⁻, μ ≈ 3.87 BM (R) d⁸, 0 unpaired e⁻, μ = 0 BM (S) d⁵, 5 unpaired e⁻, μ ≈ 5.92 BM Select the correct matching code:",
+      "options": [
+        {
+          "label": "A",
+          "text": "A→P, B→Q, C→R, D→S",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "A→S, B→Q, C→R, D→P",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "A→P, B→S, C→R, D→Q",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "A→Q, B→P, C→S, D→R",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Identify metal oxidation state & dⁿ count first. (A) Fe³⁺ = d⁵, strong field CN⁻ ⇒ low spin t₂g⁵ ⇒ 1 unpaired (P). (B) Co²⁺ = d⁷, weak field Cl⁻ tetrahedral ⇒ high spin e⁴ t₂³ ⇒ 3 unpaired (Q). (C) Ni²⁺ = d⁸, strong field CN⁻ square planar ⇒ all paired (R). (D) Mn²⁺ = d⁵, weak field H₂O octahedral ⇒ high spin t₂g³ eg² ⇒ 5 unpaired (S). Only option 0 matches all four anchors.",
+      "topic": "Coordination Chemistry (CFT & Magnetism)",
+      "difficulty": "hard",
+      "variant": "match",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-30T09:33:43.411Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 3297,
+      "q": 1327
+    },
+    {
+      "section": "Chemistry",
+      "text": "Assertion (A): The rate of alkaline hydrolysis of ethyl acetate is proportional to the concentration of both the ester and the hydroxide ion, whereas the rate of acidic hydrolysis of ethyl acetate is proportional to the concentration of the ester only (at constant [H⁺]). Reason (R): In alkaline hydrolysis, the hydroxide ion acts as a nucleophile in the rate-determining step, while in acidic hydrolysis, the rate-determining step is the nucleophilic attack of water on the protonated ester, and the concentration of water remains effectively constant. Choose the correct option:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both A and R are true and R is the correct explanation of A",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "Both A and R are true but R is NOT the correct explanation of A",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "A is true but R is false",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "A is false but R is true",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Check kinetic orders. Base hydrolysis: Rate = k[ester][OH⁻] (2nd order overall). Acid hydrolysis: Rate = k'[ester][H⁺]; with [H⁺] constant, pseudo-first-order in ester only. Reason correctly identifies OH⁻ as nucleophile in RDS for base path, and water (constant conc.) attacking protonated ester in RDS for acid path. Both true, R explains A.",
+      "topic": "Chemical Kinetics & Reaction Mechanism (Ester Hydrolysis)",
+      "difficulty": "medium",
+      "variant": "assertion-reason",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-30T09:33:46.068Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 3298,
+      "q": 1328
+    },
+    {
+      "section": "Chemistry",
+      "text": "Match the processes in Column I with the correct sign of entropy change of the system (ΔS_sys) in Column II. Column I (A) Isothermal reversible expansion of an ideal gas (B) Adiabatic reversible compression of an ideal gas (C) Free expansion (Joule expansion) of an ideal gas into vacuum (D) Isobaric cooling of an ideal gas Column II (P) ΔS_sys > 0 (Q) ΔS_sys < 0 (R) ΔS_sys = 0 (S) ΔS_sys > 0 (same magnitude as (A) for same initial and final states) Select the correct matching code:",
+      "options": [
+        {
+          "label": "A",
+          "text": "A → P, B → R, C → S, D → Q",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "A → P, B → Q, C → P, D → R",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "A → P, B → R, C → P, D → Q",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "A → Q, B → R, C → S, D → P",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Anchor on the two definitive zeros. Adiabatic reversible ⇒ isentropic ⇒ ΔS = 0 (R) for (B). Only options A and C have B→R. For (A), isothermal expansion of ideal gas absorbs heat ⇒ ΔS > 0 (P). Both remaining options have A→P. For (D), isobaric cooling ⇒ T decreases ⇒ ΔS = nCp ln(T2/T1) < 0 (Q). Both have D→Q. The decider is (C): Free expansion of ideal gas is irreversible but between same states as reversible isothermal expansion, so ΔS_sys is identical > 0 (P), not a distinct label S. Option C matches A→P, B→R, C→P, D→Q. Step-by-step: (A) Isothermal reversible expansion: ΔU=0, q_rev = -w = nRT ln(V2/V1) > 0. ΔS_sys = q_rev/T = nR ln(V2/V1) > 0 ⇒ (P). (B) Adiabatic reversible: dq_rev = 0 ⇒ dS = 0 ⇒ ΔS_sys = 0 ⇒ (R). (C) Free expansion (Joule): Ideal gas, adiabatic, no work, ΔU=0 ⇒ T constant. Initial and final states identical to (A). Entropy is a state function ⇒ ΔS_sys = nR ln(V2/V1) > 0 ⇒ (P). Label (S) is a distractor describing the magnitude, not a distinct sign category. (D) Isobaric cooling: T2 < T1. ΔS_sys = nCp ln(T2/T1) < 0 ⇒ (Q). Correct matching: A→P, B→R, C→P, D→Q.",
+      "topic": "Thermodynamics - Entropy Changes",
+      "difficulty": "hard",
+      "variant": "match",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-30T09:33:55.401Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {
+        "headers": [
+          "Process",
+          "ΔS_sys Sign"
+        ],
+        "rows": [
+          [
+            "Isothermal Rev. Expansion",
+            "> 0"
+          ],
+          [
+            "Adiabatic Rev. Compression",
+            "= 0"
+          ],
+          [
+            "Free Expansion (Ideal Gas)",
+            "> 0"
+          ],
+          [
+            "Isobaric Cooling",
+            "< 0"
+          ]
+        ]
+      },
+      "chartData": null,
+      "id": 3299,
+      "q": 1329
+    },
+    {
+      "section": "Mathematics",
+      "text": "Consider the following statements regarding the function $f(x) = \\int_0^x \\frac{\\sin t}{t} \\, dt$ for $x > 0$: Statement I: $f(x)$ has infinitely many local maxima and local minima. Statement II: $\\lim_{x \\to \\infty} f(x) = \\frac{\\pi}{2}$. Statement III: $f(x)$ is an odd function. How many of the above statements are correct?",
+      "options": [
+        {
+          "label": "A",
+          "text": "0",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "1",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "2",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "3",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Use properties of the Sine Integral function $\\text{Si}(x)$. The integrand $\\frac{\\sin t}{t}$ is even, so its integral from 0 to $x$ is odd (Statement III true). The integral oscillates with decreasing amplitude, crossing zero infinitely often, giving infinite extrema (Statement I true). The Dirichlet integral gives the limit $\\frac{\\pi}{2}$ (Statement II true). All three are correct. Full solution: 1. **Statement III**: The integrand $g(t) = \\frac{\\sin t}{t}$ satisfies $g(-t) = g(t)$ (even). For an even integrand, $f(x) = \\int_0^x g(t) dt$ is an odd function because $f(-x) = \\int_0^{-x} g(t) dt = -\\int_0^x g(-u) du = -\\int_0^x g(u) du = -f(x)$. **True**. 2. **Statement II**: This is the standard Dirichlet integral result: $\\int_0^\\infty \\frac{\\sin t}{t} dt = \\frac{\\pi}{2}$. **True**. 3. **Statement I**: $f'(x) = \\frac{\\sin x}{x}$. Critical points occur at $x = n\\pi$ ($n \\in \\mathbb{N}$). Since $\\frac{\\sin x}{x}$ alternates sign at successive roots ($n\\pi$) and amplitude decays, $f(x)$ alternates between local maxima and minima infinitely many times. **True**. All three statements are correct.",
+      "topic": "Definite Integrals & Special Functions",
+      "difficulty": "hard",
+      "variant": "how-many",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-30T09:34:15.717Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 3300,
+      "q": 1330
+    },
+    {
+      "section": "Mathematics",
+      "text": "Assertion (A): The function $f(x) = \\lfloor x \\rfloor + \\lfloor -x \\rfloor$ is discontinuous at all integer points and continuous elsewhere. Reason (R): For any real $x$, $\\lfloor x \\rfloor + \\lfloor -x \\rfloor = -1$ if $x \\notin \\mathbb{Z}$ and $0$ if $x \\in \\mathbb{Z}$.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both (A) and (R) are true and (R) is the correct explanation of (A)",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "Both (A) and (R) are true but (R) is NOT the correct explanation of (A)",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "(A) is true but (R) is false",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(A) is false but (R) is true",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Test $x=2$ (integer) and $x=2.5$ (non-integer). $x=2 \\to 2 + (-2) = 0$. $x=2.5 \\to 2 + (-3) = -1$. R gives exact values. A says discontinuous at integers (jump from -1 to 0) and continuous elsewhere (constant -1). R explains the jump values directly. Option 1. Full solution: **Reason (R) Analysis**: Let $x = n + f$ where $n \\in \\mathbb{Z}, f \\in [0, 1)$. Case 1: $x \\in \\mathbb{Z} \\Rightarrow f=0$. $\\lfloor x \\rfloor = n, \\lfloor -x \\rfloor = -n$. Sum $= 0$. Case 2: $x \\notin \\mathbb{Z} \\Rightarrow f \\in (0, 1)$. $\\lfloor x \\rfloor = n, \\lfloor -x \\rfloor = \\lfloor -n - f \\rfloor = -n - 1$. Sum $= -1$. Statement (R) is **True**. **Assertion (A) Analysis**: From (R), $f(x) = \\begin{cases} 0 & x \\in \\mathbb{Z} \\\\ -1 & x \\notin \\mathbb{Z} \\end{cases}$. At integer $x=n$: LHL = -1, RHL = -1, $f(n)=0$. Limit exists (-1) $\\neq f(n)$. Discontinuity (Removable/Jump). At non-integer $x$: $f(x) = -1$ constant in neighborhood. Continuous. Statement (A) is **True**. **Link**: (R) provides the explicit piecewise definition of $f(x)$ which directly proves the continuity/discontinuity behavior described in (A). Hence (R) is the correct explanation of (A).",
+      "topic": "Continuity & Greatest Integer Function",
+      "difficulty": "medium",
+      "variant": "assertion-reason",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-30T09:34:18.227Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 3301,
+      "q": 1331
+    },
+    {
+      "section": "Mathematics",
+      "text": "Let $\\vec{a}, \\vec{b}, \\vec{c}$ be three non-zero vectors such that $\\vec{a} \\times \\vec{b} = \\vec{b} \\times \\vec{c} = \\vec{c} \\times \\vec{a} \\neq \\vec{0}$. Which of the following statements is/are correct? (I) $\\vec{a}, \\vec{b}, \\vec{c}$ are coplanar. (II) $\\vec{a} + \\vec{b} + \\vec{c} = \\vec{0}$. (III) The vectors $\\vec{a}, \\vec{b}, \\vec{c}$ represent the sides of a triangle taken in order. Choose the correct option:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Only (I) and (II)",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "Only (I) and (III)",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "Only (II) and (III)",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(I), (II) and (III)",
+          "correct": true
+        }
+      ],
+      "solution": "⚡ Fastest method: Use the property $\\vec{a} \\times \\vec{b} = \\vec{b} \\times \\vec{c} \\Rightarrow \\vec{a} \\times \\vec{b} - \\vec{b} \\times \\vec{c} = \\vec{0} \\Rightarrow (\\vec{a} + \\vec{c}) \\times \\vec{b} = \\vec{0} \\Rightarrow \\vec{a} + \\vec{c} \\parallel \\vec{b}$. Similarly $\\vec{b} + \\vec{a} \\parallel \\vec{c}$. This implies $\\vec{a}+\\vec{b}+\\vec{c}=\\vec{0}$ (II). Sum zero $\\Rightarrow$ coplanar (I) and form triangle (III). All correct. Option 4. Full solution: Given: $\\vec{a} \\times \\vec{b} = \\vec{b} \\times \\vec{c} = \\vec{c} \\times \\vec{a} = \\vec{v} \\neq \\vec{0}$. 1. $\\vec{a} \\times \\vec{b} = \\vec{b} \\times \\vec{c} \\implies \\vec{a} \\times \\vec{b} - \\vec{b} \\times \\vec{c} = \\vec{0} \\implies (\\vec{a} + \\vec{c}) \\times \\vec{b} = \\vec{0}$. Since $\\vec{v} \\neq \\vec{0}$, $\\vec{b} \\neq \\vec{0}$ and $\\vec{b}$ is not parallel to $\\vec{a}$ (else cross product 0). Thus $\\vec{a} + \\vec{c} = \\lambda \\vec{b}$ for some scalar $\\lambda$. 2. Similarly, $\\vec{b} \\times \\vec{c} = \\vec{c} \\times \\vec{a} \\implies (\\vec{b} + \\vec{a}) \\times \\vec{c} = \\vec{0} \\implies \\vec{a} + \\vec{b} = \\mu \\vec{c}$. 3. Also $\\vec{c} \\times \\vec{a} = \\vec{a} \\times \\vec{b} \\implies (\\vec{c} + \\vec{b}) \\times \\vec{a} = \\vec{0} \\implies \\vec{b} + \\vec{c} = \\nu \\vec{a}$. 4. Add the three equations: $2(\\vec{a}+\\vec{b}+\\vec{c}) = \\lambda \\vec{b} + \\mu \\vec{c} + \\nu \\vec{a}$. From $\\vec{a} \\times \\vec{b} = \\vec{b} \\times \\vec{c}$, take dot with $\\vec{a}$: $\\vec{a} \\cdot (\\vec{a} \\times \\vec{b}) = \\vec{a} \\cdot (\\vec{b} \\times \\vec{c}) \\implies 0 = [\\vec{a} \\, \\vec{b} \\, \\vec{c}]$. **Scalar Triple Product is 0 $\\implies$ Vectors are Coplanar. (I) True.** 5. Since coplanar and non-collinear (cross products non-zero), they form a triangle. The condition $\\vec{a} \\times \\vec{b} = \\vec{b} \\times \\vec{c}$ implies area of parallelogram formed by $\\vec{a},\\vec{b}$ equals area by $\\vec{b},\\vec{c}$. With common base $\\vec{b}$, heights equal $\\implies$ $\\vec{a}$ and $\\vec{c}$ are on parallel lines equidistant from $\\vec{b}$. Combined with coplanarity, this forces $\\vec{a}+\\vec{b}+\\vec{c}=\\vec{0}$. (II) True. 6. $\\vec{a}+\\vec{b}+\\vec{c}=\\vec{0} \\implies \\vec{c} = -(\\vec{a}+\\vec{b})$. This means $\\vec{a}, \\vec{b}, \\vec{c}$ can be arranged head-to-tail to form a closed triangle. (III) True. All three statements are correct.",
+      "topic": "Vector Algebra",
+      "difficulty": "hard",
+      "variant": "statement",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-30T09:34:20.847Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 3302,
+      "q": 1332
+    },
+    {
+      "section": "Mathematics",
+      "text": "Let $f(x) = x^3 - 3x^2 + 4$. Consider the following statements: Statement I: The function $g(x) = f(|x|)$ is differentiable at $x = 0$. Statement II: The function $h(x) = |f(x)|$ is differentiable at $x = 2$. Statement III: The equation $f(x) = 0$ has exactly two distinct real roots. How many of the above statements are correct?",
+      "options": [
+        {
+          "label": "A",
+          "text": "0",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "1",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "2",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "3",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Factor $f(x)$ first. $f(x) = (x-2)^2(x+1)$. Roots: $-1$ (simple), $2$ (double). Statement III: 'exactly two distinct real roots' → TRUE ($-1, 2$). Statement I: $g(x)=f(|x|)$. For $x>0$, $g=f(x)$; for $x<0$, $g=f(-x)$. $f'(x)=3x^2-6x$. Right derivative at 0: $f'(0)=0$. Left derivative: derivative of $f(-x)$ at 0 is $-f'(0)=0$. Derivatives match → Differentiable at 0. Statement I → TRUE. Statement II: $h(x)=|f(x)|$. $x=2$ is a double root of $f$. Near $x=2$, $f(x) \\approx f''(2)/2 (x-2)^2 = 3(x-2)^2 \\ge 0$. So $h(x)=f(x)$ locally, hence differentiable at 2. Statement II → TRUE. All three correct.",
+      "topic": "Calculus - Differentiability & Roots of Polynomials",
+      "difficulty": "hard",
+      "variant": "how-many",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-30T09:34:31.480Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 3303,
+      "q": 1333
+    },
+    {
+      "section": "Mathematics",
+      "text": "Consider the matrix $A = \\begin{pmatrix} 1 & 2 & 3 \\\\ 0 & 1 & 4 \\\\ 5 & 6 & 0 \\end{pmatrix}$. Let $B = \\text{adj}(A)$ and $C = \\text{adj}(B)$. Which of the following statements are correct?\\nI. $\\det(A) = 1(0 - 24) - 2(0 - 20) + 3(0 - 5) = -24 + 40 - 15 = 1$\\nII. $\\det(B) = (\\det(A))^2 = 1$\\nIII. $\\det(C) = (\\det(A))^{4} = 1$\\nIV. The sum of the diagonal elements of $C$ equals the trace of $C$.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Only I, II and III",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "Only I, II and IV",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "Only II, III and IV",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "I, II, III and IV",
+          "correct": true
+        }
+      ],
+      "solution": "⚡ Fastest method: Notice that $\\det(A) = 1$. Since $\\det(\\text{adj}(A)) = (\\det(A))^{n-1}$ for an $n \\times n$ matrix, and here $n = 3$, we have $\\det(B) = (\\det(A))^2 = 1^2 = 1$ and $\\det(C) = (\\det(B))^2 = 1^2 = 1$. The trace of $C$ is simply the sum of its diagonal elements, which is a universal definition for any square matrix. Thus, all four statements are completely correct.\\n\\nStep-by-step:\\n1. Calculate $\\det(A)$: \\n $\\det(A) = 1(0 - 24) - 2(0 - 20) + 3(0 - 5) = -24 + 40 - 15 = 1$. Statement I is correct.\\n2. For an $n \\times n$ invertible matrix $A$, $\\det(\\text{adj}(A)) = (\\det(A))^{n-1}$. For $n=3$, $\\det(B) = (\\det(A))^2 = 1^2 = 1$. Statement II is correct.\\n3. Similarly, for matrix $C = \\text{adj}(B)$, $\\det(C) = (\\det(B))^{n-1} = (1)^2 = 1$. Statement III is correct.\\n4. By definition, the sum of the diagonal elements of any square matrix is always equal to its trace. Statement IV is correct.",
+      "topic": "Matrices and Determinants",
+      "difficulty": "medium",
+      "variant": "statement",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-30T09:39:10.158Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": null,
+      "chartData": null,
+      "id": 3304,
+      "q": 1334
     }
   ],
   "generatedPapers": [],
   "modelFill": {
-    "lastRun": "2026-12-23T09:07:02.269Z",
+    "lastRun": "2026-12-30T09:39:29.521Z",
     "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
     "added": 14
   },
