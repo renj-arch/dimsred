@@ -117,8 +117,18 @@ function normalizeNumbers(s) {
   });
 }
 
+function normSurface(s) {
+  return String(s || '')
+    .replace(/[’]/g, "'")
+    .replace(/[–—]/g, '-')
+    .replace(/'s\b/gi, '')
+    .replace(/civilisation/gi, 'civilization')
+    .replace(/santhali/gi, 'santali')
+    .replace(/\s+/g, ' ');
+}
+
 function candidateTerms(text) {
-  const s = normalizeNumbers(String(text || '')).replace(/\s+/g, ' ').trim();
+  const s = normalizeNumbers(normSurface(String(text || ''))).replace(/\s+/g, ' ').trim();
   const out = new Set();
   // Ordinal amendments / committees written as digits after normalisation.
   for (const m of s.matchAll(/\b(\d{1,3}(?:st|nd|rd|th)\s+(?:Amendment|Schedule|Plan|Finance Commission|Report))\b/gi)) {
@@ -165,12 +175,12 @@ const FUNCTION_WORDS = new Set(('the a an and or of in on for to from by with as
 const GENERIC_WORDS = new Set(('national state indian india government act amendment bill scheme yojana mission report committee commission court supreme ministry department council board policy plan programme program system order rule rules law laws rights development welfare service services authority institution institutions bank table figure graph chart question answer option options statement statement-ii passage').split(/\s+/));
 
 function isCovered(term, text) {
-  const t = term.toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, ' ').trim();
+  const t = normSurface(term).toLowerCase().trim();
   if (!t) return true;
   if (text.includes(t)) return true;
   // Multi-word entity: accept if every distinctive content word appears
   // somewhere in the course text (wording/order may differ in teaching).
-  const words = t.split(/\s+/).filter((w) => w.length >= 4 && !FUNCTION_WORDS.has(w) && !GENERIC_WORDS.has(w));
+  const words = t.split(/\s+/).map((w) => w.replace(/^[^a-z0-9]+|[^a-z0-9]+$/g, '')).filter((w) => w.length >= 4 && !FUNCTION_WORDS.has(w) && !GENERIC_WORDS.has(w));
   if (words.length >= 1 && words.every((w) => text.includes(w))) return true;
   return false;
 }
@@ -185,7 +195,7 @@ function main() {
     walk(dir, files);
     const chunks = [];
     for (const f of files) { try { chunks.push(htmlText(fs.readFileSync(f, 'utf8'))); } catch (e) {} }
-    courseCache[folder] = chunks.join(' ').toLowerCase();
+    courseCache[folder] = normSurface(chunks.join(' ')).toLowerCase();
     return courseCache[folder];
   }
   const files = fs.readdirSync(PAPER_DIR).filter((f) => f.endsWith('.json')).sort();
