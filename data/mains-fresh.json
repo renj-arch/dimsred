@@ -2,7 +2,7 @@
   "meta": {
     "about": "Frozen AI practice questions for the mains page button. Written by the site's own model (scripts/site-agent.js, agent MainsFresh) on the GitHub build runners, in its own words. Unreviewed practice material, badged on the page, and kept out of the hand-authored bank in data/mains-questions.json.",
     "updated": "2026-12-30",
-    "count": 257,
+    "count": 258,
     "lastAttempt": {
       "at": "2026-11-07T09:06:43.539Z",
       "reason": "shipped ci-mw66iy1f"
@@ -18367,6 +18367,80 @@
         "words": 713,
         "targetWords": 1000,
         "anchors": 6
+      }
+    },
+    {
+      "id": "ci-my9okl9u-kz7d",
+      "at": "2026-12-30",
+      "paper": "optional1",
+      "topic": "Power System Stability: Transient vs Small-Signal Stability Analysis",
+      "marks": 15,
+      "difficulty": "medium",
+      "years": [],
+      "question": "Distinguish between transient stability and small-signal stability in power systems. Explain the equal area criterion for transient stability assessment of a single-machine infinite bus system. Discuss the role of Power System Stabilizers (PSS) in enhancing small-signal stability. (15 marks, 250 words)",
+      "answer": [
+        {
+          "h": "Context and Definitions",
+          "p": "Power system stability is the ability of an electric power system to regain equilibrium after a disturbance. Transient stability concerns large disturbances (faults, switching) causing large rotor angle swings, assessed over 1-10 seconds. Small-signal stability deals with small perturbations, analyzing linearized system dynamics to identify poorly damped electromechanical oscillations (0.1-2 Hz) that can grow over time."
+        },
+        {
+          "h": "Equal Area Criterion for Transient Stability",
+          "p": "For a single-machine infinite bus (SMIB) system, the equal area criterion states that stability is maintained if the accelerating area (A1) during fault equals the decelerating area (A2) post-fault clearance on the power-angle curve. The critical clearing angle δ_cr and time t_cr are derived by equating these areas. This graphical method provides physical insight but is limited to SMIB or two-machine systems; multi-machine systems require numerical integration (e.g., Runge-Kutta) of swing equations."
+        },
+        {
+          "h": "Small-Signal Stability and Oscillation Modes",
+          "p": "Small-signal stability is analyzed by linearizing system equations (Δẋ = AΔx) around an operating point. Eigenvalues of the state matrix A determine stability: negative real parts imply stability. Complex conjugate pairs indicate oscillatory modes — local modes (0.7-2 Hz) between a generator and the rest, and inter-area modes (0.1-0.7 Hz) between groups of generators. Insufficient damping torque from generator excitation systems often destabilizes these modes, as observed in the Indian grid's North-East and South corridors."
+        },
+        {
+          "h": "Power System Stabilizers (PSS)",
+          "p": "PSS provides supplementary damping torque by modulating generator excitation based on rotor speed deviation (Δω) or power deviation (ΔP). A lead-lag compensator with washout block ensures phase compensation across oscillation frequencies. Properly tuned PSS shifts eigenvalues leftward in the s-plane, increasing damping ratios of critical modes. In India, PSS tuning per CEA guidelines (2019) and wide-area measurement systems (WAMS) under the National Smart Grid Mission have improved inter-area damping."
+        },
+        {
+          "h": "Coordination and Modern Enhancements",
+          "p": "PSS must be coordinated with FACTS devices (TCSC, SVC) and HVDC modulation to avoid adverse interactions. Wide-area damping controllers (WADC) using PMU data from the Unified Real Time Dynamic State Measurement (URTDSM) project enable global mode damping. However, fixed-parameter PSS can detune at off-nominal conditions; adaptive PSS and model-predictive control are emerging solutions for India's growing renewable-rich grid with reduced inertia."
+        },
+        {
+          "h": "Way Forward",
+          "p": "India must mandate PSS commissioning for all generators >50 MW per IEGC 2023, with periodic retuning using ambient synchrophasor data. Integrating grid-forming inverters with virtual inertia and deploying WADC across regional grids will address stability challenges from 500 GW renewable targets by 2030."
+        }
+      ],
+      "marksGuide": [
+        "Clear distinction between transient and small-signal stability with correct time scales and disturbance types",
+        "Accurate explanation of equal area criterion with accelerating/decelerating areas and critical clearing angle",
+        "Correct eigenvalue-based small-signal analysis identifying local and inter-area modes",
+        "Specific role of PSS: supplementary damping torque, lead-lag compensation, washout function",
+        "Indian context: CEA guidelines, URTDSM/WAMS, IEGC 2023, renewable integration challenges"
+      ],
+      "pitfalls": [
+        "Confusing transient stability (large disturbance, nonlinear) with small-signal (small disturbance, linearized)",
+        "Omitting the SMIB limitation of equal area criterion or misstating area equality condition",
+        "Describing PSS as voltage regulator rather than damping controller via excitation modulation",
+        "Missing eigenvalue analysis or oscillation mode classification (local vs inter-area)",
+        "No Indian grid references or regulatory framework (CEA, IEGC, URTDSM)"
+      ],
+      "laws": [
+        "IEGC 2023",
+        "CEA Technical Standards for Grid Connectivity 2019",
+        "Electricity Act 2003"
+      ],
+      "keywords": [
+        "transient stability",
+        "small-signal stability",
+        "equal area criterion",
+        "power system stabilizer",
+        "inter-area oscillations",
+        "eigenvalue analysis",
+        "grid-forming inverters"
+      ],
+      "origin": "ci",
+      "ai": 1,
+      "model": "hosted",
+      "subject": "electrical-eng",
+      "quality": {
+        "score": 100,
+        "words": 376,
+        "targetWords": 250,
+        "anchors": 2
       }
     }
   ]
