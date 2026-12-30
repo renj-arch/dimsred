@@ -131,6 +131,87 @@ const TOKENROUTER_URL = process.env.TOKENROUTER_URL || 'https://api.tokenrouter.
 // first working one hitting its cap while the rest sit idle.
 let _trRR = 0;
 
+// Owner-supplied free gateways (verified live 2026-12-30). All three are
+// OpenAI-compatible and were tested with a real chat completion before being
+// wired in. Each route is used only when its key is present.
+//   Vaaya            https://vaaya.ai/api/llm/v1        (200k free tokens/day, resets midnight IST)
+//   Inferdex         https://inferdex.dev/v1             (free DeepSeek/Muse models)
+//   HundredMillionSeek https://100milionseek.top/v1      (deepseek-v4.1-flash-free)
+const VAAYA_KEY = process.env.VAAYA_API_KEY || '';
+const VAAYA_URL = process.env.VAAYA_URL || 'https://vaaya.ai/api/llm/v1/chat/completions';
+const VAAYA_DEFAULT_MODELS = ['vaaya/free', 'deepseek/deepseek-v4.1-flash:free', 'openai/gpt-oss-120b:free', 'google/gemma-4-26b-a4b-it:free', 'openai/gpt-oss-20b:free'];
+const VAAYA_MODELS = (function () {
+  const env = String(process.env.VAAYA_MODEL || '').trim();
+  const list = [];
+  if (env) list.push(env);
+  VAAYA_DEFAULT_MODELS.forEach(function (m) { if (list.indexOf(m) === -1) list.push(m); });
+  return list;
+})();
+let VAAYA_MODEL = VAAYA_MODELS[0];
+async function callVaaya(messages, opts) {
+  let lastErr = null;
+  const order = [VAAYA_MODEL].concat(VAAYA_MODELS.filter(function (m) { return m !== VAAYA_MODEL; }));
+  for (let i = 0; i < order.length; i++) {
+    const model = order[i];
+    try {
+      const out = await callOpenAICompatible('Vaaya', VAAYA_URL, VAAYA_KEY, model, messages, opts, null, null);
+      if (VAAYA_MODEL !== model) log('Vaaya: using ' + model + ' (reliable/latest available)');
+      VAAYA_MODEL = model;
+      return out;
+    } catch (e) {
+      lastErr = e;
+      const msg = String(e.message || '');
+      if (/404|429|rate.?limit|quota|resource.?exhausted|not found|no longer available|not available|unsupported|no text|reasoning/i.test(msg)) {
+        log('Vaaya model ' + model + ' unavailable - trying next model');
+        continue;
+      }
+      throw e;
+    }
+  }
+  throw lastErr || new Error('Vaaya: no available model');
+}
+
+const INFERDEX_KEY = process.env.INFERDEX_API_KEY || '';
+const INFERDEX_URL = process.env.INFERDEX_URL || 'https://inferdex.dev/v1/chat/completions';
+const INFERDEX_DEFAULT_MODELS = ['inferdex/deepseek-v4.1-flash-1214-batch:free', 'inferdex/muse-ember-1.1:free', 'inferdex/deepseek-v4.1-flash-1214-flex:free'];
+const INFERDEX_MODELS = (function () {
+  const env = String(process.env.INFERDEX_MODEL || '').trim();
+  const list = [];
+  if (env) list.push(env);
+  INFERDEX_DEFAULT_MODELS.forEach(function (m) { if (list.indexOf(m) === -1) list.push(m); });
+  return list;
+})();
+let INFERDEX_MODEL = INFERDEX_MODELS[0];
+async function callInferdex(messages, opts) {
+  let lastErr = null;
+  const order = [INFERDEX_MODEL].concat(INFERDEX_MODELS.filter(function (m) { return m !== INFERDEX_MODEL; }));
+  for (let i = 0; i < order.length; i++) {
+    const model = order[i];
+    try {
+      const out = await callOpenAICompatible('Inferdex', INFERDEX_URL, INFERDEX_KEY, model, messages, opts, null, null);
+      if (INFERDEX_MODEL !== model) log('Inferdex: using ' + model + ' (reliable/latest available)');
+      INFERDEX_MODEL = model;
+      return out;
+    } catch (e) {
+      lastErr = e;
+      const msg = String(e.message || '');
+      if (/404|429|rate.?limit|quota|resource.?exhausted|not found|no longer available|not available|unsupported|no text|reasoning|402/i.test(msg)) {
+        log('Inferdex model ' + model + ' unavailable - trying next model');
+        continue;
+      }
+      throw e;
+    }
+  }
+  throw lastErr || new Error('Inferdex: no available model');
+}
+
+const HUNDREDMSEEK_KEY = process.env.HUNDREDMSEEK_API_KEY || process.env.HUNDRED_MILLION_SEEK_API_KEY || '';
+const HUNDREDMSEEK_URL = process.env.HUNDREDMSEEK_URL || 'https://100milionseek.top/v1/chat/completions';
+const HUNDREDMSEEK_MODEL = process.env.HUNDREDMSEEK_MODEL || 'deepseek-v4.1-flash-free';
+function callHundredMseek(messages, opts) {
+  return callOpenAICompatible('HundredMillionSeek', HUNDREDMSEEK_URL, HUNDREDMSEEK_KEY, HUNDREDMSEEK_MODEL, messages, opts, null, null);
+}
+
 // Optional Google Gemini backend. GEMINI_API_KEY has been configured since
 // 2026-05-29 but only weekly-pdfs.yml ever used it; the shared router never
 // asked, so every writer lane ignored a key it already had. The Free Tier is
@@ -548,6 +629,9 @@ function callAbliteration(messages, opts) {
 // is used before the slow FREE TokenRouter route. TokenRouter is tried later in
 // callLLMOnce, as the reliable fallback when the premium routes are dry.
 const GATEWAYS = [
+  { name: 'Vaaya', model: VAAYA_MODEL, key: VAAYA_KEY, call: callVaaya },
+  { name: 'Inferdex', model: INFERDEX_MODEL, key: INFERDEX_KEY, call: callInferdex },
+  { name: 'HundredMillionSeek', model: HUNDREDMSEEK_MODEL, key: HUNDREDMSEEK_KEY, call: callHundredMseek },
   { name: 'Sandbase', model: SANDBASE_MODEL, key: SANDBASE_KEY, call: callSandbase },
   { name: 'Sandbase Llama-3.3-70B', model: 'meta/llama-3.3-70b-instruct', key: SANDBASE_KEY, call: callSandbaseModel('meta/llama-3.3-70b-instruct') },
   { name: 'Sandbase Qwen3.5-35B', model: 'alibaba/qwen3.5-35b-a3b', key: SANDBASE_KEY, call: callSandbaseModel('alibaba/qwen3.5-35b-a3b') },
