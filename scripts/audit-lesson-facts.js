@@ -608,7 +608,11 @@ async function main() {
             verified: true,
             verifierReason: p.verifierReason || ''
           };
-          if (APPLY && allowApply && record.confidence === 'high' && record.correction) {
+          const yearOnly = onlyYearDiff(record.quote, record.correction);
+          if (yearOnly) {
+            record.applied = false;
+            record.verifierReason = (record.verifierReason ? record.verifierReason + ' ' : '') + 'Year-only change requires human review; not auto-applied.';
+          } else if (APPLY && allowApply && record.confidence === 'high' && record.correction) {
             record.applied = applyCorrection(file, record.quote, record.correction, record.problem, record.passes);
             if (record.applied) applied++;
           }
