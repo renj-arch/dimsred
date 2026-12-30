@@ -44,20 +44,41 @@ jobs:
         env:
           NVAPI: '1'
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          VAAYA_API_KEY: ${{ secrets.VAAYA_API_KEY }}
+          INFERDEX_API_KEY: ${{ secrets.INFERDEX_API_KEY }}
+          HUNDREDMSEEK_API_KEY: ${{ secrets.HUNDREDMSEEK_API_KEY }}
           TOKENHARBOR: '1'
           TOKENHARBOR_API_KEY: ${{ secrets.TOKENHARBOR_API_KEY }}
+          VAAYA_API_KEY: ${{ secrets.VAAYA_API_KEY }}
+          INFERDEX_API_KEY: ${{ secrets.INFERDEX_API_KEY }}
+          HUNDREDMSEEK_API_KEY: ${{ secrets.HUNDREDMSEEK_API_KEY }}
           TOKENHARBOR_URL: ${{ vars.TOKENHARBOR_URL }}
           TOKENHARBOR_MODEL: ${{ vars.TOKENHARBOR_MODEL }}
           GROQ: '1'
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          VAAYA_API_KEY: ${{ secrets.VAAYA_API_KEY }}
+          INFERDEX_API_KEY: ${{ secrets.INFERDEX_API_KEY }}
+          HUNDREDMSEEK_API_KEY: ${{ secrets.HUNDREDMSEEK_API_KEY }}
           OPENROUTER: '1'
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          VAAYA_API_KEY: ${{ secrets.VAAYA_API_KEY }}
+          INFERDEX_API_KEY: ${{ secrets.INFERDEX_API_KEY }}
+          HUNDREDMSEEK_API_KEY: ${{ secrets.HUNDREDMSEEK_API_KEY }}
           OPENROUTER_MODEL: ${{ vars.OPENROUTER_MODEL }}
           TOKENROUTER_API_KEY: ${{ secrets.TOKENROUTER_API_KEY }}
+          VAAYA_API_KEY: ${{ secrets.VAAYA_API_KEY }}
+          INFERDEX_API_KEY: ${{ secrets.INFERDEX_API_KEY }}
+          HUNDREDMSEEK_API_KEY: ${{ secrets.HUNDREDMSEEK_API_KEY }}
           FASTROUTER_API_KEY: ${{ secrets.FASTROUTER_API_KEY }}
           GEMINI: '1'
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          VAAYA_API_KEY: ${{ secrets.VAAYA_API_KEY }}
+          INFERDEX_API_KEY: ${{ secrets.INFERDEX_API_KEY }}
+          HUNDREDMSEEK_API_KEY: ${{ secrets.HUNDREDMSEEK_API_KEY }}
           SANDBASE_API_KEY: ${{ secrets.SANDBASE_API_KEY }}
+          VAAYA_API_KEY: ${{ secrets.VAAYA_API_KEY }}
+          INFERDEX_API_KEY: ${{ secrets.INFERDEX_API_KEY }}
+          HUNDREDMSEEK_API_KEY: ${{ secrets.HUNDREDMSEEK_API_KEY }}
         run: node scripts/audit-answers.js --source ${{ github.event.inputs.source || 'all' }} --limit "${{ github.event.inputs.limit || '90' }}" 2>&1 | tee /tmp/audit.log
       - name: Turn flagged disagreements into key corrections
         run: node scripts/apply-answer-corrections.js 2>&1 | tee -a /tmp/audit.log
