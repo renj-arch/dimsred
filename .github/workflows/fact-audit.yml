@@ -28,7 +28,7 @@ on:
       apply:
         description: 'Apply verified high-confidence corrections (marked green on the page)'
         required: false
-        default: 'false'
+        default: 'true'
       file:
         description: 'One lesson path, or blank for all'
         required: false
@@ -89,7 +89,7 @@ jobs:
           GH_MODELS: '1'
           GH_MODELS_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           LIMIT: ${{ github.event.inputs.limit || '40' }}
-          APPLY: ${{ github.event.inputs.apply || 'false' }}
+          APPLY: ${{ github.event.inputs.apply || 'true' }}
           FILE: ${{ github.event.inputs.file || '' }}
           AUDIT_PRIORITY: ${{ github.event.inputs.priority || 'physics|chemistry|biology|botany|zoology|math|science' }}
           AUDIT_DEADLINE_MIN: '50'
