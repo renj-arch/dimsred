@@ -55,7 +55,7 @@ jobs:
         run: |
           git config user.name "dimsred-bot"
           git config user.email "bot@vlymbooq.qzz.io"
-          git add -f data/lesson-claim-audit.json data/upsc-lesson-depth.json data/upsc-gap-queue.json data/syllabus-coverage.json data/syllabus-audit.json data/thin-course-queue.json data/upsc-syllabus-coverage.json data/paper-lesson-gaps.json data/paper-gap-queue.json upsc/depth-report.html scientists.html 2>/dev/null || true
+          git add -f data/lesson-claim-audit.json data/upsc-lesson-depth.json data/upsc-gap-queue.json data/syllabus-coverage.json data/syllabus-audit.json data/thin-course-queue.json data/upsc-syllabus-coverage.json data/paper-lesson-gaps.json data/paper-gap-queue.json data/paper-gap-targets.json upsc/depth-report.html scientists.html 2>/dev/null || true
           if git diff --cached --quiet; then echo "no audit changes"; exit 0; fi
           git commit -m "audit: lesson claim + UPSC completeness reports $(date +'%Y-%m-%d')"
           for i in 1 2 3; do
@@ -66,7 +66,16 @@ jobs:
               git rebase --abort >/dev/null 2>&1 || true
               git merge --no-edit -X ours FETCH_HEAD >/dev/null 2>&1 || true
             fi
-            git add -f data/lesson-claim-audit.json data/upsc-lesson-depth.json data/upsc-gap-queue.json data/syllabus-coverage.json data/syllabus-audit.json data/thin-course-queue.json data/upsc-syllabus-coverage.json data/paper-lesson-gaps.json data/paper-gap-queue.json upsc/depth-report.html scientists.html 2>/dev/null || true
+            git add -f data/lesson-claim-audit.json data/upsc-lesson-depth.json data/upsc-gap-queue.json data/syllabus-coverage.json data/syllabus-audit.json data/thin-course-queue.json data/upsc-syllabus-coverage.json data/paper-lesson-gaps.json data/paper-gap-queue.json data/paper-gap-targets.json upsc/depth-report.html scientists.html 2>/dev/null || true
           done
           echo "::error::could not push audit reports"
           exit 1
+
+      - name: Queue targeted lesson expansion for paper gaps
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          KEYS=$(node scripts/build-paper-gap-targets.js --top 12 --keys-only || true)
+          if [ -z "$KEYS" ]; then echo "no paper-gap targets to queue"; exit 0; fi
+          echo "Dispatching targeted expansion for: $KEYS"
+          gh workflow run expand-course-b.yml --ref main -f keys="$KEYS" -f per_run=12 -f focus=all || true
