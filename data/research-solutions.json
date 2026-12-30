@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T05:30:00.393Z",
+  "updatedAt": "2026-12-30T19:29:37.254Z",
   "note": "Original methods from the Vlymbooq Research Team. Every published method is checked against an independent solve. \"Original\" means original to this lab; no world-first claim is made.",
   "solutions": [
     {
@@ -58222,6 +58222,109 @@
       "note": "",
       "model": "qwen3.5:9b",
       "generatedAt": "2026-12-30T05:30:00.385Z"
+    },
+    {
+      "id": "9db2eac8a418def6",
+      "exam": "agniveer",
+      "paperSlug": "practice-set-54",
+      "paperTitle": "Agniveer Practice Set 54",
+      "paperPath": "agniveer/papers/practice-set-54.html",
+      "paperFile": "practice-set-54.json",
+      "questionNumber": 1,
+      "section": "Mathematics",
+      "question": "Consider the following statements regarding a solid right circular cylinder: 1. If the radius is doubled and height is halved, the volume remains unchanged. 2. If the radius is doubled and height is halved, the Curved Surface Area remains unchanged. 3. If the radius is increased by 50% and height is decreased by 33⅓%, the volume increases by 50%. How many of the above statements are correct?",
+      "options": [
+        {
+          "label": "A",
+          "text": "0",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "1",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "2",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "3",
+          "correct": false
+        }
+      ],
+      "key": "C",
+      "answer": "C",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Let original radius = r, height = h. Volume V = πr²h, Curved Surface Area CSA = 2πrh.",
+        "Statement 1: New radius = 2r, new height = h/2. New volume = π(2r)²(h/2) = π·4r²·h/2 = 2πr²h = 2V. Volume doubles, not unchanged. Statement 1 is false.",
+        "Statement 2: New CSA = 2π(2r)(h/2) = 2πrh = original CSA. Curved Surface Area remains unchanged. Statement 2 is true.",
+        "Statement 3: Radius increased by 50% → new radius = 1.5r = 3r/2. Height decreased by 33⅓% → new height = (1 - 1/3)h = 2h/3. New volume = π(3r/2)²(2h/3) = π·(9r²/4)·(2h/3) = π·(18r²h/12) = 1.5πr²h = 1.5V. Volume increases by 50%. Statement 3 is true.",
+        "Two statements (2 and 3) are correct."
+      ],
+      "verifierCheck": "For a cylinder, V=πr²h and CSA=2πrh. (1) Doubling r and halving h gives V'=π(2r)²(h/2)=2πr²h=2V, so volume doubles, not unchanged—false. (2) CSA'=2π(2r)(h/2)=2πrh, unchanged—true. (3) r increases by 50% to 1.5r and h decreases by 33⅓% to (2/3)h, so V'=π(1.5r)²(2/3)h=1.5πr²h=1.5V, a 50% increase—true. Thus 2 of 3 statements are correct, corresponding to option C.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Eliminate by Statement 2",
+          "idea": "CSA depends on rh only; r×2, h×½ is obviously unchanged → Statement 2 true → options A,B out",
+          "kind": "invariant",
+          "seconds": 3,
+          "steps": [
+            "CSA = 2πrh → product rh unchanged when r×2, h×½ → Statement 2 definitely true",
+            "Options with 0 or 1 correct (A,B) eliminated → answer is C or D",
+            "Check Statement 1: Volume = πr²h → r²h becomes 4×½=2×original → False",
+            "Statement 3 true by same logic → exactly 2 correct → C"
+          ]
+        },
+        {
+          "name": "Volume Scaling Check",
+          "idea": "Volume scales with r²h; factors multiply directly",
+          "kind": "insight",
+          "seconds": 5,
+          "steps": [
+            "Statement 1: r→2r (×4), h→h/2 (×0.5) → Volume ×2 → False",
+            "Statement 2: CSA = 2πrh → r×2, h×0.5 → CSA ×1 → True",
+            "Statement 3: r→1.5r (×2.25), h→2h/3 (×0.667) → Volume ×1.5 → True"
+          ]
+        },
+        {
+          "name": "Fraction Arithmetic Only",
+          "idea": "Convert percentages to fractions; compute exact volume factors mentally",
+          "kind": "shortcut",
+          "seconds": 6,
+          "steps": [
+            "Stmt 1: r×2, h×1/2 → V = π(2r)²(h/2) = π·4r²·h/2 = 2πr²h → doubled → False",
+            "Stmt 2: CSA = 2π(2r)(h/2) = 2πrh → unchanged → True",
+            "Stmt 3: r×3/2, h×2/3 → V = π(3r/2)²(2h/3) = π·9r²/4·2h/3 = πr²h·18/12 = 1.5πr²h → +50% → True"
+          ]
+        },
+        {
+          "name": "Factor Table Method",
+          "idea": "Tabulate r-factor, h-factor, and product for each statement",
+          "kind": "shortcut",
+          "seconds": 7,
+          "steps": [
+            "Make table: Stmt | r-factor | h-factor | V-factor (r²h) | CSA-factor (rh)",
+            "Fill: 1 | 2 | 1/2 | 4×0.5=2 | 2×0.5=1",
+            "Fill: 2 | 2 | 1/2 | - | 1 → CSA unchanged ✓",
+            "Fill: 3 | 1.5 | 2/3 | 2.25×0.667=1.5 | - → Vol +50% ✓"
+          ],
+          "visual": "Stmt | r-fac | h-fac | V=r²h | CSA=rh\n1   | 2     | 0.5   | 2.0   | 1.0\n2   | 2     | 0.5   | 2.0   | 1.0\n3   | 1.5   | 2/3   | 1.5   | 1.0"
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-30T19:28:29.608Z"
     }
   ]
 }

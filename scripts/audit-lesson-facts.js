@@ -327,6 +327,23 @@ function onlyYearDiff(a, b) {
   if (!ya.length || !yb.length || ya.join(',') === yb.join(',')) return false;
   return a.replace(/\b(19|20)\d{2}\b/g, 'Y') === b.replace(/\b(19|20)\d{2}\b/g, 'Y');
 }
+function onlyNumericDiff(a, b) {
+  var na = a.match(/\b\d+(?:[.,]\d+)?%?\b/g) || [];
+  var nb = b.match(/\b\d+(?:[.,]\d+)?%?\b/g) || [];
+  if (!na.length || !nb.length || na.join(',') === nb.join(',')) return false;
+  return a.replace(/\b\d+(?:[.,]\d+)?%?\b/g, 'N') === b.replace(/\b\d+(?:[.,]\d+)?%?\b/g, 'N');
+}
+function isReversalOrChurn(rel, quote, correction) {
+  var list = [];
+  try { var store = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'fact-corrections.json'), 'utf8')); list = store.corrections || []; } catch (e) { return false; }
+  for (var i = 0; i < list.length; i++) {
+    var c = list[i];
+    if (!c || c.file !== rel) continue;
+    if (c.quote === correction) return true;
+    if (c.correction === quote) return true;
+  }
+  return false;
+}
 
 async function verifyProblems(problems, rel) {
   if (!problems.length) return [];
@@ -358,7 +375,7 @@ async function verifyProblems(problems, rel) {
       console.log('  [protected] "' + String(p.quote || '').slice(0, 70) + '" - a verified fact, not corrected');
       return false;
     }
-    if (onlyYearDiff(String(p.quote || ''), String(p.correction || '')) && !v.source) {
+    if (onlyNumericDiff(String(p.quote || ''), String(p.correction || '')) && !v.source) {
       console.log('  [year change needs a source] "' + String(p.quote || '').slice(0, 70) + '"');
       return false;
     }
@@ -608,7 +625,14 @@ async function main() {
             verified: true,
             verifierReason: p.verifierReason || ''
           };
-          if (APPLY && allowApply && record.confidence === 'high' && record.correction) {
+          const numericOnly = onlyNumericDiff(record.quote, record.correction);
+          if (numericOnly) {
+            record.applied = false;
+            record.verifierReason = (record.verifierReason ? record.verifierReason + ' ' : '') + 'Numeric/year-only change requires human review; not auto-applied.';
+          } else if (isReversalOrChurn(rel, record.quote, record.correction)) {
+            record.applied = false;
+            record.verifierReason = (record.verifierReason ? record.verifierReason + ' ' : '') + 'Would reverse or churn an earlier correction; needs human review.';
+          } else if (APPLY && allowApply && record.confidence === 'high' && record.correction) {
             record.applied = applyCorrection(file, record.quote, record.correction, record.problem, record.passes);
             if (record.applied) applied++;
           }

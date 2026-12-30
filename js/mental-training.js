@@ -134,7 +134,7 @@ var defaultState = {
     floor_puzzle:{attempts:0,correct:0}, linear_seating:{attempts:0,correct:0},
     circular_seating:{attempts:0,correct:0}, box_distribution:{attempts:0,correct:0},
     scheduling:{attempts:0,correct:0}, input_output:{attempts:0,correct:0},
-    mirror_image:{attempts:0,correct:0}, dice_cube:{attempts:0,correct:0},
+    mirror_image:{attempts:0,correct:0}, mirror_svg:{attempts:0,correct:0}, figure_series:{attempts:0,correct:0}, figure_analogy:{attempts:0,correct:0}, count_figures:{attempts:0,correct:0}, dice_cube:{attempts:0,correct:0},
     calendar:{attempts:0,correct:0}, clock:{attempts:0,correct:0},
     alphabet_arrange:{attempts:0,correct:0}, critical_reasoning:{attempts:0,correct:0},
     decision_making:{attempts:0,correct:0}, venn_diagram:{attempts:0,correct:0},
