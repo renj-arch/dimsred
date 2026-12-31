@@ -1,63 +1,67 @@
+#!/usr/bin/env node
 'use strict';
-// Union-merge the generated course state before a push. Multiple expand lanes
-// write these files concurrently, and `-X ours` the whole file loses another
-// lane's lessons. Keys are disjoint per lesson, so a map merge is safe.
-//
-//   node scripts/merge-course-state.js <remote.json> <ours.json> <out.json>
+// Union two versions of a course-state JSON file by key so concurrent expand
+// lanes never drop each other's lessons. Called by ci-push.sh:
+//   node scripts/merge-course-state.js remote.json ours.json out.json
 const fs = require('fs');
-
-const [remotePath, oursPath, outPath] = process.argv.slice(2);
-if (!remotePath || !oursPath || !outPath) {
-  console.error('usage: node scripts/merge-course-state.js <remote> <ours> <out>');
-  process.exit(2);
-}
 
 function read(p) {
   try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch (e) { return null; }
 }
-
-const remote = read(remotePath);
-const ours = read(oursPath);
-
-function maxIso(a, b) {
-  if (!a) return b || '';
-  if (!b) return a;
-  return String(a) > String(b) ? a : b;
+function later(a, b) {
+  // Return whichever object has the newer updated/at timestamp.
+  const ta = String((a && (a.updated || a.at)) || '');
+  const tb = String((b && (b.updated || b.at)) || '');
+  if (ta && tb) return ta >= tb ? a : b;
+  if (ta) return a;
+  if (tb) return b;
+  return b;
 }
-
-let out;
-if (remote && remote.lessons || ours && ours.lessons) {
-  const rl = (remote && remote.lessons) || {};
-  const ol = (ours && ours.lessons) || {};
-  out = {
-    meta: Object.assign({}, (remote && remote.meta) || {}, (ours && ours.meta) || {}),
-    lessons: Object.assign({}, rl, ol)
-  };
-  out.meta.seeded = (remote && remote.meta && remote.meta.seeded) || (ours && ours.meta && ours.meta.seeded) || '';
-  out.meta.updated = maxIso(remote && remote.meta && remote.meta.updated, ours && ours.meta && ours.meta.updated);
-} else if (remote && remote.keys || ours && ours.keys) {
-  const rk = (remote && remote.keys) || {};
-  const ok = (ours && ours.keys) || {};
-  const keys = Object.assign({}, rk);
-  Object.keys(ok).forEach(function (k) {
-    const a = keys[k], b = ok[k];
-    if (!a) { keys[k] = b; return; }
-    const ap = parseInt(a.passes, 10) || 0;
-    const bp = parseInt(b.passes, 10) || 0;
-    keys[k] = bp >= ap ? b : a;
-  });
-  out = { keys: keys };
-} else {
-  // Plain key -> value maps (scripts/course-data.json, course-practice.json):
-  // one entry per lesson, so a union by key keeps both lanes' work.
-  const r = remote && typeof remote === 'object' && !Array.isArray(remote) ? remote : {};
-  const o = ours && typeof ours === 'object' && !Array.isArray(ours) ? ours : {};
-  out = Object.assign({}, r, o);
+function merge(remote, ours) {
+  if (Array.isArray(remote) && Array.isArray(ours)) {
+    const seen = new Set();
+    const out = [];
+    for (const x of remote.concat(ours)) {
+      const k = JSON.stringify(x);
+      if (!seen.has(k)) { seen.add(k); out.push(x); }
+    }
+    return out;
+  }
+  if (remote && ours && typeof remote === 'object' && typeof ours === 'object' && !Array.isArray(remote) && !Array.isArray(ours)) {
+    const out = {};
+    for (const k of new Set([...Object.keys(remote), ...Object.keys(ours)])) {
+      if (!(k in remote)) { out[k] = ours[k]; continue; }
+      if (!(k in ours)) { out[k] = remote[k]; continue; }
+      const a = remote[k], b = ours[k];
+      if (a && b && typeof a === 'object' && typeof b === 'object' && !Array.isArray(a) && !Array.isArray(b)) {
+        const m = merge(a, b);
+        if (typeof a.passes === 'number' && typeof b.passes === 'number' && a.passes !== b.passes) {
+          m.passes = Math.max(a.passes, b.passes);
+          // Keep the metadata of whichever side has the higher pass count.
+          if (a.passes > b.passes) { if (a.at) m.at = a.at; if (a.role) m.role = a.role; }
+        }
+        out[k] = m;
+      } else if (typeof a === 'string' && typeof b === 'string') {
+        if (/^\d{4}-\d{2}-\d{2}T/.test(a) && /^\d{4}-\d{2}-\d{2}T/.test(b)) out[k] = a >= b ? a : b;
+        else out[k] = b.length >= a.length ? b : a;
+      } else {
+        out[k] = later(a, b);
+      }
+    }
+    return out;
+  }
+  return later(remote, ours);
 }
-
-if (!out) {
-  console.error('merge-course-state: neither side is valid JSON');
+const remotePath = process.argv[2], oursPath = process.argv[3], outPath = process.argv[4];
+if (!remotePath || !oursPath || !outPath) {
+  console.error('usage: node scripts/merge-course-state.js remote.json ours.json out.json');
   process.exit(1);
 }
-fs.writeFileSync(outPath, JSON.stringify(out, null, 2) + '\n', 'utf8');
-console.log('merge-course-state: wrote ' + outPath);
+const remote = read(remotePath), ours = read(oursPath);
+if (remote == null || ours == null) {
+  console.error('merge-course-state: one side is not valid JSON; leaving ours unchanged');
+  process.exit(0);
+}
+const merged = merge(remote, ours);
+fs.writeFileSync(outPath, JSON.stringify(merged, null, 2) + '\n', 'utf8');
+console.log('merge-course-state: merged ' + remotePath + ' + ' + oursPath + ' -> ' + outPath);
