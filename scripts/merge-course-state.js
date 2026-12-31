@@ -43,7 +43,7 @@ function merge(remote, ours) {
         out[k] = m;
       } else if (typeof a === 'string' && typeof b === 'string') {
         if (/^\d{4}-\d{2}-\d{2}T/.test(a) && /^\d{4}-\d{2}-\d{2}T/.test(b)) out[k] = a >= b ? a : b;
-        else out[k] = b.length >= a.length ? b : a;
+        else out[k] = b;
       } else {
         out[k] = later(a, b);
       }
