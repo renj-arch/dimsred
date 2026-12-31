@@ -357761,5 +357761,142 @@
       ],
       "sol": "CITES regulates international trade in endangered species through three appendices. Appendix I provides the strictest protection and international trade in listed species is prohibited. Appendix II allows controlled trade through permits, whereas Appendix III involves national regulation. Therefore, Appendix I listing does not mean permit-controlled, nationally regulated only, or unregulated trade; it means prohibition of international trade."
     }
+  ],
+  "gate-cs/algorithms-ds": [
+    {
+      "id": 101,
+      "text": "Consider the recurrence relation T(n) = 2T(n/2) + n/log n. Which of the following statements is true regarding the applicability of the Master Theorem?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Case 1 applies and T(n) = Θ(n)",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Case 2 applies and T(n) = Θ(n log n)",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Case 3 applies and T(n) = Θ(n/log n)",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Master Theorem does not apply",
+          "c": true
+        }
+      ],
+      "sol": "The recurrence is of the form T(n) = aT(n/b) + f(n) with a=2, b=2. The critical exponent is n^(log_b a) = n^1 = n. For Case 1, f(n) must be polynomially smaller than n, i.e., f(n) = O(n^(1-ε)). Here f(n) = n/log n, which is asymptotically smaller than n but not polynomially smaller (ratio n/(n/log n) = log n is not n^ε). For Case 2, f(n) must be Θ(n log^k n). Here f(n) = n/log n = n log^{-1} n, which does not match the form (k must be >= 0). For Case 3, f(n) must be polynomially larger than n, which is false. Since f(n) falls in the gap between Case 1 and Case 2, the Master Theorem does not apply."
+    },
+    {
+      "id": 102,
+      "text": "In a B+ tree of order m (where each internal node has at most m children), what is the maximum number of keys that can be stored in a leaf node?",
+      "options": [
+        {
+          "l": "a",
+          "t": "m",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "m - 1",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "m + 1",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "2m - 1",
+          "c": false
+        }
+      ],
+      "sol": "In a B+ tree of order m, an internal node can have at most m children and therefore at most m-1 keys (separators). Leaf nodes store the actual data records (or pointers to them). The capacity of a leaf node is typically defined to be the same as the maximum number of keys in an internal node to maintain structural uniformity, which is m-1. While some definitions allow leaf nodes to hold up to m entries, the standard definition in database literature and GATE syllabus context defines the order m such that both internal and leaf nodes hold at most m-1 keys."
+    },
+    {
+      "id": 103,
+      "text": "Let G = (V, E) be a directed graph with a weight function w: E → ℝ. The Bellman-Ford algorithm is executed on G with source vertex s. After |V| - 1 iterations of relaxing all edges, the distance estimate d[v] for a vertex v is updated in the |V|-th iteration. What does this imply?",
+      "options": [
+        {
+          "l": "a",
+          "t": "The graph contains a negative weight cycle reachable from s",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "The graph contains a negative weight cycle, but not necessarily reachable from s",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "The shortest path to v has more than |V| - 1 edges",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "The algorithm has not converged yet and requires more iterations",
+          "c": false
+        }
+      ],
+      "sol": "The Bellman-Ford algorithm performs |V| - 1 relaxation passes. After these passes, if all shortest paths are well-defined (no negative cycles reachable from source), the distance estimates d[v] equal the true shortest path weights δ(s, v) and no further updates are possible. If an update occurs in the |V|-th iteration (the check phase), it implies the existence of a path with more than |V| - 1 edges that is shorter than any simple path. Since a simple path has at most |V| - 1 edges, such a path must contain a cycle. The decrease in weight implies this cycle has negative total weight. Furthermore, since the distance estimate d[u] for the predecessor u was finite (updated from source), the cycle is reachable from s."
+    },
+    {
+      "id": 104,
+      "text": "Consider the 0/1 Knapsack problem solved via Dynamic Programming using a 2D table dp[i][w] representing the maximum value using the first i items with capacity w. Which of the following optimizations correctly reduces the space complexity to O(W) where W is the knapsack capacity?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Use a 1D array dp[w] and iterate w from 0 to W",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Use a 1D array dp[w] and iterate w from W down to 0",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Use two 1D arrays prev[w] and curr[w] and swap them after each item",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Store only the diagonal elements of the 2D table",
+          "c": false
+        }
+      ],
+      "sol": "The standard 2D DP recurrence is dp[i][w] = max(dp[i-1][w], val[i] + dp[i-1][w-wt[i]]). To reduce space to O(W), we use a 1D array dp[w] representing the current row being computed. Since dp[i][w] depends on dp[i-1][w] (same w) and dp[i-1][w-wt[i]] (smaller w), we must ensure that when computing dp[w], the value dp[w-wt[i]] still holds the value from the previous row (i-1). Iterating w from W down to 0 guarantees that dp[w-wt[i]] (where w-wt[i] < w) has not yet been overwritten by the current row's values. Iterating forward (0 to W) would overwrite the previous row's values needed for subsequent calculations. Using two arrays works but uses O(2W) space, not strictly a single O(W) array optimization."
+    },
+    {
+      "id": 105,
+      "text": "To prove that the Hamiltonian Cycle problem is NP-Complete, one typically reduces the Vertex Cover problem to it. In the standard reduction, each edge (u, v) in the Vertex Cover instance is replaced by a gadget. What is the primary purpose of this edge gadget in the constructed graph?",
+      "options": [
+        {
+          "l": "a",
+          "t": "To ensure the Hamiltonian cycle visits all vertices corresponding to the vertex cover",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "To force the Hamiltonian cycle to traverse the gadget in a way that selects exactly one of the endpoints u or v",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "To increase the graph size polynomially so the reduction is valid",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "To create a cycle cover that maps directly to the vertex cover set",
+          "c": false
+        }
+      ],
+      "sol": "The standard reduction from Vertex Cover to Hamiltonian Cycle (e.g., via 3-SAT or directly) constructs a graph where vertices represent the original graph's vertices and edges are replaced by specific gadgets (often a subgraph with 12 vertices or similar structure). The crucial property of the edge gadget is that any Hamiltonian cycle passing through it must enter from one endpoint's connection and exit through the other's, effectively 'choosing' one endpoint to be in the cover. The gadget is designed so that the cycle cannot traverse it without committing to one endpoint, establishing the correspondence: a vertex cover of size k exists iff the constructed graph has a Hamiltonian cycle."
+    }
   ]
 }
