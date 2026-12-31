@@ -19,7 +19,7 @@ const fs = require('fs');
 const path = require('path');
 const hosted = require('./lib/hosted');
 const ROOT = path.resolve(__dirname, '..');
-const HUBS = ['math.html', 'physics.html', 'chemistry.html'].map((f) => path.join(ROOT, f));
+const HUBS = ['math.html', 'physics.html', 'chemistry.html', 'biology.html'].map((f) => path.join(ROOT, f));
 const STATE_FILE = path.join(ROOT, 'data', 'story-math-state.json');
 const COUNT = Math.max(1, parseInt(process.env.STORY_MATH_COUNT || '2', 10) || 2);
 const DEADLINE_MIN = Math.max(5, parseInt(process.env.STORY_MATH_DEADLINE_MIN || '60', 10) || 60);
@@ -90,6 +90,10 @@ function mathLessons() {
     for (const m of hub.matchAll(/href\s*:\s*['"]([^'"]+)['"]/g)) {
       const h = m[1];
       if (/\.html$/.test(h) && !/^https?:/.test(h)) out.add(h);
+    }
+    for (const m of hub.matchAll(/href=["']([^"']*lesson-[^"']+\.html)["']/g)) {
+      const h = m[1].replace(/^\.\//, '');
+      if (!/^https?:/.test(h)) out.add(h);
     }
   }
   return [...out];
