@@ -2,7 +2,7 @@
   "meta": {
     "about": "Frozen AI practice questions for the mains page button. Written by the site's own model (scripts/site-agent.js, agent MainsFresh) on the GitHub build runners, in its own words. Unreviewed practice material, badged on the page, and kept out of the hand-authored bank in data/mains-questions.json.",
     "updated": "2026-12-31",
-    "count": 274,
+    "count": 276,
     "lastAttempt": {
       "at": "2026-11-07T09:06:43.539Z",
       "reason": "shipped ci-mw66iy1f"
@@ -19586,6 +19586,141 @@
         "words": 859,
         "targetWords": 1000,
         "anchors": 9
+      }
+    },
+    {
+      "id": "ci-mybshkii-wp5q",
+      "at": "2026-12-31",
+      "paper": "optional1",
+      "topic": "Spectral theorem and principal component analysis",
+      "marks": 10,
+      "difficulty": "medium",
+      "years": [],
+      "question": "Discuss the spectral theorem for real symmetric matrices, outline its proof, and examine its application to principal component analysis. Critically assess its limitations for non-symmetric matrices. (10 marks, 150 words)",
+      "answer": [
+        {
+          "h": "Context: Symmetric matrices and spectra",
+          "p": "A real matrix A is symmetric if A^T=A. The spectral theorem states that such A is orthogonally diagonalisable, A=QΛQ^T, where Q has orthonormal columns and Λ is real diagonal, a culmination of 19th-century work on quadratic forms."
+        },
+        {
+          "h": "Proof idea",
+          "p": "Distinct eigenvalues give orthogonal eigenvectors, since (λi-λj)xi^T xj=0, and induction on orthogonal complements yields an orthonormal eigenbasis. A real eigenvalue exists by maximising the Rayleigh quotient x^TAx on the unit sphere."
+        },
+        {
+          "h": "Application: PCA on Indian data",
+          "p": "Covariance matrices are symmetric positive semidefinite, so their eigenvectors form principal axes of maximal variance, the basis of Pearson's (1901) PCA. On standardised IMD rainfall or Census data, leading components compress correlated variables while retaining most variation."
+        },
+        {
+          "h": "Limitations for general matrices",
+          "p": "Without symmetry, matrices may be defective, have complex eigenvalues, or ill-conditioned eigenvectors, so orthogonal diagonalisation fails. PCA also assumes linearity and is sensitive to variable scaling and outliers, limiting interpretation beyond exploratory analysis."
+        },
+        {
+          "h": "Way forward",
+          "p": "Check symmetry, standardise variables, and report variance explained and reconstruction error before interpreting components. For rectangular or non-symmetric matrices, use Schur decomposition or singular value decomposition, which generalise spectral methods robustly."
+        }
+      ],
+      "marksGuide": [
+        "Precise statement of the spectral theorem with orthogonal Q, real Λ, and treatment of repeated eigenvalues",
+        "Proof sketch using orthogonality for distinct eigenvalues and Rayleigh quotient/induction",
+        "Concrete PCA link via symmetric covariance matrix, with Pearson (1901) and an Indian data illustration",
+        "Critical limits for non-normal matrices and a justified SVD/Schur alternative"
+      ],
+      "pitfalls": [
+        "Assuming every matrix is diagonalisable, or confusing orthogonal with general similarity diagonalisation",
+        "Applying PCA to unstandardised variables or non-symmetric scatter matrices without comment",
+        "Stating eigenvalues are real without using symmetry in the proof",
+        "Treating principal components as causal variables rather than variance-maximising linear combinations"
+      ],
+      "laws": [],
+      "keywords": [
+        "spectral theorem",
+        "symmetric matrix",
+        "orthogonal diagonalisation",
+        "eigenvalues",
+        "Rayleigh quotient",
+        "principal component analysis",
+        "singular value decomposition"
+      ],
+      "origin": "ci",
+      "ai": 1,
+      "model": "hosted",
+      "subject": "mathematics",
+      "quality": {
+        "score": 100,
+        "words": 169,
+        "targetWords": 150,
+        "anchors": 2
+      }
+    },
+    {
+      "id": "ci-mybshtgc-mr2h",
+      "at": "2026-12-31",
+      "paper": "optional2",
+      "topic": "Strategic management: Porter's Five Forces and the Indian telecom sector",
+      "marks": 10,
+      "difficulty": "medium",
+      "years": [],
+      "question": "Critically examine the applicability of Porter's Five Forces framework in analysing the competitive dynamics of the Indian telecom sector post-2016. (10 marks, 150 words)",
+      "answer": [
+        {
+          "h": "Context: Porter's Five Forces and the Indian telecom landscape",
+          "p": "Michael Porter's Five Forces framework (1979) assesses industry attractiveness through threat of new entrants, bargaining power of suppliers and buyers, threat of substitutes, and rivalry among existing competitors. In India, the telecom sector underwent a structural rupture after Reliance Jio's 2016 entry with free voice and ultra-low data pricing, collapsing the earlier oligopoly of Airtel, Vodafone, and Idea into a three-player market (Jio, Airtel, Vi) plus state-owned BSNL."
+        },
+        {
+          "h": "Threat of new entrants and supplier power",
+          "p": "High spectrum costs, regulatory barriers, and massive capex (₹1.5–2 lakh crore for 5G rollout) deter new entrants, but the 2021 spectrum auction saw Adani Data Networks acquire 400 MHz, signalling potential disruption. Supplier power remains concentrated in Ericsson, Nokia, and Samsung for 5G gear, though the PLI scheme (2021) aims to indigenise telecom equipment manufacturing."
+        },
+        {
+          "h": "Buyer power and threat of substitutes",
+          "p": "Subscriber churn is high due to number portability (MNP, 2011) and low switching costs; ARPU rose from ₹100 (2018) to ₹200+ (2024) after floor pricing, yet price sensitivity persists. Over-the-top (OTT) services like WhatsApp and Zoom substitute traditional voice/SMS revenue, forcing telcos to monetise data rather than connectivity."
+        },
+        {
+          "h": "Rivalry and regulatory capture",
+          "p": "Intense rivalry drove a price war (2016–19) that eroded EBITDA margins to single digits; the 2019 AGR judgment (Supreme Court) imposed ₹1.47 lakh crore dues, pushing Vodafone Idea near insolvency. TRAI's forbearance on floor pricing and the 2020 spectrum moratorium reflect regulatory capture risks, limiting the framework's predictive power."
+        },
+        {
+          "h": "Way forward",
+          "p": "Porter's static model underweights regulatory shocks, network effects, and platform economics. A dynamic capability lens — integrating spectrum policy, digital public infrastructure (UPI, ONDC), and 6G readiness — better explains value creation in India's telecom evolution."
+        }
+      ],
+      "marksGuide": [
+        "Clear definition and temporal anchoring of the framework",
+        "Indian telecom data points (Jio 2016, AGR 2019, PLI 2021, ARPU trends)",
+        "Balanced analysis across all five forces with sector-specific evidence",
+        "Critical judgement on model limitations (static, ignores regulation/platforms)",
+        "Actionable way forward linking to 6G and digital public infrastructure"
+      ],
+      "pitfalls": [
+        "Generic textbook description of five forces without Indian telecom evidence",
+        "Ignoring the 2016 Jio disruption as the pivotal structural break",
+        "Treating regulatory actions (AGR, floor pricing) as exogenous rather than endogenous",
+        "Listing forces mechanically without synthesising competitive dynamics",
+        "Vague conclusion like 'framework is useful but has limits' without specifics"
+      ],
+      "laws": [
+        "Telecom Regulatory Authority of India Act, 1997",
+        "Supreme Court AGR judgment, 2019",
+        "Production Linked Incentive Scheme for Telecom, 2021"
+      ],
+      "keywords": [
+        "Porter's Five Forces",
+        "Indian telecom sector",
+        "Reliance Jio 2016",
+        "AGR judgment 2019",
+        "PLI scheme 2021",
+        "ARPU",
+        "spectrum auction",
+        "OTT substitution"
+      ],
+      "origin": "ci",
+      "ai": 1,
+      "model": "hosted",
+      "subject": "management",
+      "quality": {
+        "score": 100,
+        "words": 256,
+        "targetWords": 150,
+        "anchors": 3
       }
     }
   ]
