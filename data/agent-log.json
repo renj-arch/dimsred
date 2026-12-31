@@ -1,18 +1,6 @@
 {
  "runs": [
   {
-   "at": "2026-12-31T05:10:02.192Z",
-   "model": "qwen3.5:9b",
-   "totalFixes": 0,
-   "byAgent": [
-    {
-     "agent": "mainsfresh",
-     "count": 0
-    }
-   ],
-   "details": []
-  },
-  {
    "at": "2026-12-31T05:13:08.685Z",
    "model": "qwen3.5:9b",
    "totalFixes": 0,
@@ -219,54 +207,30 @@
    "details": []
   },
   {
-   "at": "2026-12-31T09:26:19.469Z",
+   "at": "2026-12-31T10:11:27.405Z",
    "model": "qwen3.5:9b",
-   "totalFixes": 5,
+   "totalFixes": 0,
    "byAgent": [
     {
-     "agent": "proposals",
-     "count": 5
+     "agent": "mainsfresh",
+     "count": 0
     }
    ],
-   "details": [
+   "details": []
+  },
+  {
+   "at": "2026-12-31T10:18:06.894Z",
+   "model": "qwen3.5:9b",
+   "totalFixes": 0,
+   "byAgent": [
     {
-     "agent": "proposals",
-     "fixes": [
-      {
-       "kind": "proposal",
-       "fix": "Rebalance invented pool generation toward hard and veryhard tiers",
-       "detail": "The invented pool has 1343 questions but only 229 veryhard and 285 hard versus 458 easy, so the hardest tiers are the thinnest.",
-       "text": "Weight the writer prompt for the invented arena to request hard and veryhard items more often, and log per-tier counts after each run in data/agent-log.json so the shift is visible. Keep existing easy/moderate items untouched and leave the pool's honesty label as-is."
-      },
-      {
-       "kind": "proposal",
-       "fix": "Add a static subject index for all 1,259 subject files",
-       "detail": "The fault board reports 1,259 subject files holding 16,017,435 questions, but the browser test only exercises 22 pages, so most content has no obvious entry point.",
-       "text": "Write a Node script that reads the subject files at build time and emits a static index.html listing every subject with its question count and a link, plus a small JSON manifest for client-side filtering. Wire it into the existing static build workflow so it refreshes whenever subject files change."
-      },
-      {
-       "kind": "proposal",
-       "fix": "Give the fix agent a prioritized top-5 critical fault queue",
-       "detail": "The fault board carries 79 critical faults and 12 idea-badged items, yet two of the last three agent runs ended with 0 fixes (no action).",
-       "text": "Add a Node script that sorts open critical faults by age and idea badge and writes the top 5 into a small data/fault-queue.json file before each agent run. Instruct the agent prompt to work only from that queue in order, and log which queue item it attempted so zero-action runs are explained."
-      },
-      {
-       "kind": "proposal",
-       "fix": "Flag mains frozen batch as stale after 30 days on the fault board",
-       "detail": "The mains page's frozen AI batch of 274 items was last touched 2026-11-07, 54 days ago, and the news/file lanes have piped 0 updates to it.",
-       "text": "Have the existing fault-board generator compare the last writer timestamp for the mains frozen batch against today and emit a warn-level fault once it exceeds 30 days. This makes staleness visible on the board the agent already reads instead of relying on someone noticing the date."
-      },
-      {
-       "kind": "proposal",
-       "fix": "Validate on-demand lane names and roll up per-lane ok/fail stats",
-       "detail": "Of 38 on-demand requests, 9 failed (lyrics 3 of 5, tts 2 of 3, tutor-questions 2 of 10, mains-fresh 1 of 7, mental-batch 1 of 3), and 1 request was filed under an unnamed \"?\" lane.",
-       "text": "Add a Node script that parses the on-demand request log, rejects or normalizes unknown lane names like \"?\", and writes data/on-demand-stats.json with ok/fail counts and last-failure timestamps per lane. The static site can render that file as a simple table so the owner sees which lanes are healthy without reading raw logs."
-      }
-     ]
+     "agent": "mainsfresh",
+     "count": 0
     }
-   ]
+   ],
+   "details": []
   }
  ],
- "lastRun": "2026-12-31T09:26:19.469Z",
+ "lastRun": "2026-12-31T10:18:06.894Z",
  "model": "qwen3.5:9b"
 }
