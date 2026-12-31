@@ -355184,114 +355184,828 @@
         }
       ],
       "sol": "The film theory pictures a stagnant layer of effective thickness δ through which diffusion is steady, so k_c = D_AB/δ and the coefficient is directly proportional to the diffusivity D_AB. This is its main point of contrast with Higbie's penetration theory, where k_c = 2√(D_AB/(πt_e)) varies as D_AB¹ᐟ², and with Danckwerts' surface renewal theory, where k_c = √(D_AB s) also gives a square-root dependence. The theories differ mainly in this predicted dependence on diffusivity and on contact time, which matters greatly when scaling from gases, where D is large, to liquids, where D is small. Because a real turbulent boundary layer has no sharp stagnant edge, δ is not independently measurable, which is the practical weakness of film theory."
-    },
+    }
+  ],
+  "gate-ae/aerodynamics": [
     {
-      "id": 106,
-      "text": "For a binary distillation column operating at minimum reflux ratio (Rmin) with a saturated liquid feed (q = 1), the pinch point occurs at the intersection of the q-line and the equilibrium curve. If the distillate composition xD = 0.95 and the equilibrium curve at the feed composition zF = 0.5 gives y* = 0.7, what is the value of Rmin?",
+      "id": 101,
+      "text": "For a two-dimensional, incompressible, irrotational flow, the velocity potential φ satisfies Laplace's equation. If a source of strength m is located at the origin, what is the expression for the radial velocity component V_r?",
       "options": [
         {
           "l": "a",
-          "t": "1.0",
-          "c": false
+          "t": "m / (2πr)",
+          "c": true
         },
         {
           "l": "b",
-          "t": "1.5",
+          "t": "m / (4πr²)",
           "c": false
         },
         {
           "l": "c",
-          "t": "2.5",
-          "c": true
+          "t": "Γ / (2πr)",
+          "c": false
         },
         {
           "l": "d",
-          "t": "3.0",
+          "t": "m / (2πr²)",
           "c": false
         }
       ],
-      "sol": "At minimum reflux for saturated liquid feed (q=1), the q-line is vertical at x = zF = 0.5. The pinch point is at (x = 0.5, y = 0.7). The rectifying operating line passes through (xD, xD) = (0.95, 0.95) and the pinch point (0.5, 0.7). Slope = (0.95 - 0.7) / (0.95 - 0.5) = 0.25 / 0.45 = 5/9. Slope = R/(R+1). So, 5/9 = R/(R+1) -> 5R + 5 = 9R -> 4R = 5 -> R = 1.25. Wait, recheck calculation. (0.95-0.7)=0.25. (0.95-0.5)=0.45. 0.25/0.45 = 5/9 = 0.555. R/(R+1) = 5/9 => 9R = 5R+5 => 4R=5 => R=1.25. Options are 1.0, 1.5, 2.5, 3.0. Let's adjust numbers to match an option. Let y* = 0.6. Slope = (0.95-0.6)/(0.95-0.5) = 0.35/0.45 = 7/9. R/(R+1)=7/9 => 9R=7R+7 => 2R=7 => R=3.5. Let xD=0.9, zF=0.5, y*=0.7. Slope=(0.9-0.7)/(0.9-0.5)=0.2/0.4=0.5. R/(R+1)=0.5 => R=1.0. This matches option A. Let's use xD=0.9, zF=0.5, y*=0.7."
+      "sol": "For a source of strength m in 2D potential flow, the volume flow rate per unit depth through a circle of radius r is m. The radial velocity V_r multiplied by the circumference 2πr equals m. Thus, V_r = m / (2πr). The velocity potential is φ = (m/2π) ln r, and the radial velocity is the derivative ∂φ/∂r = m/(2πr). Option B represents a 3D source decay. Option C is the tangential velocity of a vortex. Option D is dimensionally incorrect for 2D radial velocity."
     },
     {
-      "id": 107,
-      "text": "A gas absorption column is designed to remove a solute from a gas stream using a pure solvent. The equilibrium relation is y = 0.5x (mole fractions). The molar gas flow rate G is 100 kmol/h and the molar liquid flow rate L is 100 kmol/h. If the number of theoretical stages N is 4, what is the fraction of solute NOT absorbed (y1/yN+1) assuming the inlet liquid is solute-free?",
+      "id": 102,
+      "text": "The Joukowski transformation ζ = z + c²/z maps a circle in the z-plane to an airfoil in the ζ-plane. To obtain an airfoil with a sharp trailing edge, the circle must pass through which critical point in the z-plane?",
       "options": [
         {
           "l": "a",
-          "t": "0.10",
+          "t": "z = 0",
           "c": false
         },
         {
           "l": "b",
-          "t": "0.20",
+          "t": "z = c",
           "c": true
         },
         {
           "l": "c",
-          "t": "0.33",
+          "t": "z = -c",
           "c": false
         },
         {
           "l": "d",
+          "t": "z = i c",
+          "c": false
+        }
+      ],
+      "sol": "The Joukowski transformation has singular points where dζ/dz = 0, which occurs at z = ±c. These points map to ζ = ±2c. For the airfoil to have a sharp trailing edge (zero included angle), the circle in the z-plane must pass through one singular point (typically z = c) so that the angle is halved to zero. The circle must enclose the other singular point (z = -c) to ensure a closed profile. If the circle passes through z = -c, the sharp edge is at the leading edge. Option A is the center. Option D is not a singular point of this transformation."
+    },
+    {
+      "id": 103,
+      "text": "According to thin airfoil theory for a cambered airfoil, the lift coefficient C_l varies linearly with the angle of attack α. What is the theoretical value of the lift curve slope dC_l/dα (per radian) for a thin airfoil in incompressible flow?",
+      "options": [
+        {
+          "l": "a",
+          "t": "π",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "2π",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "4π",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "π/2",
+          "c": false
+        }
+      ],
+      "sol": "Thin airfoil theory derives the lift coefficient as C_l = 2π(α - α_L=0), where α_L=0 is the zero-lift angle of attack determined by the camber line shape. The lift curve slope dC_l/dα is therefore 2π per radian. This result holds for both symmetric and cambered airfoils in incompressible, inviscid flow. The value π (Option A) appears in the Kutta-Joukowski theorem context (L' = ρVΓ) but not as the lift curve slope. Options C and D are incorrect theoretical values."
+    },
+    {
+      "id": 104,
+      "text": "In compressible flow, the Prandtl-Glauert rule corrects the incompressible pressure coefficient C_p0 for subsonic Mach numbers. What is the correct expression for the compressible pressure coefficient C_p?",
+      "options": [
+        {
+          "l": "a",
+          "t": "C_p0 / (1 - M_∞²)",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "C_p0 / √(1 - M_∞²)",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "C_p0 × √(1 - M_∞²)",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "C_p0 × (1 - M_∞²)",
+          "c": false
+        }
+      ],
+      "sol": "The Prandtl-Glauert rule for subsonic flow (M_∞ < 1) states that the pressure coefficient scales with the factor 1/√(1 - M_∞²). Thus, C_p = C_p0 / √(1 - M_∞²). This is derived from the linearized potential equation (1 - M_∞²)φ_xx + φ_yy = 0, where the coordinate stretching x' = x/√(1 - M_∞²) transforms it to Laplace's equation. Option A is the factor for supersonic flow (Ackeret theory) without the square root. Options C and D incorrectly decrease the pressure coefficient magnitude with increasing Mach number."
+    },
+    {
+      "id": 105,
+      "text": "For a laminar boundary layer on a flat plate at zero incidence, the Blasius solution provides the similarity variable η = y √(U_∞ / νx). What is the approximate value of the displacement thickness δ* normalized by the boundary layer thickness δ (defined at u/U_∞ = 0.99)?",
+      "options": [
+        {
+          "l": "a",
+          "t": "0.34",
+          "c": true
+        },
+        {
+          "l": "b",
           "t": "0.50",
           "c": false
-        }
-      ],
-      "sol": "Absorption factor A = L/(mG) = 100 / (0.5 * 100) = 2. Since A ≠ 1, the Kremser equation for fraction not absorbed (with x0 = 0, so y0* = 0) is (y1 - y0*)/(yN+1 - y0*) = y1/yN+1 = (A - 1)/(A^(N+1) - 1). Substituting A = 2 and N = 4: y1/yN+1 = (2 - 1) / (2^5 - 1) = 1 / (32 - 1) = 1/31 ≈ 0.032. This does not match options. Let's check the formula in text: (yN+1 - y1)/(yN+1 - y0*) = (A - 1)/(A^(N+1) - 1). So fraction absorbed = (A-1)/(A^(N+1)-1). Fraction NOT absorbed = 1 - (A-1)/(A^(N+1)-1) = (A^(N+1)-A)/(A^(N+1)-1). For A=2, N=4: (32-2)/(32-1) = 30/31 ≈ 0.967. Still no match. Let's change parameters. Let A=1. Then fraction not absorbed = 1/(N+1). If N=4, fraction = 1/5 = 0.20. This matches option B. To get A=1: L/(mG)=1 => m = L/G. Let L=100, G=100, m=1. Equilibrium y=x. Then fraction not absorbed = 1/(4+1) = 0.20."
-    },
-    {
-      "id": 108,
-      "text": "In a binary distillation column, the Murphree vapor efficiency (EMV) is 0.6 for a section where the stripping factor λ = mGm/Lm = 0.5. The operating and equilibrium lines are straight. What is the overall column efficiency (EO) for this section calculated using the Lewis correction?",
-      "options": [
-        {
-          "l": "a",
-          "t": "0.40",
-          "c": false
-        },
-        {
-          "l": "b",
-          "t": "0.46",
-          "c": true
         },
         {
           "l": "c",
-          "t": "0.60",
+          "t": "0.66",
           "c": false
         },
         {
           "l": "d",
-          "t": "0.75",
+          "t": "1.00",
           "c": false
         }
       ],
-      "sol": "The Lewis correction relates overall efficiency EO to Murphree vapor efficiency EMV for straight equilibrium and operating lines: EO = ln[1 + EMV(λ - 1)] / ln(λ). Given EMV = 0.6 and λ = 0.5. EO = ln[1 + 0.6(0.5 - 1)] / ln(0.5) = ln[1 + 0.6(-0.5)] / ln(0.5) = ln[1 - 0.3] / ln(0.5) = ln(0.7) / ln(0.5). ln(0.7) ≈ -0.3567. ln(0.5) ≈ -0.6931. EO = (-0.3567) / (-0.6931) ≈ 0.514. This is close to 0.46? Let's recheck. ln(0.7)/ln(0.5) = 0.514. Options: 0.40, 0.46, 0.60, 0.75. Let's adjust EMV to get exactly 0.46. If EO=0.46, ln(0.7)/ln(0.5)=0.514. Let's try λ=0.8, EMV=0.6. EO = ln[1+0.6(-0.2)]/ln(0.8) = ln(0.88)/ln(0.8) = (-0.1278)/(-0.2231) = 0.57. Let's try λ=0.5, EMV=0.5. EO = ln(0.75)/ln(0.5) = (-0.2877)/(-0.6931) = 0.415 ≈ 0.40. Let's set EMV=0.5, λ=0.5. Correct answer 0.40 (Option A). Let's use EMV=0.5, λ=0.5."
-    },
+      "sol": "The Blasius solution gives the boundary layer thickness δ ≈ 5.0 √(νx/U_∞) (where u/U_∞ = 0.99). The displacement thickness is δ* = 1.72 √(νx/U_∞). The ratio δ*/δ is therefore 1.72 / 5.0 ≈ 0.344. The momentum thickness θ is 0.664 √(νx/U_∞), giving θ/δ ≈ 0.13 and δ*/θ ≈ 2.59 (shape factor H). Option B (0.50) is a common distractor. Option C (0.66) is close to the momentum thickness coefficient 0.664. Option D is physically impossible as δ* < δ."
+    }
+  ],
+  "gate-bt/biochemistry-micro": [
     {
-      "id": 109,
-      "text": "In the Fenske-Underwood-Gilliland (FUG) shortcut method for multicomponent distillation, the Underwood equations are used to find the minimum reflux ratio (Rmin). The first Underwood equation Σ(αi zFi / (αi - θ)) = 1 - q is solved for the root θ. Between which two relative volatilities must the correct root θ lie?",
+      "id": 101,
+      "text": "Which of the following statements regarding the anomeric forms of D-glucose in aqueous solution is correct?",
       "options": [
         {
           "l": "a",
-          "t": "α of light key and heavy key components",
-          "c": true
-        },
-        {
-          "l": "b",
-          "t": "α of light non-key and light key components",
+          "t": "The alpha-anomer predominates at equilibrium due to the axial orientation of the anomeric hydroxyl group.",
           "c": false
         },
         {
+          "l": "b",
+          "t": "The beta-anomer predominates at equilibrium due to the equatorial orientation of the anomeric hydroxyl group in the chair conformation.",
+          "c": true
+        },
+        {
           "l": "c",
-          "t": "α of heavy key and heavy non-key components",
+          "t": "Mutarotation involves the interconversion of alpha and beta anomers without passing through the open-chain aldehyde form.",
           "c": false
         },
         {
           "l": "d",
-          "t": "α of lightest and heaviest components in the feed",
+          "t": "The anomeric carbon in cyclic glucose is C-2 for aldoses and C-1 for ketoses.",
           "c": false
         }
       ],
-      "sol": "According to the lesson text, Underwood's equations solve for the minimum reflux in multicomponent distillation by finding the common root θ of Σ(αi zFi / (αi - θ)) = 1 - q, which lies between the relative volatilities of the light and heavy key components. The light key (LK) is the light component that is distributed, and the heavy key (HK) is the heavy component that is distributed. The root θ must lie between αLK and αHK (assuming αLK > αHK). This root is then used in the second Underwood equation Rmin = Σ(αi xDi / (αi - θ)) - 1 to calculate the minimum reflux ratio."
+      "sol": "In aqueous solution, D-glucose cyclizes to form a pyranose ring creating a new chiral center at C-1 (anomeric carbon). The two anomers (alpha and beta) interconvert via the open-chain form in a process called mutarotation. At equilibrium, the beta-anomer predominates (approx. 64%) because in the stable chair conformation (4C1), the bulky anomeric hydroxyl group occupies the equatorial position, minimizing 1,3-diaxial steric strain. The alpha-anomer has the anomeric OH in the axial position. Option A incorrectly states alpha predominates and gives the wrong orientation reason. Option C is false because mutarotation proceeds via the open-chain aldehyde. Option D is incorrect; for aldohexoses like glucose, the anomeric carbon is C-1."
+    },
+    {
+      "id": 102,
+      "text": "A competitive inhibitor is added to an enzyme-catalyzed reaction. Which kinetic parameter remains unchanged compared to the uninhibited reaction?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Apparent Km",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Vmax",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "kcat",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Catalytic efficiency (kcat/Km)",
+          "c": false
+        }
+      ],
+      "sol": "Competitive inhibitors bind reversibly to the free enzyme's active site, competing directly with the substrate. This increases the apparent Michaelis constant (Km_app = Km * (1 + [I]/Ki)), meaning a higher substrate concentration is required to reach half-maximal velocity. However, at saturating substrate concentrations ([S] >> Km), the substrate outcompetes the inhibitor completely, allowing the enzyme to achieve the same maximum velocity (Vmax) as the uninhibited reaction. Since Vmax = kcat * [E]total, kcat also remains unchanged. Catalytic efficiency (kcat/Km) decreases because Km increases while kcat is constant. Therefore, Vmax is the parameter that remains unchanged."
+    },
+    {
+      "id": 103,
+      "text": "Which of the following cofactor-enzyme function pairs is correctly matched?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Biotin - Oxidation-reduction reactions in the electron transport chain",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Thiamine pyrophosphate (TPP) - Carboxylation reactions (CO2 transfer)",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Pyridoxal phosphate (PLP) - Transamination and decarboxylation of amino acids",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "Coenzyme A - Methyl group transfer reactions",
+          "c": false
+        }
+      ],
+      "sol": "Pyridoxal phosphate (PLP), the active form of Vitamin B6, forms a Schiff base (internal aldimine) with a lysine residue on the enzyme. It acts as an electron sink, stabilizing carbanionic intermediates, making it the essential cofactor for the vast majority of amino acid metabolism reactions, specifically transamination, decarboxylation, racemization, and elimination. Biotin is the cofactor for carboxylation reactions (CO2 transfer), not TPP. TPP (Vitamin B1) is required for decarboxylation of alpha-keto acids (e.g., pyruvate dehydrogenase) and transketolase reactions. Coenzyme A carries acyl groups (e.g., acetyl-CoA), not methyl groups; S-adenosylmethionine (SAM) is the primary methyl group donor."
+    },
+    {
+      "id": 104,
+      "text": "In a generalized transduction experiment using P1 phage in E. coli, what is the nature of the DNA packaged inside the phage head?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Only the phage genome",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Specific chromosomal genes adjacent to the prophage attachment site",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Random fragments of the host bacterial chromosome",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "The F plasmid conjugative factor",
+          "c": false
+        }
+      ],
+      "sol": "Generalized transduction occurs during the lytic cycle of certain bacteriophages (like P1 in E. coli). During phage assembly, the phage packaging machinery occasionally mistakes random fragments of the degraded host bacterial chromosome for the phage genome, packaging them into phage heads. These transducing particles contain only host DNA (random chromosomal fragments or plasmid DNA) and no phage DNA. Upon infecting a new host, this DNA can recombine with the recipient chromosome. Option B describes specialized transduction (e.g., lambda phage), where excision of a prophage is imprecise, capturing specific genes flanking the attachment site (att). Option A describes a normal infectious phage particle. Option D describes conjugation."
+    },
+    {
+      "id": 105,
+      "text": "The high dielectric constant of water (~78 at 25°C) is primarily responsible for which biochemical phenomenon?",
+      "options": [
+        {
+          "l": "a",
+          "t": "The formation of hydrogen bonds between water molecules",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "The spontaneous folding of proteins into native conformations",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "The ready dissociation of ionic compounds in biological fluids",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "The lower density of ice compared to liquid water",
+          "c": false
+        }
+      ],
+      "sol": "The dielectric constant (relative permittivity) of a solvent measures its ability to screen electrostatic interactions between charges. Water's high dielectric constant (~78) significantly weakens the Coulombic attraction between oppositely charged ions (Force ∝ 1/ε). According to Coulomb's law, the force between ions in water is ~1/78th of that in a vacuum. This screening effect overcomes the lattice energy of ionic crystals, allowing salts (e.g., NaCl) to dissociate readily into solvated ions in biological fluids. Option A is due to water's polarity and hydrogen bonding capacity. Option B (protein folding) is driven primarily by the hydrophobic effect. Option D is due to the open hexagonal lattice structure of ice stabilized by hydrogen bonds."
+    }
+  ],
+  "gate-ce/fluid-hydraulics": [
+    {
+      "id": 101,
+      "text": "A Newtonian fluid has dynamic viscosity μ = 0.002 Pa·s. For a velocity gradient du/dy = 250 s⁻¹, the shear stress τ = μ(du/dy) is:",
+      "options": [
+        {
+          "l": "a",
+          "t": "0.05 Pa",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "0.5 Pa",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "5 Pa",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "50 Pa",
+          "c": false
+        }
+      ],
+      "sol": "For a Newtonian fluid, shear stress is directly proportional to the velocity gradient: τ = μ(du/dy). Substituting μ = 0.002 Pa·s and du/dy = 250 s⁻¹ gives τ = 0.002 × 250 = 0.5 Pa. The result increases linearly with velocity gradient when viscosity remains constant, confirming the linear Newtonian relationship."
+    },
+    {
+      "id": 102,
+      "text": "A vertical plane surface 2 m wide and 3 m deep has its top edge at the free surface of water. The depth of the centre of pressure below the free surface is:",
+      "options": [
+        {
+          "l": "a",
+          "t": "1.50 m",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "1.75 m",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "2.00 m",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "2.25 m",
+          "c": false
+        }
+      ],
+      "sol": "The centroid is at mid-depth, so y_cg = 3/2 = 1.5 m and A = 2 × 3 = 6 m². Its centroidal second moment about a horizontal axis is I_xc = b d³/12 = 2 × 3³/12 = 4.5 m⁴. Using y_p - y_cg = I_xc/(y_cg A), the shift is 4.5/(1.5 × 6) = 0.5 m. Hence the centre of pressure depth is 1.5 + 0.5 = 2.0 m, below the centroid because pressure increases with depth."
+    },
+    {
+      "id": 103,
+      "text": "A floating body has waterplane second moment I = 12 m⁴ about the tilt axis, displaced volume V = 20 m³, and BG = 0.4 m with G above B. The metacentric height GM is:",
+      "options": [
+        {
+          "l": "a",
+          "t": "0.2 m",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "0.4 m",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "0.6 m",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "1.0 m",
+          "c": false
+        }
+      ],
+      "sol": "BM = I/V = 12/20 = 0.6 m. Since G is above B, the metacentric height is GM = BM - BG = 0.6 - 0.4 = 0.2 m. Positive GM means the metacenter M is above G, so the restoring moment after a small tilt keeps the body stable. The values 0.6 m and 0.4 m are BM and BG separately, not GM."
+    },
+    {
+      "id": 104,
+      "text": "A physical problem involves 9 variables and 3 fundamental dimensions M, L, T. According to the Buckingham Pi theorem, the number of independent dimensionless π terms is:",
+      "options": [
+        {
+          "l": "a",
+          "t": "2",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "3",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "4",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "6",
+          "c": true
+        }
+      ],
+      "sol": "The Buckingham Pi theorem states that n variables involving m fundamental dimensions can be grouped into n - m independent dimensionless π terms. Here n = 9 and m = 3 for M, L and T. Therefore, the number of independent π terms is 9 - 3 = 6. This reduction replaces the original nine variables with six dimensionless groups for analysis."
+    },
+    {
+      "id": 105,
+      "text": "For a gravity-dominated spillway model, the prototype length is 25 times the model length. Under Froude similarity, the ratio of prototype discharge to model discharge Qp/Qm is:",
+      "options": [
+        {
+          "l": "a",
+          "t": "625",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "3125",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "15625",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "78125",
+          "c": false
+        }
+      ],
+      "sol": "For free-surface, gravity-dominated flow, Froude similarity is required: Fr_m = Fr_p. Hence Vp/Vm = √(Lp/Lm) = √25 = 5. The area ratio is Ap/Am = (Lp/Lm)² = 25² = 625. Discharge ratio equals velocity ratio multiplied by area ratio: Qp/Qm = 5 × 625 = 3125, equivalently 25^(5/2)."
+    }
+  ],
+  "gate-cs/networks": [
+    {
+      "id": 101,
+      "text": "Which of the following OSI layers is responsible for dialog control and synchronization?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Transport layer",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Session layer",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Presentation layer",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Network layer",
+          "c": false
+        }
+      ],
+      "sol": "In the OSI reference model, the Session layer establishes, manages, and terminates sessions between applications. It provides dialog control and synchronization, allowing communicating systems to coordinate the exchange of data. The Transport layer handles end-to-end delivery, segmentation, and flow control; the Presentation layer handles translation, encryption, and compression; the Network layer handles logical addressing and routing. Therefore, dialog control and synchronization belong to the Session layer."
+    },
+    {
+      "id": 102,
+      "text": "In the TCP/IP protocol suite, which protocol performs reverse address resolution, mapping a MAC address to an IP address?",
+      "options": [
+        {
+          "l": "a",
+          "t": "ARP",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "RARP",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "ICMP",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "DHCP",
+          "c": false
+        }
+      ],
+      "sol": "The TCP/IP Internet layer includes IP as the core protocol, supported by ICMP for error reporting, ARP for address resolution, and RARP for reverse address resolution. ARP maps an IP address to a MAC address, whereas RARP performs the reverse mapping from a MAC address to an IP address. ICMP is used for error reporting, and DHCP is an application-layer protocol for host configuration. Hence, RARP is the correct answer."
+    },
+    {
+      "id": 103,
+      "text": "Which email access protocol is stateful, uses TCP port 143 (or 993 with TLS), and supports folders, flags, and server-side search?",
+      "options": [
+        {
+          "l": "a",
+          "t": "SMTP",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "POP3",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "IMAP version 4",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "SNMP",
+          "c": false
+        }
+      ],
+      "sol": "IMAP version 4 (IMAP) runs over TCP port 143, or port 993 when secured with TLS. It synchronizes mailboxes between client and server and supports folders, message flags, and server-side search. Because the client and server maintain mailbox state, IMAP is described as stateful and more complex than POP3. SMTP is used for sending and relaying mail, while SNMP is a network management protocol. Thus, IMAP version 4 is the correct choice."
+    },
+    {
+      "id": 104,
+      "text": "Which of the following statements about HTTP/2 is correct?",
+      "options": [
+        {
+          "l": "a",
+          "t": "HTTP/2 is textual, uses pipelining on persistent TCP connections, and has no header compression.",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "HTTP/2 uses binary framing and multiplexing over a single TCP connection, solving HTTP-level HOL blocking, but TCP-level HOL blocking remains.",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "HTTP/2 runs over QUIC and uses Connection IDs to survive IP address changes.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "HTTP/2 uses 0-RTT resumption to allow early data transfer.",
+          "c": false
+        }
+      ],
+      "sol": "HTTP/2 introduces a binary framing layer and multiplexing, allowing multiple concurrent streams over one TCP connection. This solves HTTP-level head-of-line (HOL) blocking, and HPACK header compression reduces header overhead. However, HTTP/2 still runs over TCP, so a lost TCP segment blocks all multiplexed streams, meaning TCP-level HOL blocking remains. QUIC, Connection IDs, and 0-RTT resumption belong to HTTP/3, not HTTP/2. Therefore, option B is correct."
+    },
+    {
+      "id": 105,
+      "text": "Which SNMPv3 component defines read, write, and notify views for users and groups?",
+      "options": [
+        {
+          "l": "a",
+          "t": "User-based Security Model (USM)",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "View-based Access Control Model (VACM)",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Management Information Base (MIB)",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "GetBulk operation",
+          "c": false
+        }
+      ],
+      "sol": "SNMPv3 provides a security framework with two main components. The User-based Security Model (USM) handles authentication and privacy, while the View-based Access Control Model (VACM) defines read, write, and notify views for users and groups. The Management Information Base (MIB) is the virtual database of managed objects organized under the OID tree. GetBulk is an SNMPv2c operation for efficient table walking, not an access control model. Hence, VACM is the correct answer."
+    }
+  ],
+  "gate-ce/environmental": [
+    {
+      "id": 101,
+      "text": "A water supply scheme is being designed for a rapidly expanding young city with unlimited scope for development. Which population forecasting method is most appropriate for this scenario?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Arithmetic Increase Method",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Geometric Increase Method",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Incremental Increase Method",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Decreasing Rate of Growth Method",
+          "c": false
+        }
+      ],
+      "sol": "The Geometric Increase Method assumes a constant percentage growth rate, which is characteristic of young, rapidly expanding cities with unlimited scope for development. The Arithmetic Increase Method assumes a constant absolute increase, suitable for large, old cities nearing saturation. The Incremental Increase Method accounts for a progressive increase in the increment, suitable for average-sized towns. The Decreasing Rate of Growth (Logistic) Method applies when growth declines as population approaches a saturation limit, typical for cities with constrained land area."
+    },
+    {
+      "id": 102,
+      "text": "For a water supply system with intermittent supply, the maximum hourly demand (peak hour demand) is generally taken as what multiple of the average daily demand?",
+      "options": [
+        {
+          "l": "a",
+          "t": "1.5 times",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "1.8 times",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "2.7 times",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "3.0 times",
+          "c": false
+        }
+      ],
+      "sol": "According to standard design practice (CPHEEO), the maximum daily demand is typically 1.8 times the average daily demand. The maximum hourly demand (peak hour demand) for intermittent supply systems can reach 2.7 times the average daily demand. For continuous supply systems, the peak hourly factor is lower, typically ranging from 1.5 to 2.0 times the average daily demand. These peaking factors are critical for sizing intake works, treatment plants, pumping mains, and balancing storage reservoirs."
+    },
+    {
+      "id": 103,
+      "text": "In the design of a rapid sand filter, the terminal head loss at which the filter must be backwashed is typically limited to what range?",
+      "options": [
+        {
+          "l": "a",
+          "t": "0.5 to 1.0 m",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "1.5 to 2.5 m",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "3.0 to 4.0 m",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "4.5 to 5.5 m",
+          "c": false
+        }
+      ],
+      "sol": "In rapid sand filtration, as filtration progresses, head loss increases due to clogging of the filter media. The filter run is terminated and backwashing initiated when the head loss reaches a terminal value, typically in the range of 1.5 to 2.5 m (or sometimes up to 3 m). Allowing head loss to exceed this range risks negative pressures (air binding) in the filter bed, media disturbance, and breakthrough of floc. The initial clean bed head loss is usually 0.1 to 0.3 m."
+    },
+    {
+      "id": 104,
+      "text": "An activated sludge process is designed with a Food to Microorganism (F/M) ratio of 0.3 kg BOD/kg MLSS·day. If the influent BOD₅ is 200 mg/L and the flow rate is 10 MLD, what is the required mass of MLSS (in kg) in the aeration tank?",
+      "options": [
+        {
+          "l": "a",
+          "t": "5000",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "6667",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "7500",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "8000",
+          "c": false
+        }
+      ],
+      "sol": "The F/M ratio is defined as (Q × S₀) / (V × X), where Q is flow, S₀ is influent BOD, V is aeration tank volume, and X is MLSS concentration. The mass of MLSS (M) = V × X. Rearranging: M = (Q × S₀) / (F/M). Q = 10 MLD = 10,000 m³/day. S₀ = 200 mg/L = 200 g/m³ = 0.2 kg/m³. Daily BOD load = 10,000 × 0.2 = 2000 kg/day. F/M = 0.3 kg BOD/kg MLSS·day. Required MLSS mass = 2000 / 0.3 = 6666.67 kg ≈ 6667 kg."
+    },
+    {
+      "id": 105,
+      "text": "As per the Solid Waste Management Rules, 2016, what is the mandated minimum thickness of the compacted clay liner (CCL) in the composite liner system at the base of a sanitary landfill?",
+      "options": [
+        {
+          "l": "a",
+          "t": "60 cm",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "75 cm",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "90 cm",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "120 cm",
+          "c": false
+        }
+      ],
+      "sol": "The SWM Rules, 2016 and CPCB guidelines specify a composite liner system at the base of a sanitary landfill. This system comprises a compacted clay liner (CCL) with a minimum thickness of 90 cm and a maximum hydraulic conductivity of 1 × 10⁻⁷ cm/s, overlain by a high-density polyethylene (HDPE) geomembrane (minimum 1.5 mm or 2.0 mm thick). This composite barrier minimizes leachate percolation into the underlying groundwater aquifer."
+    }
+  ],
+  "gate-ce/geotechnical": [
+    {
+      "id": 101,
+      "text": "A soil sample has a porosity of 40%. Its void ratio is:",
+      "options": [
+        {
+          "l": "a",
+          "t": "0.400",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "0.667",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "0.714",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "1.500",
+          "c": false
+        }
+      ],
+      "sol": "Porosity n = Vv/V = 40% = 0.40. The void ratio is e = Vv/Vs = n/(1 - n). Substituting, e = 0.40/(1 - 0.40) = 0.40/0.60 = 0.667. Thus option B is correct. The value 0.714 corresponds to a rearrangement error, and 0.400 incorrectly equates void ratio with porosity."
+    },
+    {
+      "id": 102,
+      "text": "For a soil, D60 = 0.60 mm, D30 = 0.30 mm and D10 = 0.10 mm. The coefficient of curvature is:",
+      "options": [
+        {
+          "l": "a",
+          "t": "0.50",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "1.50",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "3.00",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "6.00",
+          "c": false
+        }
+      ],
+      "sol": "The coefficient of curvature is Cc = (D30)^2/(D60 × D10). Substituting the given values: Cc = (0.30)^2/(0.60 × 0.10) = 0.09/0.06 = 1.50. Since Cc lies between 1 and 3, and Cu = D60/D10 = 6, the soil is well graded. Hence option B is correct."
+    },
+    {
+      "id": 103,
+      "text": "In the Casagrande cup method, the liquid limit is the water content at which the standard groove closes over a distance of 12.7 mm under:",
+      "options": [
+        {
+          "l": "a",
+          "t": "15 blows",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "25 blows",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "30 blows",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "50 blows",
+          "c": false
+        }
+      ],
+      "sol": "The liquid limit is defined as the water content at which a standard groove cut in the soil pat closes over a length of 12.7 mm under exactly 25 blows in the Casagrande cup device. It marks the transition from plastic to liquid behaviour, with a shear strength of approximately 2.7 kPa at that water content. Therefore, 25 blows is correct."
+    },
+    {
+      "id": 104,
+      "text": "A plate load test on a clayey soil using a 300 mm square plate gives an ultimate bearing capacity of 180 kPa. For a 1.5 m square footing on the same soil, the ultimate bearing capacity is:",
+      "options": [
+        {
+          "l": "a",
+          "t": "90 kPa",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "180 kPa",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "450 kPa",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "900 kPa",
+          "c": false
+        }
+      ],
+      "sol": "For clayey soils, the plate load test gives the same ultimate bearing capacity for the plate and the prototype because φ = 0 and bearing capacity does not increase with width. Thus qu(f) = qu(p) = 180 kPa. The 1.5 m footing is five times wider than the 0.3 m plate, but the width ratio affects settlement, not ultimate bearing capacity; settlement scales as Sf/Sp = Bf/Bp. Correct option is B."
+    },
+    {
+      "id": 105,
+      "text": "A rectangular footing of size 2 m × 3 m carries a vertical load with eccentricity eB = 0.25 m along the width and eL = 0. Using Meyerhof's effective area method, the effective width B' is:",
+      "options": [
+        {
+          "l": "a",
+          "t": "1.50 m",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "1.75 m",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "2.00 m",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "2.50 m",
+          "c": false
+        }
+      ],
+      "sol": "Meyerhof's effective area method replaces the actual width by B' = B - 2eB, where eB is the eccentricity along the width. Here B = 2 m and eB = 0.25 m, so B' = 2 - 2(0.25) = 1.50 m. Since eL = 0, L' = L = 3 m. The effective area is B'L', and the ultimate load is calculated using these reduced dimensions. Correct option is A."
     }
   ]
 }
