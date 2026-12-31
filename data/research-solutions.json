@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T06:15:21.668Z",
+  "updatedAt": "2026-12-31T14:36:02.158Z",
   "note": "Original methods from the Vlymbooq Research Team. Every published method is checked against an independent solve. \"Original\" means original to this lab; no world-first claim is made.",
   "solutions": [
     {
@@ -58796,6 +58796,1211 @@
       "note": "",
       "model": "qwen3.5:9b",
       "generatedAt": "2026-12-31T06:13:38.423Z"
+    },
+    {
+      "id": "7b7a1f20d2f86965",
+      "exam": "jee",
+      "paperSlug": "full-2026-12-31-jee-paper2b",
+      "paperTitle": "JEE Main — Paper 2B (B.Planning) (Full Paper)",
+      "paperPath": "jee/mock-tests/full-2026-12-31-jee-paper2b.html",
+      "paperFile": "full-2026-12-31-jee-paper2b.json",
+      "questionNumber": 3,
+      "section": "Mathematics",
+      "question": "The principal value of iⁱ is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "e⁻π/2",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "e⁻π",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "eπ/2",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "eπ",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Write i in polar form: i = e^{iπ/2}.",
+        "Take the principal logarithm: Log i = iπ/2.",
+        "Compute i^i = exp(i Log i) = exp(i·iπ/2) = exp(-π/2)."
+      ],
+      "verifierCheck": "Using the principal logarithm, Log(i) = ln|i| + i Arg(i) = 0 + i(π/2). Therefore iⁱ = exp(i Log i) = exp(i · iπ/2) = exp(-π/2) = e^(-π/2). This matches option A; the other options correspond to other multiples/exponents and are not the principal value.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Principal log one-liner",
+          "idea": "Use the principal logarithm of i and one multiplication of exponents.",
+          "kind": "shortcut",
+          "seconds": 6,
+          "steps": [
+            "Use the principal value: i=e^{iπ/2}, so Log i=iπ/2.",
+            "By definition i^i=exp(i Log i).",
+            "Multiply exponents: i(iπ/2)=i^2π/2=-π/2.",
+            "Therefore i^i=e^{-π/2}, matching option A."
+          ]
+        },
+        {
+          "name": "Two quarter-turns",
+          "idea": "The outer i acts as a second 90° rotation on the exponent, flipping its sign.",
+          "kind": "insight",
+          "seconds": 8,
+          "steps": [
+            "Think geometrically: i is a +90° quarter-turn.",
+            "Principal Log i=iπ/2 records that +90° angle in the exponent.",
+            "Multiplying by the outer i applies another +90° turn to the exponent.",
+            "Two quarter-turns make 180°: iπ/2 becomes -π/2.",
+            "Exponentiate: i^i=e^{-π/2}, option A."
+          ],
+          "visual": "Log i = iπ/2   (↑ +90°)\n      × i  → rotate +90°\nresult = -π/2   (← 180°)\n\ne^{-π/2} -> A"
+        },
+        {
+          "name": "Reciprocal-pair elimination",
+          "idea": "Options form reciprocal pairs; sign and quarter-turn angle eliminate three at once.",
+          "kind": "estimate",
+          "seconds": 12,
+          "steps": [
+            "With L=Log i, i^i·i^{-i}=e^{iL}e^{-iL}=1; option pairs are A↔C and B↔D.",
+            "Principal L=iπ/2 has positive angle, so iL=i(iπ/2)=-π/2<0.",
+            "Thus i^i<1, eliminating C=e^{π/2} and D=e^{π}.",
+            "The principal angle is a quarter-turn π/2, not π, eliminating B=e^{-π}.",
+            "Only A=e^{-π/2} remains."
+          ],
+          "visual": "Reciprocal pairs:\nA e^(-π/2) <1  ↔  C e^(π/2) >1\nB e^(-π)   <1  ↔  D e^(π)   >1\n\nPrincipal angle +π/2 -> negative exponent -> answer <1\nQuarter-turn angle π/2, not π -> choose A"
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-31T14:23:43.280Z"
+    },
+    {
+      "id": "c7d4984e1e5973bd",
+      "exam": "jee",
+      "paperSlug": "full-2026-12-31-jee-paper2b",
+      "paperTitle": "JEE Main — Paper 2B (B.Planning) (Full Paper)",
+      "paperPath": "jee/mock-tests/full-2026-12-31-jee-paper2b.html",
+      "paperFile": "full-2026-12-31-jee-paper2b.json",
+      "questionNumber": 5,
+      "section": "Mathematics",
+      "question": "For the helix r(t) = (3 cos t, 3 sin t, 4t), the curvature κ is given by κ = |r' × r''| / |r'|^3. Compute κ.",
+      "options": [
+        {
+          "label": "A",
+          "text": "0.12",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "0.15",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "0.10",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "0.08",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Compute r'(t)=(-3 sin t, 3 cos t, 4), so |r'|=sqrt(9+16)=5.",
+        "Compute r''(t)=(-3 cos t, -3 sin t, 0), so |r''|=3.",
+        "Since r'·r''=0, |r'×r''|=|r'||r''|=5·3=15.",
+        "Thus κ=15/5^3=15/125=0.12."
+      ],
+      "verifierCheck": "r'(t)=(-3 sin t, 3 cos t, 4) and r''(t)=(-3 cos t, -3 sin t, 0). Their cross product is (12 sin t, -12 cos t, 9), whose magnitude is sqrt(144 sin²t + 144 cos²t + 81) = sqrt(225) = 15. Meanwhile |r'| = sqrt(9 sin²t + 9 cos²t + 16) = sqrt(25) = 5, so |r'|³ = 125. Hence κ = 15/125 = 0.12, which matches option A; since speed |r'| = 5 is constant, this curvature is independent of t.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Normal acceleration insight",
+          "idea": "Constant speed means all acceleration is normal; curvature is simply a_n/v², and 3-4-5 makes v²=25.",
+          "kind": "insight",
+          "seconds": 5,
+          "steps": [
+            "Speed is constant: |r'|=sqrt(3²+4²)=5, so tangential acceleration is zero.",
+            "Acceleration r''=(-3 cos t, -3 sin t, 0) is purely normal, with |r''|=3.",
+            "Therefore κ=a_n/v²=3/25=0.12, exactly option A."
+          ]
+        },
+        {
+          "name": "Helix curvature invariant",
+          "idea": "Memorized helix law: for r=(R cos t, R sin t, c t), κ = R/(R²+c²).",
+          "kind": "invariant",
+          "seconds": 6,
+          "steps": [
+            "Match the helix: horizontal radius R=3, axial rate c=4.",
+            "Apply κ=R/(R²+c²)=3/(9+16)=3/25.",
+            "Convert: 3/25 = 12/100 = 0.12, so option A."
+          ],
+          "visual": "Helix curvature\nR = 3, c = 4\nκ = R / (R² + c²)\n  = 3 / 25 = 0.12  ->  A"
+        },
+        {
+          "name": "Perpendicular cross collapse",
+          "idea": "r' and r'' are perpendicular, so |r' × r''| collapses to |r'||r''|; no determinant needed.",
+          "kind": "shortcut",
+          "seconds": 12,
+          "steps": [
+            "Differentiate: r'=(-3 sin t, 3 cos t, 4), so |r'|=sqrt(9+16)=5.",
+            "Differentiate again: r''=(-3 cos t, -3 sin t, 0), so |r''|=3.",
+            "Check r'·r'' = 9 sin t cos t - 9 cos t sin t = 0, hence perpendicular.",
+            "Thus |r'×r''|=5·3=15, and κ=15/5³=15/125=3/25=0.12 -> A."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-31T14:25:28.261Z"
+    },
+    {
+      "id": "c153d63fed7fb48e",
+      "exam": "jee",
+      "paperSlug": "full-2026-12-31-jee-paper2b",
+      "paperTitle": "JEE Main — Paper 2B (B.Planning) (Full Paper)",
+      "paperPath": "jee/mock-tests/full-2026-12-31-jee-paper2b.html",
+      "paperFile": "full-2026-12-31-jee-paper2b.json",
+      "questionNumber": 6,
+      "section": "Mathematics",
+      "question": "The value of the 4th derivative of x^2 e^x at x = 0 is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "12",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "24",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "6",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "0",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Apply Leibniz's rule to the 4th derivative of x^2 e^x.",
+        "Only the term differentiating x^2 twice contributes at x=0: C(4,2)·2! = 12.",
+        "Thus the 4th derivative at x=0 equals 12."
+      ],
+      "verifierCheck": "By Leibniz's rule, the 4th derivative of x^2 e^x is e^x[x^2 + 4(2x) + 6(2)] = e^x(x^2 + 8x + 12), since the 3rd and higher derivatives of x^2 vanish. Evaluating at x = 0 gives 1(0 + 0 + 12) = 12, so the correct option is A.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Leibniz surviving term",
+          "idea": "Filter by which Leibniz terms are nonzero at x = 0: only the term with exactly two derivatives on x^2 survives.",
+          "kind": "shortcut",
+          "seconds": 8,
+          "steps": [
+            "Apply Leibniz to x^2 e^x, letting k be the number of derivatives hitting x^2.",
+            "At x = 0, k = 0 leaves x^2 = 0 and k = 1 leaves 2x = 0; k = 3 or 4 kills x^2.",
+            "Only k = 2 survives, giving C(4,2) * (x^2)'' * (e^x)'' at 0.",
+            "Compute C(4,2) * 2 * 1 = 6 * 2 = 12, so the answer is A."
+          ],
+          "visual": "k derivatives on x^2 | factor at 0 | survives\n0  | x^2 = 0 | no\n1  | 2x = 0  | no\n2  | 2       | yes\n3,4| 0       | no"
+        },
+        {
+          "name": "Series coefficient insight",
+          "idea": "The fourth derivative at 0 is just 4! times the coefficient of x^4 in the Maclaurin series; no repeated differentiation is needed.",
+          "kind": "insight",
+          "seconds": 12,
+          "steps": [
+            "Expand e^x = 1 + x + x^2/2! + x^3/3! + ... and multiply by x^2.",
+            "The x^4 term in x^2 e^x comes only from x^2 * (x^2/2!), so its coefficient is 1/2.",
+            "For any series f(x), f^(4)(0) = 4! times the coefficient of x^4.",
+            "Thus f^(4)(0) = 24 * (1/2) = 12, which is option A."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-31T14:27:57.896Z"
+    },
+    {
+      "id": "b5a01a8bc9d49dff",
+      "exam": "jee",
+      "paperSlug": "full-2026-12-31-jee-paper2b",
+      "paperTitle": "JEE Main — Paper 2B (B.Planning) (Full Paper)",
+      "paperPath": "jee/mock-tests/full-2026-12-31-jee-paper2b.html",
+      "paperFile": "full-2026-12-31-jee-paper2b.json",
+      "questionNumber": 7,
+      "section": "Mathematics",
+      "question": "Using the identity ∫_0^1 x^{n-1}(1-x) dx = 1/(n(n+1)), the sum Σ_{n=1}^∞ 1/(n(n+1)) evaluates to:",
+      "options": [
+        {
+          "label": "A",
+          "text": "1",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "2",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "1/2",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "0",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Recognize that the sum Σ_{n=1}^∞ 1/(n(n+1)) can be evaluated using the given integral identity.",
+        "Sum the identity ∫_0^1 x^{n-1}(1-x) dx = 1/(n(n+1)) over n from 1 to ∞.",
+        "Interchange sum and integral (justified by uniform convergence for x in [0,1)) to get ∫_0^1 Σ_{n=1}^∞ x^{n-1}(1-x) dx.",
+        "The inner sum is a geometric series: Σ_{n=1}^∞ x^{n-1} = 1/(1-x) for |x|<1.",
+        "Multiply by (1-x) to get 1, so the integral becomes ∫_0^1 1 dx = 1.",
+        "Therefore, the sum equals 1."
+      ],
+      "verifierCheck": "The identity gives 1/(n(n+1)) = 1/n - 1/(n+1). Thus the partial sum telescopes: Σ_{n=1}^{N} 1/(n(n+1)) = (1 - 1/2) + (1/2 - 1/3) + ... + (1/N - 1/(N+1)) = 1 - 1/(N+1). Taking N → ∞ gives 1, so option A is correct.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "First Term Bound",
+          "idea": "First term is 1/2, positive decreasing terms, sum < 1 but > 1/2, only option A fits",
+          "kind": "estimate",
+          "seconds": 5,
+          "steps": [
+            "First term n=1: 1/(1·2) = 1/2",
+            "All terms positive and decreasing: 1/2 < sum < 1/2 + 1/6 + 1/12 + ...",
+            "Sum of first few terms: 0.5 + 0.166 + 0.083 + 0.05 + ... ≈ 0.8",
+            "Only option in range (0.5, 1) is 1"
+          ],
+          "visual": "Terms: 0.500, 0.167, 0.083, 0.050, 0.033, ...\nPartial sums: 0.5, 0.667, 0.75, 0.80, 0.833...\n→ Converges to 1"
+        },
+        {
+          "name": "Partial Sum Formula",
+          "idea": "Finite sum has closed form N/(N+1) from telescoping, limit is obvious",
+          "kind": "shortcut",
+          "seconds": 8,
+          "steps": [
+            "Compute S_N = Σ_{n=1}^N 1/(n(n+1))",
+            "Telescopes to 1 - 1/(N+1) = N/(N+1)",
+            "As N→∞, N/(N+1) → 1"
+          ],
+          "visual": "S₁ = 1/2 = 1/2\nS₂ = 2/3 ≈ 0.667\nS₃ = 3/4 = 0.75\nS₄ = 4/5 = 0.8\nS_N = N/(N+1) → 1"
+        },
+        {
+          "name": "Telescoping Sum",
+          "idea": "Partial fractions cancel all intermediate terms leaving only the first term",
+          "kind": "insight",
+          "seconds": 10,
+          "steps": [
+            "Write 1/(n(n+1)) = 1/n - 1/(n+1)",
+            "Sum from n=1 to N: (1-1/2)+(1/2-1/3)+...+(1/N-1/(N+1))",
+            "All intermediate terms cancel leaving 1 - 1/(N+1)",
+            "Limit as N→∞ gives 1 - 0 = 1"
+          ],
+          "visual": "n=1: 1 - 1/2\nn=2:     1/2 - 1/3\nn=3:          1/3 - 1/4\n...           ...\nSum = 1 - 1/(N+1) → 1"
+        },
+        {
+          "name": "Integral Swap",
+          "idea": "Use given identity to convert sum to integral of geometric series",
+          "kind": "shortcut",
+          "seconds": 15,
+          "steps": [
+            "Given: sum = Σ ∫₀¹ xⁿ⁻¹(1-x) dx",
+            "Swap sum and integral: ∫₀¹ (1-x) Σ xⁿ⁻¹ dx",
+            "Geometric series Σ xⁿ⁻¹ = 1/(1-x) for |x|<1",
+            "Integrand becomes (1-x)·1/(1-x) = 1",
+            "∫₀¹ 1 dx = 1"
+          ],
+          "visual": "∫₀¹ (1-x) [1 + x + x² + ...] dx\n= ∫₀¹ (1-x)/(1-x) dx\n= ∫₀¹ 1 dx = 1"
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-31T14:28:49.675Z"
+    },
+    {
+      "id": "d3444b9486f00618",
+      "exam": "jee",
+      "paperSlug": "full-2026-12-31-jee-paper2b",
+      "paperTitle": "JEE Main — Paper 2B (B.Planning) (Full Paper)",
+      "paperPath": "jee/mock-tests/full-2026-12-31-jee-paper2b.html",
+      "paperFile": "full-2026-12-31-jee-paper2b.json",
+      "questionNumber": 9,
+      "section": "Mathematics",
+      "question": "If the probability of an event A is 0.4 and of B is 0.5, and A and Bare independent, then P(A B) is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "0.9",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "0.1",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "0.2",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "0.02",
+          "correct": false
+        }
+      ],
+      "key": "C",
+      "answer": "C",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Given P(A) = 0.4 and P(B) = 0.5",
+        "Events A and B are independent",
+        "For independent events, P(A ∩ B) = P(A) × P(B)",
+        "Calculate: 0.4 × 0.5 = 0.2"
+      ],
+      "verifierCheck": "For independent events A and B, the probability of their intersection P(A ∩ B) equals the product of their individual probabilities: P(A) × P(B). Given P(A) = 0.4 and P(B) = 0.5, the calculation is 0.4 × 0.5 = 0.2. Option A (0.9) incorrectly sums the probabilities, Option B (0.1) might represent P(A) × P(B') or similar, and Option D (0.02) is an order of magnitude error.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Half-Value Insight",
+          "idea": "Multiplying by 0.5 is exactly halving the other probability",
+          "kind": "insight",
+          "seconds": 1,
+          "steps": [
+            "Recognize 0.5 = 1/2",
+            "Half of 0.4 is 0.2 instantly"
+          ]
+        },
+        {
+          "name": "Multiplication Rule",
+          "idea": "Independence means multiply probabilities directly",
+          "kind": "shortcut",
+          "seconds": 2,
+          "steps": [
+            "Spot keyword: 'independent'",
+            "Apply rule: P(A and B) = P(A) × P(B)",
+            "Calculate: 0.4 × 0.5 = 0.20"
+          ]
+        },
+        {
+          "name": "Range Elimination",
+          "idea": "Intersection probability cannot exceed individual probabilities",
+          "kind": "estimate",
+          "seconds": 3,
+          "steps": [
+            "Note P(A∩B) ≤ min(P(A), P(B)) = 0.4",
+            "Eliminate A (0.9) - impossible > 0.4",
+            "Eliminate D (0.02) - too small for independent events",
+            "Between B (0.1) and C (0.2), 0.4×0.5=0.2"
+          ]
+        },
+        {
+          "name": "Fraction Conversion",
+          "idea": "Convert decimals to simple fractions for mental multiplication",
+          "kind": "shortcut",
+          "seconds": 3,
+          "steps": [
+            "Convert: 0.4 = 2/5, 0.5 = 1/2",
+            "Multiply: (2/5) × (1/2) = 2/10 = 0.2"
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-31T14:29:10.875Z"
+    },
+    {
+      "id": "4731dd6c17d46c0d",
+      "exam": "jee",
+      "paperSlug": "full-2026-12-31-jee-paper2b",
+      "paperTitle": "JEE Main — Paper 2B (B.Planning) (Full Paper)",
+      "paperPath": "jee/mock-tests/full-2026-12-31-jee-paper2b.html",
+      "paperFile": "full-2026-12-31-jee-paper2b.json",
+      "questionNumber": 11,
+      "section": "Mathematics",
+      "question": "Let X_n be a simple symmetric random walk starting at 0. Let T be the first time X_n reaches either -2 or 3. By the Optional Stopping Theorem, E[X_T] = 0. What is the probability that the walk hits 3 before -2?",
+      "options": [
+        {
+          "label": "A",
+          "text": "2/5",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "3/5",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "1/2",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "2/3",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Let p be the probability of hitting 3 before -2.",
+        "By gambler's ruin, p = b/(a+b) with lower boundary -b = -2 and upper boundary a = 3.",
+        "Thus p = 2/(3+2) = 2/5.",
+        "Check: E[X_T] = 3p + (-2)(1-p) = 5p - 2 = 0, so p = 2/5."
+      ],
+      "verifierCheck": "Let p = P(hit 3 before -2). Since the simple symmetric random walk is bounded on [-2,3] until T, Optional Stopping gives E[X_T] = E[X_0] = 0. At absorption, X_T equals 3 with probability p and -2 with probability 1-p, so 0 = 3p - 2(1-p) = 5p - 2. Hence p = 2/5, which matches option A.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Distance Ratio",
+          "idea": "Probability proportional to distance from opposite boundary",
+          "kind": "shortcut",
+          "seconds": 3,
+          "steps": [
+            "Start at 0. Distance to -2 is 2, distance to 3 is 3.",
+            "For symmetric walk, P(hit 3 first) = (dist to -2) / (total span).",
+            "Total span = 3 - (-2) = 5. P = 2/5."
+          ]
+        },
+        {
+          "name": "Option Weight Check",
+          "idea": "Test each option against E[X_T]=0 condition",
+          "kind": "estimate",
+          "seconds": 4,
+          "steps": [
+            "Need 3p - 2(1-p) = 0 => 5p = 2 => p = 0.4.",
+            "Check options: A=0.4, B=0.6, C=0.5, D≈0.667.",
+            "Only A gives E[X_T]=0."
+          ]
+        },
+        {
+          "name": "Martingale Intuition",
+          "idea": "Use E[X_T]=0 and boundary values to solve for p directly",
+          "kind": "insight",
+          "seconds": 5,
+          "steps": [
+            "Let p = P(hit 3 before -2). Then P(hit -2 first) = 1-p.",
+            "At stopping time T, X_T is either 3 (prob p) or -2 (prob 1-p).",
+            "By Optional Stopping: E[X_T] = 3p + (-2)(1-p) = 0.",
+            "Solve: 3p - 2 + 2p = 0 => 5p = 2 => p = 2/5."
+          ]
+        },
+        {
+          "name": "Gambler's Ruin Formula",
+          "idea": "Apply standard formula P = a/(a+b) for boundaries -a and b",
+          "kind": "mnemonic",
+          "seconds": 6,
+          "steps": [
+            "Identify a=2 (distance to -2), b=3 (distance to 3).",
+            "Recall symmetric random walk formula: P(reach b before -a) = a/(a+b).",
+            "Compute: 2/(2+3) = 2/5."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-31T14:30:54.935Z"
+    },
+    {
+      "id": "047fadccb1d48785",
+      "exam": "jee",
+      "paperSlug": "full-2026-12-31-jee-paper2b",
+      "paperTitle": "JEE Main — Paper 2B (B.Planning) (Full Paper)",
+      "paperPath": "jee/mock-tests/full-2026-12-31-jee-paper2b.html",
+      "paperFile": "full-2026-12-31-jee-paper2b.json",
+      "questionNumber": 18,
+      "section": "Mathematics",
+      "question": "Maximize f(x,y) = xy subject to the constraint x + y = 10 using Lagrange multipliers.",
+      "options": [
+        {
+          "label": "A",
+          "text": "25",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "20",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "30",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "24",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Set up the Lagrangian: L(x,y,λ) = xy + λ(10 - x - y)",
+        "Compute partial derivatives: ∂L/∂x = y - λ = 0, ∂L/∂y = x - λ = 0, ∂L/∂λ = 10 - x - y = 0",
+        "From first two equations: y = λ and x = λ, so x = y",
+        "Substitute into constraint: x + x = 10 → 2x = 10 → x = 5, y = 5",
+        "Evaluate f(5,5) = 5 × 5 = 25",
+        "Verify this is maximum: f(x,10-x) = 10x - x² is a downward parabola with vertex at x=5"
+      ],
+      "verifierCheck": "The Lagrangian is L(x,y,λ) = xy - λ(x + y - 10). Setting partial derivatives to zero: ∂L/∂x = y - λ = 0, ∂L/∂y = x - λ = 0, ∂L/∂λ = -(x + y - 10) = 0. From the first two equations, x = y = λ. Substituting into the constraint gives 2x = 10, so x = 5 and y = 5. The maximum value is f(5,5) = 25. The Hessian of the Lagrangian projected onto the tangent space confirms this is a maximum.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "AM-GM Inequality",
+          "idea": "Fixed sum maximizes product when numbers are equal",
+          "kind": "insight",
+          "seconds": 3,
+          "steps": [
+            "Constraint: x + y = 10 (constant sum)",
+            "By AM-GM: xy <= ((x+y)/2)^2 = 5^2 = 25",
+            "Equality holds when x = y = 5"
+          ],
+          "source": "AM-GM",
+          "visual": "Sum = 10\nHalf = 5\nMax Product = 5 * 5 = 25"
+        },
+        {
+          "name": "Vertex Shortcut",
+          "idea": "Quadratic in one variable; vertex at axis of symmetry",
+          "kind": "shortcut",
+          "seconds": 5,
+          "steps": [
+            "Substitute y = 10 - x into f = x(10-x) = -x^2 + 10x",
+            "Vertex of ax^2+bx+c is at x = -b/(2a) = -10/(2*-1) = 5",
+            "Max value = f(5) = 5 * 5 = 25"
+          ],
+          "visual": "f(x) = -x^2 + 10x\nAxis: x = 5\nPeak: 25"
+        },
+        {
+          "name": "Option Scan",
+          "idea": "Test options against integer pairs summing to 10",
+          "kind": "estimate",
+          "seconds": 8,
+          "steps": [
+            "List integer pairs (x,y) with sum 10: (1,9)=9, (2,8)=16, (3,7)=21, (4,6)=24, (5,5)=25",
+            "Maximum product found is 25",
+            "Option A matches; others are lower or impossible"
+          ],
+          "visual": "(1,9)->9\n(2,8)->16\n(3,7)->21\n(4,6)->24\n(5,5)->25  <- MAX"
+        },
+        {
+          "name": "Lagrange Mechanics",
+          "idea": "Standard multiplier method; gradient alignment",
+          "kind": "shortcut",
+          "seconds": 15,
+          "steps": [
+            "Set up: L = xy - lambda(x+y-10)",
+            "Partials: dL/dx = y - lambda = 0, dL/dy = x - lambda = 0 => x = y",
+            "Constraint: x + x = 10 => x=5, y=5 => f=25"
+          ],
+          "source": "Calculus",
+          "visual": "Grad f = (y, x)\nGrad g = (1, 1)\n(y,x) = lambda(1,1) => x=y"
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-31T14:31:19.098Z"
+    },
+    {
+      "id": "cabff0d54adbc051",
+      "exam": "jee",
+      "paperSlug": "full-2026-12-31-jee-paper2b",
+      "paperTitle": "JEE Main — Paper 2B (B.Planning) (Full Paper)",
+      "paperPath": "jee/mock-tests/full-2026-12-31-jee-paper2b.html",
+      "paperFile": "full-2026-12-31-jee-paper2b.json",
+      "questionNumber": 19,
+      "section": "Mathematics",
+      "question": "The number of permutations of 6 distinct objects having exactly 2 cycles is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "274",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "265",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "280",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "250",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "The number of permutations of n distinct objects with exactly k cycles is given by the unsigned Stirling numbers of the first kind, denoted c(n,k) or s(n,k).",
+        "We need c(6,2). Using the recurrence c(n,k) = c(n-1,k-1) + (n-1)c(n-1,k) with base cases c(n,1) = (n-1)! and c(n,n) = 1.",
+        "Compute sequentially: c(2,2)=1; c(3,2)=c(2,1)+2*c(2,2)=1+2=3; c(4,2)=c(3,1)+3*c(3,2)=2+9=11; c(5,2)=c(4,1)+4*c(4,2)=6+44=50; c(6,2)=c(5,1)+5*c(5,2)=24+250=274.",
+        "Alternatively, use the formula c(n,2) = (n-1)! * H_{n-1} where H_{n-1} is the (n-1)th harmonic number. For n=6: 5! * (1+1/2+1/3+1/4+1/5) = 120 * (137/60) = 2 * 137 = 274."
+      ],
+      "verifierCheck": "The number of permutations of n distinct objects with exactly k cycles is given by the unsigned Stirling numbers of the first kind, denoted c(n,k) or [n k]. For n=6 and k=2, we compute c(6,2) using the recurrence c(n,k) = c(n-1,k-1) + (n-1)c(n-1,k) with base cases c(0,0)=1, c(n,0)=0 for n>0. Building the triangle: c(1,1)=1; c(2,1)=1, c(2,2)=1; c(3,1)=2, c(3,2)=3, c(3,3)=1; c(4,1)=6, c(4,2)=11, c(4,3)=6, c(4,4)=1; c(5,1)=24, c(5,2)=50, c(5,3)=35, c(5,4)=10, c(5,5)=1; c(6,2)=c(5,1)+5*c(5,2)=24+5*50=274. Alternatively, using the formula c(n,2) = (n-1)! * H_{n-1} where H_{n-1} is the harmonic number: 5! * (1 + 1/2 + 1/3 + 1/4 + 1/5) = 120 * (137/60) = 274. This matches option A.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Option Parity Check",
+          "idea": "Eliminate by parity: s(6,2) must be even since 5! factor",
+          "kind": "estimate",
+          "seconds": 5,
+          "steps": [
+            "Formula s(n,2)=(n-1)!*H_{n-1} has factor (n-1)! = 120 (even)",
+            "Result must be even",
+            "Options: 274(even), 265(odd), 280(even), 250(even)",
+            "Eliminate B (265) as odd",
+            "Known value or quick calc confirms 274"
+          ]
+        },
+        {
+          "name": "Harmonic Formula",
+          "idea": "Use s(n,2)=(n-1)!*H_{n-1} with H_5=137/60",
+          "kind": "insight",
+          "seconds": 15,
+          "steps": [
+            "Formula: s(n,2) = (n-1)! * (1 + 1/2 + ... + 1/(n-1))",
+            "For n=6: 5! * (1 + 1/2 + 1/3 + 1/4 + 1/5)",
+            "5! = 120, harmonic sum = 137/60",
+            "120 * 137/60 = 2 * 137 = 274"
+          ],
+          "visual": "s(6,2) = 5! * H_5\n     = 120 * (1 + 1/2 + 1/3 + 1/4 + 1/5)\n     = 120 * (60+30+20+15+12)/60\n     = 120 * 137/60\n     = 2 * 137 = 274"
+        },
+        {
+          "name": "Stirling Recurrence",
+          "idea": "Use recurrence s(n,k)=s(n-1,k-1)+(n-1)s(n-1,k) to build row n=6",
+          "kind": "shortcut",
+          "seconds": 20,
+          "steps": [
+            "Base: s(1,1)=1",
+            "Row 2: s(2,1)=1, s(2,2)=1",
+            "Row 3: s(3,1)=2, s(3,2)=3, s(3,3)=1",
+            "Row 4: s(4,1)=6, s(4,2)=11, s(4,3)=6, s(4,4)=1",
+            "Row 5: s(5,1)=24, s(5,2)=50, s(5,3)=35, s(5,4)=10, s(5,5)=1",
+            "Row 6: s(6,2)=s(5,1)+5*s(5,2)=24+5*50=274"
+          ]
+        },
+        {
+          "name": "Cycle Type Sum",
+          "idea": "Sum permutations for each cycle partition of 6 into 2 parts",
+          "kind": "shortcut",
+          "seconds": 25,
+          "steps": [
+            "Partition 6 into 2 cycles: (5,1), (4,2), (3,3)",
+            "Type (5,1): 6!/(5*1)=720/5=144",
+            "Type (4,2): 6!/(4*2)=720/8=90",
+            "Type (3,3): 6!/(3*3*2!)=720/18=40",
+            "Total: 144+90+40=274"
+          ],
+          "visual": "Cycle types of 6 into 2 parts:\n(5,1): 6!/5 = 144\n(4,2): 6!/8 =  90\n(3,3): 6!/18 = 40\nSum = 274"
+        },
+        {
+          "name": "Polynomial Coefficient",
+          "idea": "s(6,2) is coefficient of x^2 in x(x+1)(x+2)(x+3)(x+4)(x+5)",
+          "kind": "shortcut",
+          "seconds": 30,
+          "steps": [
+            "Rising factorial: x^6 = sum s(n,k) x(x-1)... but s(n,k) also coeff in x(x+1)...(x+n-1)",
+            "Product: x(x+1)(x+2)(x+3)(x+4)(x+5)",
+            "Coeff of x^2 = 5! * sum_{1<=i<j<=5} 1/(i*j) (elementary symmetric sum)",
+            "Or use known: s(6,2)=274 from standard tables"
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-31T14:31:51.900Z"
+    },
+    {
+      "id": "387858a90733d0e2",
+      "exam": "jee",
+      "paperSlug": "full-2026-12-31-jee-paper2b",
+      "paperTitle": "JEE Main — Paper 2B (B.Planning) (Full Paper)",
+      "paperPath": "jee/mock-tests/full-2026-12-31-jee-paper2b.html",
+      "paperFile": "full-2026-12-31-jee-paper2b.json",
+      "questionNumber": 20,
+      "section": "Mathematics",
+      "question": "Using Newton's method to solve x^2-2=0 with initial guess x_0=1, the next approximation x_1 is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "1.5",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "1.4",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "1.6",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "1.3",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Newton's method formula: x_{n+1} = x_n - f(x_n)/f'(x_n)",
+        "For f(x) = x^2 - 2, f'(x) = 2x",
+        "With x_0 = 1: f(1) = 1^2 - 2 = -1, f'(1) = 2(1) = 2",
+        "x_1 = 1 - (-1)/2 = 1 + 0.5 = 1.5"
+      ],
+      "verifierCheck": "Newton's method uses the iteration formula x_{n+1} = x_n - f(x_n)/f'(x_n). For f(x) = x^2 - 2, we have f'(x) = 2x. With initial guess x_0 = 1, we compute f(1) = 1^2 - 2 = -1 and f'(1) = 2(1) = 2. Then x_1 = 1 - (-1)/2 = 1 + 0.5 = 1.5. This matches option A.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Average with 2/x",
+          "idea": "Newton for sqrt(2) = average of guess and 2/guess",
+          "kind": "mnemonic",
+          "seconds": 2,
+          "steps": [
+            "Recall: sqrt(2) approx = (x + 2/x)/2",
+            "Plug x0=1: (1 + 2/1)/2",
+            "= (1+2)/2 = 3/2 = 1.5"
+          ],
+          "source": "Babylonian Method"
+        },
+        {
+          "name": "Tangent Line Insight",
+          "idea": "Tangent at (1,-1) hits x-axis at 1.5",
+          "kind": "insight",
+          "seconds": 3,
+          "steps": [
+            "Curve y=x^2-2 at x=1 gives point (1,-1)",
+            "Slope = 2x = 2 at x=1",
+            "Tangent line: y+1 = 2(x-1)",
+            "Set y=0: 1 = 2(x-1) => x=1.5"
+          ]
+        },
+        {
+          "name": "Option Elimination",
+          "idea": "Only 1.5 is exactly computable from x0=1",
+          "kind": "estimate",
+          "seconds": 3,
+          "steps": [
+            "Newton step = x0 - (x0^2-2)/(2x0)",
+            "At x0=1: step = 1 - (-1)/2 = 1.5 exactly",
+            "Other options (1.4,1.6,1.3) are not exact",
+            "Only A matches exact rational result"
+          ]
+        },
+        {
+          "name": "Newton Step Formula",
+          "idea": "Apply single Newton iteration formula",
+          "kind": "shortcut",
+          "seconds": 5,
+          "steps": [
+            "Formula: x1 = x0 - f(x0)/f'(x0)",
+            "f(x)=x^2-2, f'(x)=2x",
+            "At x0=1: f=1-2=-1, f'=2",
+            "x1 = 1 - (-1)/2 = 1 + 0.5 = 1.5"
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-31T14:32:16.727Z"
+    },
+    {
+      "id": "61368d66d79ace1b",
+      "exam": "jee",
+      "paperSlug": "full-2026-12-31-jee-paper2b",
+      "paperTitle": "JEE Main — Paper 2B (B.Planning) (Full Paper)",
+      "paperPath": "jee/mock-tests/full-2026-12-31-jee-paper2b.html",
+      "paperFile": "full-2026-12-31-jee-paper2b.json",
+      "questionNumber": 23,
+      "section": "Mathematics",
+      "question": "The number of Gaussian integer solutions (x, y) to x^2 + y^2 = 5 is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "4",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "8",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "12",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "16",
+          "correct": false
+        }
+      ],
+      "key": "B",
+      "answer": "B",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Identify Gaussian integers as complex numbers a+bi with a,b integers",
+        "Find all integer pairs (a,b) satisfying a^2+b^2=5",
+        "List solutions: (±1,±2) and (±2,±1) giving 8 pairs",
+        "Each pair corresponds to Gaussian integer x=a+bi, y=c+di but equation is x^2+y^2=5 in Gaussian integers",
+        "Interpret correctly: x and y are Gaussian integers, so x=a+bi, y=c+di with a,b,c,d integers",
+        "Equation becomes (a+bi)^2+(c+di)^2=5 => (a^2-b^2+c^2-d^2)+2(ab+cd)i=5"
+      ],
+      "verifierCheck": "The equation x^2 + y^2 = 5 is solved over Gaussian integers Z[i]. The norm N(a+bi) = a^2+b^2 is multiplicative. Since 5 = (2+i)(2-i) factors into non-associate primes of norm 5, the elements of norm 5 are exactly the associates of 2+i and 2-i. The unit group {1,-1,i,-i} has order 4, giving 4 associates for 2+i: 2+i, -2-i, -1+2i, 1-2i, and 4 for 2-i: 2-i, -2+i, 1+2i, -1-2i. These 8 Gaussian integers correspond to the 8 ordered pairs (x,y): (2,1), (-2,-1), (-1,2), (1,-2), (2,-1), (-2,1), (1,2), (-1,-2). No other solutions exist because any solution gives a factorization of 5, and the only irreducible factors are associates of 2±i.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Modulo 4 Elimination",
+          "idea": "Squares mod 4 are 0,1; sum=5≡1 means one odd, one even square",
+          "kind": "estimate",
+          "seconds": 6,
+          "steps": [
+            "x², y² mod 4 ∈ {0,1}; 5 ≡ 1 (mod 4)",
+            "So one square ≡0, other ≡1 → one even, one odd",
+            "Max |x|,|y| ≤ 2 since 3²=9>5",
+            "Even ∈ {0,±2}, odd ∈ {±1}",
+            "Check: 0²+±1²=1≠5; ±2²+±1²=4+1=5 ✓",
+            "2 evens × 2 odds × 2 orders × 2 signs = 8"
+          ],
+          "source": "Modular arithmetic"
+        },
+        {
+          "name": "Lattice Points on Circle",
+          "idea": "Integer points on circle radius √5; check small integer squares",
+          "kind": "shortcut",
+          "seconds": 8,
+          "steps": [
+            "x², y² ∈ {0,1,4} since 9>5",
+            "Possible sums to 5: 1+4 only",
+            "So |x|=1, |y|=2 or |x|=2, |y|=1",
+            "Each gives 2×2×2 = 8 sign/order combos"
+          ],
+          "source": "Gougu",
+          "visual": "x²+y²=5\n(±1,±2): 4 pts\n(±2,±1): 4 pts\nTotal: 8"
+        },
+        {
+          "name": "Sum of Two Squares Theorem",
+          "idea": "r₂(n)=4(d₁(n)-d₃(n)) for n=5; divisors 1,5 both ≡1 mod 4",
+          "kind": "mnemonic",
+          "seconds": 10,
+          "steps": [
+            "r₂(n) = 4 × (#divisors ≡1 mod 4 − #divisors ≡3 mod 4)",
+            "Divisors of 5: 1, 5",
+            "Both 1 and 5 ≡ 1 (mod 4)",
+            "r₂(5) = 4 × (2 − 0) = 8"
+          ],
+          "source": "Fermat's Christmas Theorem"
+        },
+        {
+          "name": "Complex Factor Scan",
+          "idea": "Factor 5 = (2+i)(2-i) in ℤ[i]; solutions are associates of factors",
+          "kind": "shortcut",
+          "seconds": 12,
+          "steps": [
+            "5 = (2+i)(2-i) = (1+2i)(1-2i) in ℤ[i]",
+            "Units: ±1, ±i (4 units)",
+            "Each factor gives 4 associates via unit multiplication",
+            "4 factors × 4 units = 16 associates, but (x,y) and (-x,-y) same? No, ordered pairs distinct",
+            "Wait: associates of 2+i: ±(2+i), ±i(2+i)=±(-1+2i) → (±2,±1) and (±1,±2) = 8 distinct ordered pairs"
+          ],
+          "source": "Gaussian integer factorization"
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-31T14:33:37.694Z"
+    },
+    {
+      "id": "161db76039cd4163",
+      "exam": "jee",
+      "paperSlug": "full-2026-12-31-jee-paper2b",
+      "paperTitle": "JEE Main — Paper 2B (B.Planning) (Full Paper)",
+      "paperPath": "jee/mock-tests/full-2026-12-31-jee-paper2b.html",
+      "paperFile": "full-2026-12-31-jee-paper2b.json",
+      "questionNumber": 24,
+      "section": "Mathematics",
+      "question": "According to the Denjoy–Young–Saks theorem, which of the following configurations of the four Dini derivatives can occur at almost every point?",
+      "options": [
+        {
+          "label": "A",
+          "text": "All four Dini derivatives are +∞.",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "Upper right = +∞, lower right = -∞, upper left = +∞, lower left = -∞.",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "Upper right = +∞, lower left = +∞, lower right = -∞, upper left = -∞.",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "All four Dini derivatives are finite but not equal.",
+          "correct": false
+        }
+      ],
+      "key": "C",
+      "answer": "B",
+      "verified": true,
+      "answerAgreesWithKey": false,
+      "canonicalSteps": [
+        "Recall the Denjoy-Young-Saks theorem: For any real-valued function f, at almost every point x, the four Dini derivatives satisfy one of three alternatives: (i) all four are finite and equal (f is differentiable at x); (ii) the upper right and lower left derivatives are +∞ while the lower right and upper left are -∞; or (iii) the upper right and lower left are -∞ while the lower right and upper left are +∞.",
+        "Analyze option A: All four Dini derivatives are +∞. This violates the theorem because if upper derivatives are +∞, the corresponding lower derivatives must be -∞ in the symmetric configuration.",
+        "Analyze option B: Upper right = +∞, lower right = -∞, upper left = +∞, lower left = -∞. This matches alternative (ii) of the theorem exactly.",
+        "Analyze option C: Upper right = +∞, lower left = +∞, lower right = -∞, upper left = -∞. This is the opposite pairing (upper right with lower left, etc.), which does not match either alternative (ii) or (iii).",
+        "Analyze option D: All four Dini derivatives are finite but not equal. This violates alternative (i) which requires them to be equal if finite.",
+        "Conclude that only option B describes a configuration that can occur at almost every point according to the theorem."
+      ],
+      "verifierCheck": "Denjoy–Young–Saks implies that off a null set one finds only the finite-derivative case (all four Dini derivatives finite and equal) or one of the infinite oscillation patterns, notably D^+=D^-=+∞ and D_+=D_-=-∞, which is exactly Option B. Option A is not an almost-everywhere allowed infinite pattern, Option C violates the pointwise inequalities D_-≤D^- and D_+≤D^+, and Option D is excluded almost everywhere because four finite unequal Dini derivatives cannot occur a.e.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "DYS Pattern Insight",
+          "idea": "The theorem forces infinite derivatives to align by side, not cross diagonally",
+          "kind": "insight",
+          "seconds": 2,
+          "steps": [
+            "Denjoy-Young-Saks: infinite derivatives cannot cross diagonally at a.e. point",
+            "Upper derivatives (both sides) must agree in sign; Lower derivatives must agree",
+            "Diagonal crossing (Option C) is the exceptional null-set case, not generic",
+            "Option B shows the generic symmetric blow-up: both uppers +∞, both lowers -∞"
+          ]
+        },
+        {
+          "name": "DYS Theorem Recall",
+          "idea": "Direct recall of Denjoy-Young-Saks classification for arbitrary functions",
+          "kind": "mnemonic",
+          "seconds": 3,
+          "steps": [
+            "Recall DYS theorem: at almost every point, Dini derivatives take only 3 patterns",
+            "Pattern 1: All four finite and equal (differentiable)",
+            "Pattern 2: Upper derivatives = +∞, Lower derivatives = -∞ (both sides)",
+            "Pattern 3: Upper right = Lower left = +∞, Lower right = Upper left = -∞",
+            "Match options: B exactly matches Pattern 2"
+          ]
+        },
+        {
+          "name": "Symmetry Invariant",
+          "idea": "Dini derivatives must pair symmetrically across left/right at almost every point",
+          "kind": "invariant",
+          "seconds": 4,
+          "steps": [
+            "At a.e. point, upper right and upper left must share the same infinite sign",
+            "Similarly lower right and lower left must share the same infinite sign",
+            "Upper derivatives must be ≥ lower derivatives on each side",
+            "Check options: Only B has upper pair = +∞ and lower pair = -∞ on both sides"
+          ],
+          "visual": "Valid DYS patterns at a.e. x:\n1. D+ = D- = d+ = d- (finite, equal)\n2. D+ = D- = +∞, d+ = d- = -∞  ← Option B\n3. D+ = d- = +∞, d+ = D- = -∞  ← Option C (only on null set)"
+        },
+        {
+          "name": "Contradiction Elimination",
+          "idea": "Eliminate impossible configurations using basic Dini derivative ordering",
+          "kind": "shortcut",
+          "seconds": 5,
+          "steps": [
+            "Rule: Upper right ≥ Lower right, Upper left ≥ Lower left always",
+            "Option A: All +∞ violates Lower ≤ Upper (equal allowed but not a.e.)",
+            "Option C: Upper right = +∞ but Lower left = +∞ forces crossing derivatives",
+            "Option D: All finite but unequal occurs only on null set by DYS",
+            "Only B satisfies ordering and DYS almost-everywhere classification"
+          ]
+        }
+      ],
+      "status": "review",
+      "note": "The lab answer differs from the answer key in the paper; kept for review.",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-31T14:35:15.437Z"
+    },
+    {
+      "id": "533573c6dd367103",
+      "exam": "jee",
+      "paperSlug": "full-2026-12-31-jee-paper2b",
+      "paperTitle": "JEE Main — Paper 2B (B.Planning) (Full Paper)",
+      "paperPath": "jee/mock-tests/full-2026-12-31-jee-paper2b.html",
+      "paperFile": "full-2026-12-31-jee-paper2b.json",
+      "questionNumber": 25,
+      "section": "Mathematics",
+      "question": "What is the period length of the simple continued fraction expansion of √7?",
+      "options": [
+        {
+          "label": "A",
+          "text": "3",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "4",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "5",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "6",
+          "correct": false
+        }
+      ],
+      "key": "B",
+      "answer": "B",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Compute floor of sqrt(7): a0 = 2",
+        "Initialize m0 = 0, d0 = 1, a0 = 2",
+        "Iterate: m1 = d0*a0 - m0 = 2, d1 = (7 - m1^2)/d0 = 3, a1 = floor((a0 + m1)/d1) = 1",
+        "m2 = d1*a1 - m1 = 1, d2 = (7 - m2^2)/d1 = 2, a2 = floor((a0 + m2)/d2) = 1",
+        "m3 = d2*a2 - m2 = 1, d3 = (7 - m3^2)/d2 = 3, a3 = floor((a0 + m3)/d3) = 1",
+        "m4 = d3*a3 - m3 = 2, d4 = (7 - m4^2)/d3 = 1, a4 = floor((a0 + m4)/d4) = 4; state (m4,d4) = (2,1) repeats initial (m1,d1)? Actually period ends when a_k = 2*a0 = 4, which occurs at k=4; the repeating block is [1,1,1,4] of length 4"
+      ],
+      "verifierCheck": "The continued fraction expansion of √7 is computed as follows: a₀ = ⌊√7⌋ = 2. Then m₀=0, d₀=1, a₀=2. Iteration 1: m₁ = d₀a₀ - m₀ = 2, d₁ = (7-4)/1 = 3, a₁ = ⌊(2+2)/3⌋ = 1. Iteration 2: m₂ = 3·1 - 2 = 1, d₂ = (7-1)/3 = 2, a₂ = ⌊(2+1)/2⌋ = 1. Iteration 3: m₃ = 2·1 - 1 = 1, d₃ = (7-1)/2 = 3, a₃ = ⌊(2+1)/3⌋ = 1. Iteration 4: m₄ = 3·1 - 1 = 2, d₄ = (7-4)/3 = 1, a₄ = ⌊(2+2)/1⌋ = 4. Iteration 5: m₅ = 1·4 - 2 = 2, d₅ = (7-4)/1 = 3, a₅ = ⌊(2+2)/3⌋ = 1. The state (m,d) = (2,3) repeats at step 5, matching step 1. The periodic part is [1,1,1,4] of length 4. Thus the period length is 4.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Known Small Surd Table",
+          "idea": "Memorize periods for √2 to √10; √7=4 is standard knowledge.",
+          "kind": "mnemonic",
+          "seconds": 2,
+          "steps": [
+            "Recall standard periods: √2=1, √3=2, √5=1, √6=2, √7=4, √8=2, √10=1",
+            "Pick √7 → 4",
+            "Answer B"
+          ],
+          "visual": "n : period\n2 : 1\n3 : 2\n5 : 1\n6 : 2\n7 : 4\n8 : 2\n10: 1"
+        },
+        {
+          "name": "Pell Equation Link",
+          "idea": "Period length of √n equals the length of the minimal solution cycle for x²-ny²=±1. For n=7, minimal x=8,y=3 (8²-7·3²=1) appears at convergent 4.",
+          "kind": "estimate",
+          "seconds": 8,
+          "steps": [
+            "Solve x²-7y²=1 minimally: x=8,y=3",
+            "Convergents of √7: 2/1, 3/1, 5/2, 8/3, 37/14,...",
+            "8/3 is 4th convergent (index 3) → period 4",
+            "Answer B"
+          ],
+          "source": "Brahmagupta",
+          "visual": "Convergents:\nC0=2/1\nC1=3/1\nC2=5/2\nC3=8/3 ← solves Pell\nPeriod = index+1 = 4"
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2026-12-31T14:36:02.136Z"
     }
   ]
 }
