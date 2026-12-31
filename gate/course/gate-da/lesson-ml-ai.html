@@ -104,7 +104,7 @@
                     <div style="font-size:.75em;font-weight:600;color:var(--text-muted);margin-bottom:4px">Module 25 &middot; GATE GATE Data Science &amp; AI (DA)</div>
                     <h1 style="font-size:1.5em;font-weight:900">Machine Learning &amp; AI</h1>
                     <div style="margin-top:6px"><span title="Date this lesson content last changed. A notice appears if it changes after your last visit." style="display:inline-block;font-size:.72em;color:#93c5fd;background:#172554;border:1px solid #1e3a8a;border-radius:999px;padding:2px 9px">Updated 31 Dec 2026</span></div>
-                    <div id="lesson-meta" hidden data-version="86fc85686e6d" data-updated="2026-12-31" data-updated-label="31 Dec 2026" data-headings="[&quot;1. Framing the Learning Problem&quot;,&quot;1.1 From Hand-Coded Rules to Parameters Learned from Data&quot;,&quot;1.2 Features, Hypotheses, Loss Functions and Empirical Risk&quot;,&quot;1.3 Overfitting, Underfitting and the Bias-Variance Trade-off&quot;,&quot;1.4 Beyond Supervised Learning: Unsupervised, Semi-Supervised and Reinforcement Settings&quot;,&quot;2. Supervised Learning: Linear Models and Probabilistic Classifiers&quot;,&quot;2.1 Linear Regression and the Least-Squares Estimate&quot;,&quot;2.2 Logistic Regression and the Softmax Extension&quot;,&quot;2.3 Regularisation: Ridge, Lasso and Elastic Net&quot;,&quot;2.4 Naive Bayes and the Conditional Independence Assumption&quot;,&quot;2.5 Nearest-Neighbour Methods as a Lazy Learner&quot;,&quot;3. Nonlinear Classifiers and Ensemble Methods&quot;,&quot;3.1 Decision Trees and Impurity Measures&quot;,&quot;3.2 Bagging, Random Forests and Boosting&quot;,&quot;3.3 Support Vector Machines and the Maximum-Margin Idea&quot;,&quot;3.4 The Kernel Trick and Its Consequences&quot;,&quot;4. Unsupervised Learning&quot;,&quot;4.1 k-Means Clustering and Its Objective&quot;,&quot;4.2 Hierarchical Clustering and Density-Based Clustering&quot;,&quot;4.3 Gaussian Mixture Models and Expectation-Maximisation&quot;,&quot;4.4 Principal Component Analysis and Linear Dimensionality Reduction&quot;,&quot;5. Neural Networks and Deep Learning&quot;,&quot;5.1 The Perceptron and the Limits of a Single Layer&quot;,&quot;5.2 Multilayer Networks, Activations and Universal Approximation&quot;,&quot;5.3 Backpropagation and Gradient-Based Optimisation&quot;]"></div>
+                    <div id="lesson-meta" hidden data-version="1cb691d57d11" data-updated="2026-12-31" data-updated-label="31 Dec 2026" data-headings="[&quot;Key Concepts Covered&quot;,&quot;Important Formulas &amp; Rules&quot;,&quot;Common Question Types&quot;]"></div>
                     <div id="lesson-new" hidden style="margin-top:10px;background:#0b1220;border:1px solid #1e3a8a;border-radius:10px;padding:10px 13px;font-size:.85em;color:#dbeafe"></div>
                     <div style="color:var(--text-sec);font-size:.85em;margin-top:4px">Supervised/unsupervised learning, neural networks, evaluation and ethics.</div>
                     <div style="display:flex;gap:10px;margin-top:8px;flex-wrap:wrap">
@@ -122,144 +122,24 @@
                         <li>Apply key formulas and techniques to solve problems</li>
                         <li>Practice with exam-level questions to build speed and accuracy</li>
                     </ul>
-<h2>1. Framing the Learning Problem</h2>
-
-
-<!-- lesson-toc --><style>.lesson-toc{background:var(--card2,#111);border:1px solid var(--border,rgba(255,255,255,.08));border-radius:12px;padding:14px 18px;margin:14px 0}.lesson-toc .t{font-weight:700;font-size:.8em;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted,#71717a);margin-bottom:8px}.lesson-toc ol{margin:0;padding-left:20px}.lesson-toc li{font-size:.88em;line-height:1.9}.lesson-toc a{color:var(--purple,#a78bfa);text-decoration:none}.lesson-toc a:hover{text-decoration:underline}</style><nav class="lesson-toc"><div class="t">Contents</div><ol><li><a href="#ls-1">1.1 From Hand-Coded Rules to Parameters Learned from Data</a></li><li><a href="#ls-2">1.2 Features, Hypotheses, Loss Functions and Empirical Risk</a></li><li><a href="#ls-3">1.3 Overfitting, Underfitting and the Bias-Variance Trade-off</a></li><li><a href="#ls-4">1.4 Beyond Supervised Learning: Unsupervised, Semi-Supervised and Reinforcement Settings</a></li><li><a href="#ls-5">2.1 Linear Regression and the Least-Squares Estimate</a></li><li><a href="#ls-6">2.2 Logistic Regression and the Softmax Extension</a></li><li><a href="#ls-7">2.3 Regularisation: Ridge, Lasso and Elastic Net</a></li><li><a href="#ls-8">2.4 Naive Bayes and the Conditional Independence Assumption</a></li><li><a href="#ls-9">2.5 Nearest-Neighbour Methods as a Lazy Learner</a></li><li><a href="#ls-10">3.1 Decision Trees and Impurity Measures</a></li><li><a href="#ls-11">3.2 Bagging, Random Forests and Boosting</a></li><li><a href="#ls-12">3.3 Support Vector Machines and the Maximum-Margin Idea</a></li><li><a href="#ls-13">3.4 The Kernel Trick and Its Consequences</a></li><li><a href="#ls-14">4.1 k-Means Clustering and Its Objective</a></li><li><a href="#ls-15">4.2 Hierarchical Clustering and Density-Based Clustering</a></li><li><a href="#ls-16">4.3 Gaussian Mixture Models and Expectation-Maximisation</a></li><li><a href="#ls-17">4.4 Principal Component Analysis and Linear Dimensionality Reduction</a></li><li><a href="#ls-18">5.1 The Perceptron and the Limits of a Single Layer</a></li><li><a href="#ls-19">5.2 Multilayer Networks, Activations and Universal Approximation</a></li><li><a href="#ls-20">5.3 Backpropagation and Gradient-Based Optimisation</a></li></ol></nav>
-<h3 id="ls-1">1. 1.1 From Hand-Coded Rules to Parameters Learned from Data</h3>
-<p>Traditional software states the rule first and applies it afterwards: a program that screens loan applications keeps its affordability criteria in explicit code, and anyone reading the file can see why an applicant was refused. Machine learning inverts this order. The concept is unknown, or too tangled to write down, so the engineer supplies examples of inputs paired with desired outputs and lets an algorithm search for a parameterised mapping that reproduces them. Tom Mitchell's standard formulation says a program learns with respect to a task T, a performance measure P and experience E when its performance on T, measured by P, improves with E. All three letters matter. The task fixes the output space, the performance measure fixes the loss the optimiser actually minimises, and the experience fixes the dataset whose defects the model will quietly inherit.</p>
-
-<h3 id="ls-2">2. 1.2 Features, Hypotheses, Loss Functions and Empirical Risk</h3>
-<p>A learning problem is specified by a feature space, a label space, a hypothesis class from which the learner may choose, and a loss that prices errors. Empirical risk minimisation selects the hypothesis minimising average loss on the training sample, but the quantity that matters is expected loss on fresh draws from the same distribution, the generalisation risk. That this equals the training average in expectation rests on the assumption of independent and identically distributed sampling. When the assumption fails, as it does when a deployed model meets a population that has drifted, a very small training loss is evidence of nothing. Because the training loss is evaluated on the same data used to choose the hypothesis, it is optimistically biased, and the size of the gap between training and held-out performance is the single most informative diagnostic in applied learning.</p>
-
-<h3 id="ls-3">3. 1.3 Overfitting, Underfitting and the Bias-Variance Trade-off</h3>
-<p>Underfitting occurs when the hypothesis class is too rigid to express the pattern, so both training and test error are high. Overfitting occurs when the class is flexible enough to memorise noise, so training error keeps falling while test error turns upward. For squared loss the expected test error decomposes exactly into irreducible noise, the squared bias of the estimator, and its variance across training samples. Complexity reduces bias but inflates variance, and adding data reduces variance while leaving bias untouched, which is why collecting more examples does not rescue a model that is structurally too simple. The Vapnik-Chervonenkis dimension quantifies the capacity of a hypothesis class by the largest set of points it can shatter; an affine hyperplane classifier in d dimensions has VC dimension d + 1. The No Free Lunch theorem warns that averaging over all possible target functions, every learner is equally good, so every choice of model encodes an assumption about the data that produced it.</p>
-
-<h3 id="ls-4">4. 1.4 Beyond Supervised Learning: Unsupervised, Semi-Supervised and Reinforcement Settings</h3>
-<p>Supervised learning needs labels, and labels are expensive: a physician must sit with each image, a linguist must annotate each sentence. Unsupervised learning asks what structure exists in unlabelled data and accepts that the answer may have no unique correct form. Semi-supervised learning uses a small labelled set together with a large unlabelled one, relying on assumptions such as cluster or manifold structure to propagate information. Self-supervised learning manufactures labels from the data itself, for instance by masking part of a sentence and predicting it, and it underpins modern large language models. Reinforcement learning removes labels entirely and substitutes delayed reward: an agent observes a state, takes an action, receives a scalar reward and updates its policy, balancing exploration of untried actions against exploitation of what it already knows, a trade-off formalised in the multi-armed bandit problem and the Markov decision process.</p>
-
-<table>
-<caption>Table 1: The three classical learning paradigms compared</caption>
-<thead>
-<tr><th>Aspect</th><th>Supervised</th><th>Unsupervised</th><th>Reinforcement</th></tr>
-</thead>
-<tbody>
-<tr><td>Supervision given</td><td>Labelled targets for each example</td><td>No labels at all</td><td>Sparse scalar rewards after actions</td></tr>
-<tr><td>Objective</td><td>Predict the label of new inputs</td><td>Discover clusters, factors or densities</td><td>Maximise long-run cumulative reward</td></tr>
-<tr><td>Typical methods</td><td>Regression, logistic regression, SVM, trees</td><td>k-means, DBSCAN, PCA, mixture models</td><td>Q-learning, policy gradients, bandits</td></tr>
-<tr><td>Failure mode</td><td>Overfitting and label noise</td><td>Unverifiable or unstable structure</td><td>Reward hacking and unsafe exploration</td></tr>
-</tbody>
-</table>
-
-<h2>2. Supervised Learning: Linear Models and Probabilistic Classifiers</h2>
-
-<h3 id="ls-5">5. 2.1 Linear Regression and the Least-Squares Estimate</h3>
-<p>Linear regression assumes the target is an affine function of the features plus noise, ŷ = w<sup>T</sup>x + b. Squared error is chosen because its minimiser is the conditional mean of the target, and it yields the normal equations X<sup>T</sup>Xw = X<sup>T</sup>y, whose solution w = (X<sup>T</sup>X)<sup>−1</sup>X<sup>T</sup>y is the projection of the label vector onto the column space of the design matrix. That inverse exists only when no feature is an exact linear combination of the others; near-collinearity inflates the variance of the coefficients enormously even when prediction is decent, which is why coefficients should not be read causally. Under the Gauss-Markov assumptions the least-squares estimator is the best linear unbiased estimator, and the coefficient of determination R² = 1 − SSE/SST measures the fraction of variance explained, not the fraction of correct statements.</p>
-
-<h3 id="ls-6">6. 2.2 Logistic Regression and the Softmax Extension</h3>
-<p>Logistic regression keeps the linear score but pushes it through the sigmoid σ(z) = 1/(1 + e<sup>−z</sup>), so the output lies in the unit interval and can be read as a probability. The model is equivalently a statement that the log-odds of the positive class is linear in the features, which is why an odds ratio of exp(w<sub>j</sub>) per unit change in a feature is the usual interpretation. Fitting maximises the Bernoulli likelihood, and minimising the resulting cross-entropy loss is a convex problem with gradient Σ(p<sub>i</sub> − y<sub>i</sub>)x<sub>i</sub>, so no local minima exist and there is no closed form. The decision boundary is the hyperplane where the score vanishes, hence still linear. The multi-class version applies the softmax function to one score per class and trains with categorical cross-entropy; unlike least squares, large margins are never rewarded, because the loss flattens once a point is confidently correct.</p>
-
-<h3 id="ls-7">7. 2.3 Regularisation: Ridge, Lasso and Elastic Net</h3>
-<p>Adding a penalty on the coefficient vector to the loss is the most direct way to buy a reduction in variance with a little bias. Ridge regression adds λ||w||² and retains a closed form, w = (X<sup>T</sup>X + λI)<sup>−1</sup>X<sup>T</sup>y, whose geometry explains its behaviour: the shift is applied along the eigenvectors of X<sup>T</sup>X, so directions with small eigenvalues, the poorly determined ones, are shrunk hardest. The lasso adds λ||w||<sub>1</sub>, whose subgradient has a kink at zero, and as a consequence coefficients are driven exactly to zero and variable selection happens automatically. Elastic net blends the two penalties, which matters when features come in correlated groups that the lasso would arbitrarily keep one of. Because the penalty compares coefficients directly, all features must be standardised first; otherwise λ silently penalises the features measured on the smallest scale. As λ → ∞ every coefficient collapses and the model becomes a constant predictor with high bias.</p>
-
-<table>
-<caption>Table 2: Ridge and lasso penalties contrasted</caption>
-<thead>
-<tr><th>Property</th><th>Ridge (L2)</th><th>Lasso (L1)</th></tr>
-</thead>
-<tbody>
-<tr><td>Penalty added</td><td>λ Σ w<sub>j</sub>²</td><td>λ Σ |w<sub>j</sub>|</td></tr>
-<tr><td>Constraint region</td><td>A sphere, smooth boundary</td><td>A diamond with corners on the axes</td></tr>
-<tr><td>Typical solution</td><td>Small but non-zero coefficients</td><td>Many exact zeros, sparse support</td></tr>
-<tr><td>Closed form</td><td>Yes, via (X<sup>T</sup>X + λI)<sup>−1</sup>X<sup>T</sup>y</td><td>No, solved by coordinate descent or proximal methods</td></tr>
-<tr><td>Correlated features</td><td>Shares weight among them</td><td>Tends to pick one and discard the rest</td></tr>
-</tbody>
-</table>
-
-<h3 id="ls-8">8. 2.4 Naive Bayes and the Conditional Independence Assumption</h3>
-<p>Naive Bayes applies Bayes' rule to classification: the posterior over classes is proportional to the prior times the likelihood of the features given the class. Its simplifying step assumes the features are conditionally independent given the class, which makes the joint likelihood a product of one-dimensional terms and reduces parameter estimation from exponential to linear in the number of features. That assumption is almost always false, yet classification often survives it because the decision only needs the correct argmax, not accurate probabilities; the probability estimates themselves are usually extreme and badly calibrated. Multinomial and Bernoulli variants handle word counts and word presence, while the Gaussian variant models each feature per class. Laplace smoothing adds a small count to every category to prevent a single unseen feature value from zeroing an entire class likelihood, and all products are handled in log space to avoid underflow.</p>
-
-<h3 id="ls-9">9. 2.5 Nearest-Neighbour Methods as a Lazy Learner</h3>
-<p>k-nearest neighbours stores the training set and postpones all computation until a query arrives, at which point it takes the majority vote or mean of the k closest points under some distance such as Euclidean or Manhattan. With k = 1 the training error is exactly zero, a plastic bag's worth of memorisation, and the boundary is maximally jagged. Increasing k smooths the boundary, reduces variance and raises bias, until very large k predicts a near-constant function. Distance comparisons lose meaning as dimensionality grows, because in high dimensions the ratio between the farthest and nearest distances approaches one and every point becomes equally far from every other; this curse of dimensionality makes feature selection or reduction a practical necessity. Scaling is also mandatory, since a feature in thousands would otherwise dominate every distance calculation.</p>
-
-<div class="example-box">
-<div class="ex-title">Worked example: ridge versus ordinary least squares on three points</div>
-<div class="ex-text">A regression model without an intercept, ŷ = wx, is fitted to the training set (x, y) = (−1, −1), (0, 0), (1, 1). (a) Find the least-squares slope. (b) Find the ridge slope for the objective J(w) = Σ(y<sub>i</sub> − wx<sub>i</sub>)² + λw² with λ = 2. (c) Starting from w = 0, take two gradient-descent steps on J with learning rate η = 0.1 and comment on the result.</div>
-<div class="ex-soln">(a) For a model without intercept the normal equation gives w = Σx<sub>i</sub>y<sub>i</sub> ÷ Σx<sub>i</sub>². Here Σx<sub>i</sub>y<sub>i</sub> = (−1)(−1) + 0 + (1)(1) = 2 and Σx<sub>i</sub>² = 1 + 0 + 1 = 2, so w = 2/2 = 1, which reproduces the data exactly.
-(b) Differentiating J gives dJ/dw = −2Σx<sub>i</sub>(y<sub>i</sub> − wx<sub>i</sub>) + 2λw. Since Σx<sub>i</sub>y<sub>i</sub> = 2 and Σx<sub>i</sub>² = 2, the first term is −4 + 4w, and the penalty contributes 4w. Setting −4 + 8w = 0 yields w = 0.5. The ridge fit halves the slope, so each point carries a residual of 0.5; the residual sum of squares is 3 × 0.25 = 0.75 while the penalty term λw² = 0.5, giving J = 1.25. The unpenalised fit had J = 0. The penalty has deliberately accepted worse training fit in exchange for a smaller, less variable coefficient, which is the bias-variance trade-off in numerical form.
-(c) At w = 0 the gradient is −4, so w<sub>1</sub> = 0 − 0.1(−4) = 0.4. At w = 0.4 the gradient is −4 + 8(0.4) = −0.8, so w<sub>2</sub> = 0.4 − 0.1(−0.8) = 0.48. The iterates approach the closed-form optimum 0.5, and the step size shrinks as the gradient flattens. The general ridge solution (X<sup>T</sup>X + λI)<sup>−1</sup>X<sup>T</sup>y with X<sup>T</sup>X = 2 and λ = 2 gives 2/4 = 0.5, confirming the iterations.</div>
-</div>
-
-<div class="tip-box">
-<div class="tip-title">Reading the shrinkage formula correctly</div>
-<div class="tip-text">In any ridge problem remember that the penalty is added to the diagonal of X<sup>T</sup>X and therefore acts along the eigenvectors of that matrix, shrinking the directions with the smallest eigenvalues most; this single fact answers questions about collinearity, about why ridge cannot produce sparsity, and about why standardisation must precede penalisation. Conversely, if a question involves a penalty that produces exact zeros, no linear-algebra formula will get you there, and you should reason from the corners of the L1 constraint region instead.</div>
-</div>
-
-<h2>3. Nonlinear Classifiers and Ensemble Methods</h2>
-
-<h3 id="ls-10">10. 3.1 Decision Trees and Impurity Measures</h3>
-<p>A decision tree partitions the feature space by asking one axis-aligned question at each node, choosing the split that most reduces impurity. Entropy H = −Σ p<sub>j</sub> log₂ p<sub>j</sub> measures the average surprise in a node, Gini impurity 1 − Σ p<sub>j</sub>² measures the chance of mislabelling a random item by the node's class distribution, and information gain is the parent impurity minus the weighted child impurities. The classical algorithms differ in these details: ID3 uses entropy and information gain with multiway splits, C4.5 replaces gain with gain ratio to discourage splits that merely create many tiny branches, and CART uses Gini with strictly binary splits. Trees need no feature scaling, capture interaction effects automatically, and expose readable rules, but a fully grown tree has very high variance, so depth limits, minimum leaf size and cost-complexity pruning are essential. Because every boundary is perpendicular to a feature axis, a tree approximates a diagonal boundary with a staircase and needs many splits to do it.</p>
-
-<h3 id="ls-11">11. 3.2 Bagging, Random Forests and Boosting</h3>
-<p>Bagging trains many copies of an unstable learner on bootstrap resamples and averages them, which cancels much of the variance without materially changing bias; roughly 63 per cent of the original rows appear in any given resample, leaving the rest out-of-bag, an almost free validation set. Random forests add a second layer of randomness by considering only a random subset of features at each split, which decorrelates the trees and therefore reduces the variance of the average further than bagging alone. Boosting works in the opposite direction: it fits learners sequentially, each one concentrating on the examples the current ensemble gets wrong. AdaBoost reweights misclassified points upward and weights each learner by its accuracy, while gradient boosting fits successive trees to the negative gradient of the loss, which is the residual for squared error. Boosting mainly reduces bias, bagging mainly reduces variance, and boosting will overfit if the number of rounds is not controlled.</p>
-
-<table>
-<caption>Table 3: Bagging and boosting strategies contrasted</caption>
-<thead>
-<tr><th>Property</th><th>Bagging</th><th>Boosting</th></tr>
-</thead>
-<tbody>
-<tr><td>Training order</td><td>Learners fitted independently in parallel</td><td>Learners fitted sequentially</td></tr>
-<tr><td>Data weighting</td><td>Bootstrap resampling with replacement</td><td>Reweighted or residual-fitted targets</td></tr>
-<tr><td>Combination</td><td>Average or majority vote</td><td>Weighted sum of weak learners</td></tr>
-<tr><td>Primary effect</td><td>Variance reduction</td><td>Bias reduction</td></tr>
-<tr><td>Overfitting risk</td><td>Low, and more trees do not hurt</td><td>Rises with too many rounds if regularisation is weak</td></tr>
-</tbody>
-</table>
-
-<h3 id="ls-12">12. 3.3 Support Vector Machines and the Maximum-Margin Idea</h3>
-<p>A support vector machine looks for the separating hyperplane with the largest geometric margin, the strip around it empty of training points. Scaling w so that the functional margin equals one turns maximising 2/||w|| into minimising ½||w||² subject to y<sub>i</sub>(w<sup>T</sup>x<sub>i</sub> + b) ≥ 1. Only the points exactly on the margin, the support vectors, appear in the solution, so the classifier is sparse and stable against adding far-away points. Real data are rarely separable, so slack variables ξ<sub>i</sub> are introduced and the objective becomes ½||w||² + C Σ ξ<sub>i</sub>, which is equivalent to minimising the hinge loss max(0, 1 − y<sub>i</sub>f(x<sub>i</sub>)) with L2 regularisation. The constant C sets the exchange rate between margin width and training violations: small C gives a wide, tolerant margin with more bias, large C forces nearly every point to be correct and risks overfitting. In the dual formulation the data appear only through inner products, and the training problem scales poorly with sample size since it involves a kernel matrix quadratic in n.</p>
-
-<h3 id="ls-13">13. 3.4 The Kernel Trick and Its Consequences</h3>
-<p>Because the dual depends on the data only through dot products, every product x<sub>i</sub><sup>T</sup>x<sub>j</sub> can be replaced by a kernel K(x<sub>i</sub>, x<sub>j</sub>) that computes an inner product in a higher-dimensional feature space without ever constructing the coordinates there. Any symmetric positive semi-definite kernel qualifies, which is Mercer's condition. The polynomial kernel of degree d yields polynomial boundaries, the radial basis function K(x, z) = exp(−γ||x − z||²) behaves like an infinite-dimensional feature space and produces highly flexible, bounded-influence boundaries, while the linear kernel returns the ordinary soft-margin classifier. The same substitution extends to other algorithms: kernel ridge regression, kernel PCA and kernelised k-nearest neighbours all exist. Because γ controls the width of the bell curve and C controls tolerance, both must be tuned jointly by cross-validation, with large γ producing islands around individual training points.</p>
-
-<h2>4. Unsupervised Learning</h2>
-
-<h3 id="ls-14">14. 4.1 k-Means Clustering and Its Objective</h3>
-<p>k-means partitions points into k groups to minimise the within-cluster sum of squared distances to the cluster centroids, that is Σ<sub>j</sub>Σ<sub>x in C<sub>j</sub></sub>||x − μ<sub>j</sub>||². Lloyd's algorithm alternates two steps, assigning each point to its nearest centroid and then recomputing each centroid as the mean of its members. Each step can only decrease the objective, so the algorithm converges, but only to a local minimum that depends on the initialisation; k-means++ mitigates this by choosing seeds far apart with probability proportional to squared distance from existing seeds. Because the objective uses squared Euclidean distance, clusters are implicitly assumed spherical with comparable spread, and outliers drag centroids towards them, so scaling and outlier checks matter. The value of k is chosen with the elbow plot of the objective or the silhouette score (b − a)/max(a, b), where a is mean distance to the own cluster and b to the nearest other cluster.</p>
-
-<h3 id="ls-15">15. 4.2 Hierarchical Clustering and Density-Based Clustering</h3>
-<p>Agglomerative hierarchical clustering starts with every point as its own cluster and repeatedly merges the closest pair, recording the sequence in a dendrogram that can be cut at any height to obtain a chosen number of clusters. The linkage rule decides what "closest" means: single linkage uses the minimum pairwise distance and can chain long thin clusters, complete linkage uses the maximum and favours compact ones, average linkage compromises, and Ward's method merges the pair that least increases total within-cluster variance. The distance matrix costs O(n²) memory, so the method suits small or moderate datasets. DBSCAN instead defines clusters by local density: a point is a core point if at least minPts neighbours lie within radius ε, and core points connected by density form a cluster, with remaining points labelled border or noise. It recovers arbitrarily shaped clusters and reports outliers explicitly, but it struggles when clusters differ greatly in density, since a single ε cannot fit all of them.</p>
-
-<table>
-<caption>Table 4: Three clustering algorithms compared</caption>
-<thead>
-<tr><th>Feature</th><th>k-means</th><th>Hierarchical</th><th>DBSCAN</th></tr>
-</thead>
-<tbody>
-<tr><td>Number of clusters</td><td>Must be fixed in advance</td><td>Read from the dendrogram cut</td><td>Discovered automatically</td></tr>
-<tr><td>Cluster shape</td><td>Spherical, similar size</td><td>Depends on linkage</td><td>Arbitrary, density-connected</td></tr>
-<tr><td>Outliers</td><td>Forced into a cluster</td><td>Attached at some merge height</td><td>Explicitly labelled noise</td></tr>
-<tr><td>Complexity</td><td>O(nkd) per iteration</td><td>O(n²) memory and time</td><td>About O(n log n) with indexing</td></tr>
-</tbody>
-</table>
-
-<h3 id="ls-16">16. 4.3 Gaussian Mixture Models and Expectation-Maximisation</h3>
-<p>A Gaussian mixture model treats the observed data as drawn from a weighted sum of Gaussians and performs soft clustering, reporting for each point the posterior probability of belonging to each component. Because the component memberships are latent, maximum likelihood has no closed form, and the expectation-maximisation algorithm alternates an E-step, computing responsibilities from current parameters, with an M-step, re-estimating the mixing weights, means and covariances by weighted averages. Each full iteration provably increases the data log-likelihood, so EM converges monotonically to a stationary point, though not necessarily the global optimum. Unlike k-means, the model can represent elongated and overlapping clusters through full covariance matrices, and it returns a proper density rather than a partition. It still needs the number of components specified, and a component can collapse onto a single point with a singular covariance unless regularisation is applied.</p>
-
-<h3 id="ls-17">17. 4.4 Principal Component Analysis and Linear Dimensionality Reduction</h3>
-<p>Principal component analysis finds orthogonal directions that successively maximise projected variance. These are the eigenvectors of the sample covariance matrix, and each eigenvalue equals the variance captured along its direction, so the ratio of an eigenvalue to the trace gives the proportion of variance explained and guides truncation. Equivalently, PCA is the best low-rank linear reconstruction in squared error, and it can be computed from the singular value decomposition of the centred design matrix without forming the covariance, which is numerically safer and cheaper when dimensions are large. Features must be standardised when they are measured in different units, otherwise the largest-scale variable defines the first component by default. PCA is unsupervised, so the discarded directions may be exactly those separating classes, and the linearity of the projection fails on data lying on curved manifolds, where kernel PCA or nonlinear embedding methods such as t-SNE and UMAP are used instead for visualisation.</p>
-
-<h2>5. Neural Networks and Deep Learning</h2>
-
-<h3 id="ls-18">18. 5.1 The Perceptron and the Limits of a Single Layer</h3>
-<p>The perceptron, introduced by Frank Rosenblatt in 1958, computes a weighted sum of inputs, adds a bias and applies a step function, outputting one class above the threshold and another below. Its learning rule adds a multiple of the input to the weights whenever a point is misclassified, and Rosenblatt's convergence theorem guarantees termination in finite steps provided the classes are linearly separable. When they are not, the rule oscillates forever. The limitation is structural rather than practical: a single layer can only represent half-space decisions, so the exclusive-or function, whose two classes are not separable by one line, defeats it. Marvin Minsky and Seymour Papert's 1969 book "Perceptrons" made this argument prominent and contributed to a long decline in neural network funding, even though the fix, adding hidden layers, was already conceptually clear.</p>
-
-<h3 id="ls-19">19. 5.2 Multilayer Networks, Activations and Universal Approximation</h3>
-<p>A multilayer perceptron stacks layers of units, each computing a weighted sum of the previous layer's outputs followed by a nonlinear activation, so that hidden layers learn a new representation rather than merely a decision rule. Without the nonlinearity, any number of stacked layers collapses algebraically into one linear map, which is why the activation is not a detail. Sigmoid and tanh saturate at large magnitudes and their derivatives shrink toward zero, so gradients vanish as they are multiplied back through many layers; ReLU, max(0, x), avoids saturation on the positive side and is cheap to differentiate, but a unit whose pre-activation turns permanently negative outputs zero and receives no gradient, the dying ReLU problem that leaky variants address. Results from the late 1980s, notably Cybenko in 1989, established universal approximation: a single hidden layer with enough units can approximate any continuous function on a compact domain, though the theorem says nothing about how many units are needed or whether gradient training will find them.</p>
-
-<h3 id="ls-20">20. 5.3 Backpropagation and Gradient-Based Optimisation</h3>
-<p>Backpropagation applies the chain rule layer by layer, computing the gradient of the loss with respect to every parameter in a single backward pass whose cost is the same order as the forward pass. It is reverse-mode automatic differentiation, and it was popularised in the 1986 paper by Rumelhart, Hinton and Williams. Stochastic gradient descent replaces the full-data gradient with a minibatch estimate, which is far cheaper per step and whose noise can help escape sharp minima.</p>        <script>
+<p>This lesson covers <strong>Machine Learning & AI</strong>, a key topic in GATE Data Science & AI (DA) for GATE. Below is a structured overview of the core concepts you need to master.</p>
+<h3>Key Concepts Covered</h3>
+<ul>
+  <li><strong>Supervised Learning:</strong> Learn the fundamental principles, formulas, and problem-solving approaches for this topic.</li>
+  <li><strong>Unsupervised:</strong> Learn the fundamental principles, formulas, and problem-solving approaches for this topic.</li>
+  <li><strong>Neural Networks:</strong> Learn the fundamental principles, formulas, and problem-solving approaches for this topic.</li>
+  <li><strong>Evaluation:</strong> Learn the fundamental principles, formulas, and problem-solving approaches for this topic.</li>
+</ul>
+<h3>Important Formulas & Rules</h3>
+<p>Focus on understanding the core formulas and when to apply them. Practice identifying the correct formula based on question type. Create a formula sheet for quick revision before the exam.</p>
+<h3>Common Question Types</h3>
+<ul>
+  <li>Direct application of formulas and concepts</li>
+  <li>Multi-step problems requiring combination of concepts</li>
+  <li>Data interpretation and analysis-based questions</li>
+</ul>
+<div class="tip-box"><div class="tip-title">Exam Strategy</div><div class="tip-text">Practice topic-wise questions first, then attempt mixed sets. Focus on accuracy before speed. Review your mistakes and maintain an error log.</div></div>
+        <script>
         (function(){try{
           var m=document.getElementById("lesson-meta");if(!m)return;
           var cur=m.getAttribute("data-version")||"";
