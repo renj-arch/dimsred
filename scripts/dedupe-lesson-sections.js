@@ -181,7 +181,9 @@ function processFile(fp) {
   // removal exceeds 30% of the editable body, refuse and leave the page intact.
   var removedBytes = 0;
   drop.forEach(function (d) { removedBytes += (d[1] - d[0]); });
-  if (scope.length && removedBytes > scope.length * 0.30) {
+  var maxFrac = parseFloat(process.env.LESSON_DEDUPE_MAX_FRACTION || '0.30');
+  if (!(maxFrac > 0 && maxFrac <= 1)) maxFrac = 0.30;
+  if (scope.length && removedBytes > scope.length * maxFrac) {
     fs.writeFileSync(fp, head + scope + tail, 'utf8');
     return 'refused-guard';
   }
