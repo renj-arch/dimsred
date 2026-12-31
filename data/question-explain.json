@@ -22244,6 +22244,39 @@
    },
    "verified": true,
    "at": "2026-12-31T11:28:32.971Z"
+  },
+  "find int dx 4 x 2": {
+   "correct": "(1/2) tan^(−1)(x/2) + C",
+   "whyCorrect": "Use ∫dx/(a²+x²)=(1/a)tan⁻¹(x/a)+C with a=2, giving (1/2)tan⁻¹(x/2)+C; its derivative is (1/2)(1/2)/(1+x²/4)=1/(4+x²).",
+   "wrong": {
+    "A": "Uses 1/a² instead of 1/a; its derivative is (1/8)/(1+x²/4)=1/(2(4+x²)), half the integrand.",
+    "C": "Omits the 1/a=1/2 factor; its derivative is (1/2)/(1+x²/4)=2/(4+x²), twice the integrand.",
+    "D": "Wrong scale and argument: tan⁻¹x differentiates to 1/(1+x²), so the denominator 4+x² is never produced."
+   },
+   "verified": true,
+   "at": "2026-12-31T11:46:22.160Z"
+  },
+  "the value of lim x 0 x x is": {
+   "correct": "Does not exist",
+   "whyCorrect": "|x|/x equals 1 for x>0 and −1 for x<0, so the one-sided limits differ; a two-sided limit exists only if both agree.",
+   "wrong": {
+    "A": "This is only the right-hand limit (x→0+), where |x|=x, so |x|/x=1; it ignores the different left-hand behavior.",
+    "B": "This is only the left-hand limit (x→0−), where |x|=−x, so |x|/x=−1; it ignores the right-hand limit.",
+    "C": "|x|→0 but the ratio |x|/x stays ±1, never 0, so substituting numerator→0 is invalid."
+   },
+   "verified": true,
+   "at": "2026-12-31T11:47:21.706Z"
+  },
+  "if y x 2 e x find dy dx": {
+   "correct": "x e^x(x + 2)",
+   "whyCorrect": "Product rule: d(x²eˣ)/dx = 2xeˣ + x²eˣ; factor out xeˣ to get xeˣ(2 + x), which is option B.",
+   "wrong": {
+    "A": "Kept only (2x)(eˣ), the derivative of x² times eˣ, and dropped the x²eˣ term.",
+    "C": "Kept only x²eˣ, the derivative of eˣ times x², and dropped the 2xeˣ term.",
+    "D": "Incorrectly differentiates x² as 1 instead of 2x, giving eˣ(x² + 1)."
+   },
+   "verified": true,
+   "at": "2026-12-31T11:48:55.900Z"
   }
  }
 }
