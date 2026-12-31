@@ -310,9 +310,12 @@ jobs:
       - name: Drop merge workspace (must not reach the commit)
         run: rm -rf chunks chunk-src baseline
 
-      - run: node scripts/split-quiz-to-categories.js
+      - name: Split quiz into category files
+        if: steps.list.outputs.recoverable == 'true'
+        run: node scripts/split-quiz-to-categories.js
 
       - name: Re-apply feed-owned files
+        if: steps.list.outputs.recoverable == 'true'
         run: |
           for f in current-affairs.json pib-archive.json; do
             if [ -f "preserve-feed/$f" ]; then
@@ -323,18 +326,29 @@ jobs:
           done
           rm -rf preserve-feed
 
-      - run: node scripts/cleanup-questions.js
-      - run: node scripts/dedup-sentence-flood.js
-      - run: node scripts/inject-handpicked-gk.js
+      - name: Cleanup questions
+        if: steps.list.outputs.recoverable == 'true'
+        run: node scripts/cleanup-questions.js
+      - name: Dedup sentence flood
+        if: steps.list.outputs.recoverable == 'true'
+        run: node scripts/dedup-sentence-flood.js
+      - name: Inject handpicked GK
+        if: steps.list.outputs.recoverable == 'true'
+        run: node scripts/inject-handpicked-gk.js
 
       - name: Classify new sub-topics into correct categories
+        if: steps.list.outputs.recoverable == 'true'
         run: node scripts/classify-global.cjs
 
-      - run: node scripts/build-archive-single.js
+      - name: Build archive single
+        if: steps.list.outputs.recoverable == 'true'
+        run: node scripts/build-archive-single.js
 
       # Rebuild the per-file archive index so current-affairs.html's archive
       # progress total stays in sync with archive.html/catalog.json.
-      - run: node scripts/build-archive-index.mjs
+      - name: Build archive index
+        if: steps.list.outputs.recoverable == 'true'
+        run: node scripts/build-archive-index.mjs
 
       - run: |
           cp archive.html data/archive.html
