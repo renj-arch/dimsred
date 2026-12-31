@@ -31,6 +31,6 @@ jobs:
         run: |
           git config user.name "dimsred-bot"
           git config user.email "bot@vlymbooq.qzz.io"
-          git add -A -- '*/course'
+          git add -A -- .
           if git diff --cached --quiet; then echo "no duplicate sections found"; exit 0; fi
           bash scripts/ci-push.sh "cleanup: dedupe paraphrased duplicate lesson sections (owner-approved)"
