@@ -81,7 +81,7 @@ var DEEPEN = /^(1|true|yes)$/i.test(process.env.EXPAND_DEEPEN || '');
 // lesson is never "done" because we cannot predict what a question will ask or
 // where it comes from. The word targets are only used when continuous mode is
 // explicitly turned off; otherwise the lane keeps returning to every lesson.
-var CONTINUOUS = !/^(0|false|no)$/i.test(process.env.EXPAND_DEPTH_CONTINUOUS || '');
+var CONTINUOUS = /^(1|true|yes)$/i.test(process.env.EXPAND_DEPTH_CONTINUOUS || '');
 var DEPTH_TARGET_WORDS = CONTINUOUS ? Infinity : Math.max(1000, parseInt(process.env.EXPAND_DEPTH_TARGET_WORDS || '20000', 10));
 var DEPTH_TARGET_WORDS_BUILT = CONTINUOUS ? Infinity : Math.max(1000, parseInt(process.env.EXPAND_DEPTH_TARGET_WORDS_BUILT || '45000', 10));
 var DEPTH_PASS_MAX = CONTINUOUS ? Number.MAX_SAFE_INTEGER : Math.max(1, parseInt(process.env.EXPAND_DEPTH_PASS_MAX || '60', 10));
@@ -940,7 +940,7 @@ function deepenPrompt(gap) {
     var prior = addonSource(gap.key);
     if (prior) source = source + '\n' + prior;
   }
-  var headings = headingsIn(source).slice(0, 90);
+  var headings = headingsIn(source).slice(0, 400);
   var digest = stripTags(source).slice(-4500);
   var lines = [
     'You are a senior ' + gap.examName + ' ' + gap.modName + ' teacher. The lesson "' + gap.lesson.title + '" already exists; write the NEXT LEVEL, not a rewrite.',
@@ -1408,6 +1408,35 @@ function overlapMax(a, b) {
   ka.forEach(function (w) { if (B[w]) inter++; });
   return inter / Math.max(ka.length, kb.length);
 }
+function _normHead(h) { return String(h || '').toLowerCase().replace(/<[^>]+>/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim(); }
+function _headSim(a, b) {
+  var A = _normHead(a).split(' ').filter(function (w) { return w.length >= 3; });
+  var B = _normHead(b).split(' ').filter(function (w) { return w.length >= 3; });
+  if (!A.length || !B.length) return 0;
+  var setB = {}; B.forEach(function (w) { setB[w] = 1; });
+  var inter = 0; A.forEach(function (w) { if (setB[w]) inter++; });
+  return inter / Math.min(A.length, B.length);
+}
+function filterNovelSections(html, existingHtml) {
+  var src = String(html || '');
+  var re = /<h3[^>]*>[\s\S]*?<\/h3>/gi;
+  var heads = [], m;
+  while ((m = re.exec(src))) heads.push({ start: m.index, end: m.index + m[0].length, title: m[0].replace(/<[^>]+>/g, ' ').trim() });
+  if (!heads.length) return { html: src, dropped: 0, kept: true };
+  var existingText = stripTags(String(existingHtml || ''));
+  var existingHeads = headingsIn(String(existingHtml || ''));
+  var kept = [], dropped = 0;
+  for (var i = 0; i < heads.length; i++) {
+    var end = i + 1 < heads.length ? heads[i + 1].start : src.length;
+    var section = src.slice(heads[i].start, end);
+    var dupHead = existingHeads.some(function (h) { return _headSim(h, heads[i].title) >= 0.65; });
+    var containment = existingText ? overlap(stripTags(section), existingText) : 0;
+    if (dupHead || containment >= 0.55) { dropped++; continue; }
+    kept.push(section);
+  }
+  if (!kept.length) return { html: '', dropped: dropped, kept: false };
+  return { html: src.slice(0, heads[0].start) + kept.join('\n'), dropped: dropped, kept: true };
+}
 
 var subjectTextCache = {};
 function subjectTexts(mk) {
@@ -1519,7 +1548,7 @@ function generateOne(gap, timeoutMs) {
   var prompt = isDepth ? deepenPrompt(gap) : theoryPrompt(gap);
   var source = '';
   if (gap.role === 'deepen') source = String(courseData[gap.key] || '');
-  else if (gap.role === 'deepen-page') source = pageSource(gap);
+  else if (gap.role === 'deepen-page') source = pageSource(gap) + '\n' + (addonSource(gap.key) || '');
 
   function attempt(extra, n) {
     return callModel(prompt + (extra || ''), isDepth ? 14000 : 14000, timeoutMs).then(function (raw) {
@@ -1576,16 +1605,12 @@ function generateOne(gap, timeoutMs) {
       }
       if (isDepth) {
         if (html.length < 3000) throw new Error('depth section too short (' + html.length + ' chars)');
-        var old = {};
-        headingsIn(source).forEach(function (h) { old[h.toLowerCase()] = 1; });
-        var repeated = headingsIn(html).filter(function (h) { return old[h.toLowerCase()]; });
-        if (repeated.length) throw new Error('repeats existing section(s): ' + repeated.slice(0, 2).join('; '));
-        // A new section on the same topic shares vocabulary with the lesson it
-        // extends (successful addons sit at 0.21-0.31 containment). Only a
-        // section that is mostly copied from the existing lesson is rejected.
-        if (source && overlapMax(stripTags(html), stripTags(source)) >= 0.7) {
-          throw new Error('deep section overlaps the existing lesson too closely');
+        var filtered = filterNovelSections(html, source);
+        if (filtered.dropped) console.log('expand: ' + gap.key + ' dropped ' + filtered.dropped + ' repeated/paraphrased section(s)');
+        if (!filtered.kept || stripTags(filtered.html).trim().length < 1200) {
+          throw new Error('all new sections repeat or paraphrase existing lesson content');
         }
+        html = filtered.html;
       }
       function finish(finalHtml) {
         if (gap.role === 'deepen-page') {
