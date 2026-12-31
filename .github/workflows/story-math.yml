@@ -1,6 +1,6 @@
-name: Story-First Math Rewrite
+name: Story-First Science Rewrite
 
-# Rewrites the lessons linked from /math (math.html) into the story-first,
+# Rewrites the lessons linked from /math, /physics.html and /chemistry.html into the story-first,
 # visual, AHA!-moment style of JEE Vector & 3D Geometry. Runs in batches and
 # preserves headings, facts, formulas, numbers and everything outside
 # .lesson-body (practice questions, scripts, navigation).
@@ -67,4 +67,4 @@ jobs:
           git config user.email "bot@vlymbooq.qzz.io"
           git add -A -- '*.html' data/story-math-state.json 2>/dev/null || true
           if git diff --cached --quiet; then echo "nothing rewritten this run"; exit 0; fi
-          bash scripts/ci-push.sh "story-math: rewrite math lessons in story-first visual style (batch)"
+          bash scripts/ci-push.sh "story-first: rewrite math/physics/chemistry lessons in story-first visual style (batch)"

@@ -19,13 +19,13 @@ const fs = require('fs');
 const path = require('path');
 const hosted = require('./lib/hosted');
 const ROOT = path.resolve(__dirname, '..');
-const HUB = path.join(ROOT, 'math.html');
+const HUBS = ['math.html', 'physics.html', 'chemistry.html'].map((f) => path.join(ROOT, f));
 const STATE_FILE = path.join(ROOT, 'data', 'story-math-state.json');
 const COUNT = Math.max(1, parseInt(process.env.STORY_MATH_COUNT || '2', 10) || 2);
 const DEADLINE_MIN = Math.max(5, parseInt(process.env.STORY_MATH_DEADLINE_MIN || '60', 10) || 60);
 const DRY = process.argv.includes('--dry');
 
-const STYLE_SYSTEM = `You are rewriting an Indian competitive-exam mathematics lesson into the exact teaching style of vlymbooq's "Vector & 3D Geometry" lesson: story-first, visual, intuitive, with "AHA!" moments — never dry textbook prose.
+const STYLE_SYSTEM = `You are rewriting an Indian competitive-exam mathematics/physics/chemistry lesson into the exact teaching style of vlymbooq's "Vector & 3D Geometry" lesson: story-first, visual, intuitive, with "AHA!" moments — never dry textbook prose.
 
 STYLE REQUIREMENTS:
 - Open each major idea with a concrete story, picture or everyday analogy (pirate map, room corner, shadow, railway tracks, door hinge, etc.). Make the reader SEE the idea before the formula.
@@ -83,10 +83,16 @@ function saveState(state) {
   fs.writeFileSync(STATE_FILE, JSON.stringify(state, null, 2) + '\n', 'utf8');
 }
 function mathLessons() {
-  if (!fs.existsSync(HUB)) return [];
-  const hub = fs.readFileSync(HUB, 'utf8');
-  const hrefs = [...new Set([...hub.matchAll(/href:'([^']+)'/g)].map((m) => m[1]))];
-  return hrefs.filter((h) => /\.html$/.test(h) && !/^https?:/.test(h));
+  const out = new Set();
+  for (const hubFile of HUBS) {
+    if (!fs.existsSync(hubFile)) continue;
+    const hub = fs.readFileSync(hubFile, 'utf8');
+    for (const m of hub.matchAll(/href\s*:\s*['"]([^'"]+)['"]/g)) {
+      const h = m[1];
+      if (/\.html$/.test(h) && !/^https?:/.test(h)) out.add(h);
+    }
+  }
+  return [...out];
 }
 function storyScore(html) {
   if (/No formulas\. No memorization/i.test(html)) return 100;
@@ -96,7 +102,7 @@ function storyScore(html) {
 }
 function priority(rel) {
   if (/^jee\/course\/maths\//.test(rel)) return 0;
-  if (/^lesson-(arithmetic|geometry|number-theory)\.html$/.test(rel)) return 1;
+  if (/^lesson-.*\.html$/.test(rel)) return 1;
   if (/^jee\//.test(rel)) return 2;
   return 3;
 }
@@ -148,7 +154,7 @@ function validateChunk(orig, out) {
   return '';
 }
 async function rewriteChunk(rel, part, total, chunk, deadline) {
-  const user = `LESSON FILE: ${rel}\nPART ${part} OF ${total}\n\nRewrite ONLY this part of the lesson body into the story-first visual style. Keep every heading, fact, formula, number and example. Add a diagram if none is present in this part. Return only the HTML fragment.\n\nORIGINAL PART:\n${chunk}`;
+  const user = `LESSON FILE: ${rel}\nPART ${part} OF ${total}\n\nRewrite ONLY this part of the lesson body into the story-first visual style (preserve any existing interactive/visual content and formulas exactly). Keep every heading, fact, formula, number and example. Add a diagram if none is present in this part. Return only the HTML fragment.\n\nORIGINAL PART:\n${chunk}`;
   const remaining = Math.max(30000, deadline - Date.now());
   const text = await hosted.chat(STYLE_SYSTEM, user, { numPredict: 14000, temperature: 0.35, timeoutMs: Math.min(remaining, 420000) });
   return cleanModelOutput(text);
