@@ -22134,6 +22134,28 @@
    },
    "verified": true,
    "at": "2026-12-31T10:40:14.191Z"
+  },
+  "evaluate lim x 1 2 x x": {
+   "correct": "e^2",
+   "whyCorrect": "It uses the standard limit definition lim(x→∞)(1 + k/x)^x = e^k, where k=2 here.",
+   "wrong": {
+    "A": "This is the result when k=1, ignoring the numerator 2 in 2/x.",
+    "C": "This incorrectly multiplies e by the constant 2 instead of raising it as a power.",
+    "D": "This applies a negative sign to the exponent, which is the result if x approached negative infinity."
+   },
+   "verified": true,
+   "at": "2026-12-31T10:50:56.072Z"
+  },
+  "evaluate lim x 0 e x 1 sin x": {
+   "correct": "1",
+   "whyCorrect": "Using L'Hopital's rule, differentiate numerator and denominator to get lim(x->0) e^x / cos x, which evaluates to 1/1 = 1.",
+   "wrong": {
+    "A": "This trap ignores standard limits; both e^x-1 and sin(x) approach 0, giving an indeterminate form 0/0, not 0.",
+    "C": "This error misinterprets the 0/0 indeterminate form as infinity instead of applying L'Hopital's rule.",
+    "D": "This sign error forgets that the derivative of sin(x) is positive cos(x), not negative."
+   },
+   "verified": true,
+   "at": "2026-12-31T10:51:25.937Z"
   }
  }
 }
