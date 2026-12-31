@@ -25,7 +25,7 @@ for (const flag of Object.keys(ROUTES)) {
   if (process.env[ROUTES[flag]] && process.env[flag] !== '0') process.env[flag] = '1';
 }
 const hosted = require('./lib/hosted');
-const { isMetaQuestion, hasLeakedReasoning } = require('./lib/question-quality');
+const { isMetaQuestion, isLessonMeta, hasLeakedReasoning } = require('./lib/question-quality');
 const { parseLesson } = require('./lib/lesson-doc');
 const { status } = require('./lesson-video/audit-gate');
 
@@ -42,7 +42,10 @@ const clean = (s) => String(s || '').replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9
 function loadStore() {
   try {
     const d = JSON.parse(fs.readFileSync(OUT, 'utf8'));
-    if (d && Array.isArray(d.questions)) return d;
+    if (d && Array.isArray(d.questions)) {
+      d.questions = d.questions.filter((x) => x && !isMetaQuestion(x.q) && !isLessonMeta(x.q));
+      return d;
+    }
   } catch (e) {}
   return { generatedAt: null, note: 'MCQs invented from lesson paragraphs; each verified against its own passage.', questions: [] };
 }
@@ -141,7 +144,7 @@ async function propose(passage, section) {
   if (new Set(opts.map(norm)).size !== 4) return null;
   const ans = Number(j.answer);
   if (!(ans >= 0 && ans <= 3)) return null;
-  if (isMetaQuestion(j.question) || hasLeakedReasoning(j.solution)) return null;
+  if (isMetaQuestion(j.question) || isLessonMeta(j.question) || hasLeakedReasoning(j.solution)) return null;
   return {
     question: clean(j.question), options: opts, answer: ans, solution: clean(j.solution),
     variant: clean(j.variant) || 'direct',
