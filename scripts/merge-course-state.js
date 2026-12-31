@@ -34,7 +34,13 @@ function merge(remote, ours) {
       if (!(k in ours)) { out[k] = remote[k]; continue; }
       const a = remote[k], b = ours[k];
       if (a && b && typeof a === 'object' && typeof b === 'object' && !Array.isArray(a) && !Array.isArray(b)) {
-        out[k] = merge(a, b);
+        const m = merge(a, b);
+        if (typeof a.passes === 'number' && typeof b.passes === 'number' && a.passes !== b.passes) {
+          m.passes = Math.max(a.passes, b.passes);
+          // Keep the metadata of whichever side has the higher pass count.
+          if (a.passes > b.passes) { if (a.at) m.at = a.at; if (a.role) m.role = a.role; }
+        }
+        out[k] = m;
       } else if (typeof a === 'string' && typeof b === 'string') {
         if (/^\d{4}-\d{2}-\d{2}T/.test(a) && /^\d{4}-\d{2}-\d{2}T/.test(b)) out[k] = a >= b ? a : b;
         else out[k] = b.length >= a.length ? b : a;
