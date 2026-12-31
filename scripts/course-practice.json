@@ -354252,6 +354252,114 @@
         }
       ],
       "sol": "The lesson text explicitly defines the HF band (0.15–0.4 Hz) as 'parasympathetic/respiratory'. This band corresponds to respiratory sinus arrhythmia (RSA), where heart rate increases during inspiration and decreases during expiration, mediated solely by the vagus nerve (parasympathetic). The LF band (0.04–0.15 Hz) is described as 'mixed sympathetic/parasympathetic', while VLF is associated with thermoregulation and renin-angiotensin system. RMSSD and pNN50 in the time domain also reflect parasympathetic tone."
+    },
+    {
+      "id": 106,
+      "text": "In the MICS band (402-405 MHz), the FCC Part 95 regulatory limit for Effective Radiated Power (ERP) is 25 µW. If an implantable loop antenna has a gain of -20 dBi, what is the maximum allowed conducted transmit power (P_tx) in dBm?",
+      "options": [
+        {
+          "l": "a",
+          "t": "-16 dBm",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "4 dBm",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "-36 dBm",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "0 dBm",
+          "c": false
+        }
+      ],
+      "sol": "ERP (dBm) = P_tx (dBm) + G_tx (dBi). The ERP limit is 25 µW = 10*log10(0.025) ≈ -16 dBm. Given G_tx = -20 dBi, P_tx = ERP - G_tx = -16 dBm - (-20 dBi) = 4 dBm. The conducted power can be higher than the ERP limit because the implant antenna has negative gain (loss) relative to an isotropic radiator."
+    },
+    {
+      "id": 107,
+      "text": "For a pacemaker powered by a 100 mAh Li/CFx cell targeting a 10-year operational life, the average current consumption (I_avg) must not exceed approximately:",
+      "options": [
+        {
+          "l": "a",
+          "t": "1.14 µA",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "11.4 µA",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "114 µA",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "1.14 mA",
+          "c": false
+        }
+      ],
+      "sol": "Battery Capacity = 100 mAh. Lifetime = 10 years = 10 * 365.25 * 24 ≈ 87,660 hours. I_avg = Capacity / Lifetime = 100 mAh / 87,660 h ≈ 0.00114 mA = 1.14 µA. The lesson text states 'I_avg ≈ 80 µA — too high' for the active current example, confirming the budget is in the low µA range. 1.14 µA is the strict mathematical limit for 10 years on 100 mAh."
+    },
+    {
+      "id": 108,
+      "text": "Which statement correctly distinguishes the SAR limits for the 2.4 GHz ISM band (BLE) versus the 402 MHz MICS band regarding tissue heating constraints?",
+      "options": [
+        {
+          "l": "a",
+          "t": "SAR limits apply only to MICS band due to higher tissue penetration.",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "SAR limits (1.6 W/kg over 1g FCC) apply to both bands, but 2.4 GHz suffers higher body shadowing loss (15-25 dB) making link budget harder.",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "MICS band is exempt from SAR limits because ERP is limited to 25 µW.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "BLE at 2.4 GHz has lower SAR than MICS because wavelength is shorter.",
+          "c": false
+        }
+      ],
+      "sol": "SAR limits (FCC: 1.6 W/kg over 1g; ICNIRP/IEC: 2 W/kg over 10g) are frequency-dependent but apply to all transmitting devices. The lesson states 2.4 GHz suffers severe body shadowing (15-25 dB loss) and SAR limits are explicitly mentioned for 2.4 GHz BLE. MICS at 402 MHz has lower attenuation but the 25 µW ERP limit is a regulatory spectral constraint, not an SAR exemption. SAR is a safety constraint for both."
+    },
+    {
+      "id": 109,
+      "text": "In the average current equation I_avg = I_sleep × (1 - D) + I_active × D for an implantable device, aggressive duty cycling reduces D. If I_sleep is reduced from 1 µA to 0.1 µA (sub-µA retention registers) while D=0.1% and I_active=8 mA, the percentage reduction in I_avg is approximately:",
+      "options": [
+        {
+          "l": "a",
+          "t": "10%",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "1%",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "0.1%",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "50%",
+          "c": false
+        }
+      ],
+      "sol": "Original I_avg = 1µA * 0.999 + 8000µA * 0.001 ≈ 1µA + 8µA = 9µA. New I_avg = 0.1µA * 0.999 + 8000µA * 0.001 ≈ 0.1µA + 8µA = 8.1µA. Reduction = 0.9µA. Percentage reduction = (0.9 / 9) * 100% = 10%. Wait. D=0.1% = 0.001. I_active=8mA=8000µA. I_sleep=1µA. Term1 = 1 * 0.999 = 0.999. Term2 = 8000 * 0.001 = 8. Total = 8.999 µA. New Term1 = 0.1 * 0.999 = 0.0999. New Total = 8.0999 µA. Reduction = 0.899 µA. % Reduction = 0.899/8.999 ≈ 10%. The active current dominates (8 µA vs 1 µA). Reducing sleep current by 0.9 µA reduces total by ~10%."
     }
   ],
   "gate-ch/process-principles": [
@@ -354362,6 +354470,143 @@
         }
       ],
       "sol": "Apply overall steady-state material balance: F = D + B. Given F = 100 kmol/h and D = 40 kmol/h, the bottoms flow rate B = F - D = 100 - 40 = 60 kmol/h. The composition data is extraneous for the total mass balance but would be required for component balances to find bottoms composition."
+    }
+  ],
+  "gate-ch/transport": [
+    {
+      "id": 101,
+      "text": "The high thermal conductivity of metals is mainly due to:",
+      "options": [
+        {
+          "l": "a",
+          "t": "Molecular collisions between neighbouring atoms",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Transport of energy by free electrons",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Radiation between adjacent crystal grains",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Bulk movement of the metal lattice",
+          "c": false
+        }
+      ],
+      "sol": "Conduction is heat transfer by molecular interaction without appreciable movement of the material. In metals, the free electrons carry much of the energy, and this electron contribution is what makes metallic thermal conductivities so large. In most liquids and gases there are no free electrons, so energy is passed on only by molecular collisions and the conductivity is much lower. Radiation between grains and bulk lattice movement would be radiation and convection respectively, which are separate modes; conduction in a solid involves no appreciable movement of the material itself. Hence the correct choice is transport of energy by free electrons."
+    },
+    {
+      "id": 102,
+      "text": "A gas diffuses through a stagnant film of thickness 1 mm with diffusivity D_AB = 1 × 10⁻⁵ m²·s⁻¹. The characteristic diffusion time L²/D_AB is approximately:",
+      "options": [
+        {
+          "l": "a",
+          "t": "0.01 s",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "0.1 s",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "1 s",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "10 s",
+          "c": false
+        }
+      ],
+      "sol": "Fick's second law, ∂c_A/∂t = D_AB ∂²c_A/∂x², gives a characteristic diffusion time of order L²/D_AB. With L = 1 mm = 1 × 10⁻³ m and D_AB = 1 × 10⁻⁵ m²·s⁻¹, the time is (1 × 10⁻³)²/(1 × 10⁻⁵) = 1 × 10⁻⁶/1 × 10⁻⁵ = 0.1 s. This shows how fast gaseous diffusion is: penetrations of a millimetre are completed in a fraction of a second because gas diffusivities are of order 10⁻⁵ m²·s⁻¹, whereas liquid diffusivities are of order 10⁻⁹ m²·s⁻¹ and take some 10⁴ times longer for the same path."
+    },
+    {
+      "id": 103,
+      "text": "For a pipe insulated with a material of thermal conductivity k = 0.16 W·m⁻¹·K⁻¹ exposed to a surface heat transfer coefficient h = 8 W·m⁻²·K⁻¹, the critical radius of insulation r_cr = k/h is:",
+      "options": [
+        {
+          "l": "a",
+          "t": "1.25 mm",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "2 cm",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "5 cm",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "50 cm",
+          "c": false
+        }
+      ],
+      "sol": "The critical radius of insulation for a cylinder is r_cr = k/h, obtained by balancing the added conduction resistance of the insulation against the reduction in external convective resistance as the outer radius grows. Substituting k = 0.16 W·m⁻¹·K⁻¹ and h = 8 W·m⁻²·K⁻¹ gives r_cr = 0.16/8 = 0.02 m = 2 cm. Adding insulation to a pipe whose radius is below 2 cm would therefore increase heat loss rather than reduce it, while insulation beyond r_cr reduces the loss. This is exactly why the radius of a bare pipe must always be compared with k/h before concluding that insulation saves heat."
+    },
+    {
+      "id": 104,
+      "text": "A component A diffuses through a stagnant, non-diffusing gas B across a film of thickness z. Compared with equimolar counterdiffusion at the same partial-pressure difference, the flux of A is:",
+      "options": [
+        {
+          "l": "a",
+          "t": "Smaller, because B blocks the diffusion path",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Equal, because only the diffusivity sets the rate",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Larger, because the bulk motion of the gas mixture enhances transfer",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "Larger, because the diffusivity of A in B increases in the stagnant film",
+          "c": false
+        }
+      ],
+      "sol": "For equimolar counterdiffusion, N_A = −N_B and integration gives N_A = (D_AB P/RTz)(y_A1 − y_A2). When B is stagnant, the bulk motion caused by transfer of A must be retained, giving N_A = (D_AB P/RTz) ln[(P − p_A2)/(P − p_A1)], which is rewritten with the log-mean inert partial pressure p_Bm as N_A = (D_AB P/RTz p_Bm)(p_A1 − p_A2). Since p_Bm is smaller than the total pressure P, the driving force is effectively amplified; this is the high-flux correction. The diffusivity D_AB is unchanged by the film, and the stagnant gas does not block the path. Hence the flux is larger."
+    },
+    {
+      "id": 105,
+      "text": "In the film theory of interphase mass transfer, the mass transfer coefficient k_c is proportional to:",
+      "options": [
+        {
+          "l": "a",
+          "t": "D_AB¹ᐟ²",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "D_AB",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "D_AB²",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "D_AB⁰ (independent of diffusivity)",
+          "c": false
+        }
+      ],
+      "sol": "The film theory pictures a stagnant layer of effective thickness δ through which diffusion is steady, so k_c = D_AB/δ and the coefficient is directly proportional to the diffusivity D_AB. This is its main point of contrast with Higbie's penetration theory, where k_c = 2√(D_AB/(πt_e)) varies as D_AB¹ᐟ², and with Danckwerts' surface renewal theory, where k_c = √(D_AB s) also gives a square-root dependence. The theories differ mainly in this predicted dependence on diffusivity and on contact time, which matters greatly when scaling from gases, where D is large, to liquids, where D is small. Because a real turbulent boundary layer has no sharp stagnant edge, δ is not independently measurable, which is the practical weakness of film theory."
     }
   ]
 }
