@@ -158745,13 +158745,130 @@
       "solution": "Correct answer: Taxonomically distinct communities can perform similar metabolic roles.",
       "source": "course",
       "lesson": "upsc/course/opt-zoology/lesson-paper2.html"
+    },
+    {
+      "section": "CSAT",
+      "text": "Consider the following statements regarding the properties of a function f: ℝ → ℝ: 1. If f is uniformly continuous on ℝ, then f maps Cauchy sequences to Cauchy sequences. 2. If f maps Cauchy sequences to Cauchy sequences, then f is uniformly continuous on ℝ. 3. If f is continuous on a closed and bounded interval [a, b], then f is uniformly continuous on [a, b]. Which of the statements given above is/are correct?",
+      "options": [
+        {
+          "label": "A",
+          "text": "1 and 2 only",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "1 and 3 only",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "2 and 3 only",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "1, 2 and 3",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Statement 2 is FALSE (counterexample: f(x)=x² on ℝ preserves Cauchy sequences but is not uniformly continuous). Statement 3 is TRUE (Heine-Cantor Theorem). Statement 1 is TRUE (Uniform continuity preserves Cauchy property). Only option with 1 & 3 but not 2 is B. Full Solution: - Statement 1: True. Uniform continuity implies that for any ε>0, ∃δ>0 such that |x-y|<δ ⇒ |f(x)-f(y)|<ε. If (xₙ) is Cauchy, ∃N such that m,n>N ⇒ |xₘ-xₙ|<δ ⇒ |f(xₘ)-f(xₙ)|<ε. Hence (f(xₙ)) is Cauchy. - Statement 2: False. f(x)=x² on ℝ maps Cauchy sequences to Cauchy sequences (since convergent sequences map to convergent sequences, and Cauchy=convergent in ℝ), but f is not uniformly continuous on ℝ. - Statement 3: True. This is the Heine-Cantor Theorem: A continuous function on a compact metric space (closed bounded interval in ℝ) is uniformly continuous.",
+      "topic": "Real Analysis - Uniform Continuity",
+      "difficulty": "hard",
+      "variant": "statement",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-31T03:42:27.147Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 13717,
+      "q": 4837
+    },
+    {
+      "section": "CSAT",
+      "text": "Let A be an n × n real symmetric matrix with eigenvalues λ₁ ≤ λ₂ ≤ ... ≤ λₙ. Let x be a non-zero vector in ℝⁿ. Consider the Rayleigh quotient R(x) = (xᵀAx) / (xᵀx). Assertion (A): The minimum value of R(x) over all non-zero x ∈ ℝⁿ is λ₁, and the maximum value is λₙ. Reason (R): For any real symmetric matrix A, there exists an orthogonal matrix Q such that QᵀAQ = diag(λ₁, λ₂, ..., λₙ).",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both A and R are true and R is the correct explanation of A",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "Both A and R are true but R is NOT the correct explanation of A",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "A is true but R is false",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "A is false but R is true",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Spectral Theorem (Reason R) directly diagonalizes A. Substituting x=Qy transforms R(x) to (Σλᵢyᵢ²)/(Σyᵢ²), a convex combination of eigenvalues. Min/Max are clearly λ₁, λₙ. R explains A perfectly. Option A. Full Solution: - Reason (R) is the Spectral Theorem for real symmetric matrices, which is True. - Assertion (A) is the Min-Max Theorem (Courant-Fischer) for Rayleigh quotients, which is True. - Using R: Let x = Qy. Then xᵀAx = yᵀQᵀAQy = yᵀΛy = Σλᵢyᵢ². And xᵀx = yᵀy = Σyᵢ². So R(x) = (Σλᵢyᵢ²)/(Σyᵢ²). Since Σyᵢ² > 0, this is a weighted average of eigenvalues with weights yᵢ²/Σyⱼ². The minimum possible value is λ₁ (when y = e₁) and maximum is λₙ (when y = eₙ). Thus R directly proves A.",
+      "topic": "Linear Algebra - Spectral Theorem & Rayleigh Quotient",
+      "difficulty": "medium",
+      "variant": "assertion-reason",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-31T03:42:27.331Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 13718,
+      "q": 4838
+    },
+    {
+      "section": "CSAT",
+      "text": "Consider the following statements about the Legendre polynomials Pₙ(x): 1. They satisfy the orthogonality relation ∫₋₁¹ Pₘ(x)Pₙ(x) dx = 0 for m ≠ n. 2. They satisfy the recurrence relation (n+1)Pₙ₊₁(x) = (2n+1)xPₙ(x) - nPₙ₋₁(x). 3. The generating function is G(x, t) = (1 - 2xt + t²)⁻¹/² = Σₙ₌₀^∞ Pₙ(x) tⁿ for |t| < 1. 4. Pₙ(1) = 1 and Pₙ(-1) = (-1)ⁿ for all n ≥ 0. How many of the above statements are correct?",
+      "options": [
+        {
+          "label": "A",
+          "text": "One",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "Two",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "Three",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "Four",
+          "correct": true
+        }
+      ],
+      "solution": "⚡ Fastest method: All 4 are standard defining properties of Legendre Polynomials. (1) Orthogonality, (2) Bonnet's Recurrence, (3) Generating Function, (4) Boundary values from generating function at x=±1. Answer: Four. Full Solution: - Statement 1: Correct. This is the defining orthogonality property on [-1, 1] with weight 1. Normalization is ∫₋₁¹ Pₙ² dx = 2/(2n+1). - Statement 2: Correct. This is Bonnet's recurrence relation, standard for computing Legendre polynomials. - Statement 3: Correct. This is the standard generating function (1 - 2xt + t²)⁻¹/². - Statement 4: Correct. From generating function: G(1, t) = (1 - 2t + t²)⁻¹/² = (1-t)⁻¹ = Σ tⁿ ⇒ Pₙ(1)=1. G(-1, t) = (1 + 2t + t²)⁻¹/² = (1+t)⁻¹ = Σ (-1)ⁿ tⁿ ⇒ Pₙ(-1)=(-1)ⁿ. All four statements are correct.",
+      "topic": "Special Functions - Legendre Polynomials",
+      "difficulty": "medium",
+      "variant": "how-many",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-31T03:42:27.565Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 13719,
+      "q": 4839
     }
   ],
   "generatedPapers": [],
   "modelFill": {
-    "lastRun": "2026-12-30T17:56:45.827Z",
+    "lastRun": "2026-12-31T03:42:51.040Z",
     "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
-    "added": 11
+    "added": 3
   },
   "dedupe": {
     "lastRun": "2026-11-08T06:03:49.142Z",

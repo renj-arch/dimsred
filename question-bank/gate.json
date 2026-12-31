@@ -27740,12 +27740,680 @@
       "solution": "Correct answer: 0.5.",
       "source": "course",
       "lesson": "gate/course/maths/lesson-probability-statistics.html"
+    },
+    {
+      "section": "Core Subject",
+      "text": "Consider the following statements regarding the **Principal Stresses** and **Maximum Shear Stress** for a **3D Stress State** where the stress tensor matrix is: [σ] = [[100, 40, 0], [40, -40, 0], [0, 0, 50]] MPa 1. The **maximum principal stress (σ₁)** is **120 MPa**. 2. The **minimum principal stress (σ₃)** is **-60 MPa**. 3. The **maximum shear stress (τ_max)** in the material is **90 MPa**. 4. The **intermediate principal stress (σ₂)** is **50 MPa**. **How many of the above statements are correct?**",
+      "options": [
+        {
+          "label": "A",
+          "text": "1",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "2",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "3",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "4",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Spot the decoupled σ_z = 50 MPa. It is a principal stress (σ₂ candidate). Solve 2x2 in-plane: σ_avg = 30, R = √(70² + 40²) = √6500 ≈ 80.62. σ₁ = 110.6, σ₃ = -50.6. Order: 110.6, 50, -50.6. Check statements: 1(120)✗, 2(-60)✗, 3(τ_max=(110.6 - (-50.6))/2 = 80.6)✗, 4(50)✓. Only 1 correct. Full Solution: The stress matrix is block diagonal. σ_z = 50 MPa is a principal stress (σ₂). For the 2x2 block [[100, 40], [40, -40]]: σ_avg = (100 - 40)/2 = 30 MPa. R = √[((100 - (-40))/2)² + 40²] = √[70² + 40²] = √(4900 + 1600) = √6500 ≈ 80.62 MPa. In-plane principals: σ = 30 ± 80.62 → σ_p1 = 110.62 MPa, σ_p2 = -50.62 MPa. Three Principal Stresses: σ₁ = 110.62 MPa, σ₂ = 50 MPa, σ₃ = -50.62 MPa. Check Statements: 1. σ₁ = 120 MPa? No (110.62). 2. σ₃ = -60 MPa? No (-50.62). 3. τ_max = (σ₁ - σ₃)/2 = (110.62 - (-50.62))/2 = 161.24/2 = 80.62 MPa? No (90). 4. σ₂ = 50 MPa? Yes. Only Statement 4 is correct. Count = 1.",
+      "topic": "Mechanics of Materials - 3D Stress Analysis",
+      "difficulty": "hard",
+      "variant": "how-many",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-31T03:21:20.020Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 2474,
+      "q": 766
+    },
+    {
+      "section": "Core Subject",
+      "text": "Consider the following statements regarding the **Elastic Torsion of a Non-Circular Prismatic Bar** (Saint-Venant's Theory): 1. The **shear stress distribution** is **not** proportional to the radial distance from the centroid. 2. **Cross-sections do not remain plane**; they warp out of their original plane. 3. The **torsional rigidity** is given by **GJ**, where J is the **polar moment of inertia** of the cross-section. 4. The **boundary of the cross-section** is a **line of zero shear stress traction** (free surface). **How many of the above statements are correct?**",
+      "options": [
+        {
+          "label": "A",
+          "text": "One",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "Two",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "Three",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "Four",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: **Anchor Statement 3** — it is the classic 'circular shaft formula trap'. For non-circular sections, torsional rigidity is **GK** (K = torsional constant), **not GJ** (J = polar moment). Statement 3 is **False**. This eliminates options C (Three) and D (Four). Statement 1 is **True** (shear stress varies non-linearly, not ∝ r). Statement 2 is **True** (warping is the hallmark of non-circular torsion). Statement 4 is **True** (lateral surface is traction-free ⇒ shear stress parallel to boundary). **Three statements are correct.** **Full Solution:** 1. **True.** In circular shafts, τ ∝ r. In non-circular sections (Saint-Venant), shear stress distribution is complex (via Prandtl stress function) and **not** linearly proportional to radial distance. 2. **True.** Non-circular sections **warp** (axial displacement w(x,y) ≠ 0). Only circular sections remain plane. 3. **False.** Torsional rigidity = **GK** (K = torsional constant). **J (polar moment) is valid only for circular sections**. For a rectangle, K ≠ J. 4. **True.** The lateral surface is free of traction. The shear stress vector at the boundary must be **tangent to the boundary** (zero normal component), making the boundary a line of zero shear traction normal to it. Correct count = 3.",
+      "topic": "Mechanics of Materials - Torsion of Non-Circular Sections",
+      "difficulty": "hard",
+      "variant": "how-many",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-31T03:21:45.297Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 2475,
+      "q": 767
+    },
+    {
+      "section": "Core Subject",
+      "text": "Assertion (A): In a **vapor-compression refrigeration cycle** using a **wet compression** process (two-phase mixture enters the compressor), the **specific volume at compressor inlet (v₁)** is **lower** compared to **dry saturated vapor compression** at the same evaporator pressure. Reason (R): The **compressor work input (w_c = ∫ v dP)** for wet compression is **lower** than for dry saturated vapor compression because the **average specific volume** during the compression process is **reduced** due to the presence of liquid droplets. Select the correct option:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both A and R are true and R is the correct explanation of A",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "Both A and R are true but R is NOT the correct explanation of A",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "A is true but R is false",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "A is false but R is true",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: **Spot the Thermodynamic Trap in R**. Compressor work w_c = ∫ v dP is **path-dependent** (area on P-v diagram). Wet compression follows a **steeper path** (two-phase region + superheat) vs. dry compression (vapor dome boundary + superheat). Even though v₁ is lower (A is True), the **integral ∫ v dP is LARGER for wet compression** because the process crosses the two-phase dome where pressure rises rapidly with small volume change, but the *average* v over the pressure range is effectively higher due to the path shape, or more precisely, the work equals h₂ - h₁. Since h₁ (wet) < h₁ (dry sat) and h₂ (wet) > h₂ (dry) typically, **work increases**. R claims work is lower → **R is False**. **Full Solution:** - **Assertion (A): True.** Wet compression implies quality x₁ < 1 at compressor inlet. v₁ = v_f + x₁(v_g - v_f). Since v_f << v_g, v₁(wet) < v_g = v₁(dry sat). - **Reason (R): False.** 1. Work w_c = h₂ - h₁ (steady flow energy eq., adiabatic). 2. For wet compression: h₁ is lower (h_f + x h_fg). 3. Compression from wet state: Entropy s₁ is lower. Isentropic compression (s₂ = s₁) ends at a state ₂ with **higher temperature and higher enthalpy h₂** compared to dry saturation compression (which starts at s_g). 4. Net effect: **Δh = h₂ - h₁ increases**. Compressor work **increases** with wet compression. 5. Also, liquid droplets cause mechanical damage (slugging), not thermodynamic benefit. A is True, R is False.",
+      "topic": "Refrigeration & Air Conditioning - Vapor Compression Cycle (Wet vs Dry Compression)",
+      "difficulty": "hard",
+      "variant": "assertion-reason",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-31T03:21:45.335Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 2476,
+      "q": 768
+    },
+    {
+      "section": "Core Subject",
+      "text": "Match the following **Non-Dimensional Numbers** in **Column I** with their **Physical Significance / Definition** in **Column II**. | **Column I** | **Column II** | | :--- | :--- | | **P.** Reynolds Number ($Re$) | **1.** Ratio of Inertia Force to Surface Tension Force | | **Q.** Froude Number ($Fr$) | **2.** Ratio of Inertia Force to Viscous Force | | **R.** Weber Number ($We$) | **3.** Ratio of Inertia Force to Gravity Force | | **S.** Mach Number ($M$) | **4.** Ratio of Inertia Force to Elastic Force | Select the correct match:",
+      "options": [
+        {
+          "label": "A",
+          "text": "P-2, Q-3, R-1, S-4",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "P-2, Q-1, R-3, S-4",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "P-3, Q-2, R-1, S-4",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "P-1, Q-3, R-2, S-4",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Anchor known pairs. Reynolds = Inertia/Viscous $\\rightarrow$ P-2. Froude = Inertia/Gravity $\\rightarrow$ Q-3. Mach = Inertia/Elastic (Compressibility) $\\rightarrow$ S-4. Only Option A has P-2, Q-3, S-4. Weber = Inertia/Surface Tension $\\rightarrow$ R-1. Confirms Option A.",
+      "topic": "Dimensional Analysis",
+      "difficulty": "easy",
+      "variant": "match",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-31T03:23:08.695Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {
+        "headers": [
+          "Column I",
+          "Column II"
+        ],
+        "rows": [
+          [
+            "P. Reynolds Number (Re)",
+            "1. Ratio of Inertia Force to Surface Tension Force"
+          ],
+          [
+            "Q. Froude Number (Fr)",
+            "2. Ratio of Inertia Force to Viscous Force"
+          ],
+          [
+            "R. Weber Number (We)",
+            "3. Ratio of Inertia Force to Gravity Force"
+          ],
+          [
+            "S. Mach Number (M)",
+            "4. Ratio of Inertia Force to Elastic Force"
+          ]
+        ]
+      },
+      "chartData": null,
+      "id": 2477,
+      "q": 769
+    },
+    {
+      "section": "Core Subject",
+      "text": "Consider the following statements regarding the **Elastic Torsion of a Solid Circular Shaft**: 1. The **shear stress distribution** across the cross-section varies **linearly** with the radial distance from the center. 2. **Cross-sections remain plane and undistorted** after twisting (no warping). 3. The **torsional rigidity** is given by **GJ**, where J is the **polar moment of inertia** of the cross-section. 4. The **maximum shear stress** occurs at the **surface** and is given by **16T/πd³** for a solid shaft of diameter d. **How many of the above statements are correct?**",
+      "options": [
+        {
+          "label": "A",
+          "text": "1",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "2",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "3",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "4",
+          "correct": true
+        }
+      ],
+      "solution": "⚡ Fastest method: Recognize this as the definition of Saint-Venant's torsion theory for *circular* sections. All 4 statements are standard textbook definitions for circular shafts. Statement 1 (linear stress), 2 (no warping), 3 (GJ rigidity), 4 (τ_max = 16T/πd³) are all fundamental results. No calculation needed — just recall the theory. Full solution: For a solid circular shaft under pure torsion: 1. Shear stress τ = Tr/J → varies linearly with r. **True**. 2. Circular symmetry prevents warping; sections rotate as rigid bodies. **True**. 3. Torsional stiffness = GJ (J = πd⁴/32). **True**. 4. τ_max = T(d/2)/J = 16T/πd³. **True**. All 4 statements are correct.",
+      "topic": "Strength of Materials - Torsion",
+      "difficulty": "easy",
+      "variant": "how-many",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-31T03:25:41.620Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 2478,
+      "q": 770
+    },
+    {
+      "section": "Core Subject",
+      "text": "Match the following **Heat Exchanger Types** in **Column I** with their **Characteristic Flow Arrangement** in **Column II**. | **Column I** | **Column II** | | :--- | :--- | | **P.** Counter-flow Heat Exchanger | **1.** Fluids flow perpendicular to each other | | **Q.** Parallel-flow Heat Exchanger | **2.** Fluids flow in opposite directions | | **R.** Cross-flow Heat Exchanger (unmixed) | **3.** Fluids flow in the same direction | | **S.** Shell-and-Tube (1 shell pass, 2 tube passes) | **4.** Combination of co-current and counter-current flow | Select the correct match:",
+      "options": [
+        {
+          "label": "A",
+          "text": "P-2, Q-3, R-1, S-4",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "P-3, Q-2, R-1, S-4",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "P-2, Q-3, R-4, S-1",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "P-1, Q-4, R-2, S-3",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Anchor the obvious pairs. Counter-flow = opposite directions (2). Parallel-flow = same direction (3). Cross-flow = perpendicular (1). Shell-and-tube 1-2 = hybrid (4). Only option A has P-2, Q-3, R-1, S-4. Eliminate others in 10 seconds. Full solution: - P: Counter-flow → fluids enter opposite ends → opposite directions. **P-2**. - Q: Parallel-flow → fluids enter same end → same direction. **Q-3**. - R: Cross-flow → one fluid flows across tubes, other along tubes → perpendicular. **R-1**. - S: 1 shell pass, 2 tube passes → tube fluid reverses direction → part co-current, part counter-current. **S-4**. Only option A matches all four.",
+      "topic": "Heat Transfer - Heat Exchangers",
+      "difficulty": "easy",
+      "variant": "match",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-31T03:25:41.692Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {
+        "headers": [
+          "Column I",
+          "Column II"
+        ],
+        "rows": [
+          [
+            "P. Counter-flow",
+            "2. Opposite directions"
+          ],
+          [
+            "Q. Parallel-flow",
+            "3. Same direction"
+          ],
+          [
+            "R. Cross-flow (unmixed)",
+            "1. Perpendicular"
+          ],
+          [
+            "S. Shell-and-Tube (1-2)",
+            "4. Co-current + Counter-current"
+          ]
+        ]
+      },
+      "chartData": {},
+      "id": 2479,
+      "q": 771
+    },
+    {
+      "section": "Core Subject",
+      "text": "A **single-cylinder, 4-stroke IC engine** operates on the **ideal Diesel cycle** with a **compression ratio (r) = 16** and **cut-off ratio (ρ) = 2**. The **specific heat ratio (γ) = 1.4**. At the **beginning of compression (State 1)**, **P₁ = 100 kPa**, **T₁ = 300 K**. Assume air-standard assumptions and constant specific heats. The **thermal efficiency (η_th)** of this cycle is **closest to**:",
+      "options": [
+        {
+          "label": "A",
+          "text": "58.2%",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "61.4%",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "64.7%",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "67.9%",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Use Diesel efficiency formula η = 1 - (1/r^(γ-1)) * [(ρ^γ - 1)/(γ(ρ-1))]. Plug r=16, ρ=2, γ=1.4. r^(γ-1) = 16^0.4 ≈ 3.03. ρ^γ = 2^1.4 ≈ 2.64. Term = (1/3.03) * (1.64/(1.4*1)) ≈ 0.33 * 1.17 ≈ 0.386. η ≈ 1 - 0.386 = 0.614 → 61.4%. Option B. Full solution: Diesel cycle efficiency: η_th = 1 - (1/r^(γ-1)) * [(ρ^γ - 1)/(γ(ρ-1))] r = 16, ρ = 2, γ = 1.4 r^(γ-1) = 16^0.4 = (2^4)^0.4 = 2^1.6 ≈ 3.031 ρ^γ = 2^1.4 ≈ 2.639 (ρ^γ - 1) = 1.639 γ(ρ-1) = 1.4 * 1 = 1.4 Bracket = 1.639 / 1.4 ≈ 1.171 (1/r^(γ-1)) * bracket = (1/3.031) * 1.171 ≈ 0.386 η_th = 1 - 0.386 = 0.614 = 61.4% Closest to option B (61.4%).",
+      "topic": "Thermodynamics - IC Engine Cycles",
+      "difficulty": "medium",
+      "variant": "direct",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-31T03:25:41.724Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 2480,
+      "q": 772
+    },
+    {
+      "section": "Core Subject",
+      "text": "Assertion (A): In a **steady, incompressible, laminar boundary layer** over a **flat plate with zero pressure gradient**, the **displacement thickness (δ*)** at a distance x from the leading edge is **1.721 √(νx/U_∞)**. Reason (R): The **Blasius similarity solution** yields a dimensionless displacement thickness constant **η*(f' - f) |_{η→∞} = 1.721**, and the similarity variable is **η = y √(U_∞/νx)**. Select the correct option:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both (A) and (R) are true and (R) is the correct explanation of (A)",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "Both (A) and (R) are true but (R) is NOT the correct explanation of (A)",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "(A) is true but (R) is false",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(A) is false but (R) is true",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Recall the Blasius δ* formula δ* = 1.721 √(νx/U_∞) — matches (A) exactly. The derivation: δ* = ∫(1 - u/U)dy = √(νx/U) ∫(1 - f')dη = √(νx/U) [η - f]₀^∞. The constant 1.721 is precisely lim_{η→∞}(η - f(η)). Reason (R) states this constant comes from η*(f' - f) at infinity — note η*(f' - f) = η - f since f'→1. Thus (R) correctly explains the origin of the 1.721 constant in (A). Both true, (R) explains (A).",
+      "topic": "Boundary Layer Theory",
+      "difficulty": "hard",
+      "variant": "assertion-reason",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-31T03:26:23.373Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": null,
+      "chartData": null,
+      "id": 2481,
+      "q": 773
+    },
+    {
+      "section": "Core Subject",
+      "text": "A **solid circular shaft** of diameter **d = 50 mm** and length **L = 2 m** is fixed at one end and free at the other. It is subjected to a **torque T = 5 kN·m** at the free end. The shaft material has **shear modulus G = 80 GPa** and **yield strength in shear τ_y = 150 MPa**. A **rectangular strain gauge rosette** (0°-45°-90°) is mounted on the **surface** of the shaft with the **0° gauge aligned along the shaft axis**. The readings are ε₀, ε₄₅, ε₉₀. Which of the following relations **correctly represents the state of strain** at the gauge location? (Assume linear elasticity, small strains)",
+      "options": [
+        {
+          "label": "A",
+          "text": "ε₀ = 0, ε₉₀ = 0, ε₄₅ = τ_max / (2G)",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "ε₀ = τ_max / (2G), ε₉₀ = -τ_max / (2G), ε₄₅ = 0",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "ε₀ = 0, ε₉₀ = 0, ε₄₅ = τ_max / G",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "ε₀ = -τ_max / (2G), ε₉₀ = τ_max / (2G), ε₄₅ = 0",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Pure torsion on circular shaft → surface element is in **pure shear**. Principal strains are ±γ/2 at ±45° to axis. Axial (0°) and transverse (90°) normal strains are **zero**. Shear strain γ = τ_max/G. The 45° gauge measures normal strain along 45°: ε₄₅ = γ/2 = τ_max/(2G). Option A matches: ε₀=0, ε₉₀=0, ε₄₅=τ_max/(2G). Option C has ε₄₅=τ_max/G (confuses γ with γ/2). Options B/D show non-zero axial/transverse normal strains (impossible for pure shear on isotropic material).",
+      "topic": "Torsion & Strain Measurement",
+      "difficulty": "medium",
+      "variant": "direct",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-31T03:26:23.416Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": null,
+      "chartData": null,
+      "id": 2482,
+      "q": 774
+    },
+    {
+      "section": "Core Subject",
+      "text": "Assertion (A): In a **steady, incompressible, laminar flow** through a **horizontal circular pipe** (Hagen–Poiseuille flow), the **pressure drop per unit length (Δp/L)** is **inversely proportional to the fourth power of the pipe radius (R⁻⁴)** for a given volume flow rate Q. Reason (R): The **velocity profile** is **parabolic** with maximum velocity at the centerline **u_max = 2ū**, where ū = Q/(πR²) is the average velocity, and the **wall shear stress τ_w = 4μū/R**. Select the correct option:",
+      "options": [
+        {
+          "label": "A",
+          "text": "A. Both A and R are true, and R is the correct explanation of A",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "B. Both A and R are true, but R is NOT the correct explanation of A",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "C. A is true but R is false",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "D. A is false but R is true",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Check A via Hagen–Poiseuille law: Δp/L = 128μQ/(πD⁴) ∝ R⁻⁴. True. Check R: u_max = 2ū is correct for parabolic profile; τ_w = 4μū/R is correct (since τ_w = μ(du/dr)|_R = 4μū/R). Both true. But R states velocity profile facts; it does not derive or explain the R⁻⁴ dependence (that comes from integrating the momentum equation or Q = ∫u dA). Hence R is not the correct explanation of A. Full solution: For Hagen–Poiseuille flow: Δp/L = 32μū/R² = 128μQ/(πD⁴) ∝ R⁻⁴. So A is true. Velocity profile: u(r) = 2ū(1 - r²/R²) ⇒ u_max = 2ū. Wall shear stress: τ_w = μ(du/dr)|_R = 4μū/R. So R is true. However, R describes kinematic features (profile shape, max velocity, wall shear) but does not mathematically link Q to Δp/L via R⁻⁴. The explanation for A requires the flow rate integral Q = ∫u dA = πR²ū and the momentum balance Δp/L = 4τ_w/R = 16μū/R². Since R does not provide this chain, it is not the correct explanation.",
+      "topic": "Fluid Mechanics - Internal Viscous Flow",
+      "difficulty": "medium",
+      "variant": "assertion-reason",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-31T03:26:52.758Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 2483,
+      "q": 775
+    },
+    {
+      "section": "Core Subject",
+      "text": "Assertion (A): In a **steady, incompressible, laminar flow** through a **horizontal circular pipe** (Hagen–Poiseuille flow), if the **pipe diameter is doubled** while maintaining the **same pressure drop per unit length (Δp/L)** and **same fluid properties**, the **volume flow rate (Q)** increases by a factor of **16**. Reason (R): The **Hagen–Poiseuille equation** gives Q = (πR⁴ Δp) / (8μL), showing that Q is **proportional to the fourth power of the radius (R⁴)** for a given Δp/L and μ. Select the correct option:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both (A) and (R) are true, and (R) is the correct explanation of (A)",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "Both (A) and (R) are true, but (R) is NOT the correct explanation of (A)",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "(A) is true but (R) is false",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(A) is false but (R) is true",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Read Reason (R) first — it states the exact law (Q ∝ R⁴). Assertion (A) says diameter doubled → radius doubled → Q increases by 2⁴ = 16. (R) directly explains (A) via the R⁴ dependence. Both true, (R) explains (A). Option A. Full solution: Hagen–Poiseuille law for laminar flow in a circular pipe: Q = (π R⁴ Δp) / (8 μ L) where R = pipe radius, Δp/L = pressure gradient, μ = dynamic viscosity. - For fixed Δp/L and μ, Q ∝ R⁴. - Doubling diameter ⇒ radius R becomes 2R. - New Q' ∝ (2R)⁴ = 16 R⁴ ⇒ Q' = 16 Q. - Assertion (A) states exactly this: Q increases by factor 16. **True**. - Reason (R) states the equation and the R⁴ proportionality. **True**. - (R) directly provides the mathematical basis for (A). Hence (R) is the correct explanation of (A). Answer: Both (A) and (R) are true, and (R) is the correct explanation of (A).",
+      "topic": "Viscous Flow / Pipe Flow",
+      "difficulty": "medium",
+      "variant": "assertion-reason",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-31T03:28:18.680Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 2484,
+      "q": 776
+    },
+    {
+      "section": "Core Subject",
+      "text": "Match the following **Boundary Layer Parameters** in **Column I** with their **Correct Expressions / Values** for the **Blasius Solution** (laminar, flat plate, zero pressure gradient) in **Column II**. | **Column I** | **Column II** | | :--- | :--- | | **P.** Displacement thickness (δ*) | **1.** 5.0 √(νx/U_∞) | | **Q.** Momentum thickness (θ) | **2.** 1.721 √(νx/U_∞) | | **R.** Boundary layer thickness (δ_99) | **3.** 0.664 √(νx/U_∞) | | **S.** Local skin friction coefficient (C_fx) | **4.** 0.664 / √Re_x | Select the correct match:",
+      "options": [
+        {
+          "label": "A",
+          "text": "P-2, Q-3, R-1, S-4",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "P-1, Q-2, R-3, S-4",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "P-3, Q-4, R-1, S-2",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "P-2, Q-1, R-3, S-4",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Anchor on the most famous pair — Blasius δ_99 ≈ 5.0 √(νx/U_∞). So **R → 1**. Only Option A has R-1. Verify others: δ* = 1.721 √(νx/U_∞) → P-2. θ = 0.664 √(νx/U_∞) → Q-3. C_fx = 0.664/√Re_x → S-4. All match Option A. Full solution: Blasius similarity solution for laminar flat-plate boundary layer (η = y√(U_∞/νx)): - Boundary layer thickness (99%): δ_99 ≈ 5.0 √(νx/U_∞) → **R matches 1**. - Displacement thickness: δ* = ∫₀^∞ (1 - u/U_∞) dy = 1.721 √(νx/U_∞) → **P matches 2**. - Momentum thickness: θ = ∫₀^∞ (u/U_∞)(1 - u/U_∞) dy = 0.664 √(νx/U_∞) → **Q matches 3**. - Local skin friction coefficient: C_fx = τ_w / (½ρU_∞²) = 0.664 / √Re_x → **S matches 4**. Correct mapping: P-2, Q-3, R-1, S-4 → Option A.",
+      "topic": "Boundary Layer Theory",
+      "difficulty": "hard",
+      "variant": "match",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2026-12-31T03:28:18.715Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {
+        "headers": [
+          "Column I",
+          "Column II"
+        ],
+        "rows": [
+          [
+            "P. Displacement thickness (δ*)",
+            "1. 5.0 √(νx/U_∞)"
+          ],
+          [
+            "Q. Momentum thickness (θ)",
+            "2. 1.721 √(νx/U_∞)"
+          ],
+          [
+            "R. Boundary layer thickness (δ_99)",
+            "3. 0.664 √(νx/U_∞)"
+          ],
+          [
+            "S. Local skin friction coefficient (C_fx)",
+            "4. 0.664 / √Re_x"
+          ]
+        ]
+      },
+      "chartData": {},
+      "id": 2485,
+      "q": 777
+    },
+    {
+      "section": "Core Subject",
+      "text": "Consider the following statements about a planar four-bar linkage whose link lengths, in cyclic order, are 40 mm, 70 mm, 100 mm, and 80 mm: 1. The linkage satisfies Grashof's condition because the sum of the shortest and longest link lengths is less than the sum of the other two link lengths. 2. If the 40 mm link is fixed, the mechanism is a double-crank (drag-link) mechanism. 3. If the 100 mm link is fixed, the mechanism is a double-crank mechanism. 4. If the 70 mm link is fixed, the mechanism is a crank-rocker mechanism. How many of the above statements are correct?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Exactly 1",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "Exactly 2",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "Exactly 3",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "All 4",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Pair-anchor the Grashof inversion rule: shortest link fixed → double crank; link opposite shortest fixed → double rocker; link adjacent to shortest fixed → crank-rocker. First compare s + l with p + q. Step-by-step: shortest s = 40 mm, longest l = 100 mm, so s + l = 140 mm; the remaining links give p + q = 70 + 80 = 150 mm. Since 140 < 150, Grashof's condition is satisfied, so statement 1 is correct. In the cyclic order 40–70–100–80, the 100 mm link is opposite the 40 mm shortest link, hence fixing the 100 mm link gives a double-rocker, not a double-crank; statement 3 is false. The 70 mm link is adjacent to the shortest link, so fixing it gives a crank-rocker; statement 4 is correct. Fixing the shortest 40 mm link gives a double-crank; statement 2 is correct. Thus statements 1, 2, and 4 are correct, giving exactly 3 correct statements.",
+      "topic": "Theory of Machines",
+      "difficulty": "hard",
+      "variant": "how-many",
+      "source": "model",
+      "model": "Inferdex inferdex/deepseek-v4.1-flash-1214-batch:free",
+      "generatedAt": "2026-12-31T03:29:41.109Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {
+        "headers": [],
+        "rows": []
+      },
+      "chartData": {
+        "type": "",
+        "labels": [],
+        "datasets": []
+      },
+      "id": 2486,
+      "q": 778
+    },
+    {
+      "section": "General Aptitude",
+      "text": "Rearrange the following sentences into a coherent, chronological paragraph: Q. The audit was originally scheduled for the first week of April. P. The delay occurred because the ledger for the previous quarter was incomplete. S. Several entries from that quarter had not yet been transferred to the ledger. T. The auditors, therefore, could begin verification only in the second week of April. R. Consequently, the final report could be submitted only in the last week of April. Which sequence is correct?",
+      "options": [
+        {
+          "label": "A",
+          "text": "P–Q–S–T–R",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "Q–P–T–S–R",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "Q–S–P–T–R",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "Q–P–S–T–R",
+          "correct": true
+        }
+      ],
+      "solution": "⚡ Fastest method: Anchor the opening sentence Q (scheduled audit) and the closing sentence R (final report); only the option with both anchors in the right places survives, so choose Q–P–S–T–R. Full reasoning: Q introduces the scheduled audit. P states the reason for delay, and S explains that reason by specifying the missing entries from the previous quarter. T gives the consequence—verification could start only in the second week. R gives the final consequence—the report was submitted in the last week. Thus the coherent order is Q–P–S–T–R.",
+      "topic": "General Aptitude - Verbal Reasoning (Sentence Rearrangement)",
+      "difficulty": "medium",
+      "variant": "chronology",
+      "source": "model",
+      "model": "Inferdex inferdex/deepseek-v4.1-flash-1214-batch:free",
+      "generatedAt": "2026-12-31T03:30:24.908Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {
+        "headers": [],
+        "rows": []
+      },
+      "chartData": {
+        "type": "bar",
+        "labels": [],
+        "datasets": []
+      },
+      "id": 2487,
+      "q": 779
+    },
+    {
+      "section": "General Aptitude",
+      "text": "Consider the following statements about the Gregorian calendar: 1. An ordinary year has 1 odd day, while a leap year has 2 odd days. 2. The century year 1900 was a leap year. 3. If 1 January 2024 is Monday, then 1 January 2025 is Wednesday. 4. The Gregorian calendar repeats exactly every 400 years, so the weekdays and dates of a given year recur after 400 years. How many of the above statements are correct?",
+      "options": [
+        {
+          "label": "A",
+          "text": "1",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "2",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "3",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "4",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Spot the single easy false statement first — 1900 is not a leap year — then anchor statements 1 and 3 as true; statement 4 is the standard 400-year Gregorian cycle. Hence the count is 3. Full reasoning: Statement 1 is true because 365 = 52×7 + 1 and 366 = 52×7 + 2. Statement 2 is false because a century year is a leap year only if divisible by 400; 1900 is divisible by 100 but not by 400. Statement 3 is true because 2024 is a leap year, giving 2 odd days, so Monday + 2 days = Wednesday. Statement 4 is true because 400 Gregorian years contain 400×365 + 97 = 146097 days, and 146097 is exactly divisible by 7; hence the calendar pattern repeats after 400 years. Therefore exactly three statements are correct.",
+      "topic": "General Aptitude – Analytical Reasoning",
+      "difficulty": "medium",
+      "variant": "how-many",
+      "source": "model",
+      "model": "Inferdex inferdex/deepseek-v4.1-flash-1214-batch:free",
+      "generatedAt": "2026-12-31T03:32:51.974Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": null,
+      "chartData": null,
+      "id": 2488,
+      "q": 780
     }
   ],
   "generatedPapers": [],
   "modelFill": {
-    "lastRun": "2026-12-30T09:56:30.075Z",
-    "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+    "lastRun": "2026-12-31T03:32:51.975Z",
+    "model": "Inferdex inferdex/deepseek-v4.1-flash-1214-batch:free",
     "added": 15
   }
 }
