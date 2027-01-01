@@ -357623,141 +357623,6 @@
         }
       ],
       "sol": "The resistance of an RTD varies approximately linearly with temperature: R_T = R_0 (1 + αT). Substituting R_0 = 100 Ω, α = 0.00385 /°C, and T = 100°C: R_100 = 100 × (1 + 0.00385 × 100) = 100 × 1.385 = 138.5 Ω."
-    },
-    {
-      "id": 106,
-      "text": "In a synchronous digital control scheme for a power converter, the ADC samples feedback signals at the start of a PWM period. The control algorithm executes and updates the duty cycles at the start of the next PWM period. What is the resulting computational delay in the z-domain?",
-      "options": [
-        {
-          "l": "a",
-          "t": "z⁻⁰·⁵",
-          "c": false
-        },
-        {
-          "l": "b",
-          "t": "z⁻¹",
-          "c": true
-        },
-        {
-          "l": "c",
-          "t": "z⁻¹·⁵",
-          "c": false
-        },
-        {
-          "l": "d",
-          "t": "z⁻²",
-          "c": false
-        }
-      ],
-      "sol": "The lesson states that in a typical synchronous sampling scheme, the ADC samples at the start of a PWM period and the new duty cycles are updated at the start of the *next* PWM period. This introduces a delay of one sampling period Ts. In the z-domain, a delay of one sampling period is represented by z⁻¹. The delay of z⁻¹·⁵ corresponds to a 1.5 Ts delay, which occurs with different update timing (e.g., center-aligned PWM with update at next period start)."
-    },
-    {
-      "id": 107,
-      "text": "A 12-bit ADC is used in a digital current control loop. What is the approximate theoretical Signal-to-Quantization-Noise Ratio (SQNR) in dB?",
-      "options": [
-        {
-          "l": "a",
-          "t": "62 dB",
-          "c": false
-        },
-        {
-          "l": "b",
-          "t": "74 dB",
-          "c": true
-        },
-        {
-          "l": "c",
-          "t": "86 dB",
-          "c": false
-        },
-        {
-          "l": "d",
-          "t": "98 dB",
-          "c": false
-        }
-      ],
-      "sol": "The lesson provides the formula for SQNR: SQNR ≈ 6.02N + 1.76 dB, where N is the ADC resolution in bits. For a 12-bit ADC, N = 12. Calculation: 6.02 × 12 = 72.24. Adding 1.76 gives 74.00 dB. This matches option B (74 dB). The other options correspond to different bit resolutions (e.g., 10-bit ≈ 62 dB, 14-bit ≈ 86 dB)."
-    },
-    {
-      "id": 108,
-      "text": "In a digital PI controller implemented using fixed-point arithmetic (Q-format) on a microcontroller, the integrator term accumulates during output saturation (voltage limit). Which technique is mandatory to prevent this integrator windup?",
-      "options": [
-        {
-          "l": "a",
-          "t": "Increasing the ADC resolution",
-          "c": false
-        },
-        {
-          "l": "b",
-          "t": "Anti-windup schemes (back-calculation or conditional integration)",
-          "c": true
-        },
-        {
-          "l": "c",
-          "t": "Switching to floating-point DSP",
-          "c": false
-        },
-        {
-          "l": "d",
-          "t": "Reducing the sampling frequency",
-          "c": false
-        }
-      ],
-      "sol": "The lesson explicitly states: 'The integrator term is susceptible to windup during saturation (voltage limit); anti-windup schemes (back-calculation, conditional integration) are mandatory.' Integrator windup occurs when the controller output saturates but the integrator continues to accumulate error, causing overshoot. Anti-windup techniques like back-calculation or conditional integration are the standard digital implementation solutions. Increasing ADC resolution or changing hardware does not address the algorithmic windup mechanism."
-    },
-    {
-      "id": 109,
-      "text": "Finite Control Set Model Predictive Control (FCS-MPC) for a 2-level voltage source inverter evaluates all valid switching states at each control step to minimize a cost function. How many valid switching states are evaluated for a standard 2-level three-phase inverter?",
-      "options": [
-        {
-          "l": "a",
-          "t": "6",
-          "c": false
-        },
-        {
-          "l": "b",
-          "t": "7",
-          "c": true
-        },
-        {
-          "l": "c",
-          "t": "8",
-          "c": false
-        },
-        {
-          "l": "d",
-          "t": "27",
-          "c": false
-        }
-      ],
-      "sol": "The lesson states: 'It evaluates all valid switching states (7 for 2-level, 27 for 3-level NPC) at each step'. A standard 2-level three-phase inverter has 2³ = 8 total switching combinations. However, the two states where all upper (or all lower) switches are on (000 and 111) produce zero voltage vectors. The remaining 6 active vectors plus the two zero vectors (often treated as one or two distinct states depending on implementation) constitute the valid set. The lesson explicitly defines the count for a 2-level inverter as 7 valid switching states."
-    },
-    {
-      "id": 110,
-      "text": "Dead-time compensation in a digital controller for a voltage source inverter adds or subtracts a voltage correction term based on which measured quantity?",
-      "options": [
-        {
-          "l": "a",
-          "t": "Magnitude of phase current",
-          "c": false
-        },
-        {
-          "l": "b",
-          "t": "Sign (polarity) of phase current",
-          "c": true
-        },
-        {
-          "l": "c",
-          "t": "DC link voltage ripple",
-          "c": false
-        },
-        {
-          "l": "d",
-          "t": "Junction temperature of IGBTs",
-          "c": false
-        }
-      ],
-      "sol": "The lesson states: 'Dead-time compensation is another digital necessity; the fixed blanking time inserted to prevent shoot-through causes voltage distortion... dependent on current polarity. Digital controllers implement real-time compensation algorithms adding/subtracting a voltage correction term based on the sign of the phase current.' The voltage error caused by dead-time depends on the direction of current flow (whether current flows into or out of the switch node), which determines whether the dead-time effectively shortens or lengthens the applied voltage pulse. The correction term sign is therefore determined by the current polarity (sign)."
     }
   ],
   "gate-ey/evolution": [
@@ -358416,141 +358281,6 @@
         }
       ],
       "sol": "The integrand f(z) = e^z / z² has a pole of order 2 at z=0 inside C. By Cauchy's integral formula for derivatives: ∮_C f(z)/(z-z₀)ⁿ⁺¹ dz = 2πi/n! f⁽ⁿ⁾(z₀). Here f(z)=e^z, z₀=0, n=1. f'(0)=e⁰=1. Integral = 2πi/1! * 1 = 2πi. Alternatively, residue at 0 is coefficient of 1/z in Laurent series of e^z/z² = (1+z+...)/z² = 1/z² + 1/z + ..., so Res=1. Integral = 2πi * 1 = 2πi."
-    },
-    {
-      "id": 105,
-      "text": "Let n ≥ 2 and let Ω = 𝔻ⁿ − {0}. Which statement is true?",
-      "options": [
-        {
-          "l": "a",
-          "t": "Every holomorphic function on Ω extends holomorphically to 𝔻ⁿ.",
-          "c": true
-        },
-        {
-          "l": "b",
-          "t": "Ω is a domain of holomorphy.",
-          "c": false
-        },
-        {
-          "l": "c",
-          "t": "There exists a holomorphic function on Ω that does not extend to 𝔻ⁿ.",
-          "c": false
-        },
-        {
-          "l": "d",
-          "t": "Ω is not connected.",
-          "c": false
-        }
-      ],
-      "sol": "By the Hartogs phenomenon, a holomorphic function on the punctured polydisc 𝔻ⁿ − {0}, with n ≥ 2, extends holomorphically across the removed point to all of 𝔻ⁿ. Therefore no holomorphic function on Ω can fail to extend, so Ω is not a domain of holomorphy. The set Ω is connected, and the extension property is the standard counterexample to the false claim that every domain in ℂⁿ is a domain of holomorphy. Hence option A is correct."
-    },
-    {
-      "id": 106,
-      "text": "According to the Cartan–Thullen theorem, a domain Ω ⊂ ℂⁿ is a domain of holomorphy if and only if:",
-      "options": [
-        {
-          "l": "a",
-          "t": "Ω is holomorphically convex.",
-          "c": true
-        },
-        {
-          "l": "b",
-          "t": "Ω is convex in the usual real sense.",
-          "c": false
-        },
-        {
-          "l": "c",
-          "t": "Ω is simply connected.",
-          "c": false
-        },
-        {
-          "l": "d",
-          "t": "Ω has a C² boundary.",
-          "c": false
-        }
-      ],
-      "sol": "The Cartan–Thullen theorem states that Ω is a domain of holomorphy exactly when every compact set K ⊂ Ω has a compact holomorphically convex hull K̂_Ω, where K̂_Ω consists of all z ∈ Ω satisfying |f(z)| ≤ sup_K |f| for every f ∈ 𝒪(Ω). Thus holomorphic convexity is the required equivalent condition. Real convexity is stronger and not necessary; simple connectivity does not characterize domains of holomorphy in several variables; and smoothness of the boundary is irrelevant to the theorem. Hence option A is correct."
-    },
-    {
-      "id": 107,
-      "text": "Let Ω ⊂ ℂⁿ be a bounded domain with C² boundary. Then Ω is pseudoconvex if and only if:",
-      "options": [
-        {
-          "l": "a",
-          "t": "The Levi form is positive semidefinite on the complex tangent space at every boundary point.",
-          "c": true
-        },
-        {
-          "l": "b",
-          "t": "The Levi form is negative definite on the whole real tangent space.",
-          "c": false
-        },
-        {
-          "l": "c",
-          "t": "Every holomorphic function on Ω is constant.",
-          "c": false
-        },
-        {
-          "l": "d",
-          "t": "Ω is biholomorphic to the unit ball.",
-          "c": false
-        }
-      ],
-      "sol": "For domains with C² boundary, pseudoconvexity is equivalent to positive semidefiniteness of the Levi form on the complex tangent space to the boundary at each boundary point. Positive definiteness would give strict pseudoconvexity, which is stronger. The Levi form is defined on the complex tangent space, not on the whole real tangent space, so option B is incorrect. Boundedness does not force constancy of holomorphic functions or biholomorphic equivalence to the ball. Hence option A is correct."
-    },
-    {
-      "id": 108,
-      "text": "Let φ : Ω → Ω′ be a biholomorphism. The Bergman kernels satisfy:",
-      "options": [
-        {
-          "l": "a",
-          "t": "K_Ω(z,w) = K_Ω′(φ(z),φ(w)) φ′(z) conj(φ′(w))",
-          "c": true
-        },
-        {
-          "l": "b",
-          "t": "K_Ω(z,w) = K_Ω′(φ(z),φ(w))",
-          "c": false
-        },
-        {
-          "l": "c",
-          "t": "K_Ω(z,w) = K_Ω′(φ(z),φ(w)) conj(φ′(z)) φ′(w)",
-          "c": false
-        },
-        {
-          "l": "d",
-          "t": "K_Ω(z,w) = K_Ω′(φ(z),φ(w)) |φ′(z)|²",
-          "c": false
-        }
-      ],
-      "sol": "The Bergman kernel is the reproducing kernel of A²(Ω) = 𝒪(Ω) ∩ L²(Ω). Under a biholomorphism φ, the change of variables in the reproducing formula produces the Jacobian factor φ′(z) for the first variable and the conjugate factor conj(φ′(w)) for the second variable. Thus K_Ω(z,w) = K_Ω′(φ(z),φ(w)) φ′(z) conj(φ′(w)). In several variables the determinant of the complex Jacobian replaces the 1-variable derivative. Consequently the Bergman metric is also biholomorphically invariant. Hence option A is correct."
-    },
-    {
-      "id": 109,
-      "text": "Which statement about the Cousin problems is correct?",
-      "options": [
-        {
-          "l": "a",
-          "t": "Both Cousin problems are solvable on every domain of holomorphy.",
-          "c": true
-        },
-        {
-          "l": "b",
-          "t": "The first Cousin problem is solvable only on bounded domains.",
-          "c": false
-        },
-        {
-          "l": "c",
-          "t": "The second Cousin problem is never solvable in ℂⁿ for n ≥ 2.",
-          "c": false
-        },
-        {
-          "l": "d",
-          "t": "Solvability of the Cousin problems is equivalent to the domain being convex.",
-          "c": false
-        }
-      ],
-      "sol": "The Cousin problems ask for meromorphic functions with prescribed principal parts (first Cousin problem) or prescribed zeros and poles (second Cousin problem). Oka′s theorem states that both Cousin problems are solvable on domains of holomorphy. Since domains of holomorphy are characterized by pseudoconvexity or holomorphic convexity, not by ordinary convexity, the conditions in the other options are too restrictive or false. In particular, convexity is sufficient but not necessary. Hence option A is correct."
     }
   ],
   "gate-mn/mineral-processing": [
@@ -358825,141 +358555,6 @@
         }
       ],
       "sol": "An underground fire needs fuel, oxygen and heat, and a mine supplies all three through coal, timber, belting, oil, diesel fuel and electrical apparatus. Spontaneous combustion is a special danger in coal liable to self-heating and in sulphide ores, because slow oxidation at ordinary temperatures is exothermic. If the heat generated is carried away by the ventilation as fast as it is produced, the coal merely warms slightly and no fire results. In a goaf, pillar remnant or stockpile the broken mass insulates itself, so heat accumulates, temperature and oxidation rate rise together, and the coal ultimately breaks into flame. Sealing a goaf removes oxygen and check this process, whereas a through-ventilated, freshly broken mass dissipates the heat; control therefore relies on sealing, inertisation and monitoring rather than on open air movement."
-    },
-    {
-      "id": 106,
-      "text": "Dry air at 24°C at the surface descends 900 m in a shaft to workings. Neglecting rock heat transfer and moisture exchange, its temperature at the bottom is approximately:",
-      "options": [
-        {
-          "l": "a",
-          "t": "15.2°C",
-          "c": false
-        },
-        {
-          "l": "b",
-          "t": "32.8°C",
-          "c": true
-        },
-        {
-          "l": "c",
-          "t": "24.0°C",
-          "c": false
-        },
-        {
-          "l": "d",
-          "t": "42.0°C",
-          "c": false
-        }
-      ],
-      "sol": "For dry descending air, the potential energy of the air column is converted into internal energy, causing autocompression heating at about 9.8°C per 1,000 m. For 900 m, the rise is 900 × 9.8 ÷ 1,000 = 8.82°C, approximately 8.8°C. Adding this to the surface temperature gives 24 + 8.8 = 32.8°C. The sign would reverse for ascending air, and in moist air evaporation or condensation would modify the dry rate, but both effects are neglected here."
-    },
-    {
-      "id": 107,
-      "text": "An air cooler must reduce the enthalpy of an airstream from 75 kJ/kg to 45 kJ/kg of dry air. If the dry air mass flow is 6 kg/s, the refrigeration duty is approximately:",
-      "options": [
-        {
-          "l": "a",
-          "t": "30 kW",
-          "c": false
-        },
-        {
-          "l": "b",
-          "t": "450 kW",
-          "c": false
-        },
-        {
-          "l": "c",
-          "t": "180 kW",
-          "c": true
-        },
-        {
-          "l": "d",
-          "t": "90 kW",
-          "c": false
-        }
-      ],
-      "sol": "Refrigeration duty is based on an enthalpy balance, not on dry-bulb temperature change alone, because enthalpy includes both sensible and latent heat and condensation or evaporation may occur during cooling. The enthalpy reduction is 75 − 45 = 30 kJ/kg of dry air. Duty = mass flow × enthalpy reduction = 6 × 30 = 180 kJ/s, which is 180 kW. Hence the correct duty is 180 kW."
-    },
-    {
-      "id": 108,
-      "text": "Which statement about a filter self-rescuer is correct?",
-      "options": [
-        {
-          "l": "a",
-          "t": "It generates oxygen for use in oxygen-deficient air",
-          "c": false
-        },
-        {
-          "l": "b",
-          "t": "After flames disappear behind a seal, the sealed area can be assumed safe for re-entry with a filter self-rescuer",
-          "c": false
-        },
-        {
-          "l": "c",
-          "t": "It is a waiting shelter and can substitute for two independent escape routes",
-          "c": false
-        },
-        {
-          "l": "d",
-          "t": "It does not supply oxygen and must never be used in oxygen-deficient air",
-          "c": true
-        }
-      ],
-      "sol": "A filter self-rescuer removes contaminants from the air breathed but does not supply oxygen. It therefore gives no protection against oxygen deficiency and must never be used as protection in oxygen-deficient air. Supplying oxygen would require a different type of apparatus and is not a function of a filter device. The other statements confuse it with a refuge chamber, which is only waiting protection for persons cut off and is not a substitute for independent escape routes or planned evacuation."
-    },
-    {
-      "id": 109,
-      "text": "Under the Indian mine safety framework, which statement is correct?",
-      "options": [
-        {
-          "l": "a",
-          "t": "The Mines Act provides the safety framework, while rules and mine-type regulations prescribe detail",
-          "c": true
-        },
-        {
-          "l": "b",
-          "t": "DGMS inspection makes the regulator responsible for operating the mine",
-          "c": false
-        },
-        {
-          "l": "c",
-          "t": "Environmental clearance replaces the need for pollution-control consent and mine-safety compliance",
-          "c": false
-        },
-        {
-          "l": "d",
-          "t": "Compliance monitoring ends once environmental clearance is granted",
-          "c": false
-        }
-      ],
-      "sol": "The Mines Act creates the overall safety framework, while the rules framed under it and regulations for different types of mines prescribe operational detail. DGMS inspection checks compliance; it does not make the regulator responsible for operating the mine, so the duty to operate safely remains with the mine operator. Environmental clearance, pollution-control consent and mine-safety compliance are separate requirements, and compliance monitoring and corrective action continue after clearance is granted."
-    },
-    {
-      "id": 110,
-      "text": "Pyrite-bearing waste is exposed to oxygen and water, producing acid mine drainage. Which measure is a source-prevention measure rather than treatment after acid formation?",
-      "options": [
-        {
-          "l": "a",
-          "t": "Lime neutralisation of collected drainage",
-          "c": false
-        },
-        {
-          "l": "b",
-          "t": "Settling-pond treatment of acidic water",
-          "c": false
-        },
-        {
-          "l": "c",
-          "t": "Separating acid-generating waste and limiting oxygen and water entry, keeping reactive material submerged or covered",
-          "c": true
-        },
-        {
-          "l": "d",
-          "t": "Discharging sediment-laden runoff after dewatering",
-          "c": false
-        }
-      ],
-      "sol": "Acid mine drainage forms when sulphide minerals, especially pyrite, react with oxygen and water to produce acidic water, represented by 4FeS₂ + 15O₂ + 14H₂O → 4Fe(OH)₃ + 8H₂SO₄. Prevention attacks this source by separating acid-generating waste from non-acid waste, limiting oxygen and water entry, and keeping reactive material submerged or covered where appropriate, with drainage collected for treatment. Lime neutralisation and settling ponds treat water after acid has formed; they do not remove the source."
     }
   ],
   "gate-mt/thermo-kinetics": [
@@ -359097,6 +358692,363 @@
         }
       ],
       "sol": "Ostwald ripening is driven by the Gibbs-Thomson effect: small particles have higher solubility than large ones, so matter diffuses from small to large particles. In the LSW treatment of diffusion-controlled coarsening, the growth rate is proportional to 1/r², giving r³ − r₀³ = Kt. Hence r³ ∝ t and the average radius follows r ∝ t^(1/3). Interface-controlled coarsening would instead give r² ∝ t, so the exponent of 1/3 is characteristic of the diffusion-controlled case."
+    }
+  ],
+  "gate-ar/structures-services": [
+    {
+      "id": 101,
+      "text": "In the Limit State Method of design per IS 456:2000, the design strength of concrete is calculated by dividing the characteristic compressive strength (fck) by which partial safety factor (γm)?",
+      "options": [
+        {
+          "l": "a",
+          "t": "1.0",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "1.15",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "1.5",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "2.0",
+          "c": false
+        }
+      ],
+      "sol": "As per IS 456:2000 (Limit State Method), the partial safety factor for concrete (γmc) is 1.5. This factor accounts for variability in concrete strength due to mixing, placing, curing, and testing. The design strength is fck / 1.5. For steel reinforcement, the partial safety factor (γms) is 1.15. The Working Stress Method used different factors, but LSM mandates 1.5 for concrete."
+    },
+    {
+      "id": 102,
+      "text": "Which lateral load resisting system for tall buildings consists of closely spaced columns connected by deep spandrel beams to form a rigid perforated tube?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Moment Resisting Frame",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Shear Wall System",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Tube Frame (Framed Tube)",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "Braced Frame",
+          "c": false
+        }
+      ],
+      "sol": "A Framed Tube (or Tube Frame) system consists of closely spaced perimeter columns (typically 2-4m centers) connected by deep spandrel beams. This creates a hollow tube cantilevering from the foundation, resisting lateral loads through axial stresses in columns (flanges) and shear stresses in spandrels (webs). Moment frames have wider column spacing; shear walls are solid planes; braced frames use diagonal members."
+    },
+    {
+      "id": 103,
+      "text": "According to the lesson text, what is the mandated minimum on-site renewable energy generation requirement under ECBC 2017 §6.2?",
+      "options": [
+        {
+          "l": "a",
+          "t": "≥ 1% of connected load or 4 kWh/m²/year of roof area, whichever is higher",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "≥ 2% of connected load or 5 kWh/m²/year of roof area, whichever is higher",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "≥ 1% of total energy consumption or 3 kWh/m²/year of roof area, whichever is higher",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "≥ 5% of connected load or 10 kWh/m²/year of roof area, whichever is higher",
+          "c": false
+        }
+      ],
+      "sol": "The lesson explicitly states: 'The Renewable Energy requirement (ECBC 2017 §6.2) mandates on-site renewable generation ≥ 1% of connected load or 4 kWh/m²/year of roof area, whichever is higher; this is typically met by rooftop solar PV.' This is a direct factual recall from the provided text."
+    },
+    {
+      "id": 104,
+      "text": "In a sanitary drainage system, what is the primary function of a trap?",
+      "options": [
+        {
+          "l": "a",
+          "t": "To increase the flow velocity in the branch drain",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "To prevent the entry of foul sewer gases into the building",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "To act as a cleanout access point for maintenance",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "To reduce the hydraulic gradient of the stack",
+          "c": false
+        }
+      ],
+      "sol": "A trap is a U-shaped or S-shaped fitting that retains a water seal (typically 50mm depth) after fixture discharge. This water seal blocks the passage of foul gases, odors, insects, and rodents from the sewer/drainage system back into the occupied space through the fixture outlet. It does not primarily function for velocity increase, cleanout access, or gradient reduction."
+    },
+    {
+      "id": 105,
+      "text": "The PMV-PPD model (ISO 7730/ASHRAE 55) predicts thermal sensation based on six variables. Which of the following is NOT one of those six variables?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Air temperature",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Mean radiant temperature",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Relative humidity",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Wall U-value",
+          "c": true
+        }
+      ],
+      "sol": "The six variables governing PMV (Predicted Mean Vote) are: 1) Air temperature, 2) Mean radiant temperature, 3) Air velocity, 4) Humidity (water vapor pressure), 5) Metabolic rate, and 6) Clothing insulation. Wall U-value (thermal transmittance) is a building envelope property influencing mean radiant temperature and heat loss, but it is not a direct input variable in the PMV physiological model."
+    }
+  ],
+  "gate-cy/organic-chemistry": [
+    {
+      "id": 101,
+      "text": "In the addition of HBr to 1,3-butadiene, the 1,2-adduct is the major product at -80 °C, while the 1,4-adduct predominates at 40 °C. Which statement correctly explains this observation?",
+      "options": [
+        {
+          "l": "a",
+          "t": "The 1,2-adduct is thermodynamically more stable due to a more substituted double bond.",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "The 1,4-adduct forms via a lower activation energy pathway through a primary allylic carbocation.",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "At low temperature, the reaction is under kinetic control favoring the 1,2-adduct formed via the more stable secondary allylic carbocation intermediate.",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "At high temperature, the reaction is under kinetic control favoring the 1,4-adduct due to faster equilibration.",
+          "c": false
+        }
+      ],
+      "sol": "The addition proceeds via an allylic carbocation intermediate. Attack at the secondary carbon (C2) gives the 1,2-adduct; attack at the primary carbon (C4) gives the 1,4-adduct. The secondary carbocation-like character at C2 lowers the activation barrier for 1,2-addition (kinetic product). The 1,4-adduct has a more substituted, thermodynamically stable double bond. At -80 °C, the reaction is irreversible (kinetic control), favoring the faster-forming 1,2-adduct. At 40 °C, equilibration occurs (thermodynamic control), favoring the more stable 1,4-adduct. Option C correctly identifies the kinetic control at low temperature and the role of the more stable cationic center in the intermediate."
+    },
+    {
+      "id": 102,
+      "text": "A singlet carbene and a triplet carbene react separately with cis-2-butene. What is the stereochemical outcome of the cyclopropanation products?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Both give a racemic mixture of trans-1,2-dimethylcyclopropane.",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Singlet carbene gives meso-1,2-dimethylcyclopropane; triplet carbene gives a racemic mixture of trans-1,2-dimethylcyclopropane.",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Singlet carbene gives a racemic mixture of trans-1,2-dimethylcyclopropane; triplet carbene gives meso-1,2-dimethylcyclopropane.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Both give meso-1,2-dimethylcyclopropane.",
+          "c": false
+        }
+      ],
+      "sol": "Singlet carbenes have paired electrons in an sp² orbital and an empty p orbital. They react concertedly via a single transition state, preserving the alkene geometry (stereospecific). cis-2-Butene yields meso-1,2-dimethylcyclopropane. Triplet carbenes have two unpaired electrons (diradical character). They react in a stepwise manner via a diradical intermediate. Bond rotation in this intermediate leads to loss of stereochemistry, yielding a mixture of stereoisomers (meso and racemic trans). For cis-2-butene, the triplet pathway gives a racemic mixture of the trans product (and some meso), but the distinct outcome compared to the singlet is the loss of stereospecificity. Option B correctly describes the singlet retaining stereochemistry (meso) and the triplet losing it (racemic trans mixture)."
+    },
+    {
+      "id": 103,
+      "text": "In the mass spectrum of 2-pentanone (CH₃COCH₂CH₂CH₃), the base peak appears at m/z 43. Which fragmentation mechanism accounts for this peak?",
+      "options": [
+        {
+          "l": "a",
+          "t": "McLafferty rearrangement involving γ-hydrogen transfer.",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "α-Cleavage adjacent to the carbonyl group yielding CH₃CO⁺.",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Loss of a methyl radical from the molecular ion yielding [M-15]⁺.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Inductive cleavage at the β-C-C bond yielding C₃H₇⁺.",
+          "c": false
+        }
+      ],
+      "sol": "2-Pentanone (MW 86) undergoes α-cleavage (fragmentation adjacent to the carbonyl group) as the dominant fragmentation mode for ketones. Cleavage of the bond between the carbonyl carbon and the α-carbon on the propyl side yields the neutral propyl radical (C₃H₇•) and the resonance-stabilized acylium ion CH₃CO⁺ (m/z 43). Cleavage on the methyl side yields CH₃• and ⁺COCH₂CH₂CH₃ (m/z 71). The acylium ion CH₃CO⁺ (m/z 43) is exceptionally stable due to resonance (CH₃-C≡O⁺ ↔ CH₃-C=O•⁺) and typically forms the base peak for methyl ketones. The McLafferty rearrangement requires a γ-hydrogen; in 2-pentanone, the γ-hydrogens are on the terminal methyl of the propyl chain. This rearrangement yields an enol radical cation at m/z 58 (CH₂=C(OH)CH₃) and neutral propene, not m/z 43. Loss of methyl (M-15) gives m/z 71. Inductive cleavage yielding C₃H₇⁺ (m/z 43) is less favorable than the resonance-stabilized acylium ion."
+    }
+  ],
+  "gate-in/signals-processing": [
+    {
+      "id": 101,
+      "text": "A continuous-time periodic signal x(t) with period T₀ has exponential Fourier series coefficients Cₖ. According to Parseval's theorem for periodic signals, the average power P_avg of the signal is given by:",
+      "options": [
+        {
+          "l": "a",
+          "t": "Σ |Cₖ|²",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "(1/T₀) Σ |Cₖ|²",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Σ |Cₖ|",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "(1/T₀) ∫ |x(t)| dt",
+          "c": false
+        }
+      ],
+      "sol": "Parseval's theorem for periodic signals states that the average power of a signal equals the sum of the squared magnitudes of its Fourier coefficients. The lesson explicitly gives the relation: P_avg = (1/T₀) ∫ |x(t)|² dt = Σ |Cₖ|². The summation runs over all integer values of k from -∞ to +∞. Option A matches this exact formulation. Option B incorrectly includes the 1/T₀ factor on the coefficient sum. Option C uses magnitude instead of squared magnitude. Option D uses the integral of absolute value rather than squared magnitude."
+    },
+    {
+      "id": 102,
+      "text": "The Fourier transform of a real-valued continuous-time signal x(t) is X(ω). Which of the following symmetry properties holds for X(ω)?",
+      "options": [
+        {
+          "l": "a",
+          "t": "X(-ω) = X(ω)",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "X(-ω) = -X(ω)",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "X(-ω) = X*(ω)",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "X(-ω) = -X*(ω)",
+          "c": false
+        }
+      ],
+      "sol": "For a real-valued signal x(t), the Fourier transform exhibits conjugate symmetry. This means the spectrum at negative frequency is the complex conjugate of the spectrum at the corresponding positive frequency: X(-ω) = X*(ω). This implies the magnitude spectrum |X(ω)| is an even function of ω, and the phase spectrum ∠X(ω) is an odd function. Option A describes even symmetry (true only for magnitude, not the complex spectrum). Option B describes odd symmetry. Option D describes conjugate anti-symmetry, which applies to purely imaginary signals."
+    },
+    {
+      "id": 103,
+      "text": "A continuous-time signal x(t) is sampled at a rate f_s = 1/T_s to obtain x[n] = x(nT_s). The spectrum of the sampled signal X_s(ω) is a periodic replication of the original spectrum X(ω). If the signal is bandlimited to ω_m and ω_s = 2πf_s, which condition on the sampling frequency prevents aliasing?",
+      "options": [
+        {
+          "l": "a",
+          "t": "ω_s > ω_m",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "ω_s > 2ω_m",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "ω_s < 2ω_m",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "ω_s = ω_m",
+          "c": false
+        }
+      ],
+      "sol": "The Nyquist-Shannon sampling theorem states that to perfectly reconstruct a bandlimited signal with maximum frequency ω_m from its samples, the sampling frequency ω_s must be strictly greater than twice the maximum signal frequency (ω_s > 2ω_m). This ensures that the replicated spectra centered at multiples of ω_s do not overlap. If ω_s ≤ 2ω_m, spectral overlap (aliasing) occurs, making perfect reconstruction impossible. Option A is insufficient (ω_s > ω_m allows overlap). Option C guarantees aliasing. Option D is a specific case of undersampling."
+    },
+    {
+      "id": 104,
+      "text": "Consider a causal LTI system with system function H(z) = 1 / (1 - 0.5z⁻¹). The impulse response h[n] of this system is:",
+      "options": [
+        {
+          "l": "a",
+          "t": "(0.5)ⁿ u[n]",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "-(0.5)ⁿ u[n]",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "(0.5)ⁿ u[-n-1]",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "-(0.5)ⁿ u[-n-1]",
+          "c": false
+        }
+      ],
+      "sol": "The system function H(z) = 1 / (1 - 0.5z⁻¹) has a pole at z = 0.5. For a causal LTI system, the Region of Convergence (ROC) is |z| > 0.5 (exterior of the circle defined by the outermost pole). The inverse Z-transform of 1/(1 - az⁻¹) with ROC |z| > |a| is aⁿ u[n]. Substituting a = 0.5 gives h[n] = (0.5)ⁿ u[n]. Option B has the wrong sign. Options C and D correspond to an anti-causal system (ROC |z| < 0.5), which contradicts the given causality condition."
+    },
+    {
+      "id": 105,
+      "text": "In the design of a digital IIR filter using the Bilinear Transformation method, the analog frequency Ω and the digital frequency ω are related by a non-linear mapping. This mapping causes the frequency axis to be compressed non-uniformly, an effect known as:",
+      "options": [
+        {
+          "l": "a",
+          "t": "Aliasing",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Frequency Warping",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Gibbs Phenomenon",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Limit Cycling",
+          "c": false
+        }
+      ],
+      "sol": "The Bilinear Transformation maps the s-plane to the z-plane using s = (2/T) (1 - z⁻¹)/(1 + z⁻¹). This maps the imaginary axis (s = jΩ) to the unit circle (z = e^{jω}) via the relation ω = 2 tan⁻¹(ΩT/2). This relationship is non-linear, causing a non-uniform compression of the frequency axis where analog frequencies are warped to digital frequencies. This effect is specifically termed 'Frequency Warping'. To compensate, analog filter specifications are pre-warped before transformation. Aliasing is avoided by the bilinear transform (unlike impulse invariance). Gibbs phenomenon relates to FIR filter truncation. Limit cycling is a quantization effect in fixed-point IIR implementation."
     }
   ],
   "gate-pe/petroleum-geology": [
