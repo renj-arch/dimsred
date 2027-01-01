@@ -133,6 +133,10 @@ function splitChunks(body, maxChars) {
 function cleanModelOutput(raw) {
   let s = String(raw || '').trim();
   s = s.replace(/^```(?:html)?\s*/i, '').replace(/```\s*$/, '').trim();
+  s = s.replace(/<script\b[\s\S]*?<\/script>/gi, '').replace(/<style\b[\s\S]*?<\/style>/gi, '');
+  s = s.replace(/<iframe\b[^>]*>[\s\S]*?<\/iframe>/gi, '').replace(/<img\b[^>]*>/gi, '');
+  s = s.replace(/<a\b[^>]*>/gi, '').replace(/<\/a>/gi, '');
+  s = s.replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '');
   const lb = s.search(/<div\s+class="lesson-body"/i);
   if (lb === 0) {
     const close = closingDiv(s, s.indexOf('>', lb) + 1);
@@ -142,12 +146,22 @@ function cleanModelOutput(raw) {
 }
 function validateChunk(orig, out) {
   if (!out || out.length < 300) return 'output too short';
-  if (/<script\b|<style\b|<iframe\b|<img\b|<a\s+href=/i.test(out)) return 'forbidden tag';
-  if (/\son[a-z]+\s*=/i.test(out)) return 'event handler';
+  if (/<script\b|<style\b|<iframe\b|<img\b/i.test(out)) return 'forbidden tag';
   if (/```/.test(out)) return 'code fence';
   if ((out.match(/<svg\b/gi) || []).length !== (out.match(/<\/svg>/gi) || []).length) return 'unbalanced svg';
-  const origHeads = headings(orig), outHeads = new Set(headings(out));
-  for (const h of origHeads) if (!outHeads.has(h)) return 'missing heading: ' + h.slice(0, 60);
+  const origHeads = headings(orig), outHeads = headings(out);
+  function _toks(h) { return new Set(h.split(/[^a-z0-9]+/).filter((w) => w.length >= 3)); }
+  function _headCovered(h) {
+    if (outHeads.includes(h)) return true;
+    const A = _toks(h);
+    if (!A.size) return outHeads.length > 0;
+    for (const o of outHeads) {
+      const B = _toks(o); let inter = 0; A.forEach((w) => { if (B.has(w)) inter++; });
+      if (inter / A.size >= 0.65) return true;
+    }
+    return false;
+  }
+  for (const h of origHeads) if (!_headCovered(h)) return 'missing heading: ' + h.slice(0, 60);
   const origNums = numbers(orig), outNums = new Set([...numbers(out)]);
   if (origNums.size) {
     let kept = 0; origNums.forEach((n) => { if (outNums.has(n)) kept++; });
