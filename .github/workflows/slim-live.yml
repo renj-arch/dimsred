@@ -309,8 +309,14 @@ jobs:
           # tree so the default build command and direct upload stay under the
           # cap. NOTE: scripts/ MUST stay — flowchart.html and map.html load
           # scripts/lib/graph-core.js (and sibling helpers) at runtime.
-          for p in .github papers-data question-bank; do
+                    for p in .github papers-data question-bank; do
             git rm -r -q --cached --sparse --ignore-unmatch -- "$p" || true
+          done
+          # Only scripts/lib is loaded by live pages (graph resolver, ask libs).
+          # Prune the ~700 dev-only scripts so the tree stays under Cloudflare's
+          # 20,000-file deployment limit.
+          git ls-files scripts | grep -v '^scripts/lib/' | while IFS= read -r f; do
+            git rm -q --cached --sparse --ignore-unmatch -- "$f" || true
           done
           # Question-quality sweep state (cursor + tallies, tens of MB) now
           # lives at data/questions/_state/cursor.json — inside the directory
