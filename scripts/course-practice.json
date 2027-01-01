@@ -362173,114 +362173,6 @@
         }
       ],
       "sol": "Each node in a doubly linked list stores both a next pointer and a previous pointer, so the list can be traversed in either direction. To delete a node, its predecessor's link must be redirected; in a singly linked list, finding that predecessor from the given node takes O(n) unless a pointer to it is already available. The doubly linked node's previous pointer supplies the predecessor directly, so the pointer updates take O(1) time. The cost is an extra pointer per node and more careful maintenance of both links. Option B is wrong because linked-list nodes need not be adjacent in memory, and options C and D do not describe the reason."
-    },
-    {
-      "id": 106,
-      "text": "In the System V AMD64 ABI, a function is defined as void func(int a, int b, int c, int d, int e, int f, int g, int h). At function entry with optimisation disabled (-O0), where are the seventh and eighth integer arguments (g and h) located relative to the frame pointer RBP after the standard prologue (push rbp; mov rbp, rsp) has executed?",
-      "options": [
-        {
-          "l": "a",
-          "t": "g at RBP+16, h at RBP+24",
-          "c": true
-        },
-        {
-          "l": "b",
-          "t": "g at RBP+8, h at RBP+16",
-          "c": false
-        },
-        {
-          "l": "c",
-          "t": "g at RBP-8, h at RBP-16",
-          "c": false
-        },
-        {
-          "l": "d",
-          "t": "g at RSP+8, h at RSP+16",
-          "c": false
-        }
-      ],
-      "sol": "The first six integer arguments (a-f) are passed in registers RDI, RSI, RDX, RCX, R8, R9. Arguments 7 and 8 (g, h) are pushed on the stack right-to-left by the caller, so g is at the lower address. At function entry, RSP points to the return address. After the prologue 'push rbp; mov rbp, rsp', the old RBP is at RBP (offset 0), the return address is at RBP+8. The stack arguments follow: g is at RBP+16 and h is at RBP+24."
-    },
-    {
-      "id": 107,
-      "text": "A recursive function written in C is compiled with GCC at -O2 for the System V AMD64 ABI. The recursive call is the final statement in the function, but the function accepts a variable number of arguments (variadic). Why will the compiler NOT perform tail-call optimisation (TCO) in this case?",
-      "options": [
-        {
-          "l": "a",
-          "t": "Variadic functions require a fixed stack frame layout to access arguments via va_list, which is incompatible with frame reuse.",
-          "c": true
-        },
-        {
-          "l": "b",
-          "t": "The System V AMD64 ABI explicitly forbids TCO for any function using the RBP register as a frame pointer.",
-          "c": false
-        },
-        {
-          "l": "c",
-          "t": "GCC only performs TCO at -O3 or higher, and -O2 is insufficient for recursive functions.",
-          "c": false
-        },
-        {
-          "l": "d",
-          "t": "The presence of a recursive call automatically disables TCO to prevent stack overflow detection logic from failing.",
-          "c": false
-        }
-      ],
-      "sol": "The lesson explicitly states that variadic functions inhibit tail-call optimisation. Variadic functions in the System V AMD64 ABI require a specific stack layout where register arguments are spilled to a 'register save area' on the stack so that va_start/va_arg can access them sequentially. Reusing the current frame via a jump (TCO) would corrupt this layout expected by the callee's va_list machinery, making correct argument access impossible."
-    },
-    {
-      "id": 108,
-      "text": "Floyd's cycle-finding algorithm (tortoise and hare) has detected a meeting point inside a cycle of a singly linked list. To find the entry node of the cycle, one pointer is reset to the head of the list. Both pointers then advance at the same speed (1 node per step). Why does this guarantee they meet at the cycle entry?",
-      "options": [
-        {
-          "l": "a",
-          "t": "The distance from the head to the cycle entry equals the distance from the meeting point to the cycle entry when traversing forward along the cycle.",
-          "c": true
-        },
-        {
-          "l": "b",
-          "t": "The meeting point is always exactly halfway around the cycle from the entry node, so moving both pointers synchronously aligns them at the entry.",
-          "c": false
-        },
-        {
-          "l": "c",
-          "t": "Resetting a pointer to the head effectively reverses the list traversal direction, causing the pointers to converge at the start of the loop.",
-          "c": false
-        },
-        {
-          "l": "d",
-          "t": "The tortoise pointer has traversed exactly half the distance of the hare, so the head and meeting point are equidistant from the cycle entry.",
-          "c": false
-        }
-      ],
-      "sol": "Let μ be the distance from head to cycle entry, and λ the cycle length. When they meet, the tortoise has moved μ + k steps (k < λ) and the hare 2(μ + k) = μ + k + mλ. Thus μ + k = mλ, so μ = mλ - k. This means the distance from head to entry (μ) equals the distance from the meeting point (k steps into cycle) to the entry moving forward (mλ - k steps). Advancing both at speed 1 from head and meeting point respectively makes them meet at the entry."
-    },
-    {
-      "id": 109,
-      "text": "A C program using glibc malloc repeatedly allocates and frees many small objects (e.g., 64 bytes each). The program's logical heap usage (live objects) remains stable, but the Resident Set Size (RSS) reported by the OS grows significantly over time. What is the primary allocator behaviour causing this?",
-      "options": [
-        {
-          "l": "a",
-          "t": "The allocator retains freed blocks in thread-local caches (tcache) and bins for reuse rather than returning them to the OS via munmap.",
-          "c": true
-        },
-        {
-          "l": "b",
-          "t": "Internal fragmentation from rounding up to power-of-two size classes causes each allocation to consume more physical pages than requested.",
-          "c": false
-        },
-        {
-          "l": "c",
-          "t": "External fragmentation scatters free blocks across the heap, forcing the allocator to request new arenas from the OS via mmap.",
-          "c": false
-        },
-        {
-          "l": "d",
-          "t": "The allocator fails to coalesce adjacent free blocks because boundary tags are corrupted by buffer overflows in the application.",
-          "c": false
-        }
-      ],
-      "sol": "Modern allocators like glibc use thread-local caches (tcache) and per-size-class bins to satisfy small allocations quickly without locks. When objects are freed, they are placed in these caches/bins for immediate reuse. The allocator does not immediately return the underlying pages to the OS (via munmap) because the cost of a system call and potential future page faults outweighs the benefit for small, frequently reused blocks. This retention of free memory in the heap causes RSS to remain high or grow even when the application's live data size is constant."
     }
   ],
   "poly-electrical/machines": [
@@ -364747,141 +364639,6 @@
         }
       ],
       "sol": "Indicated power is the power developed inside the engine cylinders from the pressure acting on the piston. Brake power is the useful power actually delivered at the shaft and is measured by a dynamometer. Part of the indicated power is consumed inside the engine by friction, pumping losses and driving auxiliaries. Therefore friction power = IP − BP is positive, BP is smaller than IP, and mechanical efficiency = BP/IP is less than unity."
-    },
-    {
-      "id": 106,
-      "text": "In a vapour-absorption refrigeration system using NH₃–water, why is a rectifier normally required between the generator and the condenser?",
-      "options": [
-        {
-          "l": "a",
-          "t": "To increase the pressure of the ammonia vapour before it enters the condenser",
-          "c": false
-        },
-        {
-          "l": "b",
-          "t": "To reduce the water vapour carried with the ammonia vapour leaving the generator",
-          "c": true
-        },
-        {
-          "l": "c",
-          "t": "To preheat the strong solution entering the generator using the weak solution leaving it",
-          "c": false
-        },
-        {
-          "l": "d",
-          "t": "To absorb the refrigerant vapour leaving the evaporator using the weak solution",
-          "c": false
-        }
-      ],
-      "sol": "The lesson states that in NH₃–water systems, water vapour tends to leave the generator with ammonia vapour due to the strong affinity but incomplete separation. A rectifier (and dephlegmator) is specifically used to return much of that water while allowing richer ammonia vapour to pass to the condenser. Without it, water would enter the condenser and evaporator, degrading performance and potentially causing blockages. The other options describe the solution heat exchanger, absorber, or compressor functions, not the rectifier."
-    },
-    {
-      "id": 107,
-      "text": "What is the fundamental thermodynamic distinction between vapour-compression and vapour-absorption refrigeration cycles regarding the temperature lift?",
-      "options": [
-        {
-          "l": "a",
-          "t": "Vapour compression uses a rectifier to achieve the lift, while absorption uses a solution pump",
-          "c": false
-        },
-        {
-          "l": "b",
-          "t": "Vapour compression buys the temperature lift mainly with shaft work, whereas absorption spends heat at the generator and rejects heat at the absorber and condenser",
-          "c": true
-        },
-        {
-          "l": "c",
-          "t": "Vapour compression operates with a higher COP because it uses electrical energy, while absorption uses thermal energy with a COP always below 1.0",
-          "c": false
-        },
-        {
-          "l": "d",
-          "t": "Vapour compression rejects heat only at the condenser, while absorption rejects heat at both the condenser and the generator",
-          "c": false
-        }
-      ],
-      "sol": "The lesson explicitly states the examiner's distinction: 'vapour compression buys the temperature lift mainly with shaft work, whereas absorption spends heat at the generator and rejects heat at the absorber and condenser.' This highlights the different energy inputs (work vs. heat) driving the cycle. Option A confuses components. Option C compares COP values incorrectly without primary energy context. Option D misstates the heat rejection locations (generator receives heat)."
-    },
-    {
-      "id": 108,
-      "text": "In a LiBr–water absorption chiller, if the solution becomes too concentrated for its operating temperature, what specific fault occurs that can block passages?",
-      "options": [
-        {
-          "l": "a",
-          "t": "Crystallisation of lithium bromide",
-          "c": true
-        },
-        {
-          "l": "b",
-          "t": "Freezing of the refrigerant water in the evaporator",
-          "c": false
-        },
-        {
-          "l": "c",
-          "t": "Corrosion of the absorber due to air leakage",
-          "c": false
-        },
-        {
-          "l": "d",
-          "t": "Rectifier flooding due to excessive water vapour carryover",
-          "c": false
-        }
-      ],
-      "sol": "The lesson directly states: 'If solution becomes too concentrated for its temperature, LiBr crystals can form and block passages, a fault called crystallisation.' This is a major operational limitation of LiBr–water systems. Option B describes the freezing limit of the refrigerant (water), which sets the minimum evaporator temperature, not a concentration fault. Option C is a consequence of air leakage, not concentration. Option D applies to NH₃–water systems, as LiBr–water does not require a rectifier."
-    },
-    {
-      "id": 109,
-      "text": "How does a higher octane number fuel affect the auto-ignition delay and knock tendency in a spark-ignition engine under standard test conditions?",
-      "options": [
-        {
-          "l": "a",
-          "t": "It shortens the auto-ignition delay, increasing knock tendency",
-          "c": false
-        },
-        {
-          "l": "b",
-          "t": "It lengthens the auto-ignition delay, decreasing knock tendency",
-          "c": true
-        },
-        {
-          "l": "c",
-          "t": "It has no effect on auto-ignition delay but reduces flame speed",
-          "c": false
-        },
-        {
-          "l": "d",
-          "t": "It shortens the auto-ignition delay, allowing higher compression ratios without knock",
-          "c": false
-        }
-      ],
-      "sol": "The lesson defines octane number as a measure of resistance to knock, assigning 100 to iso-octane and 0 to n-heptane. It explicitly states: 'A higher octane number means a longer auto-ignition delay under the specified test condition.' A longer delay allows the flame front to consume the end-gas before it auto-ignites, thereby suppressing knock. Options A and D incorrectly state the delay shortens. Option C is incorrect because the delay is the primary mechanism of knock resistance."
-    },
-    {
-      "id": 110,
-      "text": "During the ignition delay period in a diesel engine, what two processes occur that determine the magnitude of the subsequent premixed combustion spike?",
-      "options": [
-        {
-          "l": "a",
-          "t": "Physical: fuel vaporisation and mixing; Chemical: low-temperature reactions and radical formation",
-          "c": true
-        },
-        {
-          "l": "b",
-          "t": "Physical: air compression and heating; Chemical: fuel injection and atomisation",
-          "c": false
-        },
-        {
-          "l": "c",
-          "t": "Physical: flame propagation; Chemical: soot oxidation",
-          "c": false
-        },
-        {
-          "l": "d",
-          "t": "Physical: heat transfer to walls; Chemical: NOx formation",
-          "c": false
-        }
-      ],
-      "sol": "The lesson breaks the ignition delay into two parts: 'Part of the delay is physical: spray breakup, atomisation, vaporisation and mixing. The remainder is chemical: low-temperature reactions, radical formation and transition to rapid high-temperature reaction.' During a long delay, fuel accumulates and mixes (physical), and when ignition occurs, this prepared charge burns rapidly as the premixed spike. The other options describe processes occurring during compression, main combustion, or expansion strokes, not the ignition delay period."
     }
   ],
   "gate-st/probability-inference": [
@@ -366171,6 +365928,691 @@
         }
       ],
       "sol": "Using the law of propagation of uncertainty, for P = V²/R the sensitivity coefficients give u_P/P = √[(2 u_V/V)² + (u_R/R)²]. Substituting u_V/V = 1% and u_R/R = 2%: u_P/P = √[(2 × 1)² + (2)²] = √(4 + 4) = √8 ≈ 2.83%. Note that the voltage contribution is doubled because V is squared, so the two uncertainties add in quadrature rather than directly as 2% + 2% = 4%."
+    }
+  ],
+  "poly-civil/building-materials": [
+    {
+      "id": 101,
+      "text": "In the manufacture of bricks, what is the primary function of lime present in brick earth within the permissible limit of five percent?",
+      "options": [
+        {
+          "l": "a",
+          "t": "It imparts plasticity to the earth for moulding.",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "It acts as a flux, fusing silica particles together at kiln temperatures and binding the mass.",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "It prevents cracking, shrinking and warping of raw bricks during drying.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "It gives the characteristic red colour to the brick.",
+          "c": false
+        }
+      ],
+      "sol": "According to the lesson text, lime present in small quantities not exceeding five percent acts as a flux, fusing silica particles together at kiln temperatures and binding the mass. Alumina imparts plasticity (Option A), silica prevents cracking and warping (Option C), and iron oxide imparts the red colour (Option D)."
+    },
+    {
+      "id": 102,
+      "text": "As per IS 1077, what is the minimum average compressive strength specified for Class 10 bricks?",
+      "options": [
+        {
+          "l": "a",
+          "t": "3.5 N/mm²",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "5.0 N/mm²",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "7.5 N/mm²",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "10.0 N/mm²",
+          "c": true
+        }
+      ],
+      "sol": "The lesson states that bricks are classified as per IS 1077 based on compressive strength into classes designated by their average compressive strength in N/mm²: Class 35 (3.5), Class 50 (5.0), Class 75 (7.5), Class 100 (10.0), etc. Therefore, Class 100 bricks have a minimum average compressive strength of 10.0 N/mm²."
+    },
+    {
+      "id": 103,
+      "text": "Which Bogue's compound in Ordinary Portland Cement is primarily responsible for early strength development and generates the maximum heat of hydration?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Dicalcium Silicate (C₂S)",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Tricalcium Silicate (C₃S)",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Tricalcium Aluminate (C₃A)",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Tetracalcium Aluminoferrite (C₄AF)",
+          "c": false
+        }
+      ],
+      "sol": "The lesson text explicitly states that Tricalcium Silicate (C₃S) hydrates rapidly, is responsible for early strength development (first 28 days), and generates more heat of hydration. C₂S hydrates slowly and contributes to ultimate strength. C₃A reacts very fast with high heat but contributes little to strength. C₄AF hydrates rapidly but contributes very little to strength."
+    },
+    {
+      "id": 104,
+      "text": "As per IS 456 and IS 10262, what is the target mean compressive strength (f'ck) for M25 grade concrete if the standard deviation (σ) is 4.0 N/mm²?",
+      "options": [
+        {
+          "l": "a",
+          "t": "25.0 N/mm²",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "29.6 N/mm²",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "31.6 N/mm²",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "33.25 N/mm²",
+          "c": false
+        }
+      ],
+      "sol": "The target mean strength f'ck = fck + 1.65σ (for established standard deviation). For M25, fck = 25 N/mm². Given σ = 4.0 N/mm², f'ck = 25 + 1.65 × 4 = 25 + 6.6 = 31.6 N/mm². The alternative formula fck + X (where X is 5.5 for M25) gives 30.5 N/mm²; the higher value (31.6 N/mm²) is adopted."
+    },
+    {
+      "id": 105,
+      "text": "During the testing of cement as per IS 4031, what does the Le Chatelier apparatus specifically determine?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Initial and final setting time of cement.",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Fineness of cement by specific surface area.",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Soundness of cement due to free lime and magnesia.",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "Compressive strength of cement mortar cubes.",
+          "c": false
+        }
+      ],
+      "sol": "The lesson text lists the Le Chatelier apparatus under equipment calibration for cement testing and states that soundness is tested by Le Chatelier method (IS 4031 Part 3) and Autoclave method (IS 4031 Part 5) to detect unsoundness due to free lime and magnesia. Setting time is determined by Vicat apparatus (Option A), fineness by Blaine's air permeability or sieving (Option B), and compressive strength by testing mortar cubes (Option D)."
+    }
+  ],
+  "poly-electrical/circuits-wiring": [
+    {
+      "id": 101,
+      "text": "A copper resistor obeys Ohm's law only while its temperature remains sensibly constant. What is the fundamental reason for this limitation?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Resistivity of metals rises with temperature due to increased lattice vibrations scattering electrons.",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "The drift velocity of electrons becomes non-uniform at high temperatures.",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "The cross-sectional area of the conductor expands significantly, altering resistance.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "The number of free charge carriers decreases as temperature increases.",
+          "c": false
+        }
+      ],
+      "sol": "Ohm's law states V = IR for a metallic conductor at constant temperature. In metals, resistivity (ρ) has a positive temperature coefficient. As temperature rises, lattice vibrations increase, scattering electrons more strongly and increasing resistivity. Since R = ρl/A, resistance increases with temperature. If temperature is not constant, R changes with current (due to I²R heating), making the V-I relationship non-linear. The lesson explicitly states: 'Resistivity rises with temperature in metals because lattice vibrations scatter electrons more strongly' and 'even a copper resistor obeys the law only while its temperature remains sensibly constant'."
+    },
+    {
+      "id": 102,
+      "text": "In a domestic wiring circuit, lamps are connected in parallel across the supply voltage. What is the primary electrical reason for this practice?",
+      "options": [
+        {
+          "l": "a",
+          "t": "The equivalent resistance of the parallel combination is always smaller than the smallest individual resistance.",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Each lamp receives the full supply voltage and can be switched independently without affecting others.",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "The total current drawn from the supply is minimized compared to a series connection.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "The voltage division rule ensures each lamp gets a voltage proportional to its resistance.",
+          "c": false
+        }
+      ],
+      "sol": "The lesson states: 'This is the reason domestic lamps are wired in parallel and not in series: in parallel each appliance receives the full supply voltage and can be switched independently, whereas a series arrangement would make every lamp dim as soon as one more was added and would extinguish the whole circuit when a single filament failed.' In parallel, voltage across each branch is the same (V_supply). In series, current is same, voltage divides per V₁ = V × R₁/(R₁+R₂), so adding lamps reduces voltage per lamp. Also, one open filament breaks the series circuit."
+    },
+    {
+      "id": 103,
+      "text": "When applying the superposition theorem to a linear bilateral network containing multiple independent sources, what is the correct procedure for handling a voltage source when it is not the active source under consideration?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Replace it with an open circuit.",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Replace it with a short circuit.",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Leave it in the circuit with its internal resistance only.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Replace it with a current source of equivalent value.",
+          "c": false
+        }
+      ],
+      "sol": "The superposition theorem states that in a linear bilateral network, the response in any element is the algebraic sum of responses caused by each independent source acting alone. When considering one source, all other independent voltage sources are replaced by short circuits (zero voltage, zero internal resistance) and all other independent current sources are replaced by open circuits (zero current, infinite internal resistance). Dependent sources remain active. The lesson states: 'The superposition theorem... applies only to linear bilateral networks.' The replacement rules are standard network theory procedure derived from the definition of ideal sources."
+    },
+    {
+      "id": 104,
+      "text": "A series RLC circuit is operating at resonance. If the resistance is 10 Ω, inductance is 0.1 H, and capacitance is 10 μF, what is the voltage across the capacitor if the supply voltage is 100 V?",
+      "options": [
+        {
+          "l": "a",
+          "t": "100 V",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "316 V",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "1000 V",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "3160 V",
+          "c": false
+        }
+      ],
+      "sol": "At series resonance, X_L = X_C. Resonant frequency ω₀ = 1/√(LC) = 1/√(0.1 × 10×10⁻⁶) = 1/√(10⁻⁶) = 1000 rad/s. X_C = 1/(ω₀C) = 1/(1000 × 10×10⁻⁶) = 100 Ω. Quality factor Q = X_C/R = 100/10 = 10. At resonance, voltage across capacitor V_C = Q × V_supply = 10 × 100 = 1000 V. The lesson states: 'Since the voltages across L and C individually can be many times the supply voltage, series resonance is called a voltage-magnification effect.' The magnification factor is Q."
+    },
+    {
+      "id": 105,
+      "text": "A balanced three-phase star-connected load is supplied from a 400 V, 50 Hz three-phase supply. What is the magnitude of the phase voltage and the phase angle between line voltage and corresponding phase voltage?",
+      "options": [
+        {
+          "l": "a",
+          "t": "231 V, line voltage lags phase voltage by 30°",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "231 V, line voltage leads phase voltage by 30°",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "400 V, line voltage leads phase voltage by 30°",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "693 V, line voltage leads phase voltage by 30°",
+          "c": false
+        }
+      ],
+      "sol": "In a star connection, line voltage V_L = √3 × V_ph. Given V_L = 400 V, V_ph = 400/√3 ≈ 230.94 V ≈ 231 V. The lesson states: 'the line voltage is the phasor difference of two phase voltages and therefore V_L = √3 V_ph, leading the corresponding phase voltage by 30°.' Phasor diagram: V_RY = V_RN - V_YN. V_RN is reference. V_YN lags by 120°. V_RY = V_RN - V_YN = V_ph∠0° - V_ph∠-120° = √3 V_ph∠30°. Thus line voltage leads phase voltage by 30°."
+    }
+  ],
+  "poly-electronics/devices-circuits": [
+    {
+      "id": 101,
+      "text": "In a silicon PN junction at thermal equilibrium, the built-in potential barrier Vbi typically ranges from 0.6 V to 0.8 V. What primarily determines the exact value of Vbi within this range?",
+      "options": [
+        {
+          "l": "a",
+          "t": "The cross-sectional area of the junction",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "The doping concentrations on the p-side and n-side",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "The ambient temperature only",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "The type of crystal lattice structure",
+          "c": false
+        }
+      ],
+      "sol": "The built-in potential Vbi is given by Vbi = VT ln(NA ND / ni²), where NA and ND are the acceptor and donor doping concentrations, ni is the intrinsic carrier concentration, and VT is the thermal voltage. While temperature affects VT and ni, the primary factor causing Vbi to vary between 0.6 V and 0.8 V for silicon at a fixed temperature (300 K) is the specific doping levels on either side of the junction. Higher doping increases the concentration gradient, leading to a larger diffusion current and thus a higher equilibrium barrier potential. The cross-sectional area affects total current but not the potential barrier height, and the lattice structure is constant for silicon."
+    },
+    {
+      "id": 102,
+      "text": "A Zener diode with a breakdown voltage of 5.6 V is used in a voltage regulator circuit. The datasheet specifies a Zener impedance Zz of 10 Ω at the test current Izt. If the Zener current changes by 20 mA due to a load variation, what is the approximate change in the output voltage across the diode?",
+      "options": [
+        {
+          "l": "a",
+          "t": "0.2 V",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "0.02 V",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "2 V",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "0.56 V",
+          "c": false
+        }
+      ],
+      "sol": "The dynamic resistance (Zener impedance) Zz relates the change in Zener voltage to the change in Zener current: ΔVz = Zz × ΔIz. Given Zz = 10 Ω and ΔIz = 20 mA = 0.02 A, the voltage change is ΔVz = 10 Ω × 0.02 A = 0.2 V. This represents the degradation in load regulation caused by the non-zero impedance of the Zener diode. The breakdown voltage (5.6 V) sets the nominal operating point but does not determine the incremental voltage change for a given current change."
+    },
+    {
+      "id": 103,
+      "text": "For a BJT in common-emitter configuration, the collector current IC is 2 mA at room temperature (VT ≈ 26 mV). What is the approximate value of the small-signal transconductance gm?",
+      "options": [
+        {
+          "l": "a",
+          "t": "77 mS",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "7.7 mS",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "77 μS",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "0.77 mS",
+          "c": false
+        }
+      ],
+      "sol": "The small-signal transconductance of a BJT is defined as gm = IC / VT. Substituting the given values: IC = 2 mA = 0.002 A and VT = 26 mV = 0.026 V. Therefore, gm = 0.002 / 0.026 ≈ 0.0769 S = 76.9 mS ≈ 7.7 mS. This parameter is crucial for determining the voltage gain of a common-emitter amplifier (Av ≈ -gm RC) and depends directly on the DC bias current IC."
+    },
+    {
+      "id": 104,
+      "text": "An LM317 adjustable voltage regulator is configured with R1 = 240 Ω and R2 = 1.2 kΩ. What is the nominal output voltage Vout? (Reference voltage Vref = 1.25 V)",
+      "options": [
+        {
+          "l": "a",
+          "t": "5.0 V",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "7.5 V",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "10.0 V",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "12.5 V",
+          "c": false
+        }
+      ],
+      "sol": "The output voltage of an LM317 is set by the formula Vout = Vref (1 + R2/R1), where Vref = 1.25 V is the reference voltage between the Output and Adjust terminals. Substituting the given resistor values: R2/R1 = 1200 Ω / 240 Ω = 5. Therefore, Vout = 1.25 V × (1 + 5) = 1.25 V × 6 = 7.5 V. The constant current through R1 (Iref ≈ 1.25 V / 240 Ω ≈ 5.2 mA) flows through R2, creating the additional voltage drop required to set the output."
+    },
+    {
+      "id": 105,
+      "text": "In a buck converter operating in continuous conduction mode (CCM) with an input voltage Vin = 24 V and a duty cycle D = 0.4, what is the theoretical average output voltage Vout, assuming ideal components?",
+      "options": [
+        {
+          "l": "a",
+          "t": "9.6 V",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "14.4 V",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "6.0 V",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "40.0 V",
+          "c": false
+        }
+      ],
+      "sol": "For an ideal buck converter in continuous conduction mode, the voltage conversion ratio is Vout / Vin = D, where D is the duty cycle of the switch. Therefore, Vout = D × Vin. Substituting the given values: Vout = 0.4 × 24 V = 9.6 V. This relationship holds because the average voltage across the inductor must be zero in steady state, forcing the output voltage to equal the average input voltage applied to the LC filter, which is D × Vin. The switching frequency and component values affect ripple but not the average DC output voltage in CCM."
+    }
+  ],
+  "poly-metallurgy/physical-metallurgy": [
+    {
+      "id": 101,
+      "text": "A polycrystalline metal specimen with an average grain diameter of 0.04 mm has a yield strength of 200 MPa. If the grain size is refined to 0.01 mm through controlled solidification and the material constants σ₀ and k remain unchanged, what is the new yield strength according to the Hall-Petch relationship?",
+      "options": [
+        {
+          "l": "a",
+          "t": "250 MPa",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "300 MPa",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "350 MPa",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "400 MPa",
+          "c": true
+        }
+      ],
+      "sol": "The Hall-Petch equation is σy = σ₀ + k·d⁻¹ᐟ². For d₁ = 0.04 mm, d₁⁻¹ᐟ² = 1/√0.04 = 5 mm⁻¹ᐟ². For d₂ = 0.01 mm, d₂⁻¹ᐟ² = 1/√0.01 = 10 mm⁻¹ᐟ². The term k·d⁻¹ᐟ² doubles when grain size decreases from 0.04 to 0.01 mm. Let the initial strengthening contribution be Δσ₁ = k·5. The new contribution is Δσ₂ = k·10 = 2Δσ₁. Initial σy₁ = σ₀ + Δσ₁ = 200 MPa. New σy₂ = σ₀ + 2Δσ₁ = (σ₀ + Δσ₁) + Δσ₁ = 200 + Δσ₁. Since σ₀ is the friction stress (typically 50-100 MPa for mild steel), Δσ₁ ≈ 100-150 MPa. Thus σy₂ ≈ 300-350 MPa. Using typical values: if σ₀ = 50 MPa, then k·5 = 150 → k = 30. New σy = 50 + 30·10 = 350 MPa. If σ₀ = 75 MPa, k·5 = 125 → k = 25. New σy = 75 + 25·10 = 325 MPa. The closest standard option is 350 MPa."
+    },
+    {
+      "id": 102,
+      "text": "During the solidification of a pure metal, the critical radius of a stable nucleus (r*) is determined by the balance between volume free energy reduction and surface energy increase. If the undercooling (ΔT) is doubled while the latent heat of fusion and solid-liquid interfacial energy remain constant, how does the critical radius change?",
+      "options": [
+        {
+          "l": "a",
+          "t": "It doubles",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "It halves",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "It quadruples",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "It reduces to one-fourth",
+          "c": false
+        }
+      ],
+      "sol": "The critical radius for homogeneous nucleation is given by r* = 2γSL / ΔGv, where γSL is the solid-liquid interfacial energy and ΔGv is the volume free energy change. The volume free energy change is approximated by ΔGv ≈ ΔHf·ΔT / Tm, where ΔHf is the latent heat of fusion, ΔT is the undercooling (Tm - T), and Tm is the melting temperature. Since ΔHf, γSL, and Tm are constant, ΔGv is directly proportional to ΔT. Therefore, r* is inversely proportional to ΔT (r* ∝ 1/ΔT). If undercooling ΔT is doubled, the critical radius r* becomes half of its original value."
+    },
+    {
+      "id": 103,
+      "text": "A eutectoid steel is austenitized and then cooled rapidly to 600°C and held isothermally. After a certain time, the microstructure consists of a fine mixture of ferrite and cementite with a lamellar spacing of approximately 0.1 μm. Referring to the TTT diagram for eutectoid steel, which transformation product and approximate holding time correspond to this microstructure?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Coarse pearlite, 10 seconds",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Fine pearlite, 10 seconds",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Upper bainite, 100 seconds",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Lower bainite, 1000 seconds",
+          "c": false
+        }
+      ],
+      "sol": "The TTT diagram for eutectoid steel shows a 'C-curve' with the nose at approximately 550°C. At 600°C (above the nose), the transformation product is pearlite. The interlamellar spacing (λ) of pearlite decreases with decreasing transformation temperature (increasing undercooling). At 600°C (just below A1 ≈ 727°C), the undercooling is small (~127°C), resulting in coarse pearlite with large spacing (typically > 0.5 μm). As temperature decreases towards the nose (550°C), spacing refines. A spacing of 0.1 μm indicates fine pearlite formed at a lower temperature (near 550-600°C range but closer to the nose). At 600°C, the transformation start time is very short, typically 1-10 seconds. Fine pearlite forms at temperatures just above the nose (approx 550-600°C) with start times around 1-10 seconds. Coarse pearlite forms at higher temperatures (650-700°C) with longer times. Upper bainite forms below the nose (350-550°C) with a feathery morphology, not lamellar. Lower bainite forms at even lower temperatures. Therefore, fine pearlite at ~10 seconds is the correct match for a lamellar structure of 0.1 μm spacing formed at 600°C."
+    },
+    {
+      "id": 104,
+      "text": "A Brinell hardness test on a steel casting uses a 10 mm tungsten carbide ball under a 3000 kgf load. The measured indentation diameter is 4.0 mm. If the same material is tested using the Vickers method with a 30 kgf load, yielding a diagonal length of 0.5 mm, what is the approximate ratio of the Brinell Hardness Number (HB) to the Vickers Hardness Number (HV)?",
+      "options": [
+        {
+          "l": "a",
+          "t": "0.95",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "1.00",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "1.05",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "1.10",
+          "c": false
+        }
+      ],
+      "sol": "Calculate HB: HB = 2P / [πD(D - √(D² - d²))]. P = 3000 kgf, D = 10 mm, d = 4.0 mm. √(100 - 16) = √84 ≈ 9.165. Denominator = π × 10 × (10 - 9.165) = 31.416 × 0.835 ≈ 26.23. HB = 6000 / 26.23 ≈ 228.7. Calculate HV: HV = 1.8544 P / d² (for Vickers pyramid 136°). P = 30 kgf, d = 0.5 mm. d² = 0.25. HV = 1.8544 × 30 / 0.25 = 55.632 / 0.25 = 222.5. Ratio HB/HV = 228.7 / 222.5 ≈ 1.028. For homogeneous steels in the range 200-300 HB, HB and HV are nearly identical (ratio ≈ 1.00). The slight calculated difference (1.028) arises from measurement precision and the different indentation geometries/loads. Standard conversion tables show HB ≈ HV for this range. The closest option is 1.00."
+    },
+    {
+      "id": 105,
+      "text": "A pressure vessel fabricated from a low-carbon ferritic steel (BCC) must operate at -20°C. The Charpy V-Notch impact test results at various temperatures show 80 J at 0°C, 40 J at -20°C, and 15 J at -40°C. The fracture appearance at -20°C shows 50% fibrous (ductile) and 50% cleavage (brittle) fracture surface. Based on ASME code criteria referencing the Fracture Appearance Transition Temperature (FATT), is this material acceptable for the design temperature?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Yes, because the absorbed energy at -20°C exceeds the minimum 27 J requirement.",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "No, because the FATT (50% fibrous) coincides with the design temperature, indicating high risk of brittle fracture.",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Yes, because the ductile-to-brittle transition temperature (DBTT) defined by energy is below -40°C.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "No, because ferritic steels are prohibited below 0°C by ASME codes regardless of impact values.",
+          "c": false
+        }
+      ],
+      "sol": "The Fracture Appearance Transition Temperature (FATT) is defined as the temperature at which the fracture surface shows 50% fibrous (ductile) and 50% cleavage (brittle) appearance. The problem states this occurs at -20°C. ASME Boiler and Pressure Vessel Code (Section VIII) generally requires that the design minimum temperature be at or above the FATT (or NDTT - Nil Ductility Transition Temperature) for ferritic steels to ensure adequate toughness and avoid brittle fracture. If the design temperature (-20°C) equals the FATT (-20°C), the material is at the boundary of the transition zone where fracture behavior is unpredictable and the risk of cleavage initiation is high. Codes typically require a margin (e.g., design temp > FATT). Therefore, the material is not acceptable because the FATT coincides with the design temperature. Option A is incorrect because energy criteria (e.g., 27 J) are supplementary; FATT governs fracture mode. Option C is incorrect as DBTT (energy based) is near -20°C (40J), not -40°C. Option D is false; ferritic steels are allowed at low temperatures with proper impact testing."
+    }
+  ],
+  "instrumentation/control-instrumentation": [
+    {
+      "id": 101,
+      "text": "In a standard feedback control loop, which component is responsible for converting the process variable into a standardized signal such as 4–20 mA or a digital fieldbus protocol?",
+      "options": [
+        {
+          "l": "a",
+          "t": "The controller",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "The final control element",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "The primary sensing element or transmitter",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "The process itself",
+          "c": false
+        }
+      ],
+      "sol": "The lesson text explicitly states in Section 1.2: 'The transmitter detects the process variable—such as pressure, temperature, level, or flow—and converts it into a standardized signal, typically a 4–20 mA direct current loop or a digital fieldbus protocol like FOUNDATION Fieldbus or PROFIBUS PA.' The controller executes the algorithm, the final control element modulates the flow, and the process is the physical plant."
+    },
+    {
+      "id": 102,
+      "text": "According to the Ziegler-Nichols closed-loop (ultimate gain) tuning method, if the ultimate gain (Ku) is 10 and the ultimate period (Pu) is 30 seconds, what is the calculated integral time (Ti) for a PID controller?",
+      "options": [
+        {
+          "l": "a",
+          "t": "7.5 seconds",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "15 seconds",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "30 seconds",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "60 seconds",
+          "c": false
+        }
+      ],
+      "sol": "The Ziegler-Nichols closed-loop tuning rules for a PID controller specify the integral time (Ti) as Pu / 2. Given the ultimate period Pu = 30 seconds, the calculation is Ti = 30 / 2 = 15 seconds. The proportional gain Kc would be 0.6 Ku (6.0) and the derivative time Td would be Pu / 8 (3.75 s)."
+    },
+    {
+      "id": 103,
+      "text": "In the Purdue Model (ISA-95 / IEC 62443) for IACS cybersecurity segmentation, which level corresponds to the 'Area Supervisory' layer containing SCADA servers and HMIs?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Level 0",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Level 1",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Level 2",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "Level 3",
+          "c": false
+        }
+      ],
+      "sol": "The lesson text in Section 4.3 explicitly defines the Purdue Model levels: 'Level 0 (process), Level 1 (basic control: PLC/RTU), Level 2 (area supervisory: SCADA servers/HMI), Level 3 (site operations: historian, MES), Level 4 (enterprise logistics).' Therefore, Level 2 is the correct designation for the Area Supervisory layer."
+    },
+    {
+      "id": 104,
+      "text": "A Safety Instrumented Function (SIF) is required to achieve SIL 2. If the target Probability of Failure on Demand (PFDavg) for SIL 2 is 0.01 to 0.001, and the SIF architecture uses a 1oo2 (one-out-of-two) voting configuration for the final elements, what is the primary effect of this voting logic on the system's PFDavg compared to a single final element (1oo1), assuming identical component failure rates and proof test intervals?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Increases PFDavg due to increased complexity",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Decreases PFDavg due to redundancy",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Has no effect on PFDavg",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Makes PFDavg calculation impossible",
+          "c": false
+        }
+      ],
+      "sol": "A 1oo2 voting configuration for final elements provides redundancy; the SIF fails dangerously only if *both* final elements fail to operate on demand. Since the probability of two independent components failing simultaneously is the product of their individual probabilities (approx.), the overall PFDavg is significantly reduced (improved) compared to a 1oo1 architecture, assuming common cause failure (β factor) is managed. This is the fundamental principle of hardware fault tolerance (HFT) in IEC 61508/61511."
+    },
+    {
+      "id": 105,
+      "text": "Which data compression algorithm is specifically mentioned in the lesson as being used by a SCADA historian to store only significant changes in time-series data, achieving compression ratios of 10:1 to 100:1?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Swinging door",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "Fast Fourier Transform",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Run-Length Encoding",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Huffman Coding",
+          "c": false
+        }
+      ],
+      "sol": "Section 4.3 states: 'The historian compresses time-series data using algorithms like swinging door, Box-Car, or adaptive deadband, storing only significant changes to achieve 10:1 to 100:1 compression ratios while preserving fidelity for trend analysis, regulatory reporting, and advanced analytics.' Swinging door is explicitly listed as one of the primary algorithms used for this purpose in process historians."
     }
   ]
 }
