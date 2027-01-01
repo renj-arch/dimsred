@@ -68,6 +68,8 @@ jobs:
 
       # Hard facts must not depend on a model. Fail BEFORE the audit if a
       # canonical fact (SEBI T+1 dates, DPDP section numbers, ...) regressed.
+      - name: Repair course-data conflict markers
+        run: node scripts/repair-course-data-markers.js || true
       - name: Canonical facts (deterministic)
         run: node scripts/check-canonical-facts.js
 
