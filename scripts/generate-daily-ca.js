@@ -106,6 +106,7 @@ async function main() {
   const touched = [];
   for (const target of targets) {
     if (budgetLeft <= 0) break;
+    if (!dates[target] || !dates[target].length) { console.log('generate-daily-ca: no PIB items for ' + target); continue; }
     const todo = dates[target].filter((it) => it && it.title && !state.items[hash(it.link || it.title)]);
     if (!todo.length) continue;
     const olSeen = new Set((ol.days[target] || []).map((l) => clean(l.en).toLowerCase()));
