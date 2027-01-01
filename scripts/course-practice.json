@@ -366613,6 +366613,141 @@
         }
       ],
       "sol": "Section 4.3 states: 'The historian compresses time-series data using algorithms like swinging door, Box-Car, or adaptive deadband, storing only significant changes to achieve 10:1 to 100:1 compression ratios while preserving fidelity for trend analysis, regulatory reporting, and advanced analytics.' Swinging door is explicitly listed as one of the primary algorithms used for this purpose in process historians."
+    },
+    {
+      "id": 106,
+      "text": "A Smith predictor splits the FOPDT model into delay-free Gm(s) = Km/(τm s + 1) and delayed Gm(s)e^(-θm s), both driven by u. The PID receives y_pred = y + Gm(s)u - Gm(s)e^(-θm s)u. Under a perfect model, the PID loop characteristic equation becomes:",
+      "options": [
+        {
+          "l": "a",
+          "t": "1 + C(s)Gm(s)e^(-θs) = 0",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "1 + C(s)Gm(s) = 0, with the delay moved outside the characteristic equation",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "1 + C(s)Gm(s)e^(+θm s) = 0",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "C(s)Gp(s) = 1, with no model in the loop",
+          "c": false
+        }
+      ],
+      "sol": "Step 1: The internal model is split into a delay-free part Gm(s) and a delayed part Gm(s)e^(-θm s), both simulated from u. Step 2: The correction Gm(s)u - Gm(s)e^(-θm s)u removes the effect of delay from the feedback calculation. Step 3: Under a perfect model, y equals the delayed model output, so y_pred reduces to the delay-free model response. Hence the PID sees 1 + C(s)Gm(s) = 0, with e^(-θs) outside the characteristic equation."
+    },
+    {
+      "id": 107,
+      "text": "For a perfect-model Smith predictor, Y/R = [C(s)Gm(s)/(1 + C(s)Gm(s))]e^(-θs). What is the physical consequence for a setpoint change?",
+      "options": [
+        {
+          "l": "a",
+          "t": "The transport delay is removed from the plant, so the measured output responds immediately",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "The loop remains oscillatory whenever θ is comparable to τ",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "An aggressive, well-damped delay-free response is followed by the unavoidable transport delay",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "Integral action is eliminated because prediction supplies the steady-state gain",
+          "c": false
+        }
+      ],
+      "sol": "Step 1: The term C(s)Gm(s)/(1 + C(s)Gm(s)) is the designed delay-free closed-loop response. Step 2: It is multiplied by e^(-θs), representing physical transport delay in the plant. Step 3: Therefore the controller can be tuned aggressively as though the plant were delay-free, but the actual output still arrives after θ. The predictor removes phase lag from the feedback calculation, not from the plant."
+    },
+    {
+      "id": 108,
+      "text": "A Smith predictor is applied to a plant with a load disturbance entering between the manipulated input and the sensor. How can the predictor respond to this disturbance?",
+      "options": [
+        {
+          "l": "a",
+          "t": "It simulates the disturbance in advance from u and cancels it before it reaches the sensor",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "It removes the disturbance delay, so rejection begins at the instant of entry",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "It increases the plant gain to saturate the actuator until the disturbance passes",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "It cannot react until the disturbance effect is measured; prediction helps setpoint and manipulated-input moves that the model can simulate",
+          "c": true
+        }
+      ],
+      "sol": "Step 1: The predictor simulates consequences of the known manipulated input u using Gm(s) and Gm(s)e^(-θm s). Step 2: A load disturbance is unknown to the model, so it cannot be simulated in advance. Step 3: No feedback scheme can respond until the disturbance effect reaches the sensor and appears in y. Step 4: Prediction therefore helps setpoint and manipulated-input moves, then measurement-based correction takes over for disturbances."
+    },
+    {
+      "id": 109,
+      "text": "An aggressively tuned Smith predictor has a dead-time model error δθ, with gain and time constant correct. What is the main robustness consequence?",
+      "options": [
+        {
+          "l": "a",
+          "t": "A residual phase error ω·δθ can destabilise aggressive tuning or produce ringing, so a robustness filter or bandwidth restriction is used",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "Dead-time error has no effect provided the gain is correct, while gain error is always more violent",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Integral action automatically recalculates θm and eliminates the mismatch",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Dead-time error causes only a steady-state bias and never affects stability",
+          "c": false
+        }
+      ],
+      "sol": "Step 1: Perfect cancellation depends on model gain, time constant and dead time. Step 2: A dead-time error δθ leaves residual phase error ω·δθ in the loop, growing with frequency. Step 3: Because the PID was tuned aggressively for a delay-free model, this modest mismatch can destabilise the loop or cause long ringing. Step 4: Industrial designs therefore add a robustness filter or restrict inner-loop bandwidth."
+    },
+    {
+      "id": 110,
+      "text": "A step test fitted to FOPDT form gives Kp, τ and θ for a loop. When is a Smith predictor preferred over ordinary PID tuning?",
+      "options": [
+        {
+          "l": "a",
+          "t": "When θ/τ is very small, because ordinary PID cannot handle delay-free plants",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "When θ/τ approaches or exceeds unity, whereas for small θ/τ ordinary PID is simpler and safer",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "When θ = 0, to add phase lag to stabilise the loop",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "When model parameters cannot be identified, because the predictor needs no model",
+          "c": false
+        }
+      ],
+      "sol": "Step 1: A step or relay test fitted to FOPDT form supplies Kp, τ and θ. Step 2: The ratio θ/τ is the first diagnostic for delay dominance. Step 3: If θ/τ is small, ordinary PID tuning is simpler and safer and avoids model-mismatch risk. Step 4: If θ/τ approaches or exceeds unity, consider a Smith predictor, a Dahlin-type digital compensator, or deliberately conservative PI with integral time stretched by the delay."
     }
   ],
   "gate-st/sampling-stochastic": [
