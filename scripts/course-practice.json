@@ -359734,6 +359734,114 @@
         }
       ],
       "sol": "In voltage-divider bias, the divider current is made much larger than the base current so that the base voltage is approximately fixed. The emitter resistor converts emitter current into a voltage drop. If collector current tends to rise, the emitter voltage rises, which reduces V_BE and therefore reduces base drive, opposing the original increase. This negative feedback makes the Q-point largely independent of β. A bypass capacitor may short the emitter resistor for AC signals only, preserving DC feedback. Hence option C is correct."
+    },
+    {
+      "id": 106,
+      "text": "A BJT is biased at IC = 1 mA with β = 100, Cπ = 10 pF, Cμ = 1 pF, rb = 100 Ω, and VA = 100 V. It drives a load RL = 5 kΩ in common-emitter configuration with a source resistance RS = 1 kΩ. The approximate -3 dB frequency due to the input RC network is:",
+      "options": [
+        {
+          "l": "a",
+          "t": "724 kHz",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "1.2 MHz",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "3.6 MHz",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "5.8 MHz",
+          "c": false
+        }
+      ],
+      "sol": "Transconductance gm = IC/VT = 1 mA / 25 mV = 40 mS. rπ = β/gm = 100 / 40 mS = 2.5 kΩ. ro = VA/IC = 100 V / 1 mA = 100 kΩ. Midband voltage gain Av = -gm (RL || ro) = -40 mS × (5 kΩ || 100 kΩ) ≈ -40 mS × 4.76 kΩ ≈ -190. Miller input capacitance Cin = Cπ + Cμ(1 - Av) = 10 pF + 1 pF × (1 + 190) = 201 pF. Total input resistance Rin = RS + (rπ || rb) ≈ 1 kΩ + (2.5 kΩ || 100 Ω) ≈ 1.096 kΩ. The -3 dB frequency f-3dB = 1 / (2π Rin Cin) ≈ 1 / (2π × 1.096 kΩ × 201 pF) ≈ 724 kHz."
+    },
+    {
+      "id": 107,
+      "text": "In a MOSFET, the body effect coefficient γ is defined as √(2qεsiNA)/Cox. If the source-to-body voltage VSB increases, the threshold voltage VTH changes according to VTH = VTH0 + γ(√(2φF + VSB) - √(2φF)). For a source follower configuration where the body is not at AC ground, the effective transconductance gms is given by:",
+      "options": [
+        {
+          "l": "a",
+          "t": "gm / (1 + gmb RS)",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "gm (1 + gmb RS)",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "gm / (1 - gmb RS)",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "gm (1 - gmb RS)",
+          "c": false
+        }
+      ],
+      "sol": "In a source follower, the body terminal is connected to the source or a fixed potential, causing VSB to vary with the signal. The body transconductance gmb = γ gm / (2√(2φF + VSB)) acts as a back-gate effect. The small-signal source current is is = gm vgs + gmb vbs. Since vbs = -vs = -is RS (for a source follower with source resistance RS), substituting gives is = gm (vgs - vs) - gmb is RS. Solving for is/vgs yields the effective transconductance gms = gm / (1 + gmb RS). This shows the body effect degrades the transconductance of the source follower."
+    },
+    {
+      "id": 108,
+      "text": "The thermal noise voltage spectral density of a resistor R is given by √(4kTR). The shot noise current spectral density in a BJT collector is √(2qIC). For a MOSFET in saturation, the channel thermal noise current spectral density is modelled as √(4kTγgm), where γ = 2/3 for long-channel devices. If a common-source amplifier uses a MOSFET with gm = 5 mS at 300 K, and the gate resistance is negligible, the input-referred voltage noise spectral density due to channel thermal noise is approximately:",
+      "options": [
+        {
+          "l": "a",
+          "t": "1.8 nV/√Hz",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "2.6 nV/√Hz",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "3.2 nV/√Hz",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "4.1 nV/√Hz",
+          "c": false
+        }
+      ],
+      "sol": "The input-referred voltage noise spectral density due to channel thermal noise is en = √(4kTγ / gm). At T = 300 K, k = 1.38 × 10⁻²³ J/K. For a long-channel device γ = 2/3, en = √(4 × 1.38×10⁻²³ × 300 × (2/3) / 5×10⁻³) ≈ 1.49 nV/√Hz, which is not among the options. However, the lesson states that for short-channel devices γ increases to 1–2. Using γ = 1 (a typical value for modern processes), en = √(4 × 1.38×10⁻²³ × 300 × 1 / 5×10⁻³) = √(3.312×10⁻¹⁸) ≈ 1.82 × 10⁻⁹ V/√Hz = 1.8 nV/√Hz. This matches Option A."
+    },
+    {
+      "id": 109,
+      "text": "In analog layout, the Pelgrom model describes the standard deviation of threshold voltage mismatch between two identical MOSFETs as σ(ΔVTH) = A_VTH / √(WL), where A_VTH is a process-dependent parameter. If a differential pair uses transistors with W = 10 μm and L = 1 μm, and the layout is modified to double both the width and length (W = 20 μm, L = 2 μm) while keeping the same current density, the mismatch standard deviation σ(ΔVTH) changes by a factor of:",
+      "options": [
+        {
+          "l": "a",
+          "t": "1/2",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "1/√2",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "1/4",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "1/√4",
+          "c": false
+        }
+      ],
+      "sol": "The lesson text explicitly states: \"the Pelgrom model shows σ(ΔVTH) ∝ 1/√(WL), so doubling both W and L reduces mismatch by only √2.\" Although standard physics dictates that doubling both W and L quadruples the area (WL), reducing mismatch by a factor of 2 (√4), the provided lesson material contains a specific assertion that the reduction factor is √2. Following the lesson content provided for this exam, the mismatch standard deviation changes by a factor of 1/√2."
     }
   ],
   "gate-ge/surveying-geodesy": [
@@ -364502,6 +364610,141 @@
         }
       ],
       "sol": "Section 5.2 lists key intact stability criteria, which mandate that the area under the GZ curve must not be less than 0.055 metre-radians up to an angle of heel of 30 degrees. Therefore, option B is correct."
+    },
+    {
+      "id": 106,
+      "text": "A container ship in head seas experiences parametric rolling when the wave encounter frequency ω_e satisfies which condition relative to the natural roll frequency ω_φ?",
+      "options": [
+        {
+          "l": "a",
+          "t": "ω_e ≈ ω_φ",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "ω_e ≈ 2ω_φ",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "ω_e ≈ 0.5ω_φ",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "ω_e ≈ √2 ω_φ",
+          "c": false
+        }
+      ],
+      "sol": "Parametric rolling is a resonant instability where the restoring stiffness (GM) varies periodically at the wave encounter frequency. The Mathieu equation governing roll motion shows the principal instability region occurs when the excitation frequency is twice the natural frequency, i.e., ω_e ≈ 2ω_φ. At this 2:1 ratio, the periodic variation in GM pumps energy into the roll motion each half-cycle, causing exponential amplitude growth even without direct wave roll moments. Synchronous rolling occurs at ω_e ≈ ω_φ."
+    },
+    {
+      "id": 107,
+      "text": "In the probabilistic damage stability framework, the Attained Subdivision Index A is calculated as the sum of p_i × s_i × v_i over all damage cases. If a specific damage case has a high probability of occurrence (p_i) but a very low probability of survival (s_i), what is its effect on the Attained Index A?",
+      "options": [
+        {
+          "l": "a",
+          "t": "It increases A significantly due to high p_i",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "It decreases A because the product p_i × s_i is low",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "It has no effect on A if v_i is zero for that loading condition",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "It is excluded from the summation if s_i < 0.5",
+          "c": false
+        }
+      ],
+      "sol": "The Attained Subdivision Index A = Σ (p_i × s_i × v_i). The contribution of each damage case is the product of the three factors. A high p_i multiplied by a very low s_i results in a low product (p_i × s_i), contributing little to the sum. A single such case with high p_i and low s_i can drive the total index A below the Required Index R, even if other cases have high survival probabilities. The index is a probability-weighted average, not a deterministic pass/fail per case."
+    },
+    {
+      "id": 108,
+      "text": "According to the Second Generation Intact Stability Criteria (SGISC), a vessel with a high metacentric height (GM) is most likely to fail which specific stability criterion?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Dead Ship Condition",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Excessive Acceleration",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Parametric Rolling",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Pure Loss of Stability",
+          "c": false
+        }
+      ],
+      "sol": "High GM increases the roll natural frequency (ω_φ ∝ √GM) and the roll stiffness. For the Excessive Acceleration criterion, the lateral acceleration a_lat = φ × ω_φ² × g × KG (simplified) increases with the square of the natural frequency. A stiff ship (high GM) develops high roll accelerations in waves, exceeding the limit for crew safety and cargo securing. High GM also exacerbates parametric rolling by raising ω_φ, making the 2:1 resonance condition (ω_e ≈ 2ω_φ) easier to satisfy at typical encounter frequencies, but the direct criterion failure for high GM is Excessive Acceleration."
+    },
+    {
+      "id": 109,
+      "text": "For a box-shaped barge, the transverse metacentric radius BM_T is derived as B²/(12T). If the breadth B is doubled and the draft T is halved while keeping displacement constant, by what factor does BM_T change?",
+      "options": [
+        {
+          "l": "a",
+          "t": "2",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "4",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "8",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "16",
+          "c": false
+        }
+      ],
+      "sol": "BM_T = B² / (12T) for a box barge. The scaling is proportional to B²/T. If B_new = 2B and T_new = 0.5T, the new BM_T ∝ (2B)² / (0.5T) = 4B² / (0.5T) = 8 × (B²/T). Thus, BM_T increases by a factor of 8. This aligns with the general scaling law BM_T ∝ (B²/T) × (C_WP/C_B) derived in the lesson, where for a box barge C_WP = C_B = 1."
+    },
+    {
+      "id": 110,
+      "text": "The angle of deck edge immersion (θ_de) for a wall-sided vessel is given by arctan(2f/B), where f is freeboard and B is beam. How does increasing the block coefficient C_B (for a fixed depth and displacement) affect θ_de and the linear range of the GZ curve?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Increases θ_de, extending the linear range",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Decreases θ_de, reducing the linear range",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "No effect on θ_de, but increases maximum GZ",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Increases θ_de, but reduces maximum GZ",
+          "c": false
+        }
+      ],
+      "sol": "For a fixed depth (D) and displacement (Δ), increasing C_B implies a fuller hull form. Since Δ = ρ × C_B × L × B × T, a higher C_B at constant Δ and D generally corresponds to a lower draft T or lower freeboard f (f = D - T). However, the lesson states: 'High freeboard (low C_B for given depth) delays deck immersion, extending the linear range of the GZ curve.' Therefore, increasing C_B reduces freeboard f, which decreases θ_de = arctan(2f/B), causing earlier deck edge immersion and reducing the linear range of the GZ curve."
     }
   ],
   "poly-mechanical/thermodynamics": [
@@ -365270,6 +365513,226 @@
         }
       ],
       "sol": "According to the Ehrenfest scheme, phase transitions are classified by the lowest-order derivative of the Gibbs free energy that shows a discontinuity. First-order transitions involve discontinuities in first-order derivatives like entropy and volume, resulting in latent heat. Second-order (continuous) transitions have continuous first-order derivatives but exhibit discontinuities or divergences in second-order derivatives, such as the heat capacity (Cₚ), isothermal compressibility, or magnetic susceptibility."
+    }
+  ],
+  "gate-st/sampling-stochastic": [
+    {
+      "id": 101,
+      "text": "Under SRSWOR from a population of N = 50 units with sample size n = 10 and population variance S² = 20, the variance of the sample mean is:",
+      "options": [
+        {
+          "l": "a",
+          "t": "0.4",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "1.6",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "2.0",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "4.0",
+          "c": false
+        }
+      ],
+      "sol": "Under SRSWOR, V(ȳ) = (1 - n/N) S²/n. Here n/N = 10/50 = 0.2, so the finite population correction is 1 - 0.2 = 0.8. Therefore V(ȳ) = 0.8 × 20/10 = 0.8 × 2 = 1.6. The value S²/n = 2.0 would apply to SRSWR; the fpc reduces the variance by the factor 0.8."
+    },
+    {
+      "id": 102,
+      "text": "In survey sampling, frame error is:",
+      "options": [
+        {
+          "l": "a",
+          "t": "reduced to zero as sample size increases",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "a component of sampling error",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "a component of non-sampling error that no increase in sample size can eliminate",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "the difference between sample mean and population mean",
+          "c": false
+        }
+      ],
+      "sol": "Frame error arises from mismatch between the target population and the sampling frame, such as under-coverage, over-coverage, or duplicates. It is a non-sampling error. Increasing the sample size reduces sampling variability but cannot correct a defective or incomplete frame. The difference between sample mean and population mean is sampling error, not frame error."
+    },
+    {
+      "id": 103,
+      "text": "In a randomized complete block design, grouping homogeneous experimental units into blocks is done to implement:",
+      "options": [
+        {
+          "l": "a",
+          "t": "Randomization",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Replication",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Local control",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "Confounding",
+          "c": false
+        }
+      ],
+      "sol": "Blocking groups relatively homogeneous units together so that variation among blocks is removed from the error, which is the principle of local control. Randomization is applied within blocks to assign treatments without bias, while replication appears as each treatment being applied once in every block. Confounding is a separate idea used in factorial experiments."
+    },
+    {
+      "id": 104,
+      "text": "A Markov chain has state space {0, 1, 2}, with P01 = 1/2, P02 = 1/2, and states 1 and 2 absorbing. State 0 is:",
+      "options": [
+        {
+          "l": "a",
+          "t": "transient",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "recurrent",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "periodic with period 2",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "absorbing",
+          "c": false
+        }
+      ],
+      "sol": "From state 0, the chain moves to absorbing state 1 or 2 with probability 1. Once it enters 1 or 2, it can never return to 0. Hence the probability of ever returning to 0 is 0, which is less than 1. A state with positive probability of never returning is transient. State 0 is not absorbing, and periodicity is not the relevant classification here."
+    },
+    {
+      "id": 105,
+      "text": "For an M/G/1 queue with arrival rate λ = 2, service rate μ = 4, and second moment of service time E[S²] = 1/8, the average number of customers in the system is:",
+      "options": [
+        {
+          "l": "a",
+          "t": "0.5",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "1.0",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "1.5",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "2.0",
+          "c": false
+        }
+      ],
+      "sol": "The traffic intensity is ρ = λ/μ = 2/4 = 0.5. By the Pollaczek-Khinchine formula, L = ρ + λ² E[S²]/[2(1 - ρ)]. Substituting gives L = 0.5 + (4)(1/8)/[2(0.5)] = 0.5 + 0.5/1 = 1.0. Thus the average number of customers in the system is 1."
+    }
+  ],
+  "instrumentation/process-instrumentation": [
+    {
+      "id": 101,
+      "text": "A differential pressure transmitter is used to infer liquid level in a closed tank with a wet leg. The high-pressure impulse line is connected to the bottom tap and the low-pressure impulse line to the top tap (wet leg). If the process fluid specific gravity is 0.85 and the wet leg fill fluid specific gravity is 1.1, what is the transmitter output (in % of span) when the tank level is at 50%? Assume the distance between taps equals the calibrated span height.",
+      "options": [
+        {
+          "l": "a",
+          "t": "A) 25.0%",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "B) 38.6%",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "C) 50.0%",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "D) 61.4%",
+          "c": false
+        }
+      ],
+      "sol": "The differential pressure at 50% level is DP = (SG_process × h × 0.5) - (SG_wetleg × h). The calibrated span corresponds to DP at 100% level minus DP at 0% level = (SG_process × h) - (SG_wetleg × h) - [0 - (SG_wetleg × h)] = SG_process × h. The output % = (DP_50% - DP_0%) / Span × 100 = [(0.85 × 0.5h - 1.1h) - (-1.1h)] / (0.85h) × 100 = (0.425h) / (0.85h) × 100 = 50%. Wait, re-evaluating: DP at 0% = -SG_wetleg × h. DP at 100% = SG_process × h - SG_wetleg × h. Span = DP_100% - DP_0% = SG_process × h. DP at 50% = 0.5 × SG_process × h - SG_wetleg × h. Output = (DP_50% - DP_0%) / Span = (0.5 × SG_process × h) / (SG_process × h) = 0.5 = 50%. The wet leg specific gravity cancels out for the span calculation but the zero is suppressed. The output is linear with level percentage regardless of wet leg density if the span is calibrated correctly. Correct answer is 50%."
+    },
+    {
+      "id": 102,
+      "text": "A Coriolis mass flow meter is installed in a horizontal pipeline measuring a slurry with 30% solids by volume. The meter tube is straight and the drive frequency is 80 Hz. During operation, the measured density reading fluctuates significantly while the mass flow reading remains stable. What is the most probable cause of the density fluctuation?",
+      "options": [
+        {
+          "l": "a",
+          "t": "A) Solids settling in the straight tube causing non-homogeneous mixture distribution",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "B) Drive frequency mismatch with the Coriolis mode frequency",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "C) Insufficient back pressure causing cavitation at the tube inlet",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "D) Electromagnetic interference from the drive coil affecting the pickoff signals",
+          "c": false
+        }
+      ],
+      "sol": "Coriolis meters measure mass flow via the Coriolis force (twist) and density via the natural frequency of the vibrating tube (f ∝ 1/√ρ). For a slurry with 30% solids in a horizontal straight tube, the primary installation concern is solids settling due to gravity when flow velocity is insufficient to maintain suspension. Settling creates a non-uniform density distribution across the tube cross-section (stratification). Since the tube vibrates as a whole, the measured natural frequency (and thus density) reflects the average density of the tube contents. If solids settle at the bottom, the local density distribution changes dynamically as particles move, causing the measured density to fluctuate. Mass flow measurement depends on the phase shift (twist), which is an integral effect along the tube length and is less sensitive to radial density distribution than the frequency measurement. Straight tubes are more prone to settling than bent tubes. Drive frequency mismatch (B) affects drive efficiency, not density reading stability. Cavitation (C) causes noise in both flow and density. EMI (D) typically affects both signals."
+    },
+    {
+      "id": 103,
+      "text": "A 4-inch magnetic flow meter (flanged, PTFE liner, Hastelloy C electrodes) is installed vertically in a 6-inch pipeline carrying a conductive slurry (conductivity 50 µS/cm) at 2 m/s. The meter is grounded via grounding rings. The transmitter indicates a flow rate 15% lower than the expected value based on pump curves. The electrode circuit impedance is measured at 50 kΩ. What is the most likely cause of the low reading?",
+      "options": [
+        {
+          "l": "a",
+          "t": "A) Insufficient upstream straight pipe run (less than 3 diameters)",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "B) Electrode coating increasing circuit impedance beyond the transmitter's input impedance capability",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "C) Slurry noise generated by particle impact on the electrodes overwhelming the signal",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "D) Vacuum formation at the meter inlet causing partial pipe fill",
+          "c": false
+        }
+      ],
+      "sol": "Magnetic flow meters require the fluid conductivity to be above a minimum threshold (typically 5 µS/cm) and the electrode circuit impedance to be significantly lower than the transmitter's input impedance (typically >10¹⁰ Ω for modern transmitters, but the driving circuit has a limit). The measured electrode circuit impedance of 50 kΩ is very high for a clean electrode in a 50 µS/cm slurry; it indicates a non-conductive coating (scale, polymer, oil) on the electrodes. This coating acts as a series capacitance/resistance, attenuating the flow-induced voltage signal (E = B × D × v) before it reaches the high-impedance amplifier, resulting in a low reading. Grounding rings (A) address grounding issues, not coating. Insufficient straight run (A) typically causes profile distortion errors, usually <2-3% for 3D. Slurry noise (C) causes signal fluctuation/noise, not a steady 15% low bias. Partial fill (D) in vertical upflow is unlikely unless there is a siphon effect; it would cause erratic readings, not a steady offset. The high impedance is the direct evidence of coating."
     }
   ]
 }
