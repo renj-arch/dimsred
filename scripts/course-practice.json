@@ -365792,5 +365792,142 @@
       ],
       "sol": "Classification is a Competent Person geological judgment, not purely the estimation algorithm. Among quantitative criteria, slope of regression measures conditional bias and must be greater than 0.9 for Measured and greater than 0.7 for Indicated. Other criteria include drill-hole numbers, distance to composites, kriging variance and search pass, together with qualitative continuity, density and QA/QC confidence."
     }
+  ],
+  "gate-in/sensors-measurement": [
+    {
+      "id": 101,
+      "text": "Which of the following is an active (self-generating) transducer?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Resistance temperature detector",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Linear variable differential transformer",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Thermocouple",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "Thermistor",
+          "c": false
+        }
+      ],
+      "sol": "An active transducer converts the input energy directly into an electrical output without requiring any external excitation source. A thermocouple is a self-generating device: it produces a Seebeck emf proportional to the temperature difference between its two junctions, so no external supply is needed. By contrast, an RTD, a thermistor, and an LVDT are all passive transducers — they only modulate an externally applied current or voltage, since their resistance or mutual inductance changes with the measurand, and hence they need a bridge, constant-current source, or oscillator for signal conditioning."
+    },
+    {
+      "id": 102,
+      "text": "A single active strain gauge of resistance 120 Ω and gauge factor 2 forms one arm of a Wheatstone bridge whose other three arms are fixed 120 Ω resistors. The bridge is excited by 4 V dc. For a strain of 500 μstrain, the bridge output is approximately:",
+      "options": [
+        {
+          "l": "a",
+          "t": "0.5 mV",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "1 mV",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "2 mV",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "4 mV",
+          "c": false
+        }
+      ],
+      "sol": "The fractional resistance change is ΔR/R = GF × ε = 2 × 500 × 10⁻⁶ = 1 × 10⁻³. For a quarter bridge with only one active arm and small ΔR, the output is V_o ≈ (V_s/4)(ΔR/R) = (4/4) × (1 × 10⁻³) = 1 × 10⁻³ V = 1 mV. The exact bridge expression gives the same result to first order in ΔR/R, so the bridge sensitivity is V_s/4 = 1 V per unit fractional resistance change."
+    },
+    {
+      "id": 103,
+      "text": "The property of a measurement system whereby the output for the same input differs depending on whether the input is increasing or decreasing is called:",
+      "options": [
+        {
+          "l": "a",
+          "t": "Drift",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Hysteresis",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Dead zone",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Repeatability",
+          "c": false
+        }
+      ],
+      "sol": "Hysteresis is the difference in output for the same input value when approached from increasing and decreasing directions; it arises from magnetic, elastic, or frictional effects in the sensing element. Drift is a slow change in output with time at constant input. Dead zone is the range of input over which the output does not change at all. Repeatability describes the closeness of output readings for repeated applications of the same input under identical conditions, which is a separate characteristic from the direction-dependent behaviour of hysteresis."
+    },
+    {
+      "id": 104,
+      "text": "For a first-order measurement system with time constant τ, the response to a unit step input reaches 63.2% of its final steady-state value at time:",
+      "options": [
+        {
+          "l": "a",
+          "t": "0.5 τ",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "τ",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "2 τ",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "3 τ",
+          "c": false
+        }
+      ],
+      "sol": "A first-order system has the step response y(t) = y_f (1 − e^(−t/τ)). At t = τ, y(τ) = y_f (1 − e^(−1)) = y_f (1 − 0.368) = 0.632 y_f, i.e., 63.2% of the final value. This is why the time constant is defined as the time taken to reach 63.2% of the steady-state output; at t = 3τ the output reaches about 95% of the final value, which is often taken as the settling time."
+    },
+    {
+      "id": 105,
+      "text": "In a measurement of power P = V²/R, the voltage and resistance are measured with relative standard uncertainties of 1% and 2% respectively. The relative combined standard uncertainty in P is:",
+      "options": [
+        {
+          "l": "a",
+          "t": "2.0%",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "2.24%",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "2.83%",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "3.0%",
+          "c": false
+        }
+      ],
+      "sol": "Using the law of propagation of uncertainty, for P = V²/R the sensitivity coefficients give u_P/P = √[(2 u_V/V)² + (u_R/R)²]. Substituting u_V/V = 1% and u_R/R = 2%: u_P/P = √[(2 × 1)² + (2)²] = √(4 + 4) = √8 ≈ 2.83%. Note that the voltage contribution is doubled because V is squared, so the two uncertainties add in quadrature rather than directly as 2% + 2% = 4%."
+    }
   ]
 }
