@@ -367902,6 +367902,141 @@
         }
       ],
       "sol": "The throttling process (Joule-Thomson expansion) in a VCRC occurs through a capillary tube or expansion valve. It is a highly irreversible adiabatic process with no work output and negligible kinetic/potential energy change. From the steady flow energy equation (h₁ = h₂), enthalpy remains constant. Therefore, the process is isenthalpic, not isentropic (which would require a reversible adiabatic turbine)."
+    },
+    {
+      "id": 106,
+      "text": "In a real gas turbine cycle with fixed turbine inlet temperature T3 and compressor inlet temperature T1, how does the pressure ratio for maximum thermal efficiency compare to the pressure ratio for maximum net work output?",
+      "options": [
+        {
+          "l": "a",
+          "t": "The efficiency-maximizing pressure ratio is lower than the work-maximizing pressure ratio",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "The efficiency-maximizing pressure ratio is equal to the work-maximizing pressure ratio",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "The efficiency-maximizing pressure ratio is higher than the work-maximizing pressure ratio",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "The relationship depends solely on the turbine isentropic efficiency",
+          "c": false
+        }
+      ],
+      "sol": "For an ideal Brayton cycle, the pressure ratio for maximum net work is rp,opt = (T3/T1)^(γ/2(γ-1)). The thermal efficiency increases monotonically with pressure ratio (η = 1 - 1/rp^((γ-1)/γ)). In real cycles with component inefficiencies (ηc, ηt < 1), the efficiency curve peaks at a finite pressure ratio. However, this peak occurs at a higher pressure ratio than the one maximizing net work because efficiency benefits more from increased turbine expansion work relative to compressor work penalties at higher pressure ratios, whereas net work is penalized more severely by the increased compressor work input at high pressure ratios."
+    },
+    {
+      "id": 107,
+      "text": "A regenerative gas turbine cycle operates with a compressor exit temperature T2 = 650 K and a turbine exhaust temperature T4 = 600 K. If the regenerator effectiveness is 0.8, what is the temperature of the air entering the combustor (T5)?",
+      "options": [
+        {
+          "l": "a",
+          "t": "610 K",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "640 K",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "650 K",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "690 K",
+          "c": false
+        }
+      ],
+      "sol": "Regeneration effectiveness is defined as ε = (T5 - T2) / (T4 - T2). Given T2 = 650 K, T4 = 600 K, and ε = 0.8. Substituting: 0.8 = (T5 - 650) / (600 - 650) = (T5 - 650) / (-50). Solving for T5: T5 - 650 = -40, so T5 = 610 K. Note that since T2 > T4, the regenerator actually cools the compressor discharge air (T5 < T2), which is detrimental to cycle performance. Regeneration is only beneficial when T4 > T2, typically at low-to-moderate pressure ratios."
+    },
+    {
+      "id": 108,
+      "text": "In a combined cycle power plant, the Heat Recovery Steam Generator (HRSG) uses multiple pressure levels (HP, IP, LP). What is the primary thermodynamic reason for using multiple pressure levels instead of a single pressure level?",
+      "options": [
+        {
+          "l": "a",
+          "t": "To increase the gas turbine exhaust temperature entering the HRSG",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "To reduce the pinch point temperature difference to zero",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "To better match the gas cooling curve and reduce exergy destruction",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "To eliminate the need for a deaerator in the bottoming cycle",
+          "c": false
+        }
+      ],
+      "sol": "The gas turbine exhaust cools from ~600°C to stack temperature following a sensible heat cooling curve. A single-pressure Rankine cycle evaporates steam at a constant saturation temperature, creating a large temperature mismatch (exergy destruction) between the hot gas and the evaporating steam. Using multiple pressure levels (HP, IP, LP) creates multiple evaporation plateaus at different temperatures, allowing the steam-side temperature profile to more closely follow the gas cooling curve. This reduces the average temperature difference during heat transfer, minimizing exergy destruction in the HRSG."
+    },
+    {
+      "id": 109,
+      "text": "Consider a supercritical Rankine cycle operating at 25 MPa and 600°C. Compared to a subcritical cycle with the same turbine inlet temperature, what is the fundamental thermodynamic advantage of the supercritical cycle?",
+      "options": [
+        {
+          "l": "a",
+          "t": "It eliminates the need for reheat stages",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "It avoids the two-phase region during heat addition, raising the average temperature of heat addition",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "It reduces the condenser pressure below the triple point",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "It allows the use of a single open feedwater heater instead of multiple closed heaters",
+          "c": false
+        }
+      ],
+      "sol": "In a subcritical cycle, heat addition occurs partly in the two-phase region (boiling) at constant saturation temperature, which lowers the average temperature of heat addition (Tavg,in). In a supercritical cycle (P > 22.064 MPa), water transitions from liquid to supercritical fluid without a distinct phase change, allowing heat addition to occur entirely in the single-phase region with a continuously rising temperature. This significantly increases the average temperature of heat addition, thereby increasing cycle efficiency according to the Carnot principle (η ∝ 1 - Tavg,out/Tavg,in). The 'boiling crisis' (critical heat flux) associated with the two-phase region is also avoided."
+    },
+    {
+      "id": 110,
+      "text": "For a Rankine cycle with 5 closed feedwater heaters and 1 open feedwater heater (deaerator), the 'equal enthalpy rise' heuristic is used to determine the extraction pressures. If the total enthalpy rise from condenser outlet to boiler inlet is 1200 kJ/kg, what is the approximate enthalpy rise across each heater?",
+      "options": [
+        {
+          "l": "a",
+          "t": "171 kJ/kg",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "200 kJ/kg",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "240 kJ/kg",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "300 kJ/kg",
+          "c": false
+        }
+      ],
+      "sol": "The 'equal enthalpy rise' heuristic states that for near-optimal extraction pressures, the enthalpy rise of the feedwater should be approximately equal across all heaters. The total number of heaters is 5 closed + 1 open (deaerator) = 6 heaters. The total enthalpy rise from condenser outlet (saturated liquid at condenser pressure) to boiler inlet (subcooled liquid at boiler pressure) is given as 1200 kJ/kg. Dividing the total rise by the number of heaters: 1200 kJ/kg / 6 = 200 kJ/kg per heater. This equal spacing minimizes the total exergy destruction in the feedwater heating process."
     }
   ],
   "metallurgy/corrosion-materials": [
