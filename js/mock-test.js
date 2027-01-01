@@ -119,6 +119,18 @@
     testHeader: document.querySelector('.test-header')
   };
 
+  function decodeEntities(v) {
+    return String(v == null ? '' : v)
+      .replace(/&#x([0-9a-f]+);/gi, function (m, h) { return String.fromCodePoint(parseInt(h, 16)); })
+      .replace(/&#(\d+);/g, function (m, d) { return String.fromCodePoint(parseInt(d, 10)); })
+      .replace(/&nbsp;/gi, ' ')
+      .replace(/&quot;/gi, '"')
+      .replace(/&apos;|&#39;/gi, "'")
+      .replace(/&lt;/gi, '<')
+      .replace(/&gt;/gi, '>')
+      .replace(/&amp;/gi, '&');
+  }
+
   function loadPaper() {
     fetch(paperDataPath())
       .then(function (r) { return r.json(); })
@@ -127,7 +139,7 @@
         var arr = Array.isArray(d) ? d : (d.questions || []);
         state.questions = arr.map(function (q, i) {
           var opts = (q.options || []).map(function (o) {
-            return typeof o === 'string' ? o : (o && (o.text || o.t || o.label)) || '';
+            return decodeEntities(typeof o === 'string' ? o : (o && (o.text || o.t || o.label)) || '');
           });
           var correct = 0;
           if (Array.isArray(q.options)) {
@@ -138,12 +150,12 @@
           else if (q.answer != null) correct = q.answer;
           return {
             index: i,
-            text: q.text || q.question || '',
+            text: decodeEntities(q.text || q.question || ''),
             options: opts,
             correct: correct,
-            section: q.section || '',
+            section: decodeEntities(q.section || ''),
             chart: q.chart || '',
-            solution: q.solution || q.explain || ''
+            solution: decodeEntities(q.solution || q.explain || '')
           };
         });
         state.totalQuestions = state.questions.length;
