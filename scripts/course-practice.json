@@ -369084,5 +369084,142 @@
       ],
       "sol": "Liquid penetrant testing detects only surface-breaking defects and magnetic particle testing detects surface or near-surface defects in ferromagnetic materials. Radiographic testing uses X-rays or gamma rays penetrating the weld, revealing internal volumetric defects such as porosity, slag and cracks, and it produces a permanent film record. Ultrasonic testing can locate internal defects but does not provide the required film record. Hence radiographic testing is most suitable."
     }
+  ],
+  "poly-electronics/digital-microprocessor": [
+    {
+      "id": 101,
+      "text": "In standard 74-series TTL logic operating from a 5 V supply, what is the minimum output voltage guaranteed to be recognized as a logic HIGH by any TTL input?",
+      "options": [
+        {
+          "l": "a",
+          "t": "2.0 V",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "2.4 V",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "0.8 V",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "0.4 V",
+          "c": false
+        }
+      ],
+      "sol": "TTL output specifications guarantee VOH ≥ 2.4 V for a logic HIGH output. TTL input thresholds require VIH ≥ 2.0 V for a logic HIGH input. The 0.4 V noise margin (2.4 V − 2.0 V) ensures that a valid HIGH output from one gate is always recognized as a HIGH input by the next gate, even with noise. Option A (2.0 V) is the input threshold, not the output guarantee. Options C and D are LOW-level specifications."
+    },
+    {
+      "id": 102,
+      "text": "Which single gate type, when both its inputs are tied together, functions as an inverter and can therefore be used to construct any Boolean function?",
+      "options": [
+        {
+          "l": "a",
+          "t": "XOR gate",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "OR gate",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "NAND gate",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "AND gate",
+          "c": false
+        }
+      ],
+      "sol": "A NAND gate with both inputs tied together implements the function Y = (A·A)' = A', which is inversion. Since NAND is a universal gate, this inverter combined with additional NAND gates can realize AND, OR, and any compound Boolean function. An XOR with tied inputs gives Y = A⊕A = 0 (constant LOW). An OR with tied inputs gives Y = A+A = A (buffer). An AND with tied inputs gives Y = A·A = A (buffer). Only NAND (and NOR) provide inversion when inputs are commoned."
+    },
+    {
+      "id": 103,
+      "text": "A 4-bit ripple counter built from negative-edge-triggered JK flip-flops is at state 0111 (decimal 7). After the next clock pulse, what is the state of the most significant bit (Q3) during the brief period when the carry propagates through the lower stages?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Remains 0 until the final carry arrives",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "Immediately toggles to 1",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Becomes indeterminate due to race condition",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Toggles to 1 then back to 0",
+          "c": false
+        }
+      ],
+      "sol": "In a ripple counter, each flip-flop is clocked by the previous stage's output. At 0111, the next clock toggles Q0 from 1→0 (falling edge), which clocks Q1 to toggle 1→0, which clocks Q2 to toggle 1→0, whose falling edge finally clocks Q3 from 0→1. During this propagation delay (accumulated tpd of three stages), Q3 remains at its previous value 0. It changes only after the carry ripples through. This accumulated delay is the defining characteristic of asynchronous counters and causes temporary invalid states and decoding glitches."
+    },
+    {
+      "id": 104,
+      "text": "What is the modulus of a Johnson counter constructed from a 4-bit shift register with the complemented output of the last stage fed back to the serial input?",
+      "options": [
+        {
+          "l": "a",
+          "t": "4",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "8",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "16",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "10",
+          "c": false
+        }
+      ],
+      "sol": "A Johnson (twisted-ring) counter feeds the inverted output of the last stage back to the first stage input. For n flip-flops, it produces a sequence of 2n distinct states before repeating. With 4 flip-flops, the modulus is 2×4 = 8 states. A standard ring counter (non-inverted feedback) gives n = 4 states. A 4-bit binary counter gives 2⁴ = 16 states. A decade counter gives 10 states. The Johnson counter's 2n modulus and single-bit-change property make it efficient for decoded timing sequences."
+    },
+    {
+      "id": 105,
+      "text": "The Boolean expression Y = A'B + AB' is implemented using only two-input NAND gates. What is the minimum number of NAND gates required?",
+      "options": [
+        {
+          "l": "a",
+          "t": "3",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "4",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "5",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "6",
+          "c": false
+        }
+      ],
+      "sol": "Y = A'B + AB' is the XOR function. Using NAND gates: (1) G1 = NAND(A, B) = (AB)'. (2) G2 = NAND(A, G1) = (A·(AB)')' = A' + B. (3) G3 = NAND(B, G1) = (B·(AB)')' = A + B'. (4) G4 = NAND(G2, G3) = ((A'+B)(A+B'))' = (A'B + AB')''. Output Y = G4. This standard 4-NAND implementation is minimal. Three NANDs cannot realize XOR because NAND is not associative and XOR requires both true and complemented products. Five or six gates would be redundant implementations."
+    }
   ]
 }
