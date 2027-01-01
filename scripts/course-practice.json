@@ -362448,5 +362448,142 @@
       ],
       "sol": "Key loss mechanisms in optical fibers include absorption, scattering, and bending losses. Rayleigh scattering is a scattering mechanism whose loss is proportional to 1 over the fourth power of the wavelength (1/lambda to the power 4), contributing to intrinsic attenuation alongside absorption from intrinsic material and hydroxyl (OH-) ions."
     }
+  ],
+  "gate-cs/dbms": [
+    {
+      "id": 101,
+      "text": "Consider a relation R(A, B, C, D) with functional dependencies F = {A → B, C → D}. Which of the following statements is TRUE regarding the decomposition of R into R1(A, B) and R2(C, D)?",
+      "options": [
+        {
+          "l": "a",
+          "t": "The decomposition is lossless join and dependency preserving",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "The decomposition is lossless join but not dependency preserving",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "The decomposition is dependency preserving but not lossless join",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "The decomposition is neither lossless join nor dependency preserving",
+          "c": false
+        }
+      ],
+      "sol": "The decomposition is dependency preserving because the union of projected FDs on R1 (A → B) and R2 (C → D) is equivalent to the original set F. For lossless join, the intersection of R1 and R2 is empty (R1 ∩ R2 = ∅). The lossless join condition requires (R1 ∩ R2) → R1 or (R1 ∩ R2) → R2. Since the intersection is empty, the closure of the empty set is empty, which does not contain R1 or R2. Hence, the decomposition is not lossless join."
+    },
+    {
+      "id": 102,
+      "text": "In the ARIES recovery algorithm, during the Redo pass, the log is scanned forward from the smallest recLSN in the Dirty Page Table. Which of the following actions is performed for a log record belonging to a transaction that was active at the time of the crash (a loser transaction)?",
+      "options": [
+        {
+          "l": "a",
+          "t": "The operation is skipped because the transaction will be undone later",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "The operation is redone to restore the database to the exact pre-crash state",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "A compensation log record (CLR) is written immediately",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "The transaction is added to the Transaction Table with status 'Aborted'",
+          "c": false
+        }
+      ],
+      "sol": "The ARIES Redo pass follows the 'Repeating History' paradigm. It scans the log forward and redoes ALL updates (including those of loser transactions) to bring the database to the exact state at the moment of the crash. This ensures that any committed transaction's updates are physically present on disk. The undoing of loser transactions occurs strictly in the subsequent Undo pass, which scans backward and uses Compensation Log Records (CLRs) to reverse operations."
+    },
+    {
+      "id": 103,
+      "text": "Consider a B+ tree of order 4 (maximum 4 children per internal node). What is the minimum number of keys that must be present in a non-root internal node?",
+      "options": [
+        {
+          "l": "a",
+          "t": "1",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "2",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "3",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "4",
+          "c": false
+        }
+      ],
+      "sol": "For a B+ tree of order m (maximum m children), every non-root internal node must have at least ⌈m/2⌉ children. Here m = 4, so minimum children = ⌈4/2⌉ = 2. The number of keys in an internal node is always one less than the number of children. Therefore, minimum keys = 2 - 1 = 1."
+    },
+    {
+      "id": 104,
+      "text": "Given two relations R(A, B) and S(B, C), where B is a foreign key in R referencing the primary key B in S. If relation S contains 100 tuples and relation R contains 50 tuples, what is the maximum possible cardinality of the natural join R ⨝ S?",
+      "options": [
+        {
+          "l": "a",
+          "t": "50",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "100",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "150",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "5000",
+          "c": false
+        }
+      ],
+      "sol": "Since B is a foreign key in R referencing the primary key B in S, every value of B in R must match a value in S (or be NULL, which does not join). The natural join matches tuples on attribute B. Each tuple in R can match at most one tuple in S because B is a primary key in S (unique). Therefore, the maximum number of result tuples equals the number of tuples in R, which is 50. This occurs when every tuple in R has a non-NULL B value that finds a match in S."
+    },
+    {
+      "id": 105,
+      "text": "Consider the following schedule with two transactions T1 and T2:\nT1: read(A); write(A); read(B); write(B); commit\nT2: read(A); write(A); read(B); write(B); commit\nWhich of the following concurrency control protocols guarantees that this schedule is conflict serializable if the schedule is permitted by the protocol?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Two-Phase Locking (2PL) with exclusive locks on write",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "Timestamp Ordering Protocol",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Validation (Optimistic) Concurrency Control",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Multiversion Concurrency Control",
+          "c": false
+        }
+      ],
+      "sol": "Two-Phase Locking (2PL) guarantees conflict serializability for any schedule it permits. In 2PL, transactions acquire locks before accessing data and release them only after completing all accesses (growing and shrinking phases). This enforces a serializable order equivalent to the lock acquisition order. The other protocols (Timestamp Ordering, Validation, Multiversion) can produce schedules that are not conflict serializable (e.g., Timestamp Ordering produces view serializable schedules that may not be conflict serializable; Validation allows non-serializable schedules during read phase)."
+    }
   ]
 }
