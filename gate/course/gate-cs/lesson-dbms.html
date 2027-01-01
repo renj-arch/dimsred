@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel='stylesheet' href='../../../css/style.css'>
+    
+    <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Database Management Systems — GATE GATE Computer Science (CS) Lesson | vlymbooq</title>
+    <meta name="description" content="Free GATE GATE Computer Science (CS) Database Management Systems lesson with theory, solved examples, shortcut tricks, and practice MCQs.">
+    <meta property="og:image" content="https://vlymbooq.qzz.io/logo.png">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" href="/logo.png">
+    <link rel="canonical" href="https://vlymbooq.qzz.io/gate/course/gate-cs/lesson-dbms.html">
+    <style>
+        @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
+        *{margin:0;padding:0;box-sizing:border-box}
+        :root{--bg:#09090b;--bg-card:#111113;--bg-elevated:#0c0c0f;--border:rgba(255,255,255,.06);--text:#fafafa;--text-sec:#a1a1aa;--text-muted:#52525b;--emerald:#34d399;--radius:12px}
+        body{font-family:Inter,-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+        a{color:var(--purple,#a78bfa);text-decoration:none}
+        .nav{position:sticky;top:0;z-index:100;padding:14px 24px;background:rgba(9,9,11,.85);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+        .nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+        .brand{display:flex;align-items:center;gap:8px}
+        .brand-icon{width:28px;height:28px;border-radius:6px;flex-shrink:0}
+        .brand-text{font-weight:800;font-size:1.05em;background:linear-gradient(135deg,#6366f1,var(--emerald));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+        .nav-links{display:flex;gap:2px;align-items:center;flex-wrap:wrap}
+        .nav-links a{padding:7px 14px;border-radius:100px;font-size:.82em;font-weight:500;color:#a1a1aa;transition:all .2s;white-space:nowrap}
+        .nav-links a:hover{color:var(--text);background:rgba(255,255,255,.04)}
+        .nav-links a.active{color:var(--text);background:rgba(255,255,255,.06)}
+        .container{max-width:1000px;margin:0 auto;padding:24px}
+        .course-header{padding:24px 0;border-bottom:1px solid var(--border);margin-bottom:24px}
+        .course-header .badge{display:inline-flex;padding:4px 12px;border-radius:100px;background:rgba(167,139,250,.12);color:var(--purple,#a78bfa);font-size:.75em;font-weight:600;margin-bottom:8px}
+        .course-header h1{font-size:1.8em;font-weight:900;margin-bottom:8px;line-height:1.2}
+        .course-header .sub{color:var(--text-sec);font-size:.9em;line-height:1.6}
+        .module-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:16px;transition:border-color .2s}
+        .module-card:hover{border-color:rgba(255,255,255,.12)}
+        .module-card .m-title{font-size:1.1em;font-weight:700;margin-bottom:4px}
+        .module-card .m-desc{font-size:.85em;color:var(--text-sec);margin-bottom:10px;line-height:1.5}
+        .module-card .m-topics{display:flex;gap:6px;flex-wrap:wrap}
+        .module-card .m-topics a{padding:4px 12px;border-radius:100px;font-size:.78em;background:rgba(255,255,255,.03);border:1px solid var(--border);color:var(--text-sec);transition:all .2s}
+        .module-card .m-topics a:hover{background:rgba(167,139,250,.1);border-color:var(--purple,#a78bfa);color:var(--purple,#a78bfa)}
+        .lesson-body{padding:20px 0}
+        .lesson-body h2{font-size:1.3em;font-weight:700;margin:20px 0 10px}
+        .lesson-body h3{font-size:1.05em;font-weight:600;margin:16px 0 8px;color:var(--emerald)}
+        .lesson-body p{color:var(--text-sec);font-size:1.02em;line-height:1.7;margin-bottom:10px}
+        .lesson-body ul{padding-left:20px;color:var(--text-sec);font-size:1.02em;line-height:1.8;margin-bottom:12px}
+        .lesson-body table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.95em}
+        .lesson-body caption{caption-side:top;text-align:left;font-weight:700;color:var(--text);padding:4px 0}
+        .lesson-body th,.lesson-body td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
+        .lesson-body th{background:rgba(255,255,255,.05);font-weight:700;color:var(--text)}
+        .example-box{background:rgba(96,165,250,.04);border-left:3px solid var(--purple,#a78bfa);padding:14px 16px;margin:12px 0;border-radius:0 8px 8px 0}
+        .example-box .ex-title{font-weight:600;font-size:.85em;color:var(--pureple,#a78bfa);margin-bottom:4px}
+        .example-box .ex-text{font-size:.88em;color:var(--text-sec);line-height:1.6}
+        .example-box .ex-soln{font-size:.85em;color:var(--emerald);margin-top:6px;font-weight:500}
+        .tip-box{background:rgba(52,211,153,.04);border:1px solid rgba(52,211,153,.1);border-radius:var(--radius);padding:14px 16px;margin:14px 0}
+        .tip-box .tip-title{font-weight:600;font-size:.85em;color:var(--emerald);margin-bottom:4px}
+        .tip-box .tip-text{font-size:.85em;color:var(--text-sec);line-height:1.5}
+        .q-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:12px}
+        .q-card .q-text{font-size:.9em;margin-bottom:10px;line-height:1.6;font-weight:500}
+        .q-card .q-opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+        @media(max-width:500px){.q-card .q-opts{grid-template-columns:1fr}}
+        .q-card .q-opt{padding:8px 12px;border-radius:8px;border:1px solid var(--border);cursor:pointer;font-size:.82em;transition:all .15s}
+        .q-card .q-opt:hover{border-color:rgba(255,255,255,.15)}
+        .q-card .q-opt.correct{border-color:var(--emerald);background:rgba(52,211,153,.1)}
+        .q-card .q-opt.wrong{border-color:#ef4444;background:rgba(239,68,68,.1);color:#ef4444}
+        .q-card .q-opt.disabled{pointer-events:none;opacity:.7}
+        .q-card .q-soln{display:none;margin-top:8px;padding:8px;background:rgba(167,139,250,.06);border-radius:6px;font-size:.82em;color:var(--text-sec)}
+        .q-card .q-soln.show{display:block}
+        .q-card .q-soln strong{color:var(--emerald)}
+        .progress-bar{height:4px;background:rgba(255,255,255,.06);border-radius:4px;overflow:hidden;margin:12px 0}
+        .progress-bar .fill{height:100%;background:linear-gradient(90deg,var(--purple,#a78bfa),var(--emerald));border-radius:4px;transition:width .4s}
+        .sidebar-nav{position:sticky;top:72px}
+        .sidebar-nav a{display:block;padding:6px 10px;font-size:.82em;color:var(--text-sec);border-radius:6px;margin-bottom:2px}
+        .sidebar-nav a:hover,.sidebar-nav a.active{background:rgba(255,255,255,.04);color:var(--text)}
+        .btn{padding:8px 20px;border-radius:100px;font-weight:600;font-size:.82em;border:none;cursor:pointer}
+        .btn-primary{background:rgba(167,139,250,.15);color:var(--purple,#a78bfa)}
+        .btn-primary:hover{background:rgba(167,139,250,.25)}
+        .btn-success{background:rgba(52,211,153,.15);color:var(--emerald)}
+        .btn-success:hover{background:rgba(52,211,153,.25)}
+        .flex-row{display:flex;gap:24px}
+        .flex-row .main{flex:1;min-width:0}
+        .flex-row .side{width:220px;flex-shrink:0}
+        @media(max-width:768px){.flex-row{flex-direction:column}.flex-row .side{width:100%}}
+        .diagram-box{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin:16px 0;text-align:center}
+        .diagram-box svg{max-width:100%;height:auto}
+        .diagram-box .diagram-caption{font-size:.78em;color:var(--text-muted);margin-top:8px}
+        .download-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 18px;border-radius:100px;font-weight:600;font-size:.82em;border:1px solid var(--border);cursor:pointer;background:var(--bg-card);color:var(--text-sec);transition:all .2s}
+        .download-btn:hover{background:rgba(255,255,255,.06);color:var(--text)}
+        @media print{.nav,.sidebar-nav,.download-btn{display:none!important}.container{padding:0}.lesson-body h3{break-after:avoid}.q-card{break-inside:avoid}.q-card .q-soln{display:block!important}.q-card .q-opt.disabled{opacity:1}.q-card .q-opt.correct{border-color:#34d399}.q-card .q-result{display:none}}
+    </style>
+</head>
+<body>
+    <nav class="nav"><div class="nav-inner"><a href="/index.html" class="brand"><img src="/logo.png" alt="" class="brand-icon"><span class="brand-text">vlymbooq</span></a><div class="nav-links"><a href="/index.html">Home</a><a href="/dashboard.html">Dashboard</a><a href="/dashboard.html">Community</a><a href="/gate/">GATE</a><a href="../index.html" class="active">Course</a></div></div></nav>
+    <div class="container">
+        <div class="flex-row">
+            <div class="side">
+                <div class="sidebar-nav">
+                    <div style="font-size:.7em;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px;padding-left:10px">GATE Computer Science (CS)</div>
+                    <a href="lesson-algorithms-ds.html">Algorithms & Data Structures</a>
+                    <a href="lesson-operating-systems.html">Operating Systems</a>
+                    <a href="lesson-dbms.html" class="active">Database Management Systems</a>
+                    <a href="lesson-networks.html">Computer Networks</a>
+                    <a href="lesson-theory-compilers.html">Theory of Computation & Compilers</a>
+                </div>
+            </div>
+            <div class="main">
+                <div style="margin-bottom:16px">
+                    <div style="font-size:.75em;font-weight:600;color:var(--text-muted);margin-bottom:4px">Module 7 &middot; GATE GATE Computer Science (CS)</div>
+                    <h1 style="font-size:1.5em;font-weight:900">Database Management Systems</h1>
+                    <div style="margin-top:6px"><span title="Date this lesson content last changed. A notice appears if it changes after your last visit." style="display:inline-block;font-size:.72em;color:#93c5fd;background:#172554;border:1px solid #1e3a8a;border-radius:999px;padding:2px 9px">Updated 1 Jan 2027</span></div>
+                    <div id="lesson-meta" hidden data-version="d8a9b860aa87" data-updated="2027-01-01" data-updated-label="1 Jan 2027" data-headings="[&quot;1. Foundations of the Relational Data Model&quot;,&quot;1.1 Structure of Relational Databases and Domains&quot;,&quot;1.2 Keys and Integrity Constraints&quot;,&quot;1.3 Relational Algebra Fundamentals&quot;,&quot;1.4 Tuple and Domain Relational Calculi&quot;,&quot;2. Structured Query Language and Execution Semantics&quot;,&quot;2.1 Data Definition and Manipulation Statements&quot;,&quot;2.2 Advanced Querying and Subqueries&quot;,&quot;2.3 Views, Indexes, and Schema Modification&quot;,&quot;2.4 Procedural Extensions and Integrity Controls&quot;,&quot;3. Functional Dependencies and Database Normalization&quot;,&quot;3.1 Functional Dependencies and Armstrong&#39;s Axioms&quot;,&quot;3.2 Canonical Covers and Lossless Join Decompositions&quot;,&quot;3.3 Boyce-Codd Normal Form and Third Normal Form&quot;,&quot;3.4 First and Second Normal Forms&quot;,&quot;4. Transaction Processing and Concurrency Control&quot;,&quot;4.1 ACID Properties and Transaction States&quot;,&quot;4.2 Concurrency Control Anomalies and Schedules&quot;,&quot;4.3 Conflict Serializability and Precedence Graphs&quot;,&quot;4.4 Two-Phase Locking and Concurrency Protocols&quot;,&quot;5. Indexing Structures and Database Recovery&quot;,&quot;5.1 Tree-Based Indexing and B+ Trees&quot;,&quot;5.2 Hashing Techniques and Dynamic Indexing&quot;,&quot;5.3 Crash Recovery and Write-Ahead Logging&quot;,&quot;5.4 ARIES Recovery Algorithm&quot;]"></div>
+                    <div id="lesson-new" hidden style="margin-top:10px;background:#0b1220;border:1px solid #1e3a8a;border-radius:10px;padding:10px 13px;font-size:.85em;color:#dbeafe"></div>
+                    <div style="color:var(--text-sec);font-size:.85em;margin-top:4px">Relational model, SQL, normalization, transactions, indexing and recovery.</div>
+                    <div style="display:flex;gap:10px;margin-top:8px;flex-wrap:wrap">
+                        <span style="font-size:.75em;color:var(--text-muted)">Relational Model · SQL · Normalization · Transactions · Indexing</span>
+                    </div>
+                    <div style="display:flex;gap:8px;margin-top:10px">
+                        <button onclick="window.print()" class="download-btn">&#x1f4c4; Download PDF</button>
+                        <a href="../../mock-tests/index.html" class="download-btn">&#x1f3af; Take Mock Test</a>
+                    </div>
+                </div>
+                <div class="lesson-body">
+<!-- course-figure:dbms-figure -->
+<figure class="lesson-figure" data-figure="dbms-figure" style="margin:18px 0 22px;padding:14px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.03)">
+  <div style="background:#fbf7ec;border-radius:8px;padding:10px;overflow-x:auto">
+    <svg viewBox="0 0 760 420" role="img" aria-label="A relation is a set of tuples drawn from domains, not an ordered table"><defs><marker id="arrowhead-lesson-dbms-figure" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#1f2937"/></marker></defs><rect x="0" y="0" width="100%" height="100%" fill="#fffdf7"/><g><rect x="36" y="52" width="300" height="34" rx="17" fill="none" stroke="#1f2937" stroke-width="2"/><text x="186" y="59.625" text-anchor="middle" font-size="15" font-weight="650" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="186" dy="0">Users perceive: 2-D</tspan><tspan x="186" dy="18.75">table</tspan></text><rect x="424" y="52" width="300" height="34" rx="17" fill="none" stroke="#1f2937" stroke-width="2"/><text x="574" y="59.625" text-anchor="middle" font-size="15" font-weight="650" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="574" dy="0">Codd defines: set</tspan><tspan x="574" dy="18.75">of tuples</tspan></text><line x1="380" y1="100" x2="380" y2="336" stroke="#1f2937" stroke-width="1.5"/><rect x="36" y="104" width="300" height="46" rx="3" fill="none" stroke="#1f2937" stroke-width="2"/><text x="186" y="127" text-anchor="middle" font-size="13" font-weight="650" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="186" dy="0">Rows and columns</tspan></text><rect x="36" y="164" width="300" height="46" rx="3" fill="none" stroke="#1f2937" stroke-width="2"/><text x="186" y="178.875" text-anchor="middle" font-size="13" font-weight="650" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="186" dy="0">Heading names each</tspan><tspan x="186" dy="16.25">attribute</tspan></text><rect x="36" y="224" width="300" height="46" rx="3" fill="none" stroke="#1f2937" stroke-width="2"/><text x="186" y="238.875" text-anchor="middle" font-size="13" font-weight="650" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="186" dy="0">Each value from a</tspan><tspan x="186" dy="16.25">domain</tspan></text><rect x="36" y="284" width="300" height="46" rx="3" fill="none" stroke="#1f2937" stroke-width="2"/><text x="186" y="298.875" text-anchor="middle" font-size="13" font-weight="650" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="186" dy="0">Atomic values only</tspan><tspan x="186" dy="16.25">(1NF)</tspan></text><rect x="424" y="104" width="300" height="46" rx="3" fill="none" stroke="#1f2937" stroke-width="2"/><text x="574" y="118.875" text-anchor="middle" font-size="13" font-weight="650" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="574" dy="0">Domains D1, D2,</tspan><tspan x="574" dy="16.25">..., Dn</tspan></text><rect x="424" y="164" width="300" height="46" rx="3" fill="none" stroke="#1f2937" stroke-width="2"/><text x="574" y="178.875" text-anchor="middle" font-size="13" font-weight="650" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="574" dy="0">R ⊆ D1 × D2 × ... ×</tspan><tspan x="574" dy="16.25">Dn</tspan></text><rect x="424" y="224" width="300" height="46" rx="3" fill="none" stroke="#1f2937" stroke-width="2"/><text x="574" y="238.875" text-anchor="middle" font-size="13" font-weight="650" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="574" dy="0">Each tuple is one</tspan><tspan x="574" dy="16.25">element</tspan></text><rect x="424" y="284" width="300" height="46" rx="3" fill="none" stroke="#1f2937" stroke-width="2"/><text x="574" y="298.875" text-anchor="middle" font-size="13" font-weight="650" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="574" dy="0">Order of tuples</tspan><tspan x="574" dy="16.25">immaterial</tspan></text></g><g><text x="169.88" y="356" text-anchor="middle" font-size="11" font-weight="600" fill="#334155" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="169.88" dy="0">Codd, 1970: set theory + first-order predicate logic</tspan></text><text x="424" y="356" text-anchor="middle" font-size="11" font-weight="600" fill="#334155" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="424" dy="0">A set has no notion of index or sequence</tspan></text></g></svg>
+  </div>
+  <figcaption style="margin-top:10px;font-size:.82em;color:var(--text-sec,#c8ccd2)">
+    <strong>A relation is a set of tuples drawn from domains, not an ordered table</strong> — Contrasts the user's picture of a relation as a two-dimensional table with Codd's formal definition of it as a set of tuples from the Cartesian product of domains.
+    &middot; <a href="../../../figures/svg-dbms-figure.html" style="color:var(--emerald,#34d399)">Open the full diagram &rarr;</a>
+  </figcaption>
+</figure>
+                    <h3>Learning Objectives</h3>
+                    <ul>
+                        <li>Understand the fundamental concepts of Database Management Systems</li>
+                        <li>Apply key formulas and techniques to solve problems</li>
+                        <li>Practice with exam-level questions to build speed and accuracy</li>
+                    </ul>
+<h2>1. Foundations of the Relational Data Model</h2>
+
+
+<!-- lesson-toc --><style>.lesson-toc{background:var(--card2,#111);border:1px solid var(--border,rgba(255,255,255,.08));border-radius:12px;padding:14px 18px;margin:14px 0}.lesson-toc .t{font-weight:700;font-size:.8em;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted,#71717a);margin-bottom:8px}.lesson-toc ol{margin:0;padding-left:20px}.lesson-toc li{font-size:.88em;line-height:1.9}.lesson-toc a{color:var(--purple,#a78bfa);text-decoration:none}.lesson-toc a:hover{text-decoration:underline}</style><nav class="lesson-toc"><div class="t">Contents</div><ol><li><a href="#ls-1">1.1 Structure of Relational Databases and Domains</a></li><li><a href="#ls-2">1.2 Keys and Integrity Constraints</a></li><li><a href="#ls-3">1.3 Relational Algebra Fundamentals</a></li><li><a href="#ls-4">1.4 Tuple and Domain Relational Calculi</a></li><li><a href="#ls-5">2.1 Data Definition and Manipulation Statements</a></li><li><a href="#ls-6">2.2 Advanced Querying and Subqueries</a></li><li><a href="#ls-7">2.3 Views, Indexes, and Schema Modification</a></li><li><a href="#ls-8">2.4 Procedural Extensions and Integrity Controls</a></li><li><a href="#ls-9">3.1 Functional Dependencies and Armstrong's Axioms</a></li><li><a href="#ls-10">3.2 Canonical Covers and Lossless Join Decompositions</a></li><li><a href="#ls-11">3.3 Boyce-Codd Normal Form and Third Normal Form</a></li><li><a href="#ls-12">3.4 First and Second Normal Forms</a></li><li><a href="#ls-13">4.1 ACID Properties and Transaction States</a></li><li><a href="#ls-14">4.2 Concurrency Control Anomalies and Schedules</a></li><li><a href="#ls-15">4.3 Conflict Serializability and Precedence Graphs</a></li><li><a href="#ls-16">4.4 Two-Phase Locking and Concurrency Protocols</a></li><li><a href="#ls-17">5.1 Tree-Based Indexing and B+ Trees</a></li><li><a href="#ls-18">5.2 Hashing Techniques and Dynamic Indexing</a></li><li><a href="#ls-19">5.3 Crash Recovery and Write-Ahead Logging</a></li><li><a href="#ls-20">5.4 ARIES Recovery Algorithm</a></li></ol></nav>
+<h3 id="ls-1">1. 1.1 Structure of Relational Databases and Domains</h3>
+<p>The relational model, introduced by Edgar F. Codd in 1970, revolutionized data management by establishing a mathematical framework based on first-order predicate logic and set theory. At its core, a relational database organizes data into relations, which users perceive as two-dimensional tables consisting of rows and columns. Formally, let D1, D2, up to Dn be sets of values known as domains. A relation R is a subset of the Cartesian product of these domains, denoted as a set of tuples. Each column in a relation represents an attribute, and the heading of the column corresponds to the attribute name defined over a specific domain. The atomic nature of data is a fundamental constraint in the basic relational model; every value in a relation must be indivisible, meaning nested relations or multi-valued attributes are prohibited in first normal form relations. The order of tuples in a relation is immaterial because a relation is mathematically a set, which inherently lacks any notion of index or sequence among its elements. Similarly, the order of attributes is generally insignificant because columns are referenced by their explicit names rather than their physical positions. Understanding this foundational abstraction is crucial because all high-level query languages and optimization techniques rely on the premise that data behaves according to these set-theoretic and logical principles.</p>
+
+<h3 id="ls-2">2. 1.2 Keys and Integrity Constraints</h3>
+<p>Integrity constraints are rules enforced on the database to ensure that the data remains accurate, consistent, and valid throughout its lifecycle. A superkey is defined as a set of one or more attributes that, taken collectively, allow us to uniquely identify every tuple within a relation. Because a relation cannot contain duplicate tuples, the set of all attributes in a relation always forms a trivial superkey. A candidate key is a minimal superkey, meaning that no proper subset of the candidate key can also function as a superkey. Among all candidate keys, the database designer designates one specific key as the primary key, which serves as the primary mechanism for entity integrity. Entity integrity dictates that no attribute participating in a primary key can accept null values, because a null value represents an unknown or missing value, which would destroy our ability to uniquely identify tuples. Referential integrity, on the other hand, governs the relationship between two relations through foreign keys. A foreign key is an attribute or set of attributes in a referencing relation whose values must match the primary key values in a referenced relation, or be entirely null. This constraint prevents dangling references where a child record points to a parent record that no longer exists in the system.</p>
+
+<h3 id="ls-3">3. 1.3 Relational Algebra Fundamentals</h3>
+<p>Relational algebra is a procedural query language that takes one or more relations as input and produces a new relation as its output through the application of specific operators. The fundamental operators of relational algebra include selection, projection, cartesian product, union, set difference, and rename. The selection operator, denoted by the lowercase Greek letter sigma, filters tuples from a relation based on a specified predicate condition, retaining only those rows that evaluate to true. The projection operator, denoted by the lowercase Greek letter pi, filters columns from a relation, eliminating unrequested attributes and removing any resulting duplicate tuples to preserve the set property of the relation. The Cartesian product operator combines every tuple of one relation with every tuple of another relation, serving as the foundation for multi-relation joins. The set union and set difference operators require the participating relations to be union-compatible, meaning both relations must have the exact same set of attributes with corresponding domains. Beyond these fundamental operations, several derived operators enhance expressive power, including the set intersection, the natural join, the theta join, and the division operator. Natural join combines two relations by matching values on all attributes sharing the same name, automatically eliminating duplicate columns from the result. Relational algebra expressions can be composed hierarchically, allowing query optimizers to transform algebraic trees into more efficient execution plans without altering the final output.</p>
+
+<table>
+<caption>Comparison of Fundamental Relational Algebra Operators</caption>
+<thead>
+<tr>
+<th>Operator Name</th>
+<th>Symbol</th>
+<th>Operation Type</th>
+<th>Arity of Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Selection</td>
+<td>σ (Sigma)</td>
+<td>Unary Row-filtering</td>
+<td>Equal to Input Relation</td>
+</tr>
+<tr>
+<td>Projection</td>
+<td>π (Pi)</td>
+<td>Unary Column-filtering</td>
+<td>Less than or Equal to Input</td>
+</tr>
+<tr>
+<td>Cartesian Product</td>
+<td>×</td>
+<td>Binary Combination</td>
+<td>Sum of Input Arities</td>
+</tr>
+<tr>
+<td>Set Union</td>
+<td>∪</td>
+<td>Binary Set Operation</td>
+<td>Equal to Input Relations</td>
+</tr>
+</tbody>
+</table>
+
+<h3 id="ls-4">4. 1.4 Tuple and Domain Relational Calculi</h3>
+<p>While relational algebra is procedural, relational calculi provide declarative languages for querying relational databases, focusing on what data to retrieve rather than how to compute it. The tuple relational calculus is a non-procedural query language where expressions take the form of set generators like the set of all tuples t such that a given predicate P(t) evaluates to true. A tuple relational calculus expression consists of target variables, range variables, and a well-formed formula composed of atomic predicates involving tuple components, constants, comparison operators, and logical connectives like conjunction, disjunction, and negation, along with existential and universal quantifiers. Universal quantification asserts that a condition holds for all tuples in a relation, whereas existential quantification asserts that a condition holds for at least one tuple. Domain relational calculus shares the same expressive power as tuple relational calculus and relational algebra, a equivalence established by Codd's theorem. In domain relational calculus, the variables range over underlying data domains rather than entire tuples, meaning atomic formulas specify conditions on individual domain variables. Queries in both calculi must be domain-independent, meaning the evaluation of the formula must yield the same result regardless of the underlying infinite domain of values, ensuring that queries are safe and computable in finite time.</p>
+
+<h2>2. Structured Query Language and Execution Semantics</h2>
+
+<h3 id="ls-5">5. 2.1 Data Definition and Manipulation Statements</h3>
+<p>Structured Query Language serves as the standard programming language for interacting with relational database management systems, combining data definition, data manipulation, and data control capabilities into a unified syntax. Data definition language statements allow administrators and designers to create, alter, and drop database schemas, tables, views, and indexes using commands such as CREATE, ALTER, and DROP. When defining a table, users specify column names, data types, and integrity constraints such as NOT NULL, UNIQUE, PRIMARY KEY, and FOREIGN KEY. Data manipulation language statements enable users to retrieve, insert, update, and delete data within those tables using SELECT, INSERT, UPDATE, and DELETE commands. The INSERT statement adds new rows of data, the UPDATE statement modifies existing column values based on optional conditional predicates, and the DELETE statement removes specific tuples from a relation. Underlying these operations are transaction control commands like COMMIT and ROLLBACK, which ensure that a sequence of data manipulation statements executes atomically. The execution semantics of these statements require strict adherence to isolation levels and integrity checks, meaning that any violation of a primary key, foreign key, or check constraint during a data manipulation operation triggers an immediate statement rollback to preserve database consistency.</p>
+
+<h3 id="ls-6">6. 2.2 Advanced Querying and Subqueries</h3>
+<p>Complex data retrieval in SQL often requires advanced querying constructs, including multi-table joins, subqueries, and set operations. Joins can be classified into inner joins, which return only the matching tuples from both relations, and outer joins, which preserve unmatched tuples from one or both relations by padding missing attribute values with nulls. Outer joins are further subdivided into left outer join, right outer join, and full outer join, depending on which participating table retains its unmatched rows. Subqueries are nested SQL queries embedded within the WHERE, FROM, or HAVING clause of an outer query, providing a structured way to evaluate conditions based on intermediate results. Subqueries can be classified as uncorrelated, meaning the inner query executes independently of the outer query, or correlated, where the inner query references one or more attributes from the outer query and must be re-evaluated for every candidate tuple processed by the outer query. Operators such as IN, NOT IN, EXISTS, and NOT EXISTS facilitate subquery evaluation, with EXISTS checking for the non-empty result of a correlated subquery. Additionally, SQL supports grouping and aggregation using the GROUP BY clause and aggregate functions such as SUM, AVG, COUNT, MIN, and MAX, where the HAVING clause filters groups based on aggregate properties after the grouping operation has occurred.</p>
+
+<h3 id="ls-7">7. 2.3 Views, Indexes, and Schema Modification</h3>
+<p>Views are virtual relations derived from one or more base tables, providing a customized presentation of the database without duplicating physical storage. When a user queries a view, the database management system typically evaluates the underlying query dynamically by combining the view definition with the user query, a process known as view resolution or query rewriting. Certain views, known as materialized views, physically store the precomputed result set to accelerate query performance in read-heavy environments, requiring maintenance mechanisms to refresh the stored data when base tables change. Indexes are independent physical storage structures created on database tables to speed up data retrieval operations at the cost of additional storage space and slower write performance. A primary index is typically built on the primary key and determines the physical ordering of data files in clustered index implementations, whereas secondary indexes provide supplementary access paths based on non-key attributes. Schema modifications using the ALTER TABLE statement allow database administrators to add, drop, or modify columns and constraints on existing relations without recreating the entire table structure, though such operations require careful locking protocols to prevent concurrency anomalies during active database workloads.</p>
+
+<h3 id="ls-8">8. 2.4 Procedural Extensions and Integrity Controls</h3>
+<p>Beyond standard declarative queries, SQL incorporates procedural extensions such as triggers, stored procedures, and user-defined functions that allow developers to execute business logic directly within the database engine. Triggers are procedural blocks of code that execute automatically in response to specific data modification events, such as INSERT, UPDATE, or DELETE operations on a specified table. Triggers can be categorized as row-level triggers, which execute once for every affected tuple, or statement-level triggers, which execute once per SQL statement regardless of how many rows were modified. Triggers are widely used for auditing, enforcing complex business rules that transcend standard foreign key constraints, and maintaining materialized views. Stored procedures and functions encapsulate modular code blocks that accept parameters, execute procedural loops and conditional branching, and return results or status codes. Integrity controls in SQL also encompass assertions and check constraints. While check constraints validate individual column or tuple values within a single table, assertions are database-wide predicates that can reference multiple relations and are evaluated continuously to ensure that complex global invariants are never violated by any transaction.</p>
+
+<div class="example-box">
+<div class="ex-title">GATE Exam-Style Relational Algebra and SQL Query Problem</div>
+<div class="ex-text">Consider a relation schema Employee(EmpID, Name, Department, Salary) and Department(DeptID, DeptName, Budget). Write a relational algebra expression and an equivalent SQL query to find the names of all employees who work in a department named Research.</div>
+<div class="ex-soln">
+<p>Solution Strategy: To find the names of employees in the Research department, we must join the Employee and Department relations, filter by the department name, and project the employee names.</p>
+<p>Relational Algebra Expression:<br>
+π <sub>Name</sub> (σ <sub>Department.DeptName = 'Research'</sub> (Employee ⨝ <sub>Employee.Department = Department.DeptID</sub> Department))</p>
+<p>Equivalent SQL Query:<br>
+SELECT E.Name FROM Employee E JOIN Department D ON E.Department = D.DeptID WHERE D.DeptName = 'Research';</p>
+</div>
+</div>
+
+<div class="tip-box">
+<div class="tip-title">Exam Day Insight on Outer Joins and Null Propagation</div>
+<div class="tip-text">When evaluating multiple-choice questions involving SQL outer joins and WHERE clauses, remember that a condition placed in the ON clause filters rows before the join is constructed, whereas a condition placed in the WHERE clause filters rows after the outer join has generated null-padded tuples. Moving an outer table attribute filter from the WHERE clause to the ON clause can unexpectedly convert an outer join into an inner join.</div>
+</div>
+
+<h2>3. Functional Dependencies and Database Normalization</h2>
+
+<h3 id="ls-9">9. 3.1 Functional Dependencies and Armstrong's Axioms</h3>
+<p>Functional dependencies are integrity constraints that generalize the concept of a primary key by specifying exact relationships between attribute sets within a relation. A functional dependency, denoted as X → Y, states that if two tuples in a relation agree on the attribute set X, they must also agree on the attribute set Y. The attribute set X is called the determinant, and Y is the dependent set. A functional dependency is considered trivial if Y is a subset of X, because such dependencies hold universally across all possible relations. To reason about functional dependencies systematically, database theorists rely on Armstrong's Axioms, a sound and complete set of inference rules. The three primary axioms are Reflexivity, which states that if Y is a subset of X, then X → Y holds; Augmentation, which states that if X → Y holds, then XZ → YZ holds for any attribute set Z; and Transitivity, which states that if X → Y and Y → Z hold, then X → Z holds. From these axioms, several secondary inference rules are derived, including Union, Decomposition, and Pseudotransitivity. The closure of a set of functional dependencies, denoted as F+, is the complete set of all functional dependencies that can be logically inferred from an initial set F using Armstrong's axioms. Computing the attribute closure of a set of attributes under F is a fundamental algorithmic procedure used to determine candidate keys and test whether a given functional dependency belongs to F+.</p>
+
+<h3 id="ls-10">10. 3.2 Canonical Covers and Lossless Join Decompositions</h3>
+<p>When designing relational schemas, redundant functional dependencies within a set can complicate normalization algorithms, making it necessary to compute a canonical cover. A canonical cover of a set of functional dependencies F is a simplified set of dependencies FC that is equivalent to F, meaning that their closures are identical, but FC is minimal in the sense that no functional dependency in FC can be removed without altering the closure, no left-hand side of any dependency in FC is extraneous, and every dependency has a single attribute on its right-hand side. Transforming a relation schema into a normalized form often requires decomposing a single relation into multiple smaller relations. A decomposition of a relation R into relations R1 and R2 is lossless if natural joining R1 and R2 reconstructs the original relation R without generating spurious tuples. Formally, a decomposition of R into R1 and R2 is lossless if and only if the intersection of R1 and R2 functionally determines either R1 or R2. In addition to the lossless join property, database decomposition must preserve dependencies, meaning that every functional dependency in the original set F must be enforceable by checking the constraints within the individual decomposed relations without requiring expensive global joins.</p>
+
+<h3 id="ls-11">11. 3.3 Boyce-Codd Normal Form and Third Normal Form</h3>
+<p>Normalization is the systematic process of decomposing relations to eliminate data redundancy, update anomalies, insertion anomalies, and deletion anomalies. Boyce-Codd Normal Form represents a stringent condition for relational schemas. A relation R is in Boyce-Codd Normal Form with respect to a set of functional dependencies F if and only if for every non-trivial functional dependency X → Y in F+, the determinant X is a superkey of R. This means that every determinant must be a candidate key, ensuring that no functional dependency exists where a non-prime attribute determines a prime attribute or another non-prime attribute. If a relation is not in Boyce-Codd Normal Form, it can be decomposed into multiple relations that satisfy the condition, though finding a decomposition that is both lossless and dependency-preserving is not always possible. Third Normal Form relaxes the Boyce-Codd Normal Form requirement to guarantee that dependency preservation can always be achieved. A relation R is in Third Normal Form with respect to F if and only if for every non-trivial functional dependency X → Y in F+, either X is a superkey of R, or every attribute in Y is a prime attribute, meaning it belongs to at least one candidate key of R. Third Normal Form eliminates transitive dependencies of non-prime attributes upon candidate keys while ensuring that dependency preservation remains mathematically attainable.</p>
+
+<h3 id="ls-12">12. 3.4 First and Second Normal Forms</h3>
+<p>Before applying advanced normalization forms like Third Normal Form and Boyce-Codd Normal Form, a relation must satisfy the foundational requirements of First Normal Form and Second Normal Form. First Normal Form requires that all attributes in a relation contain only atomic, indivisible values, and that the domain of every attribute includes only primitive values such as integers, strings, or dates, completely prohibiting nested relations, arrays, or sets stored within a single table cell. Second Normal Form builds upon First Normal Form by addressing partial functional dependencies, which occur when a non-prime attribute is functionally dependent on only a proper subset of a composite candidate key. A relation is in Second Normal Form if and only if it is in First Normal Form and every non-prime attribute is fully functionally dependent on every candidate key of the relation, meaning no non-prime attribute depends on a proper subset of any candidate key. If a partial dependency exists, the relation suffers from update anomalies because modifying a value in one part of the table requires propagating changes across multiple rows, creating opportunities for data inconsistency. Decomposing a relation out of Second Normal Form into relations that eliminate partial dependencies establishes the foundation for achieving Third Normal Form and Boyce-Codd Normal Form in complex relational schemas.</p>
+
+<table>
+<caption>Comparison of Database Normal Forms</caption>
+<thead>
+<tr>
+<th>Normal Form</th>
+<th>Primary Requirement</th>
+<th>Anomalies Eliminated</th>
+<th>Dependency Preservation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First Normal Form (1NF)</td>
+<td>Atomic domain values</td>
+<td>Multi-valued cell anomalies</td>
+<td>Not applicable</td>
+</tr>
+<tr>
+<td>Second Normal Form (2NF)</td>
+<td>1NF + No partial key dependencies</td>
+<td>Partial update anomalies</td>
+<td>Always achievable</td>
+</tr>
+<tr>
+<td>Third Normal Form (3NF)</td>
+<td>2NF + No transitive non-key dependencies</td>
+<td>Transitive update anomalies</td>
+<td>Always achievable</td>
+</tr>
+<tr>
+<td>Boyce-Codd Normal Form (BCNF)</td>
+<td>Every determinant is a superkey</td>
+<td>All functional dependency anomalies</td>
+<td>Not always achievable</td>
+</tr>
+</tbody>
+</table>
+
+<h2>4. Transaction Processing and Concurrency Control</h2>
+
+<h3 id="ls-13">13. 4.1 ACID Properties and Transaction States</h3>
+<p>A transaction is a logical unit of database processing that includes one or more database access operations, such as reading or writing data items. To guarantee data reliability in multi-user environments, database management systems enforce the ACID properties: Atomicity, Consistency, Isolation, and Durability. Atomicity ensures that all operations within a transaction execute successfully, or none of them do, preventing partial updates if a system failure occurs midway. Consistency ensures that a transaction transitions the database from one valid state to another, preserving all integrity constraints and business rules. Isolation ensures that concurrent transactions execute independently without interfering with one another, preventing intermediate states from being exposed to other active transactions. Durability ensures that once a transaction commits successfully, its updates are permanent and survive subsequent system crashes or power failures. During its execution cycle, a transaction transitions through several states: active, partially committed, committed, failed, and terminated. When a transaction completes its final statement, it enters the partially committed state, awaiting confirmation that its log records have been safely written to non-volatile storage, after which it transitions to the committed state. If an error halts execution, the transaction enters the failed state and must be rolled back to maintain database atomicity.</p>
+
+<h3 id="ls-14">14. 4.2 Concurrency Control Anomalies and Schedules</h3>
+<p>When multiple transactions execute concurrently without proper synchronization, several concurrency control anomalies can occur, corrupting database consistency. The dirty read anomaly happens when one transaction reads uncommitted data written by another transaction that subsequently aborts, leaving the first transaction with invalid data. The non-repeatable read anomaly occurs when a transaction reads the same data item twice and finds that another concurrent transaction has modified or updated the value in the interim. The phantom read anomaly arises when a transaction executes a query to retrieve a set of tuples satisfying a predicate, and a concurrent transaction inserts or deletes tuples that satisfy that predicate, causing subsequent executions of the query to return a different set of rows. The lost update anomaly happens when two concurrent transactions read the same data item and write back updated values based on their initial reads, causing the write operation of the first transaction to be overwritten by the second without incorporating its modifications. A schedule is a chronological sequence of operations executed by a set of concurrent transactions. Schedules are evaluated for correctness based on the concept of serializability, which requires that a concurrent schedule produce the same final database state and output as some purely serial execution of the same transactions.</p>
+
+<h3 id="ls-15">15. 4.3 Conflict Serializability and Precedence Graphs</h3>
+<p>Conflict serializability is a practical criterion used to determine whether a concurrent schedule is serializable by examining the relative order of conflicting operations. Two operations in a schedule conflict if they belong to different transactions, access the same data item, and at least one of the operations is a write. Specifically, conflicting operations include read-write, write-read, and write-write pairs on the same data item. A schedule S is conflict serializable if it is conflict equivalent to some serial schedule, meaning that every pair of conflicting operations in S is ordered in the exact same way as in the serial schedule. To test for conflict serializability efficiently, database engines construct a directed graph known as a precedence graph or serialization graph. In a precedence graph, vertices represent the transactions participating in the schedule, and a directed edge is drawn from transaction Ti to transaction Tj if an operation in Ti conflicts with and precedes an operation by Tj on the same data item. Theorem states that a schedule is conflict serializable if and only if its precedence graph contains no directed cycles. If a cycle exists, no equivalent serial schedule can be constructed, indicating that the concurrent execution schedule must be aborted or serialized using concurrency control protocols.</p>
+
+<h3 id="ls-16">16. 4.4 Two-Phase Locking and Concurrency Protocols</h3>
+<p>Concurrency control protocols enforce serializability by regulating access to shared database items. The most prominent protocol is Two-Phase Locking, which requires that all locking operations be conducted in two distinct phases: a growing phase, during which a transaction may acquire locks but cannot release any locks, and a shrinking phase, during which a transaction may release locks but cannot acquire any new locks. Basic two-phase locking guarantees conflict serializability, but it does not prevent cascading aborts, a scenario where the abort of one transaction forces the rollback of several other transactions that read its uncommitted data. To prevent cascading aborts, Strict Two-Phase Locking requires that all exclusive locks held by a transaction be retained until the transaction commits or aborts, ensuring that no other transaction can read uncommitted updates. Rigorous Two-Phase Locking goes a step further by requiring that both shared and exclusive locks be held until the transaction terminates. Timestamp-based concurrency control protocols establish serialization order in advance by assigning a unique timestamp to every transaction when it enters the system. Data items are tagged with read timestamps and write timestamps, and validation checks ensure that read and write operations are processed in strict timestamp order, rejecting out-of-order operations to maintain consistency without relying on locking mechanisms.</p>
+
+<h2>5. Indexing Structures and Database Recovery</h2>
+
+<h3 id="ls-17">17. 5.1 Tree-Based Indexing and B+ Trees</h3>
+<p>Physical database performance depends heavily on indexing structures that minimize disk I/O operations when searching for data records. While simple ISAM structures suffer from performance degradation as data files grow and require overflow chains, modern database systems rely predominantly on B+ trees for dynamic indexing. A B+ tree is a balanced tree data structure optimized for systems that read and write large blocks of data, maintaining balanced depth across all paths from the root to the leaf nodes. In a B+ tree, internal nodes store search keys and pointers to child nodes, serving as a routing mechanism, whereas all actual data records or pointers to data records are stored exclusively in the leaf nodes. The leaf nodes are linked together in a doubly linked list, enabling highly efficient sequential range scans without traversing up and down the tree structure. Every internal node, except the root, is at least half full, containing between ceil(m/2) and m children, where m is the tree order. When an insertion causes a node to exceed its maximum capacity, the node splits into two nodes, and the median key is promoted to the parent node. Conversely, deletions that cause node occupancy to fall below the minimum threshold trigger node merging or key redistribution, preserving the structural balance and logarithmic search complexity of the index.</p>
+
+<h3 id="ls-18">18. 5.2 Hashing Techniques and Dynamic Indexing</h3>
+<p>Hashing provides an alternative indexing mechanism optimized for exact-match queries, bypassing tree traversal entirely through the use of hash functions. Static hashing hashes search keys to compute bucket addresses within a fixed-size storage allocation, but performance degrades significantly as database files expand beyond initial allocations, leading to long overflow chains and increased disk I/O. To overcome this limitation, dynamic hashing techniques such as extendible hashing and linear hashing allow the hash structure to grow and shrink dynamically with the database volume. Extendible hashing utilizes a directory of pointers to physical bucket pages, indexed by the prefix bits of the hash output. When a bucket overflows, only that specific bucket is split, and if necessary, the directory doubles in size by duplicating pointer entries, avoiding the need to reorganize the entire file. Linear hashing manages dynamic growth by maintaining a split pointer that traverses the hash table sequentially, adding new buckets and rehashing keys progressively when overflow thresholds are exceeded, regardless of whether the specific overflowing bucket was the one pointed to by the split pointer. These dynamic hashing algorithms maintain high space utilization and constant-time average access performance for point queries.</p>
+
+<h3 id="ls-19">19. 5.3 Crash Recovery and Write-Ahead Logging</h3>
+<p>Database recovery subsystems ensure that the database can restore consistency following system crashes, power failures, or software errors. The foundation of crash recovery is the log, a sequential file stored on non-volatile media that records every change made to the database, including transaction starts, updates, commits, and aborts. Database recovery relies strictly on the Write-Ahead Logging protocol, which dictates that any change to a database data page must be recorded in the log on stable storage before the corresponding physical data page is written to disk. This rule ensures that if a crash occurs, the recovery manager can use the log records to undo changes made by uncommitted transactions and redo changes made by committed transactions whose updates had not yet reached disk. Log records typically contain the transaction identifier, the target data item identifier, the old value before the modification, and the new value after the modification. During normal operation, checkpointing mechanisms periodically flush dirty pages to disk and write a checkpoint record to the log, reducing the amount of log history that recovery algorithms must scan following a system failure.</p>
+
+<h3 id="ls-20">20. 5.4 ARIES Recovery Algorithm</h3>
+<p>The ARIES recovery algorithm, developed by IBM, is the standard recovery protocol implemented in modern database management systems, structured around three sequential passes: analysis, redo, and undo. The analysis pass scans the log forward from the most recent checkpoint to identify all active transactions that were running at the time of the crash and all dirty pages that had not been flushed to disk, establishing the transaction table and dirty page table. The redo pass scans the log forward from the earliest unwritten change identified in the analysis pass, repeating all logged operations—including those of transactions that ultimately aborted—to restore the database to its exact pre-crash state, ensuring that no committed updates are lost. The undo pass scans the log backward, reversing the operations of all transactions that were active at the time of the crash, using compensation log records to ensure that undo actions are themselves logged and recoverable if another crash occurs during the recovery process. This rigorous three-phase approach guarantees atomicity, durability, and crash resilience across complex, concurrent database workloads.</p>        <script>
+        (function(){try{
+          var m=document.getElementById("lesson-meta");if(!m)return;
+          var cur=m.getAttribute("data-version")||"";
+          var label=m.getAttribute("data-updated-label")||"";
+          var heads=JSON.parse(m.getAttribute("data-headings")||"[]");
+          var k="vlymbooq-lesson-seen:"+location.pathname;
+          var prev=null;try{prev=JSON.parse(localStorage.getItem(k)||"null");}catch(e){}
+          var box=document.getElementById("lesson-new");
+          if(prev&&prev.v&&prev.v!==cur){
+            var old=prev.h||[];var added=heads.filter(function(x){return old.indexOf(x)===-1;});
+            var html="<strong>This lesson was updated"+(label?" on "+label:"")+".</strong> ";
+            if(added.length){html+="New since your last visit:<ul style=\"margin:6px 0 8px;padding-left:18px\">"+added.slice(0,8).map(function(x){return "<li>"+x.replace(/</g,"&lt;")+"</li>";}).join("")+"</ul>";}
+            else{html+="The explanations and practice were revised.";}
+            html+="<button type=\"button\" id=\"lesson-new-ok\" style=\"margin-top:2px;background:#1d4ed8;color:#fff;border:0;border-radius:7px;padding:5px 11px;font-size:.85em;cursor:pointer\">Got it</button>";
+            box.innerHTML=html;box.hidden=false;
+            var save=function(){try{localStorage.setItem(k,JSON.stringify({v:cur,h:heads,at:Date.now()}));}catch(e){}box.hidden=true;};
+            document.getElementById("lesson-new-ok").onclick=save;
+            return; // keep the old version stored until acknowledged
+          }
+          localStorage.setItem(k,JSON.stringify({v:cur,h:heads,at:Date.now()}));
+        }catch(e){}})();
+        </script>
+                </div>
+                <h3 style="margin-top:24px;margin-bottom:12px;font-size:1.1em">Practice Questions</h3>
+                <div id="practice-qs"></div>
+                <div style="display:flex;gap:10px;margin-top:10px">
+                    <button onclick="resetPractice()" class="btn btn-primary">Reset</button>
+                    <button onclick="markComplete()" class="btn btn-success" id="complete-btn">Mark Lesson Complete</button>
+                </div>
+                <div style="display:flex;justify-content:space-between;margin-top:30px;padding-top:16px;border-top:1px solid var(--border)">
+                    <a href="lesson-operating-systems.html" class="btn btn-primary">&#x2190; Operating Systems</a>
+                    <a href="lesson-networks.html" class="btn btn-success">Computer Networks &#x2192;</a>
+                </div>
+            </div>
+        </div>
+        <script>
+        var practiceQs = [{"id":101,"text":"Consider a relation R(A, B, C, D) with functional dependencies F = {A → B, C → D}. Which of the following statements is TRUE regarding the decomposition of R into R1(A, B) and R2(C, D)?","options":[{"l":"a","t":"The decomposition is lossless join and dependency preserving","c":false},{"l":"b","t":"The decomposition is lossless join but not dependency preserving","c":false},{"l":"c","t":"The decomposition is dependency preserving but not lossless join","c":true},{"l":"d","t":"The decomposition is neither lossless join nor dependency preserving","c":false}],"sol":"The decomposition is dependency preserving because the union of projected FDs on R1 (A → B) and R2 (C → D) is equivalent to the original set F. For lossless join, the intersection of R1 and R2 is empty (R1 ∩ R2 = ∅). The lossless join condition requires (R1 ∩ R2) → R1 or (R1 ∩ R2) → R2. Since the intersection is empty, the closure of the empty set is empty, which does not contain R1 or R2. Hence, the decomposition is not lossless join."},{"id":102,"text":"In the ARIES recovery algorithm, during the Redo pass, the log is scanned forward from the smallest recLSN in the Dirty Page Table. Which of the following actions is performed for a log record belonging to a transaction that was active at the time of the crash (a loser transaction)?","options":[{"l":"a","t":"The operation is skipped because the transaction will be undone later","c":false},{"l":"b","t":"The operation is redone to restore the database to the exact pre-crash state","c":true},{"l":"c","t":"A compensation log record (CLR) is written immediately","c":false},{"l":"d","t":"The transaction is added to the Transaction Table with status 'Aborted'","c":false}],"sol":"The ARIES Redo pass follows the 'Repeating History' paradigm. It scans the log forward and redoes ALL updates (including those of loser transactions) to bring the database to the exact state at the moment of the crash. This ensures that any committed transaction's updates are physically present on disk. The undoing of loser transactions occurs strictly in the subsequent Undo pass, which scans backward and uses Compensation Log Records (CLRs) to reverse operations."},{"id":103,"text":"Consider a B+ tree of order 4 (maximum 4 children per internal node). What is the minimum number of keys that must be present in a non-root internal node?","options":[{"l":"a","t":"1","c":true},{"l":"b","t":"2","c":false},{"l":"c","t":"3","c":false},{"l":"d","t":"4","c":false}],"sol":"For a B+ tree of order m (maximum m children), every non-root internal node must have at least ⌈m/2⌉ children. Here m = 4, so minimum children = ⌈4/2⌉ = 2. The number of keys in an internal node is always one less than the number of children. Therefore, minimum keys = 2 - 1 = 1."},{"id":104,"text":"Given two relations R(A, B) and S(B, C), where B is a foreign key in R referencing the primary key B in S. If relation S contains 100 tuples and relation R contains 50 tuples, what is the maximum possible cardinality of the natural join R ⨝ S?","options":[{"l":"a","t":"50","c":true},{"l":"b","t":"100","c":false},{"l":"c","t":"150","c":false},{"l":"d","t":"5000","c":false}],"sol":"Since B is a foreign key in R referencing the primary key B in S, every value of B in R must match a value in S (or be NULL, which does not join). The natural join matches tuples on attribute B. Each tuple in R can match at most one tuple in S because B is a primary key in S (unique). Therefore, the maximum number of result tuples equals the number of tuples in R, which is 50. This occurs when every tuple in R has a non-NULL B value that finds a match in S."},{"id":105,"text":"Consider the following schedule with two transactions T1 and T2:\nT1: read(A); write(A); read(B); write(B); commit\nT2: read(A); write(A); read(B); write(B); commit\nWhich of the following concurrency control protocols guarantees that this schedule is conflict serializable if the schedule is permitted by the protocol?","options":[{"l":"a","t":"Two-Phase Locking (2PL) with exclusive locks on write","c":true},{"l":"b","t":"Timestamp Ordering Protocol","c":false},{"l":"c","t":"Validation (Optimistic) Concurrency Control","c":false},{"l":"d","t":"Multiversion Concurrency Control","c":false}],"sol":"Two-Phase Locking (2PL) guarantees conflict serializability for any schedule it permits. In 2PL, transactions acquire locks before accessing data and release them only after completing all accesses (growing and shrinking phases). This enforces a serializable order equivalent to the lock acquisition order. The other protocols (Timestamp Ordering, Validation, Multiversion) can produce schedules that are not conflict serializable (e.g., Timestamp Ordering produces view serializable schedules that may not be conflict serializable; Validation allows non-serializable schedules during read phase)."}];
+        var answered={},correctCount=0,lessonSlug="dbms";
+        function renderPractice(){var c=document.getElementById("practice-qs"),h="";if(!practiceQs||!practiceQs.length){h="<p style=\"color:var(--text-muted);font-size:.85em\">Practice questions for this lesson are being written. The theory above is complete.</p>"}else{for(var i=0;i<practiceQs.length;i++){var q=practiceQs[i],o="";for(var j=0;j<q.options.length;j++){o+="<div class=\"q-opt\" data-qid=\""+q.id+"\" data-idx=\""+j+"\" onclick=\"selectOpt("+q.id+","+j+")\">"+q.options[j].l+". "+q.options[j].t+"</div>"}h+="<div class=\"q-card\" id=\"q-"+q.id+"\"><div class=\"q-text\">"+(i+1)+". "+q.text+"</div><div class=\"q-opts\">"+o+"</div><div class=\"q-soln\" id=\"soln-"+q.id+"\"><strong>Correct: "+getCL(q)+"</strong><br>"+q.sol+"</div><div class=\"q-result\" id=\"result-"+q.id+"\"></div></div>"}}c.innerHTML=h;updateProgress()}
+        function getCL(q){for(var i=0;i<q.options.length;i++){if(q.options[i].c)return q.options[i].l+". "+q.options[i].t}return""}
+        function selectOpt(qId,idx){if(answered[qId])return;answered[qId]=true;var q=practiceQs.filter(function(x){return x.id===qId})[0];var opts=document.querySelectorAll("#q-"+qId+" .q-opt");var cr=q.options[idx].c;for(var i=0;i<opts.length;i++)opts[i].classList.add("disabled");if(cr){opts[idx].classList.add("correct");document.getElementById("result-"+qId).textContent="\u2713 Correct";correctCount++}else{opts[idx].classList.add("wrong");document.getElementById("result-"+qId).textContent="\u2717 Wrong";for(var i=0;i<q.options.length;i++){if(q.options[i].c)opts[i].classList.add("correct")}}document.getElementById("soln-"+qId).classList.add("show");updateProgress()}
+        function updateProgress(){var t=Object.keys(answered).length;var s=document.getElementById("score-display");if(!s){s=document.createElement("div");s.id="score-display";s.style.cssText="font-size:.85em;color:var(--text-sec);margin-bottom:10px";document.getElementById("practice-qs").before(s)}s.textContent="Attempted: "+t+"/"+(practiceQs.length||0)+" | Correct: "+correctCount+" | Accuracy: "+(t>0?Math.round(correctCount/t*100):0)+"%"}
+        function resetPractice(){if(!confirm("Reset all answers?"))return;answered={};correctCount=0;document.querySelectorAll("#practice-qs .q-opt").forEach(function(e){e.className="q-opt"});document.querySelectorAll("#practice-qs .q-soln").forEach(function(e){e.classList.remove("show")});document.querySelectorAll("#practice-qs .q-result").forEach(function(e){e.textContent="";e.className="q-result"});var s=document.getElementById("score-display");if(s)s.textContent="";renderPractice()}
+        function markComplete(){try{var done=JSON.parse(localStorage.getItem("gate-course-done")||"[]");if(done.indexOf(lessonSlug)===-1){done.push(lessonSlug);localStorage.setItem("gate-course-done",JSON.stringify(done));document.getElementById("complete-btn").textContent="\u2713 Completed!";document.getElementById("complete-btn").style.opacity="0.6"}}catch(e){alert("Progress saved locally")}}
+        renderPractice();
+        try{var done=JSON.parse(localStorage.getItem("gate-course-done")||"[]");if(done.indexOf(lessonSlug)!==-1){document.getElementById("complete-btn").textContent="\u2713 Completed!";document.getElementById("complete-btn").style.opacity="0.6"}}catch(e){}
+        </script>
+    </div>
+<script src="/js/teaser-embed.js" defer></script>
+</body>
+</html>

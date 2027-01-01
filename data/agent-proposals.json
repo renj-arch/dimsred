@@ -1,17 +1,67 @@
 {
  "meta": {
-  "generatedAt": "2026-12-31T09:26:19.469Z",
+  "generatedAt": "2027-01-01T09:11:32.604Z",
   "model": "qwen3.5:9b",
   "note": "Unreviewed improvement suggestions written by the site's own runner model. The owner approves by filing one as a GitHub issue — nothing is implemented automatically.",
   "count": 60,
   "lastAttempt": {
-   "at": "2026-12-31T09:26:19.469Z",
+   "at": "2027-01-01T09:11:32.604Z",
    "ok": true,
    "count": 5,
    "dropped": 0
   }
  },
  "proposals": [
+  {
+   "id": "prp-mycrwzr0-1",
+   "at": "2027-01-01T09:11:32.604Z",
+   "title": "Group fault board by signature and flag stale unchanged faults",
+   "why": "The board shows 79 critical, 43 warn, 14 info with 'unchanged faults: 135' repeated across runs, and yesterday's attempt to 'resolve 128 unchanged faults' didn't move the count.",
+   "idea": "Have the fault-board script hash each fault's message+area into a signature, keep firstSeen/lastSeen/count per signature, and render one row per signature sorted by severity then age. Faults with the same signature for more than 14 days get a 'stale' badge and are listed in a collapsed section, so the 135 unchanged entries become a short, readable list instead of noise.",
+   "effort": "medium",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mycrwzr0-2",
+   "at": "2027-01-01T09:11:32.604Z",
+   "title": "Rule-based fallback pass when the LLM agent returns 0 fixes",
+   "why": "Two of the three newest agent runs (qwen3.5:9b at 08:05Z and 08:40Z) ended with 0 fixes, while the single rule-based run in between made 4 fixes.",
+   "idea": "In the agent workflow, if a model run reports 0 fixes, immediately run the existing rule-based selfcheck pass (the one that produced 'selfcheck 4') in the same job before stopping. Log both outcomes in data/agent-log.json with a note like 'llm:0 - rulebased:4' so zero-action model runs still leave the board cleaner.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mycrwzr0-3",
+   "at": "2027-01-01T09:11:32.604Z",
+   "title": "Rebalance invented pool toward the thin veryhard bucket",
+   "why": "The invented pool holds 1392 questions but veryhard is only 242 vs 471 easy and 380 moderate, so hard-difficulty practice is the scarcest material on the site.",
+   "idea": "Add a difficulty quota to the invented-pool generation script: when writing a new batch, weight prompts toward veryhard/hard until they reach roughly a third of the pool, using the counts already available in data/*.json. Print the per-difficulty delta after each run so the rebalancing is visible in the run log.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mycrwzr0-4",
+   "at": "2027-01-01T09:11:32.604Z",
+   "title": "Report the broken link's URL and source page in browser test output",
+   "why": "The browser test reports 'brokenLinks 1' (19/23 pages passed) but never names the offending href or the page it lives on, so the single broken link can't be fixed from the digest alone.",
+   "idea": "In the browser-test script, when a link check fails, record the resolved href, the link text, and the source page path, and emit them in the JSON result and in the fault-board entry. Keep the current summary counts unchanged so existing history stays comparable.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
+  {
+   "id": "prp-mycrwzr0-5",
+   "at": "2027-01-01T09:11:32.604Z",
+   "title": "Validate on-demand lane kind against an allowlist",
+   "why": "The owner on-demand lane has 38 requests including one logged under an unknown kind '?' (1 ok/0 fail), meaning unrecognized request types are silently routed instead of being rejected with a clear message.",
+   "idea": "Define the known kinds (mental-batch, tutor-questions, mains-fresh, writer, lyrics, tts) in one shared list used by both the enqueue step and the worker. Unknown kinds fail fast with 'unknown lane kind: X' recorded on the fault board, and the worker logs a per-kind ok/fail count line after each run.",
+   "effort": "small",
+   "risk": "low",
+   "status": "new"
+  },
   {
    "id": "prp-mybd05e5-1",
    "at": "2026-12-31T09:26:19.469Z",
@@ -558,56 +608,6 @@
    "title": "Add explicit Next button to homepage quiz flow",
    "why": "Browser test shows ‘flow-skipped on Homepage — no visible Next button’ (19/22 pages passed but quiz flow not exercised).",
    "idea": "Insert a clearly styled Next button element after each question container in the homepage HTML/JS, and update the quiz‑flow script to listen for its click event to advance to the next question. Ensure the button is always rendered even when JavaScript is delayed.",
-   "effort": "small",
-   "risk": "low",
-   "status": "new"
-  },
-  {
-   "id": "prp-mwq5yxpg-2",
-   "at": "2026-11-21T08:46:33.508Z",
-   "title": "Retry and log on‑demand lane failures for lyrics and tts",
-   "why": "Recent on‑demand failures: lyrics payload JSON errors (2) and tts edge‑tts errors (2) indicate transient or formatting issues.",
-   "idea": "Wrap the lyrics and tts generation steps in a retry loop (max 2 attempts) and capture the raw payload/error to a log file in data/failed‑on‑demand/*.json. Add a simple GitHub Action step that re‑runs failed jobs automatically on the next workflow run.",
-   "effort": "medium",
-   "risk": "medium",
-   "status": "new"
-  },
-  {
-   "id": "prp-mwq5yxpg-3",
-   "at": "2026-11-21T08:46:33.508Z",
-   "title": "Expose inventory of invented‑pool difficulty levels on mains page",
-   "why": "Invented pool holds 412 questions with a detailed difficulty breakdown, but mains page only shows 19 hand‑authored + 45 AI‑batch items.",
-   "idea": "Create a collapsible summary widget on the mains page that reads mental.html’s JSON and displays counts per difficulty (easy, moderate, hard, veryhard). Link each count to a filtered view of those questions, making the large pool discoverable without altering existing content.",
-   "effort": "small",
-   "risk": "low",
-   "status": "new"
-  },
-  {
-   "id": "prp-mwq5yxpg-4",
-   "at": "2026-11-21T08:46:33.508Z",
-   "title": "Automate daily wiki fill pipeline restart on stall",
-   "why": "Fault board notes ‘Corpus fill run in progress — daily-wiki-fill #700, #699’, suggesting the pipeline may be stuck.",
-   "idea": "Add a GitHub Action step that checks the status of the daily‑wiki‑fill workflow; if it remains running beyond a threshold (e.g., 2 hours), cancel and re‑trigger it. Log the action in the workflow run summary.",
-   "effort": "medium",
-   "risk": "medium",
-   "status": "new"
-  },
-  {
-   "id": "prp-mwq5yxpg-5",
-   "at": "2026-11-21T08:46:33.508Z",
-   "title": "Add sanity check for on‑demand JSON payloads before processing",
-   "why": "Multiple on‑demand failures stem from malformed JSON payloads (lyrics lane).",
-   "idea": "Before invoking the model, validate the incoming payload with a lightweight JSON schema (required fields: prompt, type). Reject and record malformed inputs, returning a user‑friendly error message instead of crashing the lane.",
-   "effort": "small",
-   "risk": "low",
-   "status": "new"
-  },
-  {
-   "id": "prp-mwncnh39-1",
-   "at": "2026-11-19T09:30:17.541Z",
-   "title": "Add fallback JSON validation for on‑demand lanes",
-   "why": "Recent on‑demand failures show malformed JSON in lyrics lane (2 fails) and TTS lane (2 fails) per the digest.",
-   "idea": "Wrap each on‑demand lane's output parsing in a try/catch that validates JSON with a lightweight schema; on failure, log the raw payload and return a user‑friendly error page instead of breaking the workflow. Update the GitHub Action step that invokes the lane to include this wrapper script.",
    "effort": "small",
    "risk": "low",
    "status": "new"
