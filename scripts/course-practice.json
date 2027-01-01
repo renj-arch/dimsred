@@ -362584,6 +362584,141 @@
         }
       ],
       "sol": "Two-Phase Locking (2PL) guarantees conflict serializability for any schedule it permits. In 2PL, transactions acquire locks before accessing data and release them only after completing all accesses (growing and shrinking phases). This enforces a serializable order equivalent to the lock acquisition order. The other protocols (Timestamp Ordering, Validation, Multiversion) can produce schedules that are not conflict serializable (e.g., Timestamp Ordering produces view serializable schedules that may not be conflict serializable; Validation allows non-serializable schedules during read phase)."
+    },
+    {
+      "id": 106,
+      "text": "Under bag semantics, which one of the following rewrites may NOT preserve equivalence of the two query expressions?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Commutativity of joins",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Associativity of joins",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Pushing a selection past an outer join",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "Splitting a conjunctive selection into separate predicates",
+          "c": false
+        }
+      ],
+      "sol": "Equivalence under bag semantics must preserve not only the final set of tuples but also multiplicities and null behaviour. Commutativity and associativity of joins, splitting a conjunctive selection into separate predicates applied as early as their attributes allow, and pushing projections below joins to reduce attributes are all standard valid rewrites. Outer joins, together with duplicate elimination, aggregation and set operations, restrict rewrites: moving a selection below an outer join can change which null-extended rows are produced, altering multiplicities and nulls in the result. Hence that rewrite is not generally safe."
+    },
+    {
+      "id": 107,
+      "text": "A query must join a relation of 50 tuples with a relation of 2 million tuples that has a B+ tree index on the join attribute. The index is the only index available. Which join algorithm is most favourable?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Block nested-loop join",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Sort-merge join",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Index nested-loop join",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "Hash join building the hash table on the inner relation",
+          "c": false
+        }
+      ],
+      "sol": "Index nested-loop join is attractive exactly when the outer input is small and the inner relation has an index on the join key: for each of the 50 outer tuples the index locates the matching inner tuples. The main cost risk is many random page probes, but here the number of probes is small. Block nested loop would rescan the 2-million-tuple inner relation once per outer block. A hash join builds on the smaller input and probes with the larger, so building on the large inner side invites hash overflow and disk spills. Sort-merge would pay a large external sorting cost for little benefit."
+    },
+    {
+      "id": 108,
+      "text": "After pushing local selections, relations R, S and T have 200, 2000 and 1000 tuples respectively. The R-S join selectivity is 0.001, the S-T selectivity is 0.0005, and there is no R-T predicate. Taking the sum of intermediate result sizes as the cost proxy, what is the estimated cost of the better join order?",
+      "options": [
+        {
+          "l": "a",
+          "t": "200",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "600",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "1200",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "1400",
+          "c": false
+        }
+      ],
+      "sol": "First compute the two-relation subsets: |R⋈S| = 200 × 2000 × 0.001 = 400 and |S⋈T| = 2000 × 1000 × 0.0005 = 1000. Joining R with T first has no predicate and would give a 200000-tuple Cartesian product, so it is discarded. Order (R⋈S)⋈T yields an intermediate of 400, then 400 × 1000 × 0.0005 = 200 tuples, giving proxy cost 400 + 200 = 600. Order (S⋈T)⋈R yields 1000, then 1000 × 200 × 0.001 = 200 tuples, giving 1000 + 200 = 1200. Both end at 200 tuples, but 600 is lower."
+    },
+    {
+      "id": 109,
+      "text": "In two-phase commit, a participant that has voted YES and then loses contact with the coordinator cannot unilaterally abort because:",
+      "options": [
+        {
+          "l": "a",
+          "t": "it has not yet written any prepare record in its log",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "the missing decision may be COMMIT, on which the other participants are already proceeding",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "a write quorum has not been formed among the participants",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "its reader quorum is smaller than the write quorum",
+          "c": false
+        }
+      ],
+      "sol": "A YES vote is a promise. The participant writes a forced prepare record with enough undo and redo information, and the coordinator, having received all YES votes, may have written a forced COMMIT decision and broadcast it to others. If the participant then aborted while others committed on that decision, atomicity would be violated. Such a participant is in-doubt and must wait until it learns the decision, which is precisely why two-phase commit can block. Three-phase commit adds PRECOMMIT so prepared participants can eventually decide by communicating with each other, though not under arbitrary network partitions."
+    },
+    {
+      "id": 110,
+      "text": "A data item is replicated across N = 5 nodes. If a write quorum must use W = 3 copies, what is the minimum read quorum R so that every read quorum intersects every write quorum?",
+      "options": [
+        {
+          "l": "a",
+          "t": "1",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "2",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "3",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "4",
+          "c": false
+        }
+      ],
+      "sol": "Quorum intersection requires W + R > N, that is R > N - W. With N = 5 and W = 3, R > 2, so the smallest integer read quorum is R = 3. Then any read set of 3 nodes and any write set of 3 nodes among 5 must share at least one node, so a properly versioned read detects the latest quorum write. Taking R = 2 would give W + R = 5 = N, allowing disjoint read and write sets that miss the newest version."
     }
   ],
   "gate-me/strength-materials": [
