@@ -1,123 +1,6 @@
 {
  "runs": [
   {
-   "at": "2027-01-01T09:11:32.604Z",
-   "model": "qwen3.5:9b",
-   "totalFixes": 5,
-   "byAgent": [
-    {
-     "agent": "proposals",
-     "count": 5
-    }
-   ],
-   "details": [
-    {
-     "agent": "proposals",
-     "fixes": [
-      {
-       "kind": "proposal",
-       "fix": "Group fault board by signature and flag stale unchanged faults",
-       "detail": "The board shows 79 critical, 43 warn, 14 info with 'unchanged faults: 135' repeated across runs, and yesterday's attempt to 'resolve 128 unchanged faults' didn't move the count.",
-       "text": "Have the fault-board script hash each fault's message+area into a signature, keep firstSeen/lastSeen/count per signature, and render one row per signature sorted by severity then age. Faults with the same signature for more than 14 days get a 'stale' badge and are listed in a collapsed section, so the 135 unchanged entries become a short, readable list instead of noise."
-      },
-      {
-       "kind": "proposal",
-       "fix": "Rule-based fallback pass when the LLM agent returns 0 fixes",
-       "detail": "Two of the three newest agent runs (qwen3.5:9b at 08:05Z and 08:40Z) ended with 0 fixes, while the single rule-based run in between made 4 fixes.",
-       "text": "In the agent workflow, if a model run reports 0 fixes, immediately run the existing rule-based selfcheck pass (the one that produced 'selfcheck 4') in the same job before stopping. Log both outcomes in data/agent-log.json with a note like 'llm:0 - rulebased:4' so zero-action model runs still leave the board cleaner."
-      },
-      {
-       "kind": "proposal",
-       "fix": "Rebalance invented pool toward the thin veryhard bucket",
-       "detail": "The invented pool holds 1392 questions but veryhard is only 242 vs 471 easy and 380 moderate, so hard-difficulty practice is the scarcest material on the site.",
-       "text": "Add a difficulty quota to the invented-pool generation script: when writing a new batch, weight prompts toward veryhard/hard until they reach roughly a third of the pool, using the counts already available in data/*.json. Print the per-difficulty delta after each run so the rebalancing is visible in the run log."
-      },
-      {
-       "kind": "proposal",
-       "fix": "Report the broken link's URL and source page in browser test output",
-       "detail": "The browser test reports 'brokenLinks 1' (19/23 pages passed) but never names the offending href or the page it lives on, so the single broken link can't be fixed from the digest alone.",
-       "text": "In the browser-test script, when a link check fails, record the resolved href, the link text, and the source page path, and emit them in the JSON result and in the fault-board entry. Keep the current summary counts unchanged so existing history stays comparable."
-      },
-      {
-       "kind": "proposal",
-       "fix": "Validate on-demand lane kind against an allowlist",
-       "detail": "The owner on-demand lane has 38 requests including one logged under an unknown kind '?' (1 ok/0 fail), meaning unrecognized request types are silently routed instead of being rejected with a clear message.",
-       "text": "Define the known kinds (mental-batch, tutor-questions, mains-fresh, writer, lyrics, tts) in one shared list used by both the enqueue step and the worker. Unknown kinds fail fast with 'unknown lane kind: X' recorded on the fault board, and the worker logs a per-kind ok/fail count line after each run."
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "at": "2027-01-01T09:15:52.301Z",
-   "model": "qwen3.5:9b",
-   "totalFixes": 0,
-   "byAgent": [
-    {
-     "agent": "mainsfresh",
-     "count": 0
-    }
-   ],
-   "details": []
-  },
-  {
-   "at": "2027-01-01T09:56:51.912Z",
-   "model": "qwen3.5:9b",
-   "totalFixes": 0,
-   "byAgent": [
-    {
-     "agent": "mainsfresh",
-     "count": 0
-    }
-   ],
-   "details": []
-  },
-  {
-   "at": "2027-01-01T10:44:15.174Z",
-   "model": "qwen3.5:9b",
-   "totalFixes": 0,
-   "byAgent": [
-    {
-     "agent": "mainsfresh",
-     "count": 0
-    }
-   ],
-   "details": []
-  },
-  {
-   "at": "2027-01-01T12:03:05.638Z",
-   "model": "hosted-router",
-   "totalFixes": 3,
-   "byAgent": [
-    {
-     "agent": "archive-writer",
-     "count": 3
-    }
-   ],
-   "details": [
-    {
-     "agent": "archive-writer",
-     "fixes": [
-      {
-       "page": "archive (World Geography / World Geography)",
-       "fix": "Explained \"What do you know about Duke Bluebeard's Castle (Hungarian: A kékszakállú herceg vára, lite\"",
-       "text": "VERDICT: Duke Bluebeard's Castle is a one-act Symbolist opera by Béla Bartók, set to a Hungarian libretto by the poet Béla Balázs. WHY: The Hungarian title, A kékszakállú herceg vára, literally means The Blue-Bearded Duke's Castle, and the work is listed as Bluebeard's Castle, Sz. TRAPS: Don't file it as a symphonic poem or ballet — it is staged opera; don't credit the libretto to the composer or to a non-Hungarian poet — Balázs was a Hungarian poet. HOOK: Bartók wrote the music, Balázs the word"
-      },
-      {
-       "page": "archive (World Geography / World Geography)",
-       "fix": "Explained \"Bartók's only opera, it is based on the French folk legend, or conte populaire, as told by\"",
-       "text": "1) VERDICT: The answer is Charles Perrault. 2) WHY: Bartók wrote only one opera, and its source is explicitly a French folk legend, a conte populaire, in the version told by Perrault — so the opera's source and the storyteller match. 3) TRAPS: Do not pick a composer-critic or a non-French folk collector; the decisive clue is French conte populaire, not the opera's music or staging. 4) HOOK: Remember Bartók = only one opera, Perrault = French tales. Exam alert: 'only opera' identifies the work, n"
-      },
-      {
-       "page": "archive (World Geography / World Geography)",
-       "fix": "Explained \"It lasts about an hour and has two singing characters: _____ (Kékszakállú) and his newest \"",
-       "text": "1) VERDICT: Bluebeard. 2) WHY: Duke Bluebeard's Castle is a one-act Symbolist opera by Béla Bartók, to a Hungarian libretto by Béla Balázs. It lasts about an hour and has two singing characters: Bluebeard (Kékszakállú) and his newest wife Judith (Judit), who have just eloped and are coming to his castle for the first time. 3) TRAPS: Judith is the second character, not the blank, so naming her reverses the pair. 4) HOOK: Two voices filling one dark castle for one hour. Trap alert: the blank sits "
-      }
-     ]
-    }
-   ]
-  },
-  {
    "at": "2027-01-01T12:32:03.076Z",
    "model": "qwen3.5:9b",
    "totalFixes": 0,
@@ -332,8 +215,68 @@
      ]
     }
    ]
+  },
+  {
+   "at": "2027-01-01T14:12:31.676Z",
+   "model": "qwen3.5:9b",
+   "totalFixes": 0,
+   "byAgent": [
+    {
+     "agent": "mainsfresh",
+     "count": 0
+    }
+   ],
+   "details": []
+  },
+  {
+   "at": "2027-01-01T14:27:06.261Z",
+   "model": "qwen3.5:9b",
+   "totalFixes": 0,
+   "byAgent": [
+    {
+     "agent": "mainsfresh",
+     "count": 0
+    }
+   ],
+   "details": []
+  },
+  {
+   "at": "2027-01-01T14:35:49.669Z",
+   "model": "qwen3.5:9b",
+   "totalFixes": 0,
+   "byAgent": [
+    {
+     "agent": "mainsfresh",
+     "count": 0
+    }
+   ],
+   "details": []
+  },
+  {
+   "at": "2027-01-01T14:43:44.222Z",
+   "model": "qwen3.5:9b",
+   "totalFixes": 0,
+   "byAgent": [
+    {
+     "agent": "mainsfresh",
+     "count": 0
+    }
+   ],
+   "details": []
+  },
+  {
+   "at": "2027-01-01T14:55:12.467Z",
+   "model": "qwen3.5:9b",
+   "totalFixes": 0,
+   "byAgent": [
+    {
+     "agent": "mainsfresh",
+     "count": 0
+    }
+   ],
+   "details": []
   }
  ],
- "lastRun": "2027-01-01T14:08:33.407Z",
+ "lastRun": "2027-01-01T14:55:12.467Z",
  "model": "qwen3.5:9b"
 }
