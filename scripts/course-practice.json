@@ -362173,6 +362173,114 @@
         }
       ],
       "sol": "Each node in a doubly linked list stores both a next pointer and a previous pointer, so the list can be traversed in either direction. To delete a node, its predecessor's link must be redirected; in a singly linked list, finding that predecessor from the given node takes O(n) unless a pointer to it is already available. The doubly linked node's previous pointer supplies the predecessor directly, so the pointer updates take O(1) time. The cost is an extra pointer per node and more careful maintenance of both links. Option B is wrong because linked-list nodes need not be adjacent in memory, and options C and D do not describe the reason."
+    },
+    {
+      "id": 106,
+      "text": "In the System V AMD64 ABI, a function is defined as void func(int a, int b, int c, int d, int e, int f, int g, int h). At function entry with optimisation disabled (-O0), where are the seventh and eighth integer arguments (g and h) located relative to the frame pointer RBP after the standard prologue (push rbp; mov rbp, rsp) has executed?",
+      "options": [
+        {
+          "l": "a",
+          "t": "g at RBP+16, h at RBP+24",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "g at RBP+8, h at RBP+16",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "g at RBP-8, h at RBP-16",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "g at RSP+8, h at RSP+16",
+          "c": false
+        }
+      ],
+      "sol": "The first six integer arguments (a-f) are passed in registers RDI, RSI, RDX, RCX, R8, R9. Arguments 7 and 8 (g, h) are pushed on the stack right-to-left by the caller, so g is at the lower address. At function entry, RSP points to the return address. After the prologue 'push rbp; mov rbp, rsp', the old RBP is at RBP (offset 0), the return address is at RBP+8. The stack arguments follow: g is at RBP+16 and h is at RBP+24."
+    },
+    {
+      "id": 107,
+      "text": "A recursive function written in C is compiled with GCC at -O2 for the System V AMD64 ABI. The recursive call is the final statement in the function, but the function accepts a variable number of arguments (variadic). Why will the compiler NOT perform tail-call optimisation (TCO) in this case?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Variadic functions require a fixed stack frame layout to access arguments via va_list, which is incompatible with frame reuse.",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "The System V AMD64 ABI explicitly forbids TCO for any function using the RBP register as a frame pointer.",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "GCC only performs TCO at -O3 or higher, and -O2 is insufficient for recursive functions.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "The presence of a recursive call automatically disables TCO to prevent stack overflow detection logic from failing.",
+          "c": false
+        }
+      ],
+      "sol": "The lesson explicitly states that variadic functions inhibit tail-call optimisation. Variadic functions in the System V AMD64 ABI require a specific stack layout where register arguments are spilled to a 'register save area' on the stack so that va_start/va_arg can access them sequentially. Reusing the current frame via a jump (TCO) would corrupt this layout expected by the callee's va_list machinery, making correct argument access impossible."
+    },
+    {
+      "id": 108,
+      "text": "Floyd's cycle-finding algorithm (tortoise and hare) has detected a meeting point inside a cycle of a singly linked list. To find the entry node of the cycle, one pointer is reset to the head of the list. Both pointers then advance at the same speed (1 node per step). Why does this guarantee they meet at the cycle entry?",
+      "options": [
+        {
+          "l": "a",
+          "t": "The distance from the head to the cycle entry equals the distance from the meeting point to the cycle entry when traversing forward along the cycle.",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "The meeting point is always exactly halfway around the cycle from the entry node, so moving both pointers synchronously aligns them at the entry.",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Resetting a pointer to the head effectively reverses the list traversal direction, causing the pointers to converge at the start of the loop.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "The tortoise pointer has traversed exactly half the distance of the hare, so the head and meeting point are equidistant from the cycle entry.",
+          "c": false
+        }
+      ],
+      "sol": "Let μ be the distance from head to cycle entry, and λ the cycle length. When they meet, the tortoise has moved μ + k steps (k < λ) and the hare 2(μ + k) = μ + k + mλ. Thus μ + k = mλ, so μ = mλ - k. This means the distance from head to entry (μ) equals the distance from the meeting point (k steps into cycle) to the entry moving forward (mλ - k steps). Advancing both at speed 1 from head and meeting point respectively makes them meet at the entry."
+    },
+    {
+      "id": 109,
+      "text": "A C program using glibc malloc repeatedly allocates and frees many small objects (e.g., 64 bytes each). The program's logical heap usage (live objects) remains stable, but the Resident Set Size (RSS) reported by the OS grows significantly over time. What is the primary allocator behaviour causing this?",
+      "options": [
+        {
+          "l": "a",
+          "t": "The allocator retains freed blocks in thread-local caches (tcache) and bins for reuse rather than returning them to the OS via munmap.",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "Internal fragmentation from rounding up to power-of-two size classes causes each allocation to consume more physical pages than requested.",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "External fragmentation scatters free blocks across the heap, forcing the allocator to request new arenas from the OS via mmap.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "The allocator fails to coalesce adjacent free blocks because boundary tags are corrupted by buffer overflows in the application.",
+          "c": false
+        }
+      ],
+      "sol": "Modern allocators like glibc use thread-local caches (tcache) and per-size-class bins to satisfy small allocations quickly without locks. When objects are freed, they are placed in these caches/bins for immediate reuse. The allocator does not immediately return the underlying pages to the OS (via munmap) because the cost of a system call and potential future page faults outweighs the benefit for small, frequently reused blocks. This retention of free memory in the heap causes RSS to remain high or grow even when the application's live data size is constant."
     }
   ],
   "poly-electrical/machines": [
@@ -364639,6 +364747,141 @@
         }
       ],
       "sol": "Indicated power is the power developed inside the engine cylinders from the pressure acting on the piston. Brake power is the useful power actually delivered at the shaft and is measured by a dynamometer. Part of the indicated power is consumed inside the engine by friction, pumping losses and driving auxiliaries. Therefore friction power = IP − BP is positive, BP is smaller than IP, and mechanical efficiency = BP/IP is less than unity."
+    },
+    {
+      "id": 106,
+      "text": "In a vapour-absorption refrigeration system using NH₃–water, why is a rectifier normally required between the generator and the condenser?",
+      "options": [
+        {
+          "l": "a",
+          "t": "To increase the pressure of the ammonia vapour before it enters the condenser",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "To reduce the water vapour carried with the ammonia vapour leaving the generator",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "To preheat the strong solution entering the generator using the weak solution leaving it",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "To absorb the refrigerant vapour leaving the evaporator using the weak solution",
+          "c": false
+        }
+      ],
+      "sol": "The lesson states that in NH₃–water systems, water vapour tends to leave the generator with ammonia vapour due to the strong affinity but incomplete separation. A rectifier (and dephlegmator) is specifically used to return much of that water while allowing richer ammonia vapour to pass to the condenser. Without it, water would enter the condenser and evaporator, degrading performance and potentially causing blockages. The other options describe the solution heat exchanger, absorber, or compressor functions, not the rectifier."
+    },
+    {
+      "id": 107,
+      "text": "What is the fundamental thermodynamic distinction between vapour-compression and vapour-absorption refrigeration cycles regarding the temperature lift?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Vapour compression uses a rectifier to achieve the lift, while absorption uses a solution pump",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Vapour compression buys the temperature lift mainly with shaft work, whereas absorption spends heat at the generator and rejects heat at the absorber and condenser",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Vapour compression operates with a higher COP because it uses electrical energy, while absorption uses thermal energy with a COP always below 1.0",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Vapour compression rejects heat only at the condenser, while absorption rejects heat at both the condenser and the generator",
+          "c": false
+        }
+      ],
+      "sol": "The lesson explicitly states the examiner's distinction: 'vapour compression buys the temperature lift mainly with shaft work, whereas absorption spends heat at the generator and rejects heat at the absorber and condenser.' This highlights the different energy inputs (work vs. heat) driving the cycle. Option A confuses components. Option C compares COP values incorrectly without primary energy context. Option D misstates the heat rejection locations (generator receives heat)."
+    },
+    {
+      "id": 108,
+      "text": "In a LiBr–water absorption chiller, if the solution becomes too concentrated for its operating temperature, what specific fault occurs that can block passages?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Crystallisation of lithium bromide",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "Freezing of the refrigerant water in the evaporator",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Corrosion of the absorber due to air leakage",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Rectifier flooding due to excessive water vapour carryover",
+          "c": false
+        }
+      ],
+      "sol": "The lesson directly states: 'If solution becomes too concentrated for its temperature, LiBr crystals can form and block passages, a fault called crystallisation.' This is a major operational limitation of LiBr–water systems. Option B describes the freezing limit of the refrigerant (water), which sets the minimum evaporator temperature, not a concentration fault. Option C is a consequence of air leakage, not concentration. Option D applies to NH₃–water systems, as LiBr–water does not require a rectifier."
+    },
+    {
+      "id": 109,
+      "text": "How does a higher octane number fuel affect the auto-ignition delay and knock tendency in a spark-ignition engine under standard test conditions?",
+      "options": [
+        {
+          "l": "a",
+          "t": "It shortens the auto-ignition delay, increasing knock tendency",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "It lengthens the auto-ignition delay, decreasing knock tendency",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "It has no effect on auto-ignition delay but reduces flame speed",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "It shortens the auto-ignition delay, allowing higher compression ratios without knock",
+          "c": false
+        }
+      ],
+      "sol": "The lesson defines octane number as a measure of resistance to knock, assigning 100 to iso-octane and 0 to n-heptane. It explicitly states: 'A higher octane number means a longer auto-ignition delay under the specified test condition.' A longer delay allows the flame front to consume the end-gas before it auto-ignites, thereby suppressing knock. Options A and D incorrectly state the delay shortens. Option C is incorrect because the delay is the primary mechanism of knock resistance."
+    },
+    {
+      "id": 110,
+      "text": "During the ignition delay period in a diesel engine, what two processes occur that determine the magnitude of the subsequent premixed combustion spike?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Physical: fuel vaporisation and mixing; Chemical: low-temperature reactions and radical formation",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "Physical: air compression and heating; Chemical: fuel injection and atomisation",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Physical: flame propagation; Chemical: soot oxidation",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Physical: heat transfer to walls; Chemical: NOx formation",
+          "c": false
+        }
+      ],
+      "sol": "The lesson breaks the ignition delay into two parts: 'Part of the delay is physical: spray breakup, atomisation, vaporisation and mixing. The remainder is chemical: low-temperature reactions, radical formation and transition to rapid high-temperature reaction.' During a long delay, fuel accumulates and mixes (physical), and when ignition occurs, this prepared charge burns rapidly as the premixed spike. The other options describe processes occurring during compression, main combustion, or expansion strokes, not the ignition delay period."
     }
   ],
   "gate-st/probability-inference": [
