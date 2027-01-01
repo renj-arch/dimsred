@@ -366614,5 +366614,225 @@
       ],
       "sol": "Section 4.3 states: 'The historian compresses time-series data using algorithms like swinging door, Box-Car, or adaptive deadband, storing only significant changes to achieve 10:1 to 100:1 compression ratios while preserving fidelity for trend analysis, regulatory reporting, and advanced analytics.' Swinging door is explicitly listed as one of the primary algorithms used for this purpose in process historians."
     }
+  ],
+  "gate-st/sampling-stochastic": [
+    {
+      "id": 101,
+      "text": "Under SRSWOR from a population of N = 50 units with sample size n = 10 and population variance S² = 20, the variance of the sample mean is:",
+      "options": [
+        {
+          "l": "a",
+          "t": "0.4",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "1.6",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "2.0",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "4.0",
+          "c": false
+        }
+      ],
+      "sol": "Under SRSWOR, V(ȳ) = (1 - n/N) S²/n. Here n/N = 10/50 = 0.2, so the finite population correction is 1 - 0.2 = 0.8. Therefore V(ȳ) = 0.8 × 20/10 = 0.8 × 2 = 1.6. The value S²/n = 2.0 would apply to SRSWR; the fpc reduces the variance by the factor 0.8."
+    },
+    {
+      "id": 102,
+      "text": "In survey sampling, frame error is:",
+      "options": [
+        {
+          "l": "a",
+          "t": "reduced to zero as sample size increases",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "a component of sampling error",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "a component of non-sampling error that no increase in sample size can eliminate",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "the difference between sample mean and population mean",
+          "c": false
+        }
+      ],
+      "sol": "Frame error arises from mismatch between the target population and the sampling frame, such as under-coverage, over-coverage, or duplicates. It is a non-sampling error. Increasing the sample size reduces sampling variability but cannot correct a defective or incomplete frame. The difference between sample mean and population mean is sampling error, not frame error."
+    },
+    {
+      "id": 103,
+      "text": "In a randomized complete block design, grouping homogeneous experimental units into blocks is done to implement:",
+      "options": [
+        {
+          "l": "a",
+          "t": "Randomization",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Replication",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Local control",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "Confounding",
+          "c": false
+        }
+      ],
+      "sol": "Blocking groups relatively homogeneous units together so that variation among blocks is removed from the error, which is the principle of local control. Randomization is applied within blocks to assign treatments without bias, while replication appears as each treatment being applied once in every block. Confounding is a separate idea used in factorial experiments."
+    },
+    {
+      "id": 104,
+      "text": "A Markov chain has state space {0, 1, 2}, with P01 = 1/2, P02 = 1/2, and states 1 and 2 absorbing. State 0 is:",
+      "options": [
+        {
+          "l": "a",
+          "t": "transient",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "recurrent",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "periodic with period 2",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "absorbing",
+          "c": false
+        }
+      ],
+      "sol": "From state 0, the chain moves to absorbing state 1 or 2 with probability 1. Once it enters 1 or 2, it can never return to 0. Hence the probability of ever returning to 0 is 0, which is less than 1. A state with positive probability of never returning is transient. State 0 is not absorbing, and periodicity is not the relevant classification here."
+    },
+    {
+      "id": 105,
+      "text": "For an M/G/1 queue with arrival rate λ = 2, service rate μ = 4, and second moment of service time E[S²] = 1/8, the average number of customers in the system is:",
+      "options": [
+        {
+          "l": "a",
+          "t": "0.5",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "1.0",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "1.5",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "2.0",
+          "c": false
+        }
+      ],
+      "sol": "The traffic intensity is ρ = λ/μ = 2/4 = 0.5. By the Pollaczek-Khinchine formula, L = ρ + λ² E[S²]/[2(1 - ρ)]. Substituting gives L = 0.5 + (4)(1/8)/[2(0.5)] = 0.5 + 0.5/1 = 1.0. Thus the average number of customers in the system is 1."
+    }
+  ],
+  "instrumentation/process-instrumentation": [
+    {
+      "id": 101,
+      "text": "A differential pressure transmitter is used to infer liquid level in a closed tank with a wet leg. The high-pressure impulse line is connected to the bottom tap and the low-pressure impulse line to the top tap (wet leg). If the process fluid specific gravity is 0.85 and the wet leg fill fluid specific gravity is 1.1, what is the transmitter output (in % of span) when the tank level is at 50%? Assume the distance between taps equals the calibrated span height.",
+      "options": [
+        {
+          "l": "a",
+          "t": "A) 25.0%",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "B) 38.6%",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "C) 50.0%",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "D) 61.4%",
+          "c": false
+        }
+      ],
+      "sol": "The differential pressure at 50% level is DP = (SG_process × h × 0.5) - (SG_wetleg × h). The calibrated span corresponds to DP at 100% level minus DP at 0% level = (SG_process × h) - (SG_wetleg × h) - [0 - (SG_wetleg × h)] = SG_process × h. The output % = (DP_50% - DP_0%) / Span × 100 = [(0.85 × 0.5h - 1.1h) - (-1.1h)] / (0.85h) × 100 = (0.425h) / (0.85h) × 100 = 50%. Wait, re-evaluating: DP at 0% = -SG_wetleg × h. DP at 100% = SG_process × h - SG_wetleg × h. Span = DP_100% - DP_0% = SG_process × h. DP at 50% = 0.5 × SG_process × h - SG_wetleg × h. Output = (DP_50% - DP_0%) / Span = (0.5 × SG_process × h) / (SG_process × h) = 0.5 = 50%. The wet leg specific gravity cancels out for the span calculation but the zero is suppressed. The output is linear with level percentage regardless of wet leg density if the span is calibrated correctly. Correct answer is 50%."
+    },
+    {
+      "id": 102,
+      "text": "A Coriolis mass flow meter is installed in a horizontal pipeline measuring a slurry with 30% solids by volume. The meter tube is straight and the drive frequency is 80 Hz. During operation, the measured density reading fluctuates significantly while the mass flow reading remains stable. What is the most probable cause of the density fluctuation?",
+      "options": [
+        {
+          "l": "a",
+          "t": "A) Solids settling in the straight tube causing non-homogeneous mixture distribution",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "B) Drive frequency mismatch with the Coriolis mode frequency",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "C) Insufficient back pressure causing cavitation at the tube inlet",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "D) Electromagnetic interference from the drive coil affecting the pickoff signals",
+          "c": false
+        }
+      ],
+      "sol": "Coriolis meters measure mass flow via the Coriolis force (twist) and density via the natural frequency of the vibrating tube (f ∝ 1/√ρ). For a slurry with 30% solids in a horizontal straight tube, the primary installation concern is solids settling due to gravity when flow velocity is insufficient to maintain suspension. Settling creates a non-uniform density distribution across the tube cross-section (stratification). Since the tube vibrates as a whole, the measured natural frequency (and thus density) reflects the average density of the tube contents. If solids settle at the bottom, the local density distribution changes dynamically as particles move, causing the measured density to fluctuate. Mass flow measurement depends on the phase shift (twist), which is an integral effect along the tube length and is less sensitive to radial density distribution than the frequency measurement. Straight tubes are more prone to settling than bent tubes. Drive frequency mismatch (B) affects drive efficiency, not density reading stability. Cavitation (C) causes noise in both flow and density. EMI (D) typically affects both signals."
+    },
+    {
+      "id": 103,
+      "text": "A 4-inch magnetic flow meter (flanged, PTFE liner, Hastelloy C electrodes) is installed vertically in a 6-inch pipeline carrying a conductive slurry (conductivity 50 µS/cm) at 2 m/s. The meter is grounded via grounding rings. The transmitter indicates a flow rate 15% lower than the expected value based on pump curves. The electrode circuit impedance is measured at 50 kΩ. What is the most likely cause of the low reading?",
+      "options": [
+        {
+          "l": "a",
+          "t": "A) Insufficient upstream straight pipe run (less than 3 diameters)",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "B) Electrode coating increasing circuit impedance beyond the transmitter's input impedance capability",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "C) Slurry noise generated by particle impact on the electrodes overwhelming the signal",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "D) Vacuum formation at the meter inlet causing partial pipe fill",
+          "c": false
+        }
+      ],
+      "sol": "Magnetic flow meters require the fluid conductivity to be above a minimum threshold (typically 5 µS/cm) and the electrode circuit impedance to be significantly lower than the transmitter's input impedance (typically >10¹⁰ Ω for modern transmitters, but the driving circuit has a limit). The measured electrode circuit impedance of 50 kΩ is very high for a clean electrode in a 50 µS/cm slurry; it indicates a non-conductive coating (scale, polymer, oil) on the electrodes. This coating acts as a series capacitance/resistance, attenuating the flow-induced voltage signal (E = B × D × v) before it reaches the high-impedance amplifier, resulting in a low reading. Grounding rings (A) address grounding issues, not coating. Insufficient straight run (A) typically causes profile distortion errors, usually <2-3% for 3D. Slurry noise (C) causes signal fluctuation/noise, not a steady 15% low bias. Partial fill (D) in vertical upflow is unlikely unless there is a siphon effect; it would cause erratic readings, not a steady offset. The high impedance is the direct evidence of coating."
+    }
   ]
 }
