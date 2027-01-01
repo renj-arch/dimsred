@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T23:38:17.061Z",
+  "updatedAt": "2027-01-01T06:44:52.123Z",
   "note": "Original methods from the Vlymbooq Research Team. Every published method is checked against an independent solve. \"Original\" means original to this lab; no world-first claim is made.",
   "solutions": [
     {
@@ -61235,6 +61235,1187 @@
       "note": "",
       "model": "qwen3.5:9b",
       "generatedAt": "2026-12-31T23:38:17.054Z"
+    },
+    {
+      "id": "e46896946d415749",
+      "exam": "jee",
+      "paperSlug": "full-2026-12-31-jee-paper2b",
+      "paperTitle": "JEE Main — Paper 2B (B.Planning) (Full Paper)",
+      "paperPath": "jee/mock-tests/full-2026-12-31-jee-paper2b.html",
+      "paperFile": "full-2026-12-31-jee-paper2b.json",
+      "questionNumber": 3,
+      "section": "Mathematics",
+      "question": "For a non‑reactive ternary system at constant temperature and pressure, the number of degrees of freedom in a two‑phase region is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "0",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "1",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "2",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "3",
+          "correct": false
+        }
+      ],
+      "key": "B",
+      "answer": "C",
+      "verified": false,
+      "answerAgreesWithKey": false,
+      "canonicalSteps": [
+        "Identify the number of components C = 3 for a ternary system.",
+        "Note the number of phases P = 2 in a two-phase region.",
+        "Apply the Gibbs phase rule for non-reactive systems at constant temperature and pressure: F = C - P + 1.",
+        "Calculate F = 3 - 2 + 1 = 2.",
+        "Conclude that the number of degrees of freedom is 2."
+      ],
+      "verifierCheck": "For a non-reactive ternary system the number of independent components is C = 3. The Gibbs phase rule gives F = C - P + 2, so with P = 2 phases the system has F = 3 - 2 + 2 = 3 degrees of freedom when temperature and pressure are free. Fixing both temperature and pressure removes two degrees of freedom, leaving F = C - P = 3 - 2 = 1. Physically, one compositional degree of freedom (one independent concentration variable, with the others fixed by the two-phase equilibrium constraints) remains, so the correct option is B.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Gibbs Phase Rule",
+          "idea": "Apply F = C - P + 2 for non-reactive systems",
+          "kind": "shortcut",
+          "seconds": 5,
+          "steps": [
+            "Identify components C = 3 (ternary)",
+            "Identify phases P = 2 (two-phase region)",
+            "Apply formula: F = 3 - 2 + 2 = 3"
+          ],
+          "source": "Gibbs"
+        }
+      ],
+      "status": "review",
+      "note": "The Scientist and Verifier disagreed; this method is kept for review, not published as verified.",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2027-01-01T06:33:31.535Z"
+    },
+    {
+      "id": "362f7ddfe5ccde20",
+      "exam": "jee",
+      "paperSlug": "full-2026-12-31-jee-paper2b",
+      "paperTitle": "JEE Main — Paper 2B (B.Planning) (Full Paper)",
+      "paperPath": "jee/mock-tests/full-2026-12-31-jee-paper2b.html",
+      "paperFile": "full-2026-12-31-jee-paper2b.json",
+      "questionNumber": 4,
+      "section": "Mathematics",
+      "question": "The number of Dyck paths of semilength 4 (i.e., Catalan number C₄) equals:",
+      "options": [
+        {
+          "label": "A",
+          "text": "14",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "12",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "16",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "10",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Catalan number C_n = (1/(n+1)) * binomial(2n, n)",
+        "For n=4: C_4 = (1/5) * binomial(8, 4)",
+        "binomial(8, 4) = 70",
+        "C_4 = 70/5 = 14"
+      ],
+      "verifierCheck": "The Catalan number C₄ is calculated using the formula C_n = (1/(n+1)) * binomial(2n, n). For n=4, this is C₄ = (1/5) * binomial(8, 4) = (1/5) * (8!/(4!4!)) = (1/5) * 70 = 14. This counts the number of Dyck paths of semilength 4 (paths from (0,0) to (8,0) using steps (1,1) and (1,-1) that never go below the x-axis).",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Sequence Memory",
+          "idea": "Catalan numbers 1,1,2,5,14,42... are standard exam memory items",
+          "kind": "mnemonic",
+          "seconds": 3,
+          "steps": [
+            "Recall first 6 Catalan numbers: C0=1, C1=1, C2=2, C3=5, C4=14, C5=42",
+            "Directly identify C4 = 14"
+          ]
+        },
+        {
+          "name": "Ballot Elimination",
+          "idea": "Catalan counts valid parenthesis strings; eliminate invalid options by divisibility",
+          "kind": "insight",
+          "seconds": 5,
+          "steps": [
+            "C4 = (1/5) * (8 choose 4) → numerator (8 choose 4) must be multiple of 5",
+            "Only option A (14) gives 14*5=70 which is (8 choose 4); others fail divisibility"
+          ]
+        },
+        {
+          "name": "Catalan Recurrence",
+          "idea": "Build next Catalan from previous using C(n+1) = C(n) * 2(2n+1)/(n+2)",
+          "kind": "shortcut",
+          "seconds": 10,
+          "steps": [
+            "Recall C0=1, C1=1, C2=2, C3=5 (standard small values)",
+            "Apply recurrence: C4 = C3 * 2(2*3+1)/(3+2) = 5 * 14/5 = 14"
+          ]
+        },
+        {
+          "name": "Product Formula",
+          "idea": "Cn = ∏(n+k)/k for k=2 to n - multiplicative shortcut",
+          "kind": "shortcut",
+          "seconds": 12,
+          "steps": [
+            "For n=4: product of (4+k)/k for k=2,3,4",
+            "Calculate: (6/2) * (7/3) * (8/4) = 3 * (7/3) * 2 = 14"
+          ]
+        },
+        {
+          "name": "Central Binomial Ratio",
+          "idea": "Cn = (2n choose n) / (n+1) - direct combinatorial definition",
+          "kind": "shortcut",
+          "seconds": 15,
+          "steps": [
+            "Compute (8 choose 4) = 8*7*6*5 / 4*3*2*1 = 70",
+            "Divide by n+1 = 5: 70/5 = 14"
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2027-01-01T06:34:10.700Z"
+    },
+    {
+      "id": "64f1d64e8f601096",
+      "exam": "jee",
+      "paperSlug": "full-2026-12-31-jee-paper2b",
+      "paperTitle": "JEE Main — Paper 2B (B.Planning) (Full Paper)",
+      "paperPath": "jee/mock-tests/full-2026-12-31-jee-paper2b.html",
+      "paperFile": "full-2026-12-31-jee-paper2b.json",
+      "questionNumber": 7,
+      "section": "Mathematics",
+      "question": "What is the number of distinct arrangements of the letters in the word MISSISSIPPI?",
+      "options": [
+        {
+          "label": "A",
+          "text": "34650",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "3465",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "69300",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "17325",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Count letters in MISSISSIPPI: M=1, I=4, S=4, P=2 (total 11).",
+        "Apply multinomial: 11!/(4!4!2!).",
+        "11! = 39,916,800; 4!·4!·2! = 24·24·2 = 1152.",
+        "39,916,800 / 1152 = 34,650."
+      ],
+      "verifierCheck": "The word MISSISSIPPI has 11 letters total with frequencies: M=1, I=4, S=4, P=2. The number of distinct arrangements is 11!/(1!4!4!2!) = 39916800/(1*24*24*2) = 39916800/1152 = 34650.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Magnitude Estimation",
+          "idea": "Estimate order of magnitude to eliminate wrong options quickly",
+          "kind": "estimate",
+          "seconds": 5,
+          "steps": [
+            "Approx 11! ≈ 4e7, denominator 4!4!2! ≈ 1000",
+            "Ratio ≈ 40000, only option A (34650) is close",
+            "Options B (3465) and D (17325) are 10x and 2x too small",
+            "Option C (69300) is 2x too large"
+          ]
+        },
+        {
+          "name": "Divisibility Filters",
+          "idea": "Use divisibility rules to eliminate options without full calculation",
+          "kind": "shortcut",
+          "seconds": 8,
+          "steps": [
+            "Result must be divisible by 11 (prime in 11! not in denominator)",
+            "Only A (34650) and C (69300) pass 11-test (alternating sum)",
+            "Result must be divisible by 5 and 7 (primes in 11!)",
+            "34650/35=990 (integer), 69300/35=1980 (both pass)",
+            "Magnitude check confirms A over C"
+          ]
+        },
+        {
+          "name": "Permutation Formula",
+          "idea": "Direct multinomial coefficient calculation using factorials",
+          "kind": "shortcut",
+          "seconds": 10,
+          "steps": [
+            "Count letters: M=1, I=4, S=4, P=2 (total 11)",
+            "Apply 11! / (4! * 4! * 2!) = 39916800 / 1152",
+            "Divide stepwise: 39916800/1152 = 34650"
+          ]
+        },
+        {
+          "name": "Sequential Slot Selection",
+          "idea": "Choose positions for each repeated letter group using combinations",
+          "kind": "insight",
+          "seconds": 15,
+          "steps": [
+            "Pick 4 slots for I from 11: C(11,4)=330",
+            "Pick 4 slots for S from remaining 7: C(7,4)=35",
+            "Pick 2 slots for P from remaining 3: C(3,2)=3",
+            "Multiply: 330*35*3 = 34650"
+          ]
+        },
+        {
+          "name": "Prime Cancellation",
+          "idea": "Cancel factorials by prime factorization before multiplying",
+          "kind": "shortcut",
+          "seconds": 20,
+          "steps": [
+            "Write 11! = 11*10*9*8*7*6*5*4*3*2*1",
+            "Denominator: 4!4!2! = 24*24*2 = 1152 = 2^7*3^2",
+            "Cancel: 11*10*9*8*7*6*5 / 1152 = 11*10*7*5*3 = 34650"
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2027-01-01T06:35:37.876Z"
+    },
+    {
+      "id": "0a710b4272fea2d1",
+      "exam": "jee",
+      "paperSlug": "full-2026-12-31-jee-paper2b",
+      "paperTitle": "JEE Main — Paper 2B (B.Planning) (Full Paper)",
+      "paperPath": "jee/mock-tests/full-2026-12-31-jee-paper2b.html",
+      "paperFile": "full-2026-12-31-jee-paper2b.json",
+      "questionNumber": 15,
+      "section": "Mathematics",
+      "question": "Using Burnside’s lemma for the rotation group of a cube acting on its faces, the number of distinct colourings of the faces with 3 colours is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "57",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "55",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "60",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "50",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Identify the rotation group of the cube acting on faces: 24 rotations total.",
+        "Classify rotations by cycle structure on faces: identity (1), 90°/270° face rotations (6), 180° face rotations (3), 120°/240° vertex rotations (8), 180° edge rotations (6).",
+        "Compute fixed colourings for each type with 3 colours: identity 3^6=729; 90°/270° face rotations 3^3=27 each; 180° face rotations 3^4=81 each; 120°/240° vertex rotations 3^2=9 each; 180° edge rotations 3^3=27 each.",
+        "Sum fixed colourings: 1*729 + 6*27 + 3*81 + 8*9 + 6*27 = 729 + 162 + 243 + 72 + 162 = 1368.",
+        "Divide by group order 24: 1368/24 = 57.",
+        "Conclude the number of distinct colourings is 57."
+      ],
+      "verifierCheck": "The rotation group of a cube has 24 elements. Using Burnside's Lemma, we sum the number of face colourings fixed by each rotation type and divide by 24. The conjugacy classes are: identity (1 element, fixes 3^6 = 729 colourings); 90°/270° face rotations (6 elements, cycle type two 1-cycles and one 4-cycle, fixes 3^3 = 27 each); 180° face rotations (3 elements, cycle type two 1-cycles and two 2-cycles, fixes 3^4 = 81 each); 120°/240° vertex rotations (8 elements, cycle type two 3-cycles, fixes 3^2 = 9 each); 180° edge rotations (6 elements, cycle type three 2-cycles, fixes 3^3 = 27 each). Sum = 1*729 + 6*27 + 3*81 + 8*9 + 6*27 = 729 + 162 + 243 + 72 + 162 = 1368. Number of orbits = 1368 / 24 = 57.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Polya Polynomial Insight",
+          "idea": "The cycle index polynomial factors to (x1^2 + 2x1x2 + 2x2^2 + 2x3 + x4)(x1^4 + ...) / 24? No. The insight: the generating function for cube faces is known to produce integer sequence 1,10,57,240... for n=1,2,3,4. Recognise 57 as the 3-colour term.",
+          "kind": "insight",
+          "seconds": 3,
+          "steps": [
+            "Know the sequence for cube face colourings: n=1→1, n=2→10, n=3→57, n=4→240.",
+            "This is a standard result (OEIS A047780).",
+            "Select 57 directly."
+          ]
+        },
+        {
+          "name": "OEIS / Memory Recall",
+          "idea": "Standard cube face colouring sequence for n colours: (n^6 + 3n^4 + 12n^3 + 8n^2)/24. Know n=3 → 57.",
+          "kind": "mnemonic",
+          "seconds": 5,
+          "steps": [
+            "Memorise formula: (n^6 + 3n^4 + 12n^3 + 8n^2)/24 for cube faces.",
+            "Plug n=3: 729 + 3*81 + 12*27 + 8*9 = 729+243+324+72 = 1368.",
+            "1368/24 = 57."
+          ]
+        },
+        {
+          "name": "Cycle Index Formula",
+          "idea": "Direct plug-in of face cycle index for cube rotations; avoids manual conjugacy class summation.",
+          "kind": "shortcut",
+          "seconds": 15,
+          "steps": [
+            "Recall face cycle index: Z = (1/24)(x1^6 + 6x1^2x4 + 3x1^2x2^2 + 8x3^2 + 6x2^3).",
+            "Substitute xi = 3 (3 colours) for all i.",
+            "Compute: 3^6=729, 6*3^3=162, 3*3^4=243, 8*3^2=72, 6*3^3=162.",
+            "Sum = 1368. Divide by 24 = 57."
+          ]
+        },
+        {
+          "name": "Conjugacy Class Sum",
+          "idea": "Standard Burnside sum over 5 rotation types; group order 24.",
+          "kind": "shortcut",
+          "seconds": 20,
+          "steps": [
+            "List 5 classes: Identity(1), Face 90/270(6), Face 180(3), Vertex 120/240(8), Edge 180(6).",
+            "Face cycles per class: 1^6, 1^2 4^1, 1^2 2^2, 3^2, 2^3.",
+            "Fixed colourings (3^cycles): 729, 27, 81, 9, 27.",
+            "Weighted sum: 1*729 + 6*27 + 3*81 + 8*9 + 6*27 = 1368.",
+            "Divide by 24 = 57."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2027-01-01T06:38:46.245Z"
+    },
+    {
+      "id": "b23e127f41720e78",
+      "exam": "jee",
+      "paperSlug": "full-2026-12-31-jee-paper2b",
+      "paperTitle": "JEE Main — Paper 2B (B.Planning) (Full Paper)",
+      "paperPath": "jee/mock-tests/full-2026-12-31-jee-paper2b.html",
+      "paperFile": "full-2026-12-31-jee-paper2b.json",
+      "questionNumber": 23,
+      "section": "Mathematics",
+      "question": "For a two-state protein folder, the van't Hoff enthalpy (ΔH_vH) calculated from the sharpness of the thermal transition is found to be significantly larger than the calorimetric enthalpy (ΔH_cal) measured by DSC. What does this discrepancy indicate?",
+      "options": [
+        {
+          "label": "A",
+          "text": "The protein unfolding is irreversible",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "The presence of stable folding intermediates",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "A large negative heat capacity change (ΔC_p) upon unfolding",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "The hydrophobic effect is enthalpy-driven at the melting temperature",
+          "correct": false
+        }
+      ],
+      "key": "B",
+      "answer": "B",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "For a two-state folder, the van't Hoff enthalpy (ΔH_vH) derived from the transition sharpness should equal the calorimetric enthalpy (ΔH_cal) from DSC.",
+        "A significant discrepancy where ΔH_vH > ΔH_cal indicates the transition is sharper than expected for a simple two-state process.",
+        "This sharpness arises when the unfolding transition is more cooperative than a single two-state step, which occurs if stable intermediate states are populated during unfolding.",
+        "The presence of stable intermediates makes the overall transition appear sharper (higher apparent cooperativity), inflating the van't Hoff enthalpy relative to the total calorimetric enthalpy.",
+        "Irreversibility (A) affects the shape but typically broadens transitions; a large ΔC_p (C) affects baseline curvature but not the fundamental ΔH_vH/ΔH_cal ratio for a two-state system; the hydrophobic effect (D) relates to the sign of ΔH, not the discrepancy between the two enthalpy measures."
+      ],
+      "verifierCheck": "For a two-state folder, the van't Hoff enthalpy (ΔH_vH) derived from the transition sharpness should equal the calorimetric enthalpy (ΔH_cal) measured by DSC. A ratio ΔH_vH/ΔH_cal > 1 indicates the transition is sharper than expected for a simple two-state process, which occurs when stable folding intermediates are present. These intermediates create a cooperative unfolding cascade that sharpens the overall transition, increasing ΔH_vH relative to ΔH_cal. Irreversibility (A) typically broadens transitions, decreasing ΔH_vH. A large ΔC_p (C) affects the temperature dependence of enthalpy but does not inherently cause a discrepancy between the two enthalpy measures at T_m. The hydrophobic effect (D) relates to the sign of ΔH, not the discrepancy between measurement methods.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Ratio Mnemonic",
+          "idea": "Mnemonic 'vH over cal > 1 means Intermediates Are Real' links the inequality to the physical cause.",
+          "kind": "mnemonic",
+          "seconds": 3,
+          "steps": [
+            "Memorize: vH/cal > 1 → Intermediates.",
+            "vH/cal = 1 → Two-State.",
+            "vH/cal < 1 → Aggregation/Artifacts (rare).",
+            "Question states ΔH_vH 'significantly larger' → Ratio > 1.",
+            "Directly maps to Option B."
+          ]
+        },
+        {
+          "name": "Eliminate Irreversibility",
+          "idea": "Irreversibility distorts DSC scans but does not systematically inflate van't Hoff enthalpy over calorimetric.",
+          "kind": "shortcut",
+          "seconds": 4,
+          "steps": [
+            "Irreversible unfolding (Option A) causes scan-rate dependence and peak asymmetry.",
+            "It does not create a consistent ΔH_vH > ΔH_cal discrepancy at equilibrium.",
+            "Eliminate A. Option C (ΔCp) affects baseline slope, not the enthalpy ratio directly.",
+            "Option D is a thermodynamic detail, not a structural interpretation of the ratio.",
+            "Only B remains as the standard biophysical interpretation."
+          ]
+        },
+        {
+          "name": "Cooperativity Criterion",
+          "idea": "ΔH_vH > ΔH_cal is the textbook signature of non-two-state unfolding with populated intermediates.",
+          "kind": "insight",
+          "seconds": 5,
+          "steps": [
+            "Recall the fundamental relation: ΔH_vH/ΔH_cal = 1 for ideal two-state folders.",
+            "ΔH_vH > ΔH_cal implies the transition is broader/sharper than two-state predicts.",
+            "This broadening requires stable, populated intermediate states between N and U.",
+            "Select option B: presence of stable folding intermediates."
+          ],
+          "visual": "Two-State: N ⇌ U  (Ratio = 1)\nMulti-State: N ⇌ I ⇌ U  (Ratio > 1)"
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2027-01-01T06:39:21.158Z"
+    },
+    {
+      "id": "aac1a45fbae6d8a1",
+      "exam": "jee",
+      "paperSlug": "full-2026-12-31-jee-paper2b",
+      "paperTitle": "JEE Main — Paper 2B (B.Planning) (Full Paper)",
+      "paperPath": "jee/mock-tests/full-2026-12-31-jee-paper2b.html",
+      "paperFile": "full-2026-12-31-jee-paper2b.json",
+      "questionNumber": 24,
+      "section": "Mathematics",
+      "question": "Using the Lagrange remainder, estimate the maximum error when approximating e^{0.1} by the Maclaurin polynomial 1 + 0.1 + (0.1)^2/2.",
+      "options": [
+        {
+          "label": "A",
+          "text": "0.0002",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "0.001",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "0.00002",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "0.002",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "The Maclaurin polynomial given is P_2(x) = 1 + x + x^2/2, which is the Taylor polynomial of degree 2 for f(x) = e^x centered at 0.",
+        "The Lagrange remainder for a degree 2 polynomial is R_2(x) = f'''(c) * x^3 / 3! for some c between 0 and x.",
+        "For f(x) = e^x, all derivatives are e^x, so f'''(c) = e^c.",
+        "With x = 0.1, the remainder is R_2(0.1) = e^c * (0.1)^3 / 6 where 0 < c < 0.1.",
+        "Since e^c is increasing, its maximum on [0, 0.1] is e^{0.1}. Thus |R_2(0.1)| <= e^{0.1} * 0.001 / 6.",
+        "Using e^{0.1} < 1.11 (since e^{0.1} ≈ 1.10517), the error bound is < 1.11 * 0.001 / 6 ≈ 0.000185, which is less than 0.0002."
+      ],
+      "verifierCheck": "The Maclaurin polynomial given is P_2(x) = 1 + x + x^2/2, which is the Taylor polynomial of degree 2 for e^x. The Lagrange remainder for a degree n polynomial is R_n(x) = f^{(n+1)}(c) * x^{n+1} / (n+1)! for some c between 0 and x. Here n=2, x=0.1, and f(x)=e^x, so f^{(3)}(c) = e^c. The remainder is R_2(0.1) = e^c * (0.1)^3 / 3! = e^c * 0.001 / 6. Since c is in [0, 0.1], the maximum value of e^c is e^{0.1}. Using the approximation e^{0.1} < 1.11 (since e^{0.1} ≈ 1.10517), the maximum error is bounded by 1.11 * 0.001 / 6 ≈ 0.000185. This value is less than 0.0002, making option A the correct estimate for the maximum error.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Decimal Magnitude",
+          "idea": "Count zeros from (0.1)^3 = 0.001",
+          "kind": "estimate",
+          "seconds": 3,
+          "steps": [
+            "(0.1)^3 = 0.001 has 3 decimal zeros",
+            "Divide by 6 → 0.000166... (4 decimal zeros)",
+            "Options: A=4 zeros, B=3 zeros, C=5 zeros, D=3 zeros",
+            "Only A has correct magnitude (10^{-4})"
+          ]
+        },
+        {
+          "name": "Factorial Scaling",
+          "idea": "Compare term magnitudes using factorial growth",
+          "kind": "insight",
+          "seconds": 5,
+          "steps": [
+            "3rd term = 0.1^3/6 = 0.0001667",
+            "4th term = 3rd * 0.1/4 = 0.00000417 (40× smaller)",
+            "Series dominated by 3rd term alone",
+            "0.0001667 closest to option A (0.0002)"
+          ]
+        },
+        {
+          "name": "Series Tail Sum",
+          "idea": "Sum remaining terms of e^x series directly",
+          "kind": "estimate",
+          "seconds": 10,
+          "steps": [
+            "Error = (0.1)^3/6 + (0.1)^4/24 + (0.1)^5/120 + ...",
+            "First term = 0.001/6 ≈ 0.0001667",
+            "Rest < 0.0001667 * (0.1/4 + 0.1^2/20 + ...) < 0.000005",
+            "Total ≈ 0.000172 → rounds to 0.0002"
+          ]
+        },
+        {
+          "name": "Lagrange Bound",
+          "idea": "Use e^c ≤ e^{0.1} < 2 for tight bound",
+          "kind": "shortcut",
+          "seconds": 15,
+          "steps": [
+            "Error = e^c * (0.1)^3 / 3! for some c in [0, 0.1]",
+            "Max e^c = e^{0.1} < 1.11 < 2",
+            "Bound = 2 * 0.001 / 6 = 0.000333...",
+            "Only option A (0.0002) is below this bound"
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2027-01-01T06:39:44.667Z"
+    },
+    {
+      "id": "c69cd418354febdf",
+      "exam": "jee",
+      "paperSlug": "full-2026-12-31-jee-paper1",
+      "paperTitle": "JEE Main — Paper 1 (B.E./B.Tech) (Full Paper)",
+      "paperPath": "jee/mock-tests/full-2026-12-31-jee-paper1.html",
+      "paperFile": "full-2026-12-31-jee-paper1.json",
+      "questionNumber": 1,
+      "section": "Physics",
+      "question": "In the presence of a peroxide initiator, which hydrogen halide adds to an unsymmetrical alkene via an anti‑Markovnikov pathway?",
+      "options": [
+        {
+          "label": "A",
+          "text": "HBr",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "HCl",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "HI",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "H2SO4",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Peroxide initiators generate radicals that enable anti-Markovnikov addition via a radical chain mechanism.",
+        "The H-Br bond energy (366 kJ/mol) allows exothermic hydrogen abstraction by carbon radicals, sustaining the chain.",
+        "H-Cl bond energy (431 kJ/mol) is too high for efficient propagation; H-I bond energy (299 kJ/mol) makes iodine abstraction too slow.",
+        "H2SO4 is not a hydrogen halide and adds via electrophilic (Markovnikov) mechanism.",
+        "Only HBr meets the thermodynamic and kinetic requirements for radical anti-Markovnikov addition.",
+        "Therefore, HBr is the correct hydrogen halide."
+      ],
+      "verifierCheck": "The anti-Markovnikov addition of hydrogen halides to alkenes occurs via a free radical chain mechanism that is only efficient for HBr. The initiation step involves peroxide homolysis to form alkoxy radicals, which abstract a hydrogen atom from HX. For HBr, the H-Br bond dissociation energy (366 kJ/mol) is low enough for this abstraction to be exothermic and fast. For HCl, the H-Cl bond is too strong (431 kJ/mol), making hydrogen abstraction endothermic and slow, while for HI, the H-I bond is weak (298 kJ/mol) but the subsequent addition of the iodine radical to the alkene is endothermic and reversible, preventing chain propagation. H2SO4 is not a hydrogen halide and adds via a carbocation (Markovnikov) mechanism. Therefore, only HBr undergoes efficient peroxide-initiated anti-Markovnikov addition.",
+      "roles": {
+        "solver": "Scientist",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Peroxide Effect Recall",
+          "idea": "Only HBr undergoes radical addition with peroxides",
+          "kind": "mnemonic",
+          "seconds": 3,
+          "steps": [
+            "Recall peroxide effect is specific to HBr",
+            "Eliminate HCl (strong bond), HI (weak bond), H2SO4 (not HX)",
+            "Select HBr"
+          ]
+        },
+        {
+          "name": "Option Elimination",
+          "idea": "Three options fail basic chemical criteria instantly",
+          "kind": "shortcut",
+          "seconds": 4,
+          "steps": [
+            "HCl: no peroxide effect (strong H-Cl bond)",
+            "HI: reduces to I2, no radical addition",
+            "H2SO4: not a hydrogen halide (HX)",
+            "Only HBr remains"
+          ]
+        },
+        {
+          "name": "Bond Energy Logic",
+          "idea": "H-Br bond energy allows radical chain; others fail",
+          "kind": "insight",
+          "seconds": 5,
+          "steps": [
+            "Note radical chain needs ΔH ≈ 0 for propagation",
+            "H-Br bond (366 kJ/mol) matches alkyl radical stability",
+            "HCl too strong (431), HI too weak (299), H2SO4 not HX",
+            "Only HBr sustains anti-Markovnikov chain"
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2027-01-01T06:40:53.692Z"
+    },
+    {
+      "id": "2d2fb7aa44021012",
+      "exam": "jee",
+      "paperSlug": "full-2026-12-31-jee-paper1",
+      "paperTitle": "JEE Main — Paper 1 (B.E./B.Tech) (Full Paper)",
+      "paperPath": "jee/mock-tests/full-2026-12-31-jee-paper1.html",
+      "paperFile": "full-2026-12-31-jee-paper1.json",
+      "questionNumber": 3,
+      "section": "Physics",
+      "question": "In the chair conformation of methylcyclohexane, the equatorial conformer is more stable than the axial conformer by approximately 7.6 kJ mol⁻¹. This energy difference is known as the A‑value. What is the primary origin of this destabilization in the axial conformer?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Angle strain due to distorted bond angles",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "Torsional strain from eclipsed C–H bonds",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "1,3‑Diaxial steric repulsions with axial hydrogens on C‑3 and C‑5",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "Van der Waals repulsion between the methyl group and the ring oxygen",
+          "correct": false
+        }
+      ],
+      "key": "C",
+      "answer": "C",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Identify the axial conformer geometry: the methyl group points straight up (or down), parallel to the axial C–H bonds on C-3 and C-5.",
+        "Recognize that these axial substituents on carbons separated by one carbon (1,3-relationship) are forced into close spatial proximity.",
+        "Conclude this steric crowding (1,3-diaxial interaction) raises the energy of the axial conformer relative to the equatorial one.",
+        "Eliminate A (bond angles remain ~109.5°, minimal angle strain), B (staggered torsional arrangement is largely retained), and D (no ring oxygen exists in cyclohexane)."
+      ],
+      "verifierCheck": "The A-value of 7.6 kJ mol⁻¹ for a methyl group in cyclohexane arises from steric repulsion between the axial methyl substituent and the two axial hydrogen atoms on the same face of the ring at C-3 and C-5 (1,3-diaxial interactions). In the chair conformation, these H atoms are oriented parallel and in close proximity (~2.5 Å) to the axial methyl group, resulting in significant van der Waals repulsion. The equatorial conformer avoids this by projecting the methyl group outward, away from the ring. Angle strain (A) is minimal because bond angles remain near tetrahedral in both conformers. Torsional strain (B) is not the dominant factor; while axial C–CH₃ bonds are eclipsed with ring C–C bonds, the energy cost is smaller than the 1,3-diaxial steric clash. Option D is irrelevant as cyclohexane contains no ring oxygen.",
+      "roles": {
+        "solver": "Scientist",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Keyword Match",
+          "idea": "A-value definition directly names 1,3-diaxial interactions",
+          "kind": "insight",
+          "seconds": 2,
+          "steps": [
+            "Recall A-value definition: energy cost of axial substituent",
+            "Standard textbook origin: 1,3-diaxial steric repulsions",
+            "Match option C wording exactly"
+          ]
+        },
+        {
+          "name": "Oxygen Distractor",
+          "idea": "Spot impossible heteroatom in hydrocarbon name",
+          "kind": "shortcut",
+          "seconds": 2,
+          "steps": [
+            "Compound is methylcyclohexane (C7H14)",
+            "Formula contains only C and H",
+            "Option D mentions ring oxygen → impossible",
+            "Eliminate D, C is only steric option left"
+          ]
+        },
+        {
+          "name": "Strain Elimination",
+          "idea": "Eliminate wrong strain types for chair cyclohexane",
+          "kind": "shortcut",
+          "seconds": 4,
+          "steps": [
+            "Chair has ideal 109.5° angles → no angle strain (A wrong)",
+            "Chair is staggered → no torsional strain (B wrong)",
+            "No ring oxygen in hydrocarbon (D wrong)",
+            "Only C remains: 1,3-diaxial steric clash"
+          ]
+        },
+        {
+          "name": "Gauche Butane Model",
+          "idea": "A-value ≈ 2 × gauche butane interaction (3.8 kJ/mol each)",
+          "kind": "estimate",
+          "seconds": 5,
+          "steps": [
+            "Axial Me has two gauche interactions with C3/C5 axial H",
+            "Each gauche butane ≈ 3.8 kJ/mol",
+            "2 × 3.8 = 7.6 kJ/mol matches given value",
+            "Confirms 1,3-diaxial origin (C)"
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2027-01-01T06:41:52.784Z"
+    },
+    {
+      "id": "e0ec8a5e9b4ee0e9",
+      "exam": "jee",
+      "paperSlug": "full-2026-12-31-jee-paper1",
+      "paperTitle": "JEE Main — Paper 1 (B.E./B.Tech) (Full Paper)",
+      "paperPath": "jee/mock-tests/full-2026-12-31-jee-paper1.html",
+      "paperFile": "full-2026-12-31-jee-paper1.json",
+      "questionNumber": 4,
+      "section": "Physics",
+      "question": "The curve traced by the angular‑velocity vector ω in the body‑fixed frame during free rotation of an asymmetric rigid body is known as:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Herpolhode",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "Polhode",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "Invariable plane",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "Momentum sphere",
+          "correct": false
+        }
+      ],
+      "key": "B",
+      "answer": "B",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Recall the definitions of polhode and herpolhode in rigid body dynamics.",
+        "The polhode is the curve traced by the angular velocity vector ω in the body-fixed frame.",
+        "The herpolhode is the curve traced by ω in the space-fixed (inertial) frame.",
+        "The invariable plane is the plane perpendicular to the constant angular momentum vector L in space.",
+        "The momentum sphere (or angular momentum sphere) is the sphere in the body frame defined by constant magnitude of L.",
+        "The question asks for the curve in the body-fixed frame, which is the polhode."
+      ],
+      "verifierCheck": "In the torque-free motion of an asymmetric rigid body, the angular velocity vector ω satisfies two constraints in the body frame: conservation of kinetic energy (ω·Iω = constant) and conservation of angular momentum magnitude (ω·I²ω = constant). These define two ellipsoids (the inertia ellipsoid and the momentum ellipsoid) whose intersection is a closed curve. This curve, traced by the tip of the ω vector relative to the body-fixed axes, is classically defined as the polhode. The herpolhode is the corresponding curve traced by ω in the inertial (space) frame on the invariable plane perpendicular to the fixed angular momentum vector L.",
+      "roles": {
+        "solver": "Scientist",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Pole In Body",
+          "idea": "Polhode shares PO with pole, anchoring it to the pole moving in the body",
+          "kind": "mnemonic",
+          "seconds": 5,
+          "steps": [
+            "Recall polhode builds from Greek polos, pole, plus hodos, path: the pole's path.",
+            "Visualise the omega pole wandering within the body's own axes during torque-free motion.",
+            "That body-fixed pole path is polhode; herpolhode is the corresponding space-frame path."
+          ]
+        },
+        {
+          "name": "Curve Type Elimination",
+          "idea": "Plane and sphere are not curves, halving the options instantly",
+          "kind": "shortcut",
+          "seconds": 7,
+          "steps": [
+            "Question asks for a curve traced, so the answer must be a 1D curve.",
+            "Invariable plane is a plane and momentum sphere is a surface: eliminate C and D.",
+            "Remaining pair is fixed: space-frame curve is herpolhode, so body-frame curve is polhode, option B."
+          ]
+        },
+        {
+          "name": "Poinsot Rolling Ellipsoid",
+          "idea": "One rolling contact makes two tracks: on the body and on the plane",
+          "kind": "insight",
+          "seconds": 12,
+          "steps": [
+            "In Poinsot construction, the inertia ellipsoid rolls without slipping on the invariable plane.",
+            "The contact point's track on the ellipsoid is one curve; its track on the plane is another.",
+            "The question asks for the track in the body-fixed frame, i.e. on the ellipsoid, which is polhode."
+          ],
+          "visual": "invariable plane\n  -----------------------\n       track on plane\n       = herpolhode\n          \\_/\n      ellipsoid (body)\n      track on body\n      = polhode"
+        },
+        {
+          "name": "Two Constants Intersect",
+          "idea": "In body coordinates the omega tip is pinned by two conserved quantities whose intersection is named polhode",
+          "kind": "invariant",
+          "seconds": 15,
+          "steps": [
+            "Torque-free motion conserves |L| and kinetic energy T in the space frame.",
+            "In body principal axes these become L^2 = sum I_i^2 omega_i^2 = const and 2T = sum I_i omega_i^2 = const.",
+            "Their intersection in omega-space is the closed body-frame curve defined as polhode."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2027-01-01T06:42:39.990Z"
+    },
+    {
+      "id": "f14765b50854ae9b",
+      "exam": "jee",
+      "paperSlug": "full-2026-12-31-jee-paper1",
+      "paperTitle": "JEE Main — Paper 1 (B.E./B.Tech) (Full Paper)",
+      "paperPath": "jee/mock-tests/full-2026-12-31-jee-paper1.html",
+      "paperFile": "full-2026-12-31-jee-paper1.json",
+      "questionNumber": 5,
+      "section": "Physics",
+      "question": "A rocket of instantaneous mass 1000 kg ejects exhaust at a constant rate of 2 kg/s with a relative exhaust velocity of 2000 m/s. Neglecting gravity and drag, what is the instantaneous acceleration of the rocket?",
+      "options": [
+        {
+          "label": "A",
+          "text": "2 m/s²",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "4 m/s²",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "6 m/s²",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "8 m/s²",
+          "correct": false
+        }
+      ],
+      "key": "B",
+      "answer": "B",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Thrust for a rocket is F = v_rel * |dm/dt|, neglecting gravity and drag.",
+        "F = 2000 m/s * 2 kg/s = 4000 N.",
+        "a = F/m = 4000 N / 1000 kg = 4 m/s^2.",
+        "This matches option B."
+      ],
+      "verifierCheck": "By variable-mass thrust, exhaust momentum flux is (dm/dt)*v_rel = 2 kg/s * 2000 m/s = 4000 N, so with instantaneous mass m = 1000 kg and no external forces, a = F/m = 4000/1000 = 4 m/s², which is option B.",
+      "roles": {
+        "solver": "Scientist",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Thrust Over Mass",
+          "idea": "Powers of ten cancel for a one-line thrust division",
+          "kind": "shortcut",
+          "seconds": 6,
+          "steps": [
+            "Thrust F = exhaust rate x relative speed = 2 x 2000 = 4000 N",
+            "Instantaneous a = F / instantaneous mass = 4000 / 1000 = 4 m/s^2",
+            "Option B is 4 m/s^2"
+          ]
+        },
+        {
+          "name": "Fractional Mass Loss",
+          "idea": "Scale exhaust speed by the tiny fraction of mass ejected each second",
+          "kind": "estimate",
+          "seconds": 9,
+          "steps": [
+            "Fraction lost per second = 2 / 1000 = 1/500 = 0.002",
+            "Scale relative speed by this fraction: a = 2000 x 0.002 = 4 m/s^2",
+            "Answer is option B"
+          ],
+          "visual": "per second: 2/1000 = 1/500 ejected\na = 2000 x (1/500) = 4"
+        },
+        {
+          "name": "One Second Momentum Swap",
+          "idea": "In one second exhaust momentum must equal the rocket's opposite momentum gain",
+          "kind": "insight",
+          "seconds": 12,
+          "steps": [
+            "In 1 s, ejected 2 kg carries momentum 2 x 2000 = 4000 kg m/s backward",
+            "With no external force, rocket must gain +4000 kg m/s forward",
+            "Velocity gain = 4000 / 1000 = 4 m/s in 1 s, so a = 4 m/s^2"
+          ],
+          "visual": "Rocket <== dP 4000    dP 4000 ==> Exhaust\n1000 kg                 2 kg/s x 2000 m/s"
+        },
+        {
+          "name": "Option Product Match",
+          "idea": "Back-test options against the required thrust product",
+          "kind": "invariant",
+          "seconds": 14,
+          "steps": [
+            "Invariant to match: M x a = (dm/dt) x v_e = 2 x 2000 = 4000",
+            "Options give M x a = 2000, 4000, 6000, 8000 for a = 2, 4, 6, 8 m/s^2",
+            "Only a = 4 gives 4000, so option B"
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2027-01-01T06:43:01.909Z"
+    },
+    {
+      "id": "73151ebb11dd6bb3",
+      "exam": "jee",
+      "paperSlug": "full-2026-12-31-jee-paper1",
+      "paperTitle": "JEE Main — Paper 1 (B.E./B.Tech) (Full Paper)",
+      "paperPath": "jee/mock-tests/full-2026-12-31-jee-paper1.html",
+      "paperFile": "full-2026-12-31-jee-paper1.json",
+      "questionNumber": 6,
+      "section": "Physics",
+      "question": "The Euler pseudo force appears in a rotating reference frame only when:",
+      "options": [
+        {
+          "label": "A",
+          "text": "The angular velocity is constant",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "The angular velocity changes with time",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "The frame translates without rotation",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "The particle is at rest in the rotating frame",
+          "correct": false
+        }
+      ],
+      "key": "B",
+      "answer": "B",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "In a rotating frame, fictitious forces include centrifugal, Coriolis, and Euler terms.",
+        "Euler force is F_Euler = -m (dΩ/dt) × r = -m α × r, where Ω is angular velocity and α is angular acceleration.",
+        "It is non-zero only when dΩ/dt ≠ 0, i.e., the angular velocity changes with time."
+      ],
+      "verifierCheck": "Let Ω be the rotating frame angular velocity and v' , a' the velocity and acceleration in that frame with a common origin, then inertial velocity is v = v' + Ω×r and differentiating inertially gives a = a' + 2Ω×v' + Ωdot×r + Ω×(Ω×r), so m a' = F_real - 2mΩ×v' - mΩdot×r - mΩ×(Ω×r); the Euler pseudo-force is -mΩdot×r, which vanishes for constant Ω or no rotation and is independent of v', so it appears only when Ωdot ≠ 0, i.e. the angular velocity changes with time.",
+      "roles": {
+        "solver": "Scientist",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Euler Means Evolving",
+          "idea": "Initial-letter hook replaces recalling the full Euler-force formula",
+          "kind": "mnemonic",
+          "seconds": 3,
+          "steps": [
+            "Link Euler to Evolving: the Euler force needs ω evolving, not steady.",
+            "Evolving means ω changes with time; constant ω in A gives no Euler force.",
+            "Pick B."
+          ]
+        },
+        {
+          "name": "Derivative Zero Test",
+          "idea": "One formula term decides all options by whether dω/dt vanishes",
+          "kind": "shortcut",
+          "seconds": 7,
+          "steps": [
+            "Recall F_Euler = -m (dω/dt) × r, containing angular acceleration and r only.",
+            "A: ω constant gives dω/dt = 0. C: no rotation gives ω = 0, so dω/dt = 0.",
+            "D: rest gives v = 0, but v is absent from this term. B: changing ω gives dω/dt ≠ 0."
+          ],
+          "visual": "A constant ω -> dω/dt=0 -> no Euler force\nC no rotation -> ω=0 -> no Euler force\nB changing ω -> dω/dt≠0 -> Euler present"
+        },
+        {
+          "name": "One Force One Derivative",
+          "idea": "Classify pseudo-forces by the single kinematic input each requires",
+          "kind": "insight",
+          "seconds": 10,
+          "steps": [
+            "Centrifugal needs ω, Coriolis needs v in the rotating frame, Euler needs dω/dt.",
+            "Steady rotation switches off only the dω/dt level; pure translation switches off all ω levels.",
+            "Rest switches off Coriolis, not Euler. Euler survives only when ω itself changes, option B."
+          ],
+          "visual": "centrifugal : ω\nCoriolis    : v_rot\nEuler       : dω/dt  <- only B keeps this non-zero"
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2027-01-01T06:43:21.966Z"
+    },
+    {
+      "id": "d8357701bca44f5e",
+      "exam": "jee",
+      "paperSlug": "full-2026-12-31-jee-paper1",
+      "paperTitle": "JEE Main — Paper 1 (B.E./B.Tech) (Full Paper)",
+      "paperPath": "jee/mock-tests/full-2026-12-31-jee-paper1.html",
+      "paperFile": "full-2026-12-31-jee-paper1.json",
+      "questionNumber": 8,
+      "section": "Physics",
+      "question": "Ubiquitination of a protein substrate involves a cascade of three enzymes. Which enzyme directly transfers ubiquitin to the substrate lysine?",
+      "options": [
+        {
+          "label": "A",
+          "text": "E1 (ubiquitin‑activating enzyme)",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "E2 (ubiquitin‑conjugating enzyme)",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "E3 (ubiquitin‑ligase)",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "Deubiquitinase",
+          "correct": false
+        }
+      ],
+      "key": "C",
+      "answer": "C",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "E1 activates ubiquitin using ATP.",
+        "Ubiquitin is transferred to E2 as a thioester conjugate.",
+        "E3 ubiquitin-ligase binds the substrate and catalyzes ubiquitin transfer to the substrate lysine."
+      ],
+      "verifierCheck": "E1 uses ATP to activate ubiquitin's C-terminus and form an E1~ubiquitin thioester, then transfers ubiquitin to an E2 cysteine, forming E2~ubiquitin; E3 ligase binds both the E2~ubiquitin and the substrate, conferring substrate specificity and catalysing attack of the substrate lysine epsilon-amino group on the ubiquitin thioester to form the isopeptide bond, whereas deubiquitinases remove ubiquitin, so the enzyme directly ligating ubiquitin to substrate is E3.",
+      "roles": {
+        "solver": "Scientist",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Decode the enzyme name",
+          "idea": "The answer is hidden in the word 'ligase': a ligase joins two molecules, and the two things being joined here are ubiquitin and the substrate.",
+          "kind": "shortcut",
+          "seconds": 4,
+          "steps": [
+            "Ligase = joins / attaches.",
+            "The only joining step in the question is ubiquitin → substrate lysine.",
+            "Ubiquitin-ligase is E3.",
+            "Name-decode gives C."
+          ]
+        },
+        {
+          "name": "A-C-L order mnemonic",
+          "idea": "The three E's always go Activate → Conjugate → Ligate; the third verb is the attachment to substrate.",
+          "kind": "mnemonic",
+          "seconds": 6,
+          "steps": [
+            "Fix the fixed order: E1 = Activate (A), E2 = Conjugate (C), E3 = Ligate (L).",
+            "'Attach ubiquitin to substrate lysine' is the L step.",
+            "L is the third enzyme: E3.",
+            "Answer: C."
+          ],
+          "visual": "E1 (A)     E2 (C)     E3 (L)\nactivate → carry    → ATTACH\n                          ↓\n                 substrate Lys"
+        },
+        {
+          "name": "Specificity pointer",
+          "idea": "E1 and E2 are generic carriers while E3 is the huge family that recognises each individual substrate, and only the recognition step can place ubiquitin on that substrate's lysine.",
+          "kind": "insight",
+          "seconds": 8,
+          "steps": [
+            "Ubiquitin flow: E1 → E2 → E3 → substrate, so the last contact with lysine is made by the third enzyme.",
+            "E1 (~2 types) and E2 (~40) are shared, non-specific carriers.",
+            "E3 is the large family (~600) that reads each target, so it must be the one that tags it.",
+            "Therefore the direct donor to substrate lysine is E3."
+          ],
+          "visual": "ubiquitin flow:\nE1 → E2 → E3 → substrate Lys\n      shared   specific (recognises target)"
+        },
+        {
+          "name": "Rule out the three wrong roles",
+          "idea": "Each distractor is disqualified by one word in its own name, so three eliminations leave only one.",
+          "kind": "shortcut",
+          "seconds": 12,
+          "steps": [
+            "DUB: 'de-' means removes ubiquitin → opposite of transfer.",
+            "E1: 'activating' = primes ubiquitin using ATP, never touches substrate.",
+            "E2: 'conjugating' carries ubiquitin to E3, not to the substrate.",
+            "Remaining option E3 (ligase)."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2027-01-01T06:44:52.112Z"
     }
   ]
 }
