@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel='stylesheet' href='../../../css/style.css'>
+    
+    <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Operating Systems &amp; Web Technology — Polytechnic Polytechnic Computer Engineering Lesson | vlymbooq</title>
+    <meta name="description" content="Free Polytechnic Polytechnic Computer Engineering Operating Systems &amp; Web Technology lesson with theory, solved examples, shortcut tricks, and practice MCQs.">
+    <meta property="og:image" content="https://vlymbooq.qzz.io/logo.png">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" href="/logo.png">
+    <link rel="canonical" href="https://vlymbooq.qzz.io/polytechnic/course/poly-computer/lesson-os-web.html">
+    <style>
+        @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
+        *{margin:0;padding:0;box-sizing:border-box}
+        :root{--bg:#09090b;--bg-card:#111113;--bg-elevated:#0c0c0f;--border:rgba(255,255,255,.06);--text:#fafafa;--text-sec:#a1a1aa;--text-muted:#52525b;--emerald:#34d399;--radius:12px}
+        body{font-family:Inter,-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+        a{color:var(--purple,#a78bfa);text-decoration:none}
+        .nav{position:sticky;top:0;z-index:100;padding:14px 24px;background:rgba(9,9,11,.85);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+        .nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+        .brand{display:flex;align-items:center;gap:8px}
+        .brand-icon{width:28px;height:28px;border-radius:6px;flex-shrink:0}
+        .brand-text{font-weight:800;font-size:1.05em;background:linear-gradient(135deg,#6366f1,var(--emerald));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+        .nav-links{display:flex;gap:2px;align-items:center;flex-wrap:wrap}
+        .nav-links a{padding:7px 14px;border-radius:100px;font-size:.82em;font-weight:500;color:#a1a1aa;transition:all .2s;white-space:nowrap}
+        .nav-links a:hover{color:var(--text);background:rgba(255,255,255,.04)}
+        .nav-links a.active{color:var(--text);background:rgba(255,255,255,.06)}
+        .container{max-width:1000px;margin:0 auto;padding:24px}
+        .course-header{padding:24px 0;border-bottom:1px solid var(--border);margin-bottom:24px}
+        .course-header .badge{display:inline-flex;padding:4px 12px;border-radius:100px;background:rgba(167,139,250,.12);color:var(--purple,#a78bfa);font-size:.75em;font-weight:600;margin-bottom:8px}
+        .course-header h1{font-size:1.8em;font-weight:900;margin-bottom:8px;line-height:1.2}
+        .course-header .sub{color:var(--text-sec);font-size:.9em;line-height:1.6}
+        .module-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:16px;transition:border-color .2s}
+        .module-card:hover{border-color:rgba(255,255,255,.12)}
+        .module-card .m-title{font-size:1.1em;font-weight:700;margin-bottom:4px}
+        .module-card .m-desc{font-size:.85em;color:var(--text-sec);margin-bottom:10px;line-height:1.5}
+        .module-card .m-topics{display:flex;gap:6px;flex-wrap:wrap}
+        .module-card .m-topics a{padding:4px 12px;border-radius:100px;font-size:.78em;background:rgba(255,255,255,.03);border:1px solid var(--border);color:var(--text-sec);transition:all .2s}
+        .module-card .m-topics a:hover{background:rgba(167,139,250,.1);border-color:var(--purple,#a78bfa);color:var(--purple,#a78bfa)}
+        .lesson-body{padding:20px 0}
+        .lesson-body h2{font-size:1.3em;font-weight:700;margin:20px 0 10px}
+        .lesson-body h3{font-size:1.05em;font-weight:600;margin:16px 0 8px;color:var(--emerald)}
+        .lesson-body p{color:var(--text-sec);font-size:1.02em;line-height:1.7;margin-bottom:10px}
+        .lesson-body ul{padding-left:20px;color:var(--text-sec);font-size:1.02em;line-height:1.8;margin-bottom:12px}
+        .lesson-body table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.95em}
+        .lesson-body caption{caption-side:top;text-align:left;font-weight:700;color:var(--text);padding:4px 0}
+        .lesson-body th,.lesson-body td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
+        .lesson-body th{background:rgba(255,255,255,.05);font-weight:700;color:var(--text)}
+        .example-box{background:rgba(96,165,250,.04);border-left:3px solid var(--purple,#a78bfa);padding:14px 16px;margin:12px 0;border-radius:0 8px 8px 0}
+        .example-box .ex-title{font-weight:600;font-size:.85em;color:var(--pureple,#a78bfa);margin-bottom:4px}
+        .example-box .ex-text{font-size:.88em;color:var(--text-sec);line-height:1.6}
+        .example-box .ex-soln{font-size:.85em;color:var(--emerald);margin-top:6px;font-weight:500}
+        .tip-box{background:rgba(52,211,153,.04);border:1px solid rgba(52,211,153,.1);border-radius:var(--radius);padding:14px 16px;margin:14px 0}
+        .tip-box .tip-title{font-weight:600;font-size:.85em;color:var(--emerald);margin-bottom:4px}
+        .tip-box .tip-text{font-size:.85em;color:var(--text-sec);line-height:1.5}
+        .q-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:12px}
+        .q-card .q-text{font-size:.9em;margin-bottom:10px;line-height:1.6;font-weight:500}
+        .q-card .q-opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+        @media(max-width:500px){.q-card .q-opts{grid-template-columns:1fr}}
+        .q-card .q-opt{padding:8px 12px;border-radius:8px;border:1px solid var(--border);cursor:pointer;font-size:.82em;transition:all .15s}
+        .q-card .q-opt:hover{border-color:rgba(255,255,255,.15)}
+        .q-card .q-opt.correct{border-color:var(--emerald);background:rgba(52,211,153,.1)}
+        .q-card .q-opt.wrong{border-color:#ef4444;background:rgba(239,68,68,.1);color:#ef4444}
+        .q-card .q-opt.disabled{pointer-events:none;opacity:.7}
+        .q-card .q-soln{display:none;margin-top:8px;padding:8px;background:rgba(167,139,250,.06);border-radius:6px;font-size:.82em;color:var(--text-sec)}
+        .q-card .q-soln.show{display:block}
+        .q-card .q-soln strong{color:var(--emerald)}
+        .progress-bar{height:4px;background:rgba(255,255,255,.06);border-radius:4px;overflow:hidden;margin:12px 0}
+        .progress-bar .fill{height:100%;background:linear-gradient(90deg,var(--purple,#a78bfa),var(--emerald));border-radius:4px;transition:width .4s}
+        .sidebar-nav{position:sticky;top:72px}
+        .sidebar-nav a{display:block;padding:6px 10px;font-size:.82em;color:var(--text-sec);border-radius:6px;margin-bottom:2px}
+        .sidebar-nav a:hover,.sidebar-nav a.active{background:rgba(255,255,255,.04);color:var(--text)}
+        .btn{padding:8px 20px;border-radius:100px;font-weight:600;font-size:.82em;border:none;cursor:pointer}
+        .btn-primary{background:rgba(167,139,250,.15);color:var(--purple,#a78bfa)}
+        .btn-primary:hover{background:rgba(167,139,250,.25)}
+        .btn-success{background:rgba(52,211,153,.15);color:var(--emerald)}
+        .btn-success:hover{background:rgba(52,211,153,.25)}
+        .flex-row{display:flex;gap:24px}
+        .flex-row .main{flex:1;min-width:0}
+        .flex-row .side{width:220px;flex-shrink:0}
+        @media(max-width:768px){.flex-row{flex-direction:column}.flex-row .side{width:100%}}
+        .diagram-box{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin:16px 0;text-align:center}
+        .diagram-box svg{max-width:100%;height:auto}
+        .diagram-box .diagram-caption{font-size:.78em;color:var(--text-muted);margin-top:8px}
+        .download-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 18px;border-radius:100px;font-weight:600;font-size:.82em;border:1px solid var(--border);cursor:pointer;background:var(--bg-card);color:var(--text-sec);transition:all .2s}
+        .download-btn:hover{background:rgba(255,255,255,.06);color:var(--text)}
+        @media print{.nav,.sidebar-nav,.download-btn{display:none!important}.container{padding:0}.lesson-body h3{break-after:avoid}.q-card{break-inside:avoid}.q-card .q-soln{display:block!important}.q-card .q-opt.disabled{opacity:1}.q-card .q-opt.correct{border-color:#34d399}.q-card .q-result{display:none}}
+    </style>
+</head>
+<body>
+    <nav class="nav"><div class="nav-inner"><a href="/index.html" class="brand"><img src="/logo.png" alt="" class="brand-icon"><span class="brand-text">vlymbooq</span></a><div class="nav-links"><a href="/index.html">Home</a><a href="/dashboard.html">Dashboard</a><a href="/dashboard.html">Community</a><a href="/polytechnic/">Polytechnic</a><a href="../index.html" class="active">Course</a></div></div></nav>
+    <div class="container">
+        <div class="flex-row">
+            <div class="side">
+                <div class="sidebar-nav">
+                    <div style="font-size:.7em;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px;padding-left:10px">Polytechnic Computer Engineering</div>
+                    <a href="lesson-programming-ds.html">Programming & Data Structures</a>
+                    <a href="lesson-dbms-networks.html">DBMS & Computer Networks</a>
+                    <a href="lesson-os-web.html" class="active">Operating Systems & Web Technology</a>
+                </div>
+            </div>
+            <div class="main">
+                <div style="margin-bottom:16px">
+                    <div style="font-size:.75em;font-weight:600;color:var(--text-muted);margin-bottom:4px">Module 9 &middot; Polytechnic Polytechnic Computer Engineering</div>
+                    <h1 style="font-size:1.5em;font-weight:900">Operating Systems &amp; Web Technology</h1>
+                    <div style="margin-top:6px"><span title="Date this lesson content last changed. A notice appears if it changes after your last visit." style="display:inline-block;font-size:.72em;color:#93c5fd;background:#172554;border:1px solid #1e3a8a;border-radius:999px;padding:2px 9px">Updated 1 Jan 2027</span></div>
+                    <div id="lesson-meta" hidden data-version="8c26e968b1e0" data-updated="2027-01-01" data-updated-label="1 Jan 2027" data-headings="[&quot;1. Operating Systems and Process Management&quot;,&quot;1.1 What an Operating System Does&quot;,&quot;1.2 Processes, Their States and the Process Control Block&quot;,&quot;1.3 CPU Scheduling: Criteria and Algorithms&quot;,&quot;1.4 Synchronisation, Race Conditions and Deadlock&quot;,&quot;2. Memory Management&quot;,&quot;2.1 Address Spaces, Binding and the Memory-Management Unit&quot;,&quot;2.2 Contiguous Allocation, Fragmentation and Compaction&quot;,&quot;2.3 Paging and Address Translation&quot;,&quot;2.4 Segmentation and Its Combination with Paging&quot;,&quot;2.5 Virtual Memory, Demand Paging and Page Replacement&quot;,&quot;2.6 Thrashing, Working Sets and Frame Allocation&quot;,&quot;3. File Systems and Secondary Storage&quot;,&quot;3.1 Files, Attributes and Access Methods&quot;,&quot;3.2 Directory Structures, Path Names and Protection&quot;,&quot;3.3 Disk Allocation Methods&quot;]"></div>
+                    <div id="lesson-new" hidden style="margin-top:10px;background:#0b1220;border:1px solid #1e3a8a;border-radius:10px;padding:10px 13px;font-size:.85em;color:#dbeafe"></div>
+                    <div style="color:var(--text-sec);font-size:.85em;margin-top:4px">Processes, memory, file systems, HTML/CSS and web basics.</div>
+                    <div style="display:flex;gap:10px;margin-top:8px;flex-wrap:wrap">
+                        <span style="font-size:.75em;color:var(--text-muted)">Processes · Memory · File Systems · HTML · Web</span>
+                    </div>
+                    <div style="display:flex;gap:8px;margin-top:10px">
+                        <button onclick="window.print()" class="download-btn">&#x1f4c4; Download PDF</button>
+                    </div>
+                </div>
+                <div class="lesson-body">
+                    <h3>Learning Objectives</h3>
+                    <ul>
+                        <li>Understand the fundamental concepts of Operating Systems &amp; Web Technology</li>
+                        <li>Apply key formulas and techniques to solve problems</li>
+                        <li>Practice with exam-level questions to build speed and accuracy</li>
+                    </ul>
+<h2>1. Operating Systems and Process Management</h2>
+<!-- course-figure:operating-systems-figure -->
+<figure class="lesson-figure" data-figure="operating-systems-figure" style="margin:18px 0 22px;padding:14px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.03)">
+  <div style="background:#fbf7ec;border-radius:8px;padding:10px;overflow-x:auto">
+    <svg viewBox="0 0 760 420" role="img" aria-label="Kernel Memory Isolation and Process Lifecycle States in Operating Systems"><defs><marker id="arrowhead-lesson-operating-systems-figure" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#1f2937"/></marker></defs><rect x="0" y="0" width="100%" height="100%" fill="#fffdf7"/><g><rect x="30" y="80" width="120" height="60" rx="3" fill="none" stroke="#1f2937" stroke-width="2"/><text x="90" y="103.125" text-anchor="middle" font-size="11" font-weight="650" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="90" dy="0">Program File on</tspan><tspan x="90" dy="13.75">Disk</tspan></text><path d="M 150 110 L 200 110" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrowhead-lesson-operating-systems-figure)"/><rect x="200" y="70" width="140" height="80" rx="3" fill="none" stroke="#1f2937" stroke-width="2"/><text x="270" y="103.125" text-anchor="middle" font-size="11" font-weight="650" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="270" dy="0">Active Process</tspan><tspan x="270" dy="13.75">Execution</tspan></text><path d="M 340 110 L 390 110" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrowhead-lesson-operating-systems-figure)"/><rect x="390" y="70" width="150" height="80" rx="3" fill="none" stroke="#1f2937" stroke-width="2"/><text x="465" y="103.125" text-anchor="middle" font-size="11" font-weight="650" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="465" dy="0">Process Control</tspan><tspan x="465" dy="13.75">Block Architecture</tspan></text><path d="M 540 110 L 590 110" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrowhead-lesson-operating-systems-figure)"/><rect x="590" y="70" width="140" height="80" rx="3" fill="none" stroke="#1f2937" stroke-width="2"/><text x="660" y="103.125" text-anchor="middle" font-size="11" font-weight="650" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="660" dy="0">Kernel Data</tspan><tspan x="660" dy="13.75">Structure Isolation</tspan></text><rect x="50" y="240" width="120" height="40" rx="20" fill="none" stroke="#1f2937" stroke-width="2"/><text x="110" y="260" text-anchor="middle" font-size="15" font-weight="650" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="110" dy="0">New State</tspan></text><path d="M 170 260 L 240 260" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrowhead-lesson-operating-systems-figure)"/><rect x="240" y="240" width="140" height="40" rx="20" fill="none" stroke="#1f2937" stroke-width="2"/><text x="310" y="250.625" text-anchor="middle" font-size="15" font-weight="650" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="310" dy="0">Process Control</tspan><tspan x="310" dy="18.75">Block</tspan></text><path d="M 380 260 L 450 260" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrowhead-lesson-operating-systems-figure)"/><rect x="450" y="240" width="140" height="40" rx="20" fill="none" stroke="#1f2937" stroke-width="2"/><text x="520" y="260" text-anchor="middle" font-size="15" font-weight="650" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="520" dy="0">Operational States</tspan></text></g><g><text x="175" y="100" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="175" dy="0">load</tspan></text><text x="365" y="100" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="365" dy="0">allocates</tspan></text><text x="565" y="100" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="565" dy="0">manages</tspan></text><text x="205" y="250" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="205" dy="0">allocates</tspan></text><text x="415" y="250" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="415" dy="0">transitions</tspan></text><text x="399.55999999999995" y="350" text-anchor="middle" font-size="11" font-weight="600" fill="#334155" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="399.55999999999995" dy="0">Dynamic processes require active system resources including a processor, memory space, open files, and input-output devices.</tspan></text></g></svg>
+  </div>
+  <figcaption style="margin-top:10px;font-size:.82em;color:var(--text-sec,#c8ccd2)">
+    <strong>Kernel Memory Isolation and Process Lifecycle States in Operating Systems</strong> — Visualizing how operating systems isolate active execution units and transition processes through operational states.
+    &middot; <a href="../../../figures/svg-operating-systems-figure.html" style="color:var(--emerald,#34d399)">Open the full diagram &rarr;</a>
+  </figcaption>
+</figure>
+
+
+
+<!-- lesson-toc --><style>.lesson-toc{background:var(--card2,#111);border:1px solid var(--border,rgba(255,255,255,.08));border-radius:12px;padding:14px 18px;margin:14px 0}.lesson-toc .t{font-weight:700;font-size:.8em;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted,#71717a);margin-bottom:8px}.lesson-toc ol{margin:0;padding-left:20px}.lesson-toc li{font-size:.88em;line-height:1.9}.lesson-toc a{color:var(--purple,#a78bfa);text-decoration:none}.lesson-toc a:hover{text-decoration:underline}</style><nav class="lesson-toc"><div class="t">Contents</div><ol><li><a href="#ls-1">1.1 What an Operating System Does</a></li><li><a href="#ls-2">1.2 Processes, Their States and the Process Control Block</a></li><li><a href="#ls-3">1.3 CPU Scheduling: Criteria and Algorithms</a></li><li><a href="#ls-4">1.4 Synchronisation, Race Conditions and Deadlock</a></li><li><a href="#ls-5">2.1 Address Spaces, Binding and the Memory-Management Unit</a></li><li><a href="#ls-6">2.2 Contiguous Allocation, Fragmentation and Compaction</a></li><li><a href="#ls-7">2.3 Paging and Address Translation</a></li><li><a href="#ls-8">2.4 Segmentation and Its Combination with Paging</a></li><li><a href="#ls-9">2.5 Virtual Memory, Demand Paging and Page Replacement</a></li><li><a href="#ls-10">2.6 Thrashing, Working Sets and Frame Allocation</a></li><li><a href="#ls-11">3.1 Files, Attributes and Access Methods</a></li><li><a href="#ls-12">3.2 Directory Structures, Path Names and Protection</a></li><li><a href="#ls-13">3.3 Disk Allocation Methods</a></li></ol></nav>
+<h3 id="ls-1">1. 1.1 What an Operating System Does</h3>
+<p>An operating system is the layer of software between the hardware and the programs a user runs, and it exists because raw hardware is awkward and unsafe to share. It does two jobs at once. As a resource manager it allocates the processor, memory, storage and input-output devices among competing programs; as a provider of abstractions it hides device details behind familiar objects such as files, processes and sockets. Without it, every application would need its own device drivers, and two programs running together would overwrite each other's memory.</p>
+<p>Modern systems separate kernel mode, where privileged instructions may execute, from user mode, where they may not; a program requests a service through a system call, which traps into the kernel and returns. An interrupt does the same for hardware events such as a disk completing a read, which is how one processor gives the illusion of running many programs when it actually executes one instruction stream and switches rapidly. Operating systems are also classified by purpose: batch systems run jobs without interaction, multiprogramming keeps several jobs in memory so the processor is not idle during input-output waits, time-sharing systems give many interactive users the illusion of a private machine, and real-time systems must satisfy deadlines, with hard real-time systems failing outright if a deadline is missed. Android is built on the Linux kernel, showing that these same ideas govern phones as well as servers.</p>
+
+<h3 id="ls-2">2. 1.2 Processes, Their States and the Process Control Block</h3>
+<p>A program stored on disk is passive data; a process is that program in execution, carrying at least a program counter, register values, a call stack and a heap. Because the process rather than the program is the unit of allocation, one program can produce many processes, as when a browser gives each tab its own process. In the five-state model a process moves from new to ready, is dispatched from ready to running, returns to ready when its time slice expires or when it is preempted, moves to waiting when it requests an event such as a disk read or keyboard input, and returns from waiting to ready when that event completes, finally reaching terminated. It can never move directly from waiting to running, because once the event arrives the scheduler must still choose it.</p>
+<p>For every process the kernel keeps a process control block holding the process identifier, the parent identifier, the current state, the program counter and saved registers, scheduling priority, memory-management details, accounting figures and the list of open files. When the processor switches from one process to another, the kernel saves this block and loads another; the context switch is pure overhead because no useful work is done while registers are copied, so an extremely short time slice reduces the very benefit that multitasking was meant to deliver.</p>
+
+<div class="example-box">
+<div class="ex-title">Worked example: average waiting time under two schedulers</div>
+<div class="ex-text">Three processes arrive at time 0 in the order P1, P2, P3 with CPU bursts of 8, 4 and 2 milliseconds. Calculate the average waiting time under first-come-first-served and under non-preemptive shortest-job-first, and say which is better and why.</div>
+<div class="ex-soln">Under first-come-first-served the order is P1, P2, P3. P1 waits 0 ms, P2 waits until P1 finishes, that is 8 ms, and P3 waits 8 + 4 = 12 ms. The average waiting time is (0 + 8 + 12) / 3 = 20 / 3 ≈ 6.67 ms. The completion times are 8, 12 and 14 ms, so the average turnaround time is (8 + 12 + 14) / 3 = 11.33 ms. Under non-preemptive shortest-job-first the scheduler picks the shortest burst first, giving the order P3, P2, P1. Waiting times are 0 ms for P3, 2 ms for P2 and 2 + 4 = 6 ms for P1, so the average is (0 + 2 + 6) / 3 = 8 / 3 ≈ 2.67 ms. Shortest-job-first cuts the average wait because moving a short job ahead of a long one reduces the waiting of the short job by more than it increases the waiting of the long job; the cost is that burst lengths must be predicted in advance and a long job can starve if short jobs keep arriving.</div>
+</div>
+
+<div class="tip-box">
+<div class="tip-title">Where marks are usually lost in this unit</div>
+<div class="tip-text">Keep three pairs of ideas strictly apart, because questions are built on the confusion between them. Waiting time is the time spent in the ready queue, while turnaround time is completion minus arrival and therefore equals waiting time plus burst time. Under FIFO page replacement, adding frames can increase page faults (Belady's anomaly), whereas least-recently-used replacement is a stack algorithm and can never show that behaviour. In address translation the page number is the logical address divided by the page size and the offset is the remainder, so a larger page size means fewer page-table entries, not more.</div>
+</div>
+
+<h3 id="ls-3">3. 1.3 CPU Scheduling: Criteria and Algorithms</h3>
+<p>Schedulers are judged by CPU utilisation, throughput, turnaround time, waiting time and response time, and these objectives conflict, which is why no single algorithm wins everywhere. First-come-first-served is simple and non-preemptive but produces the convoy effect, in which one long job delays a queue of short ones. Shortest-job-first gives the minimum average waiting time when burst lengths are known, and its preemptive form is shortest-remaining-time-first; in practice bursts are estimated by exponential averaging of past bursts, and long jobs may starve. Round robin preempts after a fixed quantum, is designed for time-sharing, and damps down to first-come-first-served if the quantum is made very large. Priority scheduling favours urgent work but starves low-priority processes unless their priority is gradually raised, a technique called aging. Linux has for years used the Completely Fair Scheduler, which orders runnable tasks by accumulated virtual runtime rather than by a fixed quantum.</p>
+<table>
+<caption>Comparison of common CPU scheduling algorithms</caption>
+<thead>
+<tr><th>Algorithm</th><th>Preemptive</th><th>Principal strength</th><th>Principal weakness</th></tr>
+</thead>
+<tbody>
+<tr><td>First-come-first-served</td><td>No</td><td>Minimal overhead and easy to implement</td><td>Convoy effect; poor average waiting time</td></tr>
+<tr><td>Shortest job first</td><td>Only in its remaining-time form</td><td>Minimum average waiting time when bursts are known</td><td>Bursts must be guessed; starvation of long jobs</td></tr>
+<tr><td>Round robin</td><td>Yes</td><td>Good response time for interactive users</td><td>Frequent context switches; tends to first-come-first-served if the quantum is large</td></tr>
+<tr><td>Priority scheduling</td><td>Either</td><td>Urgent processes are served first</td><td>Starvation unless aging is applied</td></tr>
+</tbody>
+</table>
+
+<h3 id="ls-4">4. 1.4 Synchronisation, Race Conditions and Deadlock</h3>
+<p>When several processes share data, the outcome can depend on the exact interleaving of their instructions; this is a race condition, and the region of code that touches the shared data is the critical section. Any correct solution must enforce mutual exclusion, guarantee progress when no process is inside the critical section, and bound the waiting time, while avoiding busy waiting where possible. Peterson's solution is a two-process software technique published in 1981, and hardware offers atomic instructions such as test-and-set and compare-and-swap that build mutex locks; Dijkstra introduced semaphores in 1965, and monitors package the lock with the condition variables inside a language. The classic exercises are the bounded buffer, readers and writers, and the dining philosophers.</p>
+<p>Deadlock is a state in which a set of processes each waits for an event only another member of the set can cause. It needs four conditions to hold simultaneously: mutual exclusion, hold and wait, no preemption, and circular wait. Systems respond by prevention, which negates one condition; by avoidance, which uses the Banker's algorithm to keep the state safe, that is, to guarantee that some sequence of processes can still finish; by detection and recovery, which reads cycles from a resource allocation graph; or by the Ostrich approach of ignoring the problem. With a single instance of each resource, a cycle in the allocation graph is necessary and sufficient for deadlock, but multiple instances require a more careful test.</p>
+
+<h2>2. Memory Management</h2>
+
+<h3 id="ls-5">5. 2.1 Address Spaces, Binding and the Memory-Management Unit</h3>
+<p>The compiler emits logical addresses, the memory unit holds physical addresses, and the mapping between them is what makes relocation possible. Binding of instructions and data to physical addresses may happen at compile time, at load time, or at execution time; only the last case permits a process to be moved while running. The memory-management unit performs the translation in hardware, adding a relocation register to every logical address and checking it against a limit register so that a process cannot touch memory outside its own space. Swapping temporarily moves whole processes to disk, while dynamic loading brings a routine in only when first called and shared libraries keep one copy of common code in memory for many processes. The broader lesson is that the address a program sees is an abstraction, deliberately different from the address the bus carries.</p>
+
+<h3 id="ls-6">6. 2.2 Contiguous Allocation, Fragmentation and Compaction</h3>
+<p>In contiguous allocation each process occupies one unbroken block of physical memory. With fixed partitions a process is placed in a partition at least as large as itself, wasting the surplus as internal fragmentation; with variable partitions the gap is unusable by any process larger than it, creating external fragmentation. Allocators choose among holes by first fit, best fit, worst fit or next fit. The textbook analysis associated with Knuth shows that with first fit, for every N blocks allocated, roughly N/2 blocks are lost to fragmentation, which is the famous fifty-percent rule. External fragmentation is fought by compaction, which shuffles processes together, and compaction is possible only if relocation is done at execution time. The buddy system is a compromise: it splits free blocks into power-of-two halves, making allocation and merging fast but leaving internal fragmentation at the level of the smallest halving.</p>
+
+<h3 id="ls-7">7. 2.3 Paging and Address Translation</h3>
+<p>Paging divides logical memory into fixed-size pages and physical memory into frames of the same size, so any page fits any free frame and external fragmentation disappears. The translation is a page number and an offset, and the page table, pointed to by the page-table base register, converts the page number into a frame number while the offset passes through unchanged. Because reading the page table itself costs a memory access, the translation lookaside buffer caches recent translations, and the effective access time is EAT = h × (t + m) + (1 − h) × (t + 2m), where h is the hit ratio, t the cost of searching the lookaside buffer and m the cost of a memory access. Large address spaces need hierarchical page tables, hashed page tables or inverted page tables, since a single flat table would be too large. Page size is a trade-off: small pages waste less on the last partial page, but enlarge the table and increase fault handling; paging removes external fragmentation but retains internal fragmentation inside the final page of a process.</p>
+
+<h3 id="ls-8">8. 2.4 Segmentation and Its Combination with Paging</h3>
+<p>Segmentation answers a different need. Instead of a size set by the hardware, memory is divided into variable-length segments named after the programmer's own units such as code, stack and data, and the address becomes a segment number plus an offset that must be less than the segment length. The segment table holds a base and a limit per entry, which gives natural protection and sharing: a code segment can be read-only, and two processes can point at the same segment. The price is external fragmentation and the need for compaction. Real processors usually combine the two, paging each segment so that the programmer's logical view is preserved without the allocator's fragmentation problem.</p>
+<table>
+<caption>Paging compared with segmentation</caption>
+<thead>
+<tr><th>Point of comparison</th><th>Paging</th><th>Segmentation</th></tr>
+</thead>
+<tbody>
+<tr><td>Size of unit</td><td>Fixed, decided by hardware</td><td>Variable, decided by the program's logical parts</td></tr>
+<tr><td>Visible to the programmer</td><td>Usually invisible</td><td>Visible, with named segments</td></tr>
+<tr><td>Fragmentation</td><td>Internal only, in the last page</td><td>External, because segments vary in length</td></tr>
+<tr><td>Table contents</td><td>Frame number per page</td><td>Base and limit per segment</td></tr>
+<tr><td>Protection and sharing</td><td>Per page</td><td>Per segment, which suits sharing code</td></tr>
+</tbody>
+</table>
+
+<h3 id="ls-9">9. 2.5 Virtual Memory, Demand Paging and Page Replacement</h3>
+<p>Virtual memory separates the address space a process may use from the physical memory the machine owns, so a program larger than the memory, or many programs together, can still run. Demand paging loads a page only when it is first touched, using a valid bit in the page table; a reference to a page marked invalid raises a page fault, and the kernel then checks an internal table for the address, finds a free frame or evicts a victim, reads the page from the backing store, updates the table and restarts the faulting instruction. The machine code matters: the instruction must be restartable, which is why page faults are far easier to fix than incomplete writes.</p>
+<p>When frames are full the replacement algorithm decides the victim. Belady's optimal policy evicts the page used farthest in the future and can never be beaten, but it needs knowledge of future references; least recently used approximates it using counters or a stack and cannot show Belady's anomaly, while first-in-first-out is simple and can. The clock algorithm adds a reference bit to each page and gives a page a second chance before eviction. Copy-on-write lets forked processes share pages until one of them writes, and the same mechanism supports memory-mapped files.</p>
+
+<h3 id="ls-10">10. 2.6 Thrashing, Working Sets and Frame Allocation</h3>
+<p>Thrashing is the collapse that follows when processes are given fewer frames than they actively need: every other reference faults, the disk queue lengthens, processor utilisation drops, and the scheduler mistakenly admits yet more processes, making the situation worse. The working-set model of Denning defines the set of pages referenced by a process in its most recent execution window, and a process should be given at least that many frames. The alternative is a page-fault frequency strategy, which measures each process's fault rate and grants or removes frames to hold the rate within bounds. Local replacement confines a process to its own frames so that one greedy process cannot harm the others; global replacement is more flexible but makes a process's fault rate depend on everyone else's behaviour.</p>
+
+<h2>3. File Systems and Secondary Storage</h2>
+
+<h3 id="ls-11">11. 3.1 Files, Attributes and Access Methods</h3>
+<p>A file is the operating system's logical unit of storage, named for the user and protected from other users, even though the disk itself knows only blocks. Each file carries attributes such as its name, identifier, type, location, size, protection bits and timestamps, and the kernel supports operations including create, open, read, write, reposition, delete and truncate. Opening a file places an entry in the system-wide open-file table and an offset in the per-process table, which is why a read does not start from the beginning every time. Access methods range from sequential, where the pointer only moves forward, to direct, where the application supplies a block number, to indexed, where an index is searched for a record. File extensions are only a convention: the trustworthy indicator of a file's type is its internal signature, sometimes called a magic number, not its suffix.</p>
+
+<h3 id="ls-12">12. 3.2 Directory Structures, Path Names and Protection</h3>
+<p>The directory maps names to files, and its structure has evolved for a reason. A single-level directory collides as soon as two users share a machine; a two-level directory gives each user a private directory; a tree gives arbitrary subdirectories and is the model behind Windows and Unix alike. A shared name for one file creates a graph, and this is where hard and symbolic links differ: a hard link is a second directory entry pointing to the same inode, so deleting one name leaves the data reachable, whereas a symbolic link is a small file containing a path, and removing the target leaves the link dangling. An absolute path begins at the root, written / on Unix and a drive letter on Windows, while a relative path begins at the working directory; the entries . and .. refer to the current and parent directories. Protection is enforced either by an access control list bound to each file or, in Unix, by the compact owner-group-others scheme, where rwx is worth 4, 2 and 1 and a mode such as 755 means full rights for the owner and read-execute for everyone else.</p>
+
+<h3 id="ls-13">13. 3.3 Disk Allocation Methods</h3>
+<p>Three methods compete for the logical blocks of a file. Contiguous allocation keeps them adjacent, giving excellent read performance and supports random access, but a growing file must be moved and the disk suffers external fragmentation. Linked allocation stores each block with a pointer to the next, so the file can grow freely and no space is wasted, but there is no true random access and the pointer in every block costs space; the file allocation table used by FAT turns that chain of pointers into a separate table, which is why it still supports random access. Indexed allocation gathers the addresses into an index block, as the Unix inode does with direct, single-indirect, double-indirect and triple-indirect pointers, giving random access at the cost of index space. Each method also says something about the maximum file size, which depends on the block size, the pointer size and how many indirect levels are allowed.</p>        <script>
+        (function(){try{
+          var m=document.getElementById("lesson-meta");if(!m)return;
+          var cur=m.getAttribute("data-version")||"";
+          var label=m.getAttribute("data-updated-label")||"";
+          var heads=JSON.parse(m.getAttribute("data-headings")||"[]");
+          var k="vlymbooq-lesson-seen:"+location.pathname;
+          var prev=null;try{prev=JSON.parse(localStorage.getItem(k)||"null");}catch(e){}
+          var box=document.getElementById("lesson-new");
+          if(prev&&prev.v&&prev.v!==cur){
+            var old=prev.h||[];var added=heads.filter(function(x){return old.indexOf(x)===-1;});
+            var html="<strong>This lesson was updated"+(label?" on "+label:"")+".</strong> ";
+            if(added.length){html+="New since your last visit:<ul style=\"margin:6px 0 8px;padding-left:18px\">"+added.slice(0,8).map(function(x){return "<li>"+x.replace(/</g,"&lt;")+"</li>";}).join("")+"</ul>";}
+            else{html+="The explanations and practice were revised.";}
+            html+="<button type=\"button\" id=\"lesson-new-ok\" style=\"margin-top:2px;background:#1d4ed8;color:#fff;border:0;border-radius:7px;padding:5px 11px;font-size:.85em;cursor:pointer\">Got it</button>";
+            box.innerHTML=html;box.hidden=false;
+            var save=function(){try{localStorage.setItem(k,JSON.stringify({v:cur,h:heads,at:Date.now()}));}catch(e){}box.hidden=true;};
+            document.getElementById("lesson-new-ok").onclick=save;
+            return; // keep the old version stored until acknowledged
+          }
+          localStorage.setItem(k,JSON.stringify({v:cur,h:heads,at:Date.now()}));
+        }catch(e){}})();
+        </script>
+                </div>
+                <h3 style="margin-top:24px;margin-bottom:12px;font-size:1.1em">Practice Questions</h3>
+                <div id="practice-qs"></div>
+                <div style="display:flex;gap:10px;margin-top:10px">
+                    <button onclick="resetPractice()" class="btn btn-primary">Reset</button>
+                    <button onclick="markComplete()" class="btn btn-success" id="complete-btn">Mark Lesson Complete</button>
+                </div>
+                <div style="display:flex;justify-content:space-between;margin-top:30px;padding-top:16px;border-top:1px solid var(--border)">
+                    <a href="lesson-dbms-networks.html" class="btn btn-primary">&#x2190; DBMS &amp; Computer Networks</a>
+                    <a href="../index.html" class="btn btn-success">&#x2190; Course Home</a>
+                </div>
+            </div>
+        </div>
+        <script>
+        var practiceQs = [{"id":101,"text":"In the five-state process model, why can a process never move directly from the waiting state to the running state?","options":[{"l":"a","t":"Because the event it was waiting for has not yet occurred, so it must return to the new state first.","c":false},{"l":"b","t":"Because completion of the event only makes the process ready, and the scheduler must still select it for the processor.","c":true},{"l":"c","t":"Because the process control block is discarded while the process waits and must be rebuilt before dispatch.","c":false},{"l":"d","t":"Because only a process that has been terminated can be dispatched again after an input-output request.","c":false}],"sol":"In the five-state model the normal flow is new → ready → running → waiting → ready → terminated. A process leaves running for waiting when it requests an event such as a disk read or keyboard input. When that event completes, the process moves from waiting to ready, not to running. The processor is a single resource, and becoming ready only makes the process eligible for selection. The scheduler, applying its policy, must still choose this process and dispatch it from ready to running. The path is therefore always waiting → ready → running, never waiting → running directly."},{"id":102,"text":"Three processes arrive at time 0 in the order P1, P2 and P3 with CPU bursts of 8, 4 and 2 milliseconds. What is the average waiting time under non-preemptive shortest-job-first scheduling?","options":[{"l":"a","t":"20 / 3 ≈ 6.67 ms","c":false},{"l":"b","t":"8 / 3 ≈ 2.67 ms","c":true},{"l":"c","t":"4 ms","c":false},{"l":"d","t":"14 / 3 ≈ 4.67 ms","c":false}],"sol":"Under non-preemptive SJF the shortest burst among the arrived processes runs first. At time 0 all three have arrived, so the order is P3 (2 ms), P2 (4 ms), P1 (8 ms). P3 starts at 0 and finishes at 2, waiting 0 ms. P2 starts at 2 and finishes at 6, waiting 2 ms. P1 starts at 6 and finishes at 14, waiting 6 ms. Average waiting time = (0 + 2 + 6) / 3 = 8 / 3 ≈ 2.67 ms. For comparison, first-come-first-served runs P1, P2, P3 and gives (0 + 8 + 12) / 3 = 20 / 3 ≈ 6.67 ms, so SJF is better for this set of bursts."},{"id":103,"text":"A user renames a file from report.pdf to report.txt. Why does the operating system still treat it as the same type of file?","options":[{"l":"a","t":"The extension is stored inside the inode and is updated automatically when the name changes.","c":false},{"l":"b","t":"The file's type is identified by its internal signature, or magic number, and the extension is only a naming convention.","c":true},{"l":"c","t":"The kernel rewrites the file header to match the new suffix during the rename operation.","c":false},{"l":"d","t":"The directory entry records the file type separately, so the extension is never used by any program.","c":false}],"sol":"A file extension such as .pdf or .txt is only part of the file's name, and the directory entry maps that name to the file. Renaming changes the name, not the bytes stored in the file. The kernel and most programs identify a file's type from its internal signature, often called a magic number, which is stored in the first bytes of the file's own content. Because the signature is untouched by a rename, the file remains the same type. Programs that rely on the suffix may be misled, but the trustworthy indicator is the internal signature, not the extension."},{"id":104,"text":"A symbolic link named notes.txt points to the file draft.txt. If draft.txt is deleted, what happens to notes.txt?","options":[{"l":"a","t":"The data blocks are still reachable through notes.txt, because both names point to the same inode.","c":false},{"l":"b","t":"notes.txt becomes a dangling link, because it only holds a path and the target no longer exists.","c":true},{"l":"c","t":"notes.txt is automatically deleted by the kernel along with its target.","c":false},{"l":"d","t":"notes.txt is converted into a hard link to the freed inode.","c":false}],"sol":"A symbolic link is a small file whose contents are a path to the target, not a pointer to the target's inode. notes.txt therefore stores the name draft.txt. When draft.txt is deleted, that name no longer exists, so resolving notes.txt fails and the link is left dangling. This differs from a hard link, which is a second directory entry pointing to the same inode: deleting one hard-link name would leave the data reachable through the other. The kernel does not delete a symbolic link when its target is removed, nor does it convert the link into a hard link."},{"id":105,"text":"In the file allocation table (FAT) version of linked allocation, why is random access supported even though each block points to the next?","options":[{"l":"a","t":"Each block stores the address of every other block in the file, so any block can be reached directly.","c":false},{"l":"b","t":"The pointers are collected into a separate table, so the chain can be followed in the table without reading each block from disk in turn.","c":true},{"l":"c","t":"The file allocation table stores the file's blocks contiguously, giving direct addressing.","c":false},{"l":"d","t":"The index block at the start of the file lists the address of each block.","c":false}],"sol":"In plain linked allocation, each block contains a pointer to the next block, so reaching block k of a file requires reading blocks 0 through k-1 from disk one after another; there is no true random access. The file allocation table version, used by FAT, moves that chain of pointers out of the blocks into a separate table. The table can be held in memory, and the chain of block numbers can be followed inside the table without disk reads for each intermediate block. The needed block number is then read directly from disk, which is why FAT still supports random access. Contiguous layout and index blocks describe other allocation methods, not FAT."}];
+        var answered={},correctCount=0,lessonSlug="os-web";
+        function renderPractice(){var c=document.getElementById("practice-qs"),h="";if(!practiceQs||!practiceQs.length){h="<p style=\"color:var(--text-muted);font-size:.85em\">Practice questions for this lesson are being written. The theory above is complete.</p>"}else{for(var i=0;i<practiceQs.length;i++){var q=practiceQs[i],o="";for(var j=0;j<q.options.length;j++){o+="<div class=\"q-opt\" data-qid=\""+q.id+"\" data-idx=\""+j+"\" onclick=\"selectOpt("+q.id+","+j+")\">"+q.options[j].l+". "+q.options[j].t+"</div>"}h+="<div class=\"q-card\" id=\"q-"+q.id+"\"><div class=\"q-text\">"+(i+1)+". "+q.text+"</div><div class=\"q-opts\">"+o+"</div><div class=\"q-soln\" id=\"soln-"+q.id+"\"><strong>Correct: "+getCL(q)+"</strong><br>"+q.sol+"</div><div class=\"q-result\" id=\"result-"+q.id+"\"></div></div>"}}c.innerHTML=h;updateProgress()}
+        function getCL(q){for(var i=0;i<q.options.length;i++){if(q.options[i].c)return q.options[i].l+". "+q.options[i].t}return""}
+        function selectOpt(qId,idx){if(answered[qId])return;answered[qId]=true;var q=practiceQs.filter(function(x){return x.id===qId})[0];var opts=document.querySelectorAll("#q-"+qId+" .q-opt");var cr=q.options[idx].c;for(var i=0;i<opts.length;i++)opts[i].classList.add("disabled");if(cr){opts[idx].classList.add("correct");document.getElementById("result-"+qId).textContent="\u2713 Correct";correctCount++}else{opts[idx].classList.add("wrong");document.getElementById("result-"+qId).textContent="\u2717 Wrong";for(var i=0;i<q.options.length;i++){if(q.options[i].c)opts[i].classList.add("correct")}}document.getElementById("soln-"+qId).classList.add("show");updateProgress()}
+        function updateProgress(){var t=Object.keys(answered).length;var s=document.getElementById("score-display");if(!s){s=document.createElement("div");s.id="score-display";s.style.cssText="font-size:.85em;color:var(--text-sec);margin-bottom:10px";document.getElementById("practice-qs").before(s)}s.textContent="Attempted: "+t+"/"+(practiceQs.length||0)+" | Correct: "+correctCount+" | Accuracy: "+(t>0?Math.round(correctCount/t*100):0)+"%"}
+        function resetPractice(){if(!confirm("Reset all answers?"))return;answered={};correctCount=0;document.querySelectorAll("#practice-qs .q-opt").forEach(function(e){e.className="q-opt"});document.querySelectorAll("#practice-qs .q-soln").forEach(function(e){e.classList.remove("show")});document.querySelectorAll("#practice-qs .q-result").forEach(function(e){e.textContent="";e.className="q-result"});var s=document.getElementById("score-display");if(s)s.textContent="";renderPractice()}
+        function markComplete(){try{var done=JSON.parse(localStorage.getItem("polytechnic-course-done")||"[]");if(done.indexOf(lessonSlug)===-1){done.push(lessonSlug);localStorage.setItem("polytechnic-course-done",JSON.stringify(done));document.getElementById("complete-btn").textContent="\u2713 Completed!";document.getElementById("complete-btn").style.opacity="0.6"}}catch(e){alert("Progress saved locally")}}
+        renderPractice();
+        try{var done=JSON.parse(localStorage.getItem("polytechnic-course-done")||"[]");if(done.indexOf(lessonSlug)!==-1){document.getElementById("complete-btn").textContent="\u2713 Completed!";document.getElementById("complete-btn").style.opacity="0.6"}}catch(e){}
+        </script>
+    </div>
+<script src="/js/teaser-embed.js" defer></script>
+</body>
+</html>
