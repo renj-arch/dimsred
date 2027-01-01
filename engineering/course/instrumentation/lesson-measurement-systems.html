@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel='stylesheet' href='../../../css/style.css'>
+    
+    <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Measurement Systems &amp; Errors — Engineering Instrumentation Engineering Lesson | vlymbooq</title>
+    <meta name="description" content="Free Engineering Instrumentation Engineering Measurement Systems &amp; Errors lesson with theory, solved examples, shortcut tricks, and practice MCQs.">
+    <meta property="og:image" content="https://vlymbooq.qzz.io/logo.png">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" href="/logo.png">
+    <link rel="canonical" href="https://vlymbooq.qzz.io/engineering/course/instrumentation/lesson-measurement-systems.html">
+    <style>
+        @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
+        *{margin:0;padding:0;box-sizing:border-box}
+        :root{--bg:#09090b;--bg-card:#111113;--bg-elevated:#0c0c0f;--border:rgba(255,255,255,.06);--text:#fafafa;--text-sec:#a1a1aa;--text-muted:#52525b;--emerald:#34d399;--radius:12px}
+        body{font-family:Inter,-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+        a{color:var(--purple,#a78bfa);text-decoration:none}
+        .nav{position:sticky;top:0;z-index:100;padding:14px 24px;background:rgba(9,9,11,.85);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+        .nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+        .brand{display:flex;align-items:center;gap:8px}
+        .brand-icon{width:28px;height:28px;border-radius:6px;flex-shrink:0}
+        .brand-text{font-weight:800;font-size:1.05em;background:linear-gradient(135deg,#6366f1,var(--emerald));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+        .nav-links{display:flex;gap:2px;align-items:center;flex-wrap:wrap}
+        .nav-links a{padding:7px 14px;border-radius:100px;font-size:.82em;font-weight:500;color:#a1a1aa;transition:all .2s;white-space:nowrap}
+        .nav-links a:hover{color:var(--text);background:rgba(255,255,255,.04)}
+        .nav-links a.active{color:var(--text);background:rgba(255,255,255,.06)}
+        .container{max-width:1000px;margin:0 auto;padding:24px}
+        .course-header{padding:24px 0;border-bottom:1px solid var(--border);margin-bottom:24px}
+        .course-header .badge{display:inline-flex;padding:4px 12px;border-radius:100px;background:rgba(167,139,250,.12);color:var(--purple,#a78bfa);font-size:.75em;font-weight:600;margin-bottom:8px}
+        .course-header h1{font-size:1.8em;font-weight:900;margin-bottom:8px;line-height:1.2}
+        .course-header .sub{color:var(--text-sec);font-size:.9em;line-height:1.6}
+        .module-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:16px;transition:border-color .2s}
+        .module-card:hover{border-color:rgba(255,255,255,.12)}
+        .module-card .m-title{font-size:1.1em;font-weight:700;margin-bottom:4px}
+        .module-card .m-desc{font-size:.85em;color:var(--text-sec);margin-bottom:10px;line-height:1.5}
+        .module-card .m-topics{display:flex;gap:6px;flex-wrap:wrap}
+        .module-card .m-topics a{padding:4px 12px;border-radius:100px;font-size:.78em;background:rgba(255,255,255,.03);border:1px solid var(--border);color:var(--text-sec);transition:all .2s}
+        .module-card .m-topics a:hover{background:rgba(167,139,250,.1);border-color:var(--purple,#a78bfa);color:var(--purple,#a78bfa)}
+        .lesson-body{padding:20px 0}
+        .lesson-body h2{font-size:1.3em;font-weight:700;margin:20px 0 10px}
+        .lesson-body h3{font-size:1.05em;font-weight:600;margin:16px 0 8px;color:var(--emerald)}
+        .lesson-body p{color:var(--text-sec);font-size:1.02em;line-height:1.7;margin-bottom:10px}
+        .lesson-body ul{padding-left:20px;color:var(--text-sec);font-size:1.02em;line-height:1.8;margin-bottom:12px}
+        .lesson-body table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.95em}
+        .lesson-body caption{caption-side:top;text-align:left;font-weight:700;color:var(--text);padding:4px 0}
+        .lesson-body th,.lesson-body td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
+        .lesson-body th{background:rgba(255,255,255,.05);font-weight:700;color:var(--text)}
+        .example-box{background:rgba(96,165,250,.04);border-left:3px solid var(--purple,#a78bfa);padding:14px 16px;margin:12px 0;border-radius:0 8px 8px 0}
+        .example-box .ex-title{font-weight:600;font-size:.85em;color:var(--pureple,#a78bfa);margin-bottom:4px}
+        .example-box .ex-text{font-size:.88em;color:var(--text-sec);line-height:1.6}
+        .example-box .ex-soln{font-size:.85em;color:var(--emerald);margin-top:6px;font-weight:500}
+        .tip-box{background:rgba(52,211,153,.04);border:1px solid rgba(52,211,153,.1);border-radius:var(--radius);padding:14px 16px;margin:14px 0}
+        .tip-box .tip-title{font-weight:600;font-size:.85em;color:var(--emerald);margin-bottom:4px}
+        .tip-box .tip-text{font-size:.85em;color:var(--text-sec);line-height:1.5}
+        .q-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:12px}
+        .q-card .q-text{font-size:.9em;margin-bottom:10px;line-height:1.6;font-weight:500}
+        .q-card .q-opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+        @media(max-width:500px){.q-card .q-opts{grid-template-columns:1fr}}
+        .q-card .q-opt{padding:8px 12px;border-radius:8px;border:1px solid var(--border);cursor:pointer;font-size:.82em;transition:all .15s}
+        .q-card .q-opt:hover{border-color:rgba(255,255,255,.15)}
+        .q-card .q-opt.correct{border-color:var(--emerald);background:rgba(52,211,153,.1)}
+        .q-card .q-opt.wrong{border-color:#ef4444;background:rgba(239,68,68,.1);color:#ef4444}
+        .q-card .q-opt.disabled{pointer-events:none;opacity:.7}
+        .q-card .q-soln{display:none;margin-top:8px;padding:8px;background:rgba(167,139,250,.06);border-radius:6px;font-size:.82em;color:var(--text-sec)}
+        .q-card .q-soln.show{display:block}
+        .q-card .q-soln strong{color:var(--emerald)}
+        .progress-bar{height:4px;background:rgba(255,255,255,.06);border-radius:4px;overflow:hidden;margin:12px 0}
+        .progress-bar .fill{height:100%;background:linear-gradient(90deg,var(--purple,#a78bfa),var(--emerald));border-radius:4px;transition:width .4s}
+        .sidebar-nav{position:sticky;top:72px}
+        .sidebar-nav a{display:block;padding:6px 10px;font-size:.82em;color:var(--text-sec);border-radius:6px;margin-bottom:2px}
+        .sidebar-nav a:hover,.sidebar-nav a.active{background:rgba(255,255,255,.04);color:var(--text)}
+        .btn{padding:8px 20px;border-radius:100px;font-weight:600;font-size:.82em;border:none;cursor:pointer}
+        .btn-primary{background:rgba(167,139,250,.15);color:var(--purple,#a78bfa)}
+        .btn-primary:hover{background:rgba(167,139,250,.25)}
+        .btn-success{background:rgba(52,211,153,.15);color:var(--emerald)}
+        .btn-success:hover{background:rgba(52,211,153,.25)}
+        .flex-row{display:flex;gap:24px}
+        .flex-row .main{flex:1;min-width:0}
+        .flex-row .side{width:220px;flex-shrink:0}
+        @media(max-width:768px){.flex-row{flex-direction:column}.flex-row .side{width:100%}}
+        .diagram-box{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin:16px 0;text-align:center}
+        .diagram-box svg{max-width:100%;height:auto}
+        .diagram-box .diagram-caption{font-size:.78em;color:var(--text-muted);margin-top:8px}
+        .download-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 18px;border-radius:100px;font-weight:600;font-size:.82em;border:1px solid var(--border);cursor:pointer;background:var(--bg-card);color:var(--text-sec);transition:all .2s}
+        .download-btn:hover{background:rgba(255,255,255,.06);color:var(--text)}
+        @media print{.nav,.sidebar-nav,.download-btn{display:none!important}.container{padding:0}.lesson-body h3{break-after:avoid}.q-card{break-inside:avoid}.q-card .q-soln{display:block!important}.q-card .q-opt.disabled{opacity:1}.q-card .q-opt.correct{border-color:#34d399}.q-card .q-result{display:none}}
+    </style>
+</head>
+<body>
+    <nav class="nav"><div class="nav-inner"><a href="/index.html" class="brand"><img src="/logo.png" alt="" class="brand-icon"><span class="brand-text">vlymbooq</span></a><div class="nav-links"><a href="/index.html">Home</a><a href="/dashboard.html">Dashboard</a><a href="/dashboard.html">Community</a><a href="/engineering/">Engineering</a><a href="../index.html" class="active">Course</a></div></div></nav>
+    <div class="container">
+        <div class="flex-row">
+            <div class="side">
+                <div class="sidebar-nav">
+                    <div style="font-size:.7em;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px;padding-left:10px">Instrumentation Engineering</div>
+                    <a href="lesson-sensors-transducers.html">Sensors & Transducers</a>
+                    <a href="lesson-measurement-systems.html" class="active">Measurement Systems & Errors</a>
+                    <a href="lesson-signal-conditioning.html">Signal Conditioning & Data Acquisition</a>
+                    <a href="lesson-control-instrumentation.html">Industrial Control & Instrumentation</a>
+                    <a href="lesson-process-instrumentation.html">Process Instrumentation</a>
+                </div>
+            </div>
+            <div class="main">
+                <div style="margin-bottom:16px">
+                    <div style="font-size:.75em;font-weight:600;color:var(--text-muted);margin-bottom:4px">Module 8 &middot; Engineering Instrumentation Engineering</div>
+                    <h1 style="font-size:1.5em;font-weight:900">Measurement Systems &amp; Errors</h1>
+                    <div style="margin-top:6px"><span title="Date this lesson content last changed. A notice appears if it changes after your last visit." style="display:inline-block;font-size:.72em;color:#93c5fd;background:#172554;border:1px solid #1e3a8a;border-radius:999px;padding:2px 9px">Updated 1 Jan 2027</span></div>
+                    <div id="lesson-meta" hidden data-version="7fc774ae8504" data-updated="2027-01-01" data-updated-label="1 Jan 2027" data-headings="[&quot;1. Fundamentals of Measurement Systems and Performance Metrics&quot;,&quot;1.1 Structure and Functional Elements of a Measurement System&quot;,&quot;1.2 Static Characteristics of Instruments&quot;,&quot;1.3 Dynamic Characteristics and Input-Order Modeling&quot;,&quot;2. Calibration Procedures and Traceability Hierarchies&quot;,&quot;2.1 The Philosophy and Purpose of Calibration&quot;,&quot;2.2 Metrological Traceability and Standards Tiers&quot;,&quot;2.3 Calibration Error Types and Mathematical Adjustment&quot;,&quot;3. Uncertainty Analysis and GUM Framework&quot;,&quot;3.1 The Concept of Measurement Uncertainty&quot;,&quot;3.2 Type A and Type B Uncertainty Evaluations&quot;,&quot;3.3 Combining Uncertainties and Expanded Uncertainty&quot;,&quot;4. Comprehensive Error Analysis and Classification&quot;,&quot;4.1 Gross Errors and Blunders&quot;,&quot;4.2 Systematic Errors and Instrumental Biases&quot;,&quot;4.3 Random Errors and Statistical Modeling&quot;,&quot;5. Dynamic Response Parameters of Measurement Instruments&quot;,&quot;5.1 Frequency Response and Bandwidth&quot;,&quot;5.2 Transient Response Metrics of First-Order Systems&quot;,&quot;5.3 Transient Response Metrics of Second-Order Systems&quot;,&quot;6. Advanced Error Propagation and Statistical Data Rejection&quot;,&quot;6.1 The Law of Propagation of Variances&quot;,&quot;6.2 Statistical Outlier Rejection Criteria&quot;,&quot;6.3 Linear Regression and Least-Squares Calibration Curves&quot;]"></div>
+                    <div id="lesson-new" hidden style="margin-top:10px;background:#0b1220;border:1px solid #1e3a8a;border-radius:10px;padding:10px 13px;font-size:.85em;color:#dbeafe"></div>
+                    <div style="color:var(--text-sec);font-size:.85em;margin-top:4px">Static and dynamic characteristics, calibration, uncertainty and error analysis.</div>
+                    <div style="display:flex;gap:10px;margin-top:8px;flex-wrap:wrap">
+                        <span style="font-size:.75em;color:var(--text-muted)">Calibration · Accuracy · Uncertainty · Error Analysis</span>
+                    </div>
+                    <div style="display:flex;gap:8px;margin-top:10px">
+                        <button onclick="window.print()" class="download-btn">&#x1f4c4; Download PDF</button>
+                    </div>
+                </div>
+                <div class="lesson-body">
+                    <h3>Learning Objectives</h3>
+                    <ul>
+                        <li>Understand the fundamental concepts of Measurement Systems &amp; Errors</li>
+                        <li>Apply key formulas and techniques to solve problems</li>
+                        <li>Practice with exam-level questions to build speed and accuracy</li>
+                    </ul>
+<h2>1. Fundamentals of Measurement Systems and Performance Metrics</h2>
+
+
+<!-- lesson-toc --><style>.lesson-toc{background:var(--card2,#111);border:1px solid var(--border,rgba(255,255,255,.08));border-radius:12px;padding:14px 18px;margin:14px 0}.lesson-toc .t{font-weight:700;font-size:.8em;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted,#71717a);margin-bottom:8px}.lesson-toc ol{margin:0;padding-left:20px}.lesson-toc li{font-size:.88em;line-height:1.9}.lesson-toc a{color:var(--purple,#a78bfa);text-decoration:none}.lesson-toc a:hover{text-decoration:underline}</style><nav class="lesson-toc"><div class="t">Contents</div><ol><li><a href="#ls-1">1.1 Structure and Functional Elements of a Measurement System</a></li><li><a href="#ls-2">1.2 Static Characteristics of Instruments</a></li><li><a href="#ls-3">1.3 Dynamic Characteristics and Input-Order Modeling</a></li><li><a href="#ls-4">2.1 The Philosophy and Purpose of Calibration</a></li><li><a href="#ls-5">2.2 Metrological Traceability and Standards Tiers</a></li><li><a href="#ls-6">2.3 Calibration Error Types and Mathematical Adjustment</a></li><li><a href="#ls-7">3.1 The Concept of Measurement Uncertainty</a></li><li><a href="#ls-8">3.2 Type A and Type B Uncertainty Evaluations</a></li><li><a href="#ls-9">3.3 Combining Uncertainties and Expanded Uncertainty</a></li><li><a href="#ls-10">4.1 Gross Errors and Blunders</a></li><li><a href="#ls-11">4.2 Systematic Errors and Instrumental Biases</a></li><li><a href="#ls-12">4.3 Random Errors and Statistical Modeling</a></li><li><a href="#ls-13">5.1 Frequency Response and Bandwidth</a></li><li><a href="#ls-14">5.2 Transient Response Metrics of First-Order Systems</a></li><li><a href="#ls-15">5.3 Transient Response Metrics of Second-Order Systems</a></li><li><a href="#ls-16">6.1 The Law of Propagation of Variances</a></li><li><a href="#ls-17">6.2 Statistical Outlier Rejection Criteria</a></li><li><a href="#ls-18">6.3 Linear Regression and Least-Squares Calibration Curves</a></li></ol></nav>
+<h3 id="ls-1">1. 1.1 Structure and Functional Elements of a Measurement System</h3>
+<p>A measurement system is an arrangement of physical components designed to quantify a physical variable and present the result in a human-readable or machine-usable format. Every complete instrumentation system comprises three primary functional stages: the primary sensing element, the signal conditioning element, and the data presentation or output element. The primary sensing element is in direct contact with the process or physical variable being measured, often called the measurand. It extracts energy or information from the measurand and translates it into a usable electrical, mechanical, or optical signal. For instance, a thermocouple junction exposed to a furnace temperature produces a small thermoelectric voltage proportional to the thermal energy.</p>
+<p>Following the sensor, the signal conditioning element modifies the transducer output to make it suitable for further processing. This stage often performs amplification, attenuation, filtering, impedance matching, or analog-to-digital conversion. Because primary transducers frequently generate weak signals contaminated by environmental noise, the signal conditioner ensures the signal-to-noise ratio is maximized before the data reaches the output stage. The final stage is the data presentation or output element, which provides a visual display, a hardcopy record, or a digital data stream for control systems. This could be a pointer moving across a calibrated dial, a digital liquid crystal display, or a computerized supervisory control and data acquisition interface.</p>
+
+<h3 id="ls-2">2. 1.2 Static Characteristics of Instruments</h3>
+<p>Static characteristics describe the performance of an instrument when the measurand is constant or varies very slowly over time. Engineers rely on these parameters to specify and select instruments for industrial applications where steady-state accuracy is paramount. Accuracy is the degree of closeness with which an instrument reading approaches the true value of the quantity being measured. It is typically expressed as a percentage of full-scale deflection or as a percentage of the span. Precision, by contrast, is a measure of reproducibility or repeatability. An instrument can be highly precise while possessing a significant calibration error, meaning it yields closely grouped readings for repeated measurements of the same fixed input while consistently missing the true value.</p>
+<p>Resolution is the smallest incremental change in the input parameter that a given instrument can reliably detect and display. Sensitivity defines the ratio of the output signal or response to the incremental change in the input measurand, representing the slope of the calibration curve. Linearity determines how closely the actual calibration curve approximates a specified straight line; deviations from linearity introduce systematic errors unless compensated through software look-up tables or hardware correction circuits. Hysteresis describes the phenomenon where the output reading of a measurement system depends not only on the current value of the input measurand but also on the direction from which that input was reached. This lag is caused by mechanical friction, backlash, or magnetic remanence within the transducer components.</p>
+
+<h3 id="ls-3">3. 1.3 Dynamic Characteristics and Input-Order Modeling</h3>
+<p>Dynamic characteristics govern the behavior of a measurement system when the input variable changes rapidly with time. While static metrics assume steady-state conditions, real-world signals fluctuate dynamically, requiring instruments to faithfully track transient phenomena without attenuation or phase distortion. The fidelity of dynamic response is analyzed using differential equations that relate the output response y(t) to the time-varying input x(t). Instruments are generally classified by the order of the differential equation that describes their physical operation. A zero-order instrument exhibits ideal dynamic performance across all frequencies, as its output responds instantaneously and proportionately to the input with zero mass, capacitance, or inductance. Potentiometers functioning without mechanical load are often modeled as zero-order systems.</p>
+<p>First-order systems incorporate a single energy storage element alongside an energy dissipation element, such as a thermal probe or an RC low-pass filter circuit. The governing differential equation takes the form a<sub>1</sub> (dy/dt) + a<sub>0</sub> y = b<sub>0</sub> x(t). The time constant, denoted by the Greek letter tau, defines the speed of response and represents the duration required for the output to reach approximately 63.2 percent of its final steady-state value following a step change in input. Second-order systems involve two independent energy storage elements, such as mass and spring components in an accelerometer or inductance and capacitance in an electronic circuit. These systems are characterized by natural frequency and damping ratio. If the damping ratio is less than unity, the system is underdamped and will exhibit overshoot and oscillatory behavior before settling down to the final value.</p>
+
+<h2>2. Calibration Procedures and Traceability Hierarchies</h2>
+
+<h3 id="ls-4">4. 2.1 The Philosophy and Purpose of Calibration</h3>
+<p>Calibration is the systematic procedure of comparing the readings of an instrument under test against a recognized reference standard of known accuracy under specified environmental conditions. The primary purpose of calibration is to detect, quantify, and document any errors present in the instrument, thereby establishing confidence in its measurements. Over time, physical instruments experience wear, mechanical stress, electronic component aging, and environmental degradation, all of which cause calibration drift. Regular calibration cycles ensure that industrial measurements remain compliant with international quality standards and regulatory requirements. Without calibration, process control loops risk operating on false data, leading to catastrophic product failure, safety hazards, or regulatory non-compliance.</p>
+<p>A complete calibration routine involves generating a calibration curve by applying a series of known, stable input values across the entire operating span of the instrument and recording the corresponding output values. This process establishes the input-output relationship, reveals zero offset errors, and highlights sensitivity errors where the slope of the instrument's response curve deviates from the ideal specification. If errors exceed predefined manufacturer tolerances, adjustments are made via hardware potentiometers or digital configuration menus to bring the instrument back into specification. Post-calibration checks are then performed to verify that the corrections are stable and accurate.</p>
+
+<h3 id="ls-5">5. 2.2 Metrological Traceability and Standards Tiers</h3>
+<p>Metrological traceability is an unbroken chain of comparative calibrations linking an industrial measuring instrument to primary national or international standards of measurement. Traceability ensures that a measurement made in a manufacturing plant in one country is directly comparable to a measurement made elsewhere in the world. The international system of units, known as the SI, forms the foundation of this hierarchy, defining base units through fundamental physical constants such as the speed of light in a vacuum and the Planck constant.</p>
+<p>The metrological pyramid is structured into distinct tiers based on uncertainty and proximity to the primary standard. At the apex sit the national metrology institutes, which maintain primary standards realizing the SI units with the highest possible accuracy. Below national standards are secondary standards, held by accredited calibration laboratories, which are calibrated directly against primary standards. Working standards are the next tier down, utilized by industrial facilities and testing laboratories for daily calibration tasks. Finally, plant floor process instruments occupy the base of the pyramid. Every transfer of calibration down this hierarchy introduces a predictable increase in measurement uncertainty due to equipment limitations and environmental variability.</p>
+
+<h3 id="ls-6">6. 2.3 Calibration Error Types and Mathematical Adjustment</h3>
+<p>Calibration processes reveal three primary static errors that must be mathematically quantified: zero error, sensitivity error, and nonlinearity error. A zero error, or bias, occurs when the calibration curve is shifted uniformly parallel to the output axis across the entire span. This means the instrument registers a non-zero output when the true input is absolute zero. A sensitivity error, sometimes termed scale factor error, occurs when the slope of the actual calibration curve differs from the ideal theoretical slope. This causes absolute errors to grow larger as the input approaches the upper range of the instrument span.</p>
+<p>To correct these errors, calibration software calculates compensation parameters. For a linear instrument, the corrected output Y<sub>corr</sub> is derived from the raw measured output Y<sub>raw</sub> using the linear equation Y<sub>corr</sub> = m<sub>cal</sub> Y<sub>raw</sub> + c<sub>cal</sub>, where m<sub>cal</sub> is the adjusted sensitivity multiplier and c<sub>cal</sub> is the zero offset correction factor. Nonlinear instruments require polynomial curve fitting or segmented linear interpolation algorithms implemented within microcontroller firmware to linearize the sensor response across multiple calibration points.</p>
+
+<table>
+<caption>Comparison of Primary and Secondary Measurement Standards</caption>
+<thead>
+<tr>
+<th>Characteristic</th>
+<th>Primary Standards</th>
+<th>Secondary Standards</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Maintenance Location</td>
+<td>National Metrology Institutes (e.g., NIST, BIPM)</td>
+<td>Accredited Industrial Calibration Laboratories</td>
+</tr>
+<tr>
+<td>Uncertainty Level</td>
+<td>Extremely low, near the physical limits of measurement technology</td>
+<td>Moderate, higher than primary due to transfer processes</td>
+</tr>
+<tr>
+<td>Direct SI Derivation</td>
+<td>Derived directly from fundamental physical constants</td>
+<td>Calibrated against primary standards via inter-laboratory comparison</td>
+</tr>
+<tr>
+<td>Primary Function</td>
+<td>Realize and maintain base units; disseminate scale to secondary tiers</td>
+<td>Calibrate working standards and high-precision industrial equipment</td>
+</tr>
+</tbody>
+</table>
+
+<div class="example-box">
+<div class="ex-title">Worked Example: Calibration Curve and Error Correction</div>
+<div class="ex-text">A pressure transducer with a linear design specification of 0 to 10 bar is subjected to a calibration check. The ideal output voltage is 0.00 V at 0 bar and 5.00 V at 10 bar. During testing, the instrument yields an output of 0.20 V at 0 bar and 4.80 V at 10 bar. Assuming the instrument exhibits a linear response across this span, determine the zero error, the sensitivity error, and calculate the true corrected pressure corresponding to a measured output voltage of 2.50 V.</div>
+<div class="ex-soln">
+<p>Step 1: Determine the ideal calibration equation. The ideal sensitivity is (5.00 V - 0.00 V) / (10 bar - 0 bar) = 0.50 V/bar. The ideal equation is V<sub>ideal</sub> = 0.50 P, where P is pressure.</p>
+<p>Step 2: Calculate the zero error. The zero error is the output value when the input is zero, which equals 0.20 V. Alternatively, expressed in terms of pressure equivalent, the zero offset is 0.20 V / 0.50 V/bar = 0.40 bar.</p>
+<p>Step 3: Calculate the actual calibration equation. The actual sensitivity (slope m) is determined by the test endpoints: m = (4.80 V - 0.20 V) / (10 bar - 0 bar) = 4.60 / 10 = 0.46 V/bar. The sensitivity error is the difference between actual and ideal slope: 0.46 - 0.50 = -0.04 V/bar. The actual instrument response equation is V<sub>measured</sub> = 0.46 P + 0.20.</p>
+<p>Step 4: Calculate the true corrected pressure for a measured output of 2.50 V. Rearrange the actual response equation to solve for pressure P: P = (V<sub>measured</sub> - 0.20) / 0.46. Substituting 2.50 V yields P = (2.50 - 0.20) / 0.46 = 2.30 / 0.46 = 5.00 bar.</p>
+</div>
+</div>
+
+<div class="tip-box">
+<div class="tip-title">Exam-Day Insight: Handling Calibration Equations</div>
+<div class="tip-text">When solving numerical problems involving instrument calibration, always check whether the zero error is additive or if it interacts with the span. If an instrument has both zero and sensitivity errors, construct the linear equation in the form Output = (Actual Slope) × Input + (Zero Offset) before attempting to solve for corrected inputs. Do not mix up input-referred and output-referred errors.</div>
+</div>
+
+<h2>3. Uncertainty Analysis and GUM Framework</h2>
+
+<h3 id="ls-7">7. 3.1 The Concept of Measurement Uncertainty</h3>
+<p>Measurement uncertainty is a non-negative parameter characterizing the dispersion of values that could reasonably be attributed to the measurand. Unlike error, which is the difference between a single measured value and the true value, uncertainty is an acknowledgment of our incomplete knowledge of the physical quantity being measured. Because the true value can never be known with absolute mathematical certainty, metrologists quantify doubt by establishing an interval within which the true value is asserted to lie with a specified level of confidence. Understanding uncertainty is critical for quality control, legal metrology, and advanced engineering design.</p>
+<p>Uncertainty analysis prevents overconfidence in experimental data. For example, stating that a resistor is exactly 100 ohms is physically meaningless unless accompanied by a statement of uncertainty, such as plus or minus 0.1 ohms at a 95 percent confidence level. Every physical measurement is influenced by multiple sources of imperfection, including environmental fluctuations, instrument resolution limits, operator reading parallax, and inherent sensor noise. Uncertainty analysis categorizes and combines these individual components to provide a rigorous, defensible bound on experimental results.</p>
+
+<h3 id="ls-8">8. 3.2 Type A and Type B Uncertainty Evaluations</h3>
+<p>The Guide to the Expression of Uncertainty in Measurement, universally known as the GUM, classifies uncertainty components into two distinct categories based on the method used to estimate their numerical values: Type A and Type B. Type A evaluation of standard uncertainty is derived from the statistical analysis of a series of repeated observations. When an experiment is replicated under identical conditions, the resulting data scatter is evaluated using standard statistical formulas. The standard uncertainty for a set of n independent measurements is calculated as the experimental standard deviation of the mean, given by s / sqrt(n), where s is the sample standard deviation.</p>
+<p>Type B evaluation of standard uncertainty is derived from scientific judgment based on all available information concerning the possible variability of the measurement result. This includes manufacturer specification sheets, calibration certificates, previous measurement data, handbook values, and experience with the behavior of materials and instruments. For instance, if a digital voltmeter specification states an accuracy of plus or minus 0.01 percent of reading, this limit defines a rectangular probability distribution. The Type B standard uncertainty is obtained by dividing the half-width of this distribution by the square root of 3, assuming a uniform probability density function over the specified interval.</p>
+
+<h3 id="ls-9">9. 3.3 Combining Uncertainties and Expanded Uncertainty</h3>
+<p>Once individual standard uncertainties, whether Type A or Type B, have been evaluated for all contributing sources, they must be combined to yield a single parameter known as the combined standard uncertainty, denoted by u<sub>c</sub>(y). If the measurement function is linear and the input quantities are statistically independent, the combined standard uncertainty is computed using the root-sum-square method, which is based on the law of propagation of uncertainty. Mathematically, u<sub>c</sub>(y) is the square root of the sum of the squared sensitivity coefficients multiplied by their respective standard uncertainties: u<sub>c</sub>(y) = sqrt( sum ( (del f / del x<sub>i</sub>) u(x<sub>i</sub>) )<sup>2</sup> ).</p>
+<p>The sensitivity coefficient (del f / del x<sub>i</sub>) represents the partial derivative of the functional relationship with respect to each input quantity, quantifying how strongly changes in that input affect the output. To provide a high degree of confidence for industrial and commercial applications, the combined standard uncertainty is multiplied by a coverage factor, designated as k, to yield the expanded uncertainty, denoted by U. The coverage factor is chosen based on the desired confidence level, typically k = 2 for an approximately 95 percent confidence interval under a normal distribution, establishing the final reported result as y plus or minus U.</p>
+
+<h2>4. Comprehensive Error Analysis and Classification</h2>
+
+<h3 id="ls-10">10. 4.1 Gross Errors and Blunders</h3>
+<p>Errors in measurement systems are broadly categorized into three distinct classes: gross errors, systematic errors, and random errors. Gross errors, often referred to as human errors or blunders, originate from operator carelessness, equipment misoperation, or data recording mistakes. Examples include misreading an analog dial, transposing digits when recording a numerical value, incorrectly setting a range switch on a multimeter, or failing to zero a balance before weighing a sample. Gross errors result in severe data discrepancies that bear no statistical relationship to valid measurements.</p>
+<p>Because gross errors completely invalidate the integrity of an experimental dataset, they cannot be treated mathematically using probability theory. Prevention requires rigorous procedural discipline, including peer review of experimental logs, automated data logging systems, and redundant measurements. When gross errors are detected through statistical outlier tests such as Chauvenet's criterion or Dixon's Q-test, the affected data points are identified, investigated, and legitimately discarded from the final analysis.</p>
+
+<h3 id="ls-11">11. 4.2 Systematic Errors and Instrumental Biases</h3>
+<p>Systematic errors are predictable, repeatable deviations that consistently occur in one direction, either always positive or always negative, during repeated measurements under constant conditions. These errors do not average out when an experiment is repeated multiple times, making them particularly insidious if left uncorrected. Systematic errors generally stem from three primary sources: instrumental imperfections, environmental interferences, and observational habits.</p>
+<p>Instrumental systematic errors arise from construction flaws, calibration drift, or component aging. For example, a spring-loaded pressure gauge with a weakened elastic element will consistently read lower than the true pressure. Environmental systematic errors are caused by uncompensated ambient conditions, such as temperature variations altering the resistance of strain gauges or ambient magnetic fields deflecting galvanometer needles. Observational systematic errors include parallax when reading an analog meter pointer from an angle rather than directly overhead. Identifying and eliminating systematic errors requires careful calibration, environmental control, and adherence to proper experimental technique.</p>
+
+<h3 id="ls-12">12. 4.3 Random Errors and Statistical Modeling</h3>
+<p>Random errors represent unpredictable, uncorrectable fluctuations that occur naturally in every measurement process. These errors cause successive readings to vary randomly about a mean value, resulting from countless minute, uncontrolled variables acting simultaneously. Examples include thermal noise in electronic resistors, turbulent fluid fluctuations in flow meters, small friction variations in mechanical bearings, and micro-vibrations transmitted through laboratory flooring. Because random errors are governed by chance, they follow statistical laws, clustering symmetrically around the true value.</p>
+<p>The mathematical treatment of random errors relies heavily on the Gaussian or normal probability distribution function. Assuming an infinite number of observations, the probability density of a random error ε is given by the bell-shaped curve defined by the mean and standard deviation. By applying statistical methods such as calculating the arithmetic mean, variance, and standard deviation, experimentalists can quantify the dispersion of random errors. While random errors cannot be eliminated entirely, their aggregate effect on the final reported result can be systematically reduced by increasing the sample size and averaging multiple independent observations.</p>
+
+<table>
+<caption>Comparison of Systematic and Random Errors</caption>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Systematic Errors</th>
+<th>Random Errors</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nature and Direction</td>
+<td>Deterministic and consistent; biased in one direction</td>
+<td>Stochastically fluctuating; equally likely positive or negative</td>
+</tr>
+<tr>
+<td>Repeatability in Identical Conditions</td>
+<td>Constant magnitude and sign across repeated trials</td>
+<td>Varies unpredictably from one observation to the next</td>
+</tr>
+<tr>
+<td>Effect of Increasing Sample Size</td>
+<td>Averaging multiple readings does NOT reduce the error</td>
+<td>Averaging multiple readings reduces the standard error of the mean</td>
+</tr>
+<tr>
+<td>Remediation Strategy</td>
+<td>Calibration, mathematical correction, environmental shielding</td>
+<td>Statistical averaging, filtering, increasing sample size</td>
+</tr>
+</tbody>
+</table>
+
+<h2>5. Dynamic Response Parameters of Measurement Instruments</h2>
+
+<h3 id="ls-13">13. 5.1 Frequency Response and Bandwidth</h3>
+<p>The dynamic performance of a measurement system is fundamentally linked to its frequency response, which describes how the instrument amplifies and phases-shifts sinusoidal input signals across a continuous spectrum of frequencies. When a sensor is subjected to a time-harmonic input of a given frequency, the output amplitude and phase angle typically deviate from ideal static behavior. The frequency response function characterizes this behavior by plotting amplitude ratio and phase lag against frequency.</p>
+<p>Bandwidth is defined as the frequency range over which the frequency response of the instrument remains flat within a specified tolerance, usually within minus 3 decibels or a 30.7 percent reduction in amplitude relative to the zero-frequency static response. Operating an instrument beyond its specified bandwidth leads to severe signal attenuation and dynamic distortion, where high-frequency transient components of the measurand are suppressed. Consequently, selecting an instrumentation system requires matching its dynamic bandwidth to the frequency spectrum of the physical process under observation.</p>
+
+<h3 id="ls-14">14. 5.2 Transient Response Metrics of First-Order Systems</h3>
+<p>First-order instruments respond to step changes in input according to an exponential time curve. Beyond the time constant tau, transient response analysis evaluates several other critical metrics that describe speed and stability. The rise time is defined as the time required for the instrument output to transition from 10 percent to 90 percent of its final steady-state value following a step input. For a pure first-order system, rise time is directly proportional to the time constant, approximately equal to 2.2 times tau.</p>
+<p>Another important metric is the settling time, which is the time required for the output transient to enter and remain within a specified narrow band, typically plus or minus 2 percent of the final steady-state value. Understanding these transient metrics is essential when deploying sensors in fast-acting closed-loop control systems, where a slow sensor introduces phase lag that can destabilize the entire control loop.</p>
+
+<h3 id="ls-15">15. 5.3 Transient Response Metrics of Second-Order Systems</h3>
+<p>Second-order instruments exhibit more complex transient dynamics governed by their undamped natural frequency and damping ratio. When subjected to a step input, an underdamped second-order system overshoots its final steady-state value before executing damped oscillations. Percentage overshoot is a primary performance metric defined as the maximum peak value minus the final value, divided by the final value, expressed as a percentage. It depends exclusively on the damping ratio and decreases exponentially as the damping ratio approaches critical damping.</p>
+<p>The peak time is the duration required for the response to reach the first peak of the overshoot. The ringing period of the oscillations is determined by the damped natural frequency, which is lower than the undamped natural frequency due to energy dissipation. Optimum design for many industrial second-order instruments targets a damping ratio between 0.607 and 0.707, providing a rapid rise time with minimal overshoot and a fast settling time.</p>
+
+<h2>6. Advanced Error Propagation and Statistical Data Rejection</h2>
+
+<h3 id="ls-16">16. 6.1 The Law of Propagation of Variances</h3>
+<p>In complex engineering calculations, a final reported result Y is seldom measured directly; instead, it is computed as a mathematical function of several independent primary measurements: Y = f(x<sub>1</sub>, x<sub>2</sub>, x<sub>3</sub>, ..., x<sub>n</sub>). Because each primary input variable possesses its own associated uncertainty, those uncertainties propagate through the mathematical function to affect the uncertainty of the final result. The general law of propagation of variances provides the mathematical foundation for determining how input uncertainties combine to yield the combined standard uncertainty of the output function.</p>
+<p>Assuming that all input quantities x<sub>i</sub> are independent and uncorrelated, the variance of the output function u<sub>c</sub><sup>2</sup>(Y) is calculated by summing the products of the squared partial derivatives and the squared standard uncertainties of each input: u<sub>c</sub><sup>2</sup>(Y) = sum [ (del f / del x<sub>i</sub>)<sup>2</sup> u<sup>2</sup>(x<sub>i</sub>) ]. When the function involves simple addition or subtraction, the absolute uncertainties combine via root-sum-square. When the function involves multiplication, division, or powers, the relative or fractional uncertainties combine via root-sum-square.</p>
+
+<h3 id="ls-17">17. 6.2 Statistical Outlier Rejection Criteria</h3>
+<p>When collecting replicate experimental data, an experimenter occasionally encounters a data point that deviates significantly from the rest of the dataset. Deciding whether to discard such a point as a gross error or retain it as a valid statistical fluctuation of a wide random distribution is a critical task in error analysis. Objective statistical outlier rejection criteria provide mathematical rules to make this determination, preventing subjective bias from corrupting experimental results.</p>
+<p>Chauvenet's criterion is a widely used method for eliminating outliers from a dataset. It states that a reading may be rejected if the probability of obtaining such a extreme deviation from the mean is less than 1 / (2n), where n is the total number of observations in the sample. The test computes the absolute difference between the suspected reading and the sample mean, divides this difference by the sample standard deviation to obtain a normalized score, and compares this score against critical values derived from the normal error integral table. If the calculated score exceeds the Chauvenet critical limit corresponding to sample size n, the data point is discarded.</p>
+
+<h3 id="ls-18">18. 6.3 Linear Regression and Least-Squares Calibration Curves</h3>
+<p>Industrial calibration data typically consists of pairs of input and output points that exhibit random scatter due to experimental noise. To extract a reliable calibration curve from these scattered points, engineers employ the method of least squares linear regression. This mathematical technique determines the best-fit straight line, y = mx + c, by minimizing the sum of the squared vertical residuals between the actual measured data points and the theoretical line.</p>
+<p>The least-squares formulas for the slope m and the intercept c are derived by taking partial derivatives of the sum of squared residuals with respect to m and c and setting them to zero. The resulting equations utilize the sums of x, y, x<sup>2</sup>, and xy across all n calibration points. Furthermore, least-squares analysis yields correlation coefficients and standard errors of the estimate, providing rigorous statistical metrics that quantify the linearity and reliability of the calibration process.</p>        <script>
+        (function(){try{
+          var m=document.getElementById("lesson-meta");if(!m)return;
+          var cur=m.getAttribute("data-version")||"";
+          var label=m.getAttribute("data-updated-label")||"";
+          var heads=JSON.parse(m.getAttribute("data-headings")||"[]");
+          var k="vlymbooq-lesson-seen:"+location.pathname;
+          var prev=null;try{prev=JSON.parse(localStorage.getItem(k)||"null");}catch(e){}
+          var box=document.getElementById("lesson-new");
+          if(prev&&prev.v&&prev.v!==cur){
+            var old=prev.h||[];var added=heads.filter(function(x){return old.indexOf(x)===-1;});
+            var html="<strong>This lesson was updated"+(label?" on "+label:"")+".</strong> ";
+            if(added.length){html+="New since your last visit:<ul style=\"margin:6px 0 8px;padding-left:18px\">"+added.slice(0,8).map(function(x){return "<li>"+x.replace(/</g,"&lt;")+"</li>";}).join("")+"</ul>";}
+            else{html+="The explanations and practice were revised.";}
+            html+="<button type=\"button\" id=\"lesson-new-ok\" style=\"margin-top:2px;background:#1d4ed8;color:#fff;border:0;border-radius:7px;padding:5px 11px;font-size:.85em;cursor:pointer\">Got it</button>";
+            box.innerHTML=html;box.hidden=false;
+            var save=function(){try{localStorage.setItem(k,JSON.stringify({v:cur,h:heads,at:Date.now()}));}catch(e){}box.hidden=true;};
+            document.getElementById("lesson-new-ok").onclick=save;
+            return; // keep the old version stored until acknowledged
+          }
+          localStorage.setItem(k,JSON.stringify({v:cur,h:heads,at:Date.now()}));
+        }catch(e){}})();
+        </script>
+                </div>
+                <h3 style="margin-top:24px;margin-bottom:12px;font-size:1.1em">Practice Questions</h3>
+                <div id="practice-qs"></div>
+                <div style="display:flex;gap:10px;margin-top:10px">
+                    <button onclick="resetPractice()" class="btn btn-primary">Reset</button>
+                    <button onclick="markComplete()" class="btn btn-success" id="complete-btn">Mark Lesson Complete</button>
+                </div>
+                <div style="display:flex;justify-content:space-between;margin-top:30px;padding-top:16px;border-top:1px solid var(--border)">
+                    <a href="lesson-sensors-transducers.html" class="btn btn-primary">&#x2190; Sensors &amp; Transducers</a>
+                    <a href="lesson-signal-conditioning.html" class="btn btn-success">Signal Conditioning &amp; Data Acquisition &#x2192;</a>
+                </div>
+            </div>
+        </div>
+        <script>
+        var practiceQs = [{"id":101,"text":"A pressure transducer produces a maximum output of 10 V at full-scale input. During a loading and unloading cycle, the largest difference between the outputs obtained at the same input approached from opposite directions is 0.25 V. The hysteresis of the instrument, expressed as a percentage of full-scale output, is:","options":[{"l":"a","t":"0.25%","c":false},{"l":"b","t":"2.5%","c":true},{"l":"c","t":"5.0%","c":false},{"l":"d","t":"12.5%","c":false}],"sol":"Hysteresis is the maximum difference between the output readings obtained for the same input value when that input is approached from the increasing and decreasing directions (caused by friction, backlash or magnetic remanence). Here that difference is 0.25 V. As a percentage of full-scale output: (0.25 V / 10 V) × 100 = 2.5%. Option A simply restates the ratio without multiplying by 100, Option C wrongly divides by half the span, and Option D multiplies the ratio by 5 without basis."},{"id":102,"text":"Ten repeated measurements of a resistance yield a sample standard deviation of 0.30 Ω. By a Type A evaluation, the standard uncertainty associated with the mean of these readings is:","options":[{"l":"a","t":"0.030 Ω","c":false},{"l":"b","t":"0.095 Ω","c":true},{"l":"c","t":"0.30 Ω","c":false},{"l":"d","t":"3.0 Ω","c":false}],"sol":"A Type A evaluation derives uncertainty statistically from repeated observations. The standard uncertainty of the mean is the standard deviation of a single reading divided by the square root of the number of observations: u = s / sqrt(n) = 0.30 / sqrt(10) = 0.30 / 3.162 ≈ 0.095 Ω. Option C is the scatter of a single reading, not of the mean; Option A incorrectly divides by n instead of sqrt(n); Option D incorrectly multiplies by sqrt(n)."},{"id":103,"text":"A thermocouple thermometer with a time constant of 4 s is suddenly exposed to a step change in temperature from 20 °C to 100 °C. Assuming first-order behaviour, the indicated temperature after 4 s is:","options":[{"l":"a","t":"51.4 °C","c":false},{"l":"b","t":"60.0 °C","c":false},{"l":"c","t":"70.6 °C","c":true},{"l":"d","t":"80.0 °C","c":false}],"sol":"The first-order step response is y(t) = A(1 − e^(−t/τ)). At t = τ = 4 s the response has reached 1 − e^(−1) = 0.632, i.e. 63.2% of the step. The step size is 100 − 20 = 80 °C, so the rise is 0.632 × 80 = 50.6 °C and the indicated temperature is 20 + 50.6 = 70.6 °C. Option A gives the rise alone without the initial 20 °C; Option B corresponds to a 50% response, which occurs at t = 0.693τ."},{"id":104,"text":"A set of n = 12 replicate readings is tested for a suspect outlier using Chauvenet's criterion. The reading is rejected if the probability of obtaining a deviation at least as extreme as the suspect value from the sample mean is less than:","options":[{"l":"a","t":"1/12 (0.083)","c":false},{"l":"b","t":"1/24 (0.042)","c":true},{"l":"c","t":"1/6 (0.167)","c":false},{"l":"d","t":"1/144 (0.007)","c":false}],"sol":"Chauvenet's criterion states that a reading may be rejected if the probability of obtaining such an extreme deviation from the mean is less than 1/(2n), where n is the number of observations. For n = 12 the limit is 1/(2 × 12) = 1/24 ≈ 0.042. Operationally, the deviation of the suspect reading from the mean is divided by the sample standard deviation and the resulting score is compared with the Chauvenet critical value for n taken from the normal error integral table; if the score exceeds that limit, the point is discarded."},{"id":105,"text":"A result is computed as Y = (A · B) / C, where A, B and C are independently measured and each carries a relative standard uncertainty of 2.0%. The relative standard uncertainty of Y is:","options":[{"l":"a","t":"2.0%","c":false},{"l":"b","t":"3.5%","c":true},{"l":"c","t":"6.0%","c":false},{"l":"d","t":"12.0%","c":false}],"sol":"For a function involving only multiplication and division, the fractional (relative) uncertainties combine by root-sum-square: u(Y)/Y = sqrt[(uA/A)² + (uB/B)² + (uC/C)²] = sqrt(0.02² + 0.02² + 0.02²) = sqrt(1.2 × 10⁻³) = 0.0346, i.e. about 3.5%. Option C (6.0%) is the simple linear sum, which would correspond to worst-case addition rather than root-sum-square combination of independent quantities; Option A ignores the other two inputs entirely."}];
+        var answered={},correctCount=0,lessonSlug="measurement-systems";
+        function renderPractice(){var c=document.getElementById("practice-qs"),h="";if(!practiceQs||!practiceQs.length){h="<p style=\"color:var(--text-muted);font-size:.85em\">Practice questions for this lesson are being written. The theory above is complete.</p>"}else{for(var i=0;i<practiceQs.length;i++){var q=practiceQs[i],o="";for(var j=0;j<q.options.length;j++){o+="<div class=\"q-opt\" data-qid=\""+q.id+"\" data-idx=\""+j+"\" onclick=\"selectOpt("+q.id+","+j+")\">"+q.options[j].l+". "+q.options[j].t+"</div>"}h+="<div class=\"q-card\" id=\"q-"+q.id+"\"><div class=\"q-text\">"+(i+1)+". "+q.text+"</div><div class=\"q-opts\">"+o+"</div><div class=\"q-soln\" id=\"soln-"+q.id+"\"><strong>Correct: "+getCL(q)+"</strong><br>"+q.sol+"</div><div class=\"q-result\" id=\"result-"+q.id+"\"></div></div>"}}c.innerHTML=h;updateProgress()}
+        function getCL(q){for(var i=0;i<q.options.length;i++){if(q.options[i].c)return q.options[i].l+". "+q.options[i].t}return""}
+        function selectOpt(qId,idx){if(answered[qId])return;answered[qId]=true;var q=practiceQs.filter(function(x){return x.id===qId})[0];var opts=document.querySelectorAll("#q-"+qId+" .q-opt");var cr=q.options[idx].c;for(var i=0;i<opts.length;i++)opts[i].classList.add("disabled");if(cr){opts[idx].classList.add("correct");document.getElementById("result-"+qId).textContent="\u2713 Correct";correctCount++}else{opts[idx].classList.add("wrong");document.getElementById("result-"+qId).textContent="\u2717 Wrong";for(var i=0;i<q.options.length;i++){if(q.options[i].c)opts[i].classList.add("correct")}}document.getElementById("soln-"+qId).classList.add("show");updateProgress()}
+        function updateProgress(){var t=Object.keys(answered).length;var s=document.getElementById("score-display");if(!s){s=document.createElement("div");s.id="score-display";s.style.cssText="font-size:.85em;color:var(--text-sec);margin-bottom:10px";document.getElementById("practice-qs").before(s)}s.textContent="Attempted: "+t+"/"+(practiceQs.length||0)+" | Correct: "+correctCount+" | Accuracy: "+(t>0?Math.round(correctCount/t*100):0)+"%"}
+        function resetPractice(){if(!confirm("Reset all answers?"))return;answered={};correctCount=0;document.querySelectorAll("#practice-qs .q-opt").forEach(function(e){e.className="q-opt"});document.querySelectorAll("#practice-qs .q-soln").forEach(function(e){e.classList.remove("show")});document.querySelectorAll("#practice-qs .q-result").forEach(function(e){e.textContent="";e.className="q-result"});var s=document.getElementById("score-display");if(s)s.textContent="";renderPractice()}
+        function markComplete(){try{var done=JSON.parse(localStorage.getItem("engineering-course-done")||"[]");if(done.indexOf(lessonSlug)===-1){done.push(lessonSlug);localStorage.setItem("engineering-course-done",JSON.stringify(done));document.getElementById("complete-btn").textContent="\u2713 Completed!";document.getElementById("complete-btn").style.opacity="0.6"}}catch(e){alert("Progress saved locally")}}
+        renderPractice();
+        try{var done=JSON.parse(localStorage.getItem("engineering-course-done")||"[]");if(done.indexOf(lessonSlug)!==-1){document.getElementById("complete-btn").textContent="\u2713 Completed!";document.getElementById("complete-btn").style.opacity="0.6"}}catch(e){}
+        </script>
+    </div>
+<script src="/js/teaser-embed.js" defer></script>
+</body>
+</html>
