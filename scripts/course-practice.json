@@ -352882,6 +352882,114 @@
         }
       ],
       "sol": "The Knudsen number (Kn) defines the degree of rarefaction. The lesson text explicitly states: 'In free molecular flow (Kn >> 1), molecules interact with the surface independently.' This regime occurs at very high altitudes where the mean free path λ is much larger than the vehicle length L. Option A describes the continuum regime (Kn < 0.01). Option B describes the slip flow regime (Kn ~ 0.01–0.1). Option C describes the transitional regime (Kn ~ 0.1–10). Only Option D correctly identifies the regime for Kn >> 1 and its defining physical characteristic/modeling basis."
+    },
+    {
+      "id": 106,
+      "text": "In the transonic regime (M∞ ≈ 0.8–1.2), what is the defining characteristic of the flow field over an airfoil?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Entirely subsonic flow with a single normal shock at the trailing edge",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Entirely supersonic flow with oblique shocks emanating from the leading edge",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Mixed flow with locally subsonic and locally supersonic regions coexisting",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "Uniform sonic flow (M = 1) over the entire upper surface",
+          "c": false
+        }
+      ],
+      "sol": "The lesson explicitly states that the defining characteristic of the transonic regime is 'mixed flow: locally subsonic and locally supersonic regions coexist.' On an airfoil, the flow accelerates to supersonic speeds (M > 1) over the upper surface forming a supersonic bubble, which is terminated by a shock wave, while the surrounding flow remains subsonic. Options A, B, and D describe purely subsonic, purely supersonic, or uniform sonic conditions, which do not represent the mixed nature of transonic flow."
+    },
+    {
+      "id": 107,
+      "text": "How does shock-induced separation alter the pressure distribution on the upper surface of an airfoil compared to an inviscid prediction?",
+      "options": [
+        {
+          "l": "a",
+          "t": "The shock moves aft, the suction peak increases, and base pressure decreases",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "The shock moves forward, the suction peak is reduced, and base pressure increases",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "The shock position is unchanged, but the suction peak increases significantly",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "The shock moves forward, the suction peak increases, and base pressure decreases",
+          "c": false
+        }
+      ],
+      "sol": "The lesson explicitly lists the viscous interaction effects: 'This interaction fundamentally alters the pressure distribution: the shock moves forward relative to the inviscid prediction, the suction peak is reduced, and the base pressure (rear upper surface) increases due to the separated wake.' The separated flow creates a recirculation region that effectively thickens the airfoil, displacing the shock upstream. The separation reduces the peak suction (lift) and the separated wake increases the pressure on the rear upper surface (base pressure), contributing to drag rise."
+    },
+    {
+      "id": 108,
+      "text": "What is the standard convention for defining the Drag Divergence Mach Number (MDD) in terms of the drag coefficient slope?",
+      "options": [
+        {
+          "l": "a",
+          "t": "The Mach number where dCD/dM = 0.01",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "The Mach number where dCD/dM = 0.1",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "The Mach number where CD exceeds the subsonic value by 5 counts",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "The Mach number where the shock wave first appears at the trailing edge",
+          "c": false
+        }
+      ],
+      "sol": "The lesson defines MDD as: 'The Mach Number for Drag Divergence (MDD) is conventionally defined as the Mach number where dCD/dM = 0.1 (or where CD exceeds the subsonic extrapolated value by 20 counts).' Option B matches the first criterion exactly. Option A uses an incorrect slope value (0.01). Option C uses an incorrect drag count threshold (5 counts vs 20 counts). Option D describes the critical Mach number (Mcrit), not the drag divergence Mach number."
+    },
+    {
+      "id": 109,
+      "text": "Why does the Transonic Small Disturbance (TSD) equation change mathematical type depending on the local flow velocity?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Because the coefficient of φxx changes sign when local velocity exceeds the speed of sound",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "Because the grid spacing must change from structured to unstructured at M = 1",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Because the turbulence model switches from k-ε to k-ω SST at sonic conditions",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Because the time-stepping scheme must change from implicit to explicit at M = 1",
+          "c": false
+        }
+      ],
+      "sol": "The lesson provides the 2D TSD equation: (K − φx)φxx + φyy = 0, where K ∝ 1 − M∞². It states the governing potential equation 'changes type: elliptic in subsonic regions (M < 1) and hyperbolic in supersonic regions (M > 1).' In the TSD equation, the coefficient of the φxx term is (K − φx). Since φx represents the local perturbation velocity, this coefficient changes sign when the local flow becomes supersonic (effectively when 1 − M² changes sign). This sign change alters the partial differential equation from elliptic (subsonic) to hyperbolic (supersonic). Options B, C, and D refer to numerical implementation details (grids, turbulence models, time-stepping), not the fundamental mathematical classification of the PDE."
     }
   ],
   "aerospace/flight-mechanics": [
@@ -357102,6 +357210,141 @@
         }
       ],
       "sol": "For a 2×2 gain matrix K = [[K11, K12], [K21, K22]], the RGA element λ11 = 1 / (1 - (K12 K21)/(K11 K22)). Substituting K11=2, K12=1, K21=1, K22=2: λ11 = 1 / (1 - (1*1)/(2*2)) = 1 / (1 - 1/4) = 1 / (3/4) = 4/3 ≈ 1.33. Since λ11 is positive and close to 1 (and λ22 = λ11), the RGA pairing rule recommends pairing inputs and outputs corresponding to positive RGA elements close to 1 (i.e., u1-y1 and u2-y2). Pairing on negative elements (which would occur for the cross-pairing) implies positive feedback at steady state and should be avoided."
+    },
+    {
+      "id": 106,
+      "text": "In Model Predictive Control (MPC) using a Finite Impulse Response (FIR) model, the free response y0(k+i) represents:",
+      "options": [
+        {
+          "l": "a",
+          "t": "The predicted output assuming all future control moves Δu are zero",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "The steady-state gain of the process model",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "The contribution of past control moves to the current output",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "The reference trajectory r(k+i) for the prediction horizon",
+          "c": false
+        }
+      ],
+      "sol": "The FIR model prediction equation is ŷ(k+i) = Σ(s_j Δu(k+i-j)) + y0(k+i). The term y0(k+i) is explicitly defined in the lesson as the 'free response (prediction with Δu=0)'. It represents the trajectory the output would follow based solely on past inputs and current state if no future control moves were made. Options B, C, and D describe the steady-state gain, the forced response (summation term), and the setpoint, respectively."
+    },
+    {
+      "id": 107,
+      "text": "The Hessian matrix H in the MPC Quadratic Programming (QP) formulation min ½ ΔUᵀ H ΔU + fᵀ ΔU is given by H = Sᵀ Q S + R. For a unique optimal solution to be guaranteed, which condition must hold?",
+      "options": [
+        {
+          "l": "a",
+          "t": "The dynamic matrix S must be square",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "The weighting matrix R must be positive definite (R > 0)",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "The prediction horizon P must equal the control horizon M",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "The weighting matrix Q must be diagonal",
+          "c": false
+        }
+      ],
+      "sol": "The lesson states: 'The Hessian H = Sᵀ Q S + R ... is positive definite if R > 0, guaranteeing a unique solution.' Since Sᵀ Q S is positive semi-definite (Q ≥ 0), adding a positive definite R ensures H is positive definite, making the QP strictly convex with a unique global minimum. S is typically rectangular (P×M×ny×nu), P > M usually, and Q does not need to be diagonal for convexity."
+    },
+    {
+      "id": 108,
+      "text": "A multivariable MPC controller handles process interactions using the full dynamic matrix S. What is the primary advantage of this approach compared to traditional decentralized PID control?",
+      "options": [
+        {
+          "l": "a",
+          "t": "It eliminates the need for process identification tests",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "It removes the requirement for Relative Gain Array (RGA) analysis and decouplers",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "It guarantees closed-loop stability for any prediction horizon P",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "It reduces the computational load of the QP solver",
+          "c": false
+        }
+      ],
+      "sol": "The lesson explicitly states: 'Multivariable interaction is managed by the full dynamic matrix S ... eliminating the need for decouplers or RGA pairing.' Traditional PID control requires pairing decisions (via RGA) and often decouplers to handle interactions. MPC handles interactions natively within the optimization using the multivariable model S. MPC requires identification (Option A false), stability depends on tuning/horizons (Option C false), and larger S increases computational load (Option D false)."
+    },
+    {
+      "id": 109,
+      "text": "In MPC tuning, the control horizon M is typically chosen much smaller than the prediction horizon P (e.g., M = 2–5). What is the primary effect of choosing a small M?",
+      "options": [
+        {
+          "l": "a",
+          "t": "It increases the speed of the QP solver by reducing the number of decision variables",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "It acts as a regularization (move suppression), yielding smoother control moves",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "It ensures the prediction horizon captures 90% of the process settling time",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "It guarantees the Hessian matrix H remains positive definite",
+          "c": false
+        }
+      ],
+      "sol": "The lesson states: 'Control horizon M determines degrees of freedom; small M (2–5 moves) acts as a regularization (move suppression)'. By parameterizing the future control trajectory with fewer moves (e.g., blocking), M restricts the optimizer's degrees of freedom, preventing aggressive, noisy control actions. While it reduces decision variables (Option A), the stated control-theoretic purpose is regularization. Option C relates to P, not M. Option H depends on R > 0."
+    },
+    {
+      "id": 110,
+      "text": "Commercial MPC packages implement constraint softening using slack variables. What is the primary purpose of this feature?",
+      "options": [
+        {
+          "l": "a",
+          "t": "To reduce the computational complexity of the QP problem",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "To ensure QP feasibility during large disturbances when hard constraints conflict",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "To improve the accuracy of the state estimator (Kalman filter)",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "To allow the controller to violate input constraints without penalty",
+          "c": false
+        }
+      ],
+      "sol": "The lesson states commercial packages add 'constraint softening (slack variables) to ensure QP feasibility during large disturbances.' Hard output constraints (e.g., y_min ≤ y ≤ y_max) can become infeasible if a large disturbance drives the output outside limits. Slack variables relax these constraints at a penalty cost, preventing the QP solver from failing (infeasibility) and allowing the controller to continue functioning. It does not reduce complexity (A), improve estimation (C), or allow free violation (D — violations incur a penalty)."
     }
   ],
   "gate-ce/structural-analysis": [
@@ -364502,6 +364745,141 @@
         }
       ],
       "sol": "Section 5.2 lists key intact stability criteria, which mandate that the area under the GZ curve must not be less than 0.055 metre-radians up to an angle of heel of 30 degrees. Therefore, option B is correct."
+    },
+    {
+      "id": 106,
+      "text": "A container ship has a natural roll period T_φ = 16 s. In head seas, which wave encounter period places the vessel at the most dangerous subharmonic parametric resonance?",
+      "options": [
+        {
+          "l": "a",
+          "t": "4 s",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "6 s",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "8 s",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "16 s",
+          "c": false
+        }
+      ],
+      "sol": "Parametric rolling is a Mathieu-type instability driven by the cyclic variation of waterplane area and GM as crests and troughs pass along the hull. The most dangerous case is the n = 1 subharmonic resonance, where ω_e ≈ 2 ω_φ, i.e. the roll period is twice the encounter period: T_φ ≈ 2 T_e. Hence T_e = 16/2 = 8 s. At T_e = 8 s the GM 'breathes' once per encounter cycle (crest amidships: waterplane area, BM and GM rise; trough amidships: GM drops) and energy is pumped into roll, so amplitude grows exponentially from infinitesimal disturbances, often exceeding 30°–40° within 5–10 cycles. T_e = 16 s gives ω_e = ω_φ, not the subharmonic; 4 s and 6 s do not satisfy T_φ = 2 T_e. Countermeasure: alter course to beam seas or change speed to shift ω_e out of the resonance zone."
+    },
+    {
+      "id": 107,
+      "text": "With respect to the second generation intact stability vulnerability criteria, which statement is correct?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Failure of the Level 1 criteria directly declares the ship unsafe and prohibits its operation",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Level 1 criteria only screen out non-vulnerable ships; a failure mandates a Level 2 assessment",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Level 1 criteria require direct numerical simulation of roll in irregular waves",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Level 1 vulnerability criteria for parametric roll are applied to beam seas",
+          "c": false
+        }
+      ],
+      "sol": "The 2008 IS Code vulnerability criteria (MSC.1/Circ.1228 and later revisions) work in levels. Level 1 is a simplified screening check using parameters such as the ratio of wave amplitude to ship length and the GM variation coefficient; a pass simply shows the ship is not vulnerable, while a fail does not mean the ship is unsafe, it only requires a Level 2 (direct) assessment. Hence option B is correct. Option A is wrong because a Level 1 fail is not a prohibition. Option C is wrong because direct simulation belongs to higher-level assessment, not Level 1. Option D is wrong because parametric roll is a head/following (longitudinal) sea phenomenon; beam seas produce synchronous resonant roll instead."
+    },
+    {
+      "id": 108,
+      "text": "In the probabilistic damage stability method, two damage cases are assessed: Case 1 has probability factor p = 0.02 and survivability factor s = 0.90; Case 2 has p = 0.01 and s = 0.15. Which contributes more to the attained subdivision index A, and by how much?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Case 1, contributing 0.018 against 0.0015",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "Case 2, because its severity dominates",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Both contribute equally since the same ship is damaged",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Neither contributes, since s is less than 1 in both cases",
+          "c": false
+        }
+      ],
+      "sol": "The attained subdivision index is the probability-weighted sum A = Σ p_i s_i over all damage cases, and A is then compared with the required index R. For Case 1: 0.02 × 0.90 = 0.018. For Case 2: 0.01 × 0.15 = 0.0015. Case 1 therefore contributes about twelve times more than the far more severe but much less probable Case 2. This is exactly why deterministic 'worst damage case governs' logic must not be applied to a probabilistic regulation: a low-probability catastrophic case contributes less to A than a high-probability marginal case. Options B and D reflect that deterministic misconception, and C wrongly treats the cases as equal."
+    },
+    {
+      "id": 109,
+      "text": "An inclining test on a vessel of displacement 12,000 t gives a measured (fluid) GM of 1.05 m. The sum of free surface moments of all slack tanks is 3,600 t·m. The solid GM is:",
+      "options": [
+        {
+          "l": "a",
+          "t": "1.35 m",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "1.05 m",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "0.30 m",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "0.75 m",
+          "c": true
+        }
+      ],
+      "sol": "Free surface correction is the virtual rise of G, GG_v = ΣFSM/Δ = 3600/12000 = 0.30 m. Note the units: FSM is in tonne-m (or m⁴ equivalent), while GG_v is in metres. The solid GM is obtained by subtracting this virtual rise from the measured fluid GM: GM_solid = 1.05 − 0.30 = 0.75 m. Option A wrongly adds the correction, option B ignores free surface altogether (permissible only for tanks that are strictly empty or pressed full), and option C is the correction GG_v itself rather than the solid GM."
+    },
+    {
+      "id": 110,
+      "text": "In the uncertainty budgeting of an inclining experiment, the combined standard uncertainty in KG is u_c(KG) = 0.018 m. Taking k = 2 for approximately 95% confidence, the expanded uncertainty U and the reported result are:",
+      "options": [
+        {
+          "l": "a",
+          "t": "U = 0.009 m, reported with the lightship KG",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "U = 0.018 m, reported with the lightship KG",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "U = 0.036 m, reported with the lightship KG and the coverage factor",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "U = 0.072 m, reported with the lightship KG",
+          "c": false
+        }
+      ],
+      "sol": "The expanded uncertainty is U = k × u_c. With k = 2 (about 95% confidence), U = 2 × 0.018 = 0.036 m, and this is reported alongside the lightship KG, not the standard uncertainty itself. The combined standard uncertainty u_c merges Type A contributions (statistical scatter of repeated pendulum or inclinometer readings) with Type B contributions (calibration of the inclining weights and their horizontal travel d, pendulum or MEMS inclinometer mounting, draft marks, water density, and interpolation of hydrostatic data). Option A wrongly halves u_c, option B reports the standard rather than expanded uncertainty, and option D multiplies by 4, which corresponds to no stated coverage factor."
     }
   ],
   "poly-mechanical/thermodynamics": [
@@ -365380,6 +365758,417 @@
         }
       ],
       "sol": "The generalized enthalpy departure is given as (h* - h) / (R T_c) = 0.12. Rearranging: h* - h = 0.12 × R × T_c. Substituting values: R = 0.3 kJ/kg·K, T_c = 300 K. h* - h = 0.12 × 0.3 × 300 = 0.12 × 90 = 10.8 kJ/kg. This value represents the correction to be subtracted from the ideal gas enthalpy h* to obtain the real gas enthalpy h at the same T and P."
+    }
+  ],
+  "instrumentation/process-instrumentation": [
+    {
+      "id": 101,
+      "text": "A field transmitter in a refinery sends its measurement to the control room using the HART protocol superimposed on a 4–20 mA current loop. Which statement correctly describes the live-zero convention and the HART modulation?",
+      "options": [
+        {
+          "l": "a",
+          "t": "0 mA represents 0% of the process variable, and HART superimposes Frequency Shift Keying at 1200 Hz and 2200 Hz on the loop current",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "4 mA represents 0% of the process variable, 0 mA indicates a broken wire or power supply failure, and HART superimposes Frequency Shift Keying at 1200 Hz and 2200 Hz on the loop current",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "4 mA represents 0% of the process variable, 0 mA indicates a broken wire, and HART superimposes amplitude modulation at 1200 Hz and 2200 Hz on the loop current",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "4 mA represents 0% and 20 mA represents 100% of the process variable, while HART replaces the analog current entirely with a single digital bus powering multiple devices",
+          "c": false
+        }
+      ],
+      "sol": "The 4–20 mA standard is a live-zero system: 4 mA is the legitimate 0% reading, so a break in the cable or a lost supply shows up as 0 mA and is immediately distinguishable from a true zero-percent process reading. The current loop is also insensitive to voltage drop along long cable runs. HART does not replace the analog signal; it superimposes a digital signal on the same pair using Frequency Shift Keying at 1200 Hz (logic 1) and 2200 Hz (logic 0), carrying diagnostics, configuration and multivariable data without disturbing the 4–20 mA process variable. Option A inverts the live-zero logic, C misstates the modulation, and D wrongly describes it as a bus-powered multipoint system (that describes FOUNDATION Fieldbus H1 or PROFIBUS PA)."
+    },
+    {
+      "id": 102,
+      "text": "An orifice plate with a differential pressure transmitter is calibrated for a span of 0–250 mbar, corresponding to 0–1000 m³/h. If the indicated differential pressure is 62.5 mbar, the corresponding flow rate is:",
+      "options": [
+        {
+          "l": "a",
+          "t": "250 m³/h",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "400 m³/h",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "500 m³/h",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "750 m³/h",
+          "c": false
+        }
+      ],
+      "sol": "For differential pressure primary elements (orifice, venturi, nozzle), flow is proportional to the square root of the developed differential pressure: Q = Q_max × √(ΔP/ΔP_max). Substituting the values: ΔP/ΔP_max = 62.5/250 = 0.25, and √0.25 = 0.5. Therefore Q = 1000 × 0.5 = 500 m³/h. This reflects the quadratic relationship between pressure drop across the restriction and volumetric flow, which is why the transmitter or the control system must apply square-root extraction to obtain a linear flow indication. Option A wrongly treats ΔP as a quarter of span; D wrongly applies a 3/4 linear fraction; B corresponds to no valid functional relationship."
+    },
+    {
+      "id": 103,
+      "text": "A hydrostatic level transmitter is installed on an open vented water tank on a 0–5 m level range (relative density 1.0, g = 9.81 m/s²). The high-pressure tap is at the bottom of the tank, and the transmitter is mounted 1.5 m below that tap. The calibrated lower and upper range values are:",
+      "options": [
+        {
+          "l": "a",
+          "t": "LRV = 0 kPa, URV = 49.05 kPa",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "LRV = −14.7 kPa, URV = 34.3 kPa",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "LRV = −14.7 kPa, URV = 49.05 kPa",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "LRV = +14.7 kPa, URV = 34.3 kPa",
+          "c": false
+        }
+      ],
+      "sol": "Because the transmitter sits below the high-pressure tap, the water head between the tap and the transmitter (1.5 m × 1.0 × 9.81 = 14.7 kPa) is permanently present as a positive pressure even at zero level. This is compensated by elevating the zero: LRV = −14.7 kPa (at 0 m level). At full level, the total head above the transmitter is 1.5 + 5.0 = 6.5 m, so URV = 6.5 × 1.0 × 9.81 = 63.8 kPa gross, i.e. a span of 49.05 kPa above the LRV, giving URV = −14.7 + 49.05 = 34.3 kPa. Hence the range is −14.7 kPa to +34.3 kPa. Option A ignores the transmitter elevation, C retains the full gross head instead of the span, and D applies the elevation in the wrong direction (zero suppression rather than elevation)."
+    },
+    {
+      "id": 104,
+      "text": "A Pt100 resistance temperature detector with a temperature coefficient α = 0.00385 Ω/Ω/°C measures 119.25 Ω between its terminals. Assuming the standard linear approximation around 0 °C, the measured temperature is:",
+      "options": [
+        {
+          "l": "a",
+          "t": "25 °C",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "50 °C",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "65 °C",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "100 °C",
+          "c": false
+        }
+      ],
+      "sol": "For a Pt100, r₀ = 100 Ω at 0 °C, so the change in resistance is ΔR = 119.25 − 100 = 19.25 Ω. The sensitivity is r₀ × α = 100 × 0.00385 = 0.385 Ω/°C. Therefore ΔT = ΔR / (r₀α) = 19.25 / 0.385 = 50 °C, and since the reference is 0 °C, T = 0 + 50 = 50 °C. The linear approximation R = r₀(1 + αT) gives the same result directly: R/r₀ = 1.1925, so αT = 0.1925 and T = 0.1925/0.00385 = 50 °C. Options A and C are obtained from arithmetic slips in the ΔR or sensitivity, and D would require 138.5 Ω, the resistance of the Pt100 near 100 °C."
+    },
+    {
+      "id": 105,
+      "text": "A low-demand Safety Instrumented Function comprises a sensor with PFD = 0.0015, a logic solver with PFD = 0.0005, and a final element with PFD = 0.0020. The PFDavg of the SIF and the subsystem that dominates the risk reduction requirement are:",
+      "options": [
+        {
+          "l": "a",
+          "t": "0.0040, dominated by the final element",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "0.0040, dominated by the sensor",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "0.0025, dominated by the final element",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "0.0015, dominated by the logic solver",
+          "c": false
+        }
+      ],
+      "sol": "In low-demand mode the SIF's average probability of failure on demand is the simple sum of its three subsystems: PFDavg = PFD_Sensor + PFD_Logic + PFD_FinalElement = 0.0015 + 0.0005 + 0.0020 = 0.0040. The largest contributor is the final element (0.0020, half of the total), so the shutdown valve and its actuator dominate the SIF performance and drive decisions on proof-test strategy, partial stroke testing, and valve diagnostics rather than the sensor or logic solver. Options B and D misidentify the largest contributor, and C omits the sensor contribution (0.0015 + 0.0005 + 0.0020 cannot give 0.0025 by any correct combination)."
+    }
+  ],
+  "instrumentation/sensors-transducers": [
+    {
+      "id": 101,
+      "text": "A bourdon tube converts pressure into mechanical displacement. It becomes a complete transducer only when coupled with a secondary element that:",
+      "options": [
+        {
+          "l": "a",
+          "t": "Thermocouple converting a temperature gradient into electromotive force",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "LVDT or strain gauge converting displacement into an electrical signal",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Piezoelectric crystal generating charge under applied stress",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Photoconductive cell modulating resistance under illumination",
+          "c": false
+        }
+      ],
+      "sol": "A sensor is the primary element responding to a stimulus, while a transducer converts energy into an electrical signal. A bourdon tube alone converts pressure into mechanical displacement, so it is only a sensor. It becomes a transducer when a secondary element such as an LVDT or strain gauge converts that displacement into voltage, resistance change or another electrical output. A thermocouple directly converts thermal energy to electromotive force, but is not the secondary element coupled to a bourdon tube."
+    },
+    {
+      "id": 102,
+      "text": "Which pairing correctly classifies the transducers as active (self-generating) and passive respectively?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Strain gauge (active) and thermocouple (passive)",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Piezoelectric crystal (passive) and LVDT (active)",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Thermocouple (active) and strain gauge (passive)",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "Capacitive microphone (active) and thermocouple (passive)",
+          "c": false
+        }
+      ],
+      "sol": "Active transducers are self-generating and draw signal energy directly from the measurand without external excitation. Thermocouples generate voltage from a temperature gradient and piezoelectric crystals generate charge under stress, so both are active. Passive transducers require an external voltage or current supply and modulate resistance, inductance or capacitance. Strain gauges, LVDTs, capacitive microphones and photoconductive cells therefore belong to the passive category. Hence thermocouple-active and strain gauge-passive is the correct pairing."
+    },
+    {
+      "id": 103,
+      "text": "Compared with metallic strain gauges (GF ≈ 2), semiconductor strain gauges (GF ≈ 100–200) are characterised by:",
+      "options": [
+        {
+          "l": "a",
+          "t": "Low sensitivity based on geometry change",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Active operation requiring no excitation supply",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "High sensitivity, with non-linearity and high temperature coefficient",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "Robust low output with prominent lead-wire effects",
+          "c": false
+        }
+      ],
+      "sol": "Metallic strain gauges operate by geometry change and have a low gauge factor of about 2. Semiconductor strain gauges operate by lattice change in the piezoresistive effect and have a high gauge factor of about 100 to 200, giving high sensitivity in a small size. Their listed limitations are non-linearity and a high temperature coefficient, unlike the robust, low-cost metallic device whose limitation is low output and lead-wire effects. Both are passive, so active operation is incorrect."
+    },
+    {
+      "id": 104,
+      "text": "A MEMS gyroscope oscillates its proof mass in drive mode at typically 10–30 kHz. On rotation at angular rate Ω, the Coriolis force F_c = 2 m v × Ω:",
+      "options": [
+        {
+          "l": "a",
+          "t": "Modulates thermistor resistance in proportion to temperature",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Excites an orthogonal sense mode detected capacitively, with amplitude proportional to Ω",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Tilts micromirrors to steer a LIDAR beam proportionally to Ω",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Generates piezoelectric charge directly proportional to drive frequency",
+          "c": false
+        }
+      ],
+      "sol": "In a MEMS gyroscope the drive mode oscillates the proof mass sinusoidally, typically at 10 to 30 kHz. Rotation at angular rate Ω produces Coriolis force F_c = 2 m v × Ω on the moving mass. This force excites a sense mode orthogonal to the drive mode, whose amplitude is proportional to Ω. The sense motion is detected capacitively and demodulated synchronously with the drive signal to extract angular rate, with performance specified by bias instability and angle random walk."
+    },
+    {
+      "id": 105,
+      "text": "RF MEMS switches and variable capacitors (varactors) are valued for 5G/6G front-ends primarily because they offer:",
+      "options": [
+        {
+          "l": "a",
+          "t": "Near-zero power consumption, excellent linearity and high isolation compared with PIN diodes or FET switches",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "Self-generated output immune to stiction and dielectric charging",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Millions of tilting micromirrors for projection and maskless lithography",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Force-rebalanced sensing with common-mode temperature-drift rejection",
+          "c": false
+        }
+      ],
+      "sol": "RF MEMS switches, of capacitive-contact or ohmic-contact type, and variable capacitors are used for phase shifters, tunable filters and antenna tuning in 5G and 6G front-ends. Their stated advantages over PIN diode or FET switches are near-zero power consumption, excellent linearity and high isolation. Reliability remains the barrier, due to stiction, contact wear and dielectric charging. Micromirrors and force-rebalanced accelerometers describe optical MEMS and inertial MEMS respectively, not RF MEMS switches."
+    }
+  ],
+  "poly-electrical/circuits-wiring": [
+    {
+      "id": 101,
+      "text": "In a DC circuit containing a resistor, an inductor, and a capacitor connected in series with a battery, what is the steady-state voltage across the capacitor and the current through the inductor after a long time?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Capacitor voltage equals source voltage; inductor current is zero",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Capacitor voltage is zero; inductor current equals source voltage divided by resistance",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Capacitor voltage equals source voltage; inductor current equals source voltage divided by resistance",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "Capacitor voltage is zero; inductor current is zero",
+          "c": false
+        }
+      ],
+      "sol": "In DC steady state, a capacitor acts as an open circuit (infinite impedance) and an inductor acts as a short circuit (zero impedance). With the capacitor open, no current flows through the series branch, so the voltage across the capacitor equals the source voltage. With the inductor shorted, it offers no opposition; the steady-state current is determined solely by the resistor and source voltage (I = V/R)."
+    },
+    {
+      "id": 102,
+      "text": "A circuit has 6 nodes and 9 branches. How many independent KVL equations are required to solve the network using mesh analysis?",
+      "options": [
+        {
+          "l": "a",
+          "t": "3",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "4",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "5",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "6",
+          "c": false
+        }
+      ],
+      "sol": "The number of independent KVL equations (or independent loops/meshes) for a planar network is given by the formula B - N + 1, where B is the number of branches and N is the number of nodes. Substituting B = 9 and N = 6 gives 9 - 6 + 1 = 4 independent equations."
+    },
+    {
+      "id": 103,
+      "text": "In a series RLC circuit operating at resonance, the voltage across the inductor is measured as 200 V and the source voltage is 50 V. What is the Q-factor of the coil?",
+      "options": [
+        {
+          "l": "a",
+          "t": "0.25",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "4",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "250",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "10000",
+          "c": false
+        }
+      ],
+      "sol": "At series resonance, the voltage across the inductor (or capacitor) is Q times the source voltage (V_L = Q × V_s). Given V_L = 200 V and V_s = 50 V, the Q-factor is calculated as Q = V_L / V_s = 200 / 50 = 4."
+    },
+    {
+      "id": 104,
+      "text": "According to the inspection and testing sequence mandated under Rule 46 and IS 732, which test must be performed immediately after Continuity Testing and before Polarity Testing?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Visual Inspection",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Insulation Resistance Testing",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Earth Electrode Resistance Testing",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Functional Testing",
+          "c": false
+        }
+      ],
+      "sol": "The prescribed sequence is: (1) Visual Inspection, (2) Continuity Testing, (3) Insulation Resistance Testing (Megger), (4) Polarity Testing, (5) Earth Electrode Resistance Testing, (6) Functional Testing. Therefore, Insulation Resistance Testing follows Continuity Testing directly."
+    },
+    {
+      "id": 105,
+      "text": "For a low-voltage (240 V) domestic installation, what is the generally accepted minimum insulation resistance value when tested with a 500 V DC Megger between Phase and Earth?",
+      "options": [
+        {
+          "l": "a",
+          "t": "0.5 MΩ",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "1 MΩ",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "2 MΩ",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "50 MΩ",
+          "c": false
+        }
+      ],
+      "sol": "The lesson states the minimum acceptable insulation resistance is generally 1 MΩ per 1000 V of working voltage. For a 240 V system, this calculates to 0.24 MΩ, but the text explicitly gives the example: 'e.g., 0.5 MΩ for 240 V, 1 MΩ for 415 V'."
     }
   ]
 }
