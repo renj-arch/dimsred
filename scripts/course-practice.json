@@ -341828,6 +341828,114 @@
         }
       ],
       "sol": "The expression ηp = 2V0/(V0 + Vj) is maximised when Vj approaches V0, i.e. when the engine accelerates a large mass of air only slightly above flight speed. A turbojet produces thrust by accelerating a small mass to a very high Vj, so much of the jet kinetic energy is dissipated as turbulence and noise rather than useful thrust, giving poor propulsive efficiency at subsonic cruise. The turbofan's large bypass stream is accelerated to a moderate velocity, so Vj is much closer to V0 and ηp is high. Thermal efficiency arguments about turbine inlet temperature or pressure ratio do not enter this expression, and a turbofan still requires a compressor for its core. The trade-off is that the large fan diameter adds drag and weight and limits high-speed performance."
+    },
+    {
+      "id": 111,
+      "text": "A single-stage axial compressor operates at a mean blade speed U = 300 m/s with a stage loading coefficient ψ = 0.40 and flow coefficient φ = 0.50. The inlet stagnation temperature T01 = 290 K. Assuming constant specific heat cp = 1005 J/(kg·K) and stage isentropic efficiency ηs = 0.88 (γ = 1.4), what is the stage stagnation pressure ratio?",
+      "options": [
+        {
+          "l": "a",
+          "t": "1.48",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "1.58",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "1.68",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "1.78",
+          "c": false
+        }
+      ],
+      "sol": "Step 1: Calculate stagnation enthalpy rise Δh0 = ψU² = 0.40 × (300)² = 36,000 J/kg. Step 2: Actual stagnation temperature rise ΔT0 = Δh0/cp = 36,000/1005 ≈ 35.82 K. Step 3: Isentropic temperature rise ΔT0s = ΔT0/ηs = 35.82/0.88 ≈ 40.70 K. Step 4: Isentropic exit stagnation temperature T02s = T01 + ΔT0s = 290 + 40.70 = 330.70 K. Step 5: Stage pressure ratio πs = (T02s/T01)^(γ/(γ-1)) = (330.70/290)^3.5 = (1.1403)^3.5 ≈ 1.58."
+    },
+    {
+      "id": 112,
+      "text": "During a rapid slam acceleration from idle to maximum power, the FADEC acceleration limiter schedules fuel flow primarily to protect which operating constraint?",
+      "options": [
+        {
+          "l": "a",
+          "t": "High-pressure turbine blade creep life limit",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Compressor surge margin",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Combustor blowout limit",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Low-pressure turbine overspeed limit",
+          "c": false
+        }
+      ],
+      "sol": "During rapid acceleration, the compressor operating point moves toward the surge line on the compressor map because the rotor speed increases faster than the mass flow can respond. The FADEC acceleration limiter (often called the 'accel schedule') restricts fuel flow to prevent the operating point from crossing the surge line. While turbine temperature limits (TET/EGT) are protected by a separate limiter (deceleration or temperature limiter), the primary constraint during a slam acceleration transient is maintaining adequate compressor stall margin. Surge is a system-level oscillation that can cause immediate engine damage or flameout, making it the governing limit for acceleration scheduling."
+    },
+    {
+      "id": 113,
+      "text": "Why are centrifugal compressors preferred over axial compressors for small gas turbine applications (e.g., helicopter turboshafts, APUs) with mass flows below approximately 20 kg/s?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Centrifugal compressors achieve higher isentropic efficiency (0.92–0.94) than axial compressors at these flow rates",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Centrifugal compressors offer lower parts count, wider operating range, insensitivity to tip clearance effects, and lower manufacturing cost at low flow rates",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Centrifugal compressors can achieve pressure ratios of 15:1 per stage, reducing engine length significantly",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Centrifugal compressors generate lower centrifugal stresses on blades, allowing higher tip speeds and smaller diameters",
+          "c": false
+        }
+      ],
+      "sol": "The lesson text explicitly states: 'A standard exam comparison: why are centrifugal compressors preferred for small engines? Lower parts count, wider operating range, insensitivity to tip clearance effects, and lower manufacturing cost at low flow rates.' It also notes that centrifugal stages are robust against FOD and icing but suffer lower isentropic efficiency (0.82–0.88) than advanced axial stages (0.90–0.92) at equivalent flow capacity. Option A is incorrect because axial compressors have higher efficiency. Option C is incorrect because centrifugal pressure ratios are typically 4–8:1 per stage. Option D is incorrect because centrifugal impellers experience high centrifugal stresses at tip speeds of 450–550 m/s."
+    },
+    {
+      "id": 114,
+      "text": "For a modern high-bypass-ratio turbofan cruising in the lower stratosphere (ISA, 11 km), the installed thrust-specific fuel consumption (TSFC) is typically 3–8% higher than the uninstalled (test-bed) TSFC. Which of the following installation effects does NOT contribute to this degradation?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Customer bleed air extraction for cabin pressurization and anti-icing",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Power take-off (PTO) shaft power for aircraft generators and hydraulic pumps",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Inlet total pressure recovery losses due to boundary layer ingestion or distortion",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Reduced ambient temperature lowering the compressor delivery temperature",
+          "c": true
+        }
+      ],
+      "sol": "Installation losses degrade installed SFC relative to uninstalled test-bed data. The lesson lists: 'installation losses (bleed, PTO, inlet distortion, nozzle drag) typically degrade installed SFC by 3–8%'. Options A (customer bleed), B (PTO), and C (inlet distortion/recovery losses) are explicitly cited as installation penalties. Option D describes a thermodynamic benefit of high-altitude flight: lower ambient temperature reduces compressor delivery temperature for a given OPR, allowing a higher TIT/T3 ratio and improving thermal efficiency, which lowers TSFC. This is a cycle benefit, not an installation loss."
     }
   ],
   "mechanical/manufacturing": [
