@@ -358913,5 +358913,142 @@
       ],
       "sol": "2-Pentanone (MW 86) undergoes α-cleavage (fragmentation adjacent to the carbonyl group) as the dominant fragmentation mode for ketones. Cleavage of the bond between the carbonyl carbon and the α-carbon on the propyl side yields the neutral propyl radical (C₃H₇•) and the resonance-stabilized acylium ion CH₃CO⁺ (m/z 43). Cleavage on the methyl side yields CH₃• and ⁺COCH₂CH₂CH₃ (m/z 71). The acylium ion CH₃CO⁺ (m/z 43) is exceptionally stable due to resonance (CH₃-C≡O⁺ ↔ CH₃-C=O•⁺) and typically forms the base peak for methyl ketones. The McLafferty rearrangement requires a γ-hydrogen; in 2-pentanone, the γ-hydrogens are on the terminal methyl of the propyl chain. This rearrangement yields an enol radical cation at m/z 58 (CH₂=C(OH)CH₃) and neutral propene, not m/z 43. Loss of methyl (M-15) gives m/z 71. Inductive cleavage yielding C₃H₇⁺ (m/z 43) is less favorable than the resonance-stabilized acylium ion."
     }
+  ],
+  "gate-in/signals-processing": [
+    {
+      "id": 101,
+      "text": "A continuous-time periodic signal x(t) with period T₀ has exponential Fourier series coefficients Cₖ. According to Parseval's theorem for periodic signals, the average power P_avg of the signal is given by:",
+      "options": [
+        {
+          "l": "a",
+          "t": "Σ |Cₖ|²",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "(1/T₀) Σ |Cₖ|²",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Σ |Cₖ|",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "(1/T₀) ∫ |x(t)| dt",
+          "c": false
+        }
+      ],
+      "sol": "Parseval's theorem for periodic signals states that the average power of a signal equals the sum of the squared magnitudes of its Fourier coefficients. The lesson explicitly gives the relation: P_avg = (1/T₀) ∫ |x(t)|² dt = Σ |Cₖ|². The summation runs over all integer values of k from -∞ to +∞. Option A matches this exact formulation. Option B incorrectly includes the 1/T₀ factor on the coefficient sum. Option C uses magnitude instead of squared magnitude. Option D uses the integral of absolute value rather than squared magnitude."
+    },
+    {
+      "id": 102,
+      "text": "The Fourier transform of a real-valued continuous-time signal x(t) is X(ω). Which of the following symmetry properties holds for X(ω)?",
+      "options": [
+        {
+          "l": "a",
+          "t": "X(-ω) = X(ω)",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "X(-ω) = -X(ω)",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "X(-ω) = X*(ω)",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "X(-ω) = -X*(ω)",
+          "c": false
+        }
+      ],
+      "sol": "For a real-valued signal x(t), the Fourier transform exhibits conjugate symmetry. This means the spectrum at negative frequency is the complex conjugate of the spectrum at the corresponding positive frequency: X(-ω) = X*(ω). This implies the magnitude spectrum |X(ω)| is an even function of ω, and the phase spectrum ∠X(ω) is an odd function. Option A describes even symmetry (true only for magnitude, not the complex spectrum). Option B describes odd symmetry. Option D describes conjugate anti-symmetry, which applies to purely imaginary signals."
+    },
+    {
+      "id": 103,
+      "text": "A continuous-time signal x(t) is sampled at a rate f_s = 1/T_s to obtain x[n] = x(nT_s). The spectrum of the sampled signal X_s(ω) is a periodic replication of the original spectrum X(ω). If the signal is bandlimited to ω_m and ω_s = 2πf_s, which condition on the sampling frequency prevents aliasing?",
+      "options": [
+        {
+          "l": "a",
+          "t": "ω_s > ω_m",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "ω_s > 2ω_m",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "ω_s < 2ω_m",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "ω_s = ω_m",
+          "c": false
+        }
+      ],
+      "sol": "The Nyquist-Shannon sampling theorem states that to perfectly reconstruct a bandlimited signal with maximum frequency ω_m from its samples, the sampling frequency ω_s must be strictly greater than twice the maximum signal frequency (ω_s > 2ω_m). This ensures that the replicated spectra centered at multiples of ω_s do not overlap. If ω_s ≤ 2ω_m, spectral overlap (aliasing) occurs, making perfect reconstruction impossible. Option A is insufficient (ω_s > ω_m allows overlap). Option C guarantees aliasing. Option D is a specific case of undersampling."
+    },
+    {
+      "id": 104,
+      "text": "Consider a causal LTI system with system function H(z) = 1 / (1 - 0.5z⁻¹). The impulse response h[n] of this system is:",
+      "options": [
+        {
+          "l": "a",
+          "t": "(0.5)ⁿ u[n]",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "-(0.5)ⁿ u[n]",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "(0.5)ⁿ u[-n-1]",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "-(0.5)ⁿ u[-n-1]",
+          "c": false
+        }
+      ],
+      "sol": "The system function H(z) = 1 / (1 - 0.5z⁻¹) has a pole at z = 0.5. For a causal LTI system, the Region of Convergence (ROC) is |z| > 0.5 (exterior of the circle defined by the outermost pole). The inverse Z-transform of 1/(1 - az⁻¹) with ROC |z| > |a| is aⁿ u[n]. Substituting a = 0.5 gives h[n] = (0.5)ⁿ u[n]. Option B has the wrong sign. Options C and D correspond to an anti-causal system (ROC |z| < 0.5), which contradicts the given causality condition."
+    },
+    {
+      "id": 105,
+      "text": "In the design of a digital IIR filter using the Bilinear Transformation method, the analog frequency Ω and the digital frequency ω are related by a non-linear mapping. This mapping causes the frequency axis to be compressed non-uniformly, an effect known as:",
+      "options": [
+        {
+          "l": "a",
+          "t": "Aliasing",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Frequency Warping",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Gibbs Phenomenon",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Limit Cycling",
+          "c": false
+        }
+      ],
+      "sol": "The Bilinear Transformation maps the s-plane to the z-plane using s = (2/T) (1 - z⁻¹)/(1 + z⁻¹). This maps the imaginary axis (s = jΩ) to the unit circle (z = e^{jω}) via the relation ω = 2 tan⁻¹(ΩT/2). This relationship is non-linear, causing a non-uniform compression of the frequency axis where analog frequencies are warped to digital frequencies. This effect is specifically termed 'Frequency Warping'. To compensate, analog filter specifications are pre-warped before transformation. Aliasing is avoided by the bilinear transform (unlike impulse invariance). Gibbs phenomenon relates to FIR filter truncation. Limit cycling is a quantization effect in fixed-point IIR implementation."
+    }
   ]
 }
