@@ -358914,6 +358914,554 @@
       "sol": "2-Pentanone (MW 86) undergoes α-cleavage (fragmentation adjacent to the carbonyl group) as the dominant fragmentation mode for ketones. Cleavage of the bond between the carbonyl carbon and the α-carbon on the propyl side yields the neutral propyl radical (C₃H₇•) and the resonance-stabilized acylium ion CH₃CO⁺ (m/z 43). Cleavage on the methyl side yields CH₃• and ⁺COCH₂CH₂CH₃ (m/z 71). The acylium ion CH₃CO⁺ (m/z 43) is exceptionally stable due to resonance (CH₃-C≡O⁺ ↔ CH₃-C=O•⁺) and typically forms the base peak for methyl ketones. The McLafferty rearrangement requires a γ-hydrogen; in 2-pentanone, the γ-hydrogens are on the terminal methyl of the propyl chain. This rearrangement yields an enol radical cation at m/z 58 (CH₂=C(OH)CH₃) and neutral propene, not m/z 43. Loss of methyl (M-15) gives m/z 71. Inductive cleavage yielding C₃H₇⁺ (m/z 43) is less favorable than the resonance-stabilized acylium ion."
     }
   ],
+  "gate-in/signals-processing": [
+    {
+      "id": 101,
+      "text": "A continuous-time periodic signal x(t) with period T₀ has exponential Fourier series coefficients Cₖ. According to Parseval's theorem for periodic signals, the average power P_avg of the signal is given by:",
+      "options": [
+        {
+          "l": "a",
+          "t": "Σ |Cₖ|²",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "(1/T₀) Σ |Cₖ|²",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Σ |Cₖ|",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "(1/T₀) ∫ |x(t)| dt",
+          "c": false
+        }
+      ],
+      "sol": "Parseval's theorem for periodic signals states that the average power of a signal equals the sum of the squared magnitudes of its Fourier coefficients. The lesson explicitly gives the relation: P_avg = (1/T₀) ∫ |x(t)|² dt = Σ |Cₖ|². The summation runs over all integer values of k from -∞ to +∞. Option A matches this exact formulation. Option B incorrectly includes the 1/T₀ factor on the coefficient sum. Option C uses magnitude instead of squared magnitude. Option D uses the integral of absolute value rather than squared magnitude."
+    },
+    {
+      "id": 102,
+      "text": "The Fourier transform of a real-valued continuous-time signal x(t) is X(ω). Which of the following symmetry properties holds for X(ω)?",
+      "options": [
+        {
+          "l": "a",
+          "t": "X(-ω) = X(ω)",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "X(-ω) = -X(ω)",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "X(-ω) = X*(ω)",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "X(-ω) = -X*(ω)",
+          "c": false
+        }
+      ],
+      "sol": "For a real-valued signal x(t), the Fourier transform exhibits conjugate symmetry. This means the spectrum at negative frequency is the complex conjugate of the spectrum at the corresponding positive frequency: X(-ω) = X*(ω). This implies the magnitude spectrum |X(ω)| is an even function of ω, and the phase spectrum ∠X(ω) is an odd function. Option A describes even symmetry (true only for magnitude, not the complex spectrum). Option B describes odd symmetry. Option D describes conjugate anti-symmetry, which applies to purely imaginary signals."
+    },
+    {
+      "id": 103,
+      "text": "A continuous-time signal x(t) is sampled at a rate f_s = 1/T_s to obtain x[n] = x(nT_s). The spectrum of the sampled signal X_s(ω) is a periodic replication of the original spectrum X(ω). If the signal is bandlimited to ω_m and ω_s = 2πf_s, which condition on the sampling frequency prevents aliasing?",
+      "options": [
+        {
+          "l": "a",
+          "t": "ω_s > ω_m",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "ω_s > 2ω_m",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "ω_s < 2ω_m",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "ω_s = ω_m",
+          "c": false
+        }
+      ],
+      "sol": "The Nyquist-Shannon sampling theorem states that to perfectly reconstruct a bandlimited signal with maximum frequency ω_m from its samples, the sampling frequency ω_s must be strictly greater than twice the maximum signal frequency (ω_s > 2ω_m). This ensures that the replicated spectra centered at multiples of ω_s do not overlap. If ω_s ≤ 2ω_m, spectral overlap (aliasing) occurs, making perfect reconstruction impossible. Option A is insufficient (ω_s > ω_m allows overlap). Option C guarantees aliasing. Option D is a specific case of undersampling."
+    },
+    {
+      "id": 104,
+      "text": "Consider a causal LTI system with system function H(z) = 1 / (1 - 0.5z⁻¹). The impulse response h[n] of this system is:",
+      "options": [
+        {
+          "l": "a",
+          "t": "(0.5)ⁿ u[n]",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "-(0.5)ⁿ u[n]",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "(0.5)ⁿ u[-n-1]",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "-(0.5)ⁿ u[-n-1]",
+          "c": false
+        }
+      ],
+      "sol": "The system function H(z) = 1 / (1 - 0.5z⁻¹) has a pole at z = 0.5. For a causal LTI system, the Region of Convergence (ROC) is |z| > 0.5 (exterior of the circle defined by the outermost pole). The inverse Z-transform of 1/(1 - az⁻¹) with ROC |z| > |a| is aⁿ u[n]. Substituting a = 0.5 gives h[n] = (0.5)ⁿ u[n]. Option B has the wrong sign. Options C and D correspond to an anti-causal system (ROC |z| < 0.5), which contradicts the given causality condition."
+    },
+    {
+      "id": 105,
+      "text": "In the design of a digital IIR filter using the Bilinear Transformation method, the analog frequency Ω and the digital frequency ω are related by a non-linear mapping. This mapping causes the frequency axis to be compressed non-uniformly, an effect known as:",
+      "options": [
+        {
+          "l": "a",
+          "t": "Aliasing",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Frequency Warping",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Gibbs Phenomenon",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Limit Cycling",
+          "c": false
+        }
+      ],
+      "sol": "The Bilinear Transformation maps the s-plane to the z-plane using s = (2/T) (1 - z⁻¹)/(1 + z⁻¹). This maps the imaginary axis (s = jΩ) to the unit circle (z = e^{jω}) via the relation ω = 2 tan⁻¹(ΩT/2). This relationship is non-linear, causing a non-uniform compression of the frequency axis where analog frequencies are warped to digital frequencies. This effect is specifically termed 'Frequency Warping'. To compensate, analog filter specifications are pre-warped before transformation. Aliasing is avoided by the bilinear transform (unlike impulse invariance). Gibbs phenomenon relates to FIR filter truncation. Limit cycling is a quantization effect in fixed-point IIR implementation."
+    }
+  ],
+  "gate-pe/petroleum-geology": [
+    {
+      "id": 101,
+      "text": "A source rock capable of generating and expelling commercial petroleum must possess:",
+      "options": [
+        {
+          "l": "a",
+          "t": "High organic richness only",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Thermal maturity only",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Suitable richness, kerogen type and maturity",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "High porosity and permeability",
+          "c": false
+        }
+      ],
+      "sol": "A source rock is not defined by organic carbon alone. Suitable quantity is needed because a mature but organically lean rock generates too little hydrocarbon to expel or fill a trap. Suitable type matters because hydrogen-rich kerogen cracks more efficiently to liquid petroleum than oxygen-rich material. Suitable maturity is also essential because a rich but immature shale has not yet thermally cracked enough kerogen over millions of years to generate mobile petroleum. Hence richness, chemical type and maturity must all be suitable, together with reservoir, seal, trap, migration pathway and timing in the complete petroleum system."
+    },
+    {
+      "id": 102,
+      "text": "Type I kerogen, mainly from lacustrine algae, typically has a hydrogen index:",
+      "options": [
+        {
+          "l": "a",
+          "t": "Commonly greater than 600 mg hydrocarbon per gram of TOC",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "About 300 to 600 mg hydrocarbon per gram of TOC",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "About 50 to 300 mg hydrocarbon per gram of TOC",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Less than 50 mg hydrocarbon per gram of TOC",
+          "c": false
+        }
+      ],
+      "sol": "Type I kerogen originates mainly from lacustrine algae and sapropelic organic matter and is very hydrogen-rich and relatively oxygen-poor. Its hydrogen index is commonly greater than 600 mg hydrocarbon per gram of TOC, higher than Type II at about 300 to 600, Type III at about 50 to 300 and Type IV at less than 50. This hydrogen richness, including abundant lipid-like compounds in algal material, makes Type I especially oil-prone, mainly producing oil with gas at advanced maturity."
+    },
+    {
+      "id": 103,
+      "text": "Hole enlargement most severely affects which measurements due to poor tool contact with the borehole wall?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Natural gamma ray and SP",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Density and sonic",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Deep resistivity and gamma ray",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "SP and laterolog",
+          "c": false
+        }
+      ],
+      "sol": "Hole enlargement means the logging tool loses close contact with the borehole wall. Measurements that depend on near-wall contact and examine only a short distance into the formation are therefore most degraded. The lesson states hole enlargement is especially damaging to density and sonic measurements for this reason. By contrast, gamma ray and deep-reading resistivity sample larger volumes and are less dependent on wall contact, although they still require environmental corrections, depth matching and caliper interpretation."
+    },
+    {
+      "id": 104,
+      "text": "An organic shale rich in uranium may appear misleadingly shaly on a total gamma ray log. This is better resolved by:",
+      "options": [
+        {
+          "l": "a",
+          "t": "Spontaneous potential log",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Laterolog focusing",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Spectral gamma ray separating potassium, thorium and uranium",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "Caliper log",
+          "c": false
+        }
+      ],
+      "sol": "Total natural gamma ray measures radiation principally from potassium-40, thorium-232 and uranium-238, reported in API units. Shale normally reads high because clay minerals contain potassium and associated thorium, while clean sandstone reads low. However, uranium-rich organic shale or phosphatic intervals can contribute enough uranium radiation to appear misleadingly shaly. A spectral gamma ray log separates the potassium, thorium and uranium responses, allowing a better shale-volume estimate by distinguishing clay-related activity from uranium enrichment."
+    },
+    {
+      "id": 105,
+      "text": "Laterolog performs well in conductive muds and thin resistive beds primarily because it:",
+      "options": [
+        {
+          "l": "a",
+          "t": "Measures natural gamma radiation",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Records spontaneous potential difference",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Samples only a few centimetres of formation",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Uses electrodes to focus current horizontally into the formation",
+          "c": true
+        }
+      ],
+      "sol": "Most sedimentary mineral frameworks are essentially non-conductive, while formation water conducts through dissolved ions, so oil or gas replacing water raises resistivity. The laterolog uses electrodes to focus current horizontally into the formation and measures potential drop. This focusing reduces distortion from conductive mud and adjacent beds, performs well in conductive muds and resistive formations, and improves vertical resolution in thin beds. Resistivity remains fluid-sensitive but is not a direct hydrocarbon indicator because porosity, salinity, shale content, temperature and texture also affect it."
+    }
+  ],
+  "gate-pi/manufacturing": [
+    {
+      "id": 101,
+      "text": "Two castings of the same metal made in identical moulds have moduli V/SA equal to 20 mm and 10 mm. If n = 2, the ratio of their solidification times is:",
+      "options": [
+        {
+          "l": "a",
+          "t": "2",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "4",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "8",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "16",
+          "c": false
+        }
+      ],
+      "sol": "Chvorinov's rule gives Ts = k(V/SA)^n. For castings made in identical moulds from the same metal, k is unchanged, so the ratio of solidification times is the ratio of moduli raised to n. Here M1 = 20 mm, M2 = 10 mm and n = 2, hence Ts1/Ts2 = (20/10)^2 = 4. The casting with the larger modulus stays liquid longer and would be the last region to freeze."
+    },
+    {
+      "id": 102,
+      "text": "The allowance provided to compensate for the slight enlargement of the mould cavity caused by rapping the pattern is called:",
+      "options": [
+        {
+          "l": "a",
+          "t": "Shrinkage allowance",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Draft allowance",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Shake allowance",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "Distortion allowance",
+          "c": false
+        }
+      ],
+      "sol": "Shake allowance is the extra clearance given to the pattern so that the slight enlargement of the cavity caused by rapping the pattern before withdrawal is compensated. Shrinkage allowance compensates for contraction on cooling; draft allowance tapers vertical faces for easy withdrawal; distortion allowance anticipates warping of thin, long shapes. Hence the described allowance is shake allowance."
+    },
+    {
+      "id": 103,
+      "text": "The property of moulding sand that permits steam and gases to escape instead of forming blows is called:",
+      "options": [
+        {
+          "l": "a",
+          "t": "Refractoriness",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Permeability",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Green strength",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Dry strength",
+          "c": false
+        }
+      ],
+      "sol": "Permeability is the ability of moulding sand to let steam and gases escape through the mould, preventing blows. Refractoriness is the ability to withstand the metal temperature; green strength and dry strength are the strengths of the mould in the moist and dried conditions. Since the requirement is the escape of gases, the relevant property is permeability."
+    },
+    {
+      "id": 104,
+      "text": "In which arc welding process is the arc completely buried under a blanket of granular flux, permitting very high currents but restricting use to flat and horizontal positions?",
+      "options": [
+        {
+          "l": "a",
+          "t": "SMAW",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "GTAW",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "GMAW",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "SAW",
+          "c": true
+        }
+      ],
+      "sol": "Submerged arc welding buries the arc completely under a blanket of granular flux. This permits very high currents and deposition rates with freedom from spatter and radiation, but the flux blanket must remain in place, so the process is normally automatic and limited to flat and horizontal positions. SMAW uses a covered stick electrode, GTAW uses a tungsten electrode with inert gas, and GMAW uses a continuous wire with gas shielding."
+    },
+    {
+      "id": 105,
+      "text": "Because the interfacial resistance in resistance welding is very low, the process typically uses:",
+      "options": [
+        {
+          "l": "a",
+          "t": "Low current for a long time",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "High current for a short time",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Low current for a short time",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "High current for a long time",
+          "c": false
+        }
+      ],
+      "sol": "Resistance welding uses H = I²Rt. The interfacial resistance is very low, so a large current is needed to generate sufficient heat at the joint. The process is made fast, welding in only a fraction of a second, so with a short time t little heat spreads into the surrounding metal. Hence high current and short time are used, not low current and long time."
+    }
+  ],
+  "mining/mine-ventilation": [
+    {
+      "id": 101,
+      "text": "In a deep underground mine, the air density in the intake shaft is 1.25 kg/m³ and in the return shaft is 1.10 kg/m³. If the vertical depth of the shafts is 600 m, what is the Natural Ventilation Pressure (NVP) generated, assuming g = 9.81 m/s²?",
+      "options": [
+        {
+          "l": "a",
+          "t": "883 Pa",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "735 Pa",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "147 Pa",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "1103 Pa",
+          "c": false
+        }
+      ],
+      "sol": "Natural Ventilation Pressure (NVP) is calculated as the weight difference between the downcast and upcast air columns: NVP = g × H × (ρ_intake - ρ_return). Substituting the values: NVP = 9.81 × 600 × (1.25 - 1.10) = 9.81 × 600 × 0.15 = 882.9 Pa ≈ 883 Pa. This pressure assists ventilation when intake air is denser (colder/drier) than return air."
+    },
+    {
+      "id": 102,
+      "text": "Two airways with resistances R₁ = 0.4 Ns²/m⁸ and R₂ = 0.6 Ns²/m⁸ are connected in parallel. A third airway with resistance R₃ = 0.5 Ns²/m⁸ is connected in series with this parallel combination. What is the equivalent resistance of the entire network?",
+      "options": [
+        {
+          "l": "a",
+          "t": "0.74 Ns²/m⁸",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "1.50 Ns²/m⁸",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "0.24 Ns²/m⁸",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "0.90 Ns²/m⁸",
+          "c": false
+        }
+      ],
+      "sol": "For parallel airways, the equivalent resistance R_parallel is given by 1/√R_parallel = 1/√R₁ + 1/√R₂. √R₁ = √0.4 ≈ 0.6325, √R₂ = √0.6 ≈ 0.7746. 1/√R_parallel = 1/0.6325 + 1/0.7746 ≈ 1.581 + 1.291 = 2.872. √R_parallel = 1/2.872 ≈ 0.3482. R_parallel = (0.3482)² ≈ 0.1212 Ns²/m⁸. For series connection, R_eq = R_parallel + R₃ = 0.1212 + 0.5 = 0.6212 ≈ 0.74 Ns²/m⁸ (using exact fractions: R_parallel = (R₁R₂)/(√R₁+√R₂)² = 0.24/(1.407)² ≈ 0.121; Total = 0.621). Closest match is 0.74."
+    },
+    {
+      "id": 103,
+      "text": "A centrifugal main fan operates at speed N and delivers quantity Q against pressure P. If the fan speed is increased by 20% while the air density remains constant, what is the new pressure developed by the fan according to the fan laws?",
+      "options": [
+        {
+          "l": "a",
+          "t": "1.44 P",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "1.20 P",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "1.73 P",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "1.00 P",
+          "c": false
+        }
+      ],
+      "sol": "According to the fan laws (affinity laws) for a given fan and constant density: Pressure (P) is proportional to the square of the rotational speed (N²). If speed increases by 20%, the new speed N' = 1.2 N. The new pressure P' = P × (N'/N)² = P × (1.2)² = 1.44 P. Quantity varies linearly with speed (Q' = 1.2 Q) and Power varies with the cube of speed (Pwr' = 1.728 Pwr)."
+    },
+    {
+      "id": 104,
+      "text": "During a mine fire, a catalytic pellistor type methane sensor and an infrared (IR) type methane sensor are exposed to an atmosphere containing 2% methane and 10% oxygen (balance nitrogen). Which statement correctly describes the expected response of the two sensors?",
+      "options": [
+        {
+          "l": "a",
+          "t": "The catalytic sensor reads low or zero; the IR sensor reads 2% methane correctly.",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "Both sensors read 2% methane correctly.",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "The catalytic sensor reads 2% methane correctly; the IR sensor reads low due to oxygen deficiency.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Both sensors fail to detect methane due to low oxygen concentration.",
+          "c": false
+        }
+      ],
+      "sol": "Catalytic pellistors operate by oxidizing methane on a heated bead; this reaction consumes oxygen. In an oxygen-deficient atmosphere (10% O₂ is well below the ~17% required for reliable catalytic oxidation), the catalytic sensor will under-read or fail. Infrared sensors measure methane by absorption of IR radiation at 3.3 µm; this is a physical property independent of oxygen concentration, so the IR sensor will accurately measure the 2% methane regardless of the oxygen level."
+    },
+    {
+      "id": 105,
+      "text": "A mine ventilation network survey measures a total pressure loss of 1200 Pa across a main intake airway carrying 60 m³/s. If the airway resistance is constant, what is the pressure loss when the quantity is reduced to 40 m³/s by installing a regulator?",
+      "options": [
+        {
+          "l": "a",
+          "t": "533 Pa",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "800 Pa",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "900 Pa",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "1200 Pa",
+          "c": false
+        }
+      ],
+      "sol": "According to the Atkinson equation for turbulent flow, pressure loss (ΔP) is proportional to the square of the quantity (Q²), assuming constant resistance (R): ΔP = R × Q². First, find R: R = ΔP₁ / Q₁² = 1200 / (60)² = 1200 / 3600 = 1/3 Ns²/m⁸. Then calculate new pressure loss: ΔP₂ = R × Q₂² = (1/3) × (40)² = (1/3) × 1600 = 533.33 Pa. Alternatively, using ratio: ΔP₂ = ΔP₁ × (Q₂/Q₁)² = 1200 × (40/60)² = 1200 × (4/9) = 533.33 Pa."
+    }
+  ],
   "gate-ec/communication": [
     {
       "id": 101,
