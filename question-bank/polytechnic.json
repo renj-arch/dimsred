@@ -4979,6 +4979,1215 @@
       "id": 161,
       "q": 161,
       "section": "Polytechnic",
+      "text": "In the five-state process model, why can a process never move directly from the waiting state to the running state?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Because the event it was waiting for has not yet occurred, so it must return to the new state first.",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "Because completion of the event only makes the process ready, and the scheduler must still select it for the processor.",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "Because the process control block is discarded while the process waits and must be rebuilt before dispatch.",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "Because only a process that has been terminated can be dispatched again after an input-output request.",
+          "correct": false
+        }
+      ],
+      "solution": "Correct answer: Because completion of the event only makes the process ready, and the scheduler must still select it for the processor..",
+      "source": "course",
+      "lesson": "polytechnic/course/poly-computer/lesson-os-web.html"
+    },
+    {
+      "id": 162,
+      "q": 162,
+      "section": "Polytechnic",
+      "text": "Three processes arrive at time 0 in the order P1, P2 and P3 with CPU bursts of 8, 4 and 2 milliseconds. What is the average waiting time under non-preemptive shortest-job-first scheduling?",
+      "options": [
+        {
+          "label": "A",
+          "text": "20 / 3 ≈ 6.67 ms",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "8 / 3 ≈ 2.67 ms",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "4 ms",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "14 / 3 ≈ 4.67 ms",
+          "correct": false
+        }
+      ],
+      "solution": "Correct answer: 8 / 3 ≈ 2.67 ms.",
+      "source": "course",
+      "lesson": "polytechnic/course/poly-computer/lesson-os-web.html"
+    },
+    {
+      "id": 163,
+      "q": 163,
+      "section": "Polytechnic",
+      "text": "A user renames a file from report.pdf to report.txt. Why does the operating system still treat it as the same type of file?",
+      "options": [
+        {
+          "label": "A",
+          "text": "The extension is stored inside the inode and is updated automatically when the name changes.",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "The file's type is identified by its internal signature, or magic number, and the extension is only a naming convention.",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "The kernel rewrites the file header to match the new suffix during the rename operation.",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "The directory entry records the file type separately, so the extension is never used by any program.",
+          "correct": false
+        }
+      ],
+      "solution": "Correct answer: The file's type is identified by its internal signature, or magic number, and the extension is only a naming convention..",
+      "source": "course",
+      "lesson": "polytechnic/course/poly-computer/lesson-os-web.html"
+    },
+    {
+      "id": 164,
+      "q": 164,
+      "section": "Polytechnic",
+      "text": "A symbolic link named notes.txt points to the file draft.txt. If draft.txt is deleted, what happens to notes.txt?",
+      "options": [
+        {
+          "label": "A",
+          "text": "The data blocks are still reachable through notes.txt, because both names point to the same inode.",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "notes.txt becomes a dangling link, because it only holds a path and the target no longer exists.",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "notes.txt is automatically deleted by the kernel along with its target.",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "notes.txt is converted into a hard link to the freed inode.",
+          "correct": false
+        }
+      ],
+      "solution": "Correct answer: notes.txt becomes a dangling link, because it only holds a path and the target no longer exists..",
+      "source": "course",
+      "lesson": "polytechnic/course/poly-computer/lesson-os-web.html"
+    },
+    {
+      "id": 165,
+      "q": 165,
+      "section": "Polytechnic",
+      "text": "In the file allocation table (FAT) version of linked allocation, why is random access supported even though each block points to the next?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Each block stores the address of every other block in the file, so any block can be reached directly.",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "The pointers are collected into a separate table, so the chain can be followed in the table without reading each block from disk in turn.",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "The file allocation table stores the file's blocks contiguously, giving direct addressing.",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "The index block at the start of the file lists the address of each block.",
+          "correct": false
+        }
+      ],
+      "solution": "Correct answer: The pointers are collected into a separate table, so the chain can be followed in the table without reading each block from disk in turn..",
+      "source": "course",
+      "lesson": "polytechnic/course/poly-computer/lesson-os-web.html"
+    },
+    {
+      "id": 166,
+      "q": 166,
+      "section": "Polytechnic",
+      "text": "What is the primary function of the Virtual File System (VFS) abstraction layer in modern operating systems?",
+      "options": [
+        {
+          "label": "A",
+          "text": "To replace physical device controllers with direct memory-mapped input-output addresses.",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "To allow user applications to access multiple concurrent file system formats without changing their system calls.",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "To manage direct memory access (DMA) transfers between main memory and disk storage.",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "To ensure that all mounted file systems use the ext4 block allocation layout.",
+          "correct": false
+        }
+      ],
+      "solution": "Correct answer: To allow user applications to access multiple concurrent file system formats without changing their system calls..",
+      "source": "course",
+      "lesson": "polytechnic/course/poly-computer/lesson-os-web.html"
+    },
+    {
+      "id": 167,
+      "q": 167,
+      "section": "Polytechnic",
+      "text": "How does the SCAN disk scheduling algorithm differ from the LOOK algorithm regarding head movement?",
+      "options": [
+        {
+          "label": "A",
+          "text": "SCAN requires the read-write head to travel all the way to the physical edge cylinder (0 or max) before reversing, whereas LOOK reverses direction once it reaches the last request in that direction.",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "SCAN services requests in random order, whereas LOOK strictly follows a FIFO queue.",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "SCAN utilizes a direct memory access controller for head movement, whereas LOOK uses polling.",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "SCAN permits movement in only one direction, while LOOK allows bidirectional movement.",
+          "correct": false
+        }
+      ],
+      "solution": "Correct answer: SCAN requires the read-write head to travel all the way to the physical edge cylinder (0 or max) before reversing, whereas LOOK reverses direction once it reaches the last request in that direction..",
+      "source": "course",
+      "lesson": "polytechnic/course/poly-computer/lesson-os-web.html"
+    },
+    {
+      "id": 168,
+      "q": 168,
+      "section": "Polytechnic",
+      "text": "What is the result of deleting the original target file of a symbolic link compared to a hard link?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both the symbolic link and the hard link become completely inaccessible and are automatically deleted by the kernel.",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "The symbolic link remains functional and automatically updates its inode pointer to point to the parent directory.",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "The symbolic link is left dangling, whereas the hard link keeps the underlying inode data accessible until all reference links are removed.",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "The hard link becomes a dangling link, whereas the symbolic link retains the underlying block pointers.",
+          "correct": false
+        }
+      ],
+      "solution": "Correct answer: The symbolic link is left dangling, whereas the hard link keeps the underlying inode data accessible until all reference links are removed..",
+      "source": "course",
+      "lesson": "polytechnic/course/poly-computer/lesson-os-web.html"
+    },
+    {
+      "id": 169,
+      "q": 169,
+      "section": "Polytechnic",
+      "text": "How does setting the CSS box-sizing property to border-box alter the standard box model calculation for an element's total width?",
+      "options": [
+        {
+          "label": "A",
+          "text": "It forces the browser to add left and right margins to the specified width value.",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "It forces the browser to include padding and border within the specified width and height values.",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "It excludes padding from the element layout and applies it exclusively to adjacent margin areas.",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "It automatically converts the element layout from a block flow to a one-dimensional Flexbox row.",
+          "correct": false
+        }
+      ],
+      "solution": "Correct answer: It forces the browser to include padding and border within the specified width and height values..",
+      "source": "course",
+      "lesson": "polytechnic/course/poly-computer/lesson-os-web.html"
+    },
+    {
+      "id": 170,
+      "q": 170,
+      "section": "Polytechnic",
+      "text": "Which in-memory data structure contains a copy of the file control block and open counts for every currently opened file across all processes?",
+      "options": [
+        {
+          "label": "A",
+          "text": "The volume control block",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "The mount table",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "The system-wide open-file table",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "The per-process open-file table",
+          "correct": false
+        }
+      ],
+      "solution": "Correct answer: The system-wide open-file table.",
+      "source": "course",
+      "lesson": "polytechnic/course/poly-computer/lesson-os-web.html"
+    },
+    {
+      "id": 171,
+      "q": 171,
+      "section": "Polytechnic",
+      "text": "C was originally developed to write the Unix operating system. Which statement best explains the dual character this purpose gave the language?",
+      "options": [
+        {
+          "label": "A",
+          "text": "It is portable across processors with modest changes, yet the programmer remains responsible for addresses, sizes and lifetimes of objects.",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "It guarantees identical byte sizes for int and long on every processor, so memory layout never changes.",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "It hides memory addresses completely and performs all allocation automatically, like a virtual machine.",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "It is translated directly from source text to executable in a single step, avoiding separate tools.",
+          "correct": false
+        }
+      ],
+      "solution": "Correct answer: It is portable across processors with modest changes, yet the programmer remains responsible for addresses, sizes and lifetimes of objects..",
+      "source": "course",
+      "lesson": "polytechnic/course/poly-computer/lesson-programming-ds.html"
+    },
+    {
+      "id": 172,
+      "q": 172,
+      "section": "Polytechnic",
+      "text": "A C source file calls a function that is declared in a header but never defined in any linked object file or library. Which stage reports the error?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Preprocessor, because #include cannot find the function body.",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "Compiler, because it must see a definition before translating a call.",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "Linker, because the call remains an unresolved external reference after compilation.",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "Assembler, because machine code cannot encode an undefined symbol.",
+          "correct": false
+        }
+      ],
+      "solution": "Correct answer: Linker, because the call remains an unresolved external reference after compilation..",
+      "source": "course",
+      "lesson": "polytechnic/course/poly-computer/lesson-programming-ds.html"
+    },
+    {
+      "id": 173,
+      "q": 173,
+      "section": "Polytechnic",
+      "text": "In the expression (p != NULL && *p > 0), why is *p not evaluated when p is NULL?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Because && evaluates both operands left to right and discards the second result.",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "Because short-circuit evaluation skips the right operand of && when the left operand is false.",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "Because the dereference operator has higher precedence than && and is always evaluated first.",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "Because NULL is an unsigned integer and unsigned arithmetic wraps modulo 2^N.",
+          "correct": false
+        }
+      ],
+      "solution": "Correct answer: Because short-circuit evaluation skips the right operand of && when the left operand is false..",
+      "source": "course",
+      "lesson": "polytechnic/course/poly-computer/lesson-programming-ds.html"
+    },
+    {
+      "id": 174,
+      "q": 174,
+      "section": "Polytechnic",
+      "text": "In the standard iterative algorithm that reverses a singly linked list, why must a next pointer save cur's successor before cur's link is reversed to prev?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Because prev must always point to the original head so the list can be restored.",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "Because reversing cur's link overwrites the only forward reference to the remaining list, so the successor must be saved to advance.",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "Because the tail node's NULL link must be replaced with the new head before traversal begins.",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "Because the algorithm needs O(n) extra space to store every node's address.",
+          "correct": false
+        }
+      ],
+      "solution": "Correct answer: Because reversing cur's link overwrites the only forward reference to the remaining list, so the successor must be saved to advance..",
+      "source": "course",
+      "lesson": "polytechnic/course/poly-computer/lesson-programming-ds.html"
+    },
+    {
+      "id": 175,
+      "q": 175,
+      "section": "Polytechnic",
+      "text": "Why can a node in a doubly linked list be deleted in O(1) time when its address is known, while a singly linked list generally cannot?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Because the doubly linked node's previous pointer gives its predecessor directly, avoiding the O(n) search for the predecessor.",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "Because a doubly linked list stores nodes contiguously in memory, so offsets give the predecessor.",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "Because a doubly linked list uses a head pointer while a singly linked list does not.",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "Because a doubly linked list has no NULL terminator, so deletion never needs to check the end.",
+          "correct": false
+        }
+      ],
+      "solution": "Correct answer: Because the doubly linked node's previous pointer gives its predecessor directly, avoiding the O(n) search for the predecessor..",
+      "source": "course",
+      "lesson": "polytechnic/course/poly-computer/lesson-programming-ds.html"
+    },
+    {
+      "id": 176,
+      "q": 176,
+      "section": "Polytechnic",
+      "text": "Why is the magnetic core of a power transformer constructed from stacked thin laminations of silicon steel rather than a solid block of iron?",
+      "options": [
+        {
+          "label": "A",
+          "text": "To prevent massive eddy currents from circulating within the metal and causing severe thermal losses",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "To increase the mechanical weight of the machine so it remains firmly anchored to its foundation",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "To eliminate the need for an insulating mineral oil tank around the external casing",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "To ensure that the primary and secondary windings maintain direct electrical continuity",
+          "correct": false
+        }
+      ],
+      "solution": "Correct answer: To prevent massive eddy currents from circulating within the metal and causing severe thermal losses.",
+      "source": "course",
+      "lesson": "polytechnic/course/poly-electrical/lesson-machines.html"
+    },
+    {
+      "id": 177,
+      "q": 177,
+      "section": "Polytechnic",
+      "text": "What is the primary function of damper windings embedded in the rotor pole faces of a synchronous motor?",
+      "options": [
+        {
+          "label": "A",
+          "text": "To act like squirrel-cage induction motor windings that provide starting torque and enable the rotor to reach near-synchronous speed",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "To permanently supply direct current excitation to the rotating field poles under steady-state operation",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "To completely eliminate armature reaction effects and reduce synchronous reactance to zero",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "To allow the motor to operate at variable frequencies without needing any external cooling system",
+          "correct": false
+        }
+      ],
+      "solution": "Correct answer: To act like squirrel-cage induction motor windings that provide starting torque and enable the rotor to reach near-synchronous speed.",
+      "source": "course",
+      "lesson": "polytechnic/course/poly-electrical/lesson-machines.html"
+    },
+    {
+      "id": 178,
+      "q": 178,
+      "section": "Polytechnic",
+      "text": "How does an overexcited synchronous motor behave in an electrical power system with respect to reactive power flow?",
+      "options": [
+        {
+          "label": "A",
+          "text": "It draws leading reactive current from the supply and behaves essentially like a capacitor bank",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "It draws lagging reactive current from the supply and behaves like an inductive reactor",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "It consumes zero reactive power while operating strictly at unity power factor under all load conditions",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "It drops its rotor speed below synchronous speed to compensate for reactive power deficits",
+          "correct": false
+        }
+      ],
+      "solution": "Correct answer: It draws leading reactive current from the supply and behaves essentially like a capacitor bank.",
+      "source": "course",
+      "lesson": "polytechnic/course/poly-electrical/lesson-machines.html"
+    },
+    {
+      "id": 179,
+      "q": 179,
+      "section": "Polytechnic",
+      "text": "What analytical technique is utilized by engineers to account for both true leakage reactance and armature reaction effects in a synchronous generator?",
+      "options": [
+        {
+          "label": "A",
+          "text": "The synchronous impedance method using an equivalent synchronous reactance",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "The open-circuit core lamination hysteresis balancing formula",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "The direct current commutation and interpoles adjustment technique",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "The transformer galvanic isolation ratio calculation",
+          "correct": false
+        }
+      ],
+      "solution": "Correct answer: The synchronous impedance method using an equivalent synchronous reactance.",
+      "source": "course",
+      "lesson": "polytechnic/course/poly-electrical/lesson-machines.html"
+    },
+    {
+      "id": 180,
+      "q": 180,
+      "section": "Polytechnic",
+      "text": "What physical phenomenon occurs when alternating current flows through the primary winding of an operating transformer?",
+      "options": [
+        {
+          "label": "A",
+          "text": "It sets up a time-varying magnetic flux inside a high-permeability laminated iron core that links both windings",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "It creates direct electrical connection and galvanic continuity between the primary and secondary circuits",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "It generates massive eddy currents inside a solid iron block to maximize thermal heating",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "It forces the rotor to rotate at synchronous speed without requiring any alternating magnetic flux",
+          "correct": false
+        }
+      ],
+      "solution": "Correct answer: It sets up a time-varying magnetic flux inside a high-permeability laminated iron core that links both windings.",
+      "source": "course",
+      "lesson": "polytechnic/course/poly-electrical/lesson-machines.html"
+    },
+    {
+      "id": 181,
+      "q": 181,
+      "section": "Polytechnic",
+      "text": "Why is modulation necessary when transmitting baseband audio signals through free space?",
+      "options": [
+        {
+          "label": "A",
+          "text": "It reduces the required antenna length to a practical size and prevents spectral overlap when multiple signals are transmitted.",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "It increases the information bandwidth of the baseband signal so that digital compression is unnecessary.",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "It converts the digital data terminals into analog signals to completely eliminate propagation attenuation.",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "It ensures that the carrier frequency remains zero hertz to maximize signal power spectral density.",
+          "correct": false
+        }
+      ],
+      "solution": "Correct answer: It reduces the required antenna length to a practical size and prevents spectral overlap when multiple signals are transmitted..",
+      "source": "course",
+      "lesson": "polytechnic/course/poly-electronics/lesson-communication-instrumentation.html"
+    },
+    {
+      "id": 182,
+      "q": 182,
+      "section": "Polytechnic",
+      "text": "What is the consequence of overmodulation, where the modulation index m exceeds unity in standard amplitude modulation?",
+      "options": [
+        {
+          "label": "A",
+          "text": "The carrier frequency automatically shifts to match the upper sideband frequency.",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "Phase reversals occur in the carrier, leading to severe envelope distortion that makes faithful demodulation impossible.",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "The total transmitted power decreases below the unmodulated carrier power.",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "The required transmission bandwidth is reduced by half, improving spectral efficiency.",
+          "correct": false
+        }
+      ],
+      "solution": "Correct answer: Phase reversals occur in the carrier, leading to severe envelope distortion that makes faithful demodulation impossible..",
+      "source": "course",
+      "lesson": "polytechnic/course/poly-electronics/lesson-communication-instrumentation.html"
+    },
+    {
+      "id": 183,
+      "q": 183,
+      "section": "Polytechnic",
+      "text": "Which LTE multiplexing technique is used for the uplink to reduce the peak-to-average power ratio (PAPR) for mobile terminals?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Orthogonal Frequency Division Multiple Access (OFDMA)",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "Single Carrier Frequency Division Multiple Access (SC-FDMA)",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "Frequency Hopping Spread Spectrum (FHSS)",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "Direct Sequence Spread Spectrum (DSSS)",
+          "correct": false
+        }
+      ],
+      "solution": "Correct answer: Single Carrier Frequency Division Multiple Access (SC-FDMA).",
+      "source": "course",
+      "lesson": "polytechnic/course/poly-electronics/lesson-communication-instrumentation.html"
+    },
+    {
+      "id": 184,
+      "q": 184,
+      "section": "Polytechnic",
+      "text": "What is the primary function of an Erbium-Doped Fiber Amplifier (EDFA) in fiber optic communication?",
+      "options": [
+        {
+          "label": "A",
+          "text": "To convert optical signals into electrical signals for digital signal processing",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "To amplify 1550 nm optical signals directly in the optical domain without optical-electrical-optical regeneration",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "To eliminate chromatic dispersion and polarization mode dispersion across single-mode fiber",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "To multiplex 40 to 80 dense wavelength division channels onto a multimode fiber core",
+          "correct": false
+        }
+      ],
+      "solution": "Correct answer: To amplify 1550 nm optical signals directly in the optical domain without optical-electrical-optical regeneration.",
+      "source": "course",
+      "lesson": "polytechnic/course/poly-electronics/lesson-communication-instrumentation.html"
+    },
+    {
+      "id": 185,
+      "q": 185,
+      "section": "Polytechnic",
+      "text": "Why does Rayleigh scattering limit performance in optical fiber communications?",
+      "options": [
+        {
+          "label": "A",
+          "text": "It causes chromatic dispersion by forcing different wavelengths to travel at different propagation speeds.",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "It introduces loss proportional to the inverse fourth power of the wavelength (1/lambda to the power 4).",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "It creates modal dispersion in single-mode fiber due to core asymmetry.",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "It absorbs signal power near the 850 nm window due to intrinsic material impurities.",
+          "correct": false
+        }
+      ],
+      "solution": "Correct answer: It introduces loss proportional to the inverse fourth power of the wavelength (1/lambda to the power 4)..",
+      "source": "course",
+      "lesson": "polytechnic/course/poly-electronics/lesson-communication-instrumentation.html"
+    },
+    {
+      "id": 186,
+      "q": 186,
+      "section": "Polytechnic",
+      "text": "Which EMI coupling mechanism occurs through mutual inductance between current loops?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Conducted coupling through power lines, signal cables, and ground connections",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "Inductive (magnetic field) coupling via mutual inductance between current loops",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "Capacitive (electric field) coupling via stray mutual capacitance",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "Radiative coupling via electromagnetic wave propagation",
+          "correct": false
+        }
+      ],
+      "solution": "Correct answer: Inductive (magnetic field) coupling via mutual inductance between current loops.",
+      "source": "course",
+      "lesson": "polytechnic/course/poly-electronics/lesson-communication-instrumentation.html"
+    },
+    {
+      "id": 187,
+      "q": 187,
+      "section": "Polytechnic",
+      "text": "Why are 0.1 µF ceramic decoupling capacitors placed immediately adjacent to the power pins of every integrated circuit?",
+      "options": [
+        {
+          "label": "A",
+          "text": "To act as localized charge reservoirs for transient high-frequency currents, minimizing voltage droop and loop inductance on the power distribution network",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "To match transmission-line impedance and prevent ringing and overshoot in high-speed signals",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "To clamp kilovolt ESD spikes to safe rails before gate-oxide damage occurs",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "To maintain spacing three times the trace width and suppress crosstalk between traces",
+          "correct": false
+        }
+      ],
+      "solution": "Correct answer: To act as localized charge reservoirs for transient high-frequency currents, minimizing voltage droop and loop inductance on the power distribution network.",
+      "source": "course",
+      "lesson": "polytechnic/course/poly-electronics/lesson-communication-instrumentation.html"
+    },
+    {
+      "id": 188,
+      "q": 188,
+      "section": "Polytechnic",
+      "text": "What is the purpose of controlled-impedance routing with series source, parallel load, or Thevenin termination in a high-speed digital data acquisition system?",
+      "options": [
+        {
+          "label": "A",
+          "text": "To supply transient high-frequency currents locally and reduce power-distribution-network droop",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "To damp parasitic oscillations by presenting high resistive impedance at high frequencies",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "To prevent signal reflections, ringing, and overshoot on the transmission lines",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "To clamp electrostatic discharge spikes before they puncture gate oxides",
+          "correct": false
+        }
+      ],
+      "solution": "Correct answer: To prevent signal reflections, ringing, and overshoot on the transmission lines.",
+      "source": "course",
+      "lesson": "polytechnic/course/poly-electronics/lesson-communication-instrumentation.html"
+    },
+    {
+      "id": 189,
+      "q": 189,
+      "section": "Polytechnic",
+      "text": "How is crosstalk between adjacent PCB signal traces suppressed?",
+      "options": [
+        {
+          "label": "A",
+          "text": "By using Thevenin termination to match the power distribution network impedance",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "By maintaining spacing at least three times the trace width and interspersing grounded guard traces or reference planes",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "By placing ferrite beads in every signal trace to add high-frequency resistance",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "By clamping interference spikes with TVS diodes at each trace crossing",
+          "correct": false
+        }
+      ],
+      "solution": "Correct answer: By maintaining spacing at least three times the trace width and interspersing grounded guard traces or reference planes.",
+      "source": "course",
+      "lesson": "polytechnic/course/poly-electronics/lesson-communication-instrumentation.html"
+    },
+    {
+      "id": 190,
+      "q": 190,
+      "section": "Polytechnic",
+      "text": "Why are shielded metal enclosures fitted with conductive gaskets and honeycomb ventilation panels?",
+      "options": [
+        {
+          "label": "A",
+          "text": "To provide localized charge reservoirs beside integrated-circuit power pins",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "To terminate high-speed transmission lines and prevent ringing and overshoot",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "To clamp human-body-model ESD discharges exceeding several kilovolts to safe rails",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "To maintain electromagnetic shielding effectiveness across a broad frequency spectrum while sealing seams and providing ventilation",
+          "correct": true
+        }
+      ],
+      "solution": "Correct answer: To maintain electromagnetic shielding effectiveness across a broad frequency spectrum while sealing seams and providing ventilation.",
+      "source": "course",
+      "lesson": "polytechnic/course/poly-electronics/lesson-communication-instrumentation.html"
+    },
+    {
+      "id": 191,
+      "q": 191,
+      "section": "Polytechnic",
+      "text": "Why are foundry shrink rules proportionally longer than standard measuring scales when laying out a pattern?",
+      "options": [
+        {
+          "label": "A",
+          "text": "They compensate for the volumetric contraction of the sand mould during pouring.",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "They allow for the extra metal removed later during machining and grinding.",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "They are oversized so that the pattern dimensions, after the metal contracts from freezing to room temperature, yield the correct final casting size.",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "They account for the draft angle added to vertical pattern faces for easy withdrawal.",
+          "correct": false
+        }
+      ],
+      "solution": "Correct answer: They are oversized so that the pattern dimensions, after the metal contracts from freezing to room temperature, yield the correct final casting size..",
+      "source": "course",
+      "lesson": "polytechnic/course/poly-metallurgy/lesson-foundry-welding.html"
+    },
+    {
+      "id": 192,
+      "q": 192,
+      "section": "Polytechnic",
+      "text": "Why is a chill (a metal insert) placed in a mould cavity at a heavy section of a casting?",
+      "options": [
+        {
+          "label": "A",
+          "text": "To supply extra liquid metal to compensate for solidification contraction in the riser.",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "To extract heat rapidly from the heavy section so that it solidifies first, helping establish directional solidification towards the riser and preventing shrinkage cavities.",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "To trap gas bubbles escaping from the moulding sand before they enter the metal stream.",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "To reduce the draft allowance needed on the vertical faces of the pattern.",
+          "correct": false
+        }
+      ],
+      "solution": "Correct answer: To extract heat rapidly from the heavy section so that it solidifies first, helping establish directional solidification towards the riser and preventing shrinkage cavities..",
+      "source": "course",
+      "lesson": "polytechnic/course/poly-metallurgy/lesson-foundry-welding.html"
+    },
+    {
+      "id": 193,
+      "q": 193,
+      "section": "Polytechnic",
+      "text": "Cold cracks such as hydrogen-induced delayed cracking in a weld typically form hours or days after the weld has cooled because they require the combined presence of:",
+      "options": [
+        {
+          "label": "A",
+          "text": "trapped slag droplets, an undercut notch and a single-pass weld bead.",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "high preheat temperature, low restraint and coarse pearlite in the weld metal.",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "inadequate shielding gas, wet electrodes and a high travel speed alone.",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "diffusible hydrogen, high tensile residual stress and a brittle martensitic microstructure in the heat-affected zone.",
+          "correct": true
+        }
+      ],
+      "solution": "Correct answer: diffusible hydrogen, high tensile residual stress and a brittle martensitic microstructure in the heat-affected zone..",
+      "source": "course",
+      "lesson": "polytechnic/course/poly-metallurgy/lesson-foundry-welding.html"
+    },
+    {
+      "id": 194,
+      "q": 194,
+      "section": "Polytechnic",
+      "text": "In magnetic particle testing of a ferromagnetic casting, how is an otherwise invisible surface crack revealed?",
+      "options": [
+        {
+          "label": "A",
+          "text": "The discontinuity distorts internal magnetic flux lines, producing a leakage field that attracts applied iron particles and forms a visible indication.",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "A fluorescent dye is drawn into the crack by capillary action and viewed under ultraviolet light.",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "High-frequency sound waves reflect from the crack back to a piezoelectric transducer.",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "Gamma rays from an iridium-192 source cast the shadow of the crack onto radiographic film.",
+          "correct": false
+        }
+      ],
+      "solution": "Correct answer: The discontinuity distorts internal magnetic flux lines, producing a leakage field that attracts applied iron particles and forms a visible indication..",
+      "source": "course",
+      "lesson": "polytechnic/course/poly-metallurgy/lesson-foundry-welding.html"
+    },
+    {
+      "id": 195,
+      "q": 195,
+      "section": "Polytechnic",
+      "text": "Why must core sand possess good collapsibility in foundry practice?",
+      "options": [
+        {
+          "label": "A",
+          "text": "So that the core can resist the buoyant force of the molten metal and stay positioned during pouring.",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "So that gases generated by the binder can escape easily through the mould walls.",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "So that the core disintegrates readily after the casting solidifies, allowing it to be removed and reducing the risk of hot tearing or cracking of the shrinking casting.",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "So that the core surface can withstand the high pouring temperature without fusing with the metal.",
+          "correct": false
+        }
+      ],
+      "solution": "Correct answer: So that the core disintegrates readily after the casting solidifies, allowing it to be removed and reducing the risk of hot tearing or cracking of the shrinking casting..",
+      "source": "course",
+      "lesson": "polytechnic/course/poly-metallurgy/lesson-foundry-welding.html"
+    },
+    {
+      "id": 196,
+      "q": 196,
+      "section": "Polytechnic",
+      "text": "In sand moulds, Chvorinov's rule is ts = B(V/A)^n with n ≈ 2. If a riser modulus is 1.2 times the casting-section modulus as in Heuvers' rule, what is the approximate solidification-time ratio, riser : casting, for the same mould-metal system?",
+      "options": [
+        {
+          "label": "A",
+          "text": "1.20 : 1, because time is proportional to modulus",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "1.44 : 1, because time varies as modulus squared",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "2.00 : 1, because the exponent n is taken as 2",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "0.83 : 1, because the larger riser loses heat faster",
+          "correct": false
+        }
+      ],
+      "solution": "Correct answer: 1.44 : 1, because time varies as modulus squared.",
+      "source": "course",
+      "lesson": "polytechnic/course/poly-metallurgy/lesson-foundry-welding.html"
+    },
+    {
+      "id": 197,
+      "q": 197,
+      "section": "Polytechnic",
+      "text": "For a steel of higher carbon equivalent, why is preheating before welding used to reduce hydrogen-cracking risk in the heat-affected zone?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Preheat slows cooling and increases t8/5 from 800°C to 500°C, reducing hard HAZ formation",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "Preheat shortens t8/5 so the HAZ cools rapidly below 500°C",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "Preheat lowers the carbon equivalent of the steel composition",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "Preheat increases the cooling rate and raises HAZ hardness",
+          "correct": false
+        }
+      ],
+      "solution": "Correct answer: Preheat slows cooling and increases t8/5 from 800°C to 500°C, reducing hard HAZ formation.",
+      "source": "course",
+      "lesson": "polytechnic/course/poly-metallurgy/lesson-foundry-welding.html"
+    },
+    {
+      "id": 198,
+      "q": 198,
+      "section": "Polytechnic",
+      "text": "After ladle degassing of steel, why is a quiet, shrouded transfer to the mould essential to obtain a sound casting?",
+      "options": [
+        {
+          "label": "A",
+          "text": "To increase turbulence so that slag is mixed back into the metal",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "To raise hydrogen pickup so flakes form uniformly",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "To permit prolonged holding so the metal cools before pouring",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "To limit reoxidation and renewed gas pickup, since hydrogen can cause internal flakes or cracking",
+          "correct": true
+        }
+      ],
+      "solution": "Correct answer: To limit reoxidation and renewed gas pickup, since hydrogen can cause internal flakes or cracking.",
+      "source": "course",
+      "lesson": "polytechnic/course/poly-metallurgy/lesson-foundry-welding.html"
+    },
+    {
+      "id": 199,
+      "q": 199,
+      "section": "Polytechnic",
+      "text": "A fabricated member is given thermal stress-relief post-weld heat treatment after welding. What improvement can reliably be expected, and what limitation remains?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Distortion is fully reversed, but residual stress remains unchanged",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "Residual stress is relaxed and hard HAZ is tempered, but a distorted shape is not reliably restored",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "Both distortion and residual stress are eliminated, so dimensional checks are unnecessary",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "Residual stress rises to yield strength, while angular distortion disappears",
+          "correct": false
+        }
+      ],
+      "solution": "Correct answer: Residual stress is relaxed and hard HAZ is tempered, but a distorted shape is not reliably restored.",
+      "source": "course",
+      "lesson": "polytechnic/course/poly-metallurgy/lesson-foundry-welding.html"
+    },
+    {
+      "id": 200,
+      "q": 200,
+      "section": "Polytechnic",
       "text": "In general workshop safety, which of the following is prohibited because it presents an entanglement hazard with rotating spindles, drills, and lathe chucks?",
       "options": [
         {
@@ -5007,8 +6216,8 @@
       "lesson": "polytechnic/course/workshop/lesson-basic-engineering-practices.html"
     },
     {
-      "id": 162,
-      "q": 162,
+      "id": 201,
+      "q": 201,
       "section": "Polytechnic",
       "text": "On a centre lathe, why must the chuck key never be left in the chuck?",
       "options": [
@@ -5038,8 +6247,8 @@
       "lesson": "polytechnic/course/workshop/lesson-basic-engineering-practices.html"
     },
     {
-      "id": 163,
-      "q": 163,
+      "id": 202,
+      "q": 202,
       "section": "Polytechnic",
       "text": "According to the fire prevention guidance, which type of fire extinguisher is specified for electrical fires?",
       "options": [
@@ -5069,8 +6278,8 @@
       "lesson": "polytechnic/course/workshop/lesson-basic-engineering-practices.html"
     },
     {
-      "id": 164,
-      "q": 164,
+      "id": 203,
+      "q": 203,
       "section": "Polytechnic",
       "text": "Which comparator uses a twisted metal strip as a torsion spring and achieves magnification of 5000× with 0.5 µm resolution?",
       "options": [
@@ -5100,8 +6309,8 @@
       "lesson": "polytechnic/course/workshop/lesson-basic-engineering-practices.html"
     },
     {
-      "id": 165,
-      "q": 165,
+      "id": 204,
+      "q": 204,
       "section": "Polytechnic",
       "text": "Why does a coordinate measuring machine (CMM) operate in a temperature-controlled metrology lab at 20°C ± 1°C?",
       "options": [
@@ -5131,8 +6340,8 @@
       "lesson": "polytechnic/course/workshop/lesson-basic-engineering-practices.html"
     },
     {
-      "id": 166,
-      "q": 166,
+      "id": 205,
+      "q": 205,
       "section": "Polytechnic",
       "text": "Which tool wear mechanism produces deep crater wear on the rake face by atomic migration from the tool into the moving chip at elevated temperature?",
       "options": [
@@ -5162,8 +6371,8 @@
       "lesson": "polytechnic/course/workshop/lesson-basic-engineering-practices.html"
     },
     {
-      "id": 167,
-      "q": 167,
+      "id": 206,
+      "q": 206,
       "section": "Polytechnic",
       "text": "In cutting fluid chemistry, which type of fluid is reserved for heavy-duty, low-speed operations such as broaching and deep-hole drilling because superior lubricity is more important than cooling capacity?",
       "options": [
@@ -5193,8 +6402,8 @@
       "lesson": "polytechnic/course/workshop/lesson-basic-engineering-practices.html"
     },
     {
-      "id": 168,
-      "q": 168,
+      "id": 207,
+      "q": 207,
       "section": "Polytechnic",
       "text": "In cutting force decomposition using a dynamometer, which component acts in the direction of cutting velocity and accounts for approximately 70% to 80% of total power consumed during machining?",
       "options": [
@@ -5224,8 +6433,8 @@
       "lesson": "polytechnic/course/workshop/lesson-basic-engineering-practices.html"
     },
     {
-      "id": 169,
-      "q": 169,
+      "id": 208,
+      "q": 208,
       "section": "Polytechnic",
       "text": "How does electrical discharge machining remove material from the workpiece?",
       "options": [
@@ -5255,8 +6464,8 @@
       "lesson": "polytechnic/course/workshop/lesson-basic-engineering-practices.html"
     },
     {
-      "id": 170,
-      "q": 170,
+      "id": 209,
+      "q": 209,
       "section": "Polytechnic",
       "text": "On the Abbott-Firestone material ratio curve used in areal surface metrology, which parameter represents the core functional zone that acts as the load-bearing plateau supporting service loads?",
       "options": [
@@ -5286,8 +6495,8 @@
       "lesson": "polytechnic/course/workshop/lesson-basic-engineering-practices.html"
     },
     {
-      "id": 171,
-      "q": 171,
+      "id": 210,
+      "q": 210,
       "section": "Polytechnic",
       "text": "Which workshop discipline is described as shaping metal using heat and force?",
       "options": [
@@ -5317,8 +6526,8 @@
       "lesson": "polytechnic/course/workshop/lesson-basic-workshop.html"
     },
     {
-      "id": 172,
-      "q": 172,
+      "id": 211,
+      "q": 211,
       "section": "Polytechnic",
       "text": "According to the comparison table, which discipline is correctly paired with its key tools?",
       "options": [
@@ -5348,8 +6557,8 @@
       "lesson": "polytechnic/course/workshop/lesson-basic-workshop.html"
     },
     {
-      "id": 173,
-      "q": 173,
+      "id": 212,
+      "q": 212,
       "section": "Polytechnic",
       "text": "A welder uses arc welding at 150 amps and 25 volts. The weld length is 10 cm and the weld is completed in 2 minutes. What is the welding speed?",
       "options": [
@@ -5379,8 +6588,8 @@
       "lesson": "polytechnic/course/workshop/lesson-basic-workshop.html"
     },
     {
-      "id": 174,
-      "q": 174,
+      "id": 213,
+      "q": 213,
       "section": "Polytechnic",
       "text": "What is the microstructural mechanism of quenching carbon steel from the austenitic zone?",
       "options": [
@@ -5410,8 +6619,8 @@
       "lesson": "polytechnic/course/workshop/lesson-basic-workshop.html"
     },
     {
-      "id": 175,
-      "q": 175,
+      "id": 214,
+      "q": 214,
       "section": "Polytechnic",
       "text": "A high-carbon steel tool bit has a Brinell Hardness Number (BHN) of 200 initially. Quenching elevates its hardness to 720 BHN. Subsequent tempering at 300 degrees Celsius reduces the hardness by 25 percent from the quenched state. What is the final hardness of the tool bit in BHN?",
       "options": [
@@ -5441,8 +6650,8 @@
       "lesson": "polytechnic/course/workshop/lesson-basic-workshop.html"
     },
     {
-      "id": 176,
-      "q": 176,
+      "id": 215,
+      "q": 215,
       "section": "Polytechnic",
       "text": "In a comparative analysis of workshop forming and joining disciplines, what is the primary limitation of smithy (forging)?",
       "options": [
@@ -5472,8 +6681,8 @@
       "lesson": "polytechnic/course/workshop/lesson-basic-workshop.html"
     },
     {
-      "id": 177,
-      "q": 177,
+      "id": 216,
+      "q": 216,
       "section": "Polytechnic",
       "text": "Why is the heat-affected zone (HAZ) in welded structures considered a critical vulnerability?",
       "options": [
@@ -5503,8 +6712,8 @@
       "lesson": "polytechnic/course/workshop/lesson-basic-workshop.html"
     },
     {
-      "id": 178,
-      "q": 178,
+      "id": 217,
+      "q": 217,
       "section": "Polytechnic",
       "text": "In a workshop workstation, which component provides volatile, high-speed temporary storage for data currently in use, so its contents vanish when power is lost?",
       "options": [
@@ -5534,8 +6743,8 @@
       "lesson": "polytechnic/course/workshop/lesson-digital-workplace.html"
     },
     {
-      "id": 179,
-      "q": 179,
+      "id": 218,
+      "q": 218,
       "section": "Polytechnic",
       "text": "A barcode scanner and a label maker are connected to a workshop computer. What must be properly installed to ensure seamless communication between these peripherals and the host operating system?",
       "options": [
@@ -5565,8 +6774,8 @@
       "lesson": "polytechnic/course/workshop/lesson-digital-workplace.html"
     },
     {
-      "id": 180,
-      "q": 180,
+      "id": 219,
+      "q": 219,
       "section": "Polytechnic",
       "text": "According to BIS SP 46:2003, which line type and thickness represents the visible outlines and edges of an object in an engineering drawing?",
       "options": [
@@ -5596,8 +6805,8 @@
       "lesson": "polytechnic/course/workshop/lesson-drafting-practices.html"
     },
     {
-      "id": 181,
-      "q": 181,
+      "id": 220,
+      "q": 220,
       "section": "Polytechnic",
       "text": "In Third-Angle Projection, where is the Top View positioned relative to the Front View on the drawing sheet?",
       "options": [
@@ -5627,8 +6836,8 @@
       "lesson": "polytechnic/course/workshop/lesson-drafting-practices.html"
     },
     {
-      "id": 182,
-      "q": 182,
+      "id": 221,
+      "q": 221,
       "section": "Polytechnic",
       "text": "When dimensioning a feature in a CAD environment using Paper Space (Layout) with Annotation Scaling, where does the dimension text height definition reside, and what does the CAD system calculate automatically?",
       "options": [
@@ -5658,8 +6867,8 @@
       "lesson": "polytechnic/course/workshop/lesson-drafting-practices.html"
     },
     {
-      "id": 183,
-      "q": 183,
+      "id": 222,
+      "q": 222,
       "section": "Polytechnic",
       "text": "Which STEP Application Protocol is commonly used for mechanical design data exchange, preserving topology, geometry, assembly structure, and PMI?",
       "options": [
@@ -5689,8 +6898,8 @@
       "lesson": "polytechnic/course/workshop/lesson-drafting-practices.html"
     },
     {
-      "id": 184,
-      "q": 184,
+      "id": 223,
+      "q": 223,
       "section": "Polytechnic",
       "text": "In an Assembly Drawing Bill of Materials (BOM) compliant with Section 6.4 standards, a purchased standard component (e.g., a bearing) and a custom fabricated part will differ in which specific BOM column entry?",
       "options": [
