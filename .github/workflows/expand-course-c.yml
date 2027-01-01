@@ -234,7 +234,7 @@ jobs:
           EXPAND_SKIP_EXAMS: ${{ (github.event.inputs.focus || 'all') == 'upsc' && 'neet,jee,ctet,gate,agniveer,rbi,cgl,nda,cds,clat,english,apfc,ibps-po,sbi-clerk,ssc-gd,rrb-station-master' || '' }}
         run: |
           node scripts/repair-course-data-markers.js || true
-          KEYS=$(node scripts/course-lane.js --lane 2 --lanes 4 --limit 20)
+          KEYS=$(node scripts/course-lane.js --lane 2 --lanes 8 --limit 20)
           if [ -z "$KEYS" ]; then
             echo "::notice title=Lane 2 complete::No lesson under target is left in this lane's slice."
             exit 0
