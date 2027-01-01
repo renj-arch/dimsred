@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T06:44:52.123Z",
+  "updatedAt": "2027-01-01T20:25:55.935Z",
   "note": "Original methods from the Vlymbooq Research Team. Every published method is checked against an independent solve. \"Original\" means original to this lab; no world-first claim is made.",
   "solutions": [
     {
@@ -62416,6 +62416,1006 @@
       "note": "",
       "model": "qwen3.5:9b",
       "generatedAt": "2027-01-01T06:44:52.112Z"
+    },
+    {
+      "id": "66081959824a2ce8",
+      "exam": "ssc-gd",
+      "paperSlug": "full-2027-01-01-ssc-gd-cbt",
+      "paperTitle": "SSC GD Constable — Computer Based Test (Full Paper)",
+      "paperPath": "ssc-gd/mock-tests/full-2027-01-01-ssc-gd-cbt.html",
+      "paperFile": "full-2027-01-01-ssc-gd-cbt.json",
+      "questionNumber": 1,
+      "section": "General Intelligence & Reasoning",
+      "question": "In a railway reservation system, a four-letter coach code is generated as follows: each letter is shifted by its position in the word—consonants forward, vowels backward—with wrap-around in the alphabet; if the shifted letter is a vowel, it is replaced by the next consonant; finally, the four letters are written in reverse order. What is the code for TEAM?",
+      "options": [
+        {
+          "label": "A",
+          "text": "QXCV",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "QDGV",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "QXCU",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "VXCQ",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "B",
+      "verified": false,
+      "answerAgreesWithKey": false,
+      "canonicalSteps": [
+        "Identify letters in TEAM: T (pos1, consonant), E (pos2, vowel), A (pos3, vowel), M (pos4, consonant).",
+        "Shift each by its position: T+1=U, E-2=C, A-3=X (wrap), M+4=Q.",
+        "Replace vowels with next consonant: U->V (U is vowel), C stays, X stays, Q stays. Result: V, C, X, Q.",
+        "Reverse the four letters: Q, X, C, V -> QXCV.",
+        "Wait, check options: QXCV is option A, but my result is QXCV. Let me re-evaluate step 2 carefully.",
+        "Re-evaluate shifts: T(20)+1=21=U. E(5)-2=3=C. A(1)-3=-2+26=24=X. M(13)+4=17=Q. Letters: U, C, X, Q. U is vowel -> next consonant V. Others consonants. Sequence: V, C, X, Q. Reverse: Q, X, C, V = QXCV. Option A."
+      ],
+      "verifierCheck": "Positions 1-4 for TEAM. T (consonant, 20) + 1 = 21 = U, a vowel, so replaced by next consonant V. E (vowel, 5) - 2 = 3 = C, already a consonant. A (vowel, 1) - 3 = -2, wrap-around gives 24 = X, a consonant. M (consonant, 13) + 4 = 17 = Q, a consonant. This yields V, C, X, Q; reversing the four letters gives Q, X, C, V = QXCV, matching option A. (Note: this assumes positions are counted 1-indexed from the left, the standard reading; the option QXCV confirms this interpretation.)",
+      "roles": {
+        "solver": "Logician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Reverse Decode Options",
+          "idea": "Reverse the final step on each option, then check first letter against T using vowel/consonant rule to eliminate 3 options instantly",
+          "kind": "insight",
+          "seconds": 8,
+          "steps": [
+            "Reverse each option: A→VCXQ B→VGDQ C→UCXQ D→QCXV",
+            "Check 1st letter of reversed code (position 1, odd→consonant forward): T(20)+1=21=U(vowel)→next consonant V",
+            "Only option B reversed starts with V (VGDQ); others start with V? Wait: A:V, B:V, C:U, D:Q. C and D eliminated.",
+            "Check 2nd letter (position 2, even→vowel backward): E(5)-2=3=C. Option A has C, B has G. Only A matches so far.",
+            "Check 3rd letter (position 3, odd→consonant forward): A(1)+3=4=D. Option A has X, B has D. Only B matches.",
+            "Option B fully verifies: 4th letter M(13)+4=17=Q. Reversed B=VGDQ matches."
+          ]
+        },
+        {
+          "name": "Forward Encode + Quick Match",
+          "idea": "Encode TEAM step-by-step but stop early when a mismatch with options appears; only 3-4 ops needed",
+          "kind": "shortcut",
+          "seconds": 12,
+          "steps": [
+            "Pos1 T(consonant)+1=U(vowel)→next consonant V",
+            "Pos2 E(vowel)-2=C",
+            "Pos3 A(vowel)-3=X(wrap: 1-3=-2+26=24)",
+            "Pos4 M(consonant)+4=Q",
+            "Intermediate: V C X Q → Reverse → Q X C V",
+            "Scan options: only B starts with Q and has XC in middle"
+          ]
+        }
+      ],
+      "status": "review",
+      "note": "The Scientist and Verifier disagreed; this method is kept for review, not published as verified.",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2027-01-01T20:06:47.441Z"
+    },
+    {
+      "id": "4fb0f5f9f224d324",
+      "exam": "ssc-gd",
+      "paperSlug": "full-2027-01-01-ssc-gd-cbt",
+      "paperTitle": "SSC GD Constable — Computer Based Test (Full Paper)",
+      "paperPath": "ssc-gd/mock-tests/full-2027-01-01-ssc-gd-cbt.html",
+      "paperFile": "full-2027-01-01-ssc-gd-cbt.json",
+      "questionNumber": 2,
+      "section": "General Intelligence & Reasoning",
+      "question": "In a certain code language, each consonant is replaced by the letter two places ahead in the English alphabet, and each vowel is replaced by the letter three places ahead. How is the word 'MANGO' coded?",
+      "options": [
+        {
+          "label": "A",
+          "text": "ODPIR",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "OCPIQ",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "PCQJQ",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "NDOHR",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "M is a consonant, +2 gives O",
+        "A is a vowel, +3 gives D",
+        "N is a consonant, +2 gives P",
+        "G is a consonant, +2 gives I",
+        "O is a vowel, +3 gives R",
+        "MANGO becomes ODPIR, which is option A"
+      ],
+      "verifierCheck": "M is a consonant, +2 = O; A is a vowel, +3 = D; N is a consonant, +2 = P; G is a consonant, +2 = I; O is a vowel, +3 = R, giving ODPIR, which is option A.",
+      "roles": {
+        "solver": "Logician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Vowel D Invariant",
+          "idea": "One necessary letter check removes half the options instantly",
+          "kind": "invariant",
+          "seconds": 5,
+          "steps": [
+            "Pos2 in MANGO is A, a vowel, so shift +3: A->B->C->D; correct code must have D there.",
+            "B and C have C at pos2, so both are out; A and D remain.",
+            "Pos1 M is a consonant, +2: M->N->O, but D begins with N while A begins with O.",
+            "Survivor is option A."
+          ],
+          "visual": "Pos  1 2 3 4 5\nWord M A N G O\nNeed ? D ? ? ?\nA:   O D P I R\nD:   N D O H R"
+        },
+        {
+          "name": "Shift Trap Pattern",
+          "idea": "First CV pair must show +2 then +3; only one option does",
+          "kind": "insight",
+          "seconds": 8,
+          "steps": [
+            "M,A are consonant then vowel, so their shifts must be the ordered pair (+2,+3).",
+            "Option starts: A=OD (+2,+3), B=OC (+2,+2), C=PC (+3,+2), D=ND (+1,+3).",
+            "Only A matches the ordered pair, so answer A without coding the rest."
+          ],
+          "visual": "MA -> OD = +2,+3 correct\nOC uniform, PC reversed, ND is +1,+3"
+        },
+        {
+          "name": "23223 Chant Coding",
+          "idea": "Chant the shift pattern for CVCCV before applying it",
+          "kind": "mnemonic",
+          "seconds": 12,
+          "steps": [
+            "MANGO by type is C V C C V, so chant shifts 2-3-2-2-3.",
+            "Apply: M+2=O, A+3=D, N+2=P, G+2=I, O+3=R.",
+            "Read off ODPIR, option A."
+          ],
+          "visual": "C V C C V\n2 3 2 2 3\nM->O A->D N->P G->I O->R"
+        },
+        {
+          "name": "Alphabet Number Shift",
+          "idea": "Known alphabet positions remove counting-skip errors",
+          "kind": "shortcut",
+          "seconds": 16,
+          "steps": [
+            "Use positions M13 A1 N14 G7 O15 with shifts +2,+3,+2,+2,+3.",
+            "13+2=15=O, 1+3=4=D, 14+2=16=P, 7+2=9=I, 15+3=18=R.",
+            "Code reads ODPIR = option A."
+          ],
+          "visual": "13+2  1+3  14+2  7+2  15+3\n 15    4    16    9    18\n  O    D    P     I    R"
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2027-01-01T20:07:29.262Z"
+    },
+    {
+      "id": "925f6a775578b84b",
+      "exam": "ssc-gd",
+      "paperSlug": "full-2027-01-01-ssc-gd-cbt",
+      "paperTitle": "SSC GD Constable — Computer Based Test (Full Paper)",
+      "paperPath": "ssc-gd/mock-tests/full-2027-01-01-ssc-gd-cbt.html",
+      "paperFile": "full-2027-01-01-ssc-gd-cbt.json",
+      "questionNumber": 3,
+      "section": "General Intelligence & Reasoning",
+      "question": "In a certain code, the word TRAIN is coded as VTPKC. Following the same rule, what is the code for PLANT?",
+      "options": [
+        {
+          "label": "A",
+          "text": "UQOMB",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "BMOQU",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "UOBMQ",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "VRPNC",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "D",
+      "verified": true,
+      "answerAgreesWithKey": false,
+      "canonicalSteps": [
+        "TRAIN letters shifted by +2 are V,T,C,K,P; in descending alphabetical order this is VTPKC.",
+        "PLANT letters in descending alphabetical order are T,P,N,L,A.",
+        "Shifting each by +2 gives V,R,P,N,C.",
+        "This matches option D."
+      ],
+      "verifierCheck": "TRAIN sorted in descending alphabetical order is T,R,N,I,A; shifting each letter forward by 2 gives V,T,P,K,C, which is VTPKC as given. Applying the same rule to PLANT, descending order is T,P,N,L,A, and +2 to each gives V,R,P,N,C, i.e. VRPNC, option D.",
+      "roles": {
+        "solver": "Logician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Largest letter leads",
+          "idea": "Check only the leading coded letter against the largest word letter",
+          "kind": "shortcut",
+          "seconds": 5,
+          "steps": [
+            "In TRAIN the largest letter T maps to V, and V begins the code.",
+            "Positional +2 for PLANT would begin with P+2=R, but no option starts with R.",
+            "Largest-first therefore requires PLANT's largest letter T+2=V at the front.",
+            "Only option D starts with V; A, B and C start with U, B and U."
+          ],
+          "visual": "First letters: A=U  B=B  C=U  D=V\nRequired first letter: T+2 = V"
+        },
+        {
+          "name": "Plus-two letter set",
+          "idea": "Uniform +2 shift fixes the exact letter inventory regardless of order",
+          "kind": "invariant",
+          "seconds": 11,
+          "steps": [
+            "Every letter in VTPKC is a TRAIN letter shifted +2, so the letter multiset is preserved.",
+            "PLANT shifted +2 has the multiset {R, N, C, P, V}.",
+            "Options A, B and C contain outside letters such as U, Q, O, M or B.",
+            "Only D, VRPNC, uses exactly {R, N, C, P, V}."
+          ],
+          "visual": "PLANT+2 inventory: {R,N,C,P,V}\nA UQOMB x  B BMOQU x  C UOBMQ x  D VRPNC ok"
+        },
+        {
+          "name": "Descending order plus two",
+          "idea": "Decoding the example reveals sorted letters before the +2 shift",
+          "kind": "insight",
+          "seconds": 18,
+          "steps": [
+            "Subtract 2 from VTPKC to get TRNIA: V->T, T->R, P->N, K->I, C->A.",
+            "TRNIA is TRAIN in descending alphabetical order T>R>N>I>A, so sort first, then shift +2.",
+            "PLANT in descending order is T P N L A.",
+            "Shift +2: T->V, P->R, N->P, L->N, A->C gives VRPNC, option D."
+          ],
+          "visual": "TRAIN -> TRNIA -> +2 -> VTPKC\nPLANT -> TPNLA -> +2 -> VRPNC"
+        }
+      ],
+      "status": "review",
+      "note": "The lab answer differs from the answer key in the paper; kept for review.",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2027-01-01T20:09:25.978Z"
+    },
+    {
+      "id": "78ed250f07fe24f4",
+      "exam": "ssc-gd",
+      "paperSlug": "full-2027-01-01-ssc-gd-cbt",
+      "paperTitle": "SSC GD Constable — Computer Based Test (Full Paper)",
+      "paperPath": "ssc-gd/mock-tests/full-2027-01-01-ssc-gd-cbt.html",
+      "paperFile": "full-2027-01-01-ssc-gd-cbt.json",
+      "questionNumber": 4,
+      "section": "General Intelligence & Reasoning",
+      "question": "Five friends — Arun, Bina, Chetan, Divya, and Esha — each bought a different number of mangoes from a market. The numbers of mangoes are five consecutive integers and their total is 75. The following information is known: 1. Arun bought more mangoes than Bina but fewer than Chetan. 2. Esha bought more mangoes than Divya. 3. The person who bought the most mangoes is not Chetan. 4. The person who bought the least mangoes is not Bina. 5. Chetan bought more mangoes than Divya. Who bought the second highest number of mangoes?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Arun",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "Bina",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "Chetan",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "Divya",
+          "correct": false
+        }
+      ],
+      "key": "C",
+      "answer": "C",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Five consecutive integers summing to 75 are 13,14,15,16,17, so ranks 1 to 5 from least to most.",
+        "From Bina < Arun < Chetan, Chetan's rank is at least 3.",
+        "Chetan is not the most, so his rank is 3 or 4; rank 3 would force Bina rank 1, which is prohibited.",
+        "Hence Chetan's rank is 4, the second highest, with remaining assignment Divya 1, Bina 2, Arun 3, Esha 5 satisfying all conditions."
+      ],
+      "verifierCheck": "The five consecutive numbers sum to 75, so let them be n,n+1,n+2,n+3,n+4; 5n+10=75 gives n=13, hence the numbers are 13,14,15,16,17 and second highest is 16. Condition 1 gives Bina<Arun<Chetan, so neither Bina nor Arun can be 17, and condition 5 gives Divya<Chetan, so Divya also cannot be 17; since condition 3 says Chetan is not 17, Esha must be 17. Then 16 cannot be Arun, Bina or Divya because each would require Chetan to be greater than 16, i.e. 17, contradicting condition 3, and Esha is already 17, so Chetan must be 16, the second highest.",
+      "roles": {
+        "solver": "Logician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Chain plus endpoints",
+          "idea": "A three-person inequality chain leaves only one possible rank once both extreme ranks are banned.",
+          "kind": "insight",
+          "seconds": 6,
+          "steps": [
+            "B<A<C gives three people in increasing order; B is not lowest, so B is at least rank 2.",
+            "Then A is at least rank 3 and C is at least rank 4.",
+            "C is not highest, so C cannot be rank 5; hence C is exactly rank 4.",
+            "Rank 4 is the second-highest amount, so Chetan bought it."
+          ],
+          "visual": "Ranks: 1  2  3  4  5\n       B< A< C\nB not rank 1 -> B>=2 -> A>=3 -> C>=4\nC not rank 5 -> C<=4 -> C=4"
+        },
+        {
+          "name": "Option knockout",
+          "idea": "Each wrong option forces Chetan to be the highest, which is forbidden.",
+          "kind": "shortcut",
+          "seconds": 10,
+          "steps": [
+            "If Arun were second-highest, Arun<Chetan would make Chetan highest — banned.",
+            "If Bina were second-highest, both Arun and Chetan would have to be above Bina — impossible.",
+            "If Divya were second-highest, Chetan>Divya would make Chetan highest — banned.",
+            "Only Chetan remains, so the answer is option C."
+          ],
+          "visual": "Option | Consequence\nA Arun   | Chetan becomes highest\nB Bina   | needs two people above her\nD Divya  | Chetan becomes highest\nC Chetan | survives"
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2027-01-01T20:10:15.617Z"
+    },
+    {
+      "id": "1b369078116fae54",
+      "exam": "ssc-gd",
+      "paperSlug": "full-2027-01-01-ssc-gd-cbt",
+      "paperTitle": "SSC GD Constable — Computer Based Test (Full Paper)",
+      "paperPath": "ssc-gd/mock-tests/full-2027-01-01-ssc-gd-cbt.html",
+      "paperFile": "full-2027-01-01-ssc-gd-cbt.json",
+      "questionNumber": 5,
+      "section": "General Intelligence & Reasoning",
+      "question": "In the following letter series, what comes next? A, B, D, G, K, ?",
+      "options": [
+        {
+          "label": "A",
+          "text": "O",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "P",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "Q",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "N",
+          "correct": false
+        }
+      ],
+      "key": "B",
+      "answer": "B",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Identify the sequence of letters: A, B, D, G, K.",
+        "Convert letters to their alphabetical positions: 1, 2, 4, 7, 11.",
+        "Calculate the differences between consecutive positions: +1, +2, +3, +4.",
+        "Recognize the pattern of increasing increments by 1 each step.",
+        "Determine the next increment should be +5.",
+        "Add 5 to the last position (11) to get 16, which corresponds to the letter P."
+      ],
+      "verifierCheck": "The sequence follows a pattern of increasing skip intervals: A to B skips 0 letters (+1), B to D skips 1 letter (+2), D to G skips 2 letters (+3), G to K skips 3 letters (+4). The increment increases by 1 each step, so the next step should skip 4 letters (+5). K (11th letter) + 5 = 16th letter = P. This is confirmed by the difference sequence 1, 2, 3, 4, 5 and the skip sequence 0, 1, 2, 3, 4, both yielding P as the only consistent answer.",
+      "roles": {
+        "solver": "Logician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Triangular Number Insight",
+          "idea": "Positions are 1 + triangular numbers T_n; next is 1+T_5=16",
+          "kind": "insight",
+          "seconds": 3,
+          "steps": [
+            "Positions: 1, 2, 4, 7, 11 = 1 + (0,1,3,6,10)",
+            "Recognize 0,1,3,6,10 as triangular numbers T_0..T_4",
+            "Next triangular T_5 = 15",
+            "Position = 1 + 15 = 16 → P"
+          ],
+          "visual": "n:  0  1  2  3  4  5\nTn: 0  1  3  6  10 15\nPos:1  2  4  7  11 16"
+        },
+        {
+          "name": "Option Range Check",
+          "idea": "Only P fits the +5 gap; others give wrong increments",
+          "kind": "estimate",
+          "seconds": 3,
+          "steps": [
+            "Last gap was +4 (G→K), so next gap ≈ +5",
+            "Check options from K(11): N=14(+3), O=15(+4), P=16(+5), Q=17(+6)",
+            "Only P gives the expected +5 increment"
+          ],
+          "visual": "K(11) +3=N +4=O +5=P +6=Q"
+        },
+        {
+          "name": "Position Differences",
+          "idea": "Track gaps between letter positions; gaps grow by 1 each step",
+          "kind": "shortcut",
+          "seconds": 4,
+          "steps": [
+            "Write positions: A=1, B=2, D=4, G=7, K=11",
+            "Find differences: +1, +2, +3, +4",
+            "Next difference must be +5",
+            "11 + 5 = 16 → P"
+          ],
+          "visual": "A(1) --+1--> B(2) --+2--> D(4) --+3--> G(7) --+4--> K(11) --+5--> P(16)"
+        },
+        {
+          "name": "Alphabet Skip Count",
+          "idea": "Count skipped letters between terms; skips increase 0,1,2,3...",
+          "kind": "mnemonic",
+          "seconds": 5,
+          "steps": [
+            "A→B: skip 0 letters",
+            "B→D: skip 1 (C)",
+            "D→G: skip 2 (E,F)",
+            "G→K: skip 3 (H,I,J)",
+            "K→?: skip 4 (L,M,N,O) → P"
+          ],
+          "visual": "A B | C | D E F | G H I J | K L M N O | P"
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2027-01-01T20:11:09.129Z"
+    },
+    {
+      "id": "99328a7439e4a75b",
+      "exam": "ssc-gd",
+      "paperSlug": "full-2027-01-01-ssc-gd-cbt",
+      "paperTitle": "SSC GD Constable — Computer Based Test (Full Paper)",
+      "paperPath": "ssc-gd/mock-tests/full-2027-01-01-ssc-gd-cbt.html",
+      "paperFile": "full-2027-01-01-ssc-gd-cbt.json",
+      "questionNumber": 6,
+      "section": "General Intelligence & Reasoning",
+      "question": "In a certain code, &#39;A&#39; is represented by &#39;D&#39;, &#39;B&#39; by &#39;E&#39;, and so on. What will &#39;Z&#39; be represented by?",
+      "options": [
+        {
+          "label": "A",
+          "text": "A",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "B",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "D",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "C",
+          "correct": true
+        }
+      ],
+      "key": "D",
+      "answer": "D",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Each letter is shifted forward by 3 positions: A→D, B→E.",
+        "For Z, shifting 3 forward wraps the alphabet: Z→A→B→C."
+      ],
+      "verifierCheck": "A(1) to D(4) and B(2) to E(5) is a +3 shift, so Z(26)+3=29, wrapping past 26 gives 29-26=3 which is C, corresponding to option D.",
+      "roles": {
+        "solver": "Logician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Alphabet Cycle Wheel",
+          "idea": "The 26 letters form a cycle with Z just before A, making +3 obvious",
+          "kind": "insight",
+          "seconds": 4,
+          "steps": [
+            "Alphabet repeats every 26 letters; after Z comes A again.",
+            "On the cycle, Z is immediately before A.",
+            "Three steps from Z are A, B, C."
+          ],
+          "visual": "... X Y Z A B C D ...\n          ^ ^ ^ ^\n          Z+1+2+3"
+        },
+        {
+          "name": "Plus Three Wrap",
+          "idea": "A to D is only +3, so add +3 to Z and wrap past the end",
+          "kind": "shortcut",
+          "seconds": 5,
+          "steps": [
+            "A to D is +3 positions, so every letter shifts +3.",
+            "Z +1 = A, +2 = B, +3 = C after wrap.",
+            "C is option D."
+          ],
+          "visual": "Z -> A -> B -> C\n     +1  +2  +3"
+        },
+        {
+          "name": "Reverse Option Test",
+          "idea": "Subtract 3 from each option; only one returns to Z",
+          "kind": "invariant",
+          "seconds": 8,
+          "steps": [
+            "Code shift is +3, so decoding is -3.",
+            "Test options: A-3=X, B-3=Y, D-3=A, C-3=Z.",
+            "Only option D decodes back to Z."
+          ],
+          "visual": "Option A->X  B->Y\nOption C->A  D->Z  ✓"
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2027-01-01T20:11:59.573Z"
+    },
+    {
+      "id": "c2200f47fc0f0f45",
+      "exam": "ssc-gd",
+      "paperSlug": "full-2027-01-01-ssc-gd-cbt",
+      "paperTitle": "SSC GD Constable — Computer Based Test (Full Paper)",
+      "paperPath": "ssc-gd/mock-tests/full-2027-01-01-ssc-gd-cbt.html",
+      "paperFile": "full-2027-01-01-ssc-gd-cbt.json",
+      "questionNumber": 7,
+      "section": "General Intelligence & Reasoning",
+      "question": "In a certain arrangement, the letters of a word are reordered by the increasing value of the sum of the digits of each letter's position in the English alphabet (A=1, B=2, ..., Z=26). If two letters have the same digit-sum, their relative order in the original word is retained. Applying this rule to the word 'EXAMINATION', which letter occupies the 5th position in the rearranged sequence?",
+      "options": [
+        {
+          "label": "A",
+          "text": "A",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "T",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "M",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "E",
+          "correct": true
+        }
+      ],
+      "key": "D",
+      "answer": "D",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "List EXAMINATION with alphabet digit-sums: E=5, X=6, A=1, M=4, I=9, N=5, A=1, T=2, I=9, O=6, N=5.",
+        "Sort stably by increasing sum: sum1 A,A; sum2 T; sum4 M; sum5 E,N,N; sum6 X,O; sum9 I,I.",
+        "Rearranged sequence is A A T M E N N X O I I.",
+        "The 5th position is E."
+      ],
+      "verifierCheck": "Digit-sums for EXAMINATION are E(5)=5, X(24)=6, A(1)=1, M(13)=4, I(9)=9, N(14)=5, A(1)=1, T(20)=2, I(9)=9, O(15)=6, N(14)=5. Stable ascending sort gives A,A (1), T (2), M (4), E,N,N (5), X,O (6), I,I (9), i.e. A A T M E N N X O I I, so the 5th letter is E.",
+      "roles": {
+        "solver": "Logician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Four-Below Cut",
+          "idea": "Exactly four letters score below 5, so the 5th slot must open the sum-5 tie group.",
+          "kind": "insight",
+          "seconds": 6,
+          "steps": [
+            "Tally sums under 5: A(1), A(1), T(2), M(4) = exactly four letters.",
+            "So slots 1-4 are filled; slot 5 starts the sum-5 tie group.",
+            "Sum-5 letters in original order are E, N, N; earliest is E, so 5th is E.",
+            "E corresponds to option D."
+          ],
+          "visual": "sum < 5 : A, A, T, M  -> 4 letters\nsum = 5 : E (pos1), N(pos6), N(pos11)\n5th = first sum-5 letter = E"
+        },
+        {
+          "name": "Stable Bucket Pass",
+          "idea": "One digit-sum pass creates ordered buckets; read off the 5th letter directly without full sorting.",
+          "kind": "shortcut",
+          "seconds": 10,
+          "steps": [
+            "Digit sums: E5 X6 A1 M4 I9 N5 A1 T2 I9 O6 N5.",
+            "Bucket by sum: 1:A,A; 2:T; 4:M; 5:E,N,N; 6:X,O; 9:I,I.",
+            "Read buckets in order; the 5th letter is E, so option D."
+          ],
+          "visual": "sum : 1   2  4  5       6     9\nlet : A,A T  M  E,N,N   X,O   I,I\npos : 1,2 3  4  5,6,7   8,9   10,11\n5th = E"
+        },
+        {
+          "name": "Top-5 Stream",
+          "idea": "Never sort all 11 letters; keep only the five smallest as you scan left to right.",
+          "kind": "shortcut",
+          "seconds": 15,
+          "steps": [
+            "First five: E5,X6,A1,M4,I9 -> sorted top-five A,M,E,X,I; 5th is I.",
+            "N5 enters as A,M,E,N,X; then A1 gives A,A,M,E,N; T2 gives A,A,T,M,E.",
+            "Remaining I9,O6,N5 are too large to enter top five; 5th stays E."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2027-01-01T20:13:15.454Z"
+    },
+    {
+      "id": "22d27dc0e7d612e5",
+      "exam": "ssc-gd",
+      "paperSlug": "full-2027-01-01-ssc-gd-cbt",
+      "paperTitle": "SSC GD Constable — Computer Based Test (Full Paper)",
+      "paperPath": "ssc-gd/mock-tests/full-2027-01-01-ssc-gd-cbt.html",
+      "paperFile": "full-2027-01-01-ssc-gd-cbt.json",
+      "questionNumber": 9,
+      "section": "General Intelligence & Reasoning",
+      "question": "<p>The arrow rotates by the same angle each step. Which figure comes next?</p><div style=\"display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:10px 0\"><svg viewBox=\"0 0 100 100\" width=\"72\" height=\"72\" role=\"img\" aria-label=\"arrow figure\" style=\"display:inline-block;vertical-align:middle;margin:4px\"><g transform=\"rotate(0 50 50)\"><path d=\"M 18 43 H 58 V 28 L 86 50 L 58 72 V 57 H 18 Z\" fill=\"#93c5fd\" stroke=\"#e5e7eb\" stroke-width=\"2.5\"/></g></svg><svg viewBox=\"0 0 100 100\" width=\"72\" height=\"72\" role=\"img\" aria-label=\"arrow figure\" style=\"display:inline-block;vertical-align:middle;margin:4px\"><g transform=\"rotate(90 50 50)\"><path d=\"M 18 43 H 58 V 28 L 86 50 L 58 72 V 57 H 18 Z\" fill=\"#93c5fd\" stroke=\"#e5e7eb\" stroke-width=\"2.5\"/></g></svg><svg viewBox=\"0 0 100 100\" width=\"72\" height=\"72\" role=\"img\" aria-label=\"arrow figure\" style=\"display:inline-block;vertical-align:middle;margin:4px\"><g transform=\"rotate(180 50 50)\"><path d=\"M 18 43 H 58 V 28 L 86 50 L 58 72 V 57 H 18 Z\" fill=\"#93c5fd\" stroke=\"#e5e7eb\" stroke-width=\"2.5\"/></g></svg><svg viewBox=\"0 0 100 100\" width=\"72\" height=\"72\" role=\"img\" aria-label=\"arrow figure\" style=\"display:inline-block;vertical-align:middle;margin:4px\"><g transform=\"rotate(270 50 50)\"><path d=\"M 18 43 H 58 V 28 L 86 50 L 58 72 V 57 H 18 Z\" fill=\"#93c5fd\" stroke=\"#e5e7eb\" stroke-width=\"2.5\"/></g></svg><strong style=\"font-size:1.4em\">?</strong></div>",
+      "options": [
+        {
+          "label": "A",
+          "text": "<svg viewBox=\"0 0 100 100\" width=\"72\" height=\"72\" role=\"img\" aria-label=\"arrow figure\" style=\"display:inline-block;vertical-align:middle;margin:4px\"><g transform=\"rotate(0 50 50)\"><path d=\"M 18 43 H 58 V 28 L 86 50 L 58 72 V 57 H 18 Z\" fill=\"#93c5fd\" stroke=\"#e5e7eb\" stroke-width=\"2.5\"/></g></svg>",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "<svg viewBox=\"0 0 100 100\" width=\"72\" height=\"72\" role=\"img\" aria-label=\"arrow figure\" style=\"display:inline-block;vertical-align:middle;margin:4px\"><g transform=\"rotate(45 50 50)\"><path d=\"M 18 43 H 58 V 28 L 86 50 L 58 72 V 57 H 18 Z\" fill=\"#93c5fd\" stroke=\"#e5e7eb\" stroke-width=\"2.5\"/></g></svg>",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "<svg viewBox=\"0 0 100 100\" width=\"72\" height=\"72\" role=\"img\" aria-label=\"arrow figure\" style=\"display:inline-block;vertical-align:middle;margin:4px\"><g transform=\"rotate(90 50 50)\"><path d=\"M 18 43 H 58 V 28 L 86 50 L 58 72 V 57 H 18 Z\" fill=\"#93c5fd\" stroke=\"#e5e7eb\" stroke-width=\"2.5\"/></g></svg>",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "<svg viewBox=\"0 0 100 100\" width=\"72\" height=\"72\" role=\"img\" aria-label=\"arrow figure\" style=\"display:inline-block;vertical-align:middle;margin:4px\"><g transform=\"rotate(180 50 50)\"><path d=\"M 18 43 H 58 V 28 L 86 50 L 58 72 V 57 H 18 Z\" fill=\"#93c5fd\" stroke=\"#e5e7eb\" stroke-width=\"2.5\"/></g></svg>",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Identify the rotation angle of each arrow from the SVG transform attribute: 0°, 90°, 180°, 270°",
+        "Calculate the difference between consecutive angles: 90° each step",
+        "Recognize the pattern: constant rotation of 90° clockwise per step",
+        "Apply the pattern: next angle = 270° + 90° = 360° ≡ 0°",
+        "Match 0° rotation to option A which has transform=\"rotate(0 50 50)\"",
+        "Confirm no other option matches 0° rotation"
+      ],
+      "verifierCheck": "The sequence shows four arrows with rotation transforms of 0°, 90°, 180°, and 270° respectively, indicating a consistent clockwise rotation of 90° per step. Adding another 90° to the last figure (270°) yields 360°, which is equivalent to 0° (the original orientation). Option A has transform rotate(0 50 50), matching this prediction exactly.",
+      "roles": {
+        "solver": "Logician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Cardinal Direction Check",
+          "idea": "Arrows point to 4 cardinal directions sequentially; the 5th must be the 1st direction.",
+          "kind": "insight",
+          "seconds": 2,
+          "steps": [
+            "Label figures by compass: Fig 1=East, Fig 2=North, Fig 3=West, Fig 4=South.",
+            "The sequence covers all 4 cardinals exactly once. Fig 5 must repeat East.",
+            "Pick the East-pointing arrow (Option A)."
+          ]
+        },
+        {
+          "name": "Cycle Completion",
+          "idea": "Four distinct rotations (0°, 90°, 180°, 270°) complete a full 360° cycle; the 5th figure repeats the 1st.",
+          "kind": "invariant",
+          "seconds": 3,
+          "steps": [
+            "Observe the sequence: Right (0°) → Up (90°) → Left (180°) → Down (270°).",
+            "The pattern is a 4-step cycle. The next (5th) step resets to the start.",
+            "Select the figure pointing Right (0°)."
+          ],
+          "source": "Vilokanam"
+        },
+        {
+          "name": "Option Elimination",
+          "idea": "Options B, C, D duplicate figures 2, 3, 4; only A is the missing start of the next cycle.",
+          "kind": "estimate",
+          "seconds": 3,
+          "steps": [
+            "Compare options to given figures: B = Fig 2 (90°), C = Fig 3 (180°), D = Fig 4 (270°).",
+            "These are already in the sequence. The next figure must be new/next in cycle.",
+            "Only Option A (0°) is not among Figs 2-4 and continues the logic."
+          ]
+        },
+        {
+          "name": "Position Mapping",
+          "idea": "Map figure index to rotation angle; index 5 maps to 0° (same as index 1).",
+          "kind": "shortcut",
+          "seconds": 4,
+          "steps": [
+            "Assign indices 1 to 4 to given figures. Rotations are 0°, 90°, 180°, 270°.",
+            "Angle = (Index - 1) × 90°. For Index 5: (5-1)×90° = 360° ≡ 0°.",
+            "Match 0° rotation to Option A."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2027-01-01T20:21:39.906Z"
+    },
+    {
+      "id": "f42baf39d46060d1",
+      "exam": "ssc-gd",
+      "paperSlug": "full-2027-01-01-ssc-gd-cbt",
+      "paperTitle": "SSC GD Constable — Computer Based Test (Full Paper)",
+      "paperPath": "ssc-gd/mock-tests/full-2027-01-01-ssc-gd-cbt.html",
+      "paperFile": "full-2027-01-01-ssc-gd-cbt.json",
+      "questionNumber": 10,
+      "section": "General Intelligence & Reasoning",
+      "question": "<p><strong>Embedded figure 2:</strong> Which figure is hidden inside the circle?</p><svg viewBox=\"0 0 100 100\" width=\"68\" height=\"68\"><circle cx=\"50\" cy=\"50\" r=\"38\" fill=\"none\" stroke=\"#e5e7eb\" stroke-width=\"3\"/><rect x=\"32\" y=\"32\" width=\"36\" height=\"36\" fill=\"none\" stroke=\"#86efac\" stroke-width=\"3\"/></svg>",
+      "options": [
+        {
+          "label": "A",
+          "text": "<svg viewBox=\"0 0 100 100\" width=\"68\" height=\"68\"><rect x=\"14\" y=\"14\" width=\"72\" height=\"72\" fill=\"none\" stroke=\"#e5e7eb\" stroke-width=\"4\"/></svg>",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "<svg viewBox=\"0 0 100 100\" width=\"68\" height=\"68\"><polygon points=\"50,12 88,84 12,84\" fill=\"none\" stroke=\"#e5e7eb\" stroke-width=\"4\"/></svg>",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "<svg viewBox=\"0 0 100 100\" width=\"68\" height=\"68\"><polygon points=\"50,12 86,26 86,74 50,88 14,74 14,26\" fill=\"none\" stroke=\"#e5e7eb\" stroke-width=\"4\"/></svg>",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "<svg viewBox=\"0 0 100 100\" width=\"68\" height=\"68\"><polygon points=\"50,10 85,24 88,60 65,88 35,88 12,60 15,24\" fill=\"none\" stroke=\"#e5e7eb\" stroke-width=\"4\"/></svg>",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Identify the hidden shape inside the circle: the SVG shows a rect with equal width and height (36×36), i.e., a square.",
+        "Compare with options: A is a square, B is a triangle, C is a hexagon, D is a heptagon.",
+        "Only option A matches the square hidden inside the circle."
+      ],
+      "verifierCheck": "The green-highlighted figure has corners (32,32), (68,32), (68,68) and (32,68), so its width and height are both 68-32=36, with centre (50,50) and corner distance sqrt(18^2+18^2)=25.46<38, meaning a four-sided square is inside the circle. Option A, with corners (14,14), (86,14), (86,86) and (14,86), is also a 72x72 square, whereas B has 3 vertices, C has 6, and D has 7, so only A matches.",
+      "roles": {
+        "solver": "Logician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Flat top check",
+          "idea": "Target top is one flat horizontal edge; only A shares that top profile",
+          "kind": "shortcut",
+          "seconds": 3,
+          "steps": [
+            "Target's top is a flat horizontal edge with a corner at each end.",
+            "B, C and D all come to a single pointed top vertex.",
+            "A alone has a flat horizontal top like the target."
+          ],
+          "visual": "target top: ____\nA:          ____\nB/C/D top:  /\\"
+        },
+        {
+          "name": "Count the corners",
+          "idea": "Corner count is fixed and eliminates all non-quadrilaterals instantly",
+          "kind": "invariant",
+          "seconds": 4,
+          "steps": [
+            "Look at the green figure inside the circle: it has 4 corners and 4 straight sides.",
+            "Count options: B has 3 corners, C has 6 corners, D has 7 corners.",
+            "Only A, the square/rectangle, has 4 corners matching the target."
+          ],
+          "visual": "target: 4 corners\nA: 4   B: 3   C: 6   D: 7  ->  A"
+        },
+        {
+          "name": "Shape not size",
+          "idea": "Scaling a figure preserves its shape; size and position in embedding are irrelevant",
+          "kind": "insight",
+          "seconds": 7,
+          "steps": [
+            "In embedded figures, shape is preserved even when size changes.",
+            "Green figure is a square: two horizontal sides, two vertical sides, all right angles.",
+            "Enlarging it still gives a large square, exactly option A.",
+            "Pointed polygons cannot become this square by enlargement."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2027-01-01T20:22:21.800Z"
+    },
+    {
+      "id": "ef60679a82f0c44d",
+      "exam": "ssc-gd",
+      "paperSlug": "full-2027-01-01-ssc-gd-cbt",
+      "paperTitle": "SSC GD Constable — Computer Based Test (Full Paper)",
+      "paperPath": "ssc-gd/mock-tests/full-2027-01-01-ssc-gd-cbt.html",
+      "paperFile": "full-2027-01-01-ssc-gd-cbt.json",
+      "questionNumber": 11,
+      "section": "General Intelligence & Reasoning",
+      "question": "In a new festival greeting code, each letter of a word is moved forward in the alphabet by the number of vowels in that word. What is the code for HOLI?",
+      "options": [
+        {
+          "label": "A",
+          "text": "JQNK",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "IPMJ",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "KROL",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "FMJG",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": false,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Count vowels in HOLI: O and I = 2 vowels.",
+        "Shift each letter forward by 2: H→J, O→Q, L→N, I→K.",
+        "Result is JQNK, matching option A."
+      ],
+      "verifierCheck": "The word HOLI contains 2 vowels (O and I). Each letter is shifted forward by 2 positions in the alphabet: H→J, O→Q, L→N, I→K, resulting in JQNK, which corresponds to option B.",
+      "roles": {
+        "solver": "Logician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "First Letter Elimination",
+          "idea": "Check first letter of each option against H+2=J",
+          "kind": "shortcut",
+          "seconds": 3,
+          "steps": [
+            "H shifted by vowel count (2) must become J",
+            "Only option A starts with J"
+          ]
+        },
+        {
+          "name": "Last Letter Check",
+          "idea": "Verify last letter I+2=K matches option A",
+          "kind": "invariant",
+          "seconds": 3,
+          "steps": [
+            "Last letter I shifted by 2 becomes K",
+            "Option A ends with K, others end with J,L,G"
+          ]
+        },
+        {
+          "name": "Vowel Count + Shift",
+          "idea": "Count vowels in HOLI, shift each letter forward by that count",
+          "kind": "shortcut",
+          "seconds": 5,
+          "steps": [
+            "Count vowels in HOLI: O,I = 2 vowels",
+            "Shift each letter forward by 2: H->J, O->Q, L->N, I->K"
+          ]
+        }
+      ],
+      "status": "review",
+      "note": "The Scientist and Verifier disagreed; this method is kept for review, not published as verified.",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2027-01-01T20:23:32.053Z"
+    },
+    {
+      "id": "8fcc4a4a24dec48e",
+      "exam": "ssc-gd",
+      "paperSlug": "full-2027-01-01-ssc-gd-cbt",
+      "paperTitle": "SSC GD Constable — Computer Based Test (Full Paper)",
+      "paperPath": "ssc-gd/mock-tests/full-2027-01-01-ssc-gd-cbt.html",
+      "paperFile": "full-2027-01-01-ssc-gd-cbt.json",
+      "questionNumber": 12,
+      "section": "General Intelligence & Reasoning",
+      "question": "In a new bank password system, every consonant is replaced by the next consonant in the English alphabet (B→C, C→D, ..., Z→B, skipping vowels), and every vowel is replaced by the previous vowel in the order A-E-I-O-U (A→U, E→A, I→E, O→I, U→O). The resulting letters are then written in reverse order. What is the code for TRAIN?",
+      "options": [
+        {
+          "label": "A",
+          "text": "PEUSV",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "VSUEP",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "POESV",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "OEUSU",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "B",
+      "verified": false,
+      "answerAgreesWithKey": false,
+      "canonicalSteps": [
+        "Identify letters in TRAIN: T, R, A, I, N",
+        "Apply consonant rule (next consonant, skipping vowels, Z→B): T→V, R→S, N→P",
+        "Apply vowel rule (previous vowel in A-E-I-O-U cycle): A→U, I→E",
+        "Form intermediate string: V, S, U, E, P → VSUEP",
+        "Reverse the string: P, E, U, S, V → PEUSV",
+        "Match with options: PEUSV corresponds to option A"
+      ],
+      "verifierCheck": "T→V (next consonant after T, skipping U), R→S, A→U (previous vowel cyclically), I→E, and N→P (skipping O), giving V-S-U-E-P. Reversing the resulting letters yields P-E-U-S-V, which matches option A.",
+      "roles": {
+        "solver": "Logician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Elimination by First Letter",
+          "idea": "Transform first letter T→V. Only Option B starts with V. Fastest if 'code' = transformed string (not reversed).",
+          "kind": "estimate",
+          "seconds": 3,
+          "steps": [
+            "Identify first letter of word: T",
+            "Apply consonant rule: T → V (immediate neighbor skip U)",
+            "Scan options for starting letter V: Only Option B (VSUEP)",
+            "Confirm no other option starts with V → Select B."
+          ]
+        }
+      ],
+      "status": "review",
+      "note": "The Scientist and Verifier disagreed; this method is kept for review, not published as verified.",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2027-01-01T20:25:55.922Z"
     }
   ]
 }
