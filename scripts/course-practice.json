@@ -361763,5 +361763,690 @@
       ],
       "sol": "A lead network has its zero nearer the origin than its pole, with pole-zero ratio alpha less than 1 in the usual form. Over the frequency range between the zero and pole it contributes positive phase angle. This phase boost increases the phase margin, improves damping, shifts the root locus to the left into a more stable region, and increases bandwidth, thereby speeding up the transient response. Low-frequency gain enhancement is the role of a lag compensator, not a lead compensator."
     }
+  ],
+  "instrumentation/measurement-systems": [
+    {
+      "id": 101,
+      "text": "A pressure transducer produces a maximum output of 10 V at full-scale input. During a loading and unloading cycle, the largest difference between the outputs obtained at the same input approached from opposite directions is 0.25 V. The hysteresis of the instrument, expressed as a percentage of full-scale output, is:",
+      "options": [
+        {
+          "l": "a",
+          "t": "0.25%",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "2.5%",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "5.0%",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "12.5%",
+          "c": false
+        }
+      ],
+      "sol": "Hysteresis is the maximum difference between the output readings obtained for the same input value when that input is approached from the increasing and decreasing directions (caused by friction, backlash or magnetic remanence). Here that difference is 0.25 V. As a percentage of full-scale output: (0.25 V / 10 V) × 100 = 2.5%. Option A simply restates the ratio without multiplying by 100, Option C wrongly divides by half the span, and Option D multiplies the ratio by 5 without basis."
+    },
+    {
+      "id": 102,
+      "text": "Ten repeated measurements of a resistance yield a sample standard deviation of 0.30 Ω. By a Type A evaluation, the standard uncertainty associated with the mean of these readings is:",
+      "options": [
+        {
+          "l": "a",
+          "t": "0.030 Ω",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "0.095 Ω",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "0.30 Ω",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "3.0 Ω",
+          "c": false
+        }
+      ],
+      "sol": "A Type A evaluation derives uncertainty statistically from repeated observations. The standard uncertainty of the mean is the standard deviation of a single reading divided by the square root of the number of observations: u = s / sqrt(n) = 0.30 / sqrt(10) = 0.30 / 3.162 ≈ 0.095 Ω. Option C is the scatter of a single reading, not of the mean; Option A incorrectly divides by n instead of sqrt(n); Option D incorrectly multiplies by sqrt(n)."
+    },
+    {
+      "id": 103,
+      "text": "A thermocouple thermometer with a time constant of 4 s is suddenly exposed to a step change in temperature from 20 °C to 100 °C. Assuming first-order behaviour, the indicated temperature after 4 s is:",
+      "options": [
+        {
+          "l": "a",
+          "t": "51.4 °C",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "60.0 °C",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "70.6 °C",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "80.0 °C",
+          "c": false
+        }
+      ],
+      "sol": "The first-order step response is y(t) = A(1 − e^(−t/τ)). At t = τ = 4 s the response has reached 1 − e^(−1) = 0.632, i.e. 63.2% of the step. The step size is 100 − 20 = 80 °C, so the rise is 0.632 × 80 = 50.6 °C and the indicated temperature is 20 + 50.6 = 70.6 °C. Option A gives the rise alone without the initial 20 °C; Option B corresponds to a 50% response, which occurs at t = 0.693τ."
+    },
+    {
+      "id": 104,
+      "text": "A set of n = 12 replicate readings is tested for a suspect outlier using Chauvenet's criterion. The reading is rejected if the probability of obtaining a deviation at least as extreme as the suspect value from the sample mean is less than:",
+      "options": [
+        {
+          "l": "a",
+          "t": "1/12 (0.083)",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "1/24 (0.042)",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "1/6 (0.167)",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "1/144 (0.007)",
+          "c": false
+        }
+      ],
+      "sol": "Chauvenet's criterion states that a reading may be rejected if the probability of obtaining such an extreme deviation from the mean is less than 1/(2n), where n is the number of observations. For n = 12 the limit is 1/(2 × 12) = 1/24 ≈ 0.042. Operationally, the deviation of the suspect reading from the mean is divided by the sample standard deviation and the resulting score is compared with the Chauvenet critical value for n taken from the normal error integral table; if the score exceeds that limit, the point is discarded."
+    },
+    {
+      "id": 105,
+      "text": "A result is computed as Y = (A · B) / C, where A, B and C are independently measured and each carries a relative standard uncertainty of 2.0%. The relative standard uncertainty of Y is:",
+      "options": [
+        {
+          "l": "a",
+          "t": "2.0%",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "3.5%",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "6.0%",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "12.0%",
+          "c": false
+        }
+      ],
+      "sol": "For a function involving only multiplication and division, the fractional (relative) uncertainties combine by root-sum-square: u(Y)/Y = sqrt[(uA/A)² + (uB/B)² + (uC/C)²] = sqrt(0.02² + 0.02² + 0.02²) = sqrt(1.2 × 10⁻³) = 0.0346, i.e. about 3.5%. Option C (6.0%) is the simple linear sum, which would correspond to worst-case addition rather than root-sum-square combination of independent quantities; Option A ignores the other two inputs entirely."
+    }
+  ],
+  "poly-computer/os-web": [
+    {
+      "id": 101,
+      "text": "In the five-state process model, why can a process never move directly from the waiting state to the running state?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Because the event it was waiting for has not yet occurred, so it must return to the new state first.",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Because completion of the event only makes the process ready, and the scheduler must still select it for the processor.",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Because the process control block is discarded while the process waits and must be rebuilt before dispatch.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Because only a process that has been terminated can be dispatched again after an input-output request.",
+          "c": false
+        }
+      ],
+      "sol": "In the five-state model the normal flow is new → ready → running → waiting → ready → terminated. A process leaves running for waiting when it requests an event such as a disk read or keyboard input. When that event completes, the process moves from waiting to ready, not to running. The processor is a single resource, and becoming ready only makes the process eligible for selection. The scheduler, applying its policy, must still choose this process and dispatch it from ready to running. The path is therefore always waiting → ready → running, never waiting → running directly."
+    },
+    {
+      "id": 102,
+      "text": "Three processes arrive at time 0 in the order P1, P2 and P3 with CPU bursts of 8, 4 and 2 milliseconds. What is the average waiting time under non-preemptive shortest-job-first scheduling?",
+      "options": [
+        {
+          "l": "a",
+          "t": "20 / 3 ≈ 6.67 ms",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "8 / 3 ≈ 2.67 ms",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "4 ms",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "14 / 3 ≈ 4.67 ms",
+          "c": false
+        }
+      ],
+      "sol": "Under non-preemptive SJF the shortest burst among the arrived processes runs first. At time 0 all three have arrived, so the order is P3 (2 ms), P2 (4 ms), P1 (8 ms). P3 starts at 0 and finishes at 2, waiting 0 ms. P2 starts at 2 and finishes at 6, waiting 2 ms. P1 starts at 6 and finishes at 14, waiting 6 ms. Average waiting time = (0 + 2 + 6) / 3 = 8 / 3 ≈ 2.67 ms. For comparison, first-come-first-served runs P1, P2, P3 and gives (0 + 8 + 12) / 3 = 20 / 3 ≈ 6.67 ms, so SJF is better for this set of bursts."
+    },
+    {
+      "id": 103,
+      "text": "A user renames a file from report.pdf to report.txt. Why does the operating system still treat it as the same type of file?",
+      "options": [
+        {
+          "l": "a",
+          "t": "The extension is stored inside the inode and is updated automatically when the name changes.",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "The file's type is identified by its internal signature, or magic number, and the extension is only a naming convention.",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "The kernel rewrites the file header to match the new suffix during the rename operation.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "The directory entry records the file type separately, so the extension is never used by any program.",
+          "c": false
+        }
+      ],
+      "sol": "A file extension such as .pdf or .txt is only part of the file's name, and the directory entry maps that name to the file. Renaming changes the name, not the bytes stored in the file. The kernel and most programs identify a file's type from its internal signature, often called a magic number, which is stored in the first bytes of the file's own content. Because the signature is untouched by a rename, the file remains the same type. Programs that rely on the suffix may be misled, but the trustworthy indicator is the internal signature, not the extension."
+    },
+    {
+      "id": 104,
+      "text": "A symbolic link named notes.txt points to the file draft.txt. If draft.txt is deleted, what happens to notes.txt?",
+      "options": [
+        {
+          "l": "a",
+          "t": "The data blocks are still reachable through notes.txt, because both names point to the same inode.",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "notes.txt becomes a dangling link, because it only holds a path and the target no longer exists.",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "notes.txt is automatically deleted by the kernel along with its target.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "notes.txt is converted into a hard link to the freed inode.",
+          "c": false
+        }
+      ],
+      "sol": "A symbolic link is a small file whose contents are a path to the target, not a pointer to the target's inode. notes.txt therefore stores the name draft.txt. When draft.txt is deleted, that name no longer exists, so resolving notes.txt fails and the link is left dangling. This differs from a hard link, which is a second directory entry pointing to the same inode: deleting one hard-link name would leave the data reachable through the other. The kernel does not delete a symbolic link when its target is removed, nor does it convert the link into a hard link."
+    },
+    {
+      "id": 105,
+      "text": "In the file allocation table (FAT) version of linked allocation, why is random access supported even though each block points to the next?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Each block stores the address of every other block in the file, so any block can be reached directly.",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "The pointers are collected into a separate table, so the chain can be followed in the table without reading each block from disk in turn.",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "The file allocation table stores the file's blocks contiguously, giving direct addressing.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "The index block at the start of the file lists the address of each block.",
+          "c": false
+        }
+      ],
+      "sol": "In plain linked allocation, each block contains a pointer to the next block, so reaching block k of a file requires reading blocks 0 through k-1 from disk one after another; there is no true random access. The file allocation table version, used by FAT, moves that chain of pointers out of the blocks into a separate table. The table can be held in memory, and the chain of block numbers can be followed inside the table without disk reads for each intermediate block. The needed block number is then read directly from disk, which is why FAT still supports random access. Contiguous layout and index blocks describe other allocation methods, not FAT."
+    }
+  ],
+  "poly-computer/programming-ds": [
+    {
+      "id": 101,
+      "text": "C was originally developed to write the Unix operating system. Which statement best explains the dual character this purpose gave the language?",
+      "options": [
+        {
+          "l": "a",
+          "t": "It is portable across processors with modest changes, yet the programmer remains responsible for addresses, sizes and lifetimes of objects.",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "It guarantees identical byte sizes for int and long on every processor, so memory layout never changes.",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "It hides memory addresses completely and performs all allocation automatically, like a virtual machine.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "It is translated directly from source text to executable in a single step, avoiding separate tools.",
+          "c": false
+        }
+      ],
+      "sol": "C was developed by Dennis Ritchie at Bell Laboratories in 1972, growing out of B and BCPL, to write Unix in a language portable across machines yet close enough to hardware to control memory directly. That dual character still defines C: a program moves between processors with modest changes, but the programmer stays responsible for addresses, sizes and lifetimes of objects. Option B is wrong because the standard fixes minimum ranges, not exact byte sizes; int is only guaranteed to be at least 16 bits. Option C is wrong because C exposes addresses and manual memory control. Option D is wrong because preprocessing, compilation, assembly and linking are separate stages."
+    },
+    {
+      "id": 102,
+      "text": "A C source file calls a function that is declared in a header but never defined in any linked object file or library. Which stage reports the error?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Preprocessor, because #include cannot find the function body.",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Compiler, because it must see a definition before translating a call.",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Linker, because the call remains an unresolved external reference after compilation.",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "Assembler, because machine code cannot encode an undefined symbol.",
+          "c": false
+        }
+      ],
+      "sol": "The preprocessor only handles directives such as #include, #define and conditional compilation; it does not need a function body. The compiler checks syntax and types and only needs a declaration or definition of a function before it is called, so the header declaration lets compilation succeed while the call is emitted as an external reference in the object file's symbol table. The assembler converts assembly into an object file containing machine code and that symbol table, but it does not resolve calls to other object files. The linker joins object files with library code and resolves external references, so a missing definition surfaces as a linker error."
+    },
+    {
+      "id": 103,
+      "text": "In the expression (p != NULL && *p > 0), why is *p not evaluated when p is NULL?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Because && evaluates both operands left to right and discards the second result.",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Because short-circuit evaluation skips the right operand of && when the left operand is false.",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Because the dereference operator has higher precedence than && and is always evaluated first.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Because NULL is an unsigned integer and unsigned arithmetic wraps modulo 2^N.",
+          "c": false
+        }
+      ],
+      "sol": "C applies short-circuit evaluation to && and ||, meaning the right operand may never be evaluated. For &&, the whole expression can be true only if both operands are true; if the left operand p != NULL is false, the result is already false regardless of the right operand, so *p is skipped. This is what makes the guard safe when p is NULL. Option A is wrong because && does not evaluate both operands when the left one settles the result. Option C is wrong because precedence does not override short-circuiting; if *p were evaluated first, the guard would fail. Option D is unrelated to logical evaluation."
+    },
+    {
+      "id": 104,
+      "text": "In the standard iterative algorithm that reverses a singly linked list, why must a next pointer save cur's successor before cur's link is reversed to prev?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Because prev must always point to the original head so the list can be restored.",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Because reversing cur's link overwrites the only forward reference to the remaining list, so the successor must be saved to advance.",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Because the tail node's NULL link must be replaced with the new head before traversal begins.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Because the algorithm needs O(n) extra space to store every node's address.",
+          "c": false
+        }
+      ],
+      "sol": "The iterative reversal uses three pointers: prev starts as NULL, cur starts at head, and at each step next saves cur's successor, cur's link is reversed to prev, prev becomes cur, and cur becomes next. The new head is prev. Once cur's link is reversed to prev, the original forward pointer to the rest of the list is overwritten, so without first saving it in next, the remaining nodes could not be reached. The algorithm takes O(n) time and O(1) extra space, which rules out option D. Option A is wrong because prev tracks the already-reversed portion, and option C describes no step of the algorithm."
+    },
+    {
+      "id": 105,
+      "text": "Why can a node in a doubly linked list be deleted in O(1) time when its address is known, while a singly linked list generally cannot?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Because the doubly linked node's previous pointer gives its predecessor directly, avoiding the O(n) search for the predecessor.",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "Because a doubly linked list stores nodes contiguously in memory, so offsets give the predecessor.",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Because a doubly linked list uses a head pointer while a singly linked list does not.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Because a doubly linked list has no NULL terminator, so deletion never needs to check the end.",
+          "c": false
+        }
+      ],
+      "sol": "Each node in a doubly linked list stores both a next pointer and a previous pointer, so the list can be traversed in either direction. To delete a node, its predecessor's link must be redirected; in a singly linked list, finding that predecessor from the given node takes O(n) unless a pointer to it is already available. The doubly linked node's previous pointer supplies the predecessor directly, so the pointer updates take O(1) time. The cost is an extra pointer per node and more careful maintenance of both links. Option B is wrong because linked-list nodes need not be adjacent in memory, and options C and D do not describe the reason."
+    }
+  ],
+  "poly-electrical/machines": [
+    {
+      "id": 101,
+      "text": "Why is the magnetic core of a power transformer constructed from stacked thin laminations of silicon steel rather than a solid block of iron?",
+      "options": [
+        {
+          "l": "a",
+          "t": "To prevent massive eddy currents from circulating within the metal and causing severe thermal losses",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "To increase the mechanical weight of the machine so it remains firmly anchored to its foundation",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "To eliminate the need for an insulating mineral oil tank around the external casing",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "To ensure that the primary and secondary windings maintain direct electrical continuity",
+          "c": false
+        }
+      ],
+      "sol": "A solid block of iron would allow massive eddy currents to circulate within the metal, leading to severe thermal losses and operational inefficiency. Building the core from thin, insulated silicon steel laminations interrupts these eddy current paths, minimizing thermal losses and increasing electrical resistivity."
+    },
+    {
+      "id": 102,
+      "text": "What is the primary function of damper windings embedded in the rotor pole faces of a synchronous motor?",
+      "options": [
+        {
+          "l": "a",
+          "t": "To act like squirrel-cage induction motor windings that provide starting torque and enable the rotor to reach near-synchronous speed",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "To permanently supply direct current excitation to the rotating field poles under steady-state operation",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "To completely eliminate armature reaction effects and reduce synchronous reactance to zero",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "To allow the motor to operate at variable frequencies without needing any external cooling system",
+          "c": false
+        }
+      ],
+      "sol": "Synchronous motors lack inherent starting torque because the rotor inertia prevents it from instantly locking onto the rapidly rotating stator field. Damper windings embedded in the rotor pole faces act like squirrel-cage induction motor windings during startup, providing the necessary starting torque until DC excitation is applied."
+    },
+    {
+      "id": 103,
+      "text": "How does an overexcited synchronous motor behave in an electrical power system with respect to reactive power flow?",
+      "options": [
+        {
+          "l": "a",
+          "t": "It draws leading reactive current from the supply and behaves essentially like a capacitor bank",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "It draws lagging reactive current from the supply and behaves like an inductive reactor",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "It consumes zero reactive power while operating strictly at unity power factor under all load conditions",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "It drops its rotor speed below synchronous speed to compensate for reactive power deficits",
+          "c": false
+        }
+      ],
+      "sol": "When a synchronous motor is overexcited, it draws leading reactive current from the supply, behaving essentially like a capacitor bank. This capability allows industrial facilities to use synchronous motors—or synchronous condensers—to correct overall plant power factor and stabilize voltage profiles."
+    },
+    {
+      "id": 104,
+      "text": "What analytical technique is utilized by engineers to account for both true leakage reactance and armature reaction effects in a synchronous generator?",
+      "options": [
+        {
+          "l": "a",
+          "t": "The synchronous impedance method using an equivalent synchronous reactance",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "The open-circuit core lamination hysteresis balancing formula",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "The direct current commutation and interpoles adjustment technique",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "The transformer galvanic isolation ratio calculation",
+          "c": false
+        }
+      ],
+      "sol": "To analyze a synchronous generator, engineers utilize the synchronous impedance method, which combines the armature resistance and an equivalent inductive reactance known as synchronous reactance to account for both true leakage reactance and the fictitious reactance representing armature reaction effects."
+    },
+    {
+      "id": 105,
+      "text": "What physical phenomenon occurs when alternating current flows through the primary winding of an operating transformer?",
+      "options": [
+        {
+          "l": "a",
+          "t": "It sets up a time-varying magnetic flux inside a high-permeability laminated iron core that links both windings",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "It creates direct electrical connection and galvanic continuity between the primary and secondary circuits",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "It generates massive eddy currents inside a solid iron block to maximize thermal heating",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "It forces the rotor to rotate at synchronous speed without requiring any alternating magnetic flux",
+          "c": false
+        }
+      ],
+      "sol": "When an alternating voltage is applied to the primary winding, an alternating current flows through its turns, setting up a time-varying magnetic flux inside a high-permeability laminated iron core. This flux links both windings to induce an electromotive force via electromagnetic induction while maintaining galvanic isolation."
+    }
+  ],
+  "poly-electronics/communication-instrumentation": [
+    {
+      "id": 101,
+      "text": "Why is modulation necessary when transmitting baseband audio signals through free space?",
+      "options": [
+        {
+          "l": "a",
+          "t": "It reduces the required antenna length to a practical size and prevents spectral overlap when multiple signals are transmitted.",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "It increases the information bandwidth of the baseband signal so that digital compression is unnecessary.",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "It converts the digital data terminals into analog signals to completely eliminate propagation attenuation.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "It ensures that the carrier frequency remains zero hertz to maximize signal power spectral density.",
+          "c": false
+        }
+      ],
+      "sol": "Baseband signals occupy frequencies starting near zero hertz up to a maximum frequency determined by information bandwidth. Transmitting them directly presents three fundamental problems: efficient antenna size is inversely proportional to frequency (requiring kilometers of length for audio frequencies), simultaneous transmission causes complete spectral overlap and interference, and low-frequency signals suffer from high attenuation. Modulation translates the baseband spectrum to a higher carrier frequency, allowing reasonable antenna sizes and frequency division multiplexing."
+    },
+    {
+      "id": 102,
+      "text": "What is the consequence of overmodulation, where the modulation index m exceeds unity in standard amplitude modulation?",
+      "options": [
+        {
+          "l": "a",
+          "t": "The carrier frequency automatically shifts to match the upper sideband frequency.",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Phase reversals occur in the carrier, leading to severe envelope distortion that makes faithful demodulation impossible.",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "The total transmitted power decreases below the unmodulated carrier power.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "The required transmission bandwidth is reduced by half, improving spectral efficiency.",
+          "c": false
+        }
+      ],
+      "sol": "For distortionless transmission, the modulation index m must not exceed unity. When m equals 1, the envelope of the AM wave touches the zero axis (100 percent modulation). If m exceeds 1, overmodulation occurs, which causes phase reversals in the carrier and severe envelope distortion that prevents faithful demodulation."
+    },
+    {
+      "id": 103,
+      "text": "Which LTE multiplexing technique is used for the uplink to reduce the peak-to-average power ratio (PAPR) for mobile terminals?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Orthogonal Frequency Division Multiple Access (OFDMA)",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Single Carrier Frequency Division Multiple Access (SC-FDMA)",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Frequency Hopping Spread Spectrum (FHSS)",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Direct Sequence Spread Spectrum (DSSS)",
+          "c": false
+        }
+      ],
+      "sol": "According to the wireless standards section, LTE uses OFDMA for the downlink and SC-FDMA for the uplink. SC-FDMA is chosen specifically for the uplink because it reduces the peak-to-average power ratio (PAPR) for mobile terminals, thereby conserving battery power and improving amplifier efficiency."
+    },
+    {
+      "id": 104,
+      "text": "What is the primary function of an Erbium-Doped Fiber Amplifier (EDFA) in fiber optic communication?",
+      "options": [
+        {
+          "l": "a",
+          "t": "To convert optical signals into electrical signals for digital signal processing",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "To amplify 1550 nm optical signals directly in the optical domain without optical-electrical-optical regeneration",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "To eliminate chromatic dispersion and polarization mode dispersion across single-mode fiber",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "To multiplex 40 to 80 dense wavelength division channels onto a multimode fiber core",
+          "c": false
+        }
+      ],
+      "sol": "Erbium-doped fiber amplifiers (EDFAs) amplify 1550 nm signals directly in the optical domain. This enables long-haul fiber optic links without requiring intermediate optical-electrical-optical (OEO) regeneration, perfectly complementing the third low-loss window of silica fiber."
+    },
+    {
+      "id": 105,
+      "text": "Why does Rayleigh scattering limit performance in optical fiber communications?",
+      "options": [
+        {
+          "l": "a",
+          "t": "It causes chromatic dispersion by forcing different wavelengths to travel at different propagation speeds.",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "It introduces loss proportional to the inverse fourth power of the wavelength (1/lambda to the power 4).",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "It creates modal dispersion in single-mode fiber due to core asymmetry.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "It absorbs signal power near the 850 nm window due to intrinsic material impurities.",
+          "c": false
+        }
+      ],
+      "sol": "Key loss mechanisms in optical fibers include absorption, scattering, and bending losses. Rayleigh scattering is a scattering mechanism whose loss is proportional to 1 over the fourth power of the wavelength (1/lambda to the power 4), contributing to intrinsic attenuation alongside absorption from intrinsic material and hydroxyl (OH-) ions."
+    }
   ]
 }
