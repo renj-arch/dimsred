@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel='stylesheet' href='../../../css/style.css'>
+    
+    <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Operating Systems — GATE GATE Computer Science (CS) Lesson | vlymbooq</title>
+    <meta name="description" content="Free GATE GATE Computer Science (CS) Operating Systems lesson with theory, solved examples, shortcut tricks, and practice MCQs.">
+    <meta property="og:image" content="https://vlymbooq.qzz.io/logo.png">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" href="/logo.png">
+    <link rel="canonical" href="https://vlymbooq.qzz.io/gate/course/gate-cs/lesson-operating-systems.html">
+    <style>
+        @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
+        *{margin:0;padding:0;box-sizing:border-box}
+        :root{--bg:#09090b;--bg-card:#111113;--bg-elevated:#0c0c0f;--border:rgba(255,255,255,.06);--text:#fafafa;--text-sec:#a1a1aa;--text-muted:#52525b;--emerald:#34d399;--radius:12px}
+        body{font-family:Inter,-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+        a{color:var(--purple,#a78bfa);text-decoration:none}
+        .nav{position:sticky;top:0;z-index:100;padding:14px 24px;background:rgba(9,9,11,.85);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+        .nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+        .brand{display:flex;align-items:center;gap:8px}
+        .brand-icon{width:28px;height:28px;border-radius:6px;flex-shrink:0}
+        .brand-text{font-weight:800;font-size:1.05em;background:linear-gradient(135deg,#6366f1,var(--emerald));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+        .nav-links{display:flex;gap:2px;align-items:center;flex-wrap:wrap}
+        .nav-links a{padding:7px 14px;border-radius:100px;font-size:.82em;font-weight:500;color:#a1a1aa;transition:all .2s;white-space:nowrap}
+        .nav-links a:hover{color:var(--text);background:rgba(255,255,255,.04)}
+        .nav-links a.active{color:var(--text);background:rgba(255,255,255,.06)}
+        .container{max-width:1000px;margin:0 auto;padding:24px}
+        .course-header{padding:24px 0;border-bottom:1px solid var(--border);margin-bottom:24px}
+        .course-header .badge{display:inline-flex;padding:4px 12px;border-radius:100px;background:rgba(167,139,250,.12);color:var(--purple,#a78bfa);font-size:.75em;font-weight:600;margin-bottom:8px}
+        .course-header h1{font-size:1.8em;font-weight:900;margin-bottom:8px;line-height:1.2}
+        .course-header .sub{color:var(--text-sec);font-size:.9em;line-height:1.6}
+        .module-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:16px;transition:border-color .2s}
+        .module-card:hover{border-color:rgba(255,255,255,.12)}
+        .module-card .m-title{font-size:1.1em;font-weight:700;margin-bottom:4px}
+        .module-card .m-desc{font-size:.85em;color:var(--text-sec);margin-bottom:10px;line-height:1.5}
+        .module-card .m-topics{display:flex;gap:6px;flex-wrap:wrap}
+        .module-card .m-topics a{padding:4px 12px;border-radius:100px;font-size:.78em;background:rgba(255,255,255,.03);border:1px solid var(--border);color:var(--text-sec);transition:all .2s}
+        .module-card .m-topics a:hover{background:rgba(167,139,250,.1);border-color:var(--purple,#a78bfa);color:var(--purple,#a78bfa)}
+        .lesson-body{padding:20px 0}
+        .lesson-body h2{font-size:1.3em;font-weight:700;margin:20px 0 10px}
+        .lesson-body h3{font-size:1.05em;font-weight:600;margin:16px 0 8px;color:var(--emerald)}
+        .lesson-body p{color:var(--text-sec);font-size:1.02em;line-height:1.7;margin-bottom:10px}
+        .lesson-body ul{padding-left:20px;color:var(--text-sec);font-size:1.02em;line-height:1.8;margin-bottom:12px}
+        .lesson-body table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.95em}
+        .lesson-body caption{caption-side:top;text-align:left;font-weight:700;color:var(--text);padding:4px 0}
+        .lesson-body th,.lesson-body td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
+        .lesson-body th{background:rgba(255,255,255,.05);font-weight:700;color:var(--text)}
+        .example-box{background:rgba(96,165,250,.04);border-left:3px solid var(--purple,#a78bfa);padding:14px 16px;margin:12px 0;border-radius:0 8px 8px 0}
+        .example-box .ex-title{font-weight:600;font-size:.85em;color:var(--pureple,#a78bfa);margin-bottom:4px}
+        .example-box .ex-text{font-size:.88em;color:var(--text-sec);line-height:1.6}
+        .example-box .ex-soln{font-size:.85em;color:var(--emerald);margin-top:6px;font-weight:500}
+        .tip-box{background:rgba(52,211,153,.04);border:1px solid rgba(52,211,153,.1);border-radius:var(--radius);padding:14px 16px;margin:14px 0}
+        .tip-box .tip-title{font-weight:600;font-size:.85em;color:var(--emerald);margin-bottom:4px}
+        .tip-box .tip-text{font-size:.85em;color:var(--text-sec);line-height:1.5}
+        .q-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:12px}
+        .q-card .q-text{font-size:.9em;margin-bottom:10px;line-height:1.6;font-weight:500}
+        .q-card .q-opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+        @media(max-width:500px){.q-card .q-opts{grid-template-columns:1fr}}
+        .q-card .q-opt{padding:8px 12px;border-radius:8px;border:1px solid var(--border);cursor:pointer;font-size:.82em;transition:all .15s}
+        .q-card .q-opt:hover{border-color:rgba(255,255,255,.15)}
+        .q-card .q-opt.correct{border-color:var(--emerald);background:rgba(52,211,153,.1)}
+        .q-card .q-opt.wrong{border-color:#ef4444;background:rgba(239,68,68,.1);color:#ef4444}
+        .q-card .q-opt.disabled{pointer-events:none;opacity:.7}
+        .q-card .q-soln{display:none;margin-top:8px;padding:8px;background:rgba(167,139,250,.06);border-radius:6px;font-size:.82em;color:var(--text-sec)}
+        .q-card .q-soln.show{display:block}
+        .q-card .q-soln strong{color:var(--emerald)}
+        .progress-bar{height:4px;background:rgba(255,255,255,.06);border-radius:4px;overflow:hidden;margin:12px 0}
+        .progress-bar .fill{height:100%;background:linear-gradient(90deg,var(--purple,#a78bfa),var(--emerald));border-radius:4px;transition:width .4s}
+        .sidebar-nav{position:sticky;top:72px}
+        .sidebar-nav a{display:block;padding:6px 10px;font-size:.82em;color:var(--text-sec);border-radius:6px;margin-bottom:2px}
+        .sidebar-nav a:hover,.sidebar-nav a.active{background:rgba(255,255,255,.04);color:var(--text)}
+        .btn{padding:8px 20px;border-radius:100px;font-weight:600;font-size:.82em;border:none;cursor:pointer}
+        .btn-primary{background:rgba(167,139,250,.15);color:var(--purple,#a78bfa)}
+        .btn-primary:hover{background:rgba(167,139,250,.25)}
+        .btn-success{background:rgba(52,211,153,.15);color:var(--emerald)}
+        .btn-success:hover{background:rgba(52,211,153,.25)}
+        .flex-row{display:flex;gap:24px}
+        .flex-row .main{flex:1;min-width:0}
+        .flex-row .side{width:220px;flex-shrink:0}
+        @media(max-width:768px){.flex-row{flex-direction:column}.flex-row .side{width:100%}}
+        .diagram-box{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin:16px 0;text-align:center}
+        .diagram-box svg{max-width:100%;height:auto}
+        .diagram-box .diagram-caption{font-size:.78em;color:var(--text-muted);margin-top:8px}
+        .download-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 18px;border-radius:100px;font-weight:600;font-size:.82em;border:1px solid var(--border);cursor:pointer;background:var(--bg-card);color:var(--text-sec);transition:all .2s}
+        .download-btn:hover{background:rgba(255,255,255,.06);color:var(--text)}
+        @media print{.nav,.sidebar-nav,.download-btn{display:none!important}.container{padding:0}.lesson-body h3{break-after:avoid}.q-card{break-inside:avoid}.q-card .q-soln{display:block!important}.q-card .q-opt.disabled{opacity:1}.q-card .q-opt.correct{border-color:#34d399}.q-card .q-result{display:none}}
+    </style>
+</head>
+<body>
+    <nav class="nav"><div class="nav-inner"><a href="/index.html" class="brand"><img src="/logo.png" alt="" class="brand-icon"><span class="brand-text">vlymbooq</span></a><div class="nav-links"><a href="/index.html">Home</a><a href="/dashboard.html">Dashboard</a><a href="/dashboard.html">Community</a><a href="/gate/">GATE</a><a href="../index.html" class="active">Course</a></div></div></nav>
+    <div class="container">
+        <div class="flex-row">
+            <div class="side">
+                <div class="sidebar-nav">
+                    <div style="font-size:.7em;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px;padding-left:10px">GATE Computer Science (CS)</div>
+                    <a href="lesson-algorithms-ds.html">Algorithms & Data Structures</a>
+                    <a href="lesson-operating-systems.html" class="active">Operating Systems</a>
+                    <a href="lesson-dbms.html">Database Management Systems</a>
+                    <a href="lesson-networks.html">Computer Networks</a>
+                    <a href="lesson-theory-compilers.html">Theory of Computation & Compilers</a>
+                </div>
+            </div>
+            <div class="main">
+                <div style="margin-bottom:16px">
+                    <div style="font-size:.75em;font-weight:600;color:var(--text-muted);margin-bottom:4px">Module 7 &middot; GATE GATE Computer Science (CS)</div>
+                    <h1 style="font-size:1.5em;font-weight:900">Operating Systems</h1>
+                    <div style="margin-top:6px"><span title="Date this lesson content last changed. A notice appears if it changes after your last visit." style="display:inline-block;font-size:.72em;color:#93c5fd;background:#172554;border:1px solid #1e3a8a;border-radius:999px;padding:2px 9px">Updated 1 Jan 2027</span></div>
+                    <div id="lesson-meta" hidden data-version="2a23b7eece3f" data-updated="2027-01-01" data-updated-label="1 Jan 2027" data-headings="[&quot;1. Processes and Process Control Blocks&quot;,&quot;1.1 The Concept of a Process&quot;,&quot;1.2 Process States and Transitions&quot;,&quot;1.3 Process Control Block Architecture&quot;,&quot;1.4 Threads Versus Processes&quot;,&quot;1.5 Context Switching Overhead&quot;,&quot;2. CPU Scheduling Algorithms and Metrics&quot;,&quot;2.1 Objectives of CPU Scheduling&quot;,&quot;2.2 Non-Preemptive and Preemptive Scheduling&quot;,&quot;2.3 First-Come, First-Served and Shortest-Job-First&quot;,&quot;2.4 Priority and Round Robin Scheduling&quot;,&quot;2.5 Multilevel Queue and Feedback Scheduling&quot;,&quot;3. Process Synchronization and Concurrency&quot;,&quot;3.1 The Critical Section Problem&quot;,&quot;3.2 Peterson Solution and Hardware Instructions&quot;,&quot;3.3 Semaphores and Implementation&quot;,&quot;3.4 Classical Synchronization Problems&quot;,&quot;3.5 Deadlocks: Characterization and Handling&quot;,&quot;4. Memory Management and Virtual Memory&quot;,&quot;4.1 Main Memory Organization and Address Binding&quot;,&quot;4.2 Contiguous Allocation and Fragmentation&quot;,&quot;4.3 Paging and Translation Lookaside Buffers&quot;,&quot;4.4 Virtual Memory and Demand Paging&quot;,&quot;4.5 Page Replacement Algorithms&quot;,&quot;5. File Systems and Input-Output Subsystems&quot;,&quot;5.1 File Concepts and Access Methods&quot;,&quot;5.2 Directory Structures and Mounting&quot;,&quot;5.3 Allocation Methods for Disk Space&quot;,&quot;5.4 Free Space Management&quot;,&quot;5.5 Disk Scheduling Algorithms&quot;]"></div>
+                    <div id="lesson-new" hidden style="margin-top:10px;background:#0b1220;border:1px solid #1e3a8a;border-radius:10px;padding:10px 13px;font-size:.85em;color:#dbeafe"></div>
+                    <div style="color:var(--text-sec);font-size:.85em;margin-top:4px">Processes, scheduling, synchronization, memory management and file systems.</div>
+                    <div style="display:flex;gap:10px;margin-top:8px;flex-wrap:wrap">
+                        <span style="font-size:.75em;color:var(--text-muted)">Processes · Scheduling · Synchronization · Memory · File Systems</span>
+                    </div>
+                    <div style="display:flex;gap:8px;margin-top:10px">
+                        <button onclick="window.print()" class="download-btn">&#x1f4c4; Download PDF</button>
+                        <a href="../../mock-tests/index.html" class="download-btn">&#x1f3af; Take Mock Test</a>
+                    </div>
+                </div>
+                <div class="lesson-body">
+                    <h3>Learning Objectives</h3>
+                    <ul>
+                        <li>Understand the fundamental concepts of Operating Systems</li>
+                        <li>Apply key formulas and techniques to solve problems</li>
+                        <li>Practice with exam-level questions to build speed and accuracy</li>
+                    </ul>
+<h2>1. Processes and Process Control Blocks</h2>
+
+
+<!-- lesson-toc --><style>.lesson-toc{background:var(--card2,#111);border:1px solid var(--border,rgba(255,255,255,.08));border-radius:12px;padding:14px 18px;margin:14px 0}.lesson-toc .t{font-weight:700;font-size:.8em;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted,#71717a);margin-bottom:8px}.lesson-toc ol{margin:0;padding-left:20px}.lesson-toc li{font-size:.88em;line-height:1.9}.lesson-toc a{color:var(--purple,#a78bfa);text-decoration:none}.lesson-toc a:hover{text-decoration:underline}</style><nav class="lesson-toc"><div class="t">Contents</div><ol><li><a href="#ls-1">1.1 The Concept of a Process</a></li><li><a href="#ls-2">1.2 Process States and Transitions</a></li><li><a href="#ls-3">1.3 Process Control Block Architecture</a></li><li><a href="#ls-4">1.4 Threads Versus Processes</a></li><li><a href="#ls-5">1.5 Context Switching Overhead</a></li><li><a href="#ls-6">2.1 Objectives of CPU Scheduling</a></li><li><a href="#ls-7">2.2 Non-Preemptive and Preemptive Scheduling</a></li><li><a href="#ls-8">2.3 First-Come, First-Served and Shortest-Job-First</a></li><li><a href="#ls-9">2.4 Priority and Round Robin Scheduling</a></li><li><a href="#ls-10">2.5 Multilevel Queue and Feedback Scheduling</a></li><li><a href="#ls-11">3.1 The Critical Section Problem</a></li><li><a href="#ls-12">3.2 Peterson Solution and Hardware Instructions</a></li><li><a href="#ls-13">3.3 Semaphores and Implementation</a></li><li><a href="#ls-14">3.4 Classical Synchronization Problems</a></li><li><a href="#ls-15">3.5 Deadlocks: Characterization and Handling</a></li><li><a href="#ls-16">4.1 Main Memory Organization and Address Binding</a></li><li><a href="#ls-17">4.2 Contiguous Allocation and Fragmentation</a></li><li><a href="#ls-18">4.3 Paging and Translation Lookaside Buffers</a></li><li><a href="#ls-19">4.4 Virtual Memory and Demand Paging</a></li><li><a href="#ls-20">4.5 Page Replacement Algorithms</a></li><li><a href="#ls-21">5.1 File Concepts and Access Methods</a></li><li><a href="#ls-22">5.2 Directory Structures and Mounting</a></li><li><a href="#ls-23">5.3 Allocation Methods for Disk Space</a></li><li><a href="#ls-24">5.4 Free Space Management</a></li><li><a href="#ls-25">5.5 Disk Scheduling Algorithms</a></li></ol></nav>
+<h3 id="ls-1">1. 1.1 The Concept of a Process</h3>
+<p>An operating system manages execution units known as processes, which represent a program in execution. Unlike a static program file stored on a disk, a dynamic process requires active system resources including a processor, memory space, open files, and input-output devices to complete its computational tasks. To keep track of multiple active execution contexts, the operating system kernel maintains a dedicated data structure for every single process in the system. This structural encapsulation ensures that distinct user applications or background services remain isolated and cannot inadvertently corrupt each other's memory or execution state.</p>
+
+<h3 id="ls-2">2. 1.2 Process States and Transitions</h3>
+<p>As a process executes through its lifecycle, it transitions through several distinct operational states depending on resource availability and scheduling decisions. A newly created process enters the New state while the operating system allocates its control block and initial memory structures, after which it moves to the Ready state waiting for processor allocation. Once the scheduler selects the process via dispatching, it enters the Running state where instructions are actively executed on the CPU core. If the running process requires an input-output operation or an event notification, it voluntarily moves to the Waiting or Blocked state until that specific event occurs. Upon completion of its execution or termination due to an error, the process transitions to the Terminated state, releasing its allocated resources back to the operating system pool.</p>
+
+<h3 id="ls-3">3. 1.3 Process Control Block Architecture</h3>
+<p>The Process Control Block, commonly abbreviated as PCB, serves as the ultimate repository for all information the operating system needs to manage a specific process. The kernel maintains this metadata structure in system memory, updating it continuously as the process alters its execution state, priority, or resource allocations. The PCB contains the process identifier, current execution state, program counter pointing to the next instruction, CPU register values, memory management pointers, accounting information, and input-output status lists. When a context switch occurs, the operating system saves the current processor register values into the active process control block and restores the register state from the incoming process control block to resume its execution seamlessly.</p>
+
+<h3 id="ls-4">4. 1.4 Threads Versus Processes</h3>
+<p>While a process provides the heavy operational enclosure with its own dedicated memory address space and system resource handles, modern operating systems divide execution further into lightweight units called threads. A traditional process contains a single thread of execution, but multi-threaded processes allow multiple execution streams to operate concurrently within the exact same shared address space. Because threads within the same process share code segments, data segments, and open files, switching between them incurs significantly lower overhead than performing a full process context switch. However, this shared memory architecture requires rigorous synchronization mechanisms to prevent race conditions and maintain data consistency across concurrently executing threads.</p>
+
+<h3 id="ls-5">5. 1.5 Context Switching Overhead</h3>
+<p>A context switch is the core mechanism that permits multi-programming by allowing the operating system to stop a currently running process and start another one on the processor core. This transition involves saving the hardware context of the old process, updating its process control block, selecting a new process using the scheduling algorithm, and loading the new process hardware context into the CPU registers and memory management unit. Although essential for fairness and responsiveness, context switching represents pure system overhead because no useful application work is accomplished during the transition interval. Excessive context switching degrades overall system throughput due to cache invalidation, translation lookaside buffer flushing, and the direct consumption of CPU cycles by kernel housekeeping code.</p>
+
+<h2>2. CPU Scheduling Algorithms and Metrics</h2>
+
+<h3 id="ls-6">6. 2.1 Objectives of CPU Scheduling</h3>
+<p>CPU scheduling forms the foundation of multiprogrammed operating systems by determining which ready process gets allocated to the processor core at any given time. The primary objective is to maximize resource utilization and system throughput while minimizing the time individual processes spend waiting for service. To evaluate the effectiveness of different scheduling strategies, computer scientists rely on several quantifiable metrics including turnaround time, waiting time, response time, and CPU utilization. Turnaround time measures the total interval from the moment a process is submitted to the system until its ultimate completion, encompassing both execution time and waiting time. Waiting time isolates the cumulative duration a process spends waiting in the ready queue, whereas response time measures the time elapsed from submission until the first response is produced, which is critically important for interactive systems.</p>
+
+<h3 id="ls-7">7. 2.2 Non-Preemptive and Preemptive Scheduling</h3>
+<p>Scheduling algorithms are broadly categorized into non-preemptive and preemptive disciplines based on how they handle processor relinquishment. In a non-preemptive scheduling environment, once the CPU has been allocated to a process, that process keeps the processor until it voluntarily releases it by terminating or switching to a waiting state for an input-output operation. This approach simplifies kernel design and eliminates complex synchronization bugs, but it performs poorly in interactive environments where a long-running computation can starve short, urgent tasks. Conversely, preemptive scheduling allows the operating system to forcibly remove a running process from the CPU core and allocate the processor to another process based on priority, time quantum expiration, or the arrival of a higher-priority task. Preemption ensures high responsiveness and fair resource distribution across all competing applications at the cost of increased kernel overhead and potential synchronization complexities.</p>
+
+<h3 id="ls-8">8. 2.3 First-Come, First-Served and Shortest-Job-First</h3>
+<p>First-Come, First-Served is the simplest non-preemptive scheduling algorithm, executing processes strictly in the order in which they arrive in the ready queue. While easy to implement using a standard FIFO queue, it suffers from the convoy effect, where shorter processes experience exceptionally long waiting times if they happen to be queued behind a single CPU-bound process with a massive burst time. Shortest-Job-First addresses this limitation by associating each process with the length of its next CPU burst and scheduling the process with the smallest time requirement next. Shortest-Job-First is mathematically proven to be optimal in terms of minimizing average waiting time for a given set of processes, but it is practically impossible to implement for long-term CPU scheduling because the exact length of future CPU bursts cannot be known with certainty in advance. Operating systems approximate this by predicting future burst lengths using exponential smoothing based on past CPU burst history.</p>
+
+<h3 id="ls-9">9. 2.4 Priority and Round Robin Scheduling</h3>
+<p>Priority scheduling assigns an explicit numeric priority value to every process, and the CPU is allocated to the process with the highest priority, which may be implemented in either preemptive or non-preemptive variants. A major drawback of static priority scheduling is indefinite blocking or starvation, where low-priority processes can remain in the ready queue indefinitely if a continuous stream of high-priority processes enters the system. This issue is resolved through aging, a technique that incrementally increases the priority of processes that have been waiting in the system for a long time. Round Robin scheduling is designed specifically for time-sharing systems, operating much like First-Come, First-Served but with added preemption driven by a small unit of time called a time quantum or time slice. When the time quantum expires, the running process is preempted and moved to the back of the ready queue, ensuring fair CPU distribution and predictable response times for interactive users.</p>
+
+<h3 id="ls-10">10. 2.5 Multilevel Queue and Feedback Scheduling</h3>
+<p>Multilevel queue scheduling partitions the ready queue into multiple separate sub-queues based on process properties such as memory size, process priority, or application type, with each queue maintaining its own dedicated scheduling algorithm. For instance, foreground interactive processes might be scheduled using Round Robin, while background batch processes are scheduled using First-Come, First-Served. Furthermore, scheduling relationships must be established between the queues, typically implemented as fixed priority preemptive scheduling or through time slice allocation where each queue gets a specific percentage of CPU time. Multilevel feedback queue scheduling extends this concept by allowing processes to move between queues based on their execution behavior and past CPU burst characteristics. A process that uses too much CPU time is relegated to a lower-priority queue with a larger time quantum, while an input-output bound process that waits frequently remains in a higher-priority queue, thereby achieving adaptive scheduling without requiring advance knowledge of process execution lengths.</p>
+
+<table>
+<caption>Comparison of CPU Scheduling Algorithms</caption>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th>Preemptive</th>
+<th>Starvation Possible</th>
+<th>Primary Advantage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First-Come, First-Served</td>
+<td>No</td>
+<td>No</td>
+<td>Simple implementation, no overhead</td>
+</tr>
+<tr>
+<td>Shortest-Job-First</td>
+<td>Both</td>
+<td>Yes</td>
+<td>Minimum average waiting time</td>
+</tr>
+<tr>
+<td>Round Robin</td>
+<td>Yes</td>
+<td>No</td>
+<td>Fair allocation, good response time</td>
+</tr>
+<tr>
+<td>Priority Scheduling</td>
+<td>Both</td>
+<td>Yes</td>
+<td>Handles urgent critical tasks effectively</td>
+</tr>
+</tbody>
+</table>
+
+<div class="example-box">
+<div class="ex-title">CPU Scheduling Evaluation Problem</div>
+<div class="ex-text">Consider four processes P1, P2, P3, and P4 with CPU burst times of 6, 8, 7, and 3 milliseconds respectively, all arriving at time 0 in that order. Calculate the average waiting time using the Non-Preemptive Shortest-Job-First scheduling algorithm.</div>
+<div class="ex-soln">Step 1: Identify arrival times and burst times. All processes arrive at time 0. Burst times are P1 = 6, P2 = 8, P3 = 7, P4 = 3.<br>Step 2: Order processes by shortest burst time first: P4 (3), P1 (6), P3 (7), P2 (8).<br>Step 3: Calculate waiting times for each process.<br>- P4 starts at 0, waiting time = 0.<br>- P1 starts at 3, waiting time = 3.<br>- P3 starts at 3 + 6 = 9, waiting time = 9.<br>- P2 starts at 9 + 7 = 16, waiting time = 16.<br>Step 4: Compute average waiting time = (0 + 3 + 9 + 16) ÷ 4 = 28 ÷ 4 = 7 milliseconds.</div>
+</div>
+
+<div class="tip-box">
+<div class="tip-title">Exam-Day Insight</div>
+<div class="tip-text">When solving scheduling problems in exams, always draw a precise Gantt chart tracking exact timeline intervals. Watch out for tricky arrival times where processes arrive mid-execution, as this instantly invalidates static order calculations and requires recalculating ready queue states at every preemption point.</div>
+</div>
+
+<h2>3. Process Synchronization and Concurrency</h2>
+
+<h3 id="ls-11">11. 3.1 The Critical Section Problem</h3>
+<p>In concurrent programming environments where multiple processes or threads access shared data structures simultaneously, execution must be carefully coordinated to prevent data corruption. The critical section is a segment of code within a process where the execution thread accesses shared resources such as global variables, shared memory regions, or device registers. To ensure data integrity, the operating system must satisfy three essential requirements for any valid solution to the critical section problem: mutual exclusion, progress, and bounded waiting. Mutual exclusion dictates that if a process is executing in its critical section, no other processes can be permitted to execute in their critical sections for that same resource. Progress ensures that if no process is currently executing in its critical section and some processes wish to enter, only those processes not executing in their remainder sections can participate in deciding which process enters next, and this selection cannot be postponed indefinitely. Bounded waiting guarantees that there exists a strict limit on the number of times other processes are allowed to enter their critical sections after a process has made a request to enter its critical section, thereby preventing starvation.</p>
+
+<h3 id="ls-12">12. 3.2 Peterson Solution and Hardware Instructions</h3>
+<p>Software-based solutions to the critical section problem, such as Peterson solution, work for two processes by sharing state variables including a flag array and a turn variable to arbitrate entry. While Peterson solution successfully satisfies mutual exclusion, progress, and bounded waiting, it assumes that load and store machine instructions are atomic and can become inefficient or fail on modern out-of-order processor architectures due to memory reordering. To overcome these limitations, modern hardware platforms provide atomic machine-level instructions that test and modify word contents in a single, uninterrupted cycle. Instructions such as Test-And-Set and Swap allow the operating system to construct simple, robust mutual exclusion locks by reading the old value of a memory lock variable and setting it to a new value atomically across processor cores.</p>
+
+<h3 id="ls-13">13. 3.3 Semaphores and Implementation</h3>
+<p>A semaphore is an integer synchronization variable accessed through two atomic operations, traditionally designated as wait and signal, which were originally known by their Dijkstra names P and V. Semaphores are divided into binary semaphores, where the integer value is restricted to 0 and 1 acting identically to mutex locks, and counting semaphores, which can take an unrestricted range of integer values to manage access to a finite pool of identical resources. When a process executes a wait operation on a semaphore whose value is zero or negative, the process is blocked and placed into a waiting queue associated with that semaphore, avoiding busy waiting and CPU wastage. When another process executes a signal operation, one of the waiting processes is awakened and moved to the ready queue, ensuring coordinated and efficient execution synchronization without active polling loops.</p>
+
+<h3 id="ls-14">14. 3.4 Classical Synchronization Problems</h3>
+<p>Computer science literature features several classical synchronization problems that model real-world concurrency challenges and test the expressive power of synchronization primitives. The Bounded-Buffer problem, also known as the producer-consumer problem, deals with a fixed-size buffer where a producer thread places items and a consumer thread removes items, requiring semaphores to track empty slots, full slots, and mutual exclusion over the buffer index pointers. The Readers-Writers problem models database access where multiple concurrent reader threads can examine shared data simultaneously, but writer threads require exclusive, uninterrupted access to prevent reading inconsistent states. The Dining Philosophers problem illustrates the challenges of resource allocation and deadlock avoidance, where five philosophers sit around a shared table alternating between thinking and eating bowls of rice with five chopsticks, requiring careful acquisition ordering to prevent circular wait conditions.</p>
+
+<h3 id="ls-15">15. 3.5 Deadlocks: Characterization and Handling</h3>
+<p>A deadlock is a debilitating system state where a set of blocked processes each holding a resource are waiting for another resource acquired by another process in the set, resulting in permanent suspension of execution. Four necessary and sufficient conditions must hold simultaneously for a deadlock to occur: mutual exclusion, hold and wait, no preemption, and circular wait. Operating systems handle deadlocks using four primary strategies: ignorance, prevention, avoidance, and detection with recovery. The ostrich algorithm ignores deadlocks entirely, assuming they occur rarely enough that the cost of prevention outweighs occasional manual reboots, which is the approach adopted by most general-purpose operating systems. Deadlock prevention restricts resource requests to structurally eliminate at least one of the four necessary conditions, such as requiring total resource ordering to break circular wait. Deadlock avoidance utilizes algorithms like the Banker algorithm to dynamically inspect resource allocation states against maximum possible future demands, granting resource requests only if the system remains in a safe state.</p>
+
+<h2>4. Memory Management and Virtual Memory</h2>
+
+<h3 id="ls-16">16. 4.1 Main Memory Organization and Address Binding</h3>
+<p>Main memory serves as the central repository of data and instructions that the CPU can access directly via high-speed system buses. Before a program can execute, its source code must be compiled into binary files and loaded into main memory, transforming symbolic addresses into physical memory locations through address binding. This binding process can occur at compile time if the memory location is known beforehand, at load time if relocation code is generated, or at execution time if memory addresses can be shifted dynamically using hardware relocation registers. The hardware Memory Management Unit acts as a high-speed translation bridge between the CPU, which generates logical addresses, and the physical memory chips, which respond to physical addresses.</p>
+
+<h3 id="ls-17">17. 4.2 Contiguous Allocation and Fragmentation</h3>
+<p>Early memory management schemes utilized contiguous allocation, where each process is placed in a single continuous section of physical memory bounded by base and limit registers. Fixed partitioning divides memory into static blocks where each partition holds exactly one process, leading to internal fragmentation when a process fails to fill its assigned partition entirely. Dynamic partitioning allocates variable-sized memory blocks to incoming processes based on their exact size requirements, utilizing placement algorithms like First-Fit, Best-Fit, and Worst-Fit. While dynamic partitioning eliminates internal fragmentation, it introduces external fragmentation, where total free memory is sufficient to satisfy a request, but the available space is broken up into numerous small, non-contiguous holes scattered across physical memory. External fragmentation is mitigated using compaction, which pauses execution to shift memory contents and consolidate all free space into a single contiguous block, though this incurs significant processing overhead.</p>
+
+<h3 id="ls-18">18. 4.3 Paging and Translation Lookaside Buffers</h3>
+<p>Paging is a memory management scheme that eliminates the requirement for contiguous physical allocation by dividing physical memory into fixed-size blocks called frames and logical memory into blocks of the exact same size called pages. The logical address generated by the CPU is divided into a page number and a page offset, where the page number serves as an index into a page table maintained by the operating system. The page table maps every virtual page to its corresponding physical frame number in memory, which is then combined with the page offset to generate the final physical address. Because accessing a page table in main memory would double every memory access instruction time, computer architectures incorporate a specialized, ultra-fast hardware cache called the Translation Lookaside Buffer to store recent virtual-to-physical address translations. When a virtual address is presented to the memory management unit, the Translation Lookaside Buffer is searched in parallel, achieving high hit ratios and maintaining near-zero translation overhead during normal execution.</p>
+
+<h3 id="ls-19">19. 4.4 Virtual Memory and Demand Paging</h3>
+<p>Virtual memory separates logical user memory from physical main memory, allowing execution of processes that exceed the total physical RAM capacity by keeping only active portions in memory. Demand paging implements virtual memory by loading pages into physical memory frames only when those specific pages are referenced during execution, rather than loading the entire program upfront. If a running process attempts to access a page that is not currently loaded in physical memory, the memory management unit generates a page fault trap to the operating system kernel. The kernel handles the page fault by locating the required page on secondary storage, finding a free physical frame, reading the page data into the frame, updating the page table mappings, and restarting the interrupted instruction.</p>
+
+<h3 id="ls-20">20. 4.5 Page Replacement Algorithms</h3>
+<p>When a page fault occurs and all available physical memory frames are currently occupied, the operating system must select an existing resident page to evict from RAM to make room for the incoming page. Page replacement algorithms dictate which frame is chosen for eviction, aiming to minimize the total page fault rate over the execution lifetime of the process. The First-In, First-Out algorithm evicts the oldest resident page, but it can suffer from Belady anomaly, where increasing the number of allocated physical frames paradoxically increases the page fault rate. The Optimal page replacement algorithm evicts the page that will not be used for the longest period of time in the future, providing a theoretical lower bound on page faults but remaining unimplementable because future memory references cannot be known in advance. The Least Recently Used algorithm approximates optimal performance by evicting the page that has not been referenced for the longest time, leveraging temporal locality of reference in typical program execution.</p>
+
+<table>
+<caption>Comparison of Page Replacement Algorithms</caption>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th>Implementation Complexity</th>
+<th>Belady Anomaly</th>
+<th>Performance Relative to Optimal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First-In, First-Out</td>
+<td>Low (Queue)</td>
+<td>Yes</td>
+<td>Poor</td>
+</tr>
+<tr>
+<td>Optimal</td>
+<td>Impossible</td>
+<td>No</td>
+<td>Best theoretical performance</td>
+</tr>
+<tr>
+<td>Least Recently Used</td>
+<td>High (Counter/Stack)</td>
+<td>No</td>
+<td>Very good approximation</td>
+</tr>
+<tr>
+<td>Second Chance / Clock</td>
+<td>Low (Reference Bit)</td>
+<td>No</td>
+<td>Good practical balance</td>
+</tr>
+</tbody>
+</table>
+
+<h2>5. File Systems and Input-Output Subsystems</h2>
+
+<h3 id="ls-21">21. 5.1 File Concepts and Access Methods</h3>
+<p>A file is a named collection of related information recorded on secondary storage media, representing the logical abstraction provided by operating systems to shield users from hardware device complexities. Files possess attributes such as name, identifier, type, location, size, protection permissions, and timestamps recording creation and modification times. Operating systems support several file access methods, with sequential access reading and writing file data byte by byte or record by record in a strict linear order from beginning to end. Direct access, also known as relative access, allows programs to read and write arbitrary blocks or records immediately without reading preceding data, making it essential for database applications. Indexed access builds an internal index structure pointing to file blocks, enabling fast searching and retrieval across large unstructured files.</p>
+
+<h3 id="ls-22">22. 5.2 Directory Structures and Mounting</h3>
+<p>Directories organize the vast collection of files residing on secondary storage devices into structured hierarchies, starting from a single root directory in modern operating systems. A single-level directory contains all files in one shared list, causing naming collisions and management difficulties when multiple users share the system. Two-level directories separate files into individual user directories, ensuring unique names per user space but failing to support nested subdirectories for modular project organization. Tree-structured directories allow users to create arbitrary subdirectories, forming a hierarchical tree where every file is located via a unique path name starting from the root. Acyclic graph directories extend tree structures by allowing links or symbolic aliases that point to shared files or subdirectories located elsewhere in the tree. Before a file system contained on a storage volume can be accessed by the operating system, it must be mounted, a process where the kernel verifies the file system structure and attaches its root directory to a specified mount point within the existing directory hierarchy.</p>
+
+<h3 id="ls-23">23. 5.3 Allocation Methods for Disk Space</h3>
+<p>The allocation method used by the file system determines how disk blocks are assigned to store file data efficiently while minimizing external fragmentation and access latency. Contiguous allocation assigns each file a continuous set of physical disk blocks, resulting in exceptionally fast sequential and direct access performance because head movement is minimized. However, contiguous allocation suffers severely from external fragmentation and difficulty accommodating files that grow dynamically over time. Linked allocation assigns files as a linked list of discrete disk blocks scattered across the disk surface, where each block contains a pointer to the next block in the file sequence. Linked allocation eliminates external fragmentation and supports dynamic file growth, but it supports only sequential access efficiently and wastes storage space on pointer overhead. Indexed allocation consolidates all disk block pointers for a specific file into a dedicated index block, allowing direct access without traversal penalties while avoiding external fragmentation, though large files may require multi-level index structures.</p>
+
+<h3 id="ls-24">24. 5.4 Free Space Management</h3>
+<p>Because disk space is finite, the operating system must track all unallocated blocks on the storage volume to fulfill new file creation and file expansion requests successfully using free space management structures. Bit vectors, or bit maps, represent disk free space as a sequence of bits where each bit corresponds to a disk block, with value 1 indicating a free block and 0 indicating an allocated block. Bit vectors are exceptionally efficient for finding contiguous blocks of free space using fast bitwise logical operations, though they require dedicated RAM space for fast scanning. Linked list approaches chain all free disk blocks together by placing a pointer inside each free block pointing to the next available free block, eliminating storage overhead for bitmaps at the cost of slow traversal speeds when allocating space. Grouping and counting strategies optimize free space management further by storing the addresses of multiple free blocks inside the first free block, balancing storage efficiency with allocation speed.</p>
+
+<h3 id="ls-25">25. 5.5 Disk Scheduling Algorithms</h3>
+<p>Secondary storage devices such as traditional magnetic hard disk drives experience mechanical seek latency as the read-write head moves across physical disk tracks to access requested data blocks. Disk scheduling algorithms order pending input-output requests to minimize total head movement and reduce average access latency. First-Come, First-Served disk scheduling services requests strictly in arrival order, which is fair but results in excessive head movement and high response times when requests are scattered across distant tracks. Shortest-Seek-Time-First selects the pending request that is closest to the current head position, significantly reducing total head movement compared to First-Come, First-Served, but it introduces the risk of starvation for requests located on outer tracks if continuous inner-track requests arrive. The SCAN algorithm, often called the elevator algorithm, moves the disk arm continuously across the disk from one end to the other, servicing all requests in its path until it reaches the edge, where it reverses direction. C-SCAN, or Circular SCAN, improves upon SCAN by providing a more uniform wait time distribution by treating the disk tracks as a circular list that wraps around from the final track directly back to the beginning without servicing requests on the return trip.</p>        <script>
+        (function(){try{
+          var m=document.getElementById("lesson-meta");if(!m)return;
+          var cur=m.getAttribute("data-version")||"";
+          var label=m.getAttribute("data-updated-label")||"";
+          var heads=JSON.parse(m.getAttribute("data-headings")||"[]");
+          var k="vlymbooq-lesson-seen:"+location.pathname;
+          var prev=null;try{prev=JSON.parse(localStorage.getItem(k)||"null");}catch(e){}
+          var box=document.getElementById("lesson-new");
+          if(prev&&prev.v&&prev.v!==cur){
+            var old=prev.h||[];var added=heads.filter(function(x){return old.indexOf(x)===-1;});
+            var html="<strong>This lesson was updated"+(label?" on "+label:"")+".</strong> ";
+            if(added.length){html+="New since your last visit:<ul style=\"margin:6px 0 8px;padding-left:18px\">"+added.slice(0,8).map(function(x){return "<li>"+x.replace(/</g,"&lt;")+"</li>";}).join("")+"</ul>";}
+            else{html+="The explanations and practice were revised.";}
+            html+="<button type=\"button\" id=\"lesson-new-ok\" style=\"margin-top:2px;background:#1d4ed8;color:#fff;border:0;border-radius:7px;padding:5px 11px;font-size:.85em;cursor:pointer\">Got it</button>";
+            box.innerHTML=html;box.hidden=false;
+            var save=function(){try{localStorage.setItem(k,JSON.stringify({v:cur,h:heads,at:Date.now()}));}catch(e){}box.hidden=true;};
+            document.getElementById("lesson-new-ok").onclick=save;
+            return; // keep the old version stored until acknowledged
+          }
+          localStorage.setItem(k,JSON.stringify({v:cur,h:heads,at:Date.now()}));
+        }catch(e){}})();
+        </script>
+                </div>
+                <h3 style="margin-top:24px;margin-bottom:12px;font-size:1.1em">Practice Questions</h3>
+                <div id="practice-qs"></div>
+                <div style="display:flex;gap:10px;margin-top:10px">
+                    <button onclick="resetPractice()" class="btn btn-primary">Reset</button>
+                    <button onclick="markComplete()" class="btn btn-success" id="complete-btn">Mark Lesson Complete</button>
+                </div>
+                <div style="display:flex;justify-content:space-between;margin-top:30px;padding-top:16px;border-top:1px solid var(--border)">
+                    <a href="lesson-algorithms-ds.html" class="btn btn-primary">&#x2190; Algorithms &amp; Data Structures</a>
+                    <a href="lesson-dbms.html" class="btn btn-success">Database Management Systems &#x2192;</a>
+                </div>
+            </div>
+        </div>
+        <script>
+        var practiceQs = [{"id":101,"text":"When a process transitions from the running state because it requires an input-output operation, it moves into which of the following states?","options":[{"l":"a","t":"Ready","c":false},{"l":"b","t":"Terminated","c":false},{"l":"c","t":"New","c":false},{"l":"d","t":"Waiting","c":true}],"sol":"According to process state transitions, when a running process requires an input-output operation or an event notification, it voluntarily moves to the Waiting or Blocked state until that specific event occurs. Therefore, the correct operational state is Waiting."},{"id":102,"text":"Which of the following components is contained within a Process Control Block (PCB)?","options":[{"l":"a","t":"Program counter pointing to the next instruction","c":true},{"l":"b","t":"Physical hard disk sector allocation table","c":false},{"l":"c","t":"Static program source code file","c":false},{"l":"d","t":"User application source compiler","c":false}],"sol":"The Process Control Block (PCB) contains metadata including the process identifier, current execution state, program counter pointing to the next instruction, CPU register values, memory management pointers, accounting information, and input-output status lists. Hence, the program counter pointing to the next instruction is part of the PCB."},{"id":103,"text":"Which of the following disk space allocation methods assigns each file a continuous set of physical disk blocks, resulting in exceptionally fast sequential and direct access performance?","options":[{"l":"a","t":"Linked allocation","c":false},{"l":"b","t":"Contiguous allocation","c":true},{"l":"c","t":"Indexed allocation","c":false},{"l":"d","t":"Grouped allocation","c":false}],"sol":"Contiguous allocation assigns each file a continuous set of physical disk blocks, resulting in exceptionally fast sequential and direct access performance because head movement is minimized. Linked allocation uses pointers and indexed allocation consolidates pointers into a dedicated index block."},{"id":104,"text":"Which free space management structure represents disk free space as a sequence of bits where each bit corresponds to a disk block, with value 1 indicating a free block and 0 indicating an allocated block?","options":[{"l":"a","t":"Linked list approach","c":false},{"l":"b","t":"Counting strategy","c":false},{"l":"c","t":"Bit vector","c":true},{"l":"d","t":"Grouping strategy","c":false}],"sol":"Bit vectors, or bit maps, represent disk free space as a sequence of bits where each bit corresponds to a disk block, with value 1 indicating a free block and 0 indicating an allocated block. They are exceptionally efficient for finding contiguous blocks of free space using fast bitwise logical operations."},{"id":105,"text":"Which disk scheduling algorithm moves the disk arm continuously across the disk from one end to the other, servicing all requests in its path until it reaches the edge, where it reverses direction?","options":[{"l":"a","t":"First-Come, First-Served","c":false},{"l":"b","t":"Shortest-Seek-Time-First","c":false},{"l":"c","t":"C-SCAN","c":false},{"l":"d","t":"SCAN","c":true}],"sol":"The SCAN algorithm, often called the elevator algorithm, moves the disk arm continuously across the disk from one end to the other, servicing all requests in its path until it reaches the edge, where it reverses direction. C-SCAN treats tracks as a circular list, while FCFS services in arrival order and SSTF selects the closest request."}];
+        var answered={},correctCount=0,lessonSlug="operating-systems";
+        function renderPractice(){var c=document.getElementById("practice-qs"),h="";if(!practiceQs||!practiceQs.length){h="<p style=\"color:var(--text-muted);font-size:.85em\">Practice questions for this lesson are being written. The theory above is complete.</p>"}else{for(var i=0;i<practiceQs.length;i++){var q=practiceQs[i],o="";for(var j=0;j<q.options.length;j++){o+="<div class=\"q-opt\" data-qid=\""+q.id+"\" data-idx=\""+j+"\" onclick=\"selectOpt("+q.id+","+j+")\">"+q.options[j].l+". "+q.options[j].t+"</div>"}h+="<div class=\"q-card\" id=\"q-"+q.id+"\"><div class=\"q-text\">"+(i+1)+". "+q.text+"</div><div class=\"q-opts\">"+o+"</div><div class=\"q-soln\" id=\"soln-"+q.id+"\"><strong>Correct: "+getCL(q)+"</strong><br>"+q.sol+"</div><div class=\"q-result\" id=\"result-"+q.id+"\"></div></div>"}}c.innerHTML=h;updateProgress()}
+        function getCL(q){for(var i=0;i<q.options.length;i++){if(q.options[i].c)return q.options[i].l+". "+q.options[i].t}return""}
+        function selectOpt(qId,idx){if(answered[qId])return;answered[qId]=true;var q=practiceQs.filter(function(x){return x.id===qId})[0];var opts=document.querySelectorAll("#q-"+qId+" .q-opt");var cr=q.options[idx].c;for(var i=0;i<opts.length;i++)opts[i].classList.add("disabled");if(cr){opts[idx].classList.add("correct");document.getElementById("result-"+qId).textContent="\u2713 Correct";correctCount++}else{opts[idx].classList.add("wrong");document.getElementById("result-"+qId).textContent="\u2717 Wrong";for(var i=0;i<q.options.length;i++){if(q.options[i].c)opts[i].classList.add("correct")}}document.getElementById("soln-"+qId).classList.add("show");updateProgress()}
+        function updateProgress(){var t=Object.keys(answered).length;var s=document.getElementById("score-display");if(!s){s=document.createElement("div");s.id="score-display";s.style.cssText="font-size:.85em;color:var(--text-sec);margin-bottom:10px";document.getElementById("practice-qs").before(s)}s.textContent="Attempted: "+t+"/"+(practiceQs.length||0)+" | Correct: "+correctCount+" | Accuracy: "+(t>0?Math.round(correctCount/t*100):0)+"%"}
+        function resetPractice(){if(!confirm("Reset all answers?"))return;answered={};correctCount=0;document.querySelectorAll("#practice-qs .q-opt").forEach(function(e){e.className="q-opt"});document.querySelectorAll("#practice-qs .q-soln").forEach(function(e){e.classList.remove("show")});document.querySelectorAll("#practice-qs .q-result").forEach(function(e){e.textContent="";e.className="q-result"});var s=document.getElementById("score-display");if(s)s.textContent="";renderPractice()}
+        function markComplete(){try{var done=JSON.parse(localStorage.getItem("gate-course-done")||"[]");if(done.indexOf(lessonSlug)===-1){done.push(lessonSlug);localStorage.setItem("gate-course-done",JSON.stringify(done));document.getElementById("complete-btn").textContent="\u2713 Completed!";document.getElementById("complete-btn").style.opacity="0.6"}}catch(e){alert("Progress saved locally")}}
+        renderPractice();
+        try{var done=JSON.parse(localStorage.getItem("gate-course-done")||"[]");if(done.indexOf(lessonSlug)!==-1){document.getElementById("complete-btn").textContent="\u2713 Completed!";document.getElementById("complete-btn").style.opacity="0.6"}}catch(e){}
+        </script>
+    </div>
+<script src="/js/teaser-embed.js" defer></script>
+</body>
+</html>
