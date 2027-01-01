@@ -358917,138 +358917,138 @@
   "gate-in/signals-processing": [
     {
       "id": 101,
-      "text": "A continuous-time periodic signal x(t) with period T₀ has exponential Fourier series coefficients Cₖ. According to Parseval's theorem for periodic signals, the average power P_avg of the signal is given by:",
+      "text": "For an even periodic signal satisfying x(t) = x(-t), the Fourier coefficients C n are:",
       "options": [
         {
           "l": "a",
-          "t": "Σ |Cₖ|²",
-          "c": true
-        },
-        {
-          "l": "b",
-          "t": "(1/T₀) Σ |Cₖ|²",
+          "t": "Purely imaginary",
           "c": false
         },
         {
+          "l": "b",
+          "t": "Purely real",
+          "c": true
+        },
+        {
           "l": "c",
-          "t": "Σ |Cₖ|",
+          "t": "Zero for even-indexed harmonics",
           "c": false
         },
         {
           "l": "d",
-          "t": "(1/T₀) ∫ |x(t)| dt",
+          "t": "Zero for all odd harmonics",
           "c": false
         }
       ],
-      "sol": "Parseval's theorem for periodic signals states that the average power of a signal equals the sum of the squared magnitudes of its Fourier coefficients. The lesson explicitly gives the relation: P_avg = (1/T₀) ∫ |x(t)|² dt = Σ |Cₖ|². The summation runs over all integer values of k from -∞ to +∞. Option A matches this exact formulation. Option B incorrectly includes the 1/T₀ factor on the coefficient sum. Option C uses magnitude instead of squared magnitude. Option D uses the integral of absolute value rather than squared magnitude."
+      "sol": "According to the lesson, an even signal satisfying x(t) = x(-t) yields purely real Fourier coefficients, meaning its sine terms vanish and the series collapses into a pure cosine series. Therefore, option B is correct."
     },
     {
       "id": 102,
-      "text": "The Fourier transform of a real-valued continuous-time signal x(t) is X(ω). Which of the following symmetry properties holds for X(ω)?",
+      "text": "The mathematical equivalence between the total energy computed in the time domain and the energy integrated across the frequency domain for an energy signal is established by:",
       "options": [
         {
           "l": "a",
-          "t": "X(-ω) = X(ω)",
+          "t": "The Ideal Sampling Theorem",
           "c": false
         },
         {
           "l": "b",
-          "t": "X(-ω) = -X(ω)",
-          "c": false
-        },
-        {
-          "l": "c",
-          "t": "X(-ω) = X*(ω)",
+          "t": "Parseval Theorem",
           "c": true
         },
         {
+          "l": "c",
+          "t": "The convolution theorem",
+          "c": false
+        },
+        {
           "l": "d",
-          "t": "X(-ω) = -X*(ω)",
+          "t": "The modulation theorem",
           "c": false
         }
       ],
-      "sol": "For a real-valued signal x(t), the Fourier transform exhibits conjugate symmetry. This means the spectrum at negative frequency is the complex conjugate of the spectrum at the corresponding positive frequency: X(-ω) = X*(ω). This implies the magnitude spectrum |X(ω)| is an even function of ω, and the phase spectrum ∠X(ω) is an odd function. Option A describes even symmetry (true only for magnitude, not the complex spectrum). Option B describes odd symmetry. Option D describes conjugate anti-symmetry, which applies to purely imaginary signals."
+      "sol": "The lesson states that Parseval theorem establishes an exact mathematical equivalence between the total energy computed in the time domain and the energy integrated across the frequency domain."
     },
     {
       "id": 103,
-      "text": "A continuous-time signal x(t) is sampled at a rate f_s = 1/T_s to obtain x[n] = x(nT_s). The spectrum of the sampled signal X_s(ω) is a periodic replication of the original spectrum X(ω). If the signal is bandlimited to ω_m and ω_s = 2πf_s, which condition on the sampling frequency prevents aliasing?",
+      "text": "Which of the following quantization errors in digital filters is specifically responsible for sustaining low-amplitude self-oscillations even when the input signal is identically zero?",
       "options": [
         {
           "l": "a",
-          "t": "ω_s > ω_m",
+          "t": "Coefficient quantization errors",
           "c": false
         },
         {
           "l": "b",
-          "t": "ω_s > 2ω_m",
-          "c": true
+          "t": "Arithmetic rounding errors",
+          "c": false
         },
         {
           "l": "c",
-          "t": "ω_s < 2ω_m",
-          "c": false
+          "t": "Limit cycle oscillations",
+          "c": true
         },
         {
           "l": "d",
-          "t": "ω_s = ω_m",
+          "t": "Quantization truncation noise",
           "c": false
         }
       ],
-      "sol": "The Nyquist-Shannon sampling theorem states that to perfectly reconstruct a bandlimited signal with maximum frequency ω_m from its samples, the sampling frequency ω_s must be strictly greater than twice the maximum signal frequency (ω_s > 2ω_m). This ensures that the replicated spectra centered at multiples of ω_s do not overlap. If ω_s ≤ 2ω_m, spectral overlap (aliasing) occurs, making perfect reconstruction impossible. Option A is insufficient (ω_s > ω_m allows overlap). Option C guarantees aliasing. Option D is a specific case of undersampling."
+      "sol": "The lesson explicitly mentions that recursive infinite impulse response filters can sustain low-amplitude self-oscillations even when the input signal is identically zero, a phenomenon known as limit cycle oscillations caused by nonlinear overflow or quantization truncation inside the feedback loop."
     },
     {
       "id": 104,
-      "text": "Consider a causal LTI system with system function H(z) = 1 / (1 - 0.5z⁻¹). The impulse response h[n] of this system is:",
+      "text": "To mitigate overflow and limit cycle oscillations in fixed-point digital signal processors, system designers often decompose high-order transfer functions into:",
       "options": [
         {
           "l": "a",
-          "t": "(0.5)ⁿ u[n]",
-          "c": true
-        },
-        {
-          "l": "b",
-          "t": "-(0.5)ⁿ u[n]",
+          "t": "Direct-form structures",
           "c": false
         },
         {
+          "l": "b",
+          "t": "Cascaded second-order sections",
+          "c": true
+        },
+        {
           "l": "c",
-          "t": "(0.5)ⁿ u[-n-1]",
+          "t": "Modified Harvard architectures",
           "c": false
         },
         {
           "l": "d",
-          "t": "-(0.5)ⁿ u[-n-1]",
+          "t": "Parallel instruction buses",
           "c": false
         }
       ],
-      "sol": "The system function H(z) = 1 / (1 - 0.5z⁻¹) has a pole at z = 0.5. For a causal LTI system, the Region of Convergence (ROC) is |z| > 0.5 (exterior of the circle defined by the outermost pole). The inverse Z-transform of 1/(1 - az⁻¹) with ROC |z| > |a| is aⁿ u[n]. Substituting a = 0.5 gives h[n] = (0.5)ⁿ u[n]. Option B has the wrong sign. Options C and D correspond to an anti-causal system (ROC |z| < 0.5), which contradicts the given causality condition."
+      "sol": "The lesson states that high-order transfer functions are decomposed into cascaded second-order sections, commonly known as biquad structures, to mitigate overflow and limit cycle oscillations because they exhibit vastly superior numerical sensitivity."
     },
     {
       "id": 105,
-      "text": "In the design of a digital IIR filter using the Bilinear Transformation method, the analog frequency Ω and the digital frequency ω are related by a non-linear mapping. This mapping causes the frequency axis to be compressed non-uniformly, an effect known as:",
+      "text": "Which digital signal processor architectural feature separates instruction memory from data memory and utilizes multiple parallel buses to fetch instructions and operands simultaneously?",
       "options": [
         {
           "l": "a",
-          "t": "Aliasing",
+          "t": "Von Neumann architecture",
           "c": false
         },
         {
           "l": "b",
-          "t": "Frequency Warping",
+          "t": "Modified Harvard architecture",
           "c": true
         },
         {
           "l": "c",
-          "t": "Gibbs Phenomenon",
+          "t": "Field Programmable Gate Array",
           "c": false
         },
         {
           "l": "d",
-          "t": "Limit Cycling",
+          "t": "Pipeline architecture",
           "c": false
         }
       ],
-      "sol": "The Bilinear Transformation maps the s-plane to the z-plane using s = (2/T) (1 - z⁻¹)/(1 + z⁻¹). This maps the imaginary axis (s = jΩ) to the unit circle (z = e^{jω}) via the relation ω = 2 tan⁻¹(ΩT/2). This relationship is non-linear, causing a non-uniform compression of the frequency axis where analog frequencies are warped to digital frequencies. This effect is specifically termed 'Frequency Warping'. To compensate, analog filter specifications are pre-warped before transformation. Aliasing is avoided by the bilinear transform (unlike impulse invariance). Gibbs phenomenon relates to FIR filter truncation. Limit cycling is a quantization effect in fixed-point IIR implementation."
+      "sol": "The lesson notes that digital signal processor architectures feature modified Harvard architecture, which separates instruction memory from data memory and utilizes multiple parallel buses to fetch instructions and operands simultaneously."
     }
   ],
   "gate-pe/petroleum-geology": [
@@ -361488,6 +361488,143 @@
         }
       ],
       "sol": "Section 4.4 states that bioventing is an in-situ biological remediation technique that stimulates indigenous microbial populations by delivering oxygen and nutrients directly into unsaturated subsurface zones, whereas biosparging delivers them into saturated zones."
+    }
+  ],
+  "gate-cs/dbms": [
+    {
+      "id": 101,
+      "text": "Consider a relation R(A, B, C, D) with functional dependencies F = {A → B, C → D}. Which of the following statements is TRUE regarding the decomposition of R into R1(A, B) and R2(C, D)?",
+      "options": [
+        {
+          "l": "a",
+          "t": "The decomposition is lossless join and dependency preserving",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "The decomposition is lossless join but not dependency preserving",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "The decomposition is dependency preserving but not lossless join",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "The decomposition is neither lossless join nor dependency preserving",
+          "c": false
+        }
+      ],
+      "sol": "The decomposition is dependency preserving because the union of projected FDs on R1 (A → B) and R2 (C → D) is equivalent to the original set F. For lossless join, the intersection of R1 and R2 is empty (R1 ∩ R2 = ∅). The lossless join condition requires (R1 ∩ R2) → R1 or (R1 ∩ R2) → R2. Since the intersection is empty, the closure of the empty set is empty, which does not contain R1 or R2. Hence, the decomposition is not lossless join."
+    },
+    {
+      "id": 102,
+      "text": "In the ARIES recovery algorithm, during the Redo pass, the log is scanned forward from the smallest recLSN in the Dirty Page Table. Which of the following actions is performed for a log record belonging to a transaction that was active at the time of the crash (a loser transaction)?",
+      "options": [
+        {
+          "l": "a",
+          "t": "The operation is skipped because the transaction will be undone later",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "The operation is redone to restore the database to the exact pre-crash state",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "A compensation log record (CLR) is written immediately",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "The transaction is added to the Transaction Table with status 'Aborted'",
+          "c": false
+        }
+      ],
+      "sol": "The ARIES Redo pass follows the 'Repeating History' paradigm. It scans the log forward and redoes ALL updates (including those of loser transactions) to bring the database to the exact state at the moment of the crash. This ensures that any committed transaction's updates are physically present on disk. The undoing of loser transactions occurs strictly in the subsequent Undo pass, which scans backward and uses Compensation Log Records (CLRs) to reverse operations."
+    },
+    {
+      "id": 103,
+      "text": "Consider a B+ tree of order 4 (maximum 4 children per internal node). What is the minimum number of keys that must be present in a non-root internal node?",
+      "options": [
+        {
+          "l": "a",
+          "t": "1",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "2",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "3",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "4",
+          "c": false
+        }
+      ],
+      "sol": "For a B+ tree of order m (maximum m children), every non-root internal node must have at least ⌈m/2⌉ children. Here m = 4, so minimum children = ⌈4/2⌉ = 2. The number of keys in an internal node is always one less than the number of children. Therefore, minimum keys = 2 - 1 = 1."
+    },
+    {
+      "id": 104,
+      "text": "Given two relations R(A, B) and S(B, C), where B is a foreign key in R referencing the primary key B in S. If relation S contains 100 tuples and relation R contains 50 tuples, what is the maximum possible cardinality of the natural join R ⨝ S?",
+      "options": [
+        {
+          "l": "a",
+          "t": "50",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "100",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "150",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "5000",
+          "c": false
+        }
+      ],
+      "sol": "Since B is a foreign key in R referencing the primary key B in S, every value of B in R must match a value in S (or be NULL, which does not join). The natural join matches tuples on attribute B. Each tuple in R can match at most one tuple in S because B is a primary key in S (unique). Therefore, the maximum number of result tuples equals the number of tuples in R, which is 50. This occurs when every tuple in R has a non-NULL B value that finds a match in S."
+    },
+    {
+      "id": 105,
+      "text": "Consider the following schedule with two transactions T1 and T2:\nT1: read(A); write(A); read(B); write(B); commit\nT2: read(A); write(A); read(B); write(B); commit\nWhich of the following concurrency control protocols guarantees that this schedule is conflict serializable if the schedule is permitted by the protocol?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Two-Phase Locking (2PL) with exclusive locks on write",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "Timestamp Ordering Protocol",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Validation (Optimistic) Concurrency Control",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Multiversion Concurrency Control",
+          "c": false
+        }
+      ],
+      "sol": "Two-Phase Locking (2PL) guarantees conflict serializability for any schedule it permits. In 2PL, transactions acquire locks before accessing data and release them only after completing all accesses (growing and shrinking phases). This enforces a serializable order equivalent to the lock acquisition order. The other protocols (Timestamp Ordering, Validation, Multiversion) can produce schedules that are not conflict serializable (e.g., Timestamp Ordering produces view serializable schedules that may not be conflict serializable; Validation allows non-serializable schedules during read phase)."
     }
   ]
 }
