@@ -101,7 +101,7 @@ function main() {
     seenIds.add(id);
     const sk = stemKey(q);
     if (sk) {
-      if (seenStems.has(sk)) errors.push('duplicate stem: ' + id);
+      if (seenStems.has(sk)) { errors.push('duplicate stem: ' + id); failures.push({ id: id, errors: ['duplicate stem'] }); }
       seenStems.add(sk);
     }
     if (!result.ok) {
