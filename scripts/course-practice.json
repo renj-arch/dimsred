@@ -357351,6 +357351,554 @@
       "sol": "Reference counting frees an object when its pointer count drops to zero. In a cycle, each object is still pointed to by another object in the cycle, so the counts never reach zero even though the whole cycle is unreachable from the roots. Tracing collectors such as mark-sweep, mark-compact and copying start from the root set, follow the object graph, and therefore identify and reclaim unreachable cyclic structures. Reference counting is immediate but cannot handle cycles on its own."
     }
   ],
+  "gate-ee/circuit-theory": [
+    {
+      "id": 101,
+      "text": "In a linear bilateral network containing dependent sources, the Thevenin equivalent resistance R_Th is determined by:",
+      "options": [
+        {
+          "l": "a",
+          "t": "Deactivating all independent sources and calculating the equivalent resistance using series-parallel combinations",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Applying a test voltage source V_test at the terminals, measuring the resulting current I_test, and computing R_Th = V_test / I_test",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Computing the open-circuit voltage V_OC and dividing by the short-circuit current I_SC of the original network with all sources active",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Setting all independent and dependent sources to zero and finding the resistance seen from the terminals",
+          "c": false
+        }
+      ],
+      "sol": "When dependent sources are present, R_Th cannot be found by simple series-parallel reduction after deactivating independent sources because dependent sources remain active and affect the equivalent resistance. The correct method is to deactivate all independent sources (short voltage sources, open current sources), apply a test voltage source V_test at the terminals, measure the resulting current I_test, and compute R_Th = V_test / I_test. Alternatively, R_Th = V_OC / I_SC where V_OC and I_SC are found with all sources (independent and dependent) active in the original network. Option B describes the test source method directly."
+    },
+    {
+      "id": 102,
+      "text": "A series RLC circuit has a resonant frequency of 10 kHz and a quality factor Q = 50. The bandwidth of the circuit is:",
+      "options": [
+        {
+          "l": "a",
+          "t": "200 Hz",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "500 Hz",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "2 kHz",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "50 kHz",
+          "c": false
+        }
+      ],
+      "sol": "For a series RLC circuit, the bandwidth (BW) is related to the resonant frequency (f_0) and quality factor (Q) by the formula BW = f_0 / Q. Given f_0 = 10 kHz = 10,000 Hz and Q = 50, the bandwidth is BW = 10,000 / 50 = 200 Hz. This represents the frequency range between the two half-power frequencies where the power dissipated is half the maximum power at resonance."
+    },
+    {
+      "id": 103,
+      "text": "For a two-port network, the condition for reciprocity in terms of Z-parameters is:",
+      "options": [
+        {
+          "l": "a",
+          "t": "Z_11 = Z_22",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Z_12 = Z_21",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Z_11 Z_22 - Z_12 Z_21 = 1",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Z_11 + Z_22 = Z_12 + Z_21",
+          "c": false
+        }
+      ],
+      "sol": "A two-port network is reciprocal if the ratio of response to excitation remains unchanged when the positions of excitation and response are interchanged. For Z-parameters (V_1 = Z_11 I_1 + Z_12 I_2, V_2 = Z_21 I_1 + Z_22 I_2), the reciprocity condition is Z_12 = Z_21. This means the open-circuit transfer impedance from port 1 to port 2 equals that from port 2 to port 1. Similarly, for Y-parameters, Y_12 = Y_21; for ABCD parameters, AD - BC = 1; and for h-parameters, h_12 = -h_21."
+    },
+    {
+      "id": 104,
+      "text": "In the dot convention for mutually coupled inductors, if the current enters the dotted terminal of coil 1, the mutually induced voltage in coil 2 has:",
+      "options": [
+        {
+          "l": "a",
+          "t": "Positive polarity at the dotted terminal of coil 2",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "Negative polarity at the dotted terminal of coil 2",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Positive polarity at the undotted terminal of coil 2",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Zero magnitude regardless of coupling coefficient",
+          "c": false
+        }
+      ],
+      "sol": "The dot convention establishes the polarity of mutually induced voltages. If a current enters the dotted terminal of one coil, the mutually induced voltage in the other coil is positive at its dotted terminal. Conversely, if current leaves the dotted terminal of coil 1, the induced voltage in coil 2 is negative at its dotted terminal. This rule applies regardless of the coupling coefficient k (0 < k ≤ 1) and is essential for writing correct KVL equations in coupled circuits."
+    },
+    {
+      "id": 105,
+      "text": "A connected graph has 6 nodes and 9 branches. The number of fundamental cut-sets and fundamental loops are respectively:",
+      "options": [
+        {
+          "l": "a",
+          "t": "5 and 4",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "4 and 5",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "6 and 3",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "3 and 6",
+          "c": false
+        }
+      ],
+      "sol": "For a connected graph with n nodes and b branches, a tree has (n - 1) twigs and the co-tree has l = b - n + 1 links. The number of fundamental cut-sets equals the number of twigs = n - 1. The number of fundamental loops equals the number of links = b - n + 1. Given n = 6 and b = 9: Number of fundamental cut-sets = 6 - 1 = 5. Number of fundamental loops = 9 - 6 + 1 = 4. Thus, the correct pair is 5 and 4."
+    }
+  ],
+  "gate-ee/power-electronics": [
+    {
+      "id": 101,
+      "text": "A power diode has a reverse recovery time t_rr of 200 ns and a peak reverse recovery current I_RM of 10 A. Assuming a triangular reverse recovery current waveform, the approximate reverse recovery charge Q_rr is:",
+      "options": [
+        {
+          "l": "a",
+          "t": "0.5 μC",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "1.0 μC",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "2.0 μC",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "4.0 μC",
+          "c": false
+        }
+      ],
+      "sol": "The reverse recovery charge Q_rr for a triangular current waveform is approximated by the area of the triangle: Q_rr ≈ ½ × I_RM × t_rr. Substituting the given values: Q_rr = 0.5 × 10 A × 200 × 10⁻⁹ s = 1000 × 10⁻⁹ C = 1.0 μC."
+    },
+    {
+      "id": 102,
+      "text": "In the two-transistor analogy of an SCR, the device is modeled as a complementary regenerative pair consisting of:",
+      "options": [
+        {
+          "l": "a",
+          "t": "Two NPN transistors",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Two PNP transistors",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "One NPN and one PNP transistor",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "One NPN transistor and one JFET",
+          "c": false
+        }
+      ],
+      "sol": "The two-transistor analogy represents the four-layer PNPN structure of an SCR as an interconnected NPN transistor (formed by the N1-P2-N2 layers) and a PNP transistor (formed by the P1-N1-P2 layers). The collector of each transistor is connected to the base of the other, creating a regenerative feedback loop that explains the latching behavior."
+    },
+    {
+      "id": 103,
+      "text": "A single-phase full-wave converter feeds an RL load with a firing angle α = 60°. If the source inductance is negligible, the average output voltage V_o is related to the peak input voltage V_m by:",
+      "options": [
+        {
+          "l": "a",
+          "t": "V_o = (V_m/π)(1 + cos α)",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "V_o = (2V_m/π) cos α",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "V_o = (V_m/π) cos α",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "V_o = (2V_m/π)(1 + cos α)",
+          "c": false
+        }
+      ],
+      "sol": "For a single-phase full-wave converter with an RL load (continuous current) and negligible source inductance, the average output voltage is given by V_o = (2V_m/π) cos α. This is derived by integrating the input voltage waveform over the conduction interval from α to π+α."
+    },
+    {
+      "id": 104,
+      "text": "A step-down (Buck) converter operates with an input voltage of 24 V and a duty cycle of 0.4. Assuming continuous conduction mode and ideal components, the average output voltage is:",
+      "options": [
+        {
+          "l": "a",
+          "t": "6.0 V",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "9.6 V",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "14.4 V",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "24.0 V",
+          "c": false
+        }
+      ],
+      "sol": "For a Buck converter in continuous conduction mode (CCM) with ideal components, the voltage conversion ratio is V_o = D × V_in, where D is the duty cycle. Substituting D = 0.4 and V_in = 24 V gives V_o = 0.4 × 24 = 9.6 V."
+    },
+    {
+      "id": 105,
+      "text": "A Resistance Temperature Detector (RTD) with a temperature coefficient α = 0.00385 /°C has a resistance of 100 Ω at 0°C. The resistance at 100°C is:",
+      "options": [
+        {
+          "l": "a",
+          "t": "138.5 Ω",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "139.1 Ω",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "140.0 Ω",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "100.385 Ω",
+          "c": false
+        }
+      ],
+      "sol": "The resistance of an RTD varies approximately linearly with temperature: R_T = R_0 (1 + αT). Substituting R_0 = 100 Ω, α = 0.00385 /°C, and T = 100°C: R_100 = 100 × (1 + 0.00385 × 100) = 100 × 1.385 = 138.5 Ω."
+    }
+  ],
+  "gate-ey/evolution": [
+    {
+      "id": 101,
+      "text": "Stabilizing selection primarily results in:",
+      "options": [
+        {
+          "l": "a",
+          "t": "Shift of the population mean toward one extreme phenotype",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Reduction in phenotypic variance around an intermediate phenotype without shifting the mean",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Favouring both extreme phenotypes over the intermediate phenotype",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Non-random differential reproduction based on heritable variation",
+          "c": false
+        }
+      ],
+      "sol": "Stabilizing selection favours intermediate phenotypes. Individuals near the population mean leave more offspring than individuals at either extreme, so phenotypic variance declines. Because selection acts symmetrically around the intermediate optimum, the mean remains essentially unchanged. This contrasts with directional selection, which shifts the mean toward one extreme, and disruptive selection, which favours both extremes."
+    },
+    {
+      "id": 102,
+      "text": "An altruistic allele has cost c = 0.25, benefit b = 0.8, and relatedness r = 0.4. According to Hamilton's rule, rb > c, the allele will:",
+      "options": [
+        {
+          "l": "a",
+          "t": "Be eliminated because r is less than 1",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Remain strictly neutral regardless of its effects",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Spread because rb = 0.32 exceeds c = 0.25",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "Spread only if group selection is absent",
+          "c": false
+        }
+      ],
+      "sol": "Hamilton's rule states that an altruistic behaviour spreads when the relatedness-weighted benefit exceeds its fitness cost, r × b > c. Here r × b = 0.4 × 0.8 = 0.32. The cost is c = 0.25, so 0.32 > 0.25. The condition is therefore satisfied, and the actor's inclusive fitness increases despite the personal cost. Relatedness need not equal 1 for altruism to evolve."
+    },
+    {
+      "id": 103,
+      "text": "The Red List Index (RLI) is used to track:",
+      "options": [
+        {
+          "l": "a",
+          "t": "Trends in extinction risk across taxonomic groups",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "Area of protected areas added each year",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Volume of international trade in wildlife",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Number of species described in a region",
+          "c": false
+        }
+      ],
+      "sol": "The Red List Index summarises changes in extinction risk for groups of species assessed on the IUCN Red List. By following category changes over time, it shows whether aggregate extinction risk is improving or deteriorating. For birds, mammals, amphibians and corals, the lesson notes consistent deterioration. It is not a measure of protected-area area, trade volume or species descriptions."
+    },
+    {
+      "id": 104,
+      "text": "EDGE prioritization gives highest priority to species with:",
+      "options": [
+        {
+          "l": "a",
+          "t": "Low evolutionary distinctiveness and low global endangerment",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "High evolutionary distinctiveness and low global endangerment",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Low evolutionary distinctiveness and high global endangerment",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "High evolutionary distinctiveness and high global endangerment",
+          "c": true
+        }
+      ],
+      "sol": "EDGE combines Evolutionary Distinctiveness (ED) and Global Endangerment (GE). ED is calculated from a dated phylogeny as the sum of branch lengths from root to tip, divided by the number of species sharing each branch, so isolated lineages score highly. GE reflects threatened status. Species high for both ED and GE represent unique, threatened evolutionary history, and protecting them preserves maximum phylogenetic diversity."
+    },
+    {
+      "id": 105,
+      "text": "Under CITES, species listed in Appendix I are subject to:",
+      "options": [
+        {
+          "l": "a",
+          "t": "Controlled trade through permits",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Trade that is prohibited",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Regulation only at the national level",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Unregulated international commercial trade",
+          "c": false
+        }
+      ],
+      "sol": "CITES regulates international trade in endangered species through three appendices. Appendix I provides the strictest protection and international trade in listed species is prohibited. Appendix II allows controlled trade through permits, whereas Appendix III involves national regulation. Therefore, Appendix I listing does not mean permit-controlled, nationally regulated only, or unregulated trade; it means prohibition of international trade."
+    }
+  ],
+  "gate-cs/algorithms-ds": [
+    {
+      "id": 101,
+      "text": "Consider the recurrence relation T(n) = 2T(n/2) + n/log n. Which of the following statements is true regarding the applicability of the Master Theorem?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Case 1 applies and T(n) = Θ(n)",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Case 2 applies and T(n) = Θ(n log n)",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Case 3 applies and T(n) = Θ(n/log n)",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Master Theorem does not apply",
+          "c": true
+        }
+      ],
+      "sol": "The recurrence is of the form T(n) = aT(n/b) + f(n) with a=2, b=2. The critical exponent is n^(log_b a) = n^1 = n. For Case 1, f(n) must be polynomially smaller than n, i.e., f(n) = O(n^(1-ε)). Here f(n) = n/log n, which is asymptotically smaller than n but not polynomially smaller (ratio n/(n/log n) = log n is not n^ε). For Case 2, f(n) must be Θ(n log^k n). Here f(n) = n/log n = n log^{-1} n, which does not match the form (k must be >= 0). For Case 3, f(n) must be polynomially larger than n, which is false. Since f(n) falls in the gap between Case 1 and Case 2, the Master Theorem does not apply."
+    },
+    {
+      "id": 102,
+      "text": "In a B+ tree of order m (where each internal node has at most m children), what is the maximum number of keys that can be stored in a leaf node?",
+      "options": [
+        {
+          "l": "a",
+          "t": "m",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "m - 1",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "m + 1",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "2m - 1",
+          "c": false
+        }
+      ],
+      "sol": "In a B+ tree of order m, an internal node can have at most m children and therefore at most m-1 keys (separators). Leaf nodes store the actual data records (or pointers to them). The capacity of a leaf node is typically defined to be the same as the maximum number of keys in an internal node to maintain structural uniformity, which is m-1. While some definitions allow leaf nodes to hold up to m entries, the standard definition in database literature and GATE syllabus context defines the order m such that both internal and leaf nodes hold at most m-1 keys."
+    },
+    {
+      "id": 103,
+      "text": "Let G = (V, E) be a directed graph with a weight function w: E → ℝ. The Bellman-Ford algorithm is executed on G with source vertex s. After |V| - 1 iterations of relaxing all edges, the distance estimate d[v] for a vertex v is updated in the |V|-th iteration. What does this imply?",
+      "options": [
+        {
+          "l": "a",
+          "t": "The graph contains a negative weight cycle reachable from s",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "The graph contains a negative weight cycle, but not necessarily reachable from s",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "The shortest path to v has more than |V| - 1 edges",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "The algorithm has not converged yet and requires more iterations",
+          "c": false
+        }
+      ],
+      "sol": "The Bellman-Ford algorithm performs |V| - 1 relaxation passes. After these passes, if all shortest paths are well-defined (no negative cycles reachable from source), the distance estimates d[v] equal the true shortest path weights δ(s, v) and no further updates are possible. If an update occurs in the |V|-th iteration (the check phase), it implies the existence of a path with more than |V| - 1 edges that is shorter than any simple path. Since a simple path has at most |V| - 1 edges, such a path must contain a cycle. The decrease in weight implies this cycle has negative total weight. Furthermore, since the distance estimate d[u] for the predecessor u was finite (updated from source), the cycle is reachable from s."
+    },
+    {
+      "id": 104,
+      "text": "Consider the 0/1 Knapsack problem solved via Dynamic Programming using a 2D table dp[i][w] representing the maximum value using the first i items with capacity w. Which of the following optimizations correctly reduces the space complexity to O(W) where W is the knapsack capacity?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Use a 1D array dp[w] and iterate w from 0 to W",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Use a 1D array dp[w] and iterate w from W down to 0",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Use two 1D arrays prev[w] and curr[w] and swap them after each item",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Store only the diagonal elements of the 2D table",
+          "c": false
+        }
+      ],
+      "sol": "The standard 2D DP recurrence is dp[i][w] = max(dp[i-1][w], val[i] + dp[i-1][w-wt[i]]). To reduce space to O(W), we use a 1D array dp[w] representing the current row being computed. Since dp[i][w] depends on dp[i-1][w] (same w) and dp[i-1][w-wt[i]] (smaller w), we must ensure that when computing dp[w], the value dp[w-wt[i]] still holds the value from the previous row (i-1). Iterating w from W down to 0 guarantees that dp[w-wt[i]] (where w-wt[i] < w) has not yet been overwritten by the current row's values. Iterating forward (0 to W) would overwrite the previous row's values needed for subsequent calculations. Using two arrays works but uses O(2W) space, not strictly a single O(W) array optimization."
+    },
+    {
+      "id": 105,
+      "text": "To prove that the Hamiltonian Cycle problem is NP-Complete, one typically reduces the Vertex Cover problem to it. In the standard reduction, each edge (u, v) in the Vertex Cover instance is replaced by a gadget. What is the primary purpose of this edge gadget in the constructed graph?",
+      "options": [
+        {
+          "l": "a",
+          "t": "To ensure the Hamiltonian cycle visits all vertices corresponding to the vertex cover",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "To force the Hamiltonian cycle to traverse the gadget in a way that selects exactly one of the endpoints u or v",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "To increase the graph size polynomially so the reduction is valid",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "To create a cycle cover that maps directly to the vertex cover set",
+          "c": false
+        }
+      ],
+      "sol": "The standard reduction from Vertex Cover to Hamiltonian Cycle (e.g., via 3-SAT or directly) constructs a graph where vertices represent the original graph's vertices and edges are replaced by specific gadgets (often a subgraph with 12 vertices or similar structure). The crucial property of the edge gadget is that any Hamiltonian cycle passing through it must enter from one endpoint's connection and exit through the other's, effectively 'choosing' one endpoint to be in the cover. The gadget is designed so that the cycle cannot traverse it without committing to one endpoint, establishing the correspondence: a vertex cover of size k exists iff the constructed graph has a Hamiltonian cycle."
+    }
+  ],
   "gate-cy/physical-chemistry": [
     {
       "id": 101,
