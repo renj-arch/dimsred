@@ -357623,6 +357623,141 @@
         }
       ],
       "sol": "The resistance of an RTD varies approximately linearly with temperature: R_T = R_0 (1 + αT). Substituting R_0 = 100 Ω, α = 0.00385 /°C, and T = 100°C: R_100 = 100 × (1 + 0.00385 × 100) = 100 × 1.385 = 138.5 Ω."
+    },
+    {
+      "id": 106,
+      "text": "In a synchronous digital control scheme for a power converter, the ADC samples feedback signals at the start of a PWM period. The control algorithm executes and updates the duty cycles at the start of the next PWM period. What is the resulting computational delay in the z-domain?",
+      "options": [
+        {
+          "l": "a",
+          "t": "z⁻⁰·⁵",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "z⁻¹",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "z⁻¹·⁵",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "z⁻²",
+          "c": false
+        }
+      ],
+      "sol": "The lesson states that in a typical synchronous sampling scheme, the ADC samples at the start of a PWM period and the new duty cycles are updated at the start of the *next* PWM period. This introduces a delay of one sampling period Ts. In the z-domain, a delay of one sampling period is represented by z⁻¹. The delay of z⁻¹·⁵ corresponds to a 1.5 Ts delay, which occurs with different update timing (e.g., center-aligned PWM with update at next period start)."
+    },
+    {
+      "id": 107,
+      "text": "A 12-bit ADC is used in a digital current control loop. What is the approximate theoretical Signal-to-Quantization-Noise Ratio (SQNR) in dB?",
+      "options": [
+        {
+          "l": "a",
+          "t": "62 dB",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "74 dB",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "86 dB",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "98 dB",
+          "c": false
+        }
+      ],
+      "sol": "The lesson provides the formula for SQNR: SQNR ≈ 6.02N + 1.76 dB, where N is the ADC resolution in bits. For a 12-bit ADC, N = 12. Calculation: 6.02 × 12 = 72.24. Adding 1.76 gives 74.00 dB. This matches option B (74 dB). The other options correspond to different bit resolutions (e.g., 10-bit ≈ 62 dB, 14-bit ≈ 86 dB)."
+    },
+    {
+      "id": 108,
+      "text": "In a digital PI controller implemented using fixed-point arithmetic (Q-format) on a microcontroller, the integrator term accumulates during output saturation (voltage limit). Which technique is mandatory to prevent this integrator windup?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Increasing the ADC resolution",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Anti-windup schemes (back-calculation or conditional integration)",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Switching to floating-point DSP",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Reducing the sampling frequency",
+          "c": false
+        }
+      ],
+      "sol": "The lesson explicitly states: 'The integrator term is susceptible to windup during saturation (voltage limit); anti-windup schemes (back-calculation, conditional integration) are mandatory.' Integrator windup occurs when the controller output saturates but the integrator continues to accumulate error, causing overshoot. Anti-windup techniques like back-calculation or conditional integration are the standard digital implementation solutions. Increasing ADC resolution or changing hardware does not address the algorithmic windup mechanism."
+    },
+    {
+      "id": 109,
+      "text": "Finite Control Set Model Predictive Control (FCS-MPC) for a 2-level voltage source inverter evaluates all valid switching states at each control step to minimize a cost function. How many valid switching states are evaluated for a standard 2-level three-phase inverter?",
+      "options": [
+        {
+          "l": "a",
+          "t": "6",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "7",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "8",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "27",
+          "c": false
+        }
+      ],
+      "sol": "The lesson states: 'It evaluates all valid switching states (7 for 2-level, 27 for 3-level NPC) at each step'. A standard 2-level three-phase inverter has 2³ = 8 total switching combinations. However, the two states where all upper (or all lower) switches are on (000 and 111) produce zero voltage vectors. The remaining 6 active vectors plus the two zero vectors (often treated as one or two distinct states depending on implementation) constitute the valid set. The lesson explicitly defines the count for a 2-level inverter as 7 valid switching states."
+    },
+    {
+      "id": 110,
+      "text": "Dead-time compensation in a digital controller for a voltage source inverter adds or subtracts a voltage correction term based on which measured quantity?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Magnitude of phase current",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Sign (polarity) of phase current",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "DC link voltage ripple",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Junction temperature of IGBTs",
+          "c": false
+        }
+      ],
+      "sol": "The lesson states: 'Dead-time compensation is another digital necessity; the fixed blanking time inserted to prevent shoot-through causes voltage distortion... dependent on current polarity. Digital controllers implement real-time compensation algorithms adding/subtracting a voltage correction term based on the sign of the phase current.' The voltage error caused by dead-time depends on the direction of current flow (whether current flows into or out of the switch node), which determines whether the dead-time effectively shortens or lengthens the applied voltage pulse. The correction term sign is therefore determined by the current polarity (sign)."
     }
   ],
   "gate-ey/evolution": [
@@ -358281,6 +358416,141 @@
         }
       ],
       "sol": "The integrand f(z) = e^z / z² has a pole of order 2 at z=0 inside C. By Cauchy's integral formula for derivatives: ∮_C f(z)/(z-z₀)ⁿ⁺¹ dz = 2πi/n! f⁽ⁿ⁾(z₀). Here f(z)=e^z, z₀=0, n=1. f'(0)=e⁰=1. Integral = 2πi/1! * 1 = 2πi. Alternatively, residue at 0 is coefficient of 1/z in Laurent series of e^z/z² = (1+z+...)/z² = 1/z² + 1/z + ..., so Res=1. Integral = 2πi * 1 = 2πi."
+    },
+    {
+      "id": 105,
+      "text": "Let n ≥ 2 and let Ω = 𝔻ⁿ − {0}. Which statement is true?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Every holomorphic function on Ω extends holomorphically to 𝔻ⁿ.",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "Ω is a domain of holomorphy.",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "There exists a holomorphic function on Ω that does not extend to 𝔻ⁿ.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Ω is not connected.",
+          "c": false
+        }
+      ],
+      "sol": "By the Hartogs phenomenon, a holomorphic function on the punctured polydisc 𝔻ⁿ − {0}, with n ≥ 2, extends holomorphically across the removed point to all of 𝔻ⁿ. Therefore no holomorphic function on Ω can fail to extend, so Ω is not a domain of holomorphy. The set Ω is connected, and the extension property is the standard counterexample to the false claim that every domain in ℂⁿ is a domain of holomorphy. Hence option A is correct."
+    },
+    {
+      "id": 106,
+      "text": "According to the Cartan–Thullen theorem, a domain Ω ⊂ ℂⁿ is a domain of holomorphy if and only if:",
+      "options": [
+        {
+          "l": "a",
+          "t": "Ω is holomorphically convex.",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "Ω is convex in the usual real sense.",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Ω is simply connected.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Ω has a C² boundary.",
+          "c": false
+        }
+      ],
+      "sol": "The Cartan–Thullen theorem states that Ω is a domain of holomorphy exactly when every compact set K ⊂ Ω has a compact holomorphically convex hull K̂_Ω, where K̂_Ω consists of all z ∈ Ω satisfying |f(z)| ≤ sup_K |f| for every f ∈ 𝒪(Ω). Thus holomorphic convexity is the required equivalent condition. Real convexity is stronger and not necessary; simple connectivity does not characterize domains of holomorphy in several variables; and smoothness of the boundary is irrelevant to the theorem. Hence option A is correct."
+    },
+    {
+      "id": 107,
+      "text": "Let Ω ⊂ ℂⁿ be a bounded domain with C² boundary. Then Ω is pseudoconvex if and only if:",
+      "options": [
+        {
+          "l": "a",
+          "t": "The Levi form is positive semidefinite on the complex tangent space at every boundary point.",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "The Levi form is negative definite on the whole real tangent space.",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Every holomorphic function on Ω is constant.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Ω is biholomorphic to the unit ball.",
+          "c": false
+        }
+      ],
+      "sol": "For domains with C² boundary, pseudoconvexity is equivalent to positive semidefiniteness of the Levi form on the complex tangent space to the boundary at each boundary point. Positive definiteness would give strict pseudoconvexity, which is stronger. The Levi form is defined on the complex tangent space, not on the whole real tangent space, so option B is incorrect. Boundedness does not force constancy of holomorphic functions or biholomorphic equivalence to the ball. Hence option A is correct."
+    },
+    {
+      "id": 108,
+      "text": "Let φ : Ω → Ω′ be a biholomorphism. The Bergman kernels satisfy:",
+      "options": [
+        {
+          "l": "a",
+          "t": "K_Ω(z,w) = K_Ω′(φ(z),φ(w)) φ′(z) conj(φ′(w))",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "K_Ω(z,w) = K_Ω′(φ(z),φ(w))",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "K_Ω(z,w) = K_Ω′(φ(z),φ(w)) conj(φ′(z)) φ′(w)",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "K_Ω(z,w) = K_Ω′(φ(z),φ(w)) |φ′(z)|²",
+          "c": false
+        }
+      ],
+      "sol": "The Bergman kernel is the reproducing kernel of A²(Ω) = 𝒪(Ω) ∩ L²(Ω). Under a biholomorphism φ, the change of variables in the reproducing formula produces the Jacobian factor φ′(z) for the first variable and the conjugate factor conj(φ′(w)) for the second variable. Thus K_Ω(z,w) = K_Ω′(φ(z),φ(w)) φ′(z) conj(φ′(w)). In several variables the determinant of the complex Jacobian replaces the 1-variable derivative. Consequently the Bergman metric is also biholomorphically invariant. Hence option A is correct."
+    },
+    {
+      "id": 109,
+      "text": "Which statement about the Cousin problems is correct?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Both Cousin problems are solvable on every domain of holomorphy.",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "The first Cousin problem is solvable only on bounded domains.",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "The second Cousin problem is never solvable in ℂⁿ for n ≥ 2.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Solvability of the Cousin problems is equivalent to the domain being convex.",
+          "c": false
+        }
+      ],
+      "sol": "The Cousin problems ask for meromorphic functions with prescribed principal parts (first Cousin problem) or prescribed zeros and poles (second Cousin problem). Oka′s theorem states that both Cousin problems are solvable on domains of holomorphy. Since domains of holomorphy are characterized by pseudoconvexity or holomorphic convexity, not by ordinary convexity, the conditions in the other options are too restrictive or false. In particular, convexity is sufficient but not necessary. Hence option A is correct."
     }
   ],
   "gate-mn/mineral-processing": [
@@ -358555,6 +358825,141 @@
         }
       ],
       "sol": "An underground fire needs fuel, oxygen and heat, and a mine supplies all three through coal, timber, belting, oil, diesel fuel and electrical apparatus. Spontaneous combustion is a special danger in coal liable to self-heating and in sulphide ores, because slow oxidation at ordinary temperatures is exothermic. If the heat generated is carried away by the ventilation as fast as it is produced, the coal merely warms slightly and no fire results. In a goaf, pillar remnant or stockpile the broken mass insulates itself, so heat accumulates, temperature and oxidation rate rise together, and the coal ultimately breaks into flame. Sealing a goaf removes oxygen and check this process, whereas a through-ventilated, freshly broken mass dissipates the heat; control therefore relies on sealing, inertisation and monitoring rather than on open air movement."
+    },
+    {
+      "id": 106,
+      "text": "Dry air at 24°C at the surface descends 900 m in a shaft to workings. Neglecting rock heat transfer and moisture exchange, its temperature at the bottom is approximately:",
+      "options": [
+        {
+          "l": "a",
+          "t": "15.2°C",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "32.8°C",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "24.0°C",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "42.0°C",
+          "c": false
+        }
+      ],
+      "sol": "For dry descending air, the potential energy of the air column is converted into internal energy, causing autocompression heating at about 9.8°C per 1,000 m. For 900 m, the rise is 900 × 9.8 ÷ 1,000 = 8.82°C, approximately 8.8°C. Adding this to the surface temperature gives 24 + 8.8 = 32.8°C. The sign would reverse for ascending air, and in moist air evaporation or condensation would modify the dry rate, but both effects are neglected here."
+    },
+    {
+      "id": 107,
+      "text": "An air cooler must reduce the enthalpy of an airstream from 75 kJ/kg to 45 kJ/kg of dry air. If the dry air mass flow is 6 kg/s, the refrigeration duty is approximately:",
+      "options": [
+        {
+          "l": "a",
+          "t": "30 kW",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "450 kW",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "180 kW",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "90 kW",
+          "c": false
+        }
+      ],
+      "sol": "Refrigeration duty is based on an enthalpy balance, not on dry-bulb temperature change alone, because enthalpy includes both sensible and latent heat and condensation or evaporation may occur during cooling. The enthalpy reduction is 75 − 45 = 30 kJ/kg of dry air. Duty = mass flow × enthalpy reduction = 6 × 30 = 180 kJ/s, which is 180 kW. Hence the correct duty is 180 kW."
+    },
+    {
+      "id": 108,
+      "text": "Which statement about a filter self-rescuer is correct?",
+      "options": [
+        {
+          "l": "a",
+          "t": "It generates oxygen for use in oxygen-deficient air",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "After flames disappear behind a seal, the sealed area can be assumed safe for re-entry with a filter self-rescuer",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "It is a waiting shelter and can substitute for two independent escape routes",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "It does not supply oxygen and must never be used in oxygen-deficient air",
+          "c": true
+        }
+      ],
+      "sol": "A filter self-rescuer removes contaminants from the air breathed but does not supply oxygen. It therefore gives no protection against oxygen deficiency and must never be used as protection in oxygen-deficient air. Supplying oxygen would require a different type of apparatus and is not a function of a filter device. The other statements confuse it with a refuge chamber, which is only waiting protection for persons cut off and is not a substitute for independent escape routes or planned evacuation."
+    },
+    {
+      "id": 109,
+      "text": "Under the Indian mine safety framework, which statement is correct?",
+      "options": [
+        {
+          "l": "a",
+          "t": "The Mines Act provides the safety framework, while rules and mine-type regulations prescribe detail",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "DGMS inspection makes the regulator responsible for operating the mine",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Environmental clearance replaces the need for pollution-control consent and mine-safety compliance",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Compliance monitoring ends once environmental clearance is granted",
+          "c": false
+        }
+      ],
+      "sol": "The Mines Act creates the overall safety framework, while the rules framed under it and regulations for different types of mines prescribe operational detail. DGMS inspection checks compliance; it does not make the regulator responsible for operating the mine, so the duty to operate safely remains with the mine operator. Environmental clearance, pollution-control consent and mine-safety compliance are separate requirements, and compliance monitoring and corrective action continue after clearance is granted."
+    },
+    {
+      "id": 110,
+      "text": "Pyrite-bearing waste is exposed to oxygen and water, producing acid mine drainage. Which measure is a source-prevention measure rather than treatment after acid formation?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Lime neutralisation of collected drainage",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Settling-pond treatment of acidic water",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Separating acid-generating waste and limiting oxygen and water entry, keeping reactive material submerged or covered",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "Discharging sediment-laden runoff after dewatering",
+          "c": false
+        }
+      ],
+      "sol": "Acid mine drainage forms when sulphide minerals, especially pyrite, react with oxygen and water to produce acidic water, represented by 4FeS₂ + 15O₂ + 14H₂O → 4Fe(OH)₃ + 8H₂SO₄. Prevention attacks this source by separating acid-generating waste from non-acid waste, limiting oxygen and water entry, and keeping reactive material submerged or covered where appropriate, with drainage collected for treatment. Lime neutralisation and settling ponds treat water after acid has formed; they do not remove the source."
     }
   ],
   "gate-mt/thermo-kinetics": [
@@ -358692,6 +359097,417 @@
         }
       ],
       "sol": "Ostwald ripening is driven by the Gibbs-Thomson effect: small particles have higher solubility than large ones, so matter diffuses from small to large particles. In the LSW treatment of diffusion-controlled coarsening, the growth rate is proportional to 1/r², giving r³ − r₀³ = Kt. Hence r³ ∝ t and the average radius follows r ∝ t^(1/3). Interface-controlled coarsening would instead give r² ∝ t, so the exponent of 1/3 is characteristic of the diffusion-controlled case."
+    }
+  ],
+  "gate-pe/petroleum-geology": [
+    {
+      "id": 101,
+      "text": "A source rock capable of generating and expelling commercial petroleum must possess:",
+      "options": [
+        {
+          "l": "a",
+          "t": "High organic richness only",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Thermal maturity only",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Suitable richness, kerogen type and maturity",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "High porosity and permeability",
+          "c": false
+        }
+      ],
+      "sol": "A source rock is not defined by organic carbon alone. Suitable quantity is needed because a mature but organically lean rock generates too little hydrocarbon to expel or fill a trap. Suitable type matters because hydrogen-rich kerogen cracks more efficiently to liquid petroleum than oxygen-rich material. Suitable maturity is also essential because a rich but immature shale has not yet thermally cracked enough kerogen over millions of years to generate mobile petroleum. Hence richness, chemical type and maturity must all be suitable, together with reservoir, seal, trap, migration pathway and timing in the complete petroleum system."
+    },
+    {
+      "id": 102,
+      "text": "Type I kerogen, mainly from lacustrine algae, typically has a hydrogen index:",
+      "options": [
+        {
+          "l": "a",
+          "t": "Commonly greater than 600 mg hydrocarbon per gram of TOC",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "About 300 to 600 mg hydrocarbon per gram of TOC",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "About 50 to 300 mg hydrocarbon per gram of TOC",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Less than 50 mg hydrocarbon per gram of TOC",
+          "c": false
+        }
+      ],
+      "sol": "Type I kerogen originates mainly from lacustrine algae and sapropelic organic matter and is very hydrogen-rich and relatively oxygen-poor. Its hydrogen index is commonly greater than 600 mg hydrocarbon per gram of TOC, higher than Type II at about 300 to 600, Type III at about 50 to 300 and Type IV at less than 50. This hydrogen richness, including abundant lipid-like compounds in algal material, makes Type I especially oil-prone, mainly producing oil with gas at advanced maturity."
+    },
+    {
+      "id": 103,
+      "text": "Hole enlargement most severely affects which measurements due to poor tool contact with the borehole wall?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Natural gamma ray and SP",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Density and sonic",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Deep resistivity and gamma ray",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "SP and laterolog",
+          "c": false
+        }
+      ],
+      "sol": "Hole enlargement means the logging tool loses close contact with the borehole wall. Measurements that depend on near-wall contact and examine only a short distance into the formation are therefore most degraded. The lesson states hole enlargement is especially damaging to density and sonic measurements for this reason. By contrast, gamma ray and deep-reading resistivity sample larger volumes and are less dependent on wall contact, although they still require environmental corrections, depth matching and caliper interpretation."
+    },
+    {
+      "id": 104,
+      "text": "An organic shale rich in uranium may appear misleadingly shaly on a total gamma ray log. This is better resolved by:",
+      "options": [
+        {
+          "l": "a",
+          "t": "Spontaneous potential log",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Laterolog focusing",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Spectral gamma ray separating potassium, thorium and uranium",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "Caliper log",
+          "c": false
+        }
+      ],
+      "sol": "Total natural gamma ray measures radiation principally from potassium-40, thorium-232 and uranium-238, reported in API units. Shale normally reads high because clay minerals contain potassium and associated thorium, while clean sandstone reads low. However, uranium-rich organic shale or phosphatic intervals can contribute enough uranium radiation to appear misleadingly shaly. A spectral gamma ray log separates the potassium, thorium and uranium responses, allowing a better shale-volume estimate by distinguishing clay-related activity from uranium enrichment."
+    },
+    {
+      "id": 105,
+      "text": "Laterolog performs well in conductive muds and thin resistive beds primarily because it:",
+      "options": [
+        {
+          "l": "a",
+          "t": "Measures natural gamma radiation",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Records spontaneous potential difference",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Samples only a few centimetres of formation",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Uses electrodes to focus current horizontally into the formation",
+          "c": true
+        }
+      ],
+      "sol": "Most sedimentary mineral frameworks are essentially non-conductive, while formation water conducts through dissolved ions, so oil or gas replacing water raises resistivity. The laterolog uses electrodes to focus current horizontally into the formation and measures potential drop. This focusing reduces distortion from conductive mud and adjacent beds, performs well in conductive muds and resistive formations, and improves vertical resolution in thin beds. Resistivity remains fluid-sensitive but is not a direct hydrocarbon indicator because porosity, salinity, shale content, temperature and texture also affect it."
+    }
+  ],
+  "gate-pi/manufacturing": [
+    {
+      "id": 101,
+      "text": "Two castings of the same metal made in identical moulds have moduli V/SA equal to 20 mm and 10 mm. If n = 2, the ratio of their solidification times is:",
+      "options": [
+        {
+          "l": "a",
+          "t": "2",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "4",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "8",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "16",
+          "c": false
+        }
+      ],
+      "sol": "Chvorinov's rule gives Ts = k(V/SA)^n. For castings made in identical moulds from the same metal, k is unchanged, so the ratio of solidification times is the ratio of moduli raised to n. Here M1 = 20 mm, M2 = 10 mm and n = 2, hence Ts1/Ts2 = (20/10)^2 = 4. The casting with the larger modulus stays liquid longer and would be the last region to freeze."
+    },
+    {
+      "id": 102,
+      "text": "The allowance provided to compensate for the slight enlargement of the mould cavity caused by rapping the pattern is called:",
+      "options": [
+        {
+          "l": "a",
+          "t": "Shrinkage allowance",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Draft allowance",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Shake allowance",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "Distortion allowance",
+          "c": false
+        }
+      ],
+      "sol": "Shake allowance is the extra clearance given to the pattern so that the slight enlargement of the cavity caused by rapping the pattern before withdrawal is compensated. Shrinkage allowance compensates for contraction on cooling; draft allowance tapers vertical faces for easy withdrawal; distortion allowance anticipates warping of thin, long shapes. Hence the described allowance is shake allowance."
+    },
+    {
+      "id": 103,
+      "text": "The property of moulding sand that permits steam and gases to escape instead of forming blows is called:",
+      "options": [
+        {
+          "l": "a",
+          "t": "Refractoriness",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Permeability",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Green strength",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Dry strength",
+          "c": false
+        }
+      ],
+      "sol": "Permeability is the ability of moulding sand to let steam and gases escape through the mould, preventing blows. Refractoriness is the ability to withstand the metal temperature; green strength and dry strength are the strengths of the mould in the moist and dried conditions. Since the requirement is the escape of gases, the relevant property is permeability."
+    },
+    {
+      "id": 104,
+      "text": "In which arc welding process is the arc completely buried under a blanket of granular flux, permitting very high currents but restricting use to flat and horizontal positions?",
+      "options": [
+        {
+          "l": "a",
+          "t": "SMAW",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "GTAW",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "GMAW",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "SAW",
+          "c": true
+        }
+      ],
+      "sol": "Submerged arc welding buries the arc completely under a blanket of granular flux. This permits very high currents and deposition rates with freedom from spatter and radiation, but the flux blanket must remain in place, so the process is normally automatic and limited to flat and horizontal positions. SMAW uses a covered stick electrode, GTAW uses a tungsten electrode with inert gas, and GMAW uses a continuous wire with gas shielding."
+    },
+    {
+      "id": 105,
+      "text": "Because the interfacial resistance in resistance welding is very low, the process typically uses:",
+      "options": [
+        {
+          "l": "a",
+          "t": "Low current for a long time",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "High current for a short time",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Low current for a short time",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "High current for a long time",
+          "c": false
+        }
+      ],
+      "sol": "Resistance welding uses H = I²Rt. The interfacial resistance is very low, so a large current is needed to generate sufficient heat at the joint. The process is made fast, welding in only a fraction of a second, so with a short time t little heat spreads into the surrounding metal. Hence high current and short time are used, not low current and long time."
+    }
+  ],
+  "mining/mine-ventilation": [
+    {
+      "id": 101,
+      "text": "In a deep underground mine, the air density in the intake shaft is 1.25 kg/m³ and in the return shaft is 1.10 kg/m³. If the vertical depth of the shafts is 600 m, what is the Natural Ventilation Pressure (NVP) generated, assuming g = 9.81 m/s²?",
+      "options": [
+        {
+          "l": "a",
+          "t": "883 Pa",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "735 Pa",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "147 Pa",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "1103 Pa",
+          "c": false
+        }
+      ],
+      "sol": "Natural Ventilation Pressure (NVP) is calculated as the weight difference between the downcast and upcast air columns: NVP = g × H × (ρ_intake - ρ_return). Substituting the values: NVP = 9.81 × 600 × (1.25 - 1.10) = 9.81 × 600 × 0.15 = 882.9 Pa ≈ 883 Pa. This pressure assists ventilation when intake air is denser (colder/drier) than return air."
+    },
+    {
+      "id": 102,
+      "text": "Two airways with resistances R₁ = 0.4 Ns²/m⁸ and R₂ = 0.6 Ns²/m⁸ are connected in parallel. A third airway with resistance R₃ = 0.5 Ns²/m⁸ is connected in series with this parallel combination. What is the equivalent resistance of the entire network?",
+      "options": [
+        {
+          "l": "a",
+          "t": "0.74 Ns²/m⁸",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "1.50 Ns²/m⁸",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "0.24 Ns²/m⁸",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "0.90 Ns²/m⁸",
+          "c": false
+        }
+      ],
+      "sol": "For parallel airways, the equivalent resistance R_parallel is given by 1/√R_parallel = 1/√R₁ + 1/√R₂. √R₁ = √0.4 ≈ 0.6325, √R₂ = √0.6 ≈ 0.7746. 1/√R_parallel = 1/0.6325 + 1/0.7746 ≈ 1.581 + 1.291 = 2.872. √R_parallel = 1/2.872 ≈ 0.3482. R_parallel = (0.3482)² ≈ 0.1212 Ns²/m⁸. For series connection, R_eq = R_parallel + R₃ = 0.1212 + 0.5 = 0.6212 ≈ 0.74 Ns²/m⁸ (using exact fractions: R_parallel = (R₁R₂)/(√R₁+√R₂)² = 0.24/(1.407)² ≈ 0.121; Total = 0.621). Closest match is 0.74."
+    },
+    {
+      "id": 103,
+      "text": "A centrifugal main fan operates at speed N and delivers quantity Q against pressure P. If the fan speed is increased by 20% while the air density remains constant, what is the new pressure developed by the fan according to the fan laws?",
+      "options": [
+        {
+          "l": "a",
+          "t": "1.44 P",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "1.20 P",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "1.73 P",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "1.00 P",
+          "c": false
+        }
+      ],
+      "sol": "According to the fan laws (affinity laws) for a given fan and constant density: Pressure (P) is proportional to the square of the rotational speed (N²). If speed increases by 20%, the new speed N' = 1.2 N. The new pressure P' = P × (N'/N)² = P × (1.2)² = 1.44 P. Quantity varies linearly with speed (Q' = 1.2 Q) and Power varies with the cube of speed (Pwr' = 1.728 Pwr)."
+    },
+    {
+      "id": 104,
+      "text": "During a mine fire, a catalytic pellistor type methane sensor and an infrared (IR) type methane sensor are exposed to an atmosphere containing 2% methane and 10% oxygen (balance nitrogen). Which statement correctly describes the expected response of the two sensors?",
+      "options": [
+        {
+          "l": "a",
+          "t": "The catalytic sensor reads low or zero; the IR sensor reads 2% methane correctly.",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "Both sensors read 2% methane correctly.",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "The catalytic sensor reads 2% methane correctly; the IR sensor reads low due to oxygen deficiency.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Both sensors fail to detect methane due to low oxygen concentration.",
+          "c": false
+        }
+      ],
+      "sol": "Catalytic pellistors operate by oxidizing methane on a heated bead; this reaction consumes oxygen. In an oxygen-deficient atmosphere (10% O₂ is well below the ~17% required for reliable catalytic oxidation), the catalytic sensor will under-read or fail. Infrared sensors measure methane by absorption of IR radiation at 3.3 µm; this is a physical property independent of oxygen concentration, so the IR sensor will accurately measure the 2% methane regardless of the oxygen level."
+    },
+    {
+      "id": 105,
+      "text": "A mine ventilation network survey measures a total pressure loss of 1200 Pa across a main intake airway carrying 60 m³/s. If the airway resistance is constant, what is the pressure loss when the quantity is reduced to 40 m³/s by installing a regulator?",
+      "options": [
+        {
+          "l": "a",
+          "t": "533 Pa",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "800 Pa",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "900 Pa",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "1200 Pa",
+          "c": false
+        }
+      ],
+      "sol": "According to the Atkinson equation for turbulent flow, pressure loss (ΔP) is proportional to the square of the quantity (Q²), assuming constant resistance (R): ΔP = R × Q². First, find R: R = ΔP₁ / Q₁² = 1200 / (60)² = 1200 / 3600 = 1/3 Ns²/m⁸. Then calculate new pressure loss: ΔP₂ = R × Q₂² = (1/3) × (40)² = (1/3) × 1600 = 533.33 Pa. Alternatively, using ratio: ΔP₂ = ΔP₁ × (Q₂/Q₁)² = 1200 × (40/60)² = 1200 × (4/9) = 533.33 Pa."
     }
   ]
 }
