@@ -1,113 +1,6 @@
 {
  "runs": [
   {
-   "at": "2027-01-01T08:05:10.071Z",
-   "model": "qwen3.5:9b",
-   "totalFixes": 0,
-   "byAgent": [
-    {
-     "agent": "mainsfresh",
-     "count": 0
-    }
-   ],
-   "details": []
-  },
-  {
-   "at": "2027-01-01T08:22:59.459Z",
-   "model": "rule-based (no LLM)",
-   "totalFixes": 4,
-   "byAgent": [
-    {
-     "agent": "selfcheck",
-     "count": 4
-    }
-   ],
-   "details": [
-    {
-     "agent": "selfcheck",
-     "fixes": [
-      {
-       "page": "Dashboard",
-       "fix": "Runtime: Cannot read properties of undefined (reading 'dashboard.html')",
-       "kind": "runtime"
-      },
-      {
-       "page": "gate/course/index.html",
-       "fix": "Nav: \"GATE\" → /gate/ (was ../index.html)"
-      },
-      {
-       "page": "jee/mock-tests/full-2026-12-31-jee-paper1.html",
-       "fix": "Nav: \"JEE\" → /jee/ (was ../index.html)"
-      },
-      {
-       "page": "jee/mock-tests/full-2026-12-31-jee-paper2b.html",
-       "fix": "Nav: \"JEE\" → /jee/ (was ../index.html)"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "at": "2027-01-01T08:40:34.076Z",
-   "model": "qwen3.5:9b",
-   "totalFixes": 0,
-   "byAgent": [
-    {
-     "agent": "mainsfresh",
-     "count": 0
-    }
-   ],
-   "details": []
-  },
-  {
-   "at": "2027-01-01T09:11:32.604Z",
-   "model": "qwen3.5:9b",
-   "totalFixes": 5,
-   "byAgent": [
-    {
-     "agent": "proposals",
-     "count": 5
-    }
-   ],
-   "details": [
-    {
-     "agent": "proposals",
-     "fixes": [
-      {
-       "kind": "proposal",
-       "fix": "Group fault board by signature and flag stale unchanged faults",
-       "detail": "The board shows 79 critical, 43 warn, 14 info with 'unchanged faults: 135' repeated across runs, and yesterday's attempt to 'resolve 128 unchanged faults' didn't move the count.",
-       "text": "Have the fault-board script hash each fault's message+area into a signature, keep firstSeen/lastSeen/count per signature, and render one row per signature sorted by severity then age. Faults with the same signature for more than 14 days get a 'stale' badge and are listed in a collapsed section, so the 135 unchanged entries become a short, readable list instead of noise."
-      },
-      {
-       "kind": "proposal",
-       "fix": "Rule-based fallback pass when the LLM agent returns 0 fixes",
-       "detail": "Two of the three newest agent runs (qwen3.5:9b at 08:05Z and 08:40Z) ended with 0 fixes, while the single rule-based run in between made 4 fixes.",
-       "text": "In the agent workflow, if a model run reports 0 fixes, immediately run the existing rule-based selfcheck pass (the one that produced 'selfcheck 4') in the same job before stopping. Log both outcomes in data/agent-log.json with a note like 'llm:0 - rulebased:4' so zero-action model runs still leave the board cleaner."
-      },
-      {
-       "kind": "proposal",
-       "fix": "Rebalance invented pool toward the thin veryhard bucket",
-       "detail": "The invented pool holds 1392 questions but veryhard is only 242 vs 471 easy and 380 moderate, so hard-difficulty practice is the scarcest material on the site.",
-       "text": "Add a difficulty quota to the invented-pool generation script: when writing a new batch, weight prompts toward veryhard/hard until they reach roughly a third of the pool, using the counts already available in data/*.json. Print the per-difficulty delta after each run so the rebalancing is visible in the run log."
-      },
-      {
-       "kind": "proposal",
-       "fix": "Report the broken link's URL and source page in browser test output",
-       "detail": "The browser test reports 'brokenLinks 1' (19/23 pages passed) but never names the offending href or the page it lives on, so the single broken link can't be fixed from the digest alone.",
-       "text": "In the browser-test script, when a link check fails, record the resolved href, the link text, and the source page path, and emit them in the JSON result and in the fault-board entry. Keep the current summary counts unchanged so existing history stays comparable."
-      },
-      {
-       "kind": "proposal",
-       "fix": "Validate on-demand lane kind against an allowlist",
-       "detail": "The owner on-demand lane has 38 requests including one logged under an unknown kind '?' (1 ok/0 fail), meaning unrecognized request types are silently routed instead of being rejected with a clear message.",
-       "text": "Define the known kinds (mental-batch, tutor-questions, mains-fresh, writer, lyrics, tts) in one shared list used by both the enqueue step and the worker. Unknown kinds fail fast with 'unknown lane kind: X' recorded on the fault board, and the worker logs a per-kind ok/fail count line after each run."
-      }
-     ]
-    }
-   ]
-  },
-  {
    "at": "2027-01-01T09:15:52.301Z",
    "model": "qwen3.5:9b",
    "totalFixes": 0,
@@ -319,8 +212,92 @@
      ]
     }
    ]
+  },
+  {
+   "at": "2027-01-01T13:42:06.760Z",
+   "model": "qwen3.5:9b",
+   "totalFixes": 1,
+   "byAgent": [
+    {
+     "agent": "mainsfresh",
+     "count": 1
+    }
+   ],
+   "details": [
+    {
+     "agent": "mainsfresh",
+     "fixes": [
+      {
+       "page": "data/mains-fresh.json",
+       "kind": "mainsfresh",
+       "fix": "Shipped practice question ci-myd1jz4z-20e2 (gs3, 10 marks): India's Carbon Credit Trading Scheme, 2023 shifts carbon governance from energy-efficiency certificates to a compliance ",
+       "model": "hosted"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "2027-01-01T13:49:33.556Z",
+   "model": "qwen3.5:9b",
+   "totalFixes": 1,
+   "byAgent": [
+    {
+     "agent": "mainsfresh",
+     "count": 1
+    }
+   ],
+   "details": [
+    {
+     "agent": "mainsfresh",
+     "fixes": [
+      {
+       "page": "data/mains-fresh.json",
+       "kind": "mainsfresh",
+       "fix": "Shipped practice question ci-myd1t5gr-lp1l (gs4, 10 marks): Lateral entry at joint secretary level was introduced in 2018 to infuse domain expertise into the higher bureaucracy, ye",
+       "model": "hosted"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "2027-01-01T14:08:33.407Z",
+   "model": "qwen3.5:9b",
+   "totalFixes": 1,
+   "byAgent": [
+    {
+     "agent": "mainsfresh",
+     "count": 1
+    }
+   ],
+   "details": [
+    {
+     "agent": "mainsfresh",
+     "fixes": [
+      {
+       "page": "data/mains-fresh.json",
+       "kind": "mainsfresh",
+       "fix": "Shipped practice question ci-myd2g8gz-xloq (essay, 125 marks): Write an essay on the theme 'The Idea of Dignity in Indian Labour: From Constitutional Promise to Precarious Reality'. (",
+       "model": "hosted"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "2027-01-01T14:12:31.676Z",
+   "model": "qwen3.5:9b",
+   "totalFixes": 0,
+   "byAgent": [
+    {
+     "agent": "mainsfresh",
+     "count": 0
+    }
+   ],
+   "details": []
   }
  ],
- "lastRun": "2027-01-01T13:26:04.894Z",
+ "lastRun": "2027-01-01T14:12:31.676Z",
  "model": "qwen3.5:9b"
 }

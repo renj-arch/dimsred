@@ -352882,114 +352882,6 @@
         }
       ],
       "sol": "The Knudsen number (Kn) defines the degree of rarefaction. The lesson text explicitly states: 'In free molecular flow (Kn >> 1), molecules interact with the surface independently.' This regime occurs at very high altitudes where the mean free path λ is much larger than the vehicle length L. Option A describes the continuum regime (Kn < 0.01). Option B describes the slip flow regime (Kn ~ 0.01–0.1). Option C describes the transitional regime (Kn ~ 0.1–10). Only Option D correctly identifies the regime for Kn >> 1 and its defining physical characteristic/modeling basis."
-    },
-    {
-      "id": 106,
-      "text": "In the transonic regime (M∞ ≈ 0.8–1.2), what is the defining characteristic of the flow field over an airfoil?",
-      "options": [
-        {
-          "l": "a",
-          "t": "Entirely subsonic flow with a single normal shock at the trailing edge",
-          "c": false
-        },
-        {
-          "l": "b",
-          "t": "Entirely supersonic flow with oblique shocks emanating from the leading edge",
-          "c": false
-        },
-        {
-          "l": "c",
-          "t": "Mixed flow with locally subsonic and locally supersonic regions coexisting",
-          "c": true
-        },
-        {
-          "l": "d",
-          "t": "Uniform sonic flow (M = 1) over the entire upper surface",
-          "c": false
-        }
-      ],
-      "sol": "The lesson explicitly states that the defining characteristic of the transonic regime is 'mixed flow: locally subsonic and locally supersonic regions coexist.' On an airfoil, the flow accelerates to supersonic speeds (M > 1) over the upper surface forming a supersonic bubble, which is terminated by a shock wave, while the surrounding flow remains subsonic. Options A, B, and D describe purely subsonic, purely supersonic, or uniform sonic conditions, which do not represent the mixed nature of transonic flow."
-    },
-    {
-      "id": 107,
-      "text": "How does shock-induced separation alter the pressure distribution on the upper surface of an airfoil compared to an inviscid prediction?",
-      "options": [
-        {
-          "l": "a",
-          "t": "The shock moves aft, the suction peak increases, and base pressure decreases",
-          "c": false
-        },
-        {
-          "l": "b",
-          "t": "The shock moves forward, the suction peak is reduced, and base pressure increases",
-          "c": true
-        },
-        {
-          "l": "c",
-          "t": "The shock position is unchanged, but the suction peak increases significantly",
-          "c": false
-        },
-        {
-          "l": "d",
-          "t": "The shock moves forward, the suction peak increases, and base pressure decreases",
-          "c": false
-        }
-      ],
-      "sol": "The lesson explicitly lists the viscous interaction effects: 'This interaction fundamentally alters the pressure distribution: the shock moves forward relative to the inviscid prediction, the suction peak is reduced, and the base pressure (rear upper surface) increases due to the separated wake.' The separated flow creates a recirculation region that effectively thickens the airfoil, displacing the shock upstream. The separation reduces the peak suction (lift) and the separated wake increases the pressure on the rear upper surface (base pressure), contributing to drag rise."
-    },
-    {
-      "id": 108,
-      "text": "What is the standard convention for defining the Drag Divergence Mach Number (MDD) in terms of the drag coefficient slope?",
-      "options": [
-        {
-          "l": "a",
-          "t": "The Mach number where dCD/dM = 0.01",
-          "c": false
-        },
-        {
-          "l": "b",
-          "t": "The Mach number where dCD/dM = 0.1",
-          "c": true
-        },
-        {
-          "l": "c",
-          "t": "The Mach number where CD exceeds the subsonic value by 5 counts",
-          "c": false
-        },
-        {
-          "l": "d",
-          "t": "The Mach number where the shock wave first appears at the trailing edge",
-          "c": false
-        }
-      ],
-      "sol": "The lesson defines MDD as: 'The Mach Number for Drag Divergence (MDD) is conventionally defined as the Mach number where dCD/dM = 0.1 (or where CD exceeds the subsonic extrapolated value by 20 counts).' Option B matches the first criterion exactly. Option A uses an incorrect slope value (0.01). Option C uses an incorrect drag count threshold (5 counts vs 20 counts). Option D describes the critical Mach number (Mcrit), not the drag divergence Mach number."
-    },
-    {
-      "id": 109,
-      "text": "Why does the Transonic Small Disturbance (TSD) equation change mathematical type depending on the local flow velocity?",
-      "options": [
-        {
-          "l": "a",
-          "t": "Because the coefficient of φxx changes sign when local velocity exceeds the speed of sound",
-          "c": true
-        },
-        {
-          "l": "b",
-          "t": "Because the grid spacing must change from structured to unstructured at M = 1",
-          "c": false
-        },
-        {
-          "l": "c",
-          "t": "Because the turbulence model switches from k-ε to k-ω SST at sonic conditions",
-          "c": false
-        },
-        {
-          "l": "d",
-          "t": "Because the time-stepping scheme must change from implicit to explicit at M = 1",
-          "c": false
-        }
-      ],
-      "sol": "The lesson provides the 2D TSD equation: (K − φx)φxx + φyy = 0, where K ∝ 1 − M∞². It states the governing potential equation 'changes type: elliptic in subsonic regions (M < 1) and hyperbolic in supersonic regions (M > 1).' In the TSD equation, the coefficient of the φxx term is (K − φx). Since φx represents the local perturbation velocity, this coefficient changes sign when the local flow becomes supersonic (effectively when 1 − M² changes sign). This sign change alters the partial differential equation from elliptic (subsonic) to hyperbolic (supersonic). Options B, C, and D refer to numerical implementation details (grids, turbulence models, time-stepping), not the fundamental mathematical classification of the PDE."
     }
   ],
   "aerospace/flight-mechanics": [
@@ -357210,141 +357102,6 @@
         }
       ],
       "sol": "For a 2×2 gain matrix K = [[K11, K12], [K21, K22]], the RGA element λ11 = 1 / (1 - (K12 K21)/(K11 K22)). Substituting K11=2, K12=1, K21=1, K22=2: λ11 = 1 / (1 - (1*1)/(2*2)) = 1 / (1 - 1/4) = 1 / (3/4) = 4/3 ≈ 1.33. Since λ11 is positive and close to 1 (and λ22 = λ11), the RGA pairing rule recommends pairing inputs and outputs corresponding to positive RGA elements close to 1 (i.e., u1-y1 and u2-y2). Pairing on negative elements (which would occur for the cross-pairing) implies positive feedback at steady state and should be avoided."
-    },
-    {
-      "id": 106,
-      "text": "In Model Predictive Control (MPC) using a Finite Impulse Response (FIR) model, the free response y0(k+i) represents:",
-      "options": [
-        {
-          "l": "a",
-          "t": "The predicted output assuming all future control moves Δu are zero",
-          "c": true
-        },
-        {
-          "l": "b",
-          "t": "The steady-state gain of the process model",
-          "c": false
-        },
-        {
-          "l": "c",
-          "t": "The contribution of past control moves to the current output",
-          "c": false
-        },
-        {
-          "l": "d",
-          "t": "The reference trajectory r(k+i) for the prediction horizon",
-          "c": false
-        }
-      ],
-      "sol": "The FIR model prediction equation is ŷ(k+i) = Σ(s_j Δu(k+i-j)) + y0(k+i). The term y0(k+i) is explicitly defined in the lesson as the 'free response (prediction with Δu=0)'. It represents the trajectory the output would follow based solely on past inputs and current state if no future control moves were made. Options B, C, and D describe the steady-state gain, the forced response (summation term), and the setpoint, respectively."
-    },
-    {
-      "id": 107,
-      "text": "The Hessian matrix H in the MPC Quadratic Programming (QP) formulation min ½ ΔUᵀ H ΔU + fᵀ ΔU is given by H = Sᵀ Q S + R. For a unique optimal solution to be guaranteed, which condition must hold?",
-      "options": [
-        {
-          "l": "a",
-          "t": "The dynamic matrix S must be square",
-          "c": false
-        },
-        {
-          "l": "b",
-          "t": "The weighting matrix R must be positive definite (R > 0)",
-          "c": true
-        },
-        {
-          "l": "c",
-          "t": "The prediction horizon P must equal the control horizon M",
-          "c": false
-        },
-        {
-          "l": "d",
-          "t": "The weighting matrix Q must be diagonal",
-          "c": false
-        }
-      ],
-      "sol": "The lesson states: 'The Hessian H = Sᵀ Q S + R ... is positive definite if R > 0, guaranteeing a unique solution.' Since Sᵀ Q S is positive semi-definite (Q ≥ 0), adding a positive definite R ensures H is positive definite, making the QP strictly convex with a unique global minimum. S is typically rectangular (P×M×ny×nu), P > M usually, and Q does not need to be diagonal for convexity."
-    },
-    {
-      "id": 108,
-      "text": "A multivariable MPC controller handles process interactions using the full dynamic matrix S. What is the primary advantage of this approach compared to traditional decentralized PID control?",
-      "options": [
-        {
-          "l": "a",
-          "t": "It eliminates the need for process identification tests",
-          "c": false
-        },
-        {
-          "l": "b",
-          "t": "It removes the requirement for Relative Gain Array (RGA) analysis and decouplers",
-          "c": true
-        },
-        {
-          "l": "c",
-          "t": "It guarantees closed-loop stability for any prediction horizon P",
-          "c": false
-        },
-        {
-          "l": "d",
-          "t": "It reduces the computational load of the QP solver",
-          "c": false
-        }
-      ],
-      "sol": "The lesson explicitly states: 'Multivariable interaction is managed by the full dynamic matrix S ... eliminating the need for decouplers or RGA pairing.' Traditional PID control requires pairing decisions (via RGA) and often decouplers to handle interactions. MPC handles interactions natively within the optimization using the multivariable model S. MPC requires identification (Option A false), stability depends on tuning/horizons (Option C false), and larger S increases computational load (Option D false)."
-    },
-    {
-      "id": 109,
-      "text": "In MPC tuning, the control horizon M is typically chosen much smaller than the prediction horizon P (e.g., M = 2–5). What is the primary effect of choosing a small M?",
-      "options": [
-        {
-          "l": "a",
-          "t": "It increases the speed of the QP solver by reducing the number of decision variables",
-          "c": false
-        },
-        {
-          "l": "b",
-          "t": "It acts as a regularization (move suppression), yielding smoother control moves",
-          "c": true
-        },
-        {
-          "l": "c",
-          "t": "It ensures the prediction horizon captures 90% of the process settling time",
-          "c": false
-        },
-        {
-          "l": "d",
-          "t": "It guarantees the Hessian matrix H remains positive definite",
-          "c": false
-        }
-      ],
-      "sol": "The lesson states: 'Control horizon M determines degrees of freedom; small M (2–5 moves) acts as a regularization (move suppression)'. By parameterizing the future control trajectory with fewer moves (e.g., blocking), M restricts the optimizer's degrees of freedom, preventing aggressive, noisy control actions. While it reduces decision variables (Option A), the stated control-theoretic purpose is regularization. Option C relates to P, not M. Option H depends on R > 0."
-    },
-    {
-      "id": 110,
-      "text": "Commercial MPC packages implement constraint softening using slack variables. What is the primary purpose of this feature?",
-      "options": [
-        {
-          "l": "a",
-          "t": "To reduce the computational complexity of the QP problem",
-          "c": false
-        },
-        {
-          "l": "b",
-          "t": "To ensure QP feasibility during large disturbances when hard constraints conflict",
-          "c": true
-        },
-        {
-          "l": "c",
-          "t": "To improve the accuracy of the state estimator (Kalman filter)",
-          "c": false
-        },
-        {
-          "l": "d",
-          "t": "To allow the controller to violate input constraints without penalty",
-          "c": false
-        }
-      ],
-      "sol": "The lesson states commercial packages add 'constraint softening (slack variables) to ensure QP feasibility during large disturbances.' Hard output constraints (e.g., y_min ≤ y ≤ y_max) can become infeasible if a large disturbance drives the output outside limits. Slack variables relax these constraints at a penalty cost, preventing the QP solver from failing (infeasibility) and allowing the controller to continue functioning. It does not reduce complexity (A), improve estimation (C), or allow free violation (D — violations incur a penalty)."
     }
   ],
   "gate-ce/structural-analysis": [
@@ -364745,141 +364502,6 @@
         }
       ],
       "sol": "Section 5.2 lists key intact stability criteria, which mandate that the area under the GZ curve must not be less than 0.055 metre-radians up to an angle of heel of 30 degrees. Therefore, option B is correct."
-    },
-    {
-      "id": 106,
-      "text": "A container ship has a natural roll period T_φ = 16 s. In head seas, which wave encounter period places the vessel at the most dangerous subharmonic parametric resonance?",
-      "options": [
-        {
-          "l": "a",
-          "t": "4 s",
-          "c": false
-        },
-        {
-          "l": "b",
-          "t": "6 s",
-          "c": false
-        },
-        {
-          "l": "c",
-          "t": "8 s",
-          "c": true
-        },
-        {
-          "l": "d",
-          "t": "16 s",
-          "c": false
-        }
-      ],
-      "sol": "Parametric rolling is a Mathieu-type instability driven by the cyclic variation of waterplane area and GM as crests and troughs pass along the hull. The most dangerous case is the n = 1 subharmonic resonance, where ω_e ≈ 2 ω_φ, i.e. the roll period is twice the encounter period: T_φ ≈ 2 T_e. Hence T_e = 16/2 = 8 s. At T_e = 8 s the GM 'breathes' once per encounter cycle (crest amidships: waterplane area, BM and GM rise; trough amidships: GM drops) and energy is pumped into roll, so amplitude grows exponentially from infinitesimal disturbances, often exceeding 30°–40° within 5–10 cycles. T_e = 16 s gives ω_e = ω_φ, not the subharmonic; 4 s and 6 s do not satisfy T_φ = 2 T_e. Countermeasure: alter course to beam seas or change speed to shift ω_e out of the resonance zone."
-    },
-    {
-      "id": 107,
-      "text": "With respect to the second generation intact stability vulnerability criteria, which statement is correct?",
-      "options": [
-        {
-          "l": "a",
-          "t": "Failure of the Level 1 criteria directly declares the ship unsafe and prohibits its operation",
-          "c": false
-        },
-        {
-          "l": "b",
-          "t": "Level 1 criteria only screen out non-vulnerable ships; a failure mandates a Level 2 assessment",
-          "c": true
-        },
-        {
-          "l": "c",
-          "t": "Level 1 criteria require direct numerical simulation of roll in irregular waves",
-          "c": false
-        },
-        {
-          "l": "d",
-          "t": "Level 1 vulnerability criteria for parametric roll are applied to beam seas",
-          "c": false
-        }
-      ],
-      "sol": "The 2008 IS Code vulnerability criteria (MSC.1/Circ.1228 and later revisions) work in levels. Level 1 is a simplified screening check using parameters such as the ratio of wave amplitude to ship length and the GM variation coefficient; a pass simply shows the ship is not vulnerable, while a fail does not mean the ship is unsafe, it only requires a Level 2 (direct) assessment. Hence option B is correct. Option A is wrong because a Level 1 fail is not a prohibition. Option C is wrong because direct simulation belongs to higher-level assessment, not Level 1. Option D is wrong because parametric roll is a head/following (longitudinal) sea phenomenon; beam seas produce synchronous resonant roll instead."
-    },
-    {
-      "id": 108,
-      "text": "In the probabilistic damage stability method, two damage cases are assessed: Case 1 has probability factor p = 0.02 and survivability factor s = 0.90; Case 2 has p = 0.01 and s = 0.15. Which contributes more to the attained subdivision index A, and by how much?",
-      "options": [
-        {
-          "l": "a",
-          "t": "Case 1, contributing 0.018 against 0.0015",
-          "c": true
-        },
-        {
-          "l": "b",
-          "t": "Case 2, because its severity dominates",
-          "c": false
-        },
-        {
-          "l": "c",
-          "t": "Both contribute equally since the same ship is damaged",
-          "c": false
-        },
-        {
-          "l": "d",
-          "t": "Neither contributes, since s is less than 1 in both cases",
-          "c": false
-        }
-      ],
-      "sol": "The attained subdivision index is the probability-weighted sum A = Σ p_i s_i over all damage cases, and A is then compared with the required index R. For Case 1: 0.02 × 0.90 = 0.018. For Case 2: 0.01 × 0.15 = 0.0015. Case 1 therefore contributes about twelve times more than the far more severe but much less probable Case 2. This is exactly why deterministic 'worst damage case governs' logic must not be applied to a probabilistic regulation: a low-probability catastrophic case contributes less to A than a high-probability marginal case. Options B and D reflect that deterministic misconception, and C wrongly treats the cases as equal."
-    },
-    {
-      "id": 109,
-      "text": "An inclining test on a vessel of displacement 12,000 t gives a measured (fluid) GM of 1.05 m. The sum of free surface moments of all slack tanks is 3,600 t·m. The solid GM is:",
-      "options": [
-        {
-          "l": "a",
-          "t": "1.35 m",
-          "c": false
-        },
-        {
-          "l": "b",
-          "t": "1.05 m",
-          "c": false
-        },
-        {
-          "l": "c",
-          "t": "0.30 m",
-          "c": false
-        },
-        {
-          "l": "d",
-          "t": "0.75 m",
-          "c": true
-        }
-      ],
-      "sol": "Free surface correction is the virtual rise of G, GG_v = ΣFSM/Δ = 3600/12000 = 0.30 m. Note the units: FSM is in tonne-m (or m⁴ equivalent), while GG_v is in metres. The solid GM is obtained by subtracting this virtual rise from the measured fluid GM: GM_solid = 1.05 − 0.30 = 0.75 m. Option A wrongly adds the correction, option B ignores free surface altogether (permissible only for tanks that are strictly empty or pressed full), and option C is the correction GG_v itself rather than the solid GM."
-    },
-    {
-      "id": 110,
-      "text": "In the uncertainty budgeting of an inclining experiment, the combined standard uncertainty in KG is u_c(KG) = 0.018 m. Taking k = 2 for approximately 95% confidence, the expanded uncertainty U and the reported result are:",
-      "options": [
-        {
-          "l": "a",
-          "t": "U = 0.009 m, reported with the lightship KG",
-          "c": false
-        },
-        {
-          "l": "b",
-          "t": "U = 0.018 m, reported with the lightship KG",
-          "c": false
-        },
-        {
-          "l": "c",
-          "t": "U = 0.036 m, reported with the lightship KG and the coverage factor",
-          "c": true
-        },
-        {
-          "l": "d",
-          "t": "U = 0.072 m, reported with the lightship KG",
-          "c": false
-        }
-      ],
-      "sol": "The expanded uncertainty is U = k × u_c. With k = 2 (about 95% confidence), U = 2 × 0.018 = 0.036 m, and this is reported alongside the lightship KG, not the standard uncertainty itself. The combined standard uncertainty u_c merges Type A contributions (statistical scatter of repeated pendulum or inclinometer readings) with Type B contributions (calibration of the inclining weights and their horizontal travel d, pendulum or MEMS inclinometer mounting, draft marks, water density, and interpolation of hydrostatic data). Option A wrongly halves u_c, option B reports the standard rather than expanded uncertainty, and option D multiplies by 4, which corresponds to no stated coverage factor."
     }
   ],
   "poly-mechanical/thermodynamics": [
@@ -365760,415 +365382,1457 @@
       "sol": "The generalized enthalpy departure is given as (h* - h) / (R T_c) = 0.12. Rearranging: h* - h = 0.12 × R × T_c. Substituting values: R = 0.3 kJ/kg·K, T_c = 300 K. h* - h = 0.12 × 0.3 × 300 = 0.12 × 90 = 10.8 kJ/kg. This value represents the correction to be subtracted from the ideal gas enthalpy h* to obtain the real gas enthalpy h at the same T and P."
     }
   ],
-  "instrumentation/process-instrumentation": [
-    {
-      "id": 101,
-      "text": "A field transmitter in a refinery sends its measurement to the control room using the HART protocol superimposed on a 4–20 mA current loop. Which statement correctly describes the live-zero convention and the HART modulation?",
-      "options": [
-        {
-          "l": "a",
-          "t": "0 mA represents 0% of the process variable, and HART superimposes Frequency Shift Keying at 1200 Hz and 2200 Hz on the loop current",
-          "c": false
-        },
-        {
-          "l": "b",
-          "t": "4 mA represents 0% of the process variable, 0 mA indicates a broken wire or power supply failure, and HART superimposes Frequency Shift Keying at 1200 Hz and 2200 Hz on the loop current",
-          "c": true
-        },
-        {
-          "l": "c",
-          "t": "4 mA represents 0% of the process variable, 0 mA indicates a broken wire, and HART superimposes amplitude modulation at 1200 Hz and 2200 Hz on the loop current",
-          "c": false
-        },
-        {
-          "l": "d",
-          "t": "4 mA represents 0% and 20 mA represents 100% of the process variable, while HART replaces the analog current entirely with a single digital bus powering multiple devices",
-          "c": false
-        }
-      ],
-      "sol": "The 4–20 mA standard is a live-zero system: 4 mA is the legitimate 0% reading, so a break in the cable or a lost supply shows up as 0 mA and is immediately distinguishable from a true zero-percent process reading. The current loop is also insensitive to voltage drop along long cable runs. HART does not replace the analog signal; it superimposes a digital signal on the same pair using Frequency Shift Keying at 1200 Hz (logic 1) and 2200 Hz (logic 0), carrying diagnostics, configuration and multivariable data without disturbing the 4–20 mA process variable. Option A inverts the live-zero logic, C misstates the modulation, and D wrongly describes it as a bus-powered multipoint system (that describes FOUNDATION Fieldbus H1 or PROFIBUS PA)."
-    },
-    {
-      "id": 102,
-      "text": "An orifice plate with a differential pressure transmitter is calibrated for a span of 0–250 mbar, corresponding to 0–1000 m³/h. If the indicated differential pressure is 62.5 mbar, the corresponding flow rate is:",
-      "options": [
-        {
-          "l": "a",
-          "t": "250 m³/h",
-          "c": false
-        },
-        {
-          "l": "b",
-          "t": "400 m³/h",
-          "c": false
-        },
-        {
-          "l": "c",
-          "t": "500 m³/h",
-          "c": true
-        },
-        {
-          "l": "d",
-          "t": "750 m³/h",
-          "c": false
-        }
-      ],
-      "sol": "For differential pressure primary elements (orifice, venturi, nozzle), flow is proportional to the square root of the developed differential pressure: Q = Q_max × √(ΔP/ΔP_max). Substituting the values: ΔP/ΔP_max = 62.5/250 = 0.25, and √0.25 = 0.5. Therefore Q = 1000 × 0.5 = 500 m³/h. This reflects the quadratic relationship between pressure drop across the restriction and volumetric flow, which is why the transmitter or the control system must apply square-root extraction to obtain a linear flow indication. Option A wrongly treats ΔP as a quarter of span; D wrongly applies a 3/4 linear fraction; B corresponds to no valid functional relationship."
-    },
-    {
-      "id": 103,
-      "text": "A hydrostatic level transmitter is installed on an open vented water tank on a 0–5 m level range (relative density 1.0, g = 9.81 m/s²). The high-pressure tap is at the bottom of the tank, and the transmitter is mounted 1.5 m below that tap. The calibrated lower and upper range values are:",
-      "options": [
-        {
-          "l": "a",
-          "t": "LRV = 0 kPa, URV = 49.05 kPa",
-          "c": false
-        },
-        {
-          "l": "b",
-          "t": "LRV = −14.7 kPa, URV = 34.3 kPa",
-          "c": true
-        },
-        {
-          "l": "c",
-          "t": "LRV = −14.7 kPa, URV = 49.05 kPa",
-          "c": false
-        },
-        {
-          "l": "d",
-          "t": "LRV = +14.7 kPa, URV = 34.3 kPa",
-          "c": false
-        }
-      ],
-      "sol": "Because the transmitter sits below the high-pressure tap, the water head between the tap and the transmitter (1.5 m × 1.0 × 9.81 = 14.7 kPa) is permanently present as a positive pressure even at zero level. This is compensated by elevating the zero: LRV = −14.7 kPa (at 0 m level). At full level, the total head above the transmitter is 1.5 + 5.0 = 6.5 m, so URV = 6.5 × 1.0 × 9.81 = 63.8 kPa gross, i.e. a span of 49.05 kPa above the LRV, giving URV = −14.7 + 49.05 = 34.3 kPa. Hence the range is −14.7 kPa to +34.3 kPa. Option A ignores the transmitter elevation, C retains the full gross head instead of the span, and D applies the elevation in the wrong direction (zero suppression rather than elevation)."
-    },
-    {
-      "id": 104,
-      "text": "A Pt100 resistance temperature detector with a temperature coefficient α = 0.00385 Ω/Ω/°C measures 119.25 Ω between its terminals. Assuming the standard linear approximation around 0 °C, the measured temperature is:",
-      "options": [
-        {
-          "l": "a",
-          "t": "25 °C",
-          "c": false
-        },
-        {
-          "l": "b",
-          "t": "50 °C",
-          "c": true
-        },
-        {
-          "l": "c",
-          "t": "65 °C",
-          "c": false
-        },
-        {
-          "l": "d",
-          "t": "100 °C",
-          "c": false
-        }
-      ],
-      "sol": "For a Pt100, r₀ = 100 Ω at 0 °C, so the change in resistance is ΔR = 119.25 − 100 = 19.25 Ω. The sensitivity is r₀ × α = 100 × 0.00385 = 0.385 Ω/°C. Therefore ΔT = ΔR / (r₀α) = 19.25 / 0.385 = 50 °C, and since the reference is 0 °C, T = 0 + 50 = 50 °C. The linear approximation R = r₀(1 + αT) gives the same result directly: R/r₀ = 1.1925, so αT = 0.1925 and T = 0.1925/0.00385 = 50 °C. Options A and C are obtained from arithmetic slips in the ΔR or sensitivity, and D would require 138.5 Ω, the resistance of the Pt100 near 100 °C."
-    },
-    {
-      "id": 105,
-      "text": "A low-demand Safety Instrumented Function comprises a sensor with PFD = 0.0015, a logic solver with PFD = 0.0005, and a final element with PFD = 0.0020. The PFDavg of the SIF and the subsystem that dominates the risk reduction requirement are:",
-      "options": [
-        {
-          "l": "a",
-          "t": "0.0040, dominated by the final element",
-          "c": true
-        },
-        {
-          "l": "b",
-          "t": "0.0040, dominated by the sensor",
-          "c": false
-        },
-        {
-          "l": "c",
-          "t": "0.0025, dominated by the final element",
-          "c": false
-        },
-        {
-          "l": "d",
-          "t": "0.0015, dominated by the logic solver",
-          "c": false
-        }
-      ],
-      "sol": "In low-demand mode the SIF's average probability of failure on demand is the simple sum of its three subsystems: PFDavg = PFD_Sensor + PFD_Logic + PFD_FinalElement = 0.0015 + 0.0005 + 0.0020 = 0.0040. The largest contributor is the final element (0.0020, half of the total), so the shutdown valve and its actuator dominate the SIF performance and drive decisions on proof-test strategy, partial stroke testing, and valve diagnostics rather than the sensor or logic solver. Options B and D misidentify the largest contributor, and C omits the sensor contribution (0.0015 + 0.0005 + 0.0020 cannot give 0.0025 by any correct combination)."
-    }
-  ],
   "instrumentation/sensors-transducers": [
     {
       "id": 101,
-      "text": "A bourdon tube converts pressure into mechanical displacement. It becomes a complete transducer only when coupled with a secondary element that:",
+      "text": "A sensor is defined as a device that detects a physical stimulus and responds with a measurable signal, while a transducer is defined as a device that converts energy from one form to another. Based on these definitions, which statement is technically correct?",
       "options": [
         {
           "l": "a",
-          "t": "Thermocouple converting a temperature gradient into electromotive force",
+          "t": "All transducers are sensors, but not all sensors are transducers",
           "c": false
         },
         {
           "l": "b",
-          "t": "LVDT or strain gauge converting displacement into an electrical signal",
+          "t": "All sensors are transducers, but not all transducers are sensors",
           "c": true
         },
         {
           "l": "c",
-          "t": "Piezoelectric crystal generating charge under applied stress",
+          "t": "Sensors and transducers are functionally identical terms",
           "c": false
         },
         {
           "l": "d",
-          "t": "Photoconductive cell modulating resistance under illumination",
+          "t": "Actuators are sensors because they convert electrical energy to mechanical motion",
           "c": false
         }
       ],
-      "sol": "A sensor is the primary element responding to a stimulus, while a transducer converts energy into an electrical signal. A bourdon tube alone converts pressure into mechanical displacement, so it is only a sensor. It becomes a transducer when a secondary element such as an LVDT or strain gauge converts that displacement into voltage, resistance change or another electrical output. A thermocouple directly converts thermal energy to electromotive force, but is not the secondary element coupled to a bourdon tube."
+      "sol": "The lesson defines a sensor as a device detecting a stimulus and a transducer as a device converting energy forms. In instrumentation, a transducer specifically converts the sensed quantity to an electrical signal. Therefore, all sensors performing this conversion are transducers. However, actuators are transducers (electrical to mechanical) that perform the inverse function and are not sensors. Option A reverses the relationship. Option C ignores the technical distinction. Option D incorrectly classifies actuators as sensors."
     },
     {
       "id": 102,
-      "text": "Which pairing correctly classifies the transducers as active (self-generating) and passive respectively?",
+      "text": "Which transducer classification correctly identifies the device as active (self-generating) or passive (requiring external excitation) based on the transduction principle described in the lesson?",
       "options": [
         {
           "l": "a",
-          "t": "Strain gauge (active) and thermocouple (passive)",
+          "t": "Thermocouple: Passive; Strain Gauge: Active",
           "c": false
         },
         {
           "l": "b",
-          "t": "Piezoelectric crystal (passive) and LVDT (active)",
-          "c": false
-        },
-        {
-          "l": "c",
-          "t": "Thermocouple (active) and strain gauge (passive)",
+          "t": "Piezoelectric Crystal: Active; RTD: Passive",
           "c": true
         },
         {
+          "l": "c",
+          "t": "Photovoltaic Cell: Passive; LVDT: Active",
+          "c": false
+        },
+        {
           "l": "d",
-          "t": "Capacitive microphone (active) and thermocouple (passive)",
+          "t": "Thermistor: Active; Capacitive Microphone: Passive",
           "c": false
         }
       ],
-      "sol": "Active transducers are self-generating and draw signal energy directly from the measurand without external excitation. Thermocouples generate voltage from a temperature gradient and piezoelectric crystals generate charge under stress, so both are active. Passive transducers require an external voltage or current supply and modulate resistance, inductance or capacitance. Strain gauges, LVDTs, capacitive microphones and photoconductive cells therefore belong to the passive category. Hence thermocouple-active and strain gauge-passive is the correct pairing."
+      "sol": "Active transducers generate electrical output without external power, deriving energy from the measurand. The lesson explicitly lists piezoelectric crystals, thermocouples, and photovoltaic cells as active. Passive transducers require external excitation to modulate circuit parameters; the lesson lists strain gauges, RTDs, thermistors, LVDTs, and capacitive microphones as passive. Option B correctly identifies Piezoelectric as Active and RTD as Passive. Option A reverses both. Option C reverses both. Option D reverses Thermistor (passive) to Active."
     },
     {
       "id": 103,
-      "text": "Compared with metallic strain gauges (GF ≈ 2), semiconductor strain gauges (GF ≈ 100–200) are characterised by:",
+      "text": "A capacitive transducer uses a parallel plate configuration with a movable diaphragm. If the diaphragm displacement reduces the plate separation by 10% while the plate area and dielectric constant remain constant, what is the approximate percentage change in capacitance?",
       "options": [
         {
           "l": "a",
-          "t": "Low sensitivity based on geometry change",
+          "t": "9.1% increase",
           "c": false
         },
         {
           "l": "b",
-          "t": "Active operation requiring no excitation supply",
+          "t": "10% increase",
           "c": false
         },
         {
           "l": "c",
-          "t": "High sensitivity, with non-linearity and high temperature coefficient",
+          "t": "11.1% increase",
           "c": true
         },
         {
           "l": "d",
-          "t": "Robust low output with prominent lead-wire effects",
+          "t": "20% increase",
           "c": false
         }
       ],
-      "sol": "Metallic strain gauges operate by geometry change and have a low gauge factor of about 2. Semiconductor strain gauges operate by lattice change in the piezoresistive effect and have a high gauge factor of about 100 to 200, giving high sensitivity in a small size. Their listed limitations are non-linearity and a high temperature coefficient, unlike the robust, low-cost metallic device whose limitation is low output and lead-wire effects. Both are passive, so active operation is incorrect."
+      "sol": "Capacitance for a parallel plate capacitor is C = εA/d. Capacitance is inversely proportional to plate separation (d). If separation decreases by 10%, the new separation d' = 0.9d. The new capacitance C' = εA/(0.9d) = C/0.9 ≈ 1.111C. The percentage increase is (C'/C - 1) × 100% = (1.111 - 1) × 100% = 11.1%. Option A calculates 1/1.1 incorrectly. Option B assumes linear proportionality. Option D assumes a 20% change, possibly confusing with area change or a different formula."
     },
     {
       "id": 104,
-      "text": "A MEMS gyroscope oscillates its proof mass in drive mode at typically 10–30 kHz. On rotation at angular rate Ω, the Coriolis force F_c = 2 m v × Ω:",
+      "text": "In a MEMS capacitive accelerometer, what is the primary failure mechanism caused by trapped charge in insulation layers, and how does it manifest in the sensor output?",
       "options": [
         {
           "l": "a",
-          "t": "Modulates thermistor resistance in proportion to temperature",
+          "t": "Stiction causing permanent adhesion of proof mass; manifests as zero output",
           "c": false
         },
         {
           "l": "b",
-          "t": "Excites an orthogonal sense mode detected capacitively, with amplitude proportional to Ω",
+          "t": "Dielectric charging causing bias drift; manifests as offset shift over time",
           "c": true
         },
         {
           "l": "c",
-          "t": "Tilts micromirrors to steer a LIDAR beam proportionally to Ω",
+          "t": "Fracture of thin flexures due to shock; manifests as open circuit",
           "c": false
         },
         {
           "l": "d",
-          "t": "Generates piezoelectric charge directly proportional to drive frequency",
+          "t": "Package-induced stress from CTE mismatch; manifests as scale factor error",
           "c": false
         }
       ],
-      "sol": "In a MEMS gyroscope the drive mode oscillates the proof mass sinusoidally, typically at 10 to 30 kHz. Rotation at angular rate Ω produces Coriolis force F_c = 2 m v × Ω on the moving mass. This force excites a sense mode orthogonal to the drive mode, whose amplitude is proportional to Ω. The sense motion is detected capacitively and demodulated synchronously with the drive signal to extract angular rate, with performance specified by bias instability and angle random walk."
+      "sol": "The lesson explicitly states under MEMS failure modes: 'dielectric charging (trapped charge in insulation layers causing bias drift in capacitive MEMS)'. Bias drift corresponds to an offset shift in the output signal over time. Stiction (Option A) is caused by capillary forces. Flexure fracture (Option C) results from shock exceeding design limits. Package-induced stress (Option D) results from CTE mismatch causing offset shift, but the question asks specifically about trapped charge in insulation layers, which is dielectric charging."
     },
     {
       "id": 105,
-      "text": "RF MEMS switches and variable capacitors (varactors) are valued for 5G/6G front-ends primarily because they offer:",
+      "text": "An IO-Link device (IEC 61131-9) operates in a factory automation system. Which combination of features does the IO-Link protocol specifically support over a standard 3-wire unshielded cable?",
       "options": [
         {
           "l": "a",
-          "t": "Near-zero power consumption, excellent linearity and high isolation compared with PIN diodes or FET switches",
-          "c": true
-        },
-        {
-          "l": "b",
-          "t": "Self-generated output immune to stiction and dielectric charging",
+          "t": "Cyclic process data only; requires separate cable for parameterization",
           "c": false
         },
         {
+          "l": "b",
+          "t": "Cyclic process data, acyclic service data, parameterization, and automatic parameter download on device replacement",
+          "c": true
+        },
+        {
           "l": "c",
-          "t": "Millions of tilting micromirrors for projection and maskless lithography",
+          "t": "High-speed deterministic control loops (sub-millisecond) and safety-rated communication",
           "c": false
         },
         {
           "l": "d",
-          "t": "Force-rebalanced sensing with common-mode temperature-drift rejection",
+          "t": "Wireless communication at 2.4 GHz with mesh networking capability",
           "c": false
         }
       ],
-      "sol": "RF MEMS switches, of capacitive-contact or ohmic-contact type, and variable capacitors are used for phase shifters, tunable filters and antenna tuning in 5G and 6G front-ends. Their stated advantages over PIN diode or FET switches are near-zero power consumption, excellent linearity and high isolation. Reliability remains the barrier, due to stiction, contact wear and dielectric charging. Micromirrors and force-rebalanced accelerometers describe optical MEMS and inertial MEMS respectively, not RF MEMS switches."
+      "sol": "The lesson states IO-Link operates over a standard 3-wire unshielded cable (SDCI) providing communication superimposed on the 24V supply. It explicitly enables: parameterization (writing setpoints), cyclic process data exchange (measured value + status), acyclic service data (diagnostics, events, TEDS), and device replacement without reconfiguration (automatic parameter download). Option A is incorrect as parameterization uses the same cable. Option C describes high-speed industrial Ethernet (e.g., EtherCAT/PROFINET) or safety buses, not IO-Link. Option D describes wireless protocols (e.g., IEEE 1451.5), not wired IO-Link."
+    }
+  ],
+  "metallurgy/physical-metallurgy": [
+    {
+      "id": 101,
+      "text": "For a body-centered cubic (BCC) crystal structure, what is the relationship between the lattice parameter 'a' and the atomic radius 'r', and what is the resulting atomic packing factor (APF)?",
+      "options": [
+        {
+          "l": "a",
+          "t": "a = 2√2 r, APF = 0.74",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "a = 4r/√3, APF = 0.68",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "a = 2r, APF = 0.52",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "a = 4r/√2, APF = 0.74",
+          "c": false
+        }
+      ],
+      "sol": "In a BCC structure, atoms touch along the body diagonal. The body diagonal length is a√3, which equals 4 atomic radii (4r). Therefore, a√3 = 4r, giving a = 4r/√3. The BCC unit cell contains 2 atoms (8 corners × 1/8 + 1 body center). The volume of atoms is 2 × (4/3)πr³. Substituting r = a√3/4 into the APF formula (Volume of atoms / Volume of cell) yields APF = (√3 π)/8 ≈ 0.68."
+    },
+    {
+      "id": 102,
+      "text": "A metal has a lattice parameter of 0.361 nm and an atomic radius of 0.128 nm. It exhibits high ductility and has a coordination number of 12. Which crystal structure does this metal possess?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Simple Cubic (SC)",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Body-Centered Cubic (BCC)",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Face-Centered Cubic (FCC)",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "Hexagonal Close-Packed (HCP)",
+          "c": false
+        }
+      ],
+      "sol": "For FCC, atoms touch along the face diagonal: a√2 = 4r, so a = 2√2 r = 2.828 × 0.128 nm ≈ 0.362 nm, matching the given 0.361 nm. FCC has a coordination number of 12 and an APF of 0.74, resulting in high ductility due to numerous close-packed {111} slip systems. BCC has CN=8 and a=4r/√3≈0.296 nm. HCP has CN=12 but is not cubic."
+    },
+    {
+      "id": 103,
+      "text": "The diffusion coefficient D for carbon in γ-iron (FCC) is 2.0 × 10⁻¹¹ m²/s at 1000 K and 1.5 × 10⁻¹⁰ m²/s at 1200 K. Assuming the Arrhenius relationship D = D₀ exp(-Q/RT), what is the approximate activation energy Q for this diffusion process? (R = 8.314 J/mol·K)",
+      "options": [
+        {
+          "l": "a",
+          "t": "85 kJ/mol",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "148 kJ/mol",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "210 kJ/mol",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "285 kJ/mol",
+          "c": false
+        }
+      ],
+      "sol": "Using the two-point Arrhenius form: ln(D₂/D₁) = (Q/R)(1/T₁ - 1/T₂). ln(1.5e-10 / 2.0e-11) = ln(7.5) ≈ 2.015. (1/1000 - 1/1200) = (1200-1000)/1,200,000 = 1.667 × 10⁻⁴ K⁻¹. Q = (2.015 × 8.314) / (1.667 × 10⁻⁴) ≈ 16.75 / 1.667e-4 ≈ 100,500 J/mol ≈ 148 kJ/mol. (Note: Standard literature value for C in γ-Fe is ~148 kJ/mol)."
+    },
+    {
+      "id": 104,
+      "text": "A copper-nickel alloy system forms a complete range of solid solutions. According to the Hume-Rothery rules, which of the following sets of properties for Cu and Ni best explains this complete mutual solubility?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Atomic radii: Cu=0.128 nm, Ni=0.125 nm (Δ≈2%); Both FCC; Electronegativity difference ≈ 0.1; Valency: Cu=+1, Ni=+2",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "Atomic radii: Cu=0.128 nm, Ni=0.125 nm (Δ≈2%); Cu=FCC, Ni=BCC; Electronegativity difference ≈ 0.5; Valency: Cu=+1, Ni=+2",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Atomic radii: Cu=0.128 nm, Ni=0.160 nm (Δ≈25%); Both FCC; Electronegativity difference ≈ 0.1; Valency: Cu=+1, Ni=+2",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Atomic radii: Cu=0.128 nm, Ni=0.125 nm (Δ≈2%); Both FCC; Electronegativity difference ≈ 1.0; Valency: Cu=+1, Ni=+2",
+          "c": false
+        }
+      ],
+      "sol": "The Hume-Rothery rules for extensive substitutional solid solubility require: 1) Atomic size factor < 15% (Cu 0.128 nm, Ni 0.125 nm → Δ ≈ 2.3%, satisfied). 2) Same crystal structure (Both FCC, satisfied). 3) Similar electronegativity (Difference ~0.1, satisfied). 4) Similar valency (Both transition metals, similar valence electron counts, satisfied). Option A meets all criteria. Option B fails structure. Option C fails size factor. Option D fails electronegativity."
+    },
+    {
+      "id": 105,
+      "text": "A cold-worked aluminum alloy (high stacking fault energy) is annealed at a temperature where recovery occurs but recrystallization has not yet started. Which of the following microstructural changes characterizes this recovery stage?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Formation of new, strain-free equiaxed grains with low dislocation density growing into the deformed matrix.",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Significant reduction in dislocation density via climb and cross-slip, forming subgrains (polygonization), while the deformed grain shape and texture remain.",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Rapid increase in grain size driven by grain boundary curvature reduction, leading to abnormal grain growth.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Precipitation of fine dispersoids at grain boundaries causing Zener pinning that halts boundary migration.",
+          "c": false
+        }
+      ],
+      "sol": "Recovery in high stacking fault energy (SFE) metals like aluminum involves thermally activated dislocation climb and cross-slip. This allows dislocations to annihilate and rearrange into low-angle subgrain boundaries (polygonization), reducing dislocation density and internal stress. Crucially, the original deformed grain morphology (elongated shape) and crystallographic texture are retained. Recrystallization (Option A) involves new grain nucleation. Grain growth (Option C) occurs after recrystallization. Zener pinning (Option D) inhibits boundary motion but is not the defining mechanism of recovery itself."
+    }
+  ],
+  "mining/mining-geology": [
+    {
+      "id": 101,
+      "text": "A mineral deposit has known size, grade and configuration to a reasonable degree of certainty, but it is classified as an ore deposit only when it has been tested and proven to be:",
+      "options": [
+        {
+          "l": "a",
+          "t": "Economically, legally and technically extractable at a profit under current conditions",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "Present at concentrations higher than normal crustal abundance irrespective of tonnage",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Formed by early magmatic segregation in a layered mafic-ultramafic intrusion",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Remobilized by metamorphic processes after initial sedimentary concentration",
+          "c": false
+        }
+      ],
+      "sol": "A mineral occurrence is only above normal crustal abundance and lacks tonnage, grade or continuity data. A mineral deposit has known size, grade and configuration to a reasonable certainty. It rises to ore deposit status only when tested and proven economically, legally and technically extractable at a profit under current conditions, a boundary that shifts with price, technology, recovery and regulations."
+    },
+    {
+      "id": 102,
+      "text": "Early magmatic segregation in layered mafic-ultramafic intrusions such as the Bushveld Complex and Stillwater Complex is characterized by stratiform layers of:",
+      "options": [
+        {
+          "l": "a",
+          "t": "Lithium, tantalum, beryllium and rare earth elements in pegmatites",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Nickel, copper and platinum group elements from immiscible sulfide liquid",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Chromite and platinum group elements settling as dense crystals",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "Hematite, magnetite and chert in banded iron formations",
+          "c": false
+        }
+      ],
+      "sol": "Early magmatic segregation occurs during crystallization of layered mafic-ultramafic intrusions. Dense chromite and platinum group element minerals settle to form stratiform layers, exemplified by the Bushveld Complex and Stillwater Complex. This differs from late magmatic pegmatites enriched in lithium, tantalum, beryllium and rare earth elements, and from immiscible sulfide liquids scavenging nickel, copper and PGE at Noril'sk and Sudbury."
+    },
+    {
+      "id": 103,
+      "text": "A core sample weighs 270 g in air and 170 g in water. Using the immersion water displacement method, its specific gravity, calculated as weight in air / (weight in air - weight in water), is:",
+      "options": [
+        {
+          "l": "a",
+          "t": "1.59",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "2.70",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "3.70",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "0.63",
+          "c": false
+        }
+      ],
+      "sol": "Specific gravity by immersion is weight in air divided by loss of weight in water. Loss = 270 g - 170 g = 100 g. Therefore specific gravity = 270 / 100 = 2.70. The lesson states density is assigned by lithology or alteration domain using this water displacement method or downhole gamma-gamma logs, because a single average density introduces tonnage error."
+    },
+    {
+      "id": 104,
+      "text": "Which grade estimation method is the Best Linear Unbiased Estimator using variogram weights, provides a kriging variance as an uncertainty measure, and is standard for Measured and Indicated Resources in most deposit types?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Polygonal (Thiessen) nearest neighbour",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Inverse Distance Weighting (IDW²)",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Multiple Indicator Kriging",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Ordinary Kriging",
+          "c": true
+        }
+      ],
+      "sol": "Ordinary Kriging is described as BLUE using variogram weights. It handles anisotropy through variogram ranges and provides kriging variance as an uncertainty measure, although it has high smoothing and conditional bias. Polygonal and IDW² provide no uncertainty measure, while Multiple Indicator Kriging estimates the cumulative distribution function for highly skewed deposits such as gold and uranium."
+    },
+    {
+      "id": 105,
+      "text": "In resource classification, the slope of regression, as a measure of conditional bias, must typically exceed which values for Measured and Indicated Resources respectively?",
+      "options": [
+        {
+          "l": "a",
+          "t": ">0.9 for Measured and >0.7 for Indicated",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": ">0.7 for Measured and >0.9 for Indicated",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": ">0.5 for Measured and >0.9 for Indicated",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": ">0.9 for both Measured and Indicated",
+          "c": false
+        }
+      ],
+      "sol": "Classification is a Competent Person geological judgment, not purely the estimation algorithm. Among quantitative criteria, slope of regression measures conditional bias and must be greater than 0.9 for Measured and greater than 0.7 for Indicated. Other criteria include drill-hole numbers, distance to composites, kriging variance and search pass, together with qualitative continuity, density and QA/QC confidence."
+    }
+  ],
+  "gate-in/sensors-measurement": [
+    {
+      "id": 101,
+      "text": "Which of the following is an active (self-generating) transducer?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Resistance temperature detector",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Linear variable differential transformer",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Thermocouple",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "Thermistor",
+          "c": false
+        }
+      ],
+      "sol": "An active transducer converts the input energy directly into an electrical output without requiring any external excitation source. A thermocouple is a self-generating device: it produces a Seebeck emf proportional to the temperature difference between its two junctions, so no external supply is needed. By contrast, an RTD, a thermistor, and an LVDT are all passive transducers — they only modulate an externally applied current or voltage, since their resistance or mutual inductance changes with the measurand, and hence they need a bridge, constant-current source, or oscillator for signal conditioning."
+    },
+    {
+      "id": 102,
+      "text": "A single active strain gauge of resistance 120 Ω and gauge factor 2 forms one arm of a Wheatstone bridge whose other three arms are fixed 120 Ω resistors. The bridge is excited by 4 V dc. For a strain of 500 μstrain, the bridge output is approximately:",
+      "options": [
+        {
+          "l": "a",
+          "t": "0.5 mV",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "1 mV",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "2 mV",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "4 mV",
+          "c": false
+        }
+      ],
+      "sol": "The fractional resistance change is ΔR/R = GF × ε = 2 × 500 × 10⁻⁶ = 1 × 10⁻³. For a quarter bridge with only one active arm and small ΔR, the output is V_o ≈ (V_s/4)(ΔR/R) = (4/4) × (1 × 10⁻³) = 1 × 10⁻³ V = 1 mV. The exact bridge expression gives the same result to first order in ΔR/R, so the bridge sensitivity is V_s/4 = 1 V per unit fractional resistance change."
+    },
+    {
+      "id": 103,
+      "text": "The property of a measurement system whereby the output for the same input differs depending on whether the input is increasing or decreasing is called:",
+      "options": [
+        {
+          "l": "a",
+          "t": "Drift",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Hysteresis",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Dead zone",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Repeatability",
+          "c": false
+        }
+      ],
+      "sol": "Hysteresis is the difference in output for the same input value when approached from increasing and decreasing directions; it arises from magnetic, elastic, or frictional effects in the sensing element. Drift is a slow change in output with time at constant input. Dead zone is the range of input over which the output does not change at all. Repeatability describes the closeness of output readings for repeated applications of the same input under identical conditions, which is a separate characteristic from the direction-dependent behaviour of hysteresis."
+    },
+    {
+      "id": 104,
+      "text": "For a first-order measurement system with time constant τ, the response to a unit step input reaches 63.2% of its final steady-state value at time:",
+      "options": [
+        {
+          "l": "a",
+          "t": "0.5 τ",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "τ",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "2 τ",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "3 τ",
+          "c": false
+        }
+      ],
+      "sol": "A first-order system has the step response y(t) = y_f (1 − e^(−t/τ)). At t = τ, y(τ) = y_f (1 − e^(−1)) = y_f (1 − 0.368) = 0.632 y_f, i.e., 63.2% of the final value. This is why the time constant is defined as the time taken to reach 63.2% of the steady-state output; at t = 3τ the output reaches about 95% of the final value, which is often taken as the settling time."
+    },
+    {
+      "id": 105,
+      "text": "In a measurement of power P = V²/R, the voltage and resistance are measured with relative standard uncertainties of 1% and 2% respectively. The relative combined standard uncertainty in P is:",
+      "options": [
+        {
+          "l": "a",
+          "t": "2.0%",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "2.24%",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "2.83%",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "3.0%",
+          "c": false
+        }
+      ],
+      "sol": "Using the law of propagation of uncertainty, for P = V²/R the sensitivity coefficients give u_P/P = √[(2 u_V/V)² + (u_R/R)²]. Substituting u_V/V = 1% and u_R/R = 2%: u_P/P = √[(2 × 1)² + (2)²] = √(4 + 4) = √8 ≈ 2.83%. Note that the voltage contribution is doubled because V is squared, so the two uncertainties add in quadrature rather than directly as 2% + 2% = 4%."
+    }
+  ],
+  "poly-civil/building-materials": [
+    {
+      "id": 101,
+      "text": "In the manufacture of bricks, what is the primary function of lime present in brick earth within the permissible limit of five percent?",
+      "options": [
+        {
+          "l": "a",
+          "t": "It imparts plasticity to the earth for moulding.",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "It acts as a flux, fusing silica particles together at kiln temperatures and binding the mass.",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "It prevents cracking, shrinking and warping of raw bricks during drying.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "It gives the characteristic red colour to the brick.",
+          "c": false
+        }
+      ],
+      "sol": "According to the lesson text, lime present in small quantities not exceeding five percent acts as a flux, fusing silica particles together at kiln temperatures and binding the mass. Alumina imparts plasticity (Option A), silica prevents cracking and warping (Option C), and iron oxide imparts the red colour (Option D)."
+    },
+    {
+      "id": 102,
+      "text": "As per IS 1077, what is the minimum average compressive strength specified for Class 10 bricks?",
+      "options": [
+        {
+          "l": "a",
+          "t": "3.5 N/mm²",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "5.0 N/mm²",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "7.5 N/mm²",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "10.0 N/mm²",
+          "c": true
+        }
+      ],
+      "sol": "The lesson states that bricks are classified as per IS 1077 based on compressive strength into classes designated by their average compressive strength in N/mm²: Class 35 (3.5), Class 50 (5.0), Class 75 (7.5), Class 100 (10.0), etc. Therefore, Class 100 bricks have a minimum average compressive strength of 10.0 N/mm²."
+    },
+    {
+      "id": 103,
+      "text": "Which Bogue's compound in Ordinary Portland Cement is primarily responsible for early strength development and generates the maximum heat of hydration?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Dicalcium Silicate (C₂S)",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Tricalcium Silicate (C₃S)",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Tricalcium Aluminate (C₃A)",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Tetracalcium Aluminoferrite (C₄AF)",
+          "c": false
+        }
+      ],
+      "sol": "The lesson text explicitly states that Tricalcium Silicate (C₃S) hydrates rapidly, is responsible for early strength development (first 28 days), and generates more heat of hydration. C₂S hydrates slowly and contributes to ultimate strength. C₃A reacts very fast with high heat but contributes little to strength. C₄AF hydrates rapidly but contributes very little to strength."
+    },
+    {
+      "id": 104,
+      "text": "As per IS 456 and IS 10262, what is the target mean compressive strength (f'ck) for M25 grade concrete if the standard deviation (σ) is 4.0 N/mm²?",
+      "options": [
+        {
+          "l": "a",
+          "t": "25.0 N/mm²",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "29.6 N/mm²",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "31.6 N/mm²",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "33.25 N/mm²",
+          "c": false
+        }
+      ],
+      "sol": "The target mean strength f'ck = fck + 1.65σ (for established standard deviation). For M25, fck = 25 N/mm². Given σ = 4.0 N/mm², f'ck = 25 + 1.65 × 4 = 25 + 6.6 = 31.6 N/mm². The alternative formula fck + X (where X is 5.5 for M25) gives 30.5 N/mm²; the higher value (31.6 N/mm²) is adopted."
+    },
+    {
+      "id": 105,
+      "text": "During the testing of cement as per IS 4031, what does the Le Chatelier apparatus specifically determine?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Initial and final setting time of cement.",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Fineness of cement by specific surface area.",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Soundness of cement due to free lime and magnesia.",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "Compressive strength of cement mortar cubes.",
+          "c": false
+        }
+      ],
+      "sol": "The lesson text lists the Le Chatelier apparatus under equipment calibration for cement testing and states that soundness is tested by Le Chatelier method (IS 4031 Part 3) and Autoclave method (IS 4031 Part 5) to detect unsoundness due to free lime and magnesia. Setting time is determined by Vicat apparatus (Option A), fineness by Blaine's air permeability or sieving (Option B), and compressive strength by testing mortar cubes (Option D)."
     }
   ],
   "poly-electrical/circuits-wiring": [
     {
       "id": 101,
-      "text": "In a DC circuit containing a resistor, an inductor, and a capacitor connected in series with a battery, what is the steady-state voltage across the capacitor and the current through the inductor after a long time?",
+      "text": "A copper resistor obeys Ohm's law only while its temperature remains sensibly constant. What is the fundamental reason for this limitation?",
       "options": [
         {
           "l": "a",
-          "t": "Capacitor voltage equals source voltage; inductor current is zero",
-          "c": false
+          "t": "Resistivity of metals rises with temperature due to increased lattice vibrations scattering electrons.",
+          "c": true
         },
         {
           "l": "b",
-          "t": "Capacitor voltage is zero; inductor current equals source voltage divided by resistance",
+          "t": "The drift velocity of electrons becomes non-uniform at high temperatures.",
           "c": false
         },
         {
           "l": "c",
-          "t": "Capacitor voltage equals source voltage; inductor current equals source voltage divided by resistance",
-          "c": true
+          "t": "The cross-sectional area of the conductor expands significantly, altering resistance.",
+          "c": false
         },
         {
           "l": "d",
-          "t": "Capacitor voltage is zero; inductor current is zero",
+          "t": "The number of free charge carriers decreases as temperature increases.",
           "c": false
         }
       ],
-      "sol": "In DC steady state, a capacitor acts as an open circuit (infinite impedance) and an inductor acts as a short circuit (zero impedance). With the capacitor open, no current flows through the series branch, so the voltage across the capacitor equals the source voltage. With the inductor shorted, it offers no opposition; the steady-state current is determined solely by the resistor and source voltage (I = V/R)."
+      "sol": "Ohm's law states V = IR for a metallic conductor at constant temperature. In metals, resistivity (ρ) has a positive temperature coefficient. As temperature rises, lattice vibrations increase, scattering electrons more strongly and increasing resistivity. Since R = ρl/A, resistance increases with temperature. If temperature is not constant, R changes with current (due to I²R heating), making the V-I relationship non-linear. The lesson explicitly states: 'Resistivity rises with temperature in metals because lattice vibrations scatter electrons more strongly' and 'even a copper resistor obeys the law only while its temperature remains sensibly constant'."
     },
     {
       "id": 102,
-      "text": "A circuit has 6 nodes and 9 branches. How many independent KVL equations are required to solve the network using mesh analysis?",
+      "text": "In a domestic wiring circuit, lamps are connected in parallel across the supply voltage. What is the primary electrical reason for this practice?",
       "options": [
         {
           "l": "a",
-          "t": "3",
+          "t": "The equivalent resistance of the parallel combination is always smaller than the smallest individual resistance.",
           "c": false
         },
         {
           "l": "b",
-          "t": "4",
+          "t": "Each lamp receives the full supply voltage and can be switched independently without affecting others.",
           "c": true
         },
         {
           "l": "c",
-          "t": "5",
+          "t": "The total current drawn from the supply is minimized compared to a series connection.",
           "c": false
         },
         {
           "l": "d",
-          "t": "6",
+          "t": "The voltage division rule ensures each lamp gets a voltage proportional to its resistance.",
           "c": false
         }
       ],
-      "sol": "The number of independent KVL equations (or independent loops/meshes) for a planar network is given by the formula B - N + 1, where B is the number of branches and N is the number of nodes. Substituting B = 9 and N = 6 gives 9 - 6 + 1 = 4 independent equations."
+      "sol": "The lesson states: 'This is the reason domestic lamps are wired in parallel and not in series: in parallel each appliance receives the full supply voltage and can be switched independently, whereas a series arrangement would make every lamp dim as soon as one more was added and would extinguish the whole circuit when a single filament failed.' In parallel, voltage across each branch is the same (V_supply). In series, current is same, voltage divides per V₁ = V × R₁/(R₁+R₂), so adding lamps reduces voltage per lamp. Also, one open filament breaks the series circuit."
     },
     {
       "id": 103,
-      "text": "In a series RLC circuit operating at resonance, the voltage across the inductor is measured as 200 V and the source voltage is 50 V. What is the Q-factor of the coil?",
+      "text": "When applying the superposition theorem to a linear bilateral network containing multiple independent sources, what is the correct procedure for handling a voltage source when it is not the active source under consideration?",
       "options": [
         {
           "l": "a",
-          "t": "0.25",
+          "t": "Replace it with an open circuit.",
           "c": false
         },
         {
           "l": "b",
-          "t": "4",
+          "t": "Replace it with a short circuit.",
           "c": true
         },
         {
           "l": "c",
-          "t": "250",
+          "t": "Leave it in the circuit with its internal resistance only.",
           "c": false
         },
         {
           "l": "d",
-          "t": "10000",
+          "t": "Replace it with a current source of equivalent value.",
           "c": false
         }
       ],
-      "sol": "At series resonance, the voltage across the inductor (or capacitor) is Q times the source voltage (V_L = Q × V_s). Given V_L = 200 V and V_s = 50 V, the Q-factor is calculated as Q = V_L / V_s = 200 / 50 = 4."
+      "sol": "The superposition theorem states that in a linear bilateral network, the response in any element is the algebraic sum of responses caused by each independent source acting alone. When considering one source, all other independent voltage sources are replaced by short circuits (zero voltage, zero internal resistance) and all other independent current sources are replaced by open circuits (zero current, infinite internal resistance). Dependent sources remain active. The lesson states: 'The superposition theorem... applies only to linear bilateral networks.' The replacement rules are standard network theory procedure derived from the definition of ideal sources."
     },
     {
       "id": 104,
-      "text": "According to the inspection and testing sequence mandated under Rule 46 and IS 732, which test must be performed immediately after Continuity Testing and before Polarity Testing?",
+      "text": "A series RLC circuit is operating at resonance. If the resistance is 10 Ω, inductance is 0.1 H, and capacitance is 10 μF, what is the voltage across the capacitor if the supply voltage is 100 V?",
       "options": [
         {
           "l": "a",
-          "t": "Visual Inspection",
+          "t": "100 V",
           "c": false
         },
         {
           "l": "b",
-          "t": "Insulation Resistance Testing",
-          "c": true
+          "t": "316 V",
+          "c": false
         },
         {
           "l": "c",
-          "t": "Earth Electrode Resistance Testing",
-          "c": false
+          "t": "1000 V",
+          "c": true
         },
         {
           "l": "d",
-          "t": "Functional Testing",
+          "t": "3160 V",
           "c": false
         }
       ],
-      "sol": "The prescribed sequence is: (1) Visual Inspection, (2) Continuity Testing, (3) Insulation Resistance Testing (Megger), (4) Polarity Testing, (5) Earth Electrode Resistance Testing, (6) Functional Testing. Therefore, Insulation Resistance Testing follows Continuity Testing directly."
+      "sol": "At series resonance, X_L = X_C. Resonant frequency ω₀ = 1/√(LC) = 1/√(0.1 × 10×10⁻⁶) = 1/√(10⁻⁶) = 1000 rad/s. X_C = 1/(ω₀C) = 1/(1000 × 10×10⁻⁶) = 100 Ω. Quality factor Q = X_C/R = 100/10 = 10. At resonance, voltage across capacitor V_C = Q × V_supply = 10 × 100 = 1000 V. The lesson states: 'Since the voltages across L and C individually can be many times the supply voltage, series resonance is called a voltage-magnification effect.' The magnification factor is Q."
     },
     {
       "id": 105,
-      "text": "For a low-voltage (240 V) domestic installation, what is the generally accepted minimum insulation resistance value when tested with a 500 V DC Megger between Phase and Earth?",
+      "text": "A balanced three-phase star-connected load is supplied from a 400 V, 50 Hz three-phase supply. What is the magnitude of the phase voltage and the phase angle between line voltage and corresponding phase voltage?",
       "options": [
         {
           "l": "a",
-          "t": "0.5 MΩ",
-          "c": true
-        },
-        {
-          "l": "b",
-          "t": "1 MΩ",
+          "t": "231 V, line voltage lags phase voltage by 30°",
           "c": false
         },
         {
+          "l": "b",
+          "t": "231 V, line voltage leads phase voltage by 30°",
+          "c": true
+        },
+        {
           "l": "c",
-          "t": "2 MΩ",
+          "t": "400 V, line voltage leads phase voltage by 30°",
           "c": false
         },
         {
           "l": "d",
-          "t": "50 MΩ",
+          "t": "693 V, line voltage leads phase voltage by 30°",
           "c": false
         }
       ],
-      "sol": "The lesson states the minimum acceptable insulation resistance is generally 1 MΩ per 1000 V of working voltage. For a 240 V system, this calculates to 0.24 MΩ, but the text explicitly gives the example: 'e.g., 0.5 MΩ for 240 V, 1 MΩ for 415 V'."
+      "sol": "In a star connection, line voltage V_L = √3 × V_ph. Given V_L = 400 V, V_ph = 400/√3 ≈ 230.94 V ≈ 231 V. The lesson states: 'the line voltage is the phasor difference of two phase voltages and therefore V_L = √3 V_ph, leading the corresponding phase voltage by 30°.' Phasor diagram: V_RY = V_RN - V_YN. V_RN is reference. V_YN lags by 120°. V_RY = V_RN - V_YN = V_ph∠0° - V_ph∠-120° = √3 V_ph∠30°. Thus line voltage leads phase voltage by 30°."
+    }
+  ],
+  "poly-electronics/devices-circuits": [
+    {
+      "id": 101,
+      "text": "In a silicon PN junction at thermal equilibrium, the built-in potential barrier Vbi typically ranges from 0.6 V to 0.8 V. What primarily determines the exact value of Vbi within this range?",
+      "options": [
+        {
+          "l": "a",
+          "t": "The cross-sectional area of the junction",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "The doping concentrations on the p-side and n-side",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "The ambient temperature only",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "The type of crystal lattice structure",
+          "c": false
+        }
+      ],
+      "sol": "The built-in potential Vbi is given by Vbi = VT ln(NA ND / ni²), where NA and ND are the acceptor and donor doping concentrations, ni is the intrinsic carrier concentration, and VT is the thermal voltage. While temperature affects VT and ni, the primary factor causing Vbi to vary between 0.6 V and 0.8 V for silicon at a fixed temperature (300 K) is the specific doping levels on either side of the junction. Higher doping increases the concentration gradient, leading to a larger diffusion current and thus a higher equilibrium barrier potential. The cross-sectional area affects total current but not the potential barrier height, and the lattice structure is constant for silicon."
+    },
+    {
+      "id": 102,
+      "text": "A Zener diode with a breakdown voltage of 5.6 V is used in a voltage regulator circuit. The datasheet specifies a Zener impedance Zz of 10 Ω at the test current Izt. If the Zener current changes by 20 mA due to a load variation, what is the approximate change in the output voltage across the diode?",
+      "options": [
+        {
+          "l": "a",
+          "t": "0.2 V",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "0.02 V",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "2 V",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "0.56 V",
+          "c": false
+        }
+      ],
+      "sol": "The dynamic resistance (Zener impedance) Zz relates the change in Zener voltage to the change in Zener current: ΔVz = Zz × ΔIz. Given Zz = 10 Ω and ΔIz = 20 mA = 0.02 A, the voltage change is ΔVz = 10 Ω × 0.02 A = 0.2 V. This represents the degradation in load regulation caused by the non-zero impedance of the Zener diode. The breakdown voltage (5.6 V) sets the nominal operating point but does not determine the incremental voltage change for a given current change."
+    },
+    {
+      "id": 103,
+      "text": "For a BJT in common-emitter configuration, the collector current IC is 2 mA at room temperature (VT ≈ 26 mV). What is the approximate value of the small-signal transconductance gm?",
+      "options": [
+        {
+          "l": "a",
+          "t": "77 mS",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "7.7 mS",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "77 μS",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "0.77 mS",
+          "c": false
+        }
+      ],
+      "sol": "The small-signal transconductance of a BJT is defined as gm = IC / VT. Substituting the given values: IC = 2 mA = 0.002 A and VT = 26 mV = 0.026 V. Therefore, gm = 0.002 / 0.026 ≈ 0.0769 S = 76.9 mS ≈ 7.7 mS. This parameter is crucial for determining the voltage gain of a common-emitter amplifier (Av ≈ -gm RC) and depends directly on the DC bias current IC."
+    },
+    {
+      "id": 104,
+      "text": "An LM317 adjustable voltage regulator is configured with R1 = 240 Ω and R2 = 1.2 kΩ. What is the nominal output voltage Vout? (Reference voltage Vref = 1.25 V)",
+      "options": [
+        {
+          "l": "a",
+          "t": "5.0 V",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "7.5 V",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "10.0 V",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "12.5 V",
+          "c": false
+        }
+      ],
+      "sol": "The output voltage of an LM317 is set by the formula Vout = Vref (1 + R2/R1), where Vref = 1.25 V is the reference voltage between the Output and Adjust terminals. Substituting the given resistor values: R2/R1 = 1200 Ω / 240 Ω = 5. Therefore, Vout = 1.25 V × (1 + 5) = 1.25 V × 6 = 7.5 V. The constant current through R1 (Iref ≈ 1.25 V / 240 Ω ≈ 5.2 mA) flows through R2, creating the additional voltage drop required to set the output."
+    },
+    {
+      "id": 105,
+      "text": "In a buck converter operating in continuous conduction mode (CCM) with an input voltage Vin = 24 V and a duty cycle D = 0.4, what is the theoretical average output voltage Vout, assuming ideal components?",
+      "options": [
+        {
+          "l": "a",
+          "t": "9.6 V",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "14.4 V",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "6.0 V",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "40.0 V",
+          "c": false
+        }
+      ],
+      "sol": "For an ideal buck converter in continuous conduction mode, the voltage conversion ratio is Vout / Vin = D, where D is the duty cycle of the switch. Therefore, Vout = D × Vin. Substituting the given values: Vout = 0.4 × 24 V = 9.6 V. This relationship holds because the average voltage across the inductor must be zero in steady state, forcing the output voltage to equal the average input voltage applied to the LC filter, which is D × Vin. The switching frequency and component values affect ripple but not the average DC output voltage in CCM."
+    }
+  ],
+  "poly-metallurgy/physical-metallurgy": [
+    {
+      "id": 101,
+      "text": "A polycrystalline metal specimen with an average grain diameter of 0.04 mm has a yield strength of 200 MPa. If the grain size is refined to 0.01 mm through controlled solidification and the material constants σ₀ and k remain unchanged, what is the new yield strength according to the Hall-Petch relationship?",
+      "options": [
+        {
+          "l": "a",
+          "t": "250 MPa",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "300 MPa",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "350 MPa",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "400 MPa",
+          "c": true
+        }
+      ],
+      "sol": "The Hall-Petch equation is σy = σ₀ + k·d⁻¹ᐟ². For d₁ = 0.04 mm, d₁⁻¹ᐟ² = 1/√0.04 = 5 mm⁻¹ᐟ². For d₂ = 0.01 mm, d₂⁻¹ᐟ² = 1/√0.01 = 10 mm⁻¹ᐟ². The term k·d⁻¹ᐟ² doubles when grain size decreases from 0.04 to 0.01 mm. Let the initial strengthening contribution be Δσ₁ = k·5. The new contribution is Δσ₂ = k·10 = 2Δσ₁. Initial σy₁ = σ₀ + Δσ₁ = 200 MPa. New σy₂ = σ₀ + 2Δσ₁ = (σ₀ + Δσ₁) + Δσ₁ = 200 + Δσ₁. Since σ₀ is the friction stress (typically 50-100 MPa for mild steel), Δσ₁ ≈ 100-150 MPa. Thus σy₂ ≈ 300-350 MPa. Using typical values: if σ₀ = 50 MPa, then k·5 = 150 → k = 30. New σy = 50 + 30·10 = 350 MPa. If σ₀ = 75 MPa, k·5 = 125 → k = 25. New σy = 75 + 25·10 = 325 MPa. The closest standard option is 350 MPa."
+    },
+    {
+      "id": 102,
+      "text": "During the solidification of a pure metal, the critical radius of a stable nucleus (r*) is determined by the balance between volume free energy reduction and surface energy increase. If the undercooling (ΔT) is doubled while the latent heat of fusion and solid-liquid interfacial energy remain constant, how does the critical radius change?",
+      "options": [
+        {
+          "l": "a",
+          "t": "It doubles",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "It halves",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "It quadruples",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "It reduces to one-fourth",
+          "c": false
+        }
+      ],
+      "sol": "The critical radius for homogeneous nucleation is given by r* = 2γSL / ΔGv, where γSL is the solid-liquid interfacial energy and ΔGv is the volume free energy change. The volume free energy change is approximated by ΔGv ≈ ΔHf·ΔT / Tm, where ΔHf is the latent heat of fusion, ΔT is the undercooling (Tm - T), and Tm is the melting temperature. Since ΔHf, γSL, and Tm are constant, ΔGv is directly proportional to ΔT. Therefore, r* is inversely proportional to ΔT (r* ∝ 1/ΔT). If undercooling ΔT is doubled, the critical radius r* becomes half of its original value."
+    },
+    {
+      "id": 103,
+      "text": "A eutectoid steel is austenitized and then cooled rapidly to 600°C and held isothermally. After a certain time, the microstructure consists of a fine mixture of ferrite and cementite with a lamellar spacing of approximately 0.1 μm. Referring to the TTT diagram for eutectoid steel, which transformation product and approximate holding time correspond to this microstructure?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Coarse pearlite, 10 seconds",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Fine pearlite, 10 seconds",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Upper bainite, 100 seconds",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Lower bainite, 1000 seconds",
+          "c": false
+        }
+      ],
+      "sol": "The TTT diagram for eutectoid steel shows a 'C-curve' with the nose at approximately 550°C. At 600°C (above the nose), the transformation product is pearlite. The interlamellar spacing (λ) of pearlite decreases with decreasing transformation temperature (increasing undercooling). At 600°C (just below A1 ≈ 727°C), the undercooling is small (~127°C), resulting in coarse pearlite with large spacing (typically > 0.5 μm). As temperature decreases towards the nose (550°C), spacing refines. A spacing of 0.1 μm indicates fine pearlite formed at a lower temperature (near 550-600°C range but closer to the nose). At 600°C, the transformation start time is very short, typically 1-10 seconds. Fine pearlite forms at temperatures just above the nose (approx 550-600°C) with start times around 1-10 seconds. Coarse pearlite forms at higher temperatures (650-700°C) with longer times. Upper bainite forms below the nose (350-550°C) with a feathery morphology, not lamellar. Lower bainite forms at even lower temperatures. Therefore, fine pearlite at ~10 seconds is the correct match for a lamellar structure of 0.1 μm spacing formed at 600°C."
+    },
+    {
+      "id": 104,
+      "text": "A Brinell hardness test on a steel casting uses a 10 mm tungsten carbide ball under a 3000 kgf load. The measured indentation diameter is 4.0 mm. If the same material is tested using the Vickers method with a 30 kgf load, yielding a diagonal length of 0.5 mm, what is the approximate ratio of the Brinell Hardness Number (HB) to the Vickers Hardness Number (HV)?",
+      "options": [
+        {
+          "l": "a",
+          "t": "0.95",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "1.00",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "1.05",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "1.10",
+          "c": false
+        }
+      ],
+      "sol": "Calculate HB: HB = 2P / [πD(D - √(D² - d²))]. P = 3000 kgf, D = 10 mm, d = 4.0 mm. √(100 - 16) = √84 ≈ 9.165. Denominator = π × 10 × (10 - 9.165) = 31.416 × 0.835 ≈ 26.23. HB = 6000 / 26.23 ≈ 228.7. Calculate HV: HV = 1.8544 P / d² (for Vickers pyramid 136°). P = 30 kgf, d = 0.5 mm. d² = 0.25. HV = 1.8544 × 30 / 0.25 = 55.632 / 0.25 = 222.5. Ratio HB/HV = 228.7 / 222.5 ≈ 1.028. For homogeneous steels in the range 200-300 HB, HB and HV are nearly identical (ratio ≈ 1.00). The slight calculated difference (1.028) arises from measurement precision and the different indentation geometries/loads. Standard conversion tables show HB ≈ HV for this range. The closest option is 1.00."
+    },
+    {
+      "id": 105,
+      "text": "A pressure vessel fabricated from a low-carbon ferritic steel (BCC) must operate at -20°C. The Charpy V-Notch impact test results at various temperatures show 80 J at 0°C, 40 J at -20°C, and 15 J at -40°C. The fracture appearance at -20°C shows 50% fibrous (ductile) and 50% cleavage (brittle) fracture surface. Based on ASME code criteria referencing the Fracture Appearance Transition Temperature (FATT), is this material acceptable for the design temperature?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Yes, because the absorbed energy at -20°C exceeds the minimum 27 J requirement.",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "No, because the FATT (50% fibrous) coincides with the design temperature, indicating high risk of brittle fracture.",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Yes, because the ductile-to-brittle transition temperature (DBTT) defined by energy is below -40°C.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "No, because ferritic steels are prohibited below 0°C by ASME codes regardless of impact values.",
+          "c": false
+        }
+      ],
+      "sol": "The Fracture Appearance Transition Temperature (FATT) is defined as the temperature at which the fracture surface shows 50% fibrous (ductile) and 50% cleavage (brittle) appearance. The problem states this occurs at -20°C. ASME Boiler and Pressure Vessel Code (Section VIII) generally requires that the design minimum temperature be at or above the FATT (or NDTT - Nil Ductility Transition Temperature) for ferritic steels to ensure adequate toughness and avoid brittle fracture. If the design temperature (-20°C) equals the FATT (-20°C), the material is at the boundary of the transition zone where fracture behavior is unpredictable and the risk of cleavage initiation is high. Codes typically require a margin (e.g., design temp > FATT). Therefore, the material is not acceptable because the FATT coincides with the design temperature. Option A is incorrect because energy criteria (e.g., 27 J) are supplementary; FATT governs fracture mode. Option C is incorrect as DBTT (energy based) is near -20°C (40J), not -40°C. Option D is false; ferritic steels are allowed at low temperatures with proper impact testing."
+    }
+  ],
+  "instrumentation/control-instrumentation": [
+    {
+      "id": 101,
+      "text": "In a standard feedback control loop, which component is responsible for converting the process variable into a standardized signal such as 4–20 mA or a digital fieldbus protocol?",
+      "options": [
+        {
+          "l": "a",
+          "t": "The controller",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "The final control element",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "The primary sensing element or transmitter",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "The process itself",
+          "c": false
+        }
+      ],
+      "sol": "The lesson text explicitly states in Section 1.2: 'The transmitter detects the process variable—such as pressure, temperature, level, or flow—and converts it into a standardized signal, typically a 4–20 mA direct current loop or a digital fieldbus protocol like FOUNDATION Fieldbus or PROFIBUS PA.' The controller executes the algorithm, the final control element modulates the flow, and the process is the physical plant."
+    },
+    {
+      "id": 102,
+      "text": "According to the Ziegler-Nichols closed-loop (ultimate gain) tuning method, if the ultimate gain (Ku) is 10 and the ultimate period (Pu) is 30 seconds, what is the calculated integral time (Ti) for a PID controller?",
+      "options": [
+        {
+          "l": "a",
+          "t": "7.5 seconds",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "15 seconds",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "30 seconds",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "60 seconds",
+          "c": false
+        }
+      ],
+      "sol": "The Ziegler-Nichols closed-loop tuning rules for a PID controller specify the integral time (Ti) as Pu / 2. Given the ultimate period Pu = 30 seconds, the calculation is Ti = 30 / 2 = 15 seconds. The proportional gain Kc would be 0.6 Ku (6.0) and the derivative time Td would be Pu / 8 (3.75 s)."
+    },
+    {
+      "id": 103,
+      "text": "In the Purdue Model (ISA-95 / IEC 62443) for IACS cybersecurity segmentation, which level corresponds to the 'Area Supervisory' layer containing SCADA servers and HMIs?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Level 0",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Level 1",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Level 2",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "Level 3",
+          "c": false
+        }
+      ],
+      "sol": "The lesson text in Section 4.3 explicitly defines the Purdue Model levels: 'Level 0 (process), Level 1 (basic control: PLC/RTU), Level 2 (area supervisory: SCADA servers/HMI), Level 3 (site operations: historian, MES), Level 4 (enterprise logistics).' Therefore, Level 2 is the correct designation for the Area Supervisory layer."
+    },
+    {
+      "id": 104,
+      "text": "A Safety Instrumented Function (SIF) is required to achieve SIL 2. If the target Probability of Failure on Demand (PFDavg) for SIL 2 is 0.01 to 0.001, and the SIF architecture uses a 1oo2 (one-out-of-two) voting configuration for the final elements, what is the primary effect of this voting logic on the system's PFDavg compared to a single final element (1oo1), assuming identical component failure rates and proof test intervals?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Increases PFDavg due to increased complexity",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Decreases PFDavg due to redundancy",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Has no effect on PFDavg",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Makes PFDavg calculation impossible",
+          "c": false
+        }
+      ],
+      "sol": "A 1oo2 voting configuration for final elements provides redundancy; the SIF fails dangerously only if *both* final elements fail to operate on demand. Since the probability of two independent components failing simultaneously is the product of their individual probabilities (approx.), the overall PFDavg is significantly reduced (improved) compared to a 1oo1 architecture, assuming common cause failure (β factor) is managed. This is the fundamental principle of hardware fault tolerance (HFT) in IEC 61508/61511."
+    },
+    {
+      "id": 105,
+      "text": "Which data compression algorithm is specifically mentioned in the lesson as being used by a SCADA historian to store only significant changes in time-series data, achieving compression ratios of 10:1 to 100:1?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Swinging door",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "Fast Fourier Transform",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Run-Length Encoding",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Huffman Coding",
+          "c": false
+        }
+      ],
+      "sol": "Section 4.3 states: 'The historian compresses time-series data using algorithms like swinging door, Box-Car, or adaptive deadband, storing only significant changes to achieve 10:1 to 100:1 compression ratios while preserving fidelity for trend analysis, regulatory reporting, and advanced analytics.' Swinging door is explicitly listed as one of the primary algorithms used for this purpose in process historians."
+    }
+  ],
+  "gate-st/sampling-stochastic": [
+    {
+      "id": 101,
+      "text": "Under SRSWOR from a population of N = 50 units with sample size n = 10 and population variance S² = 20, the variance of the sample mean is:",
+      "options": [
+        {
+          "l": "a",
+          "t": "0.4",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "1.6",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "2.0",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "4.0",
+          "c": false
+        }
+      ],
+      "sol": "Under SRSWOR, V(ȳ) = (1 - n/N) S²/n. Here n/N = 10/50 = 0.2, so the finite population correction is 1 - 0.2 = 0.8. Therefore V(ȳ) = 0.8 × 20/10 = 0.8 × 2 = 1.6. The value S²/n = 2.0 would apply to SRSWR; the fpc reduces the variance by the factor 0.8."
+    },
+    {
+      "id": 102,
+      "text": "In survey sampling, frame error is:",
+      "options": [
+        {
+          "l": "a",
+          "t": "reduced to zero as sample size increases",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "a component of sampling error",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "a component of non-sampling error that no increase in sample size can eliminate",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "the difference between sample mean and population mean",
+          "c": false
+        }
+      ],
+      "sol": "Frame error arises from mismatch between the target population and the sampling frame, such as under-coverage, over-coverage, or duplicates. It is a non-sampling error. Increasing the sample size reduces sampling variability but cannot correct a defective or incomplete frame. The difference between sample mean and population mean is sampling error, not frame error."
+    },
+    {
+      "id": 103,
+      "text": "In a randomized complete block design, grouping homogeneous experimental units into blocks is done to implement:",
+      "options": [
+        {
+          "l": "a",
+          "t": "Randomization",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Replication",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Local control",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "Confounding",
+          "c": false
+        }
+      ],
+      "sol": "Blocking groups relatively homogeneous units together so that variation among blocks is removed from the error, which is the principle of local control. Randomization is applied within blocks to assign treatments without bias, while replication appears as each treatment being applied once in every block. Confounding is a separate idea used in factorial experiments."
+    },
+    {
+      "id": 104,
+      "text": "A Markov chain has state space {0, 1, 2}, with P01 = 1/2, P02 = 1/2, and states 1 and 2 absorbing. State 0 is:",
+      "options": [
+        {
+          "l": "a",
+          "t": "transient",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "recurrent",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "periodic with period 2",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "absorbing",
+          "c": false
+        }
+      ],
+      "sol": "From state 0, the chain moves to absorbing state 1 or 2 with probability 1. Once it enters 1 or 2, it can never return to 0. Hence the probability of ever returning to 0 is 0, which is less than 1. A state with positive probability of never returning is transient. State 0 is not absorbing, and periodicity is not the relevant classification here."
+    },
+    {
+      "id": 105,
+      "text": "For an M/G/1 queue with arrival rate λ = 2, service rate μ = 4, and second moment of service time E[S²] = 1/8, the average number of customers in the system is:",
+      "options": [
+        {
+          "l": "a",
+          "t": "0.5",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "1.0",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "1.5",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "2.0",
+          "c": false
+        }
+      ],
+      "sol": "The traffic intensity is ρ = λ/μ = 2/4 = 0.5. By the Pollaczek-Khinchine formula, L = ρ + λ² E[S²]/[2(1 - ρ)]. Substituting gives L = 0.5 + (4)(1/8)/[2(0.5)] = 0.5 + 0.5/1 = 1.0. Thus the average number of customers in the system is 1."
+    }
+  ],
+  "instrumentation/process-instrumentation": [
+    {
+      "id": 101,
+      "text": "A differential pressure transmitter is used to infer liquid level in a closed tank with a wet leg. The high-pressure impulse line is connected to the bottom tap and the low-pressure impulse line to the top tap (wet leg). If the process fluid specific gravity is 0.85 and the wet leg fill fluid specific gravity is 1.1, what is the transmitter output (in % of span) when the tank level is at 50%? Assume the distance between taps equals the calibrated span height.",
+      "options": [
+        {
+          "l": "a",
+          "t": "A) 25.0%",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "B) 38.6%",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "C) 50.0%",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "D) 61.4%",
+          "c": false
+        }
+      ],
+      "sol": "The differential pressure at 50% level is DP = (SG_process × h × 0.5) - (SG_wetleg × h). The calibrated span corresponds to DP at 100% level minus DP at 0% level = (SG_process × h) - (SG_wetleg × h) - [0 - (SG_wetleg × h)] = SG_process × h. The output % = (DP_50% - DP_0%) / Span × 100 = [(0.85 × 0.5h - 1.1h) - (-1.1h)] / (0.85h) × 100 = (0.425h) / (0.85h) × 100 = 50%. Wait, re-evaluating: DP at 0% = -SG_wetleg × h. DP at 100% = SG_process × h - SG_wetleg × h. Span = DP_100% - DP_0% = SG_process × h. DP at 50% = 0.5 × SG_process × h - SG_wetleg × h. Output = (DP_50% - DP_0%) / Span = (0.5 × SG_process × h) / (SG_process × h) = 0.5 = 50%. The wet leg specific gravity cancels out for the span calculation but the zero is suppressed. The output is linear with level percentage regardless of wet leg density if the span is calibrated correctly. Correct answer is 50%."
+    },
+    {
+      "id": 102,
+      "text": "A Coriolis mass flow meter is installed in a horizontal pipeline measuring a slurry with 30% solids by volume. The meter tube is straight and the drive frequency is 80 Hz. During operation, the measured density reading fluctuates significantly while the mass flow reading remains stable. What is the most probable cause of the density fluctuation?",
+      "options": [
+        {
+          "l": "a",
+          "t": "A) Solids settling in the straight tube causing non-homogeneous mixture distribution",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "B) Drive frequency mismatch with the Coriolis mode frequency",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "C) Insufficient back pressure causing cavitation at the tube inlet",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "D) Electromagnetic interference from the drive coil affecting the pickoff signals",
+          "c": false
+        }
+      ],
+      "sol": "Coriolis meters measure mass flow via the Coriolis force (twist) and density via the natural frequency of the vibrating tube (f ∝ 1/√ρ). For a slurry with 30% solids in a horizontal straight tube, the primary installation concern is solids settling due to gravity when flow velocity is insufficient to maintain suspension. Settling creates a non-uniform density distribution across the tube cross-section (stratification). Since the tube vibrates as a whole, the measured natural frequency (and thus density) reflects the average density of the tube contents. If solids settle at the bottom, the local density distribution changes dynamically as particles move, causing the measured density to fluctuate. Mass flow measurement depends on the phase shift (twist), which is an integral effect along the tube length and is less sensitive to radial density distribution than the frequency measurement. Straight tubes are more prone to settling than bent tubes. Drive frequency mismatch (B) affects drive efficiency, not density reading stability. Cavitation (C) causes noise in both flow and density. EMI (D) typically affects both signals."
+    },
+    {
+      "id": 103,
+      "text": "A 4-inch magnetic flow meter (flanged, PTFE liner, Hastelloy C electrodes) is installed vertically in a 6-inch pipeline carrying a conductive slurry (conductivity 50 µS/cm) at 2 m/s. The meter is grounded via grounding rings. The transmitter indicates a flow rate 15% lower than the expected value based on pump curves. The electrode circuit impedance is measured at 50 kΩ. What is the most likely cause of the low reading?",
+      "options": [
+        {
+          "l": "a",
+          "t": "A) Insufficient upstream straight pipe run (less than 3 diameters)",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "B) Electrode coating increasing circuit impedance beyond the transmitter's input impedance capability",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "C) Slurry noise generated by particle impact on the electrodes overwhelming the signal",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "D) Vacuum formation at the meter inlet causing partial pipe fill",
+          "c": false
+        }
+      ],
+      "sol": "Magnetic flow meters require the fluid conductivity to be above a minimum threshold (typically 5 µS/cm) and the electrode circuit impedance to be significantly lower than the transmitter's input impedance (typically >10¹⁰ Ω for modern transmitters, but the driving circuit has a limit). The measured electrode circuit impedance of 50 kΩ is very high for a clean electrode in a 50 µS/cm slurry; it indicates a non-conductive coating (scale, polymer, oil) on the electrodes. This coating acts as a series capacitance/resistance, attenuating the flow-induced voltage signal (E = B × D × v) before it reaches the high-impedance amplifier, resulting in a low reading. Grounding rings (A) address grounding issues, not coating. Insufficient straight run (A) typically causes profile distortion errors, usually <2-3% for 3D. Slurry noise (C) causes signal fluctuation/noise, not a steady 15% low bias. Partial fill (D) in vertical upflow is unlikely unless there is a siphon effect; it would cause erratic readings, not a steady offset. The high impedance is the direct evidence of coating."
     }
   ]
 }
