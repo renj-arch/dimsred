@@ -359461,5 +359461,279 @@
       ],
       "sol": "According to the Atkinson equation for turbulent flow, pressure loss (ΔP) is proportional to the square of the quantity (Q²), assuming constant resistance (R): ΔP = R × Q². First, find R: R = ΔP₁ / Q₁² = 1200 / (60)² = 1200 / 3600 = 1/3 Ns²/m⁸. Then calculate new pressure loss: ΔP₂ = R × Q₂² = (1/3) × (40)² = (1/3) × 1600 = 533.33 Pa. Alternatively, using ratio: ΔP₂ = ΔP₁ × (Q₂/Q₁)² = 1200 × (40/60)² = 1200 × (4/9) = 533.33 Pa."
     }
+  ],
+  "gate-ec/communication": [
+    {
+      "id": 101,
+      "text": "For a wide-sense stationary random process, RXX(t, t+τ) depends on:",
+      "options": [
+        {
+          "l": "a",
+          "t": "t and τ both",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "t only",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "τ only",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "Neither t nor τ",
+          "c": false
+        }
+      ],
+      "sol": "For a wide-sense stationary process, the mean is constant with time and the autocorrelation RXX(τ) = E[X(t)X(t+τ)] depends only on the lag τ. Changing t while keeping the separation between the two samples fixed does not change the correlation. It can change when τ changes, because samples farther apart are generally less related. Absolute time is therefore not an argument of RXX(τ)."
+    },
+    {
+      "id": 102,
+      "text": "A receiver has noise factor F = 4 with reference temperature T0 = 290 K. Its equivalent noise temperature Te is:",
+      "options": [
+        {
+          "l": "a",
+          "t": "1160 K",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "870 K",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "580 K",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "290 K",
+          "c": false
+        }
+      ],
+      "sol": "Equivalent noise temperature is defined by Te = (F − 1)T0 for reference temperature T0. Substituting F = 4 and T0 = 290 K gives Te = (4 − 1) × 290 K = 3 × 290 K = 870 K. The value exceeds T0 because F = 4 means the stage degrades SNR by a factor of four. A noise factor of one would give Te = 0, corresponding to no added noise beyond the reference."
+    },
+    {
+      "id": 103,
+      "text": "In FM, pre-emphasis and de-emphasis are used primarily to:",
+      "options": [
+        {
+          "l": "a",
+          "t": "Boost low-frequency components before transmission",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Eliminate the limiter before the frequency discriminator",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Raise carrier deviation only at low frequencies",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Reduce high-frequency noise at the demodulator output",
+          "c": true
+        }
+      ],
+      "sol": "FM demodulator noise rises strongly with frequency, so high message frequencies would appear disproportionately noisy at the output. Pre-emphasis boosts those high frequencies before transmission. After demodulation, de-emphasis attenuates the boosted high frequencies, restoring the intended signal balance while reducing treble noise. The limiter before the discriminator serves a different purpose, removing amplitude fluctuations, and pre-emphasis does not change the basic carrier deviation mechanism described for FM generation."
+    },
+    {
+      "id": 104,
+      "text": "A receiver tunes to 100 MHz with an IF of 10 MHz and a local oscillator 10 MHz above the desired signal. The image frequency is:",
+      "options": [
+        {
+          "l": "a",
+          "t": "120 MHz",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "110 MHz",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "90 MHz",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "80 MHz",
+          "c": false
+        }
+      ],
+      "sol": "The local oscillator is 10 MHz above the 100 MHz desired signal, so fLO = 110 MHz. The image lies symmetrically on the opposite side of the local oscillator at the same IF spacing. Hence fimage = fLO + 10 MHz = 120 MHz. It is separated from the desired signal by 20 MHz, which is twice the IF, and after mixing it also falls at the same 10 MHz intermediate frequency."
+    },
+    {
+      "id": 105,
+      "text": "For a binary random variable with p(0) = p(1) = 0.5, the entropy H(X) is:",
+      "options": [
+        {
+          "l": "a",
+          "t": "0 bit",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "0.5 bit",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "1 bit",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "2 bits",
+          "c": false
+        }
+      ],
+      "sol": "Entropy in bits per symbol is H(X) = −Σ p(x) log2 p(x). For p(0) = p(1) = 0.5, H(X) = −0.5 log2 0.5 − 0.5 log2 0.5 = 0.5 + 0.5 = 1 bit per symbol. This is the maximum for a binary variable because the uniform distribution maximizes entropy for a fixed alphabet size. A deterministic variable would instead have entropy zero."
+    }
+  ],
+  "gate-ec/electronic-devices": [
+    {
+      "id": 101,
+      "text": "In an intrinsic semiconductor, the intrinsic carrier concentration is given by n_i = √(N_C N_V) exp(−E_g/(2kT)). Which statement is correct?",
+      "options": [
+        {
+          "l": "a",
+          "t": "n_i decreases exponentially as temperature increases",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "n_i increases exponentially as temperature increases because of the exp(−E_g/(2kT)) factor",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Silicon has a smaller bandgap than germanium, so it has larger n_i at 300 K",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "At absolute zero the conduction band is partially filled",
+          "c": false
+        }
+      ],
+      "sol": "The formula contains the factor exp(−E_g/(2kT)), so as temperature T rises, the negative exponent becomes less negative and n_i rises extremely rapidly. At absolute zero the valence band is full and the conduction band is empty, so the material behaves as an insulator. Silicon has E_g about 1.12 eV while germanium has about 0.66 eV, so silicon has the larger gap and the smaller intrinsic concentration at 300 K. Hence option B is correct."
+    },
+    {
+      "id": 102,
+      "text": "A compensated silicon crystal has donor concentration N_D and acceptor concentration N_A, with N_D > N_A and both much greater than n_i. Assuming full ionisation, the majority electron concentration is approximately:",
+      "options": [
+        {
+          "l": "a",
+          "t": "N_D − N_A",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "N_D + N_A",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "N_A − N_D",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "n_i^2/(N_D − N_A)",
+          "c": false
+        }
+      ],
+      "sol": "Charge neutrality requires n + N_A^− = p + N_D^+. With full ionisation, N_A^− ≈ N_A and N_D^+ ≈ N_D. Since the crystal is n-type and both dopant concentrations are much greater than n_i, the majority electron concentration is much larger than p, so n ≈ N_D − N_A. The mass-action law np = n_i^2 then gives the minority hole concentration p ≈ n_i^2/(N_D − N_A). Therefore option A is correct."
+    },
+    {
+      "id": 103,
+      "text": "A silicon crystal is doped with a small concentration of phosphorus. At room temperature, which statement is correct?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Phosphorus acts as an acceptor and makes the crystal p-type",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "The Fermi level moves toward the valence band",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "The donor ionisation energy is about 0.04–0.05 eV, so nearly every donor is ionised and supplies a free electron",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "The majority hole concentration is approximately equal to the donor concentration",
+          "c": false
+        }
+      ],
+      "sol": "Phosphorus is a group V impurity in silicon and has one extra valence electron. That electron is only weakly bound, with ionisation energy roughly 0.04–0.05 eV in silicon, so at room temperature nearly every donor is ionised, leaving a fixed positive donor ion and supplying one free electron. The material is therefore n-type, and the Fermi level moves toward the conduction band, not the valence band. The majority carriers are electrons, not holes. Hence option C is correct."
+    },
+    {
+      "id": 104,
+      "text": "In a BJT biased at fixed V_BE, rising temperature lowers the required V_BE at a given collector current. The resulting increase in current raises power dissipation and hence temperature further. This effect is called:",
+      "options": [
+        {
+          "l": "a",
+          "t": "Early effect",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Hall effect",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Mass-action effect",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Thermal runaway",
+          "c": true
+        }
+      ],
+      "sol": "The described process is a positive-feedback loop: temperature rise lowers the required V_BE, increasing collector current, which increases power dissipation and raises temperature further. This potentially destructive loop is thermal runaway, and a stabilising bias network must break it. The Early effect concerns base-width modulation, the Hall effect concerns magnetic deflection of carriers, and the mass-action law concerns np = n_i^2. Therefore option D is correct."
+    },
+    {
+      "id": 105,
+      "text": "In the voltage-divider bias circuit of a BJT, the emitter resistor stabilises the Q-point mainly because:",
+      "options": [
+        {
+          "l": "a",
+          "t": "It makes the divider current smaller than the base current",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "It increases β by negative feedback",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "A rise in collector current increases the emitter voltage drop, reducing V_BE and opposing the rise",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "It shorts the emitter to ground for direct current",
+          "c": false
+        }
+      ],
+      "sol": "In voltage-divider bias, the divider current is made much larger than the base current so that the base voltage is approximately fixed. The emitter resistor converts emitter current into a voltage drop. If collector current tends to rise, the emitter voltage rises, which reduces V_BE and therefore reduces base drive, opposing the original increase. This negative feedback makes the Q-point largely independent of β. A bypass capacitor may short the emitter resistor for AC signals only, preserving DC feedback. Hence option C is correct."
+    }
   ]
 }
