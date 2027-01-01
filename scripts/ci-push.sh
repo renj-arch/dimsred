@@ -39,6 +39,10 @@ if git diff --cached -U0 | grep -Eq '^\+(<<<<<<< |=======|>>>>>>> )'; then
   echo "[ci-push] refusing to commit files that still carry conflict markers"
   exit 1
 fi
+if [ -f scripts/repair-course-data-markers.js ]; then
+  node scripts/repair-course-data-markers.js || true
+  if ! git diff --quiet -- scripts/course-data.json 2>/dev/null; then git add -f scripts/course-data.json 2>/dev/null || true; fi
+fi
 if [ -f scripts/check-generated-state.js ]; then
   if ! node scripts/check-generated-state.js; then
     echo "[ci-push] refusing to commit a corrupt generated state file"
