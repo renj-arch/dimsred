@@ -364776,6 +364776,278 @@
         }
       ],
       "sol": "Bayes' theorem reverses the direction of conditioning. When a condition is rare, the false positives drawn from the large healthy group can outnumber the true positives drawn from the small diseased group, making a positive test result usually wrong."
+    },
+    {
+      "id": 106,
+      "text": "Let X1, X2, ... be a sequence of random variables and X a random variable such that E[(Xn − X)²] → 0 as n → ∞. Then which of the following is guaranteed?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Xn converges to X almost surely",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Xn converges to X in probability",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Xn converges to X in distribution but not in probability",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Xn does not converge to X in any mode",
+          "c": false
+        }
+      ],
+      "sol": "Apply Markov's inequality to the non-negative variable (Xn − X)². For every ε > 0, P(|Xn − X| > ε) = P((Xn − X)² > ε²) ≤ E[(Xn − X)²]/ε² → 0, so Xn converges in probability to X. Mean-square (rth mean with r = 2) convergence therefore implies convergence in probability, and hence also convergence in distribution. However, it does not in general imply almost sure convergence, so option A is not guaranteed; options C and D are contradicted by the implication to convergence in probability."
+    },
+    {
+      "id": 107,
+      "text": "Let X1, ..., Xn be independent and identically distributed random variables with mean μ and finite variance σ². By Chebyshev's inequality, P(|X̄n − μ| ≥ ε) is bounded above by:",
+      "options": [
+        {
+          "l": "a",
+          "t": "σ² / (n ε²)",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "σ² / (n² ε²)",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "σ / (n ε²)",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "σ² / (√n ε²)",
+          "c": false
+        }
+      ],
+      "sol": "Since the observations are iid, Var(X̄n) = Var(X1)/n = σ²/n and E(X̄n) = μ. Chebyshev's inequality states that for any random variable Y, P(|Y − E(Y)| ≥ ε) ≤ Var(Y)/ε². Substituting Y = X̄n gives P(|X̄n − μ| ≥ ε) ≤ σ²/(n ε²). Because this bound tends to 0 as n → ∞ for every fixed ε > 0, we obtain X̄n → P μ, which is exactly the Weak Law of Large Numbers. The argument uses only the mean and variance and requires no normality assumption."
+    },
+    {
+      "id": 108,
+      "text": "Let X1, ..., X100 be independent and identically distributed random variables with mean 3 and variance 16. Using the Central Limit Theorem, the approximate value of P(X̄100 ≤ 3.4) is:",
+      "options": [
+        {
+          "l": "a",
+          "t": "0.8413",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "0.9772",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "0.6826",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "0.5000",
+          "c": false
+        }
+      ],
+      "sol": "By the Lindeberg–Lévy Central Limit Theorem, (X̄n − μ)/(σ/√n) converges in distribution to N(0, 1). Here μ = 3, σ = 4 and n = 100, so the standard deviation of X̄100 is 4/√100 = 0.4. Hence P(X̄100 ≤ 3.4) ≈ P(Z ≤ (3.4 − 3)/0.4) = P(Z ≤ 1) = Φ(1) = 0.8413. Note that the theorem needs only finite mean and finite positive variance; the underlying distribution need not be normal, which is why the normal approximation is valid for large n."
+    },
+    {
+      "id": 109,
+      "text": "Let T be a complete sufficient statistic for a parameter θ, and let φ(T) be an unbiased estimator of a function g(θ). Then by the Lehmann–Scheffé theorem, φ(T) is:",
+      "options": [
+        {
+          "l": "a",
+          "t": "the unique uniformly minimum variance unbiased estimator of g(θ)",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "an unbiased estimator, but it can never achieve minimum variance",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "the maximum likelihood estimator of g(θ)",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "consistent only when g(θ) = θ",
+          "c": false
+        }
+      ],
+      "sol": "The Lehmann–Scheffé theorem states that if T is complete and sufficient for θ and φ(T) is unbiased for g(θ), then φ(T) is the unique UMVUE of g(θ). Sufficiency allows Rao–Blackwellisation, which reduces variance among unbiased estimators by conditioning on T, while completeness guarantees that only one unbiased function of T exists, giving uniqueness. The theorem narrows the search from all unbiased estimators to functions of the complete sufficient statistic. Being an MLE or being of the form g(θ) = θ is irrelevant to the conclusion."
+    },
+    {
+      "id": 110,
+      "text": "In a regular parametric model with three parameters (θ1, θ2, θ3), the null hypothesis fixes θ3 = 0 and leaves θ1, θ2 free. Under Wilks' theorem, −2 ln λ converges in distribution to a chi-squared distribution with degrees of freedom equal to:",
+      "options": [
+        {
+          "l": "a",
+          "t": "0",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "1",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "2",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "3",
+          "c": false
+        }
+      ],
+      "sol": "Wilks' theorem states that −2 ln λ converges in distribution to a chi-squared distribution whose degrees of freedom equal the difference between the dimensionality of the full parameter space and that of the null parameter space. The full space has dimension 3 (θ1, θ2, θ3 free), while the null restricts θ3 = 0, leaving dimension 2. Hence the degrees of freedom are 3 − 2 = 1. Misidentifying the degrees of freedom by using the full dimension (3) or the null dimension (2) is a common error; the correct value is the number of imposed restrictions."
+    }
+  ],
+  "instrumentation/control-instrumentation": [
+    {
+      "id": 101,
+      "text": "In a standard feedback control loop, which component is responsible for converting the process variable into a standardized signal such as 4–20 mA or a digital fieldbus protocol?",
+      "options": [
+        {
+          "l": "a",
+          "t": "The controller",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "The final control element",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "The primary sensing element or transmitter",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "The process itself",
+          "c": false
+        }
+      ],
+      "sol": "The lesson text explicitly states in Section 1.2: 'The transmitter detects the process variable—such as pressure, temperature, level, or flow—and converts it into a standardized signal, typically a 4–20 mA direct current loop or a digital fieldbus protocol like FOUNDATION Fieldbus or PROFIBUS PA.' The controller executes the algorithm, the final control element modulates the flow, and the process is the physical plant."
+    },
+    {
+      "id": 102,
+      "text": "According to the Ziegler-Nichols closed-loop (ultimate gain) tuning method, if the ultimate gain (Ku) is 10 and the ultimate period (Pu) is 30 seconds, what is the calculated integral time (Ti) for a PID controller?",
+      "options": [
+        {
+          "l": "a",
+          "t": "7.5 seconds",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "15 seconds",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "30 seconds",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "60 seconds",
+          "c": false
+        }
+      ],
+      "sol": "The Ziegler-Nichols closed-loop tuning rules for a PID controller specify the integral time (Ti) as Pu / 2. Given the ultimate period Pu = 30 seconds, the calculation is Ti = 30 / 2 = 15 seconds. The proportional gain Kc would be 0.6 Ku (6.0) and the derivative time Td would be Pu / 8 (3.75 s)."
+    },
+    {
+      "id": 103,
+      "text": "In the Purdue Model (ISA-95 / IEC 62443) for IACS cybersecurity segmentation, which level corresponds to the 'Area Supervisory' layer containing SCADA servers and HMIs?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Level 0",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Level 1",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Level 2",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "Level 3",
+          "c": false
+        }
+      ],
+      "sol": "The lesson text in Section 4.3 explicitly defines the Purdue Model levels: 'Level 0 (process), Level 1 (basic control: PLC/RTU), Level 2 (area supervisory: SCADA servers/HMI), Level 3 (site operations: historian, MES), Level 4 (enterprise logistics).' Therefore, Level 2 is the correct designation for the Area Supervisory layer."
+    },
+    {
+      "id": 104,
+      "text": "A Safety Instrumented Function (SIF) is required to achieve SIL 2. If the target Probability of Failure on Demand (PFDavg) for SIL 2 is 0.01 to 0.001, and the SIF architecture uses a 1oo2 (one-out-of-two) voting configuration for the final elements, what is the primary effect of this voting logic on the system's PFDavg compared to a single final element (1oo1), assuming identical component failure rates and proof test intervals?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Increases PFDavg due to increased complexity",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Decreases PFDavg due to redundancy",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Has no effect on PFDavg",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Makes PFDavg calculation impossible",
+          "c": false
+        }
+      ],
+      "sol": "A 1oo2 voting configuration for final elements provides redundancy; the SIF fails dangerously only if *both* final elements fail to operate on demand. Since the probability of two independent components failing simultaneously is the product of their individual probabilities (approx.), the overall PFDavg is significantly reduced (improved) compared to a 1oo1 architecture, assuming common cause failure (β factor) is managed. This is the fundamental principle of hardware fault tolerance (HFT) in IEC 61508/61511."
+    },
+    {
+      "id": 105,
+      "text": "Which data compression algorithm is specifically mentioned in the lesson as being used by a SCADA historian to store only significant changes in time-series data, achieving compression ratios of 10:1 to 100:1?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Swinging door",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "Fast Fourier Transform",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Run-Length Encoding",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Huffman Coding",
+          "c": false
+        }
+      ],
+      "sol": "Section 4.3 states: 'The historian compresses time-series data using algorithms like swinging door, Box-Car, or adaptive deadband, storing only significant changes to achieve 10:1 to 100:1 compression ratios while preserving fidelity for trend analysis, regulatory reporting, and advanced analytics.' Swinging door is explicitly listed as one of the primary algorithms used for this purpose in process historians."
     }
   ]
 }
