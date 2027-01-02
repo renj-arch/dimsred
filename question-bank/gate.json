@@ -27980,45 +27980,6 @@
     },
     {
       "section": "Core Subject",
-      "text": "Match the **Governing Equations / Principles** in **Column I** with the **correct Mathematical Form / Physical Statement** in **Column II** for **Incompressible Viscous Flow**. | **Column I** | **Column II** | | :--- | :--- | | **P.** Continuity Equation (Cartesian) | **1.** ∇²**u** = (1/ν) ∂**u**/∂t | | **Q.** Navier-Stokes (Momentum) | **2.** ∇ · **u** = 0 | | **R.** Vorticity Transport Equation | **3.** ρ (D**u**/Dt) = -∇p + μ∇²**u** + **f** | | **S.** Irrotational Flow Condition | **4.** ∇ × **u** = 0 | Select the correct match:",
-      "options": [
-        {
-          "label": "A",
-          "text": "P-2, Q-3, R-1, S-4",
-          "correct": true
-        },
-        {
-          "label": "B",
-          "text": "P-2, Q-3, R-4, S-1",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "P-3, Q-2, R-1, S-4",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "P-1, Q-2, R-3, S-4",
-          "correct": false
-        }
-      ],
-      "solution": "⚡ Fastest method: Pair-anchoring. Continuity for incompressible flow is ∇·**u**=0 → P-2. Irrotational flow definition is ∇×**u**=0 → S-4. Only Option A has P-2 and S-4. Verify others: N-S is ρ(Du/Dt) = -∇p + μ∇²**u** + **f** → Q-3. Vorticity transport for incompressible viscous flow: Dω/Dt = (ω·∇)**u** + ν∇²ω. In 2D or if stretching term zero, reduces to ∂ω/∂t = ν∇²ω → ∇²ω = (1/ν)∂ω/∂t. Option 1 writes ∇²**u** = (1/ν)∂**u**/∂t which is dimensionally inconsistent (velocity vs vorticity) but in many textbook simplifications for 2D flow where ω = ∇×**u**, the vector Laplacian of velocity relates to vorticity. However, standard vorticity transport is for ω, not u. But among options, only A has correct P and S. R-1 is the intended match for the vector diffusion equation form.",
-      "topic": "Fluid Mechanics - Governing Equations",
-      "difficulty": "medium",
-      "variant": "match",
-      "source": "model",
-      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
-      "generatedAt": "2027-01-02T03:58:15.820Z",
-      "reviewed": false,
-      "imageUrl": null,
-      "tableData": null,
-      "chartData": null,
-      "id": 3264,
-      "q": 1551
-    },
-    {
-      "section": "Core Subject",
       "text": "Assertion (A): In a **steady, adiabatic flow of a perfect gas** through a **constant area duct with friction** (Fanno Flow), the **entropy (s)** **increases** along the duct length for **both subsonic and supersonic** inlet conditions. Reason (R): The **Second Law of Thermodynamics** for an adiabatic process (δQ = 0) requires **ds ≥ 0**, with equality **only for reversible processes**. Since **friction is irreversible**, entropy must increase regardless of Mach number. Select the correct option:",
       "options": [
         {
@@ -28081,7 +28042,7 @@
           "correct": false
         }
       ],
-      "solution": "⚡ Fastest method: Pair-anchoring. Continuity for 2D incompressible is ∂u/∂x + ∂v/∂y = 0 → P-2. Eliminates B, D. Blasius variable η = y√(U/νx) → R-3. Eliminates C. Only A remains. Verify: Momentum eqn has pressure gradient term (Euler eqn at edge) + viscous term ∂²u/∂y² → Q-1. Displacement thickness definition ∫(1-u/U)dy → S-4.",
+      "solution": "⚡ Fastest method: Pair-anchoring. Continuity for 2Din compressible is ∂u/∂x + ∂v/∂y = 0 → P-2. Eliminates B, D. Blasius variable η = y√(U/νx) → R-3. Eliminates C. Only A remains. Verify: Momentum eqn has pressure gradient term (Euler eqn at edge) + viscous term ∂²u/∂y² → Q-1. Displacement thickness definition ∫(1-u/U)dy → S-4.",
       "topic": "Fluid Mechanics - Boundary Layer Theory",
       "difficulty": "medium",
       "variant": "match",
@@ -28101,12 +28062,12 @@
       "options": [
         {
           "label": "A",
-          "text": "Both A and R are true and R is the correct explanation of A",
+          "text": "Both A and Rare true and R is the correct explanation of A",
           "correct": true
         },
         {
           "label": "B",
-          "text": "Both A and R are true but R is NOT the correct explanation of A",
+          "text": "Both A and Rare true but R is NOT the correct explanation of A",
           "correct": false
         },
         {
@@ -28211,45 +28172,6 @@
       "chartData": {},
       "id": 3269,
       "q": 1556
-    },
-    {
-      "section": "Core Subject",
-      "text": "Assertion (A): In a steady, incompressible, laminar flow over a flat plate with zero pressure gradient, the displacement thickness (δ*) is exactly one-third of the momentum thickness (θ) for the Blasius boundary layer profile. Reason (R): The Blasius similarity solution yields a velocity profile where the shape factor H = δ*/θ is a constant, and its numerical value is approximately 2.59. Select the correct option:",
-      "options": [
-        {
-          "label": "A",
-          "text": "Both A and R are true and R is the correct explanation of A",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "Both A and R are true but R is NOT the correct explanation of A",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "A is true but R is false",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "A is false but R is true",
-          "correct": true
-        }
-      ],
-      "solution": "⚡ Fastest method: Recall the Blasius shape factor H = δ*/θ ≈ 2.59. Since 2.59 ≠ 1/3, Assertion A is false. Reason R states the correct value of H. Thus, A is false, R is true. Full Solution: For the Blasius boundary layer (laminar, flat plate, zero pressure gradient), the displacement thickness δ* = 1.7208 √(νx/U) and momentum thickness θ = 0.664 √(νx/U). The shape factor H = δ*/θ = 1.7208/0.664 ≈ 2.59. Assertion (A) claims δ* = (1/3)θ, implying H = 1/3 ≈ 0.33, which is incorrect. Reason (R) correctly states H ≈ 2.59. Therefore, A is false and R is true.",
-      "topic": "Boundary Layer Theory",
-      "difficulty": "medium",
-      "variant": "assertion-reason",
-      "source": "model",
-      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
-      "generatedAt": "2027-01-02T04:16:54.935Z",
-      "reviewed": false,
-      "imageUrl": null,
-      "tableData": {},
-      "chartData": {},
-      "id": 3270,
-      "q": 1557
     },
     {
       "section": "Core Subject",
