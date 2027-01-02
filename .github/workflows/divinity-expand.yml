@@ -1,6 +1,6 @@
-name: Divinity Expand
+name: Divinity Classic Expand
 
-# Grows divinity.html by a few verified topics each run (a deity, mantra,
+# Grows divinity/classic.html (the preserved classic hub) by a few verified topics each run (a deity, mantra,
 # festival, text or comparative theme). The model writes 2-3 paragraphs and an
 # independent model verifies accuracy before the section is appended.
 
@@ -75,7 +75,7 @@ jobs:
           rm -f .git/config.lock .git/index.lock .git/HEAD.lock
           git config user.name "dimsred-bot"
           git config user.email "bot@vlymbooq.qzz.io"
-          git add divinity.html 2>/dev/null || true
+          git add divinity/classic.html 2>/dev/null || true
           git add -f data/divinity-state.json 2>/dev/null || true
           bash scripts/ci-push.sh "divinity: verified topics added"
 
