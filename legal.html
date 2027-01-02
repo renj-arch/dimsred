@@ -267,10 +267,145 @@ footer{margin:34px 0 10px;color:var(--muted);font-size:.8em;border-top:1px solid
 <li><strong>Joseph Shine (2018)</strong> — adultery struck down.</li>
 </ul>
 
+
+<section id="global-rights-engine" style="margin-top:40px;padding-top:24px;border-top:1px solid var(--border)">
+  <h2 style="font-size:1.5em;margin-bottom:6px">🌍 Global Legal Rights &amp; Protections Knowledge Engine</h2>
+  <p style="color:var(--text-sec);font-size:.92em;max-width:900px">Rights, freedoms, protections, entitlements and remedies across countries and jurisdictions. Entries are source-linked and marked verified or queued; this is legal awareness information, not legal advice.</p>
+  <div id="legalTabs" style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0">
+    <button class="legal-tab active" data-tab="rights">Rights</button>
+    <button class="legal-tab" data-tab="countries">Countries</button>
+    <button class="legal-tab" data-tab="violation">Violation guide</button>
+    <button class="legal-tab" data-tab="compare">Compare</button>
+    <button class="legal-tab" data-tab="international">International</button>
+    <button class="legal-tab" data-tab="scenarios">Scenarios</button>
+    <button class="legal-tab" data-tab="groups">Groups</button>
+  </div>
+  <div id="legalFilters" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+    <input id="legalSearch" type="search" placeholder="Search rights, laws, authorities…" style="flex:1;min-width:220px;padding:10px;border-radius:8px;border:1px solid var(--border);background:var(--bg-card);color:var(--text)">
+    <select id="legalCategory" style="padding:10px;border-radius:8px;border:1px solid var(--border);background:var(--bg-card);color:var(--text)"><option value="">All categories</option></select>
+    <select id="legalCountry" style="padding:10px;border-radius:8px;border:1px solid var(--border);background:var(--bg-card);color:var(--text)"><option value="">All countries</option></select>
+  </div>
+  <div id="legalContent" class="legal-content" style="color:var(--text-sec);font-size:.92em">Loading legal knowledge…</div>
+  <div id="legalDisclaimer" style="margin-top:14px;padding:10px 12px;border:1px solid rgba(251,191,36,.25);border-radius:8px;color:#fbbf24;font-size:.82em">Legal awareness only — not legal advice. Verify current law against official sources or consult a qualified lawyer.</div>
+</section>
+<style>
+.legal-tab{padding:7px 14px;border-radius:20px;border:1px solid var(--border);background:transparent;color:var(--text-sec);cursor:pointer;font-size:.88em}
+.legal-tab.active{background:var(--accent,#8ab4f8);color:#fff;border-color:var(--accent,#8ab4f8)}
+.legal-card{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:14px;margin:10px 0}
+.legal-card h3{margin:0 0 6px;color:var(--text);font-size:1.02em}
+.legal-badge{display:inline-block;padding:2px 8px;border-radius:12px;font-size:.72em;font-weight:700;margin-right:6px;background:rgba(52,211,153,.12);color:#34d399}
+.legal-badge.queued{background:rgba(251,191,36,.12);color:#fbbf24}
+.legal-card ul{margin:6px 0 0 18px;padding:0}
+.legal-card li{margin:3px 0}
+.legal-btn{padding:9px 14px;border-radius:8px;border:0;background:var(--accent,#8ab4f8);color:#fff;font-weight:700;cursor:pointer}
+.legal-input{padding:9px;border-radius:8px;border:1px solid var(--border);background:var(--bg-card);color:var(--text)}
+.legal-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:720px){.legal-cols{grid-template-columns:1fr}}
+</style>
+
 <footer>
 <p>This is a study and awareness hub, not legal advice. Statutes and section numbers change — verify against the official gazette or consult a lawyer for a real dispute. The page is updated as laws change; last reviewed <strong>November 2026</strong>.</p>
 <p><a href="/micro-test.html">Take a law / polity drill →</a> · <a href="/upsc/course/gs/lesson-polity-prelims">Polity lesson →</a> · <a href="ca-quiz.html">Current affairs →</a></p>
 </footer>
 </div>
+
+<script>
+(function(){
+  var DATA = null;
+  var tab = 'rights';
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function $(id){return document.getElementById(id);}
+  function load(){
+    fetch('/data/legal-rights.json').then(function(r){return r.json();}).then(function(j){
+      DATA=j; buildFilters(); render(); bind();
+    }).catch(function(){ $('legalContent').textContent='Could not load legal data.'; });
+  }
+  function buildFilters(){
+    var cat=$('legalCategory'), co=$('legalCountry');
+    (DATA.categories||[]).forEach(function(c){var o=document.createElement('option');o.value=c.id;o.textContent=c.name;cat.appendChild(o);});
+    (DATA.countries||[]).forEach(function(c){var o=document.createElement('option');o.value=c.code;o.textContent=c.name+' ('+c.code+')';co.appendChild(o);});
+  }
+  function bind(){
+    document.querySelectorAll('.legal-tab').forEach(function(b){b.onclick=function(){
+      document.querySelectorAll('.legal-tab').forEach(function(x){x.classList.remove('active');});
+      b.classList.add('active'); tab=b.dataset.tab; render();
+    };});
+    $('legalSearch').oninput=render; $('legalCategory').onchange=render; $('legalCountry').onchange=render;
+  }
+  function categoryName(id){var c=(DATA.categories||[]).find(function(x){return x.id===id;});return c?c.name:id;}
+  function countryName(code){var c=(DATA.countries||[]).find(function(x){return x.code===code;});return c?c.name:code;}
+  function filteredRights(){
+    var q=($('legalSearch').value||'').toLowerCase().trim(), cat=$('legalCategory').value, co=$('legalCountry').value;
+    return (DATA.rights||[]).filter(function(r){
+      if(cat && r.category!==cat) return false;
+      if(co && r.country!==co) return false;
+      if(!q) return true;
+      return JSON.stringify(r).toLowerCase().indexOf(q)>=0;
+    });
+  }
+  function render(){
+    var el=$('legalContent'); var q=$('legalSearch'), f=$('legalFilters');
+    var showFilters = (tab==='rights'||tab==='countries'||tab==='scenarios');
+    f.style.display=showFilters?'flex':'none';
+    if(tab==='rights'){
+      var rs=filteredRights();
+      el.innerHTML='<div style="margin-bottom:8px">'+rs.length+' right/protection entr'+(rs.length===1?'y':'ies')+' shown. Verified entries carry official source links; queued entries are not yet researched.</div>'+
+        (rs.length?rs.map(function(r){
+          return '<div class="legal-card"><h3>'+esc(r.legalName)+' <span class="legal-badge">'+esc(r.status||'verified')+'</span></h3>'+
+            '<div><strong>Country:</strong> '+esc(countryName(r.country))+' · <strong>Category:</strong> '+esc(categoryName(r.category))+'</div>'+
+            (r.basis?'<div><strong>Basis:</strong> '+esc(r.basis)+'</div>':'')+
+            (r.legislation?'<div><strong>Law:</strong> '+esc(r.legislation)+'</div>':'')+
+            (r.sections?'<div><strong>Provisions:</strong> '+esc(r.sections)+'</div>':'')+
+            (r.eligibility?'<div><strong>Who is protected:</strong> '+esc(r.eligibility)+'</div>':'')+
+            (r.scope?'<div><strong>Scope:</strong> '+esc(r.scope)+'</div>':'')+
+            (r.limitations?'<div><strong>Limitations:</strong> '+esc(r.limitations)+'</div>':'')+
+            (r.enforcement&&r.enforcement.length?'<div><strong>Enforcement:</strong><ul>'+r.enforcement.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul></div>':'')+
+            (r.remedies&&r.remedies.length?'<div><strong>Remedies:</strong> '+esc(r.remedies.join(', '))+'</div>':'')+
+            (r.authorities&&r.authorities.length?'<div><strong>Authorities:</strong> '+esc(r.authorities.join(', '))+'</div>':'')+
+            (r.sources&&r.sources.length?'<div><strong>Sources:</strong> '+r.sources.map(function(x){return '<a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.title||x.url)+'</a>';}).join(' · ')+'</div>':'')+
+            (r.lastVerified?'<div style="font-size:.78em;margin-top:4px">Last verified: '+esc(r.lastVerified)+'</div>':'')+
+            '</div>';
+        }).join(''):'<div>No verified entries match this filter yet.</div>');
+    } else if(tab==='countries'){
+      var cs=(DATA.countries||[]).filter(function(c){return !$('legalCountry').value || c.code===$('legalCountry').value;});
+      el.innerHTML='<div style="margin-bottom:8px">'+cs.length+' jurisdictions catalogued. India has verified seed entries; others are queued for continuous research.</div>'+
+        cs.map(function(c){var n=(DATA.rights||[]).filter(function(r){return r.country===c.code;}).length;
+          return '<div class="legal-card"><h3>'+esc(c.name)+' <span class="legal-badge '+(n?'':'queued')+'">'+(n?n+' verified entries':'queued')+'</span></h3><div>Code: '+esc(c.code)+' · Region: '+esc(c.region||'')+' · Status: '+esc(c.status||'queued')+'</div></div>';
+        }).join('');
+    } else if(tab==='violation'){
+      el.innerHTML='<div class="legal-card"><h3>Rights violation — guided analysis</h3><p>Describe what happened, where it happened and who was involved. This tool lists possible rights and next steps; it does not decide that a violation occurred.</p>'+
+        '<textarea id="vText" class="legal-input" rows="4" style="width:100%" placeholder="Describe the situation (facts, country/state, date, authority/person involved, what you want)"></textarea>'+
+        '<div style="margin:8px 0"><select id="vCountry" class="legal-input"></select> <button id="vGo" class="legal-btn">Find possible rights &amp; remedies</button></div>'+
+        '<div id="vResult"></div></div>';
+      var vs=$('vCountry'); (DATA.countries||[]).forEach(function(c){var o=document.createElement('option');o.value=c.code;o.textContent=c.name;vs.appendChild(o);});
+      $('vGo').onclick=function(){
+        var t=($('vText').value||'').toLowerCase(), co=$('vCountry').value;
+        var words=t.split(/\W+/).filter(function(w){return w.length>=4;});
+        var matches=(DATA.rights||[]).filter(function(r){ if(r.country!==co) return false; var s=JSON.stringify(r).toLowerCase(); return words.some(function(w){return s.indexOf(w)>=0;}); }).slice(0,6);
+        var html='<div class="legal-card"><h3>Possible rights and next steps</h3><p>This is an information checklist, not a finding that your rights were violated.</p>';
+        if(matches.length){ html+=matches.map(function(r){return '<div style="margin:8px 0;padding:8px;border-left:3px solid var(--accent,#8ab4f8)"><strong>'+esc(r.legalName)+'</strong> ('+esc(categoryName(r.category))+')<br>'+esc(r.scope||'')+'<br><em>Limitations:</em> '+esc(r.limitations||'See the legal source.')+'<br><em>Complaint/enforcement:</em> '+esc((r.enforcement||[]).join('; '))+'<br><em>Remedies:</em> '+esc((r.remedies||[]).join(', '))+'<br><em>Authorities:</em> '+esc((r.authorities||[]).join(', '))+'</div>';}).join(''); } else { html+='<p>No verified entry matched those words for this country yet. Try describing the right (expression, privacy, arrest, consumer, labour, education, disability, etc.) or check the country page.</p>'; }
+        html+='<p><strong>Information still needed:</strong> exact date and place, who acted (State/public authority/private person), what decision or action was taken, any notice/order, and any loss suffered. Keep copies of documents and note deadlines.<br><strong>Absolute vs qualified:</strong> check the listed limitations; many rights are subject to lawful restrictions. <strong>Do not assume</strong> a violation from the allegation alone.</p></div>';
+        $('vResult').innerHTML=html;
+      };
+    } else if(tab==='compare'){
+      el.innerHTML='<div class="legal-card"><h3>Compare jurisdictions</h3><div style="display:flex;gap:8px;flex-wrap:wrap"><select id="cmpA" class="legal-input"></select><select id="cmpB" class="legal-input"></select><button id="cmpGo" class="legal-btn">Compare</button></div><div id="cmpOut" style="margin-top:10px">Choose two countries. Only verified entries are shown; missing entries mean not yet researched, not that no right exists.</div></div>';
+      var a=$('cmpA'),b=$('cmpB'); (DATA.countries||[]).forEach(function(c){ [a,b].forEach(function(sel){var o=document.createElement('option');o.value=c.code;o.textContent=c.name;sel.appendChild(o);}); }); b.value='GB';
+      $('cmpGo').onclick=function(){
+        var ca=a.value, cb=b.value;
+        var h='<div class="legal-cols"><div><h4>'+esc(countryName(ca))+'</h4>'+((DATA.rights||[]).filter(function(r){return r.country===ca;}).map(function(r){return '<div class="legal-card"><strong>'+esc(r.legalName)+'</strong><br>'+esc(categoryName(r.category))+'<br>'+esc(r.basis||r.legislation||'')+'</div>';}).join('')||'<div class="legal-card">No verified entries yet — queued for research.</div>')+'</div><div><h4>'+esc(countryName(cb))+'</h4>'+((DATA.rights||[]).filter(function(r){return r.country===cb;}).map(function(r){return '<div class="legal-card"><strong>'+esc(r.legalName)+'</strong><br>'+esc(categoryName(r.category))+'<br>'+esc(r.basis||r.legislation||'')+'</div>';}).join('')||'<div class="legal-card">No verified entries yet — queued for research.</div>')+'</div></div><p style="margin-top:8px">Similar wording does not mean identical scope: compare constitutional text, statutes, limitations, courts and remedies before treating rights as equivalent.</p>';
+        $('cmpOut').innerHTML=h;
+      };
+    } else if(tab==='international'){
+      el.innerHTML=(DATA.instruments||[]).map(function(i){return '<div class="legal-card"><h3>'+esc(i.name)+' <span class="legal-badge '+(i.binding?'':'queued')+'">'+(i.binding?'treaty':'declaration / non-treaty')+'</span></h3><div>Year: '+esc(i.year)+' · Type: '+esc(i.type)+'</div>'+(i.note?'<div>'+esc(i.note)+'</div>':'')+'<div><a href="'+esc(i.url)+'" target="_blank" rel="noopener">Official source →</a></div></div>';}).join('');
+    } else if(tab==='scenarios'){
+      var ss=(DATA.scenarios||[]).filter(function(s){var q=($('legalSearch').value||'').toLowerCase(); return !q||JSON.stringify(s).toLowerCase().indexOf(q)>=0;});
+      el.innerHTML=ss.map(function(s){return '<div class="legal-card"><h3>'+esc(s.title)+'</h3><div><strong>Law:</strong> '+esc(s.law)+'</div><div><strong>First step:</strong> '+esc(s.firstStep)+'</div><div><strong>Authority:</strong> '+esc(s.authority)+'</div><div><strong>Remedies:</strong> '+esc((s.remedies||[]).join(', '))+'</div></div>';}).join('');
+    } else if(tab==='groups'){
+      el.innerHTML='<div class="legal-card"><h3>Rights awareness by group</h3><div style="display:flex;gap:8px;flex-wrap:wrap">'+(DATA.demographics||[]).map(function(g){return '<span style="padding:6px 12px;border:1px solid var(--border);border-radius:20px;color:var(--text)">'+esc(g)+'</span>';}).join('')+'</div><p>Each group portal is being built as verified entries are added. Use the Rights tab and filter by category to see current protections.</p></div>';
+    }
+  }
+  window.addEventListener('DOMContentLoaded', load);
+})();
+</script>
+
 </body>
 </html>
