@@ -361214,6 +361214,141 @@
         }
       ],
       "sol": "The text states that the swing equation describes the rotational dynamics of the rotor mass under the net accelerating torque, where H is the inertia constant in megajoule-seconds per megavolt-ampere, P_m is mechanical input power, and P_e is electrical output power."
+    },
+    {
+      "id": 106,
+      "text": "A transformer is energized from the supply side at a voltage zero crossing with maximum residual flux of opposite polarity. The instantaneous flux demand can exceed the steady-state peak flux by up to:",
+      "options": [
+        {
+          "l": "a",
+          "t": "1.2 times",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "1.5 times",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "2 times",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "4 times",
+          "c": false
+        }
+      ],
+      "sol": "When the voltage is applied at a zero crossing, the flux integral starts from the maximum residual flux of opposite polarity. The core must then support a flux swing that takes the instantaneous flux demand up to about 2 times the steady-state peak flux. This drives the core deeply into saturation, so the magnetizing branch draws a large transient inrush current (8–12 times rated current). Hence the correct factor is 2. The other values are not the factor stated in the lesson. The inrush persists for several cycles to seconds, depending on core size, residual flux and point-on-wave switching."
+    },
+    {
+      "id": 107,
+      "text": "In a numerical differential relay, the second-harmonic restraint element blocks differential operation during transformer energization when the ratio I₂/I₁ exceeds a set threshold, commonly:",
+      "options": [
+        {
+          "l": "a",
+          "t": "2–5%",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "15–20%",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "30–70%",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "80–90%",
+          "c": false
+        }
+      ],
+      "sol": "The inrush waveform contains a large second-harmonic component, typically 30–70% of the fundamental, along with a decaying DC offset. Numerical differential relays exploit this signature with a second-harmonic restraint element that blocks differential operation when I₂/I₁ exceeds a set threshold, commonly 15–20%. This prevents false tripping during energization. The 30–70% figure describes the harmonic content itself, not the restraint setting, so it is a distractor. Options 2–5% and 80–90% lie outside the typical setting range. Therefore the correct choice is 15–20%."
+    },
+    {
+      "id": 108,
+      "text": "Sympathetic inrush in transformers refers to:",
+      "options": [
+        {
+          "l": "a",
+          "t": "Energizing a second transformer in parallel with an already energized transformer, where the voltage dip from the first inrush drives the second core into saturation",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "A ground fault on the LV bus of a Yd11 transformer, where the delta winding traps zero-sequence current",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Cold-load pickup after a prolonged outage, where loss of load diversity raises the current",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Closing the breaker at the voltage peak, which removes the decaying DC offset",
+          "c": false
+        }
+      ],
+      "sol": "Sympathetic inrush occurs when a second transformer is energized in parallel with an already energized transformer. The inrush of the first transformer causes a voltage dip that drives the core of the second transformer into saturation, producing additional inrush and complicating protection coordination. The other options describe unrelated phenomena: LV-side ground faults relate to zero-sequence networks, cold-load pickup follows prolonged outages with loss of load diversity, and peak-point switching is a mitigation technique rather than a definition of sympathetic inrush."
+    },
+    {
+      "id": 109,
+      "text": "Which of the following correctly describes the principle of controlled switching used to mitigate transformer inrush?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Closing the breaker at the voltage zero crossing to maximize the flux offset",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Closing the breaker at the voltage peak to minimize the flux offset",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Closing the breaker at the current zero to eliminate the decaying DC offset",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Closing the breaker when the second-harmonic ratio exceeds the restraint threshold",
+          "c": false
+        }
+      ],
+      "sol": "In controlled switching, the circuit breaker is closed at a chosen point on the voltage wave to minimize the flux offset. Closing at the voltage peak makes the steady-state flux start near zero, so the core does not have to support the large offset flux swing that leads to deep saturation. Closing at the voltage zero crossing is precisely the condition that maximizes the flux offset and the inrush, so that option is the opposite of correct practice. Pre-insertion resistors and gapped cores are separate mitigation methods, and second-harmonic restraint is a protection technique, not a switching principle."
+    },
+    {
+      "id": 110,
+      "text": "A 132/11 kV, 50 MVA transformer is connected Yd11 with the HV side solidly grounded. For a single-line-to-ground fault on the LV bus, the zero-sequence impedance seen from the LV fault point looking into the transformer is:",
+      "options": [
+        {
+          "l": "a",
+          "t": "Zero, because the HV star neutral is solidly grounded",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Equal to the transformer leakage impedance",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Infinite, because the LV delta winding blocks zero-sequence current at the LV terminals",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "Equal to one-third of the HV zero-sequence impedance",
+          "c": false
+        }
+      ],
+      "sol": "For a Yd11 transformer with the HV star solidly grounded, the delta LV winding does not permit zero-sequence current to enter or leave the LV terminals; zero-sequence line currents are blocked, although circulating zero-sequence current can flow inside the delta mesh. Therefore, looking from the LV fault point into the transformer, the zero-sequence impedance is infinite, i.e. an open circuit. The HV neutral grounding provides a zero-sequence path on the HV side only, which is not visible from the LV terminals. Consequently zero-sequence current does not flow in the HV lines for an LV-side ground fault; the HV side carries only positive- and negative-sequence currents."
     }
   ],
   "gate-ee/power-systems": [
