@@ -356828,6 +356828,141 @@
         }
       ],
       "sol": "The impulse invariance method maps poles from the s-plane to the z-plane using the relation z = e^{sT}. This mapping preserves the impulse response samples. Substituting the given pole location s = -2 and sampling period T = 0.1 s, we get z = e^{(-2)(0.1)} = e^{-0.2}. Since the real part of s is negative (stable continuous-time pole), the magnitude of z is e^{-0.2} < 1, resulting in a stable discrete-time pole inside the unit circle. Option C corresponds to the backward Euler (or matched Z) approximation for a pole, and Option D corresponds to the bilinear transform mapping."
+    },
+    {
+      "id": 106,
+      "text": "An 8-point DFT is computed using the Radix-2 Decimation-in-Time (DIT) FFT algorithm. What is the total number of complex multiplications required?",
+      "options": [
+        {
+          "l": "a",
+          "t": "8",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "12",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "16",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "24",
+          "c": false
+        }
+      ],
+      "sol": "The Radix-2 FFT algorithm requires (N/2) log₂N complex multiplications. For N = 8, log₂8 = 3. Therefore, the number of complex multiplications is (8/2) × 3 = 4 × 3 = 12. The number of complex additions is N log₂N = 8 × 3 = 24."
+    },
+    {
+      "id": 107,
+      "text": "Two sequences of lengths L = 5 and M = 4 are linearly convolved using the DFT method. What is the minimum DFT size N required to avoid time-aliasing?",
+      "options": [
+        {
+          "l": "a",
+          "t": "5",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "8",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "9",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "20",
+          "c": false
+        }
+      ],
+      "sol": "Linear convolution of sequences of length L and M produces an output of length L + M - 1. To compute this via DFT (circular convolution) without time-aliasing, the DFT size N must satisfy N ≥ L + M - 1. Here, L + M - 1 = 5 + 4 - 1 = 8. The minimum integer N is 8."
+    },
+    {
+      "id": 108,
+      "text": "In the Overlap-Save method for block convolution, if the filter length is M and the FFT block size is N, how many output samples from each block are discarded due to circular aliasing?",
+      "options": [
+        {
+          "l": "a",
+          "t": "M",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "M - 1",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "N - M + 1",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "N - M",
+          "c": false
+        }
+      ],
+      "sol": "In Overlap-Save, each input block of length N consists of L = N - M + 1 new samples and M - 1 samples overlapping from the previous block. The circular convolution of the block with the filter (zero-padded to N) produces N output samples. The first M - 1 samples are corrupted by circular aliasing (time-aliasing) and are discarded. The remaining L = N - M + 1 samples are the valid linear convolution results."
+    },
+    {
+      "id": 109,
+      "text": "For a real-valued sequence x[n] of length N, the DFT X[k] exhibits conjugate symmetry. Which property correctly describes this symmetry?",
+      "options": [
+        {
+          "l": "a",
+          "t": "X[k] = X[N - k]",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "X[k] = X*[N - k]",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "X[k] = -X*[N - k]",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "X[k] = X*[k]",
+          "c": false
+        }
+      ],
+      "sol": "For a real-valued input sequence x[n], the DFT coefficients satisfy the conjugate symmetry property: X[k] = X*[N - k] for k = 1, 2, ..., N-1 (with X[0] and X[N/2] for even N being purely real). This implies the magnitude spectrum is even symmetric and the phase spectrum is odd symmetric. This property allows computation of the DFT of a real sequence using a single complex FFT of size N/2, saving approximately 50% operations."
+    },
+    {
+      "id": 110,
+      "text": "The Goertzel algorithm is preferred over the FFT for computing the DFT when:",
+      "options": [
+        {
+          "l": "a",
+          "t": "The input sequence is real-valued",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Only a few specific frequency bins are required",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "The sequence length N is a power of 2",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "High spectral resolution is required",
+          "c": false
+        }
+      ],
+      "sol": "The Goertzel algorithm computes a single DFT bin X[k] efficiently by implementing it as a second-order IIR filter. Its complexity is O(N) per bin. If only a small number of bins (e.g., for DTMF detection where only 8 specific frequencies are needed) are required, Goertzel is computationally more efficient than the FFT which computes all N bins with O(N log₂N) complexity. It does not require N to be a power of 2."
     }
   ],
   "gate-ce/transportation": [
