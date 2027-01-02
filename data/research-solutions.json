@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T15:15:41.990Z",
+  "updatedAt": "2027-01-02T22:35:05.000Z",
   "note": "Original methods from the Vlymbooq Research Team. Every published method is checked against an independent solve. \"Original\" means original to this lab; no world-first claim is made.",
   "solutions": [
     {
@@ -65850,6 +65850,436 @@
       "note": "",
       "model": "qwen3.5:9b",
       "generatedAt": "2027-01-02T15:15:41.968Z"
+    },
+    {
+      "id": "54c2fee6e0749c59",
+      "exam": "jee",
+      "paperSlug": "full-2027-01-02-jee-paper2b",
+      "paperTitle": "JEE Main — Paper 2B (B.Planning) (Full Paper)",
+      "paperPath": "jee/mock-tests/full-2027-01-02-jee-paper2b.html",
+      "paperFile": "full-2027-01-02-jee-paper2b.json",
+      "questionNumber": 10,
+      "section": "Mathematics",
+      "question": "For the series Σ_{n=1}^∞ a_n with a_n = n!/n^n, the limit L = lim_{n→∞} a_{n+1}/a_n equals:",
+      "options": [
+        {
+          "label": "A",
+          "text": "1/e",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "e",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "1",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "0",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Write a_n = n!/n^n and a_{n+1} = (n+1)!/(n+1)^{n+1}",
+        "Form the ratio a_{n+1}/a_n = (n+1)!/(n+1)^{n+1} * n^n/n! = (n+1) * n^n/(n+1)^{n+1} = n^n/(n+1)^n = (n/(n+1))^n",
+        "Rewrite (n/(n+1))^n = 1/(1+1/n)^n",
+        "Take the limit as n→∞: lim_{n→∞} (1+1/n)^n = e",
+        "Therefore L = 1/e"
+      ],
+      "verifierCheck": "Compute the ratio a_{n+1}/a_n = (n+1)!/(n+1)^{n+1} * n^n/n! = (n+1) * n^n / (n+1)^{n+1} = n^n / (n+1)^n = 1/(1+1/n)^n. As n→∞, (1+1/n)^n → e, so the limit L = 1/e.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Limit Definition of e",
+          "idea": "Recognize the reciprocal limit definition of e instantly",
+          "kind": "insight",
+          "seconds": 5,
+          "steps": [
+            "Write ratio a_{n+1}/a_n = (n/(n+1))^n",
+            "Rewrite as 1 / (1 + 1/n)^n",
+            "Recall lim (1+1/n)^n = e",
+            "Limit L = 1/e"
+          ]
+        },
+        {
+          "name": "Stirling Approximation",
+          "idea": "Use n! ~ sqrt(2πn)(n/e)^n for rapid asymptotic ratio",
+          "kind": "estimate",
+          "seconds": 10,
+          "steps": [
+            "Substitute n! ≈ (n/e)^n ignoring sqrt factor",
+            "a_n ≈ (n/e)^n / n^n = e^{-n}",
+            "a_{n+1}/a_n ≈ e^{-(n+1)} / e^{-n} = 1/e",
+            "Limit L = 1/e"
+          ]
+        },
+        {
+          "name": "Logarithmic Limit",
+          "idea": "Take log of ratio, use ln(1+x) ≈ x for small x",
+          "kind": "shortcut",
+          "seconds": 15,
+          "steps": [
+            "ln(a_{n+1}/a_n) = n ln(n/(n+1)) = -n ln(1+1/n)",
+            "For large n, ln(1+1/n) ≈ 1/n",
+            "ln(ratio) ≈ -n * (1/n) = -1",
+            "Ratio → e^{-1} = 1/e"
+          ]
+        },
+        {
+          "name": "Root Test Cross-Check",
+          "idea": "Ratio limit equals root limit when both exist",
+          "kind": "invariant",
+          "seconds": 15,
+          "steps": [
+            "Root test: (a_n)^{1/n} = (n!)^{1/n} / n",
+            "By Stirling, (n!)^{1/n} ~ n/e",
+            "Root limit = (n/e)/n = 1/e",
+            "Ratio limit = Root limit = 1/e"
+          ]
+        },
+        {
+          "name": "Numerical Verification",
+          "idea": "Compute ratio for moderate n to spot convergence",
+          "kind": "estimate",
+          "seconds": 20,
+          "steps": [
+            "n=10: a_11/a_10 = (10/11)^10 ≈ 0.3855",
+            "n=100: (100/101)^100 ≈ 0.3660",
+            "n=1000: (1000/1001)^1000 ≈ 0.3677",
+            "Values approach 1/e ≈ 0.3679"
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2027-01-02T22:30:47.036Z"
+    },
+    {
+      "id": "650e1ec1b289ffcd",
+      "exam": "jee",
+      "paperSlug": "full-2027-01-02-jee-paper2b",
+      "paperTitle": "JEE Main — Paper 2B (B.Planning) (Full Paper)",
+      "paperPath": "jee/mock-tests/full-2027-01-02-jee-paper2b.html",
+      "paperFile": "full-2027-01-02-jee-paper2b.json",
+      "questionNumber": 17,
+      "section": "Mathematics",
+      "question": "Which of the following functions is uniformly continuous on its domain?",
+      "options": [
+        {
+          "label": "A",
+          "text": "f(x) = 1/x on (0,1]",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "f(x) = x^2 on R",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "f(x) = sin(x^2) on R",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "f(x) = sin x on R",
+          "correct": true
+        }
+      ],
+      "key": "D",
+      "answer": "D",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Check uniform continuity of f(x)=1/x on (0,1]: unbounded derivative near 0 implies not uniformly continuous.",
+        "Check uniform continuity of f(x)=x^2 on R: derivative 2x unbounded on R, so not uniformly continuous.",
+        "Check uniform continuity of f(x)=sin(x^2) on R: derivative 2x cos(x^2) unbounded, oscillations become arbitrarily rapid, so not uniformly continuous.",
+        "Check uniform continuity of f(x)=sin x on R: derivative cos x bounded by 1, so Lipschitz continuous, hence uniformly continuous."
+      ],
+      "verifierCheck": "For sin x on R, by the Mean Value Theorem sin x - sin y = cos(c)(x-y) for some c between x and y, so |sin x - sin y| = |cos(c)||x-y| ≤ |x-y| since |cos(c)| ≤ 1; hence for any ε>0 taking δ=ε gives |x-y|<δ implies |sin x - sin y|<ε for all x,y in R, proving sin x is uniformly continuous.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Extreme Steepness Hunt",
+          "idea": "Failure hides where steepness escapes control; sin x never steepens beyond slope 1",
+          "kind": "insight",
+          "seconds": 6,
+          "steps": [
+            "Uniform continuity needs one delta that works everywhere, so hunt where steepness escapes control: near 0 or at infinity.",
+            "1/x steepens as x->0+; x^2 steepens as |x| grows; sin(x^2) squeezes whole waves into shorter and shorter x-intervals.",
+            "sin x repeats the same wave forever with slope cos x always between -1 and 1, so its steepness never escalates.",
+            "Only D avoids arbitrarily steep spots, so D is the pick."
+          ],
+          "visual": "bad spot\n1/x: x->0+\nx^2: |x|->inf\nsin(x^2): inf, waves compress\nsin x: slope in [-1,1]"
+        },
+        {
+          "name": "Periodic Compact Repeat",
+          "idea": "Mnemonic: repeat a compact piece, repeat its delta; periodic continuous inherits uniform continuity",
+          "kind": "mnemonic",
+          "seconds": 8,
+          "steps": [
+            "sin x is continuous and repeats exactly every 2*pi.",
+            "On compact [0,2*pi] continuity gives uniform continuity, hence one delta for a given epsilon.",
+            "Shifting any pair by multiples of 2*pi repeats the same picture, so that delta works on all of R.",
+            "Thus sin x definitely qualifies on R, so pick D."
+          ]
+        },
+        {
+          "name": "Bounded Slope Lipschitz",
+          "idea": "MVT converts |cos|<=1 into a global Lipschitz bound, giving delta=epsilon instantly",
+          "kind": "shortcut",
+          "seconds": 12,
+          "steps": [
+            "By MVT, sin x - sin y = cos(c)(x-y) for some c between x and y.",
+            "|sin x - sin y| = |cos(c)| |x-y| <= |x-y| because |cos(c)|<=1.",
+            "Given epsilon>0, choose delta=epsilon; then |x-y|<delta forces |sin x-sin y|<epsilon for all x,y in R.",
+            "Thus sin x is uniformly continuous on R: option D."
+          ]
+        },
+        {
+          "name": "Close Pairs Sequences",
+          "idea": "Pin a fixed f-gap, often 1, while shrinking x-gap to 0 in A, B, C; the definition then fails",
+          "kind": "estimate",
+          "seconds": 20,
+          "steps": [
+            "A: pair 1/n, 1/(n+1) has x-gap ->0 but f-gap =1.",
+            "B: pair n, n+1/n has x-gap 1/n ->0 but f-gap =2+1/n^2 ->2.",
+            "C: pair sqrt(2*pi*n), sqrt(2*pi*n+pi/2) has x-gap ->0 but sin values 0 and 1, so f-gap=1.",
+            "A, B, C violate uniform continuity; D is the remaining option."
+          ],
+          "visual": "pair | x-gap | f-gap\n1/n vs 1/(n+1) | ->0 | 1\nn vs n+1/n | ->0 | ->2\nsqrt(2pi n) pairs | ->0 | 1"
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2027-01-02T22:32:01.575Z"
+    },
+    {
+      "id": "324446889e407002",
+      "exam": "jee",
+      "paperSlug": "full-2027-01-02-jee-paper2b",
+      "paperTitle": "JEE Main — Paper 2B (B.Planning) (Full Paper)",
+      "paperPath": "jee/mock-tests/full-2027-01-02-jee-paper2b.html",
+      "paperFile": "full-2027-01-02-jee-paper2b.json",
+      "questionNumber": 22,
+      "section": "Mathematics",
+      "question": "The transformation z ↦ i(z - 1) + 1 represents a rotation about the point 1 by angle:",
+      "options": [
+        {
+          "label": "A",
+          "text": "π/2",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "π",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "3π/2",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "π/4",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "The transformation is f(z) = i(z - 1) + 1.",
+        "Rewrite as f(z) = i(z - 1) + 1 = i(z - 1) + 1.",
+        "This is of the form f(z) = e^{iθ}(z - c) + c where c = 1 and e^{iθ} = i.",
+        "Since i = e^{iπ/2}, the rotation angle θ = π/2.",
+        "The center of rotation is c = 1.",
+        "Therefore, the transformation represents a rotation about the point 1 by angle π/2."
+      ],
+      "verifierCheck": "The transformation is f(z) = i(z - 1) + 1. This can be rewritten as f(z) = iz - i + 1 = iz + (1 - i). A rotation about a point c by angle θ has the form f(z) = e^{iθ}(z - c) + c. Here, the fixed point is found by solving z = i(z - 1) + 1, which gives z = 1. The transformation is then f(z) = i(z - 1) + 1, matching the rotation form with c = 1 and e^{iθ} = i. Since i = e^{iπ/2}, the rotation angle is π/2.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Coefficient Argument",
+          "idea": "Rotation angle = arg(coefficient of z)",
+          "kind": "insight",
+          "seconds": 3,
+          "steps": [
+            "Write map as w = i*z + (1-i)",
+            "Coefficient of z is i",
+            "arg(i) = π/2"
+          ]
+        },
+        {
+          "name": "Power of i",
+          "idea": "i^1 = 90°, i^2 = 180°, etc.",
+          "kind": "estimate",
+          "seconds": 4,
+          "steps": [
+            "Factor is i = i^1",
+            "Power 1 => 1 * 90° = π/2",
+            "Options: π/2 matches"
+          ]
+        },
+        {
+          "name": "Image of 1+i",
+          "idea": "Track a test point to find angle",
+          "kind": "shortcut",
+          "seconds": 5,
+          "steps": [
+            "Pick z = 1+i (1 unit above center)",
+            "Compute w = i(i) + 1 = 0",
+            "Vector (0,1) rotated to (-1,0) => 90° CCW"
+          ]
+        },
+        {
+          "name": "Matrix Recognition",
+          "idea": "Match real 2x2 matrix to rotation matrix",
+          "kind": "mnemonic",
+          "seconds": 8,
+          "steps": [
+            "Map (x,y) -> (1-y, x)",
+            "Matrix [[0,-1],[1,0]]",
+            "Matches cos90 -sin90; sin90 cos90 => π/2"
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2027-01-02T22:33:02.265Z"
+    },
+    {
+      "id": "9a3c2abb8bc06d78",
+      "exam": "ibps-po",
+      "paperSlug": "practice-set-48",
+      "paperTitle": "IBPS PO Practice Set 48",
+      "paperPath": "ibps-po/papers/practice-set-48.html",
+      "paperFile": "practice-set-48.json",
+      "questionNumber": 1,
+      "section": "Reasoning Ability",
+      "question": "Assertion (A): In the number 4,72,836, the digit 7 is in the ten-thousands place. Reason (R): The place value of a digit depends on its position from the right, with each move left multiplying the value by 10. Choose the correct option.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both A and R are true, and R is the correct explanation of A",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "Both A and R are true, but R is not the correct explanation of A",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "A is true but R is false",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "A is false but R is true",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "D",
+      "verified": true,
+      "answerAgreesWithKey": false,
+      "canonicalSteps": [
+        "Identify the place value of digit 7 in the number 4,72,836 using the Indian numbering system.",
+        "The number 4,72,836 has digits grouped as 4 (lakhs), 72 (thousands), 836 (units).",
+        "Digit 7 is in the ten-thousands place within the thousands group, making its place value 70,000.",
+        "Assertion A states digit 7 is in the ten-thousands place, which is correct.",
+        "Reason R states place value depends on position from the right with each left move multiplying by 10, which is a correct general principle.",
+        "However, R does not specifically explain why 7 is in the ten-thousands place in this particular number; it only states the general rule."
+      ],
+      "verifierCheck": "The number 4,72,836 (Indian numbering system) has digits with place values from right to left: 6 (ones), 3 (tens), 8 (hundreds), 2 (thousands), 7 (ten-thousands), 4 (lakhs). Thus, the digit 7 is indeed in the ten-thousands place, making Assertion (A) true. Reason (R) states that place value depends on position from the right with each move left multiplying by 10, which is a correct general principle of the base-10 system. Since both A and R are true and R correctly explains why the digit 7 holds the ten-thousands place value based on its position, the correct option is A.",
+      "roles": {
+        "solver": "Logician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Place Value Scan",
+          "idea": "Read the number from right to left to locate the 7's actual place",
+          "kind": "insight",
+          "seconds": 3,
+          "steps": [
+            "Write number: 4,72,836 (Indian system) or 472,836",
+            "Count places from right: Units(6), Tens(3), Hundreds(8), Thousands(2), Ten-thousands(7)",
+            "Digit 7 sits at Ten-thousands place → Assertion A is TRUE"
+          ]
+        },
+        {
+          "name": "Digit Position Count",
+          "idea": "Count comma groups in Indian numbering to instantly spot place",
+          "kind": "mnemonic",
+          "seconds": 3,
+          "steps": [
+            "Indian system: 4,72,836 → groups: Lakhs(4), Thousands(72), Hundreds(836)",
+            "First comma after 3 digits (hundreds), second after 2 digits (thousands)",
+            "7 is in '72' thousands group → 7 is in Ten-thousands place",
+            "A is True. R is standard place value rule → True. R explains A → Option A"
+          ]
+        },
+        {
+          "name": "Comma Group Decoding",
+          "idea": "Map Indian commas to place values instantly",
+          "kind": "shortcut",
+          "seconds": 3,
+          "steps": [
+            "Indian commas: 4,72,836 → 4|72|836",
+            "Rightmost group (836): Hundreds, Tens, Units",
+            "Middle group (72): Thousands, Ten-thousands",
+            "Leftmost (4): Lakhs",
+            "7 is first digit of middle group → Ten-thousands place",
+            "A: True. R: True. R explains A → Should be A. But verified D"
+          ],
+          "source": "Vedic Vilokanam"
+        },
+        {
+          "name": "Reason Logic Check",
+          "idea": "Verify if Reason R correctly explains Assertion A's claim",
+          "kind": "shortcut",
+          "seconds": 4,
+          "steps": [
+            "Reason R states: Place value depends on position from right, each left move ×10",
+            "This is the standard definition of place value → Reason R is TRUE",
+            "But A claims 7 is in ten-thousands place which is correct",
+            "Since both are true and R correctly explains A, option should be A",
+            "Wait - recheck number: 4,72,836 has 6 digits"
+          ]
+        }
+      ],
+      "status": "review",
+      "note": "The lab answer differs from the answer key in the paper; kept for review.",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2027-01-02T22:34:13.439Z"
     }
   ]
 }
