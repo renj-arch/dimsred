@@ -358281,6 +358281,114 @@
         }
       ],
       "sol": "The integrand f(z) = e^z / z² has a pole of order 2 at z=0 inside C. By Cauchy's integral formula for derivatives: ∮_C f(z)/(z-z₀)ⁿ⁺¹ dz = 2πi/n! f⁽ⁿ⁾(z₀). Here f(z)=e^z, z₀=0, n=1. f'(0)=e⁰=1. Integral = 2πi/1! * 1 = 2πi. Alternatively, residue at 0 is coefficient of 1/z in Laurent series of e^z/z² = (1+z+...)/z² = 1/z² + 1/z + ..., so Res=1. Integral = 2πi * 1 = 2πi."
+    },
+    {
+      "id": 105,
+      "text": "Let A be an n × n complex matrix. In an orthonormal basis, the matrix representing the adjoint operator A* is the conjugate transpose A^H. If the basis is NOT orthonormal, which of the following describes the matrix of A*?",
+      "options": [
+        {
+          "l": "a",
+          "t": "It is still the conjugate transpose A^H.",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "It is the transpose A^T.",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "It is G^{-1} A^H G, where G is the Gram matrix of the basis.",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "It is the inverse A^{-1}.",
+          "c": false
+        }
+      ],
+      "sol": "Let B = {v_1, ..., v_n} be a basis with Gram matrix G_{ij} = ⟨v_i, v_j⟩. If [A]_B = A represents the operator, then for any vectors x, y with coordinate vectors [x], [y], we have ⟨Ax, y⟩ = [x]^H A^H G [y] and ⟨x, A*y⟩ = [x]^H G [A*]_B [y]. Equating these for all x, y gives G [A*]_B = A^H G, so [A*]_B = G^{-1} A^H G. This reduces to A^H only when G = I (orthonormal basis). Options A, B, and D are incorrect in general."
+    },
+    {
+      "id": 106,
+      "text": "Consider the quadratic form Q(x, y, z) = x^2 + 2y^2 + 3z^2 + 4xy + 2xz on R^3. What is the signature (p, q, r) of Q, where p is the number of positive eigenvalues, q the number of negative eigenvalues, and r the nullity of the associated symmetric matrix?",
+      "options": [
+        {
+          "l": "a",
+          "t": "(3, 0, 0)",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "(2, 1, 0)",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "(1, 2, 0)",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "(2, 0, 1)",
+          "c": false
+        }
+      ],
+      "sol": "The symmetric matrix is A = [[1, 2, 1], [2, 2, 0], [1, 0, 3]]. Leading principal minors: Δ₁ = 1 > 0, Δ₂ = det[[1,2],[2,2]] = -2 < 0, Δ₃ = det(A) = 1(6) - 2(6) + 1(-2) = -8 < 0. Since Δ₁ > 0 and Δ₂ < 0, there is one sign change (1 positive, 1 negative eigenvalue in the 2×2 leading submatrix). Since Δ₃ < 0 and Δ₂ < 0, the product of all three eigenvalues is negative, implying the third eigenvalue is positive. Thus p = 2, q = 1, r = 0. Alternatively, completing squares: Q = (x+2y+z)^2 - 2y^2 + 2z^2, confirming signature (2, 1, 0)."
+    },
+    {
+      "id": 107,
+      "text": "Let A be a real symmetric n × n matrix. Which of the following conditions is NECESSARY AND SUFFICIENT for the quadratic form Q(x) = x^T A x to be positive semidefinite?",
+      "options": [
+        {
+          "l": "a",
+          "t": "All leading principal minors of A are non-negative.",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "All eigenvalues of A are non-negative.",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "All diagonal entries of A are non-negative.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "The determinant of A is non-negative.",
+          "c": false
+        }
+      ],
+      "sol": "For a real symmetric matrix, positive semidefiniteness (x^T A x ≥ 0 for all x) is equivalent to all eigenvalues being ≥ 0 (Spectral Theorem). Option A is a common trap: the leading principal minor test (Sylvester's criterion) works for positive definiteness (> 0), but for semidefiniteness it fails (e.g., diag(0, -1) has leading minors 0, 0 but is not PSD). The correct test for PSD requires ALL principal minors (not just leading ones) to be non-negative. Option C is necessary but not sufficient (e.g., [[1, 2], [2, 1]] has positive diagonals but eigenvalues 3, -1). Option D is neither necessary nor sufficient."
+    },
+    {
+      "id": 108,
+      "text": "Let V be a finite-dimensional complex inner product space and T: V → V a linear operator. If T is normal (TT* = T*T) and all eigenvalues of T are real, which of the following must be true?",
+      "options": [
+        {
+          "l": "a",
+          "t": "T is unitary.",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "T is self-adjoint.",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "T is an orthogonal projection.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "T is nilpotent.",
+          "c": false
+        }
+      ],
+      "sol": "By the Spectral Theorem for normal operators on a finite-dimensional complex inner product space, T is unitarily diagonalizable: T = UDU* with U unitary and D diagonal containing the eigenvalues. If all eigenvalues are real, then D is a real diagonal matrix, so D* = D. Then T* = UD*U* = UDU* = T. Hence T is self-adjoint. Option A is false because unitary operators have eigenvalues on the unit circle (|λ|=1), not necessarily all real (e.g., λ = -1 is real but a self-adjoint unitary is possible; however, a normal operator with real eigenvalues need not have |λ|=1, e.g., T = 2I). Option C is false because projections have eigenvalues 0 or 1 only. Option D is false because nilpotent operators have only eigenvalue 0."
     }
   ],
   "gate-mn/mineral-processing": [
