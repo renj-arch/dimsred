@@ -306,13 +306,37 @@
   {
    "file": "upsc/course/gs/lesson-general-science.html",
    "quote": "Inelastic (KE not conserved, objects may stick — coefficient of restitution e 1)",
-   "problem": "The coefficient of restitution for inelastic collisions is stated as 'e 1' which is a typographical error; it should be 'e < 1' (or 0 < e < 1) for inelastic and 'e = 0' for perfectly inelastic.",
+   "problem": "The coefficient of restitution for inelastic collisions is stated as 'e 1' which is a typographical error; it should be '0 < e < 1'.",
    "correction": "Inelastic (KE not conserved, objects may stick — coefficient of restitution 0 < e < 1)",
    "kind": "wrong",
    "confidence": "high",
-   "passes": 2,
+   "passes": 3,
    "verified": true,
-   "verifierReason": "Coefficient of restitution for inelastic collisions is 0 ≤ e < 1; 'e 1' is a clear typo.",
+   "verifierReason": "'e 1' is a garbled inequality (operator stripped); inelastic means e<1. Note perfectly inelastic/sticking is e=0, so '0 ≤ e < 1' is safer than '0 < e < 1'.",
+   "applied": false
+  },
+  {
+   "file": "upsc/course/gs/lesson-general-science.html",
+   "quote": "Archimedes' Principle (c. 250 BCE): A body immersed in a fluid experiences an upward buoyant force equal to the weight of the displaced fluid. Archimedes' Principle (c. 250 BCE): A body immersed in a ",
+   "problem": "The definition of Archimedes' Principle is duplicated verbatim in the same paragraph.",
+   "correction": "Archimedes' Principle (c. 250 BCE): A body immersed in a fluid experiences an upward buoyant force equal to the weight of the displaced fluid.",
+   "kind": "wrong",
+   "confidence": "high",
+   "passes": 1,
+   "verified": true,
+   "verifierReason": "Archimedes' Principle sentence is repeated verbatim in the quote; deleting the duplicate is harmless and the c. 250 BCE date/statement is correct.",
+   "applied": false
+  },
+  {
+   "file": "upsc/course/gs/lesson-general-science.html",
+   "quote": "Efficiency η = 1 − T_C/T_H (always 1)",
+   "problem": "The parenthetical '(always 1)' is factually incorrect; Carnot efficiency is strictly less than 1 for any finite temperature difference.",
+   "correction": "Efficiency η = 1 − T_C/T_H (always < 1)",
+   "kind": "wrong",
+   "confidence": "high",
+   "passes": 3,
+   "verified": true,
+   "verifierReason": "'always 1' is an error ('<' lost): Carnot efficiency η = 1 − T_C/T_H is strictly less than 1 for finite T_H > T_C > 0.",
    "applied": false
   },
   {
