@@ -64771,13 +64771,559 @@
       "solution": "Correct answer: 77.14.",
       "source": "course",
       "lesson": "nda/course/maths/lesson-vector-statistics.html"
+    },
+    {
+      "section": "Mathematics",
+      "text": "Assertion (A): The function f(x) = x³ - 3x² + 4 is strictly increasing on the interval (2, ∞). Reason (R): The derivative f'(x) = 3x² - 6x is positive for all x > 2.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both A and R are true and R is the correct explanation of A",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "Both A and R are true but R is NOT the correct explanation of A",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "A is true but R is false",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "A is false but R is true",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Factor derivative mentally: f'(x) = 3x(x-2). For x > 2, both factors positive ⇒ f'(x) > 0. R is true and directly explains A (standard calculus theorem). Option A. Full solution: f(x) = x³ - 3x² + 4 f'(x) = 3x² - 6x = 3x(x - 2) Critical points: x = 0, 2. Sign analysis: For x > 2, x > 0 and (x-2) > 0 ⇒ f'(x) > 0. By the first derivative test, f is strictly increasing on (2, ∞). Assertion A is true. Reason R correctly states f'(x) > 0 for x > 2, which is the standard sufficient condition for strict increase. Hence R correctly explains A.",
+      "topic": "Differential Calculus",
+      "difficulty": "medium",
+      "variant": "assertion-reason",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2027-01-02T12:22:34.121Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 1890,
+      "q": 1780
+    },
+    {
+      "section": "Mathematics",
+      "text": "Match the differential equations in Column I with their respective integrating factors in Column II. Column I P. dy/dx + y tan x = sin 2x Q. x dy/dx + y = x² log x R. dy/dx + (2/x)y = x² S. dy/dx - y = e^x Column II 1. x 2. sec x 3. x² 4. e^{-x}",
+      "options": [
+        {
+          "label": "A",
+          "text": "P-2, Q-1, R-3, S-4",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "P-1, Q-2, R-3, S-4",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "P-2, Q-3, R-1, S-4",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "P-3, Q-1, R-2, S-4",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Use standard IF formulas mentally. P: P(x)=tan x ⇒ IF = e^{∫tan x dx} = e^{ln|sec x|} = sec x → 2. Q: Divide by x: dy/dx + (1/x)y = x log x ⇒ IF = e^{∫1/x dx} = x → 1. R: P(x)=2/x ⇒ IF = e^{∫2/x dx} = e^{2ln x} = x² → 3. S: P(x)=-1 ⇒ IF = e^{∫-1 dx} = e^{-x} → 4. Sequence: 2,1,3,4 ⇒ Option A. Full solution: For linear ODE dy/dx + P(x)y = Q(x), IF = e^{∫P(x)dx}. P: P(x) = tan x. ∫tan x dx = ln|sec x|. IF = sec x. (Matches 2) Q: Rewrite as dy/dx + (1/x)y = x log x. P(x) = 1/x. ∫1/x dx = ln x. IF = x. (Matches 1) R: P(x) = 2/x. ∫2/x dx = 2 ln x = ln x². IF = x². (Matches 3) S: P(x) = -1. ∫-1 dx = -x. IF = e^{-x}. (Matches 4) Correct matching: P-2, Q-1, R-3, S-4.",
+      "topic": "Differential Equations",
+      "difficulty": "hard",
+      "variant": "match",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2027-01-02T12:22:38.084Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 1891,
+      "q": 1781
+    },
+    {
+      "section": "Mathematics",
+      "text": "Let $f(x) = \\int_0^x (t^2 - 4t + 3) \\, dt$ for $x \\in [0, 4]$. Consider the following statements: I. $f(x)$ has exactly one local maximum in $(0, 4)$. II. The absolute minimum value of $f(x)$ on $[0, 4]$ is $0$. III. $f(x)$ is strictly decreasing on $(1, 3)$. How many of the above statements are correct?",
+      "options": [
+        {
+          "label": "A",
+          "text": "0",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "1",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "2",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "3",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Use the Fundamental Theorem of Calculus. $f'(x) = x^2 - 4x + 3 = (x-1)(x-3)$. Roots at 1, 3. Sign of $f'$: $(+, -, +)$. So $x=1$ is local max, $x=3$ is local min. $f(0)=0$. $f(3) = \\int_0^3 (t-1)(t-3)dt < 0$ (area below axis). So absolute min is negative, not 0. Statement I true, II false, III true. Answer is 2.",
+      "topic": "Application of Integrals / Derivatives",
+      "difficulty": "medium",
+      "variant": "how-many",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2027-01-02T12:24:34.949Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 1892,
+      "q": 1782
+    },
+    {
+      "section": "Mathematics",
+      "text": "Let $\\vec{a}, \\vec{b}, \\vec{c}$ be three non-zero vectors such that $\\vec{a} \\times \\vec{b} = \\vec{b} \\times \\vec{c} = \\vec{c} \\times \\vec{a} \\neq \\vec{0}$. Which of the following statements is/are ALWAYS true? 1. $\\vec{a}, \\vec{b}, \\vec{c}$ are coplanar. 2. $\\vec{a} + \\vec{b} + \\vec{c} = \\vec{0}$. 3. The projection of $\\vec{a}$ on $\\vec{b}$ is equal to the projection of $\\vec{b}$ on $\\vec{a}$. 4. $\\vec{a} \\cdot \\vec{b} = \\vec{b} \\cdot \\vec{c} = \\vec{c} \\cdot \\vec{a}$.",
+      "options": [
+        {
+          "label": "A",
+          "text": "1",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "2",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "3",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "4",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Given $\\vec{a} \\times \\vec{b} = \\vec{b} \\times \\vec{c}$. Then $\\vec{a} \\times \\vec{b} - \\vec{b} \\times \\vec{c} = \\vec{0} \\Rightarrow \\vec{a} \\times \\vec{b} + \\vec{c} \\times \\vec{b} = (\\vec{a} + \\vec{c}) \\times \\vec{b} = \\vec{0}$. So $\\vec{a} + \\vec{c}$ is parallel to $\\vec{b}$. Similarly $\\vec{a} + \\vec{b} \\parallel \\vec{c}$ and $\\vec{b} + \\vec{c} \\parallel \\vec{a}$. This implies $\\vec{a} + \\vec{b} + \\vec{c} = \\vec{0}$ (Statement 2 True). Since sum is zero, they are coplanar (Statement 1 True). From $\\vec{a} + \\vec{b} + \\vec{c} = 0$, dot with $\\vec{a}$: $a^2 + \\vec{a}\\cdot\\vec{b} + \\vec{c}\\cdot\\vec{a} = 0$. Dot with $\\vec{b}$: $\\vec{a}\\cdot\\vec{b} + b^2 + \\vec{b}\\cdot\\vec{c} = 0$. Not necessarily equal dot products unless magnitudes equal. Statement 4 False. Projection of $\\vec{a}$ on $\\vec{b}$ is $\\frac{\\vec{a}\\cdot\\vec{b}}{|b|}$. Projection of $\\vec{b}$ on $\\vec{a}$ is $\\frac{\\vec{a}\\cdot\\vec{b}}{|a|}$. Equal only if $|a|=|b|$. Not given. Statement 3 False. So only 2 statements (1 and 2) are always true. Answer 2.",
+      "topic": "Vector Algebra",
+      "difficulty": "hard",
+      "variant": "how-many",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2027-01-02T12:25:03.634Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 1893,
+      "q": 1783
+    },
+    {
+      "section": "Mathematics",
+      "text": "Consider the following statements regarding the function $f(x) = \\frac{x^3}{3} - x^2 + 1$ defined on the interval $[-1, 3]$: I. The absolute maximum value of $f(x)$ is attained at exactly one point. II. The absolute minimum value of $f(x)$ is $-\\frac{1}{3}$. III. $f(x)$ has exactly one point of inflection in $(-1, 3)$. How many of the above statements are correct?",
+      "options": [
+        {
+          "label": "A",
+          "text": "0",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "1",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "2",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "3",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Evaluate $f(x)$ at critical points and endpoints only. $f'(x)=x^2-2x=x(x-2) \\Rightarrow$ critical points $x=0, 2$. Endpoints $x=-1, 3$. Compute $f(-1)=-\\frac{1}{3}$, $f(0)=1$, $f(2)=-\\frac{1}{3}$, $f(3)=1$. Absolute max is $1$ (at $x=0, 3$) $\\Rightarrow$ Statement I is FALSE (two points). Absolute min is $-\\frac{1}{3}$ $\\Rightarrow$ Statement II is TRUE. $f''(x)=2x-2=0 \\Rightarrow x=1$ (inflection) $\\Rightarrow$ Statement III is TRUE. Total correct = 2.",
+      "topic": "Application of Derivatives (Maxima/Minima/Inflection)",
+      "difficulty": "medium",
+      "variant": "how-many",
+      "source": "model",
+      "model": "Inferdex inferdex/deepseek-v4.1-flash-1214-batch:free",
+      "generatedAt": "2027-01-02T12:26:02.122Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 1894,
+      "q": 1784
+    },
+    {
+      "section": "Mathematics",
+      "text": "Assertion (A): The differential equation of all circles passing through the origin and having their centres on the x-axis is $y^2 = x^2 + 2xy \\frac{dy}{dx}$. Reason (R): The general equation of such circles is $x^2 + y^2 - 2ax = 0$ where $a$ is an arbitrary constant, and eliminating $a$ yields the given differential equation.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both A and R are true and R is the correct explanation of A.",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "Both A and R are true but R is NOT the correct explanation of A.",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "A is true but R is false.",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "A is false but R is true.",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Verify the general equation in R. Centre $(a,0)$, radius $|a|$ $\\Rightarrow (x-a)^2+y^2=a^2 \\Rightarrow x^2+y^2-2ax=0$. Correct. Differentiate: $2x+2yy'-2a=0 \\Rightarrow a=x+yy'$. Substitute back: $x^2+y^2-2x(x+yy')=0 \\Rightarrow y^2-x^2-2xyy'=0 \\Rightarrow y^2=x^2+2xyy'$. Matches A exactly. R correctly explains the derivation of A.",
+      "topic": "Differential Equations (Formation)",
+      "difficulty": "medium",
+      "variant": "assertion-reason",
+      "source": "model",
+      "model": "Inferdex inferdex/deepseek-v4.1-flash-1214-batch:free",
+      "generatedAt": "2027-01-02T12:26:09.597Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 1895,
+      "q": 1785
+    },
+    {
+      "section": "Mathematics",
+      "text": "Match the equations/conditions in Column I with the corresponding geometric locus/nature in Column II. Column I P. $|z - 2| + |z + 2| = 6$ Q. $|z - 2| - |z + 2| = 4$ R. $\\arg\\left(\\frac{z-2}{z+2}\\right) = \\frac{\\pi}{2}$ S. $|z - 2| = |z + 2|$ Column II 1. A straight line 2. An ellipse 3. A hyperbola (single branch/ray) 4. A circle (with diameter endpoints $\\pm 2$)",
+      "options": [
+        {
+          "label": "A",
+          "text": "P-2, Q-3, R-4, S-1",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "P-2, Q-3, R-1, S-4",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "P-3, Q-2, R-4, S-1",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "P-2, Q-1, R-4, S-3",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Use standard locus definitions. P: Sum of distances to $(\\pm2,0)$ is constant $6 > 4$ $\\Rightarrow$ Ellipse (2). Q: Difference of distances is constant $4$ (equal to distance between foci) $\\Rightarrow$ Ray/Branch of Hyperbola (3). R: Angle in semicircle is right angle $\\Rightarrow$ Circle with diameter $[-2, 2]$ excluding endpoints (4). S: Equidistant from $(\\pm2,0)$ $\\Rightarrow$ Perpendicular bisector (y-axis), a straight line (1). Match: P-2, Q-3, R-4, S-1.",
+      "topic": "Complex Numbers (Geometric Locus)",
+      "difficulty": "hard",
+      "variant": "match",
+      "source": "model",
+      "model": "Inferdex inferdex/deepseek-v4.1-flash-1214-batch:free",
+      "generatedAt": "2027-01-02T12:26:22.660Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 1896,
+      "q": 1786
+    },
+    {
+      "section": "Mathematics",
+      "text": "Let $f(x) = x^3 - 6x^2 + 9x + 1$. Consider the following statements: I. $f(x)$ has a local maximum at $x=1$ and a local minimum at $x=3$. II. The absolute maximum value of $f(x)$ on the closed interval $[0, 4]$ is $5$. III. The function $g(x) = f(x) - 1$ has exactly three distinct real roots. How many of the above statements are correct?",
+      "options": [
+        {
+          "label": "A",
+          "text": "0",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "1",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "2",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "3",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Find critical points via $f'(x)=3(x-1)(x-3)$. Max at $x=1$ ($f=5$), Min at $x=3$ ($f=1$). Check endpoints: $f(0)=1, f(4)=5$. Abs max is $5$ (at $x=1,4$). Statement I is true. Statement II says 'is 5' (value is correct), so True. For III, $g(x)=x^3-6x^2+9x=x(x-3)^2$. Roots: $0, 3, 3$ (only 2 distinct). Statement III is False. Total correct = 2. Full Solution: $f'(x) = 3x^2 - 12x + 9 = 3(x^2 - 4x + 3) = 3(x-1)(x-3)$. Critical points: $x=1, x=3$. Sign of $f'$: $(-\\infty,1) \\to +$, $(1,3) \\to -$, $(3,\\infty) \\to +$. Thus, Local Max at $x=1$, Local Min at $x=3$. Statement I is **Correct**. $f(1) = 1 - 6 + 9 + 1 = 5$. $f(3) = 27 - 54 + 27 + 1 = 1$. On $[0, 4]$: $f(0)=1$, $f(4)=64 - 96 + 36 + 1 = 5$. Absolute Maximum value = $\\max\\{1, 5, 1, 5\\} = 5$. Statement II is **Correct**. $g(x) = f(x) - 1 = x^3 - 6x^2 + 9x = x(x^2 - 6x + 9) = x(x-3)^2$. Roots of $g(x)=0$ are $x=0$ and $x=3$ (repeated). Distinct real roots = 2. Statement III is **Incorrect**. Number of correct statements = 2.",
+      "topic": "Application of Derivatives",
+      "difficulty": "medium",
+      "variant": "how-many",
+      "source": "model",
+      "model": "Inferdex inferdex/deepseek-v4.1-flash-1214-batch:free",
+      "generatedAt": "2027-01-02T12:30:01.567Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": null,
+      "chartData": null,
+      "id": 1897,
+      "q": 1787
+    },
+    {
+      "section": "Mathematics",
+      "text": "Assertion (A): The lines $\\frac{x-1}{2} = \\frac{y-2}{3} = \\frac{z-3}{4}$ and $\\frac{x-4}{5} = \\frac{y-1}{2} = \\frac{z}{1}$ are coplanar. Reason (R): Two lines $\\vec{r} = \\vec{a_1} + \\lambda \\vec{b_1}$ and $\\vec{r} = \\vec{a_2} + \\mu \\vec{b_2}$ are coplanar if and only if the scalar triple product $[\\vec{a_2} - \\vec{a_1} \\, \\vec{b_1} \\, \\vec{b_2}] = 0$, provided $\\vec{b_1}$ and $\\vec{b_2}$ are not parallel.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both A and R are true and R is the correct explanation of A",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "Both A and R are true but R is NOT the correct explanation of A",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "A is true but R is false",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "A is false but R is true",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Compute the scalar triple product (box product) of the vector joining the points and the two direction vectors. If zero, lines are coplanar (A true). The condition in R is the standard textbook criterion for coplanarity of two lines in vector form (R true, and directly explains A). Step-by-step: Line 1 passes through $A(1,2,3)$ with direction ratios $\\vec{b_1} = (2, 3, 4)$. Line 2 passes through $B(4,1,0)$ with direction ratios $\\vec{b_2} = (5, 2, 1)$. Vector joining A to B: $\\vec{AB} = (3, -1, -3)$. Scalar Triple Product $= [\\vec{AB} \\, \\vec{b_1} \\, \\vec{b_2}]",
+      "topic": "Mathematics",
+      "difficulty": "medium",
+      "variant": "assertion-reason",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2027-01-02T12:32:11.266Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": null,
+      "chartData": null,
+      "id": 1898,
+      "q": 1788
+    },
+    {
+      "section": "Mathematics",
+      "text": "Assertion (A): The area bounded by the curve $y = \\sin x$, the x-axis, and the ordinates $x = 0$ and $x = 2\\pi$ is $0$ square units. Reason (R): For any continuous function $f(x)$ on $[a, b]$, the area bounded by the curve $y = f(x)$, the x-axis, and the lines $x=a, x=b$ is given by $\\int_a^b |f(x)| \\, dx$.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both A and R are true and R is the correct explanation of A.",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "Both A and R are true but R is NOT the correct explanation of A.",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "A is true but R is false.",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "A is false but R is true.",
+          "correct": true
+        }
+      ],
+      "solution": "⚡ Fastest method: The signed integral $\\int_0^{2\\pi} \\sin x \\, dx = 0$. The geometric area requires absolute value: $2 \\int_0^{\\pi} \\sin x \\, dx = 4$. Assertion claims area is 0 (confusing signed integral with area). Reason correctly defines area as integral of modulus. Hence A is false, R is true. Full solution: Assertion (A): The curve $y=\\sin x$ lies above x-axis on $(0, \\pi)$ and below on $(\\pi, 2\\pi)$. Geometric Area = $\\int_0^{\\pi} \\sin x \\, dx + |\\int_{\\pi}^{2\\pi} \\sin x \\, dx| = [-\\cos x]_0^{\\pi} + |[-\\cos x]_{\\pi}^{2\\pi}| = (1+1) + |(-1-1)| = 2 + 2 = 4 \\neq 0$. The value $0$ is the *signed* integral (net area), not the geometric area. Assertion is FALSE. Reason (R): The standard definition of the total geometric area bounded by a curve and the x-axis, where the curve crosses the axis, is indeed the integral of the absolute value of the function, $\\int_a^b |f(x)| dx$. Reason is TRUE. Since A is false and R is true, the correct option is D (index 3).",
+      "topic": "Application of Integrals",
+      "difficulty": "medium",
+      "variant": "assertion-reason",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2027-01-02T12:34:05.921Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 1899,
+      "q": 1789
+    },
+    {
+      "section": "Mathematics",
+      "text": "Match the differential equations in Column I with the nature of their solution curves in Column II. Column I P. $\\frac{dy}{dx} = \\frac{y}{x} + \\tan\\left(\\frac{y}{x}\\right)$ Q. $\\frac{dy}{dx} = -\\frac{x}{y}$ R. $x\\frac{dy}{dx} = 2y$ S. $\\frac{dy}{dx} = \\frac{y}{x}$ Column II 1. Family of circles 2. Family of parabolas 3. Family of straight lines through origin 4. Family of curves given by implicit trigonometric relation",
+      "options": [
+        {
+          "label": "A",
+          "text": "P-4, Q-1, R-2, S-3",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "P-4, Q-2, R-1, S-3",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "P-3, Q-4, R-2, S-1",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "P-1, Q-3, R-4, S-2",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Classify each DE by inspection. P: Homogeneous with $\\tan(y/x)$. Sub $y=vx \\to v+xv' = v + \\tan v \\to \\cot v dv = dx/x \\to \\ln|\\sin v| = \\ln|x|+C \\to \\sin(y/x)=Cx$ (Implicit Trig $\\to$ 4). Q: Separable $y dy = -x dx \\to y^2+x^2=C$ (Circles $\\to$ 1). R: Separable $dy/y = 2 dx/x \\to \\ln y = 2\\ln x + C \\to y=Cx^2$ (Parabolas $\\to$ 2). S: Separable $dy/y = dx/x \\to y=Cx$ (Straight lines through origin $\\to$ 3). Matching: P-4, Q-1, R-2, S-3. Option A (index 0).",
+      "topic": "Differential Equations",
+      "difficulty": "medium",
+      "variant": "match",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2027-01-02T12:34:09.974Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 1900,
+      "q": 1790
+    },
+    {
+      "section": "Mathematics",
+      "text": "Assertion (A): The system of linear equations $x + 2y + 3z = 1$, $2x + 3y + 4z = 2$, $3x + 5y + 7z = 3$ has infinitely many solutions. Reason (R): The determinant of the coefficient matrix is zero and the rank of the augmented matrix equals the rank of the coefficient matrix.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both A and R are true and R is the correct explanation of A",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "Both A and R are true but R is NOT the correct explanation of A",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "A is true but R is false",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "A is false but R is true",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Observe Row3 = Row1 + Row2 for both coefficients and constants (1+2=3, 2+3=5, 3+4=7, 1+2=3). System is consistent and dependent $\\Rightarrow$ Infinite solutions (A true). Det=0 because rows are linearly dependent. Rank(Coeff)=2, Rank(Aug)=2 (R true). R correctly explains A.",
+      "topic": "Matrices and Determinants",
+      "difficulty": "medium",
+      "variant": "assertion-reason",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2027-01-02T12:35:18.291Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 1901,
+      "q": 1791
+    },
+    {
+      "section": "Mathematics",
+      "text": "Let $\\vec{a}, \\vec{b}, \\vec{c}$ be three vectors such that $\\vec{a} + \\vec{b} + \\vec{c} = \\vec{0}$, $|\\vec{a}| = 3$, $|\\vec{b}| = 5$, $|\\vec{c}| = 7$. Let $\\theta$ be the angle between $\\vec{a}$ and $\\vec{b}$. Consider the following statements: I. $\\cos \\theta = -\\frac{1}{2}$. II. The projection of $\\vec{c}$ on $\\vec{a}$ has magnitude $4$. III. The area of the triangle formed by the vectors $\\vec{a}, \\vec{b}, \\vec{c}$ as position vectors of vertices is $\\frac{15\\sqrt{3}}{4}$. How many of the above statements are correct?",
+      "options": [
+        {
+          "label": "A",
+          "text": "0",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "1",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "2",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "3",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Use $\\vec{c} = -(\\vec{a}+\\vec{b})$. Square magnitude: $|\\vec{c}|^2 = |\\vec{a}|^2 + |\\vec{b}|^2 + 2\\vec{a}\\cdot\\vec{b}$. $49 = 9 + 25 + 2(3)(5)\\cos\\theta \\Rightarrow 49 = 34 + 30\\cos\\theta \\Rightarrow 15 = 30\\cos\\theta \\Rightarrow \\cos\\theta = 1/2$. Statement I says $-1/2$ (False). II: Projection of $\\vec{c}$ on $\\vec{a}$ = $\\frac{\\vec{c}\\cdot\\vec{a}}{|\\vec{a}|} = \\frac{-(\\vec{a}+\\vec{b})\\cdot\\vec{a}}{3} = \\frac{-(9 + 15\\cos\\theta)}{3} = \\frac{-(9 + 7.5)}{3} = -5.5$. Magnitude = $5.5 \\neq 4$ (False). III: Area of triangle with sides $|\\vec{a}|=3, |\\vec{b}|=5, |\\vec{c}|=7$. Semi-perimeter $s = 7.5$. Area = $\\sqrt{s(s-a)(s-b)(s-c)} = \\sqrt{7.5 \\times 4.5 \\times 2.5 \\times 0.5} = \\sqrt{\\frac{15}{2} \\times \\frac{9}{2} \\times \\frac{5}{2} \\times \\frac{1}{2}} = \\frac{1}{4}\\sqrt{15 \\times 9 \\times 5} = \\frac{1}{4}\\sqrt{675} = \\frac{15\\sqrt{3}}{4}$. (True). Only III is correct. Count = 1.",
+      "topic": "Vector Algebra",
+      "difficulty": "hard",
+      "variant": "how-many",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2027-01-02T12:35:31.974Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 1902,
+      "q": 1792
+    },
+    {
+      "section": "Mathematics",
+      "text": "Assertion (A): The lines $\\frac{x-1}{2} = \\frac{y-2}{-1} = \\frac{z-3}{1}$ and $\\frac{x-2}{1} = \\frac{y-1}{2} = \\frac{z+1}{-1}$ are skew lines. Reason (R): Two lines in 3D are skew if and only if they are neither parallel nor intersecting, which is equivalent to the scalar triple product $[\\vec{b_1} \\; \\vec{b_2} \\; \\vec{a_2} - \\vec{a_1}] \\neq 0$.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both A and R are true and R is the correct explanation of A",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "Both A and R are true but R is NOT the correct explanation of A",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "A is true but R is false",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "A is false but R is true",
+          "correct": false
+        }
+      ],
+      "solution": "⚡ Fastest method: Compute scalar triple product of direction vectors $\\vec{b_1}=(2,-1,1), \\vec{b_2}=(1,2,-1)$ and connecting vector $\\vec{a_2}-\\vec{a_1}=(1,-1,-2)$. Determinant $= 2(2-2) - (-1)(-1+1) + 1(1+2) = 3 \\neq 0$. Lines are skew. Reason R correctly states the necessary and sufficient condition for skew lines (non-parallel is implicit as triple product $\\neq 0$ implies non-coplanar, hence non-parallel).",
+      "topic": "Three Dimensional Geometry",
+      "difficulty": "hard",
+      "variant": "assertion-reason",
+      "source": "model",
+      "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
+      "generatedAt": "2027-01-02T12:37:03.862Z",
+      "reviewed": false,
+      "imageUrl": null,
+      "tableData": {},
+      "chartData": {},
+      "id": 1903,
+      "q": 1793
     }
   ],
   "generatedPapers": [],
   "modelFill": {
-    "lastRun": "2027-01-01T23:11:32.161Z",
+    "lastRun": "2027-01-02T12:40:31.832Z",
     "model": "NVIDIA NIM nvidia/nemotron-3-ultra-550b-a55b",
-    "added": 15
+    "added": 14
   },
   "dedupe": {
     "lastRun": "2026-11-08T06:03:48.805Z",
