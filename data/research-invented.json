@@ -1,5 +1,5 @@
 {
- "updatedAt": "2027-01-02T00:52:51.660Z",
+ "updatedAt": "2027-01-02T22:02:31.752Z",
  "note": "Original alternative methods for invented questions. Each is checked against the key by an independent call.",
  "methods": {
   "choose the most appropriate sentence that improves the one given below original the stock market crash was a real eye waterer for the traders a the stock market": {
@@ -6347,6 +6347,287 @@
    "answer": "has reduced",
    "verified": true,
    "generatedAt": "2027-01-02T00:52:51.657Z",
+   "model": "hosted"
+  },
+  "six friends arjun bhavna chitra deepak esha and farhan are to be seated around a circular table for a discussion the seats are numbered 1 to 6 clockwise the fol": {
+   "name": "Opposite Pair Deduction",
+   "seconds": 10,
+   "shortcut": "Fix A=3→E=5; F≠2,4 (B adj); F≠1 (A opp B); F=5 or 6; F=6 fails cond3; F=5 works.",
+   "steps": [
+    "Place Arjun at seat 3. By condition 4, Esha sits two seats clockwise → Esha at seat 5.",
+    "Condition 5: Bhavna sits immediately clockwise to the person opposite Farhan. In a 6-seat circle, opposite pairs are (1,4), (2,5), (3,6). Since Arjun is at 3, Farhan cannot be at 6 (else Bhavna at 4, opposite Arjun, violating condition 1). Farhan also cannot be at 2 or 4 (would place Bhavna at 6 or 2, conflicting with Esha at 5 or Arjun at 3). Thus Farhan must be at 1 or 5.",
+    "Test Farhan at 1: Opposite is 4 → Bhavna at 5 (cond 5), but seat 5 is taken by Esha. Contradiction. Therefore Farhan must be at seat 5."
+   ],
+   "answer": "Seat 5",
+   "verified": true,
+   "generatedAt": "2027-01-02T21:42:09.323Z",
+   "model": "hosted"
+  },
+  "a tank can be filled by pipe a in 12 hours and by pipe b in 15 hours a leak at the bottom can empty the full tank in 20 hours all three are opened together afte": {
+   "name": "Fractional Work Segments",
+   "seconds": 10,
+   "shortcut": "Segments: 3h(1/12+1/15-1/20)+2h(1/12-1/20)+Xh(1/12)=1 -> X=7.6h -> Total=12.6h",
+   "steps": [
+    "Calculate work done in 3 phases: Phase 1 (0-3h): All open -> Net rate = 1/12+1/15-1/20 = 1/10 tank/hr. Work = 3/10.",
+    "Phase 2 (3-5h): Leak + Pipe A -> Net rate = 1/12-1/20 = 1/30 tank/hr. Work = 2/30 = 1/15.",
+    "Total work after 5h = 3/10 + 1/15 = 11/30. Remaining = 19/30. Phase 3: Pipe A only (1/12 tank/hr). Time = (19/30)/(1/12) = 7.6h = 7h 36m. Total = 5h + 7h 36m = 12h 36m."
+   ],
+   "answer": "12 hours 36 minutes",
+   "verified": true,
+   "generatedAt": "2027-01-02T21:43:31.489Z",
+   "model": "hosted"
+  },
+  "a railway signalman at a junction initially faces east he receives three successive instructions turn right 90 turn left 180 turn right 45 after executing them ": {
+   "name": "North-based bearing algebra",
+   "seconds": 10,
+   "shortcut": "Net -45° (left) from East: turn 45° anticlockwise from East, pointing up-right = North-East.",
+   "steps": [
+    "Measure bearings clockwise from North: East = 90°.",
+    "Add right turns, subtract left: 90°+90°-180°+45° = 45°.",
+    "45° bearing is halfway North→East, i.e. North-East."
+   ],
+   "answer": "North-East",
+   "verified": true,
+   "generatedAt": "2027-01-02T21:43:55.897Z",
+   "model": "hosted"
+  },
+  "the pradhan mantri awas yojana has sanctioned over 2 crore houses the allocation of funds to the states has been delayed due to procedural bottlenecks": {
+   "name": "Sentiment Polarity Mismatch Check",
+   "seconds": 10,
+   "shortcut": "Positive houses vs delayed funds = opposite tone, pick however; others continue same tone.",
+   "steps": [
+    "Mark clause 1 positive: 2 crore houses sanctioned.",
+    "Mark clause 2 negative: funds delayed.",
+    "Polarity flips, so need contrast connector: however, not cause/addition words."
+   ],
+   "answer": "however",
+   "verified": true,
+   "generatedAt": "2027-01-02T21:44:16.197Z",
+   "model": "hosted"
+  },
+  "choose the pair of words that best fits the two blanks in the given sentence maintaining logical consistency the railway ministry announced that the new vande b": {
+   "name": "Anaphora Reverse Anchor Method",
+   "seconds": 10,
+   "shortcut": "Middle 'reduction' forces blank1 to shrink; cut/slash remain, costs cannot rise -> cut, lower.",
+   "steps": [
+    "Spot middle word 'reduction' - it summarises blank 1, so blank 1 must mean decrease.",
+    "Eliminate increase and extend; only slash and cut fit blank 1.",
+    "A reduction cannot raise costs, so blank 2 is lower, rejecting slash,raise.",
+    "Remaining pair is cut, lower."
+   ],
+   "answer": "cut, lower",
+   "verified": true,
+   "generatedAt": "2027-01-02T21:44:42.494Z",
+   "model": "hosted"
+  },
+  "the committee which was formed last year to review the new agricultural policy has submitted its report yesterday": {
+   "name": "Tense-Adverb Compatibility",
+   "seconds": 10,
+   "shortcut": "'Yesterday' requires simple past; eliminate perfect tenses (has/had) and plural verb (have).",
+   "steps": [
+    "Identify the time marker 'yesterday' which anchors the action in the finished past.",
+    "Rule out present perfect (has/have) and past perfect (had) as they are incompatible with specific past time adverbs.",
+    "Select the simple past form 'submitted' which correctly pairs with the singular subject 'committee'."
+   ],
+   "answer": "submitted its report yesterday",
+   "verified": true,
+   "generatedAt": "2027-01-02T21:45:16.454Z",
+   "model": "hosted"
+  },
+  "in the annual report the chairman highlighted the cause of the revenue shortfall as the abrupt policy reversal": {
+   "name": "Noun Slot Substitution",
+   "seconds": 8,
+   "shortcut": "Replace with 'main' → 'main cause' fits; 'principle cause' fails.",
+   "steps": [
+    "Identify the blank follows 'the' and precedes singular noun 'cause', requiring an adjective.",
+    "Test each option: 'principle' (noun) and 'principled' (adj. meaning moral) create semantic mismatch.",
+    "Only 'principal' (adj. meaning primary) correctly modifies 'cause' to mean 'main reason'."
+   ],
+   "answer": "principal",
+   "verified": true,
+   "generatedAt": "2027-01-02T21:45:47.007Z",
+   "model": "hosted"
+  },
+  "during a festive sale a shopkeeper gives a flat 12 discount on the marked price of a kurta the customer pays 3 520 after the discount what was the marked price ": {
+   "name": "Unitary Discount Method",
+   "seconds": 10,
+   "shortcut": "3520 ÷ 0.88 = 4000 (88% = 3520 → 100% = 4000)",
+   "steps": [
+    "After 12% discount, customer pays 88% of marked price (100% - 12% = 88%).",
+    "Find value of 1%: ₹3,520 ÷ 88 = ₹40.",
+    "Multiply by 100 to get marked price: ₹40 × 100 = ₹4,000."
+   ],
+   "answer": "₹ 4,000",
+   "verified": true,
+   "generatedAt": "2027-01-02T21:46:18.735Z",
+   "model": "hosted"
+  },
+  "in the following series each term consists of a capital letter followed by a symbol find the missing term a c e g": {
+   "name": "Unique Symbol Elimination Route",
+   "seconds": 10,
+   "shortcut": "Letters A,C,E,G +2 give I; symbols never repeat, so reject I#, I$, I& - only I* is new.",
+   "steps": [
+    "Letters A,C,E,G increase by 2, giving I, which matches all options.",
+    "Symbols #, $, %, & are all distinct and never repeated in the series.",
+    "Reject I#, I$ and I& for repeating symbols; only I* has a new symbol."
+   ],
+   "answer": "I*",
+   "verified": true,
+   "generatedAt": "2027-01-02T21:46:49.736Z",
+   "model": "hosted"
+  },
+  "the railway authorities decided to the new timetable after the unexpected delay caused by the monsoon floods": {
+   "name": "Prefix-Suffix Elimination",
+   "seconds": 10,
+   "shortcut": "Only 'implement' fits 'the new timetable' as object; others need 'in', 'that', or no object.",
+   "steps": [
+    "Check transitivity: 'implement' is transitive (takes direct object 'timetable'); 'impend' is intransitive (cannot take object). Eliminate option 3.",
+    "Test preposition needs: 'implicate' requires 'in' (implicate someone *in* something); 'import' requires 'from' (import something *from* somewhere). Sentence has neither. Eliminate options 2 and 4.",
+    "Confirm 'implement' collocates with 'timetable/schedule/plan' meaning 'put into effect'. Select option 1."
+   ],
+   "answer": "implement",
+   "verified": true,
+   "generatedAt": "2027-01-02T21:47:26.690Z",
+   "model": "hosted"
+  },
+  "a shopkeeper sells an article at a profit of 50 on its cost price he also gives a free gift whose cost is 25 of the cost price of the article what is his effect": {
+   "name": "Unit Cost Scaling",
+   "seconds": 10,
+   "shortcut": "SP=1.5C, Outlay=1.25C -> Profit=0.25C = 20% of Outlay",
+   "steps": [
+    "Set Cost Price (CP) of article = 4 units (LCM of denominators 2 and 4 for easy math).",
+    "Selling Price (SP) = 4 + 50% = 6 units. Gift Cost = 25% of 4 = 1 unit.",
+    "Total Outlay = 4 + 1 = 5 units. Profit = 6 - 5 = 1 unit. Profit % = (1/5)*100 = 20%."
+   ],
+   "answer": "20%",
+   "verified": true,
+   "generatedAt": "2027-01-02T21:47:56.673Z",
+   "model": "hosted"
+  },
+  "pipe a can fill a tank in 10 hours pipe b can fill it in 15 hours and pipe c can empty it in 30 hours if all three pipes are opened together how long will it ta": {
+   "name": "Pair opposite pipes first",
+   "seconds": 10,
+   "shortcut": "30L tank: A 3/h + B 2/h - C 1/h = 4/h net; 30/4 = 7.5h",
+   "steps": [
+    "Pair A (+1/10) with C (-1/30): net +1/15 per hour, fills in 15 hours",
+    "This paired unit matches B alone (also 15 hours)",
+    "Two identical 15-hour fillers halve time: 15/2 = 7.5 hours"
+   ],
+   "answer": "7.5 hours",
+   "verified": true,
+   "generatedAt": "2027-01-02T21:48:24.997Z",
+   "model": "hosted"
+  },
+  "two trains start simultaneously from stations p and q 200 km apart and travel towards each other the train from p travels at 30 km h and the train from q travel": {
+   "name": "Ratio Split Meeting Point",
+   "seconds": 12,
+   "shortcut": "Combined 30+70=100 km/h closes 200 km, so ~half total: 2h, eliminate 1.5 and 3.",
+   "steps": [
+    "Speed ratio 30:70 = 3:7; P travels 3 of 10 equal parts",
+    "P's distance to meeting point = 3/10 × 200 km = 60 km",
+    "Time = 60 km ÷ 30 km/h = 2 hours"
+   ],
+   "answer": "2 hours",
+   "verified": true,
+   "generatedAt": "2027-01-02T21:48:46.305Z",
+   "model": "hosted"
+  },
+  "a boat travels 30 km upstream in 3 hours and the same distance downstream in 2 hours what is the speed of the current": {
+   "name": "Average Speed Harmonic Mean",
+   "seconds": 10,
+   "shortcut": "Current = (Downstream - Upstream)/2 = (15-10)/2 = 2.5 km/h",
+   "steps": [
+    "Calculate upstream speed = 30/3 = 10 km/h and downstream speed = 30/2 = 15 km/h",
+    "Boat speed in still water = Harmonic mean of upstream/downstream = 2*10*15/(10+15) = 12 km/h",
+    "Current speed = Downstream speed - Boat speed = 15 - 12 = 2.5 km/h"
+   ],
+   "answer": "2.5 km/h",
+   "verified": true,
+   "generatedAt": "2027-01-02T21:49:19.736Z",
+   "model": "hosted"
+  },
+  "three workers a b and c can complete a piece of work in 12 days 15 days and 20 days respectively when working alone they start together after 2 days b stops wor": {
+   "name": "Fractional Work Summation",
+   "seconds": 10,
+   "shortcut": "Sum fractions: 1/2 + 2/5 + 1/5 = 0.9, 0.1 left at 1/12/day = 1.2 days? Wait, recheck: 1/2+2/5+1/5=0.5+0.4+0.2=1.1? No. 1/2+0.4+0.2=1.1. Erro",
+   "steps": [
+    "Let total work = 60 units (LCM of 12, 15, 20). Efficiencies: A=5, B=4, C=3 units/day.",
+    "Calculate work done in phases: Phase 1 (All 3, 2 days) = (5+4+3)*2 = 24 units. Phase 2 (A & C, 4 days) = (5+3)*4 = 32 units. Total done = 56 units.",
+    "Remaining work = 60 - 56 = 4 units. A's efficiency = 5 units/day. Time required = 4/5 = 0.8 days."
+   ],
+   "answer": "A) 0.8 day",
+   "verified": true,
+   "generatedAt": "2027-01-02T21:50:03.733Z",
+   "model": "hosted"
+  },
+  "in a certain coding system each consonant is replaced by the next letter in the english alphabet while each vowel is replaced by the letter two places ahead usi": {
+   "name": "ASCII Offset Mapping",
+   "seconds": 10,
+   "shortcut": "G+1=H, R+1=S, A+2=C, P+1=Q, E+2=G -> HSCQG",
+   "steps": [
+    "Convert letters to ASCII: G=71, R=82, A=65, P=80, E=69",
+    "Add offset: Consonants +1, Vowels +2 -> 72, 83, 67, 81, 71",
+    "Convert back to chars: H, S, C, Q, G -> HSCQG"
+   ],
+   "answer": "HSCQG",
+   "verified": true,
+   "generatedAt": "2027-01-02T21:56:56.190Z",
+   "model": "hosted"
+  },
+  "the station master asked the clerk to keep the stationary supplies in the platform choose the option that corrects both the homophone and the preposition errors": {
+   "name": "Split Options Flip Test",
+   "seconds": 10,
+   "shortcut": "stationERY=papers, kept ON surface: only option 4 has both.",
+   "steps": [
+    "Compare options: only stationary/stationery and in/on/at differ",
+    "Stationery = writing supplies, stationary = standing still, so keep options 1 and 4 only",
+    "Platform is an open surface, so supplies go ON it, not IN it - option 4"
+   ],
+   "answer": "The station master asked the clerk to keep the stationery supplies on the platform.",
+   "verified": true,
+   "generatedAt": "2027-01-02T22:00:30.917Z",
+   "model": "hosted"
+  },
+  "the ministry of railways launched the green track initiative in 2023 to reduce carbon emissions since its inception the programme 1 a 12 drop in fuel consumptio": {
+   "name": "Tense & Conjunction Logic",
+   "seconds": 10,
+   "shortcut": "Since 2023 needs present perfect; unmet target needs contrast 'yet'",
+   "steps": [
+    "Since 2023 marks a continuing period → first blank requires present perfect 'has achieved' (only Option 1).",
+    "Second clause states target 'remains unmet' → contrast conjunction 'yet' fits, not result/consequence words.",
+    "Option 1 satisfies both grammar and logic simultaneously."
+   ],
+   "answer": "has achieved, yet",
+   "verified": true,
+   "generatedAt": "2027-01-02T22:01:03.823Z",
+   "model": "hosted"
+  },
+  "choose the option that correctly rectifies all errors in the following sentence the railway ministry which have been planning the new high speed corridor since ": {
+   "name": "Binary Slot Differencing Test",
+   "seconds": 10,
+   "shortcut": "Singular ministry=has/is kills 2,3; comma however=splice, so 1 with but.",
+   "steps": [
+    "Align options; only has/have, is/are, but/however vary.",
+    "Singular ministry forces has+is, leaving only options 1 and 4.",
+    "Comma+but joins clauses correctly, comma+however is a splice; pick 1."
+   ],
+   "answer": "The railway ministry, which has been planning the new high-speed corridor since 2022, is yet to acquire the land, but the budget allocation was approved last month.",
+   "verified": true,
+   "generatedAt": "2027-01-02T22:01:56.145Z",
+   "model": "hosted"
+  },
+  "definition a specialist who investigates the historical development and origin of words sentence the traced the entry of the word juggernaut into english from t": {
+   "name": "Morphological Decomposition",
+   "seconds": 10,
+   "shortcut": "Etymon=origin + -logist=expert; only option with 'etym' root.",
+   "steps": [
+    "Break target word 'etymologist' into Greek roots: 'etymon' (true sense/origin) + '-logia' (study of) + '-ist' (person).",
+    "Match definition: 'investigates historical development and origin of words' maps directly to 'study of word origins'.",
+    "Verify sentence context: tracing 'juggernaut' from Odia 'Jagannātha' is a classic etymological task (loanword origin tracking)."
+   ],
+   "answer": "etymologist",
+   "verified": true,
+   "generatedAt": "2027-01-02T22:02:31.749Z",
    "model": "hosted"
   }
  }
