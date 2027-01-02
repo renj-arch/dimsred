@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Graph Theory — Networks, Coloring &amp; Connections | vlymbooq</title>
+    <meta name="description" content="Deep dive into Graph Theory — Eulerian paths, trees, coloring, network flows, Ramsey theory, and the math behind social networks and P vs NP.">
+    <meta property="og:image" content="https://vlymbooq.qzz.io/logo.png">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" href="/logo.png">
+    <link rel="canonical" href="https://vlymbooq.qzz.io/lesson-graph-theory.html">
+    <style>
+        @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
+        *{margin:0;padding:0;box-sizing:border-box}
+        :root{--bg:#09090b;--bg-card:#111113;--bg-elevated:#0c0c0f;--border:rgba(255,255,255,.06);--text:#fafafa;--text-sec:#a1a1aa;--text-muted:#52525b;--purple:#a78bfa;--emerald:#34d399;--amber:#f59e0b;--red:#ef4444;--cyan:#22d3ee;--pink:#ec4899;--radius:12px;--radius-lg:16px}
+        body{font-family:Inter,-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+        a{color:var(--purple);text-decoration:none}
+        .nav{position:sticky;top:0;z-index:100;padding:14px 24px;background:rgba(9,9,11,.85);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+        .nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+        .brand{display:flex;align-items:center;gap:8px}
+        .brand-icon{width:28px;height:28px;border-radius:6px;flex-shrink:0}
+        .brand-text{font-weight:800;font-size:1.05em;background:linear-gradient(135deg,#6366f1,var(--emerald));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+        .nav-links{display:flex;gap:2px;align-items:center;flex-wrap:wrap}
+        .nav-links a{padding:7px 14px;border-radius:100px;font-size:.9em;font-weight:500;color:#a1a1aa;transition:all .2s;white-space:nowrap}
+        .nav-links a:hover{color:var(--text);background:rgba(255,255,255,.04)}
+        .container{max-width:1000px;margin:0 auto;padding:24px}
+        .flex-row{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
+        .flex-row .main{grid-column:2;min-width:0}
+        .flex-row .side{grid-column:1;width:220px}.flex-row>*:not(.side):not(.main){grid-column:1 / -1;min-width:0}
+        @media(max-width:768px){.flex-row{grid-template-columns:1fr}.flex-row .side{width:100%}}
+        .sidebar-nav{position:sticky;top:72px}
+        .sidebar-nav a{display:block;padding:6px 10px;font-size:.9em;color:var(--text-sec);border-radius:6px;margin-bottom:2px}
+        .sidebar-nav a:hover,.sidebar-nav a.active{background:rgba(255,255,255,.04);color:var(--text)}
+        .sidebar-nav .s-title{font-size:.75em;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px;padding-left:10px;letter-spacing:.5px}
+        .sidebar-nav .s-tag{font-size:.58em;margin-left:4px;opacity:.6}
+        .lesson-body{padding:20px 0}
+        .lesson-body h2{font-size:1.5em;font-weight:900;margin:32px 0 12px;line-height:1.3}
+        .lesson-body h3{font-size:1.15em;font-weight:700;margin:20px 0 10px;color:var(--emerald)}
+        .lesson-body h4{font-size:1em;font-weight:600;margin:16px 0 8px;color:var(--purple)}
+        .main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.lesson-body p{color:var(--text-sec);font-size:.92em;line-height:1.7;margin-bottom:12px}
+        .main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.lesson-body ul{padding-left:20px;color:var(--text-sec);font-size:1.02em;line-height:1.8;margin-bottom:12px}
+        .btn{padding:8px 20px;border-radius:100px;font-weight:600;font-size:.9em;border:none;cursor:pointer}
+        .btn-primary{background:rgba(167,139,250,.15);color:var(--purple)}
+        .btn-primary:hover{background:rgba(167,139,250,.25)}
+        .btn-success{background:rgba(52,211,153,.15);color:var(--emerald)}
+        .btn-success:hover{background:rgba(52,211,153,.25)}
+        @media print{.nav,.sidebar-nav{display:none!important}.container{padding:0}}
+
+        .story-card{background:linear-gradient(135deg,rgba(96,165,250,.06),rgba(167,139,250,.04));border:1px solid rgba(167,139,250,.12);border-radius:var(--radius-lg);padding:24px;margin:20px 0;position:relative;overflow:hidden}
+        .story-card::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:linear-gradient(180deg,var(--purple),var(--emerald));border-radius:0 2px 2px 0}
+        .story-card .story-label{font-size:.75em;font-weight:700;color:var(--purple);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+        .story-card .story-title{font-size:1.1em;font-weight:800;margin-bottom:8px}
+        .story-card .story-text{color:var(--text-sec);font-size:.9em;line-height:1.7}
+        .story-card .story-moral{background:rgba(52,211,153,.08);border-radius:8px;padding:10px 14px;margin-top:12px;font-size:.9em;color:var(--emerald);font-weight:600}
+
+        .insight-box{background:rgba(52,211,153,.04);border:1px solid rgba(52,211,153,.1);border-radius:var(--radius);padding:16px;margin:16px 0;text-align:center}
+        .insight-box .insight-label{font-size:.75em;font-weight:700;color:var(--emerald);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+        .insight-box .insight-text{font-size:1.05em;font-weight:600;line-height:1.5}
+        .insight-box .insight-sub{font-size:.9em;color:var(--text-muted);margin-top:4px}
+
+        .diagram-box{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;margin:16px 0;text-align:center;overflow:hidden}
+        .diagram-box svg{max-width:100%;height:auto;display:block;margin:0 auto}
+        .diagram-box .diagram-caption{font-size:.9em;color:var(--text-muted);margin-top:10px;line-height:1.5}
+
+        .step-reveal{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin:14px 0}
+        .step-reveal .step-header{display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none}
+        .step-reveal .step-number{width:28px;height:28px;border-radius:50%;background:rgba(167,139,250,.12);color:var(--purple);display:flex;align-items:center;justify-content:center;font-size:.9em;font-weight:700;flex-shrink:0}
+        .step-reveal .step-header .arrow{font-size:.75em;color:var(--text-muted);transition:transform .3s}
+        .step-reveal .step-header .arrow.open{transform:rotate(90deg)}
+        .step-reveal .step-content{display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--border);color:var(--text-sec);font-size:.9em;line-height:1.7}
+        .step-reveal .step-content.open{display:block}
+
+        .q-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:12px}
+        .q-card .q-text{font-size:.9em;margin-bottom:10px;line-height:1.6;font-weight:500}
+        .q-card .q-opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+        @media(max-width:500px){.q-card .q-opts{grid-template-columns:1fr}}
+        .q-card .q-opt{padding:8px 12px;border-radius:8px;border:1px solid var(--border);cursor:pointer;font-size:.9em;transition:all .15s;text-align:left}
+        .q-card .q-opt:hover{border-color:rgba(255,255,255,.15)}
+        .q-card .q-opt.correct{border-color:var(--emerald);background:rgba(52,211,153,.1)}
+        .q-card .q-opt.wrong{border-color:var(--red);background:rgba(239,68,68,.1);color:var(--red)}
+        .q-card .q-opt.disabled{pointer-events:none;opacity:.7}
+        .q-card .q-soln{display:none;margin-top:8px;padding:10px;background:rgba(167,139,250,.06);border-radius:8px;font-size:.9em;color:var(--text-sec);line-height:1.6}
+        .q-card .q-soln.show{display:block}
+        .q-card .q-soln strong{color:var(--emerald)}
+        .q-card .q-result{font-size:.9em;font-weight:600;margin-top:8px}
+        .q-card .q-result.correct{color:var(--emerald)}
+        .q-card .q-result.wrong{color:var(--red)}
+
+        @keyframes fade-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+        .fade-in{animation:fade-in .5s ease forwards}
+
+        .section-divider{height:1px;background:var(--border);margin:32px 0}
+        .section-label{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:100px;font-size:.75em;font-weight:700;letter-spacing:.5px;margin-bottom:8px}
+        .section-label.part1{background:rgba(236,72,153,.1);color:var(--pink)}
+        .section-label.part2{background:rgba(167,139,250,.1);color:var(--purple)}
+        .section-label.part3{background:rgba(52,211,153,.1);color:var(--emerald)}
+        .section-label.part4{background:rgba(245,158,11,.1);color:var(--amber)}
+
+        .math{font-family:'JetBrains Mono',monospace;color:var(--purple);font-weight:700;font-size:.95em}
+        .math-block{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px 16px;margin:10px 0;text-align:center;font-family:'JetBrains Mono',monospace;font-size:.9em;color:var(--purple);font-weight:700;line-height:1.6}
+        .example-box{background:rgba(245,158,11,.04);border:1px solid rgba(245,158,11,.1);border-radius:var(--radius);padding:16px;margin:14px 0}
+        .example-box .ex-label{font-size:.75em;font-weight:700;color:var(--amber);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+        .example-box .ex-text{font-size:.9em;color:var(--text-sec);line-height:1.7}
+        .formula-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+        @media(max-width:500px){.formula-grid{grid-template-columns:1fr}}
+        .formula-card{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px;text-align:center}
+        .formula-card .f-label{font-size:.75em;color:var(--text-muted);margin-bottom:2px}
+        .formula-card .f-math{font-family:'JetBrains Mono',monospace;font-size:.9em;color:var(--purple);font-weight:700}
+
+        .quote-box{background:rgba(236,72,153,.04);border:1px solid rgba(236,72,153,.1);border-radius:var(--radius);padding:20px;margin:16px 0;text-align:center}
+        .quote-box .quote{font-size:.95em;font-style:italic;color:var(--text);line-height:1.6}
+        .quote-box .attribution{font-size:.9em;color:var(--text-muted);margin-top:6px}
+    </style>
+</head>
+<body id="main">
+<a href="#main" style="position:absolute;left:-9999px" onfocus="this.style.left='0'" onblur="this.style.left='-9999px'">Skip to content</a>
+    <nav class="nav">
+        <div class="nav-inner">
+            <a href="index.html" class="brand">
+                <svg class="brand-icon" viewBox="0 0 80 80" fill="none"><rect x="8" y="8" width="64" height="64" rx="16" stroke="url(#g)" stroke-width="4"/><path d="M28 52V28l12 14 12-14v24" stroke="url(#g)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="g" x1="8" y1="8" x2="72" y2="72"><stop stop-color="#a78bfa"/><stop offset="1" stop-color="#34d399"/></linearGradient></defs></svg>
+                <span class="brand-text">vlymbooq</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="math.html">Math Map</a>
+                <a href="index.html#exams">Exams</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="flex-row">
+            <div class="side">
+                <div class="sidebar-nav">
+                    <div class="s-title">Math Lessons</div>
+                    <a href="math.html">← Math Concept Map</a>
+                    <a href="lesson-arithmetic.html">Arithmetic <span class="s-tag">📚</span></a>
+                    <a href="lesson-geometry.html">Geometry <span class="s-tag">📚</span></a>
+                    <a href="lesson-number-theory.html">Number Theory <span class="s-tag">🔬</span></a>
+                    <a href="lesson-linear-algebra.html">Linear Algebra <span class="s-tag">🔬</span></a>
+                    <a href="lesson-complex-analysis.html">Complex Analysis <span class="s-tag">🔬</span></a>
+                    <a href="lesson-abstract-algebra.html">Abstract Algebra <span class="s-tag">🔬</span></a>
+                    <a href="lesson-graph-theory.html" class="active" style="color:var(--text);font-weight:600">Graph Theory <span class="s-tag">🔬</span></a>
+                    <a href="lesson-topology.html">Topology <span class="s-tag">🔬</span></a>
+                    <a href="lesson-diff-geometry.html">Diff Geometry <span class="s-tag">🔬</span></a>
+                    <a href="lesson-game-theory.html">Game Theory <span class="s-tag">🔬</span></a>
+                    <a href="lesson-info-theory.html">Info Theory <span class="s-tag">🔬</span></a>
+                    <a href="lesson-measure-theory.html">Measure Theory <span class="s-tag">🔬</span></a>
+                    <a href="lesson-category-theory.html">Category Theory <span class="s-tag">🔬</span></a>
+                    <a href="lesson-set-theory.html">Set Theory &amp; Logic <span class="s-tag">🔬</span></a>
+                    <a href="lesson-functional-analysis.html">Functional Analysis <span class="s-tag">🔬</span></a>
+                    <a href="#">Algebra <span class="s-tag">📖</span></a>
+                    <a href="#">Calculus <span class="s-tag">📖</span></a>
+                    <a href="#">Trigonometry <span class="s-tag">📖</span></a>
+                    <a href="#">Probability &amp; Stats <span class="s-tag">📖</span></a>
+                    <a href="#">Coordinate Geo <span class="s-tag">🎯</span></a>
+                    <a href="#">Vector &amp; 3D <span class="s-tag">🎯</span></a>
+                    <a href="#">Sets &amp; Relations <span class="s-tag">🎯</span></a>
+                    <a href="#">Reasoning <span class="s-tag">🎯</span></a>
+                </div>
+            </div>
+            <div class="main">
+                <div class="lesson-body">
+<!-- course-figure:graph-theory-figure -->
+<figure class="lesson-figure" data-figure="graph-theory-figure" style="margin:18px 0 22px;padding:14px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.03)">
+  <div style="background:#fbf7ec;border-radius:8px;padding:10px;overflow-x:auto">
+    <svg viewBox="0 0 760 420" role="img" aria-label="Graph Theory Concepts Applied to Governance Revision Diagram"><defs><marker id="arrowhead-lesson-graph-theory-figure" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#1f2937"/></marker></defs><rect x="0" y="0" width="100%" height="100%" fill="#fffdf7"/><g><rect x="30" y="150" width="130" height="60" rx="3" fill="none" stroke="#1f2937" stroke-width="2"/><text x="95" y="180" text-anchor="middle" font-size="13" font-weight="650" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="95" dy="0">Graph Basics</tspan></text><rect x="180" y="150" width="130" height="60" rx="3" fill="none" stroke="#1f2937" stroke-width="2"/><text x="245" y="180" text-anchor="middle" font-size="13" font-weight="650" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="245" dy="0">Graph Coloring</tspan></text><rect x="330" y="150" width="130" height="60" rx="3" fill="none" stroke="#1f2937" stroke-width="2"/><text x="395" y="180" text-anchor="middle" font-size="13" font-weight="650" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="395" dy="0">Matchings &amp; Flows</tspan></text><rect x="480" y="150" width="130" height="60" rx="3" fill="none" stroke="#1f2937" stroke-width="2"/><text x="545" y="180" text-anchor="middle" font-size="13" font-weight="650" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="545" dy="0">Ramsey Theory</tspan></text><rect x="630" y="150" width="130" height="60" rx="3" fill="none" stroke="#1f2937" stroke-width="2"/><text x="695" y="180" text-anchor="middle" font-size="13" font-weight="650" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="695" dy="0">Practice Problems</tspan></text><path d="M 160 180 L 180 180" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrowhead-lesson-graph-theory-figure)"/><path d="M 310 180 L 330 180" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrowhead-lesson-graph-theory-figure)"/><path d="M 460 180 L 480 180" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrowhead-lesson-graph-theory-figure)"/><path d="M 610 180 L 630 180" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrowhead-lesson-graph-theory-figure)"/></g><g><text x="170" y="165" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="170" dy="0">next</tspan></text><text x="320" y="165" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="320" dy="0">next</tspan></text><text x="470" y="165" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="470" dy="0">next</tspan></text><text x="620" y="165" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="620" dy="0">next</tspan></text><text x="30" y="80" text-anchor="middle" font-size="11" font-weight="600" fill="#334155" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="30" dy="0">Def: Graph = (V, E)</tspan></text><text x="30" y="380" text-anchor="middle" font-size="11" font-weight="600" fill="#334155" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="30" dy="0">Art. 243G: Local governance networks</tspan></text></g><text class="vlymbooq-svg" x="752" y="414" text-anchor="end" font-size="9" fill="#1f2937" fill-opacity="0.42" font-family="'Segoe Print','Bradley Hand',cursive">vlymbooq</text></svg>
+  </div>
+  <figcaption style="margin-top:10px;font-size:.9em;color:var(--text-sec,#c8ccd2)">
+    <strong>Graph Theory Concepts Applied to Governance Revision Diagram</strong> — Shows the logical progression from basic graph elements to advanced topics and practice.
+    &middot; <a href="./figures/svg-graph-theory-figure.html" style="color:var(--emerald,#34d399)">Open the full diagram &rarr;</a>
+  </figcaption>
+</figure>
+
+                <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px">
+                    <span style="padding:2px 10px;border-radius:4px;background:rgba(244,114,182,.15);color:#f9a8d4;font-size:.75em;font-weight:700">🔬 Scientist</span>
+                    <span style="font-size:.9em;color:var(--text-muted)">Pure mathematics — no exam syllabus</span>
+                </div>
+
+                <h2>Graph Theory — The Mathematics of Connections</h2>
+                <p style="font-size:.95em;color:var(--text-sec);margin-bottom:16px">Graph theory studies networks — collections of points (vertices) connected by lines (edges). It began with a simple question about bridges in Königsberg and grew into one of the most applied branches of mathematics. Social networks, the internet, transportation, epidemiology, circuit design, and even the structure of molecules are all graphs. And at its frontier lies the most famous unsolved problem in computer science: P vs NP.</p>
+
+                <div class="quote-box">
+                    <div class="quote">"Graph theory is the science of relationships. Everything is connected to everything else — graph theory makes that precise."</div>
+                    <div class="attribution">— Anonymous</div>
+                </div>
+
+                <!-- ========== PART 1: FOUNDATIONS ========== -->
+                <div class="section-label part1">Part 1</div>
+                <h2>🔗 Graphs — Vertices, Edges, and the Bridges of Königsberg</h2>
+
+                <div class="story-card">
+                    <div class="story-label">The Birth of Graph Theory</div>
+                    <div class="story-title">How Seven Bridges Launched a Mathematical Revolution</div>
+                    <div class="story-text">In the 18th century, the city of Königsberg had seven bridges crossing the Pregel River. The question: could you take a walk that crossed each bridge exactly once and return to your starting point? In 1736, Euler proved it was impossible — and in doing so, invented graph theory. He realized the problem wasn't about geography; it was about <strong>connections</strong>. The landmasses became vertices, the bridges became edges, and the answer depended only on the <strong>degrees</strong> of the vertices. A graph has an Eulerian circuit (a tour using every edge exactly once) iff every vertex has even degree. All seven Königsberg bridges had odd degree — impossible.</div>
+                    <div class="story-moral">Sometimes the deepest insights come from ignoring what something <em>is</em> and focusing only on how it's connected.</div>
+                </div>
+
+                <h3>Basic Vocabulary</h3>
+                <div class="formula-grid">
+                    <div class="formula-card"><div class="f-label">Degree</div><div class="f-math">deg(v) = # edges incident to v</div></div>
+                    <div class="formula-card"><div class="f-label">Handshaking Lemma</div><div class="f-math">Σ deg(v) = 2|E|</div></div>
+                    <div class="formula-card"><div class="f-label">Complete Graph Kₙ</div><div class="f-math">Every pair connected</div></div>
+                    <div class="formula-card"><div class="f-label">Bipartite Graph</div><div class="f-math">Two sets, edges only between</div></div>
+                </div>
+
+                <div class="step-reveal">
+                    <div role="button" tabindex="0" class="step-header" onclick="toggleStep(this)">
+                        <div class="step-number">✨</div>
+                        <span style="font-size:.9em;font-weight:600">The Handshaking Lemma</span>
+                        <span class="arrow">▶</span>
+                    </div>
+                    <div class="step-content">
+                        The sum of all vertex degrees equals twice the number of edges. Why? Each edge contributes 1 to the degree of each of its two endpoints, so it contributes 2 to the total sum.<br><br>
+                        <strong>Consequence:</strong> Every graph has an <strong>even</strong> number of vertices of odd degree. This is why Euler's seven bridges had an odd number of odd-degree vertices — making a Eulerian circuit impossible.
+                    </div>
+                </div>
+
+                <h3>Paths, Cycles, and Connectedness</h3>
+                <p>A <strong>path</strong> is a sequence of edges where no vertex repeats. A <strong>cycle</strong> is a closed path. A graph is <strong>connected</strong> if there's a path between every pair of vertices. A <strong>tree</strong> is a connected graph with no cycles — it has exactly n−1 edges for n vertices. Trees are the minimal connected structures and appear everywhere: file systems, decision trees, family trees, spanning trees of networks.</p>
+
+                <div class="insight-box">
+                    <div class="insight-label">Properties of Trees</div>
+                    <div class="insight-text">A tree on n vertices has exactly n−1 edges</div>
+                    <div class="insight-sub">Add one more edge → creates a cycle. Remove one edge → disconnects the graph.</div>
+                </div>
+
+                <div class="section-divider"></div>
+
+                <!-- ========== PART 2: COLORING & PLANARITY ========== -->
+                <div class="section-label part2">Part 2</div>
+                <h2>🎨 Graph Coloring — How Many Colors Do You Need?</h2>
+
+                <div class="story-card">
+                    <div class="story-label">The Four Color Theorem</div>
+                    <div class="story-title">A 124-Year Obsession That Changed Mathematics</div>
+                    <div class="story-text">In 1852, Francis Guthrie noticed that four colors sufficed to color any map of England so that adjacent counties had different colors. The question: is four always enough? The <strong>Four Color Theorem</strong> says yes — any planar graph (one that can be drawn without crossing edges) is 4-colorable. It was the first major theorem proven by computer (Appel and Haken, 1976), sparking controversy about what constitutes a proof. A graph's <strong>chromatic number</strong> χ(G) is the fewest colors needed. For Kₙ, χ = n. For bipartite graphs, χ = 2. For planar graphs, χ ≤ 4.</div>
+                    <div class="story-moral">Sometimes a simple question takes over a century and a computer to answer.</div>
+                </div>
+
+                <h3>Greedy Coloring Algorithm</h3>
+                <p>Order the vertices. Give each vertex the smallest color not used by its already-colored neighbors. In the worst case, this uses at most Δ+1 colors (where Δ is the maximum degree). Brooks' theorem gives a tighter bound: for connected graphs that aren't complete or odd cycles, χ(G) ≤ Δ.</p>
+
+                <h3>Planar Graphs — Drawing Without Crossings</h3>
+                <p>A graph is <strong>planar</strong> if it can be drawn in the plane with no edges crossing. Euler's formula for connected planar graphs:</p>
+
+                <div class="insight-box">
+                    <div class="insight-label">Euler's Formula for Planar Graphs</div>
+                    <div class="insight-text">V − E + F = 2</div>
+                    <div class="insight-sub">Vertices minus edges plus faces equals 2 (for connected planar graphs).</div>
+                </div>
+
+                <div class="example-box">
+                    <div class="ex-label">Consequences of Euler's Formula</div>
+                    <div class="ex-text">For a planar graph with V ≥ 3: E ≤ 3V − 6. This is why K₅ (complete graph on 5 vertices) is non-planar — it has 10 edges, but 3×5−6 = 9, so it violates the bound. K₃,₃ (utility graph) also violates a face-length bound and is non-planar. <strong>Kuratowski's theorem</strong> says a graph is planar iff it contains no subdivision of K₅ or K₃,₃.</div>
+                </div>
+
+                <div class="section-divider"></div>
+
+                <!-- ========== PART 3: MATCHINGS & FLOWS ========== -->
+                <div class="section-label part3">Part 3</div>
+                <h2>⚡ Matchings and Flows — Connecting Pairs and Moving Stuff</h2>
+
+                <div class="story-card">
+                    <div class="story-label">Matchmaking Mathematics</div>
+                    <div class="story-title">Hall's Marriage Theorem and the Perfect Match</div>
+                    <div class="story-text">Suppose you have n jobs and n applicants, and each applicant is qualified for some subset of jobs. Can you assign each applicant a unique job they're qualified for? This is a <strong>matching</strong> problem on a bipartite graph. <strong>Hall's marriage theorem</strong> answers: a perfect matching exists iff for every subset of applicants, the set of jobs they collectively qualify for is at least as large. This simple condition appears in assignment problems, scheduling, and even online dating algorithms.</div>
+                    <div class="story-moral">A graph doesn't need to be dense — it just needs enough connections for everyone to find a partner.</div>
+                </div>
+
+                <h3>Maximum Matching</h3>
+                <p>A <strong>matching</strong> is a set of edges with no shared vertices. A <strong>maximum matching</strong> contains as many edges as possible. The <strong>augmenting path algorithm</strong> finds one: start with any matching, find a path that alternates between unmatched and matched edges, flip the edges along the path to increase the matching size. Repeat until no augmenting path exists — then the matching is maximum.</p>
+
+                <div class="step-reveal">
+                    <div role="button" tabindex="0" class="step-header" onclick="toggleStep(this)">
+                        <div class="step-number">✨</div>
+                        <span style="font-size:.9em;font-weight:600">König's Theorem — Matchings and Covers</span>
+                        <span class="arrow">▶</span>
+                    </div>
+                    <div class="step-content">
+                        In bipartite graphs, the size of a maximum matching equals the size of a minimum vertex cover (a set of vertices that touches every edge). This is <strong>König's theorem</strong>, and it's a special case of the <strong>max-flow min-cut theorem</strong>.<br><br>
+                        <strong>Example:</strong> In a graph with 4 jobs and 4 applicants, if the maximum matching has size 3, then there are 3 vertices that together touch every possible edge. Those 3 vertices form a bottleneck — explaining why 4 matches are impossible.
+                    </div>
+                </div>
+
+                <h3>Network Flows — The Max-Flow Min-Cut Theorem</h3>
+                <p>A <strong>flow network</strong> is a directed graph with a source (s), a sink (t), and capacities on edges. A flow sends as much "stuff" from s to t as possible without exceeding capacities. The <strong>max-flow min-cut theorem</strong> says the maximum flow equals the minimum capacity of a cut (a set of edges whose removal disconnects s from t). This is one of the most applied results in mathematics — it governs traffic flow, internet routing, airline scheduling, and the movement of goods in supply chains.</p>
+
+                <div class="insight-box">
+                    <div class="insight-label">Max-Flow Min-Cut Theorem</div>
+                    <div class="insight-text">Maximum flow = Minimum cut capacity</div>
+                    <div class="insight-sub">The bottleneck determines the throughput. The Ford-Fulkerson algorithm finds the max flow by repeatedly finding augmenting paths.</div>
+                </div>
+
+                <div class="section-divider"></div>
+
+                <!-- ========== PART 4: DEEP RESULTS & APPLICATIONS ========== -->
+                <div class="section-label part4">Part 4</div>
+                <h2>🌍 Deep Graph Theory — Ramsey, Random Graphs, and P vs NP</h2>
+
+                <div class="story-card">
+                    <div class="story-label">Order from Chaos</div>
+                    <div class="story-title">Ramsey Theory: Complete Disorder Is Impossible</div>
+                    <div class="story-text">In any group of 6 people, there must be either 3 mutual friends or 3 mutual strangers. This is R(3,3) = 6 — the smallest number where a monochromatic triangle is unavoidable. <strong>Ramsey theory</strong> says that in any large enough structure, patterns inevitably emerge. R(4,4) = 18, but R(5,5) is unknown — only that it's between 43 and 48. The <strong>Ramsey numbers</strong> grow extremely fast, and computing them is one of the hardest problems in combinatorics. The philosopher Wittgenstein famously tried to disprove R(3,3) = 6 by drawing a counterexample — and failed.</div>
+                    <div class="story-moral">Complete randomness is impossible. Enough structure always contains order.</div>
+                </div>
+
+                <h3>Extremal Graph Theory — Turán's Theorem</h3>
+                <p>What's the maximum number of edges in a graph on n vertices that contains no triangle? <strong>Turán's theorem</strong> answers: the extremal graph is a complete bipartite graph with parts as equal as possible — ⌊n²/4⌋ edges. More generally, if a graph has no Kᵣ as a subgraph, the extremal number is given by the Turán graph T(n, r−1).</p>
+
+                <div class="example-box">
+                    <div class="ex-label">Mantel's Theorem (r=3)</div>
+                    <div class="ex-text">A triangle-free graph on n vertices has at most ⌊n²/4⌋ edges. Example: n = 6. Max edges without a triangle = 9 (a complete bipartite K₃,₃). If you add one more edge, a triangle appears. This is the simplest case of Turán's theorem.</div>
+                </div>
+
+                <h3>Random Graphs — The Erdős–Rényi Model</h3>
+                <p>In the G(n,p) model, each of the n(n−1)/2 possible edges appears independently with probability p. This seems random, but it produces remarkably predictable behavior. At p = 1/n, the graph undergoes a <strong>phase transition</strong>: below this threshold, components are tiny (O(log n)); above it, a giant component emerges containing a constant fraction of vertices. This models how epidemics spread, how social networks form, and how the internet connected — suddenly, not gradually.</p>
+
+                <div class="insight-box">
+                    <div class="insight-label">Erdős–Rényi Phase Transition</div>
+                    <div class="insight-text">At p = 1/n, a giant component suddenly appears</div>
+                    <div class="insight-sub">Below: isolated trees. Above: a single component containing most vertices. This critical point is remarkably sharp.</div>
+                </div>
+
+                <h3>Graph Algorithms — P vs NP</h3>
+                <p>Many graph problems have efficient (polynomial-time) algorithms: finding shortest paths (Dijkstra), minimum spanning trees (Kruskal), maximum matchings, network flows. These are in <strong>P</strong>. But others seem to require checking all possibilities: finding a Hamiltonian cycle (a tour visiting each vertex once), the traveling salesman problem, graph coloring with 3 colors, finding a clique of a given size. These are in <strong>NP</strong> — solutions can be checked quickly, but finding them seems hard. The P vs NP question asks whether these are truly distinct: can every problem whose solution is easy to verify also be solved quickly? A $1M Clay Millennium problem, and arguably the most important open question in computer science.</p>
+
+                <div class="quote-box">
+                    <div class="quote">"Graph theory is the ultimate applied mathematics — it doesn't matter whether you're studying molecules or social networks, it's all graphs underneath."</div>
+                    <div class="attribution">— Paul Erdős</div>
+                </div>
+
+                <div class="section-divider"></div>
+
+                <!-- ========== PRACTICE ========== -->
+                <h2 style="margin-top:0">🎯 Practice — Check Your Graph Intuition</h2>
+                <p style="color:var(--text-sec);margin-bottom:16px">These puzzles build graph theory intuition — no code needed.</p>
+
+                <div id="practice-qs"></div>
+
+                <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap">
+                    <button class="btn btn-primary" onclick="resetPractice()">🔄 Reset All</button>
+                    <a href="math.html" class="btn btn-success">← Back to Math Map</a>
+                </div>
+
+                <!-- course-addon:start -->
+<h3>Graph Minors and the Robertson–Seymour Theorem</h3>
+<p>The Robertson–Seymour theorem, proved over a series of twenty papers from 1983 to 2004, states that the class of all finite graphs is well‑quasi‑ordered by the minor relation. In concrete terms, for any infinite sequence of graphs <em>G</em>₁, <em>G</em>₂, … there exist indices <em>i</em> &lt; <em>j</em> such that <em>G</em>ᵢ is a minor of <em>G</em>ⱼ. A minor is obtained by deleting vertices, deleting edges, and contracting edges. This deep structural result has two immediate consequences that appear repeatedly in competitive examinations.</p>
+<p>First, any minor‑closed family of graphs (a family closed under taking minors) can be characterized by a finite set of forbidden minors. For planar graphs the forbidden set is {K₅, K₃,₃}; for graphs embeddable on the torus the set contains 16 241 graphs; for linklessly embeddable graphs the forbidden set is the seven Petersen‑family graphs. Examiners often ask: “Which of the following graphs is a forbidden minor for the class of graphs with treewidth at most two?” The answer is K₄, because treewidth ≤ 2 exactly excludes K₄ as a minor.</p>
+<p>Second, the theorem yields an algorithmic meta‑theorem: for any fixed graph <em>H</em>, testing whether <em>H</em> is a minor of an input graph <em>G</em> can be done in cubic time O(|V(G)|³). Combined with the finite forbidden‑minor characterization, this gives polynomial‑time algorithms for every minor‑closed property. However, the constant hidden in the O‑notation depends astronomically on |V(H)|, so the result is primarily of theoretical interest. In practice, examiners test the conceptual implication: “If a graph property is minor‑closed, does there always exist a polynomial‑time recognition algorithm?” The correct answer is yes, by the Robertson–Seymour theorem, even though the algorithm may be impractical.</p>
+<h4>Key Points for Revision</h4>
+<ul>
+<li>Well‑quasi‑ordering ⇒ finite forbidden‑minor set for every minor‑closed class.</li>
+<li>Planar graphs: forbidden minors K₅ and K₃,₃ (Kuratowski’s theorem is the special case).</li>
+<li>Minor testing for fixed <em>H</em> is O(n³); the constant is non‑elementary in |V(H)|.</li>
+<li>Applications: treewidth ≤ k ⇔ exclude a (k+2)‑clique minor; linkless embeddability ⇔ exclude Petersen family.</li>
+</ul>
+
+
+<h3>Spectral Graph Theory — Eigenvalues and Expansion</h3>
+<p>Spectral graph theory studies the eigenvalues of matrices associated with a graph, principally the adjacency matrix <strong>A</strong> and the Laplacian matrix <strong>L</strong> = <strong>D</strong> − <strong>A</strong>, where <strong>D</strong> is the diagonal degree matrix. For a d‑regular graph the adjacency eigenvalues lie in [−d, d]; the largest eigenvalue is d with eigenvector <strong>1</strong>. The second largest eigenvalue λ₂ controls many combinatorial properties.</p>
+<p>The Cheeger inequality links λ₂ to the edge expansion (conductance) h(G) = min<sub>S⊂V, 0<|S|≤|V|/2</sub> |∂S| / (d|S|). For d‑regular graphs it states: (d − λ₂)/2 ≤ h(G) ≤ √(2d(d − λ₂)). A small spectral gap d − λ₂ implies the existence of a sparse cut; a large gap certifies that the graph is an expander. Examiners frequently ask to bound the expansion of a given regular graph when λ₂ is known, or to deduce that a family of graphs with λ₂ ≤ d − ε forms an expander family.</p>
+<p>Ramanujan graphs are d‑regular graphs whose non‑trivial eigenvalues satisfy |λ| ≤ 2√(d−1). They achieve the optimal spectral gap given by the Alon–Boppana bound: for any infinite family of d‑regular graphs, lim inf λ₂ ≥ 2√(d−1). Constructions by Lubotzky–Phillips–Sarnak and by Margulis provide explicit Ramanujan graphs for infinitely many degrees. In competitive exams, a typical question is: “Show that a 3‑regular Ramanujan graph has λ₂ ≤ 2√2 ≈ 2.828.” The answer follows directly from the definition.</p>
+<p>The Laplacian eigenvalues 0 = μ₁ ≤ μ₂ ≤ … ≤ μₙ give an alternative expansion measure. The second Laplacian eigenvalue μ₂ (algebraic connectivity) satisfies μ₂ = d − λ₂ for regular graphs. The same Cheeger inequality can be written as μ₂/2 ≤ h(G) ≤ √(2d μ₂). This formulation extends naturally to irregular graphs, where the normalized Laplacian ℒ = I − D⁻¹ᐟ² A D⁻¹ᐟ² is used.</p>
+<h4>Key Points for Revision</h4>
+<ul>
+<li>Adjacency eigenvalues of d‑regular graphs lie in [−d, d]; λ₁ = d.</li>
+<li>Cheeger inequality: (d − λ₂)/2 ≤ h(G) ≤ √(2d(d − λ₂)).</li>
+<li>Ramanujan graphs: |λ| ≤ 2√(d−1) for all non‑trivial eigenvalues.</li>
+<li>Alon–Boppana bound: lim inf λ₂ ≥ 2√(d−1) for any infinite d‑regular family.</li>
+<li>Laplacian μ₂ = d − λ₂ (regular case); normalized Laplacian for irregular graphs.</li>
+</ul>
+
+<div class="example-box">
+<div class="ex-title">Technique: Applying Cheeger Inequality to Bound Expansion</div>
+<div class="ex-text">A 4‑regular graph on 100 vertices has second adjacency eigenvalue λ₂ = 2.5. Estimate the edge expansion h(G) using the Cheeger inequality.</div>
+<div class="ex-soln">For a d‑regular graph, Cheeger gives (d − λ₂)/2 ≤ h(G) ≤ √(2d(d − λ₂)). Here d = 4, λ₂ = 2.5, so d − λ₂ = 1.5. Lower bound = 1.5/2 = 0.75. Upper bound = √(2·4·1.5) = √12 ≈ 3.464. Since h(G) ≤ 1 by definition (maximum possible cut fraction), the effective upper bound is 1. Thus 0.75 ≤ h(G) ≤ 1. The graph is a reasonably good expander.</div>
+</div>
+
+<div class="tip-box">
+<div class="tip-title">Exam‑Day Strategy</div>
+<div class="tip-text">Memorize the exact form of the Cheeger inequality for both adjacency and Laplacian spectra. When a problem gives λ₂ or μ₂, immediately write the two‑sided bound; the lower bound often yields a quick “expander” conclusion, while the upper bound is useful for proving non‑expansion. Also remember that Ramanujan graphs are the only explicit constructions achieving the Alon–Boppana limit — this fact appears in multiple‑choice questions about optimal spectral gap.</div>
+</div>
+
+
+<h3>Graph Homomorphisms and the Chromatic Polynomial</h3>
+<p>A graph homomorphism from <em>G</em> to <em>H</em> is a vertex map φ: V(G) → V(H) such that every edge uv ∈ E(G) maps to an edge φ(u)φ(v) ∈ E(H). When <em>H</em> = Kₖ, a homomorphism is exactly a proper k‑coloring of <em>G</em>. The number of homomorphisms from <em>G</em> to Kₖ is a polynomial in k, called the chromatic polynomial P_G(k). It satisfies the deletion–contraction recurrence: for any edge e, P_G(k) = P<sub>G−e</sub>(k) − P<sub>G/e</sub>(k), with base cases P<sub>Eₙ</sub>(k) = kⁿ for the edgeless graph on n vertices and P<sub>K₂</sub>(k) = k(k−1).</p>
+<p>The chromatic polynomial encodes rich information. Its degree is |V(G)|, its leading coefficient is 1, and the coefficient of k<sup>|V|−1</sup> is −|E(G)|. The roots of P_G(k) (chromatic roots) are algebraic integers; a famous theorem of Thomassen shows that chromatic roots are dense in the complex plane, but for real roots they are bounded above by the maximum degree plus one. The value P_G(−1) equals (−1)<sup>|V|</sup> times the number of acyclic orientations of <em>G</em> (Stanley’s theorem). Examiners often ask: “Compute P<sub>Cₙ</sub>(k) for the cycle Cₙ.” Using deletion–contraction repeatedly yields P<sub>Cₙ</sub>(k) = (k−1)ⁿ + (−1)ⁿ(k−1).</p>
+<p>Graph homomorphisms generalize coloring. The homomorphism order (G → H) forms a lattice; the core of a graph is its minimal homomorphic image. Determining whether G → H exists is NP‑complete for general H (Hell–Nešetřil theorem), but polynomial for bipartite H. In parameterized complexity, the problem is fixed‑parameter tractable when parameterized by the treewidth of G, a direct application of Courcelle’s theorem.</p>
+<h4>Key Points for Revision</h4>
+<ul>
+<li>Chromatic polynomial P_G(k) counts proper k‑colorings; degree = |V|, leading coeff = 1.</li>
+<li>Deletion–contraction: P_G = P<sub>G−e</sub> − P<sub>G/e</sub>.</li>
+<li>Cycle formula: P<sub>Cₙ</sub>(k) = (k−1)ⁿ + (−1)ⁿ(k−1).</li>
+<li>Stanley: P_G(−1) = (−1)<sup>|V|</sup>·(# acyclic orientations).</li>
+<li>Hell–Nešetřil: H‑coloring is NP‑complete unless H is bipartite or has a loop.</li>
+</ul>
+
+
+<h3>Treewidth, Parameterized Complexity, and Algorithmic Graph Minor Theory</h3>
+<p>Treewidth measures how close a graph is to a tree. A tree decomposition of <em>G</em> is a pair (T, {X_t}<sub>t∈V(T)</sub>) where T is a tree and each bag X_t ⊆ V(G) satisfies: (1) ∪_t X_t = V(G); (2) for every edge uv ∈ E(G) some bag contains both u and v; (3) for each vertex v, the bags containing v form a connected subtree of T. The width is max_t |X_t| − 1; the treewidth tw(G) is the minimum width over all decompositions. Trees have treewidth 1; cycles have treewidth 2; the k×k grid has treewidth k.</p>
+<p>Robertson and Seymour proved that for every fixed k, the class of graphs with treewidth ≤ k is minor‑closed and characterized by a finite set of forbidden minors (the (k+2)‑clique is one of them). This yields a cubic‑time algorithm to test treewidth ≤ k, but the constant is huge. In practice, competitive exams focus on the algorithmic consequence: many NP‑hard problems become linear‑time solvable on graphs of bounded treewidth via dynamic programming on a tree decomposition. Courcelle’s theorem (1990) states that any graph property expressible in monadic second‑order logic (MSO₂) can be decided in linear time on graphs of bounded treewidth. Examples: Hamiltonian cycle, 3‑coloring, dominating set, Steiner tree.</p>
+<p>Parameterized complexity refines this picture. A problem is fixed‑parameter tractable (FPT) with parameter k if it can be solved in time f(k)·n<sup>O(1)</sup>. Treewidth is a central parameter: many problems are FPT when parameterized by treewidth, but W[1]‑hard when parameterized by solution size (e.g., clique). The Exponential Time Hypothesis (ETH) implies that no algorithm can solve 3‑SAT in 2<sup>o(n)</sup> time; this transfers to lower bounds for treewidth‑based algorithms, e.g., Hamiltonian cycle cannot be solved in 2<sup>o(tw)</sup>·n<sup>O(1)</sup> unless ETH fails.</p>
+<h4>Key Points for Revision</h4>
+<ul>
+<li>Treewidth definition via tree decomposition; width = max bag size − 1.</li>
+<li>Forbidden minors for tw ≤ k include K<sub>k+2</sub>; grid minor theorem: large treewidth ⇒ large grid minor.</li>
+<li>Courcelle’s theorem: MSO₂ properties linear‑time on bounded treewidth.</li>
+<li>Dynamic programming on tree decompositions yields O(2<sup>tw</sup>·n) algorithms for many problems.</li>
+<li>ETH lower bounds: no 2<sup>o(tw)</sup>·n<sup>O(1)</sup> for Hamiltonian cycle, etc.</li>
+</ul>
+
+
+<h3>Graph Limits and Graphons — The Analytic View of Large Networks</h3>
+<p>The theory of dense graph limits, developed by Lovász, Szegedy, Borgs, Chayes, and Sós, provides an analytic framework for sequences of graphs whose edge density stays bounded away from zero. A graphon is a symmetric measurable function W: [0,1]² → [0,1]. Every finite graph G on n vertices corresponds to a step‑function graphon W_G obtained by partitioning [0,1] into n equal intervals and setting W_G(x,y) = 1 if the corresponding vertices are adjacent, 0 otherwise. The cut distance δ_□(W₁,W₂) = sup<sub>S,T⊆[0,1]</sub> |∫<sub>S×T</sub> (W₁−W₂)| metrizes the space of graphons modulo measure‑preserving bijections.</p>
+<p>A sequence of graphs (G_n) converges if the homomorphism densities t(F,G_n) = hom(F,G_n)/|V(G_n)|<sup>|V(F)|</sup> converge for every fixed graph F. The limit object is a graphon W such that t(F,W) = lim t(F,G_n). This is the dense analogue of the Benjamini–Schramm local convergence for sparse graphs. The Szemerédi regularity lemma is equivalent to the statement that every graphon can be approximated in cut distance by a step function with a bounded number of steps.</p>
+<p>Applications include property testing: a graph property is testable with constant queries iff it is characterized by a finite set of subgraph density constraints (Alon–Shapira). In extremal combinatorics, the limit framework yields analytic proofs of Turán‑type results; for example, the maximum edge density of a triangle‑free graph is 1/2, attained by the bipartite graphon W(x,y) = 1<sub>x≤1/2&lt;y or y≤1/2&lt;x&lt;/sub&gt;. Examiners may ask: “What is the limit graphon of the sequence of complete bipartite graphs K<sub>⌊n/2⌋,⌈n/2⌉</sub>?” The answer is the bipartite graphon described above.</sub></p>
+<h4>Key Points for Revision</h4>
+<ul>
+<li>Graphon: symmetric measurable W: [0,1]² → [0,1]; step functions represent finite graphs.</li>
+<li>Cut distance δ_□ metrizes convergence; homomorphism densities t(F,G) converge ⇔ graphon limit exists.</li>
+<li>Szemerédi regularity lemma ⇔ graphons approximable by bounded‑step functions.</li>
+<li>Testable properties ⇔ finite subgraph density constraints (Alon–Shapira).</li>
+<li>Triangle‑free extremal limit: bipartite graphon with density 1/2.</li>
+</ul>
+
+<ul>
+<li>Confusing minor‑closed with subgraph‑closed; minor‑closed families have finite forbidden minors, subgraph‑closed families need not.</li>
+<li>Assuming Cheeger inequality gives exact expansion; it only provides bounds, and the upper bound can be trivial (≤1).</li>
+<li>Thinking chromatic polynomial roots are always integers; they are algebraic integers, often non‑real.</li>
+<li>Believing Courcelle’s theorem gives practical algorithms; the hidden constant is non‑elementary in the formula size.</li>
+<li>Treating graphons as only for dense graphs; sparse limits require different tools (local weak convergence).</li>
+<li>Forgetting that the grid minor theorem is qualitative — the function relating treewidth to grid size is not polynomial.</li>
+<li>Review these traps before the exam.</li></ul>
+
+<h3>Edge Coloring and Vizing's Theorem</h3>
+<p>Edge coloring assigns colors to edges so that no two incident edges share a color. The minimum number of colors required is the chromatic index, denoted χ′(G). Vizing's theorem (1964) states that for any simple graph G, χ′(G) is either Δ(G) or Δ(G)+1, where Δ(G) is the maximum degree. Graphs with χ′(G)=Δ(G) are called Class 1; those with χ′(G)=Δ(G)+1 are Class 2. Determining the class of a given graph is NP‑complete in general, but several sufficient conditions are known: bipartite graphs are Class 1 (Kőnig's line coloring theorem), graphs with Δ(G)≥|V(G)|/2 are Class 1 (by a theorem of Plantholt), and planar graphs with Δ(G)≥8 are Class 1 (Sanders and Zhao, 2001). The proof of Vizing's theorem uses an alternating‑path recoloring argument: assume a proper edge coloring with Δ+1 colors, pick an uncolored edge uv, and iteratively shift colors along fan structures until a color becomes available at both ends. This constructive proof yields a polynomial‑time algorithm to find a Δ+1 edge coloring, but finding a Δ coloring when it exists remains hard. For multigraphs the bound becomes χ′(G)≤Δ(G)+μ(G), where μ(G) is the maximum edge multiplicity; Shannon's theorem (1949) gives the weaker bound χ′(G)≤⌊3Δ(G)/2⌋. In competitive examinations, typical questions ask to classify small graphs (e.g., odd cycles, complete graphs Kₙ) or to apply the theorem to deduce that a 3‑regular bridgeless graph is Class 1 (by Petersen's theorem it has a perfect matching, which together with Vizing gives χ′=3).</p>
+
+
+<h3>List Coloring and the Choice Number</h3>
+<p>List coloring generalizes ordinary vertex coloring: each vertex v receives a list L(v) of permissible colors, and a proper coloring must choose a color from each list. The choice number ch(G) (also called the list chromatic number) is the smallest integer k such that G is k‑choosable — i.e., for every assignment of lists of size k there exists a proper list coloring. Clearly ch(G)≥χ(G), but the inequality can be strict. Erdős, Rubin, and Taylor (1979) introduced the concept and proved that ch(C₂ₙ)=3 for even cycles, while χ(C₂ₙ)=2. For complete bipartite graphs Kₙ,ₙ, ch(Kₙ,ₙ)=Θ(log n) (Alon, 1992), showing an exponential gap between χ=2 and ch. A fundamental result is Galvin's theorem (1995): the line graph of any bipartite multigraph satisfies ch = χ′, proving the list‑edge‑coloring conjecture for bipartite graphs. The proof uses the kernel method (a combinatorial analogue of the Gale‑Shapley stable marriage algorithm). For planar graphs, Thomassen (1994) proved that every planar graph is 5‑choosable, and there exist planar graphs that are not 4‑choosable (Voigt, 1993). The exact value of ch for planar graphs of girth ≥5 is 3 (Thomassen, 2003). In exams, a common task is to compute ch for small graphs by exhibiting a bad list assignment or by applying known theorems; for instance, showing that the Petersen graph has ch=4 while χ=3.</p>
+
+<div class="example-box">
+<div class="ex-title">Worked Example: List Coloring of an Even Cycle</div>
+<div class="ex-text">Let C₆ be the 6‑cycle with vertices v₁,…,v₆ in cyclic order. Assign each vertex the list {1,2,3}. Prove that C₆ is 3‑choosable but not 2‑choosable.</div>
+<div class="ex-soln">To show C₆ is not 2‑choosable, give each vertex the list {1,2}. Any proper coloring from these lists would be a proper 2‑coloring of C₆, which is impossible because C₆ is bipartite but the lists are identical on both partite sets; a proper 2‑coloring would require opposite colors on adjacent vertices, forcing a parity contradiction around the even cycle. Hence ch(C₆)≥3. For 3‑choosability, take arbitrary lists L(vᵢ) of size 3. Since C₆ is 2‑degenerate, we can color greedily after ordering vertices by repeatedly removing a vertex of degree ≤2. At each step the removed vertex has at most two colored neighbors, leaving at least one color from its list of three. Thus a proper list coloring exists, so ch(C₆)=3.</div>
+</div>
+
+<div class="tip-box">
+<div class="tip-title">Exam‑Day Strategy</div>
+<div class="tip-text">When a question asks for the choice number of a graph, first check whether the graph is bipartite or planar with known bounds. If the graph is small, construct an explicit bad list assignment to prove a lower bound; for upper bounds, use degeneracy ordering or known theorems (Galvin for bipartite line graphs, Thomassen for planar graphs). Remember that ch(G)≥χ(G) always, and equality holds for many chordal graphs and for complete graphs.</div>
+</div>
+
+
+<h3>Perfect Graphs and the Strong Perfect Graph Theorem</h3>
+<p>A graph is <strong>perfect</strong> if for every induced subgraph the chromatic number equals the size of a largest clique. Berge conjectured in 1961 that a graph is perfect precisely when it contains no odd hole (induced cycle of odd length at least five) and no odd antihole (complement of an odd hole). This became the <strong>Strong Perfect Graph Theorem</strong>, proved by Chudnovsky, Robertson, Seymour and Thomas in 2002. The proof spans several hundred pages and uses a structural decomposition of Berge graphs into basic classes (bipartite graphs, line graphs of bipartite graphs, and their complements) together with a series of composition operations that preserve perfection. An earlier result, the <strong>Perfect Graph Theorem</strong> of Lovász (1972), shows that the complement of a perfect graph is perfect; this is a direct consequence of the strong theorem but was proved independently using linear programming duality and the theory of polyhedra. Perfect graphs admit polynomial‑time algorithms for maximum clique, maximum independent set, chromatic number and clique cover via the ellipsoid method on the stable‑set polytope (Grötschel, Lovász, Schrijver, 1981). Recognizing perfect graphs was shown to be in P by Chudnovsky, Cornuéjols, Liu, Seymour and Vušković (2005) using a decomposition algorithm that runs in O(n⁹) time. In examinations you may be asked to verify perfection for small graphs by checking odd holes and antiholes, or to apply the perfect graph theorem to deduce that the complement of a bipartite graph is perfect. A common twist is to present a graph that is not perfect but whose complement is also not perfect, testing whether you recall that perfection is closed under complementation.</p>
+
+
+<h3>The Graph Isomorphism Problem and Babai's Quasipolynomial Algorithm</h3>
+<p>The graph isomorphism problem asks whether two given graphs <em>G</em> and <em>H</em> are structurally identical, i.e. whether there exists a bijection between their vertex sets that preserves adjacency. It lies in NP because a permutation serves as a polynomial‑size certificate, yet it is not known to be NP‑complete; if it were, the polynomial hierarchy would collapse to its second level (Schöning, 1988). For decades the best general algorithm ran in time exp(O(√(n log n))) due to Babai and Luks (1983). In a breakthrough announced in 2015 and published in 2016, László Babai presented a quasipolynomial‑time algorithm running in exp((log n)<sup>O(1)</sup>), specifically exp(O((log n)<sup>3</sup>)). The algorithm combines group‑theoretic divide‑and‑conquer (the “split‑or‑Johnson” routine) with a refined analysis of the Weisfeiler–Leman (WL) refinement procedure. The WL algorithm iteratively colors vertices by the multiset of colors of their neighbours; its k‑dimensional version can distinguish many non‑isomorphic graphs, but there exist families (Cai‑Fürer‑Immerman graphs) that require k = Ω(n). Babai’s method shows that either the WL refinement succeeds quickly or the graph contains a large Johnson scheme, which can be handled by a recursive group‑theoretic attack. Subsequent work by Helfgott, Babai, and others reduced the exponent to exp(O((log n)<sup>2</sup>)) and clarified the group‑theoretic bottlenecks. In competitive examinations you may be asked to state the complexity class of graph isomorphism (NP ∩ coAM), to explain why it is unlikely to be NP‑complete, or to sketch the role of the Weisfeiler–Leman refinement in Babai’s algorithm. A common trap is to claim that graph isomorphism is in P; the quasipolynomial bound is still super‑polynomial, and no polynomial‑time algorithm is known for general graphs.</p>
+
+
+<h3>Edmonds' Blossom Algorithm for Maximum Matching in General Graphs</h3>
+<p>While bipartite matching admits simple augmenting‑path algorithms (Hopcroft–Karp runs in O(E√V)), finding a maximum matching in a general graph requires handling odd cycles, called blossoms. Jack Edmonds’ 1965 algorithm contracts each blossom into a single super‑vertex, finds an augmenting path in the contracted graph, and then lifts the path back, expanding blossoms recursively. The key insight is that an augmenting path in the contracted graph corresponds to an augmenting structure in the original graph that alternates between matched and unmatched edges, possibly traversing a blossom an odd number of times. The algorithm maintains a forest of alternating trees rooted at free vertices; when an edge connects two vertices in the same tree at even depth, a blossom is detected and contracted. Using appropriate data structures (e.g., Gabow’s implementation with union‑find and dual variables) the running time can be brought to O(V<sup>3</sup>) or O(V<sup>2</sup> E). Micali and Vazirani (1980) later gave an O(√V E) algorithm for general graphs by extending the Hopcroft–Karp layering technique to handle blossoms via a sophisticated “blossom‑shrinking” phase. In examinations you may be asked to describe the contraction step, to argue why contracting a blossom preserves the existence of an augmenting path, or to compare the complexity of bipartite versus general matching. A frequent mistake is to assume that the simple greedy augmentation used for bipartite graphs works unchanged for general graphs; the presence of odd cycles makes greedy augmentation insufficient.</p>
+
+<div class="example-box">
+<div class="ex-title">Worked Example: Blossom Detection</div>
+<div class="ex-text">Consider a graph with vertices {1,2,3,4,5} and edges (1,2), (2,3), (3,1), (3,4), (4,5), (5,3). The triangle 1‑2‑3 is a blossom. Starting from free vertex 4, build an alternating tree. Show the contraction step and the resulting augmenting path.</div>
+<div class="ex-soln">Root the tree at free vertex 4 (unmatched). Edge (4,3) is unmatched, so 3 becomes an outer vertex at depth 1. From 3, matched edge (3,1) (assume (1,2) is matched) leads to inner vertex 1 at depth 2. Edge (1,2) is matched, so 2 becomes outer at depth 3. Edge (2,3) connects two outer vertices (2 and 3) at even depths (3 and 1), revealing a blossom on vertices {1,2,3}. Contract this blossom into a super‑vertex B. In the contracted graph, B is outer, and edge (B,4) is unmatched, giving an augmenting path 4‑B. Lifting back, the augmenting path in the original graph is 4‑3‑1‑2‑3 (alternating unmatched/matched). Flipping the edges along this path increases the matching size by one.</div>
+</div>
+
+<div class="tip-box">
+<div class="tip-title">Exam‑Day Strategy</div>
+<div class="tip-text">When a question asks for the complexity of maximum matching in general graphs, cite Edmonds’ O(V<sup>3</sup>) algorithm and the Micali–Vazirani O(√V E) improvement. If asked to prove correctness, outline the blossom contraction lemma: contracting a blossom preserves the parity of alternating paths and does not destroy augmenting paths. Remember that the algorithm also yields a minimum vertex cover in bipartite graphs via Kőnig’s theorem, but no such simple duality holds for general graphs.</div>
+</div>
+
+
+<h3>Approximation Algorithms for NP‑Hard Graph Problems: Vertex Cover, Max Cut, and Metric TSP</h3>
+<p>Many fundamental graph optimisation problems are NP‑hard, yet admit constant‑factor approximation algorithms with provable guarantees. For Vertex Cover, the simple 2‑approximation repeatedly picks an arbitrary edge, adds both endpoints to the cover, and deletes all incident edges; the resulting set is at most twice the optimum because any vertex cover must contain at least one endpoint of each chosen edge. A tighter analysis using LP relaxation and rounding yields the same factor, and under the Unique Games Conjecture no (2‑ε)‑approximation exists (Khot‑Regev, 2008). Max Cut asks for a partition of vertices maximising the number of crossing edges. The Goemans–Williamson semidefinite programming (SDP) relaxation (1995) achieves an approximation ratio of α ≈ 0.87856, which is optimal assuming the Unique Games Conjecture (Khot et al., 2007). The algorithm solves an SDP to obtain unit vectors for each vertex, then rounds by a random hyperplane through the origin. For Metric TSP, where edge weights satisfy the triangle inequality, Christofides’ algorithm (1976) gives a 3/2‑approximation: compute a minimum spanning tree, find a minimum‑weight perfect matching on the odd‑degree vertices of the tree, combine to form an Eulerian multigraph, and shortcut the Euler tour. The 3/2 factor has resisted improvement for general metrics, though for graphic metrics a 1.4‑approximation is known (Sebő‑Vygen, 2014). In examinations you may be asked to state the approximation ratio, to sketch the rounding step for Max Cut, or to explain why the triangle inequality is essential for Christofides’ shortcutting. A common trap is to apply the 2‑approximation for Vertex Cover to the weighted version without modification; the weighted case requires LP rounding or primal‑dual methods to retain the factor 2.</p>
+
+
+<h3>Graph Sparsification and Spectral Approximation</h3>
+<p>Graph sparsification replaces a dense graph G by a sparse weighted graph H on the same vertex set such that the Laplacian quadratic forms satisfy (1−ε)xᵀL_G x ≤ xᵀL_H x ≤ (1+ε)xᵀL_G x for all vectors x. Spielman and Teng (2004) introduced spectral sparsifiers and showed that every graph has a (1+ε)‑spectral sparsifier with O(n log n / ε²) edges, constructible in near‑linear time. The key idea is to sample edges with probability proportional to their effective resistance R_e = (e_u−e_v)ᵀL_G⁺(e_u−e_v), where L_G⁺ is the Moore‑Penrose pseudoinverse of the Laplacian. Batson, Spielman and Srivastava (2009) gave a deterministic construction achieving O(n/ε²) edges via a barrier‑function method. Spectral sparsifiers enable fast Laplacian solvers: given a sparsifier H, one can solve L_G x = b in O(m log n log(1/ε)) time by preconditioned conjugate gradient, where m is the number of edges of H. This underlies nearly‑linear‑time algorithms for maximum flow, minimum cut, and graph partitioning. Cut sparsifiers (Benczúr‑Karger, 1996) preserve all cut values within (1±ε) and have O(n log n / ε²) edges; they are weaker than spectral sparsifiers but easier to construct. In competitive papers you may be asked to define effective resistance, to state the Spielman‑Teng sparsifier theorem, or to explain why spectral approximation implies cut approximation but not vice‑versa.</p>
+
+<ul>
+<li>Confusing the Regularity Lemma’s existential bound M(ε) with a constructive polynomial‑time algorithm; the original lemma is non‑constructive, algorithmic versions have worse bounds.</li>
+<li>Assuming the Counting Lemma gives exact counts; it only approximates up to an additive ε n<sup>|H|</sup> error.</li>
+<li>Believing the Reconstruction Conjecture is proved for all graphs; it is only verified up to 11 vertices and for specific families.</li>
+<li>Mixing vertex‑reconstruction and edge‑reconstruction; they are distinct conjectures with different known results.</li>
+<li>Thinking Hadwiger’s Conjecture for t=5 is independent of the Four Color Theorem; the proof uses the Four Color Theorem as a black box.</li>
+<li>Equating cut sparsifiers with spectral sparsifiers; spectral sparsifiers are strictly stronger and harder to construct.</li>
+<li>Overlooking that effective‑resistance sampling requires a Laplacian solver, creating a circular dependency resolved by recursive sparsification.</li></ul>
+
+<h3>Graph Homomorphism Complexity and the CSP Dichotomy Theorem</h3>
+<p>The study of graph homomorphisms provides a unifying framework for many constraint satisfaction problems (CSPs). A homomorphism from a graph G to a graph H maps vertices of G to vertices of H such that every edge of G is mapped to an edge of H. Deciding whether such a homomorphism exists is exactly the H‑coloring problem, which generalizes classic coloring (H = Kₖ) and many other combinatorial problems. The complexity of H‑coloring depends entirely on the structure of the target graph H. Hell and Nešetřil proved in 1990 that for undirected graphs H the problem is polynomial‑time solvable if H is bipartite or contains a loop, and NP‑complete otherwise.</p>
+<p>The dichotomy extends far beyond graph coloring. The CSP dichotomy theorem, proved independently by Bulatov and Zhuk in 2017, states that for every finite constraint language Γ the problem CSP(Γ) is either in P or NP‑complete, with no intermediate complexity assuming P ≠ NP. The algebraic approach identifies a polymorphism clone of Γ; the existence of certain non‑trivial polymorphisms (e.g., a majority operation, a Maltsev operation, or a semilattice operation) characterizes tractability. This theorem resolves a decades‑old conjecture of Feder and Vardi and provides a complete classification for a vast family of problems including graph homomorphisms, SAT variants, and database query evaluation.</p>
+<p>From an algorithmic perspective, the dichotomy yields a meta‑algorithm: given a constraint language, one can test in polynomial time whether the required polymorphisms exist. If they do, a polynomial‑time algorithm (often based on local consistency or Gaussian elimination over a finite field) solves the CSP; otherwise the problem is NP‑complete. This classification is examinable in two ways: (i) identify whether a concrete CSP (e.g., 2‑SAT, Horn‑SAT, graph 3‑coloring) falls on the tractable or hard side by exhibiting or ruling out a suitable polymorphism; (ii) explain why the algebraic condition is both necessary and sufficient, referencing the Galois connection between polymorphisms and invariant relations.</p>
+<p>Common examiner twists include presenting a CSP that looks like a known tractable case but lacks a crucial polymorphism (e.g., 1‑in‑3‑SAT, which is NP‑complete despite being a Boolean CSP), or asking to prove that a given operation is a polymorphism of a specific relation. Students should be comfortable constructing the polymorphism tables for small domains and recognizing the standard tractable classes: 2‑SAT (majority), Horn‑SAT (semilattice), affine systems (Maltsev), and bijunctive constraints (majority). The dichotomy also implies that any NP‑intermediate CSP would collapse the polynomial hierarchy, a fact occasionally used in hardness‑of‑approximation arguments.</p>
+
+
+<h3>Minimum Cost Network Flow: Optimizing Resource Allocation</h3>
+<p>Building upon the foundational understanding of maximum flow, the concept of <em>minimum cost network flow</em> introduces an additional layer of complexity and practical utility. While maximum flow problems seek to maximize the throughput of a network, minimum cost flow problems aim to transport a specified amount of flow (or sometimes, the maximum possible flow) from sources to sinks at the lowest possible total cost. Each edge in the network, in addition to its capacity, is assigned a cost per unit of flow that traverses it. This cost can represent monetary expense, time, energy consumption, or any other quantifiable resource.</p>
+<p>Formally, a minimum cost flow problem involves a directed graph G = (V, E), where each edge (u, v) ∈ E has a capacity c(u, v) and a cost a(u, v) per unit of flow. We also have demands/supplies at vertices: a positive value b(v) for a source (supply) and a negative value b(v) for a sink (demand). The objective is to find a flow f that satisfies all capacity constraints (0 ≤ f(u, v) ≤ c(u, v)), conserves flow at intermediate vertices (sum of incoming flow equals sum of outgoing flow, unless it's a source or sink), and minimizes the total cost ∑<sub>(u,v)∈E</sub> a(u, v) × f(u, v). A common variant is to find a minimum cost flow of a specific value K from a designated source to a designated sink.</p>
+<p>Several algorithms exist to solve minimum cost flow problems. One prominent approach is the <strong>Successive Shortest Path Algorithm</strong>. This algorithm iteratively finds a shortest path from a source to a sink in the residual graph, where edge lengths are defined by costs. Each time a shortest path is found, flow is pushed along it until either a capacity is saturated or a demand is met. The costs in the residual graph need careful handling, especially if negative cost cycles can arise. To manage this, potential functions can be used, transforming edge costs to non-negative values, allowing Dijkstra's algorithm to be used for shortest path computations. If negative cost cycles are present in the original graph and a feasible flow exists, the problem might be unbounded (if the cycle can carry infinite flow) or require algorithms like Bellman-Ford or SPFA for shortest paths, or the <strong>Cycle Canceling Algorithm</strong>.</p>
+<p>The Cycle Canceling Algorithm works by finding negative cost cycles in the residual graph and pushing flow around them to reduce the total cost, repeating until no such cycles exist. This method guarantees optimality but can be computationally intensive. For practical applications, particularly those with non-negative costs, the successive shortest path approach with potentials is often preferred due to its efficiency.</p>
+<p>Minimum cost flow problems have vast applications across various domains. In logistics and transportation, they model the optimal routing of goods from factories to warehouses to customers, minimizing shipping costs. In telecommunications, they can optimize data packet routing to minimize latency or bandwidth costs. They are also fundamental to solving other combinatorial optimization problems, such as the assignment problem (assigning tasks to workers at minimum cost), transshipment problems, and even certain types of matching problems. Understanding these algorithms is crucial for anyone involved in operational research, supply chain management, or network optimization.</p>
+
+
+<h3>Quantifying Influence: Centrality Measures in Complex Networks</h3>
+<p>In the study of complex networks, particularly social networks, biological networks, or infrastructure systems, understanding the relative importance or influence of individual nodes (vertices) is paramount. This is achieved through various <em>centrality measures</em>, which quantify a node's position within the network structure. Unlike simple metrics like degree, centrality measures often capture more nuanced aspects of a node's role, such as its ability to connect disparate parts of the network or its capacity to quickly disseminate information.</p>
+<p>One of the most straightforward measures is <strong>Degree Centrality</strong>, which simply counts the number of direct connections a node has. In directed graphs, this differentiates into in-degree (incoming connections) and out-degree (outgoing connections). High degree centrality suggests a node is highly active or popular, but it's a purely local measure and doesn't account for the node's position in the broader network structure.</p>
+<p><strong>Closeness Centrality</strong>, on the other hand, is a global measure. It quantifies how "close" a node is to all other nodes in the network. It is typically calculated as the inverse of the sum of the shortest path distances from that node to all other nodes. A node with high closeness centrality can reach other nodes quickly, making it effective for information dissemination or rapid response in a network. It is particularly useful in scenarios where speed of communication is critical.</p>
+<p><strong>Betweenness Centrality</strong> measures the extent to which a node lies on the shortest paths between other pairs of nodes. A node with high betweenness centrality acts as a "bridge" or "bottleneck" in the network, controlling the flow of information or resources. Removing such a node could significantly disrupt communication between many pairs of nodes. This measure is crucial for identifying critical control points or potential points of failure in infrastructure networks, or influential brokers in social networks.</p>
+<p>Finally, <strong>Eigenvector Centrality</strong> (and its variants like PageRank) assesses a node's influence based on the influence of its neighbors. A node is considered important if it is connected to other important nodes. This recursive definition means that connections to high-scoring nodes contribute more to a node's score than connections to low-scoring nodes. PageRank, famously used by Google, is a variant that accounts for the direction of links and is particularly effective in ranking web pages based on the quality and quantity of incoming links. Eigenvector centrality is powerful for understanding influence propagation and identifying opinion leaders or key hubs in complex systems.</p>
+<p>Each centrality measure provides a different perspective on a node's importance, and the choice of measure depends heavily on the specific context and the type of influence or role being analyzed. For instance, a node with high degree centrality might be popular, but a node with high betweenness centrality might be more critical for network connectivity, even if it has fewer direct connections.</p>
+
+<div class="example-box">
+<div class="ex-title">Calculating Centrality Measures</div>
+<div class="ex-text">Consider a simple undirected graph with 5 vertices {A, B, C, D, E} and edges {(A, B), (A, C), (B, C), (C, D), (D, E)}. Calculate the Degree Centrality, Closeness Centrality, and Betweenness Centrality for vertex C. Assume all edge weights are 1.</div>
+<div class="ex-soln">
+<p>First, let's list the shortest path distances from C to all other vertices:</p>
+<ul>
+ <li>C to A: 1 (path C-A)</li>
+ <li>C to B: 1 (path C-B)</li>
+ <li>C to D: 1 (path C-D)</li>
+ <li>C to E: 2 (path C-D-E)</li>
+</ul>
+<p><strong>1. Degree Centrality (DC):</strong></p>
+<p>DC(C) = Number of direct neighbors of C = 3 (A, B, D).</p>
+<p><strong>2. Closeness Centrality (CC):</strong></p>
+<p>The sum of shortest path distances from C to all other vertices is: 1 (to A) + 1 (to B) + 1 (to D) + 2 (to E) = 5.</p>
+<p>The number of other vertices is n-1 = 5-1 = 4.</p>
+<p>CC(C) = (n-1) / (sum of distances) = 4 / 5 = 0.8.</p>
+<p><strong>3. Betweenness Centrality (BC):</strong></p>
+<p>BC(C) measures how many shortest paths between other pairs of vertices pass through C. We consider all pairs (s, t) where s ≠ t ≠ C.</p>
+<ul>
+ <li><strong>(A, D):</strong> Shortest path is A-C-D. C is on this path. (1 path)</li>
+ <li><strong>(A, E):</strong> Shortest path is A-C-D-E. C is on this path. (1 path)</li>
+ <li><strong>(B, D):</strong> Shortest path is B-C-D. C is on this path. (1 path)</li>
+ <li><strong>(B, E):</strong> Shortest path is B-C-D-E. C is on this path. (1 path)</li>
+ <li><strong>(A, B):</strong> Shortest path is A-C-B (or A-B). C is on one of these. If there are multiple shortest paths, we count the fraction. Here, A-B is also a shortest path. So, C is on 1 out of 2 shortest paths. (0.5 path)</li>
+ <li><strong>(D, E):</strong> Shortest path is D-E. C is not on this path. (0 path)</li>
+</ul>
+<p>Summing these up:</p>
+<p>BC(C) = 1 (for A-D) + 1 (for A-E) + 1 (for B-D) + 1 (for B-E) + 0.5 (for A-B) = 4.5.</p>
+<p>Note: Some definitions normalize Betweenness Centrality by dividing by (n-1)(n-2)/2. Here, we provide the raw count.</p>
+</div>
+</div>
+
+<div class="tip-box">
+<div class="tip-title">Mastering Graph Algorithms: The Power of Reduction</div>
+<div class="tip-text">Many complex graph problems, especially in competitive examinations, can be simplified by reducing them to known, solvable problems. For instance, a minimum cost flow problem can model various scheduling, assignment, or transportation scenarios. When faced with a new problem, try to identify if its structure resembles a standard graph problem like maximum flow, minimum cut, shortest path, matching, or minimum cost flow. Understanding the core properties and algorithms for these fundamental problems allows you to apply them creatively to diverse situations, often by constructing an appropriate graph representation from the problem's description. This "reduction" skill is a hallmark of advanced problem-solving in graph theory.</div></div>
+<!-- course-addon:end --></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        var practiceQs = [
+            {
+                id: 13001,
+                text: "🔗 How many edges does a tree with 20 vertices have?",
+                opts: [
+                    {l: "A", t: "20", c: false},
+                    {l: "B", t: "19", c: true},
+                    {l: "C", t: "21", c: false},
+                    {l: "D", t: "10", c: false}
+                ],
+                sol: "A tree on n vertices always has <strong>n−1</strong> edges. So a tree with 20 vertices has 19 edges. This is a fundamental property of trees."
+            },
+            {
+                id: 13002,
+                text: "🔗 In a graph with 10 vertices and 15 edges, what is the sum of all vertex degrees?",
+                opts: [
+                    {l: "A", t: "15", c: false},
+                    {l: "B", t: "20", c: false},
+                    {l: "C", t: "30", c: true},
+                    {l: "D", t: "10", c: false}
+                ],
+                sol: "By the handshaking lemma: Σ deg(v) = <strong>2|E|</strong> = 2 × 15 = 30. The sum of degrees is always twice the number of edges."
+            },
+            {
+                id: 13003,
+                text: "🎨 What is the chromatic number of K₄ (complete graph on 4 vertices)?",
+                opts: [
+                    {l: "A", t: "2", c: false},
+                    {l: "B", t: "3", c: false},
+                    {l: "C", t: "4", c: true},
+                    {l: "D", t: "5", c: false}
+                ],
+                sol: "In K₄, every vertex is connected to every other vertex. Each vertex needs its own color — so χ(K₄) = <strong>4</strong>. In general, χ(Kₙ) = n."
+            },
+            {
+                id: 13004,
+                text: "🎨 A planar graph has 8 vertices and 12 edges. How many faces does it have?",
+                opts: [
+                    {l: "A", t: "4", c: false},
+                    {l: "B", t: "6", c: true},
+                    {l: "C", t: "8", c: false},
+                    {l: "D", t: "2", c: false}
+                ],
+                sol: "Euler's formula: V − E + F = 2. So 8 − 12 + F = 2 → F = <strong>6</strong> faces."
+            },
+            {
+                id: 13005,
+                text: "🔗 Which of these graphs is NOT planar?",
+                opts: [
+                    {l: "A", t: "K₄", c: false},
+                    {l: "B", t: "K₅", c: true},
+                    {l: "C", t: "A tree", c: false},
+                    {l: "D", t: "A cycle C₆", c: false}
+                ],
+                sol: "<strong>K₅</strong> is not planar. It has 10 edges, but E ≤ 3V − 6 = 3×5−6 = 9, violating Euler's formula bound. K₄ is planar (it's a tetrahedron)."
+            },
+            {
+                id: 13006,
+                text: "⚡ In any group of 6 people, what must exist by Ramsey theory?",
+                opts: [
+                    {l: "A", t: "3 mutual friends or 3 mutual strangers", c: true},
+                    {l: "B", t: "4 mutual friends", c: false},
+                    {l: "C", t: "A person who knows everyone", c: false},
+                    {l: "D", t: "A cycle of acquaintances", c: false}
+                ],
+                sol: "R(3,3) = 6 means any 2-coloring of K₆ contains a monochromatic triangle. By Ramsey theory, in any group of 6 there are <strong>3 mutual friends or 3 mutual strangers</strong>."
+            },
+            {
+                id: 13007,
+                text: "⚡ Hall's marriage theorem gives a condition for:",
+                opts: [
+                    {l: "A", t: "A Hamiltonian cycle", c: false},
+                    {l: "B", t: "A perfect matching", c: true},
+                    {l: "C", t: "A planar embedding", c: false},
+                    {l: "D", t: "A 3-coloring", c: false}
+                ],
+                sol: "Hall's marriage theorem gives a necessary and sufficient condition for a <strong>perfect matching</strong> in a bipartite graph: every subset of one part must have at least as many neighbors in the other part."
+            },
+            {
+                id: 13008,
+                text: "⚡ The max-flow min-cut theorem states that maximum flow equals:",
+                opts: [
+                    {l: "A", t: "The number of vertices", c: false},
+                    {l: "B", t: "Minimum cut capacity", c: true},
+                    {l: "C", t: "Average edge capacity", c: false},
+                    {l: "D", t: "The length of the longest path", c: false}
+                ],
+                sol: "The <strong>max-flow min-cut theorem</strong> says the maximum flow from s to t equals the minimum capacity of an s-t cut. The bottleneck determines throughput."
+            },
+            {
+                id: 13009,
+                text: "🌍 At what edge probability p does a giant component emerge in G(n,p)?",
+                opts: [
+                    {l: "A", t: "p = 1/n", c: true},
+                    {l: "B", t: "p = 1", c: false},
+                    {l: "C", t: "p = 1/2", c: false},
+                    {l: "D", t: "p = log n / n", c: false}
+                ],
+                sol: "The phase transition occurs at <strong>p = 1/n</strong>. Below this threshold, all components are O(log n). Above it, a giant component containing Θ(n) vertices emerges."
+            },
+            {
+                id: 13010,
+                text: "🎨 Which graph has chromatic number 2?",
+                opts: [
+                    {l: "A", t: "K₅", c: false},
+                    {l: "B", t: "Any bipartite graph", c: true},
+                    {l: "C", t: "Any cycle", c: false},
+                    {l: "D", t: "K₃,₃", c: false}
+                ],
+                sol: "<strong>Bipartite graphs</strong> are 2-colorable — color one part red, the other blue. Odd cycles like C₃ or C₅ need 3 colors. K₃,₃ is bipartite, so χ = 2."
+            },
+            {
+                id: 13011,
+                text: "🌍 Which problem is in NP but not known to be in P?",
+                opts: [
+                    {l: "A", t: "Finding a shortest path", c: false},
+                    {l: "B", t: "Finding a minimum spanning tree", c: false},
+                    {l: "C", t: "Finding a Hamiltonian cycle", c: true},
+                    {l: "D", t: "Checking if a graph is bipartite", c: false}
+                ],
+                sol: "Finding a <strong>Hamiltonian cycle</strong> is NP-complete. Shortest path, MST, and bipartiteness checking all have polynomial-time algorithms and are in P."
+            },
+            {
+                id: 13012,
+                text: "🔗 A connected graph with no cycles is called a:",
+                opts: [
+                    {l: "A", t: "Complete graph", c: false},
+                    {l: "B", t: "Tree", c: true},
+                    {l: "C", t: "Bipartite graph", c: false},
+                    {l: "D", t: "Planar graph", c: false}
+                ],
+                sol: "A connected graph with no cycles is a <strong>tree</strong>. Trees are the minimal connected graphs — they have exactly n−1 edges."
+            }
+        ];
+
+        var answered = {}, correctCount = 0;
+
+        function renderPractice() {
+            var c = document.getElementById('practice-qs'), h = '';
+            for (var i = 0; i < practiceQs.length; i++) {
+                var q = practiceQs[i], o = '';
+                for (var j = 0; j < q.opts.length; j++) {
+                    o += '<div role="button" tabindex="0" class="q-opt" data-qid="'+q.id+'" data-idx="'+j+'" onclick="selectOpt('+q.id+','+j+')">'+q.opts[j].l+'. '+q.opts[j].t+'</div>';
+                }
+                h += '<div class="q-card" id="q-'+q.id+'"><div class="q-num" style="font-size:.9em;color:var(--text-muted);margin-bottom:6px"><span>Question '+(i+1)+' of '+practiceQs.length+'</span></div><div class="q-text">'+q.text+'</div><div class="q-opts">'+o+'</div><div class="q-soln" id="soln-'+q.id+'"><strong>Answer: '+getCorrectLabel(q)+'</strong><br>'+q.sol+'</div><div class="q-result" id="result-'+q.id+'"></div></div>';
+            }
+            c.innerHTML = h;
+            updateScore();
+        }
+
+        function getCorrectLabel(q) {
+            for (var i = 0; i < q.opts.length; i++) {
+                if (q.opts[i].c) return q.opts[i].l+'. '+q.opts[i].t;
+            }
+            return '';
+        }
+
+        function selectOpt(qId, idx) {
+            if (answered[qId]) return;
+            answered[qId] = true;
+            var q = practiceQs.filter(function(x){return x.id === qId})[0];
+            var opts = document.querySelectorAll('#q-'+qId+' .q-opt');
+            var isCorrect = q.opts[idx].c;
+            for (var i = 0; i < opts.length; i++) opts[i].classList.add('disabled');
+            if (isCorrect) {
+                opts[idx].classList.add('correct');
+                document.getElementById('result-'+qId).textContent = '✅ Correct!';
+                document.getElementById('result-'+qId).className = 'q-result correct';
+                correctCount++;
+            } else {
+                opts[idx].classList.add('wrong');
+                document.getElementById('result-'+qId).textContent = '❌ Not quite. Read the solution!';
+                document.getElementById('result-'+qId).className = 'q-result wrong';
+                for (var i = 0; i < q.opts.length; i++) {
+                    if (q.opts[i].c) opts[i].classList.add('correct');
+                }
+            }
+            document.getElementById('soln-'+qId).classList.add('show');
+            updateScore();
+        }
+
+        function updateScore() {
+            var t = Object.keys(answered).length;
+            var el = document.getElementById('score-display');
+            if (!el) {
+                el = document.createElement('div');
+                el.id = 'score-display';
+                el.style.cssText = 'font-size:.9em;color:var(--text-sec);margin-bottom:10px;padding:10px 14px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius)';
+                document.getElementById('practice-qs').before(el);
+            }
+            el.innerHTML = '<span style="font-weight:700">📊 Progress:</span> Attempted: '+t+'/'+practiceQs.length+' | ✅ Correct: '+correctCount+' | 🎯 Accuracy: '+(t>0?Math.round(correctCount/t*100):0)+'%';
+        }
+
+        function resetPractice() {
+            if (!confirm('Reset all answers?')) return;
+            answered = {}; correctCount = 0;
+            document.querySelectorAll('#practice-qs .q-opt').forEach(function(e){e.className = 'q-opt'});
+            document.querySelectorAll('#practice-qs .q-soln').forEach(function(e){e.classList.remove('show')});
+            document.querySelectorAll('#practice-qs .q-result').forEach(function(e){e.textContent = ''; e.className = 'q-result'});
+            var el = document.getElementById('score-display');
+            if (el) el.textContent = '';
+            renderPractice();
+        }
+
+        function toggleStep(header) {
+            var content = header.nextElementSibling;
+            var arrow = header.querySelector('.arrow');
+            if (content.classList.contains('open')) {
+                content.classList.remove('open');
+                arrow.classList.remove('open');
+            } else {
+                content.classList.add('open');
+                arrow.classList.add('open');
+            }
+        }
+
+        renderPractice();
+    </script>
+<!-- vlymbooq-watermark --><style>#vlymbooq-mark{position:fixed;right:12px;bottom:10px;z-index:60;font:600 11px/1 Inter,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:rgba(242,230,208,.34);text-shadow:0 1px 2px rgba(0,0,0,.6);pointer-events:none;user-select:none}</style><div id="vlymbooq-mark" aria-hidden="true">vlymbooq</div><!-- owner-copy-unlock --><script>(function(){function unlock(){try{var raw=localStorage.getItem("sb_user");if(!raw)return false;var u=JSON.parse(raw);var email=String((u&&u.email)||(u&&u.user&&u.user.email)||"").toLowerCase();if(email!=="red835699@gmail.com")return false;if(!document.getElementById("owner-copy-unlock-style")){var st=document.createElement("style");st.id="owner-copy-unlock-style";st.textContent="body{-webkit-user-select:text!important;-moz-user-select:text!important;user-select:text!important;-webkit-touch-callout:default!important}";(document.head||document.documentElement).appendChild(st);}if(document.body&&document.body.hasAttribute("oncontextmenu"))document.body.removeAttribute("oncontextmenu");document.documentElement.classList.add("owner-copy-unlocked");return true;}catch(e){return false;}}function stop(e){if(document.documentElement.classList.contains("owner-copy-unlocked"))e.stopPropagation();}document.addEventListener("copy",stop,true);document.addEventListener("cut",stop,true);document.addEventListener("selectstart",stop,true);document.addEventListener("contextmenu",stop,true);if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",unlock);else unlock();setTimeout(unlock,1500);setTimeout(unlock,4000);})();</script>
+</body>
+</html>

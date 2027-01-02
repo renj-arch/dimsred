@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <link rel="stylesheet" href="css/style.css">
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1.0">
+ <title>Complex Analysis — The Magic of Imaginary Numbers | vlymbooq</title>
+ <meta name="description" content="Deep dive into Complex Analysis — the complex plane, Euler's formula, Cauchy's theorem, residues, contour integration, and the Riemann Hypothesis.">
+ <meta property="og:image" content="https://vlymbooq.qzz.io/logo.png">
+ <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+ <link rel="icon" type="image/png" href="/logo.png">
+ <link rel="canonical" href="https://vlymbooq.qzz.io/lesson-complex-analysis.html">
+ <style>
+ @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
+ *{margin:0;padding:0;box-sizing:border-box}
+ :root{--bg:#09090b;--bg-card:#111113;--bg-elevated:#0c0c0f;--border:rgba(255,255,255,.06);--text:#fafafa;--text-sec:#a1a1aa;--text-muted:#52525b;--purple:#a78bfa;--emerald:#34d399;--amber:#f59e0b;--red:#ef4444;--cyan:#22d3ee;--pink:#ec4899;--radius:12px;--radius-lg:16px}
+ body{font-family:Inter,-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+ a{color:var(--purple);text-decoration:none}.nav{position:sticky;top:0;z-index:100;padding:14px 24px;background:rgba(9,9,11,.85);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}.nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:8px}.brand-icon{width:28px;height:28px;border-radius:6px;flex-shrink:0}.brand-text{font-weight:800;font-size:1.05em;background:linear-gradient(135deg,#6366f1,var(--emerald));-webkit-background-clip:text;-webkit-text-fill-color:transparent}.nav-links{display:flex;gap:2px;align-items:center;flex-wrap:wrap}.nav-links a{padding:7px 14px;border-radius:100px;font-size:.9em;font-weight:500;color:#a1a1aa;transition:all.2s;white-space:nowrap}.nav-links a:hover{color:var(--text);background:rgba(255,255,255,.04)}.container{max-width:1000px;margin:0 auto;padding:24px}.flex-row{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}.flex-row.main{flex:1;min-width:0}.flex-row.side{width:220px;flex-shrink:0}
+ @media(max-width:768px){.flex-row{grid-template-columns:1fr}.flex-row.side{width:100%}}.sidebar-nav{position:sticky;top:72px}.sidebar-nav a{display:block;padding:6px 10px;font-size:.9em;color:var(--text-sec);border-radius:6px;margin-bottom:2px}.sidebar-nav a:hover,.sidebar-nav a.active{background:rgba(255,255,255,.04);color:var(--text)}.sidebar-nav.s-title{font-size:.75em;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px;padding-left:10px;letter-spacing:.5px}.sidebar-nav.s-tag{font-size:.58em;margin-left:4px;opacity:.6}.lesson-body{padding:20px 0}.lesson-body h2{font-size:1.5em;font-weight:900;margin:32px 0 12px;line-height:1.3}.lesson-body h3{font-size:1.15em;font-weight:700;margin:20px 0 10px;color:var(--emerald)}.lesson-body h4{font-size:1em;font-weight:600;margin:16px 0 8px;color:var(--purple)}.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.lesson-body p{color:var(--text-sec);font-size:.92em;line-height:1.7;margin-bottom:12px}.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.lesson-body ul{padding-left:20px;color:var(--text-sec);font-size:1.02em;line-height:1.8;margin-bottom:12px}.btn{padding:8px 20px;border-radius:100px;font-weight:600;font-size:.9em;border:none;cursor:pointer}.btn-primary{background:rgba(167,139,250,.15);color:var(--purple)}.btn-primary:hover{background:rgba(167,139,250,.25)}.btn-success{background:rgba(52,211,153,.15);color:var(--emerald)}.btn-success:hover{background:rgba(52,211,153,.25)}
+ @media print{.nav,.sidebar-nav{display:none!important}.container{padding:0}}.story-card{background:linear-gradient(135deg,rgba(96,165,250,.06),rgba(167,139,250,.04));border:1px solid rgba(167,139,250,.12);border-radius:var(--radius-lg);padding:24px;margin:20px 0;position:relative;overflow:hidden}.story-card::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:linear-gradient(180deg,var(--purple),var(--emerald));border-radius:0 2px 2px 0}.story-card.story-label{font-size:.75em;font-weight:700;color:var(--purple);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}.story-card.story-title{font-size:1.1em;font-weight:800;margin-bottom:8px}.story-card.story-text{color:var(--text-sec);font-size:.9em;line-height:1.7}.story-card.story-moral{background:rgba(52,211,153,.08);border-radius:8px;padding:10px 14px;margin-top:12px;font-size:.9em;color:var(--emerald);font-weight:600}.insight-box{background:rgba(52,211,153,.04);border:1px solid rgba(52,211,153,.1);border-radius:var(--radius);padding:16px;margin:16px 0;text-align:center}.insight-box.insight-label{font-size:.75em;font-weight:700;color:var(--emerald);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}.insight-box.insight-text{font-size:1.05em;font-weight:600;line-height:1.5}.insight-box.insight-sub{font-size:.9em;color:var(--text-muted);margin-top:4px}.diagram-box{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;margin:16px 0;text-align:center;overflow:hidden}.diagram-box svg{max-width:100%;height:auto;display:block;margin:0 auto}.diagram-box.diagram-caption{font-size:.9em;color:var(--text-muted);margin-top:10px;line-height:1.5}.step-reveal{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin:14px 0}.step-reveal.step-header{display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none}.step-reveal.step-number{width:28px;height:28px;border-radius:50%;background:rgba(167,139,250,.12);color:var(--purple);display:flex;align-items:center;justify-content:center;font-size:.9em;font-weight:700;flex-shrink:0}.step-reveal.step-header.arrow{font-size:.75em;color:var(--text-muted);transition:transform.3s}.step-reveal.step-header.arrow.open{transform:rotate(90deg)}.step-reveal.step-content{display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--border);color:var(--text-sec);font-size:.9em;line-height:1.7}.step-reveal.step-content.open{display:block}.q-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:12px}.q-card.q-text{font-size:.9em;margin-bottom:10px;line-height:1.6;font-weight:500}.q-card.q-opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ @media(max-width:500px){.q-card.q-opts{grid-template-columns:1fr}}.q-card.q-opt{padding:8px 12px;border-radius:8px;border:1px solid var(--border);cursor:pointer;font-size:.9em;transition:all.15s;text-align:left}.q-card.q-opt:hover{border-color:rgba(255,255,255,.15)}.q-card.q-opt.correct{border-color:var(--emerald);background:rgba(52,211,153,.1)}.q-card.q-opt.wrong{border-color:var(--red);background:rgba(239,68,68,.1);color:var(--red)}.q-card.q-opt.disabled{pointer-events:none;opacity:.7}.q-card.q-soln{display:none;margin-top:8px;padding:10px;background:rgba(167,139,250,.06);border-radius:8px;font-size:.9em;color:var(--text-sec);line-height:1.6}.q-card.q-soln.show{display:block}.q-card.q-soln strong{color:var(--emerald)}.q-card.q-result{font-size:.9em;font-weight:600;margin-top:8px}.q-card.q-result.correct{color:var(--emerald)}.q-card.q-result.wrong{color:var(--red)}
+
+ @keyframes fade-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}.fade-in{animation:fade-in.5s ease forwards}.section-divider{height:1px;background:var(--border);margin:32px 0}.section-label{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:100px;font-size:.75em;font-weight:700;letter-spacing:.5px;margin-bottom:8px}.section-label.part1{background:rgba(236,72,153,.1);color:var(--pink)}.section-label.part2{background:rgba(167,139,250,.1);color:var(--purple)}.section-label.part3{background:rgba(52,211,153,.1);color:var(--emerald)}.section-label.part4{background:rgba(245,158,11,.1);color:var(--amber)}.math{font-family:'JetBrains Mono',monospace;color:var(--purple);font-weight:700;font-size:.95em}.math-block{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px 16px;margin:10px 0;text-align:center;font-family:'JetBrains Mono',monospace;font-size:.9em;color:var(--purple);font-weight:700;line-height:1.6}.example-box{background:rgba(245,158,11,.04);border:1px solid rgba(245,158,11,.1);border-radius:var(--radius);padding:16px;margin:14px 0}.example-box.ex-label{font-size:.75em;font-weight:700;color:var(--amber);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}.example-box.ex-text{font-size:.9em;color:var(--text-sec);line-height:1.7}.formula-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+ @media(max-width:500px){.formula-grid{grid-template-columns:1fr}}.formula-card{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px;text-align:center}.formula-card.f-label{font-size:.75em;color:var(--text-muted);margin-bottom:2px}.formula-card.f-math{font-family:'JetBrains Mono',monospace;font-size:.9em;color:var(--purple);font-weight:700}.quote-box{background:rgba(236,72,153,.04);border:1px solid rgba(236,72,153,.1);border-radius:var(--radius);padding:20px;margin:16px 0;text-align:center}.quote-box.quote{font-size:.95em;font-style:italic;color:var(--text);line-height:1.6}.quote-box.attribution{font-size:.9em;color:var(--text-muted);margin-top:6px}
+ </style>
+</head>
+<body id="main">
+<a href="#main" style="position:absolute;left:-9999px" onfocus="this.style.left='0'" onblur="this.style.left='-9999px'">Skip to content</a>
+ <nav class="nav">
+ <div class="nav-inner">
+ <a href="index.html" class="brand">
+ <svg class="brand-icon" viewBox="0 0 80 80" fill="none"><rect x="8" y="8" width="64" height="64" rx="16" stroke="url(#g)" stroke-width="4"/><path d="M28 52V28l12 14 12-14v24" stroke="url(#g)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="g" x1="8" y1="8" x2="72" y2="72"><stop stop-color="#a78bfa"/><stop offset="1" stop-color="#34d399"/></linearGradient></defs></svg>
+ <span class="brand-text">vlymbooq</span>
+ </a>
+ <div class="nav-links">
+ <a href="index.html">Home</a>
+ <a href="math.html">Math Map</a>
+ <a href="index.html#exams">Exams</a>
+ </div>
+ </div>
+ </nav>
+
+ <div class="container">
+ <div class="flex-row">
+ <div class="side">
+ <div class="sidebar-nav">
+ <div class="s-title">Math Lessons</div>
+ <a href="math.html">← Math Concept Map</a>
+ <a href="lesson-arithmetic.html">Arithmetic <span class="s-tag">📚</span></a>
+ <a href="lesson-geometry.html">Geometry <span class="s-tag">📚</span></a>
+ <a href="lesson-number-theory.html">Number Theory <span class="s-tag">🔬</span></a>
+ <a href="lesson-linear-algebra.html">Linear Algebra <span class="s-tag">🔬</span></a>
+ <a href="lesson-complex-analysis.html" class="active" style="color:var(--text);font-weight:600">Complex Analysis <span class="s-tag">🔬</span></a>
+ <a href="lesson-abstract-algebra.html">Abstract Algebra <span class="s-tag">🔬</span></a>
+ <a href="lesson-graph-theory.html">Graph Theory <span class="s-tag">🔬</span></a>
+ <a href="lesson-topology.html">Topology <span class="s-tag">🔬</span></a>
+ <a href="lesson-diff-geometry.html">Diff Geometry <span class="s-tag">🔬</span></a>
+ <a href="lesson-game-theory.html">Game Theory <span class="s-tag">🔬</span></a>
+ <a href="lesson-info-theory.html">Info Theory <span class="s-tag">🔬</span></a>
+ <a href="lesson-measure-theory.html">Measure Theory <span class="s-tag">🔬</span></a>
+ <a href="lesson-category-theory.html">Category Theory <span class="s-tag">🔬</span></a>
+ <a href="lesson-set-theory.html">Set Theory &amp; Logic <span class="s-tag">🔬</span></a>
+ <a href="lesson-functional-analysis.html">Functional Analysis <span class="s-tag">🔬</span></a>
+ <a href="#">Algebra <span class="s-tag">📖</span></a>
+ <a href="#">Calculus <span class="s-tag">📖</span></a>
+ <a href="#">Trigonometry <span class="s-tag">📖</span></a>
+ <a href="#">Probability &amp; Stats <span class="s-tag">📖</span></a>
+ <a href="#">Coordinate Geo <span class="s-tag">🎯</span></a>
+ <a href="#">Vector &amp; 3D <span class="s-tag">🎯</span></a>
+ <a href="#">Sets &amp; Relations <span class="s-tag">🎯</span></a>
+ <a href="#">Reasoning <span class="s-tag">🎯</span></a>
+ </div>
+ </div>
+ <div class="main">
+ <div class="lesson-body">
+<!-- layman-intro -->
+<section class="layman-intro" style="background:rgba(52,211,153,.06);border:1px solid rgba(52,211,153,.22);border-left:4px solid #34d399;border-radius:10px;padding:14px 16px;margin:14px 0">
+<div style="font-size:.76em;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#34d399;margin-bottom:6px">Start here — in plain words</div>
+<p>Complex analysis studies functions that use numbers made from a real part plus an “imaginary” part i, where i² = −1.</p>
+<ol>
+<li>Imagine a map where you can move not only north‑south (real numbers) but also up‑down in a hidden “extra” direction (imaginary numbers), like a video‑game character that can jump onto a second floor.</li>
+<li>This theory makes many physics formulas simpler, powers computer graphics, and underlies modern technology such as signal processing and quantum mechanics.</li>
+<li>Remember: the single number i lets us solve equations that were impossible before, opening a whole new dimension of mathematics.</li>
+</ol>
+</section>
+
+
+ <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px">
+ <span style="padding:2px 10px;border-radius:4px;background:rgba(244,114,182,.15);color:#f9a8d4;font-size:.75em;font-weight:700">🔬 Scientist</span>
+ <span style="font-size:.9em;color:var(--text-muted)">Pure mathematics — no exam syllabus</span>
+ </div>
+
+ <h2>Complex Analysis — The Magic of Imaginary Numbers</h2>
+ <p style="font-size:.95em;color:var(--text-sec);margin-bottom:16px">Complex analysis is often called the most beautiful subject in mathematics. By taking the "imaginary" number i = √(−1) seriously, we unlock a world where differentiation and integration become almost magically simple, where infinite series converge in surprising ways, and where a single formula — Euler's identity — connects the five most important constants in mathematics. It is the hidden language behind quantum mechanics, fluid dynamics, and the deepest unsolved problem in math: the Riemann Hypothesis.</p>
+
+ <div class="quote-box">
+ <div class="quote">"The shortest path between two truths in the real domain passes through the complex domain."</div>
+ <div class="attribution">— Jacques Hadamard</div>
+ </div>
+
+ <!-- ========== PART 1: THE COMPLEX PLANE ========== -->
+ <div class="section-label part1">Part 1</div>
+ <h2>🌀 The Complex Plane — A New Dimension of Numbers</h2>
+
+ <div class="story-card">
+ <div class="story-label">The Invention of i</div>
+ <div class="story-title">Why Mathematicians Needed a Number That Doesn't Exist</div>
+ <div class="story-text">For centuries, equations like x² + 1 = 0 had no solution — no real number squared gives −1. So mathematicians did something audacious: they invented a new number i such that i² = −1. A complex number z = x + iy has a real part x and an imaginary part y. The <strong>complex plane</strong> (Argand diagram) plots these as coordinates: the x-axis is real, the y-axis is imaginary. Just like that, every quadratic equation has two solutions. What started as a convenient fiction became the foundation of modern physics and mathematics.</div>
+ <div class="story-moral">"Imaginary" is a terrible name — complex numbers are no less real than real numbers. They just live in a plane instead of on a line.</div>
+ </div>
+
+ <h3>Polar Form — The Magic of e</h3>
+ <p>A complex number z = x + iy can also be written in <strong>polar form</strong> using its distance from the origin r = |z| and its angle θ (the argument): z = r(cos θ + i sin θ). But the real shock comes from Euler's formula:</p>
+
+ <div class="insight-box">
+ <div class="insight-label">Euler's Formula</div>
+ <div class="insight-text">e^{iθ} = cos θ + i sin θ</div>
+ <div class="insight-sub">The most beautiful formula in mathematics: e^{iπ} + 1 = 0 (Euler's identity).</div>
+ </div>
+
+ <div class="step-reveal">
+ <div role="button" tabindex="0" class="step-header" onclick="toggleStep(this)">
+ <div class="step-number">✨</div>
+ <span style="font-size:.9em;font-weight:600">Why e^{iθ} = cos θ + i sin θ Makes Sense</span>
+ <span class="arrow">▶</span>
+ </div>
+ <div class="step-content">
+ Write e^{iθ} as its Taylor series:<br><br>
+ e^{iθ} = 1 + iθ + (iθ)²/2! + (iθ)³/3! + (iθ)⁴/4! +...<br>
+ = 1 + iθ − θ²/2! − iθ³/3! + θ⁴/4! + iθ⁵/5! −...<br><br>
+ Group real and imaginary terms:<br>
+ Real: 1 − θ²/2! + θ⁴/4! − θ⁶/6! +... = cos θ<br>
+ Imag: θ − θ³/3! + θ⁵/5! − θ⁷/7! +... = sin θ<br><br>
+ So e^{iθ} = cos θ + i sin θ. When θ = π: e^{iπ} = cos π + i sin π = −1 + 0 = −1.<br>
+ Thus e^{iπ} + 1 = 0 — one equation linking e, π, i, 1, and 0.
+ </div>
+ </div>
+
+ <h3>Multiplication Is Rotation</h3>
+ <p>In polar form, multiplication becomes stunningly simple: multiply the radii, add the angles. (r₁e^{iθ₁})(r₂e^{iθ₂}) = r₁r₂ e^{i(θ₁+θ₂)}. Geometrically, multiplying by e^{iθ} rotates by angle θ. Multiplying by i = e^{iπ/2} rotates by 90°. This is the deep truth: complex numbers encode rotation algebraically.</p>
+
+ <div class="formula-grid">
+ <div class="formula-card"><div class="f-label">Addition</div><div class="f-math">(x+iy)+(u+iv) = (x+u)+i(y+v)</div></div>
+ <div class="formula-card"><div class="f-label">Multiplication</div><div class="f-math">(x+iy)(u+iv) = (xu−yv)+i(xv+yu)</div></div>
+ <div class="formula-card"><div class="f-label">Polar Form</div><div class="f-math">z = re^{iθ}</div></div>
+ <div class="formula-card"><div class="f-label">Complex Conjugate</div><div class="f-math">z̄ = x − iy = re^{−iθ}</div></div>
+ </div>
+
+ <h3>Roots of Unity</h3>
+ <p>The equation zⁿ = 1 has n solutions — the n-th roots of unity. They lie equally spaced on the unit circle at angles 2πk/n. For n = 4: 1, i, −1, −i. These form a <strong>cyclic group</strong> — the foundation of discrete Fourier transforms, signal processing, and modern number theory.</p>
+
+ <div class="section-divider"></div>
+
+ <!-- ========== PART 2: COMPLEX FUNCTIONS & CAUCHY ========== -->
+ <div class="section-label part2">Part 2</div>
+ <h2>🎯 Analytic Functions — Differentiability in the Complex World</h2>
+
+ <div class="story-card">
+ <div class="story-label">A Stricter Kind of Smooth</div>
+ <div class="story-title">Complex Differentiability Is Real Differentiability on Steroids</div>
+ <div class="story-text">A complex function f(z) is <strong>analytic</strong> (or holomorphic) if it's complex-differentiable at every point. The definition looks like the real one: f'(z) = lim_{h→0} (f(z+h) − f(z))/h. But here h is a <strong>complex</strong> number — it can approach zero from any direction in the plane. This seemingly small change makes complex differentiability incredibly restrictive. If a function is complex-differentiable once, it's automatically infinitely differentiable and can be expanded as a power series. Real functions are not this well-behaved — a real function can be differentiable but not twice differentiable, or smooth but not analytic.</div>
+ <div class="story-moral">Complex differentiability is real differentiability in every direction at once — and that extra constraint makes everything beautiful.</div>
+ </div>
+
+ <h3>Cauchy-Riemann Equations</h3>
+ <p>Write f(z) = u(x,y) + iv(x,y). For f to be analytic, the partial derivatives must satisfy:</p>
+
+ <div class="insight-box">
+ <div class="insight-label">Cauchy-Riemann Equations</div>
+ <div class="insight-text">∂u/∂x = ∂v/∂y, &nbsp; ∂u/∂y = −∂v/∂x</div>
+ <div class="insight-sub">These ensure that the derivative is the same from every direction.</div>
+ </div>
+
+ <div class="example-box">
+ <div class="ex-label">Check: Is f(z) = z² = (x² − y²) + i(2xy) analytic?</div>
+ <div class="ex-text">u = x² − y², v = 2xy.<br>
+ ∂u/∂x = 2x, ∂v/∂y = 2x ✓<br>
+ ∂u/∂y = −2y, −∂v/∂x = −2y ✓<br>
+ Yes! f'(z) = 2z everywhere. Every polynomial is analytic.</div>
+ </div>
+
+ <h3>Cauchy's Integral Theorem</h3>
+ <p>The most remarkable result in complex analysis: if f is analytic inside and on a closed curve C, then the integral around C is zero.</p>
+
+ <div class="insight-box">
+ <div class="insight-label">Cauchy's Integral Theorem</div>
+ <div class="insight-text">∮_C f(z) dz = 0</div>
+ <div class="insight-sub">The contour integral of an analytic function around any closed loop is zero.</div>
+ </div>
+
+ <p>This is deeply connected to the idea that analytic functions have <strong>antiderivatives</strong>. Think of a gravitational field: the work done going around a closed path is zero if the field is conservative. Analytic functions are "conservative" in this sense.</p>
+
+ <h3>Cauchy's Integral Formula — The Crown Jewel</h3>
+ <p>If f is analytic inside and on a closed curve C, then the value of f at any point a inside C is determined entirely by its values on the boundary:</p>
+
+ <div class="insight-box">
+ <div class="insight-label">Cauchy's Integral Formula</div>
+ <div class="insight-text">f(a) = (1/2πi) ∮_C f(z)/(z−a) dz</div>
+ <div class="insight-sub">The value inside is the average of the values on the boundary — a kind of magic averaging property.</div>
+ </div>
+
+ <div class="step-reveal">
+ <div role="button" tabindex="0" class="step-header" onclick="toggleStep(this)">
+ <div class="step-number">✨</div>
+ <span style="font-size:.9em;font-weight:600">Why This Is So Powerful</span>
+ <span class="arrow">▶</span>
+ </div>
+ <div class="step-content">
+ Cauchy's formula means that the entire function inside a region is determined by its values on the boundary. More incredibly, differentiating under the integral gives:<br><br>
+ f<sup>(n)</sup>(a) = (n!/2πi) ∮_C f(z)/(z−a)^{n+1} dz<br><br>
+ This proves that analytic functions are <strong>infinitely differentiable</strong> and that all derivatives can be computed from boundary values. In the real world, differentiability once doesn't even guarantee twice. In the complex world, once = infinitely many times.
+ </div>
+ </div>
+
+ <div class="section-divider"></div>
+
+ <!-- ========== PART 3: POWER SERIES & RESIDUES ========== -->
+ <div class="section-label part3">Part 3</div>
+ <h2>🔍 Singularities and Residues — Taming Infinity</h2>
+
+ <div class="story-card">
+ <div class="story-label">When Functions Explode</div>
+ <div class="story-title">Singularities: The Holes Where Everything Goes Wrong</div>
+ <div class="story-text">Not every complex function is analytic everywhere. The function f(z) = 1/z is analytic everywhere except at z = 0, where it has a <strong>singularity</strong>. The type of singularity tells you how badly the function behaves there. A <strong>pole</strong> is like a 1/x² blow-up — the function goes to infinity but in a controlled way. An <strong>essential singularity</strong> is wilder — near e^{1/z} at z = 0, the function oscillates so violently it approaches every possible value. Near essential singularities, functions behave so chaotically that Picard's theorem says they take every complex value (with at most one exception) in any neighborhood.</div>
+ <div class="story-moral">Singularities are not just problems — they're where the interesting information lives.</div>
+ </div>
+
+ <h3>Power Series — Taylor and Laurent</h3>
+ <p>Analytic functions have power series expansions. Around a point where the function is analytic, it has a <strong>Taylor series</strong>. Around a singularity, it has a <strong>Laurent series</strong> that includes negative powers:</p>
+
+ <div class="math-block">f(z) = Σ_{n=−∞}^{∞} aₙ (z−a)ⁿ</div>
+
+ <p>The coefficient a₋₁ — the one multiplying 1/(z−a) — is called the <strong>residue</strong>. It captures the "strength" of the singularity, and it's the key to evaluating integrals.</p>
+
+ <div class="formula-grid">
+ <div class="formula-card"><div class="f-label">Simple Pole (order 1)</div><div class="f-math">Res(f, a) = lim(z−a)f(z)</div></div>
+ <div class="formula-card"><div class="f-label">Pole of order n</div><div class="f-math">Res = 1/(n−1)! lim d^{n−1}/dz^{n−1} (z−a)ⁿf(z)</div></div>
+ <div class="formula-card"><div class="f-label">Residue at ∞</div><div class="f-math">Res(f, ∞) = −Res(f(1/z)/z², 0)</div></div>
+ <div class="formula-card"><div class="f-label">Sum of all residues</div><div class="f-math">Σ Res(f) + Res(f,∞) = 0</div></div>
+ </div>
+
+ <h3>The Residue Theorem — The Grand Unification</h3>
+ <p>The Residue Theorem is the most powerful tool in complex analysis. It says that the contour integral of a function around a closed curve is 2πi times the sum of residues inside:</p>
+
+ <div class="insight-box">
+ <div class="insight-label">The Residue Theorem</div>
+ <div class="insight-text">∮_C f(z) dz = 2πi × Σ Res(f, aₖ)</div>
+ <div class="insight-sub">The integral around a closed curve depends only on the singularities inside — not on the exact shape of the curve.</div>
+ </div>
+
+ <div class="step-reveal">
+ <div role="button" tabindex="0" class="step-header" onclick="toggleStep(this)">
+ <div class="step-number">✨</div>
+ <span style="font-size:.9em;font-weight:600">Computing a Real Integral Using Residues</span>
+ <span class="arrow">▶</span>
+ </div>
+ <div class="step-content">
+ The real integral ∫₋∞^∞ 1/(1+x²) dx = π. Let's prove it using residues.<br><br>
+ Consider ∮ 1/(1+z²) dz around a semicircle of radius R in the upper half-plane.<br>
+ Factor: 1/(1+z²) = 1/((z−i)(z+i)). Only z = i (in the upper half-plane) is inside.<br>
+ Residue at z = i: lim (z−i) × 1/((z−i)(z+i)) = 1/(2i).<br>
+ By the residue theorem: ∮ = 2πi × 1/(2i) = π.<br>
+ As R → ∞, the semicircle arc contributes 0, so the real line integral = π.<br><br>
+ This technique works for a vast class of real integrals that would be nearly impossible otherwise.
+ </div>
+ </div>
+
+ <h3>Contour Integration — Strategic Paths</h3>
+ <p>By choosing clever contours (keyhole, rectangular, wedge, dogbone), you can evaluate seemingly impossible real integrals. The strategy: extend the real integral to a complex contour, apply the residue theorem, and extract the real answer. This is how many integrals in physics and engineering are computed.</p>
+
+ <div class="section-divider"></div>
+
+ <!-- ========== PART 4: APPLICATIONS & DEEP RESULTS ========== -->
+ <div class="section-label part4">Part 4</div>
+ <h2>🌍 Complex Analysis in the Real World</h2>
+
+ <div class="story-card">
+ <div class="story-label">The Unreasonable Power</div>
+ <div class="story-title">Why Imaginary Numbers Describe Real Physics</div>
+ <div class="story-text">Complex analysis seems like pure abstraction — studying functions of an "imaginary" variable. Yet it describes the real world with uncanny accuracy. Quantum mechanics uses complex wavefunctions (Schrödinger's equation has i built in). Fluid dynamics uses complex potentials to describe ideal flow. Electrical engineering uses complex impedance. Signal processing uses the Fourier transform, which is fundamentally complex. Conformal mapping — the study of angle-preserving transformations — solves problems in electrostatics, heat flow, and aerodynamics. The "imaginary" turned out to be more real than we thought.</div>
+ <div class="story-moral">Complex analysis is the language nature uses to describe waves, fields, and quantum reality.</div>
+ </div>
+
+ <h3>Conformal Mapping — Angle-Preserving Magic</h3>
+ <p>Analytic functions are <strong>conformal</strong>: they preserve angles between curves (except at critical points where f'(z) = 0). This means you can transform a complicated shape into a simple one while keeping the physics intact. The <strong>Joukowski transformation</strong> maps circles to airfoil shapes — used to design airplane wings. The <strong>Möbius transformation</strong> maps lines and circles to lines and circles — the basis of hyperbolic geometry and special relativity.</p>
+
+ <div class="example-box">
+ <div class="ex-label">Möbius Transformation: f(z) = (az + b)/(cz + d)</div>
+ <div class="ex-text">These are the most important conformal maps. They map circles/lines to circles/lines, preserve angles, and form a group under composition. The condition ad − bc ≠ 0 ensures the map is invertible. In relativity, the Lorentz transformations are essentially Möbius transformations on the Riemann sphere.</div>
+ </div>
+
+ <h3>The Riemann Sphere — Adding a Point at Infinity</h3>
+ <p>The <strong>Riemann sphere</strong> adds a single point "∞" to the complex plane, turning it into a sphere via stereographic projection. On this sphere, every rational function becomes a smooth map from the sphere to itself. The point at infinity is where 1/z is analytic (since 1/z → 0 as z → ∞). This compactification makes complex analysis even more elegant — there are no "missing" points.</p>
+
+ <h3>The Riemann Hypothesis — The $1M Connection</h3>
+ <p>The <strong>Riemann zeta function</strong> ζ(s) is defined for complex s with Re(s) > 1 by the series Σ 1/nˢ. Riemann showed that ζ(s) can be <strong>analytically continued</strong> to all complex numbers (except s = 1, where it has a simple pole). The zeta function is deeply connected to prime numbers through the Euler product: ζ(s) = Π (1 − p⁻ˢ)⁻¹.</p>
+
+ <p>Riemann conjectured that all non-trivial zeros of ζ(s) lie on the critical line Re(s) = 1/2. This is the <strong>Riemann Hypothesis</strong> — the most important unsolved problem in mathematics. Its proof would reveal the deepest structure of prime numbers. Complex analysis is the only language in which this problem even makes sense.</p>
+
+ <div class="insight-box">
+ <div class="insight-label">The Riemann Zeta Function</div>
+ <div class="insight-text">ζ(s) = Σ_{n=1}^{∞} 1/nˢ (for Re(s) > 1)</div>
+ <div class="insight-sub">Analytically continued to the whole complex plane. Zeros at negative even integers are "trivial." The non-trivial zeros are conjectured to all have Re(s) = 1/2.</div>
+ </div>
+
+ <h3>Quantum Mechanics</h3>
+ <p>In quantum mechanics, the state of a particle is a complex-valued wavefunction ψ(x,t). The Schrödinger equation iℏ ∂ψ/∂t = Ĥψ has i built directly into its foundation. Probability amplitudes are complex numbers — the actual probability is |ψ|² = ψψ̄. The Fourier transform between position and momentum space is a complex integral. Without complex analysis, quantum mechanics would be impossible to formulate.</p>
+
+ <div class="quote-box">
+ <div class="quote">"The imaginary number is a fine and wonderful recourse of the divine spirit, almost an amphibian between being and non-being."</div>
+ <div class="attribution">— Gottfried Wilhelm Leibniz</div>
+ </div>
+
+ <div class="section-divider"></div>
+
+ <!-- ========== PRACTICE ========== -->
+ <h2 style="margin-top:0">🎯 Practice — Check Your Complex Intuition</h2>
+ <p style="color:var(--text-sec);margin-bottom:16px">These puzzles build intuition about complex numbers and their properties.</p>
+
+ <div id="practice-qs"></div>
+
+ <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap">
+ <button class="btn btn-primary" onclick="resetPractice()">🔄 Reset All</button>
+ <a href="math.html" class="btn btn-success">← Back to Math Map</a>
+ </div>
+
+ <!-- course-addon:start -->
+<h3>Analytic Continuation and Monodromy</h3>
+<p>Analytic continuation extends a holomorphic function beyond its original domain via overlapping power‑series discs. From a germ at <strong>z₀</strong>, one chooses a path and recenters the series; if continuation is possible along every path in a domain, the result is a single‑valued analytic function. Obstructions arise when continuation along homotopically distinct paths yields different values — the monodromy phenomenon. The Monodromy Theorem guarantees single‑valued continuation on simply connected domains. On multiply connected domains, continuation may yield multi‑valued functions (e.g., logarithm, square root); branches are organized on a Riemann surface by gluing copies along branch cuts. This concept is essential for the global behavior of solutions to differential equations (e.g., hypergeometric equation) and for defining special functions like the Gamma function via continuation of the Euler integral.</p>
+<p>Analytic continuation is often computed via functional equations. The Riemann zeta function's functional equation <strong>ζ(s) = 2ˢ πˢ⁻¹ sin(πs/2) Γ(1−s) ζ(1−s)</strong> continues it to ℂ except for a simple pole at <strong>s = 1</strong>. The same method applies to Dirichlet L‑functions and modular forms. In physics, Wick rotation — analytic continuation from Euclidean to Minkowski signature — converts path integrals into convergent Gaussian integrals, a cornerstone of quantum field theory.</p>
+
+
+<h3>Schwarz Lemma and the Hyperbolic Metric</h3>
+<p>The Schwarz Lemma is a rigidity result: if <strong>f</strong> is holomorphic on <strong>𝔻</strong> with <strong>f(0) = 0</strong> and <strong>|f(z)| ≤ 1</strong>, then <strong>|f(z)| ≤ |z|</strong> and <strong>|f'(0)| ≤ 1</strong>. Equality at any non‑zero point forces <strong>f(z) = e<sup>iθ</sup> z</strong>. The proof applies the maximum modulus principle to <strong>g(z) = f(z)/z</strong> (with <strong>g(0) = f'(0)</strong>). The lemma generalizes to the Schwarz‑Pick theorem: any holomorphic self‑map of <strong>𝔻</strong> contracts the Poincaré hyperbolic metric <strong>ds = 2|dz|/(1−|z|²)</strong>. Thus the hyperbolic distance <strong>ρ(z,w) = arctanh |(z−w)/(1−bar w z)|</strong> satisfies <strong>ρ(f(z),f(w)) ≤ ρ(z,w)</strong>, with equality only for Möbius automorphisms. This shows <strong>𝔻</strong> is a model of the hyperbolic plane, and holomorphic maps are distance‑non‑increasing. The lemma also yields the Lindelöf principle and underlies the Little Picard Theorem: a non‑constant entire function omits at most one value.</p>
+
+<div class="example-box">
+<div class="ex-title">Worked Example — Schwarz Lemma Application</div>
+<div class="ex-text">Let f be holomorphic on the unit disc with f(0)=0 and |f(z)| ≤ 1. Prove that |f'(0)| ≤ 1 and that if |f'(0)| = 1 then f(z)=e<sup>iθ</sup>z for some real θ.</div>
+<div class="ex-soln">Define g(z)=f(z)/z for z≠0 and g(0)=f'(0). Since f is holomorphic, g is holomorphic on the disc. For 0<|z|<1 we have |g(z)| = |f(z)|/|z| ≤ 1/|z|. By the maximum modulus principle, the supremum of |g| on the closed disc of radius r<1 is attained on the boundary |z|=r, giving |g(z)| ≤ 1/r. Letting r→1 yields |g(z)| ≤ 1 for all z, hence |f'(0)| = |g(0)| ≤ 1. If |f'(0)| = 1 then |g| attains its maximum 1 at an interior point, so g is constant of modulus 1: g(z)=e<sup>iθ</sup>. Therefore f(z)=e<sup>iθ</sup>z.</div>
+</div>
+
+<div class="tip-box">
+<div class="tip-title">Exam‑Day Strategy</div>
+<div class="tip-text">When a problem asks for a bound on a derivative at the origin of a disc‑bounded holomorphic function, immediately check whether the hypotheses of Schwarz Lemma are satisfied. If the function does not fix the origin, compose with a Möbius automorphism of the disc that sends f(0) to 0; the Schwarz‑Pick theorem then gives the sharp estimate. Remember that equality cases are always rotations or Möbius maps — this is a frequent source of “find all functions” questions.</div>
+</div>
+
+
+<h3>Argument Principle and Rouché's Theorem</h3>
+<p>The Argument Principle relates zeros and poles of a meromorphic function inside a positively oriented simple closed contour <strong>γ</strong> to the winding number of its image: <strong>(1/2πi) ∮_γ f'(z)/f(z) dz = Z − P</strong>, where <strong>Z,P</strong> count multiplicities. Geometrically, this measures how many times <strong>f(γ)</strong> winds around the origin. Rouché's Theorem follows: if <strong>|f(z)−g(z)| < |f(z)|</strong> on <strong>γ</strong>, then <strong>f</strong> and <strong>g</strong> have the same number of zeros inside <strong>γ</strong>. The proof notes that the pertur<span>Replace bat with a bird example (e.g., eagle, sparrow) or note bat is a mammal.</span>ion <strong>g−f</strong> never crosses the origin, so winding numbers coincide. This is the standard tool for locating zeros of polynomials and entire functions. For example, to show all zeros of <strong>p(z)=z⁵+3z+1</strong> lie in <strong>1<|z|<2</strong>, apply Rouché on <strong>|z|=2</strong> with <strong>f(z)=z⁵</strong> (five zeros) and on <strong>|z|=1</strong> with <strong>f(z)=3z+1</strong> (one zero). The argument principle also underlies the Fundamental Theorem of Algebra and the Jensen formula linking zeros to growth.</p>
+
+
+<h3>Hardy Spaces and Boundary Values</h3>
+<p>Hardy spaces <strong>Hᵖ(𝔻)</strong> consist of holomorphic functions on <strong>𝔻</strong> with uniformly bounded <strong>p</strong>-th power means on circles: <strong>sup<sub>0&lt;r&lt;1</sub> (1/2π) ∫₀<sup>2π</sup> |f(re<sup>iθ</sup>)|ᵖ dθ < ∞</strong>. For <strong>p≥1</strong> these are Banach spaces; <strong>H²</strong> is a Hilbert space with reproducing kernel <strong>k_w(z)=1/(1−bar w z)</strong>. Fatou's theorem states that every <strong>f∈Hᵖ</strong> has non‑tangential boundary limits <strong>f*(e<sup>iθ</sup>)</strong> a.e., and the boundary function lies in <strong>Lᵖ(∂𝔻)</strong>. Conversely, a function in <strong>Lᵖ(∂𝔻)</strong> with vanishing negative Fourier coefficients Poisson‑integrates to an <strong>Hᵖ</strong> function. The inner‑outer factorization writes <strong>f=I·O</strong> where <strong>I</strong> is inner (<strong>|I*|=1</strong> a.e., built from Blaschke products and singular inner factors) and <strong>O</strong> is outer (determined by <strong>|f*|</strong>). This factorization solves the Nevanlinna‑Pick interpolation problem and underpins <strong>H∞</strong> control theory. The dual of <strong>H¹</strong> is <strong>BMOA</strong>, the space of analytic functions of bounded mean oscillation, linking complex and harmonic analysis.</p>
+
+
+<h3>Elliptic Functions and Modular Forms</h3>
+<p>An elliptic function is a meromorphic function on <strong>ℂ</strong> doubly periodic with periods <strong>ω₁,ω₂</strong> linearly independent over <strong>ℝ</strong>. The quotient <strong>ℂ/Λ</strong> (<strong>Λ=ℤω₁+ℤω₂</strong>) is a torus; elliptic functions correspond to meromorphic functions on this compact Riemann surface. The Weierstrass <strong>℘</strong>-function, <strong>℘(z)=1/z²+∑_{ω∈Λ{0}} (1/(z-ω)²-1/ω²)</strong>, generates the field of elliptic functions with its derivative <strong>℘'</strong>. They satisfy <strong>(℘')²=4℘³-g₂℘-g₃</strong>, where <strong>g₂,g₃</strong> are Eisenstein series of weights 4 and 6. The modular invariant <strong>j(τ)=1728 g₂³/(g₂³-27g₃²)</strong> (<strong>τ=ω₂/ω₁</strong> in the upper half‑plane) classifies complex tori up to isomorphism. Modular forms are holomorphic functions on the upper half‑plane satisfying <strong>f((aτ+b)/(cτ+d))=(cτ+d)^k f(τ)</strong> for all <strong>(a b; c d)∈SL₂(ℤ)</strong> with a growth condition at the cusp. The space of modular forms of weight <strong>k</strong> is finite‑dimensional; its structure underpins the proof of Fermat's Last Theorem via the modularity theorem. The Dedekind <strong>η</strong>-function <strong>η(τ)=q<sup>1/24</sup>∏<sub>n≥1</sub>(1−qⁿ)</strong> (<strong>q=e<sup>2πiτ</sup></strong>) is a modular form of weight 1/2 with a multiplier system, encoding arithmetic information such as the partition function.</p>
+
+<ul>
+<li>Confusing the conditions of Schwarz Lemma with those of Schwarz‑Pick; the latter requires only a self‑map of the disc, not f(0)=0.</li>
+<li>Forgetting that Rouché's inequality must be strict on the entire contour; a single point of equality invalidates the conclusion.</li>
+<li>Assuming analytic continuation along a single path defines a global single‑valued function; monodromy may produce multiple branches.</li>
+<li>Treating Hardy space boundary values as pointwise limits everywhere; they exist only almost everywhere and in the non‑tangential sense.</li>
+<li>Misidentifying the weight of a modular form when applying the transformation law; the factor (cτ+d)^k must match the declared weight.</li>
+<li>Overlooking that the Weierstrass ℘‑function has a double pole at each lattice point, not a simple pole.</li>
+<li>Neglecting the role of the cusp condition in the definition of modular forms; a function satisfying the transformation law but growing exponentially at the cusp is not a modular form.</li>
+</ul>
+
+<p>These topics form a core toolkit for research‑level complex analysis and demanding competitive exams.</p>
+
+<h3>Normal Families and Montel's Theorem</h3>
+<p>A family ℱ of holomorphic functions on a domain Ω ⊂ ℂ is called <strong>normal</strong> if every sequence in ℱ contains a subsequence that converges uniformly on compact subsets of Ω (the limit may be holomorphic or identically ∞). Montel's theorem gives a simple criterion: if ℱ is <strong>locally bounded</strong> — that is, for each compact K ⊂ Ω there exists M_K such that |f(z)| ≤ M_K for all f ∈ ℱ and z ∈ K — then ℱ is normal. The proof uses Cauchy estimates to obtain equicontinuity on compact sets and then applies the Arzelà–Ascoli theorem. A complementary version states that a family of holomorphic functions omitting two fixed values in ℂ is normal (Montel's fundamental normality test). This result is closely linked to Picard's great theorem and underlies many compactness arguments in geometric function theory.</p>
+<p>Normal families appear naturally when studying sequences of iterates, solutions to differential equations, or families of conformal maps. For instance, the family of all holomorphic maps from the unit disc 𝔻 into itself is normal by Montel's theorem because it is uniformly bounded by 1. This fact supports the proof of the Riemann mapping theorem via extremal length methods. In several complex variables, the notion extends to normal families of holomorphic maps into complex manifolds, where the target must be Kobayashi hyperbolic.</p>
+<h4>Key Consequences</h4>
+<ul>
+<li>If a sequence of holomorphic functions converges uniformly on compact sets, the limit is holomorphic (Weierstrass convergence theorem).</li>
+<li>Derivatives also converge uniformly on compact sets: f_n' → f' on compacts.</li>
+<li>Hurwitz's theorem: if each f_n is non‑vanishing and f_n → f uniformly on compacts, then either f ≡ 0 or f is non‑vanishing.</li>
+</ul>
+<h4>Applications in Examinations</h4>
+<p>Typical problems ask to prove that a given family is normal by exhibiting a uniform bound on compact subsets, or to deduce the existence of a subsequential limit with prescribed properties (e.g., a limit function that attains a supremum). Another common pattern: given a sequence f_n with f_n(0)=0 and |f_n(z)| ≤ 1 on 𝔻, extract a subsequence converging to a holomorphic limit and use Schwarz lemma to bound the derivative at 0.</p>
+
+
+<h3>Riemann Mapping Theorem and Uniformization</h3>
+<p>The <strong>Riemann Mapping Theorem</strong> asserts that any simply connected proper subdomain Ω ⊂ ℂ is conformally equivalent to the unit disc 𝔻. The proof constructs a holomorphic injection f: Ω → 𝔻 that maximizes |f'(z<sub>0</sub>)| at a chosen base point z<sub>0</sub> ∈ Ω; the existence of such an extremal function follows from the normality of the family of all holomorphic injections Ω → 𝔻 with f(z<sub>0</sub>)=0 (Montel's theorem) and a compactness argument. Uniqueness up to rotation is a consequence of the Schwarz lemma.</p>
+<p>The <strong>Uniformization Theorem</strong> generalizes this to Riemann surfaces: every simply connected Riemann surface is conformally equivalent to one of three models — the Riemann sphere ℂ̂, the complex plane ℂ, or the unit disc 𝔻. For a compact Riemann surface of genus g, the universal cover is ℂ̂ (g=0), ℂ (g=1), or 𝔻 (g≥2). This classification underlies the theory of Fuchsian groups and the construction of canonical metrics of constant curvature (+1, 0, −1 respectively). In the language of complex analysis, the theorem says that any simply connected domain in ℂ̂ other than ℂ̂ itself is conformally 𝔻.</p>
+<h4>Consequences for Examinations</h4>
+<ul>
+<li>Any simply connected domain Ω ≠ ℂ admits a conformal map to 𝔻; boundary correspondence is not guaranteed unless ∂Ω is a Jordan curve (Carathéodory's theorem).</li>
+<li>The Riemann mapping is unique up to three real parameters (a point mapped to 0 and the argument of its derivative).</li>
+<li>For multiply connected domains, the uniformization yields a conformal map onto a circular slit domain or an annulus; the modulus of the annulus is a conformal invariant.</li>
+</ul>
+
+
+<h3>Complex Dynamics — Julia and Mandelbrot Sets</h3>
+<p>For a rational map R: ℂ̂ → ℂ̂ of degree ≥ 2, the <strong>Fatou set</strong> F(R) is the set of points where the iterates R^n form a normal family; its complement is the <strong>Julia set</strong> J(R). The Fatou set is open and completely invariant; the Julia set is closed, perfect, and completely invariant. For polynomials, the Julia set is the boundary of the basin of infinity. The <strong>Mandelbrot set</strong> M is the set of parameters c ∈ ℂ for which the Julia set of f_c(z)=z²+c is connected; equivalently, the critical orbit 0, c, c²+c, … remains bounded.</p>
+<p>Key structural results: (1) J(R) is the closure of the set of repelling periodic points. (2) If J(R) is not the whole sphere, then F(R) consists of finitely many components, each eventually periodic; periodic components are either attracting basins, parabolic basins, Siegel disks, or Herman rings. (3) The Mandelbrot set is compact, connected, and its boundary has Hausdorff dimension 2. The Douady–Hubbard theorem gives a conformal isomorphism between the complement of M and the complement of the closed unit disc, parametrizing external rays that land at points of ∂M.</p>
+<h4>Exam‑Relevant Facts</h4>
+<ul>
+<li>For f_c(z)=z²+c, the filled Julia set K_c = { z : f_c^n(z) bounded } is connected iff c ∈ M.</li>
+<li>If |c| > 2, then J(f_c) is a Cantor set and the dynamics on it is conjugate to the shift on two symbols.</li>
+<li>The main cardioid of M corresponds to parameters where f_c has an attracting fixed point; bulbs attached to it correspond to attracting cycles of higher period.</li>
+</ul>
+
+<ul>
+<li>Confusing normality of a family with uniform convergence of the whole sequence; Montel only guarantees a subsequence.</li>
+<li>Assuming Picard's theorems apply to meromorphic functions on ℂ without considering the value ∞; the theorems are for holomorphic maps into ℂ or ℂ̂.</li>
+<li>Forgetting that the Riemann mapping theorem requires simple connectivity; a doubly connected domain is conformally an annulus, not a disc.</li>
+<li>Believing Carathéodory's theorem holds for all simply connected domains; a Jordan curve boundary is essential.</li>
+<li>Thinking the Mandelbrot set is the set of c for which the Julia set is a Cantor set; actually Cantor Julia sets occur for c outside M.</li>
+<li>Overlooking that the Fatou set can contain Siegel disks only for irrational rotation numbers satisfying a Diophantine condition.</li>
+<li>Remember to review these traps before the exam.</li></ul>
+
+<h3>Several Complex Variables — Hartogs Phenomenon and Domains of Holomorphy</h3>
+<p>In several complex variables, the Hartogs phenomenon shows that holomorphic functions on a domain Ω ⊂ ℂⁿ (n ≥ 2) cannot have isolated singularities: if f is holomorphic on Ω K with K compact, then f extends holomorphically to all of Ω. Consequently, the natural domains for holomorphic functions are not arbitrary open sets but domains of holomorphy — those for which there exists a holomorphic function that cannot be extended across any boundary point. Equivalently, a domain Ω is a domain of holomorphy iff it is holomorphically convex: for every compact K ⊂ Ω, its holomorphic hull hat K_Ω = {z ∈ Ω : |f(z)| ≤ sup_K |f| for all f ∈ O(Ω)} is also compact in Ω. The Levi problem, solved by Oka, Bremermann, and Norguet, states that a domain is a domain of holomorphy iff it is pseudoconvex, i.e., it admits a plurisubharmonic exhaustion function. For a smoothly bounded domain, pseudoconvexity is equivalent to the Levi form being positive semidefinite on the complex tangent space. In examinations, typical tasks include: (1) proving that the Hartogs figure H = {(z₁,z₂) ∈ ℂ² : |z₁| < 1, |z₂| < 1} { |z₁| ≤ 1/2, |z₂| ≤ 1/2 } is not a domain of holomorphy because any f ∈ O(H) extends to the full bidisc; (2) showing that the unit ball in ℂⁿ is a domain of holomorphy by exhibiting the plurisubharmonic exhaustion φ(z) = −log(1−‖z‖²); (3) computing the holomorphic hull of a compact set in a Reinhardt domain using power series expansions.</p>
+
+
+<h3>Quasiconformal Mappings — Teichmüller Theory and Moduli Spaces</h3>
+<p>A homeomorphism f: Ω → Ω' between planar domains is K‑quasiconformal if it belongs to the Sobolev class W<sup>1,2</sup><sub>loc</sub> and satisfies |f<sub>bar z</sub>| ≤ k |f_z| almost everywhere with k = (K−1)/(K+1) < 1. The complex dilatation μ_f = f<sub>bar z</sub>/f_z satisfies ‖μ_f‖_∞ ≤ k. The measurable Riemann mapping theorem asserts that for any measurable μ with ‖μ‖_∞ < 1 there exists a quasiconformal homeomorphism f of ℂ̂ solving the Beltrami equation f<sub>bar z</sub> = μ f_z, unique up to post‑composition with a Möbius transformation. Teichmüller theory studies the space of marked Riemann surfaces modulo isotopy. For a closed surface S of genus g ≥ 2, Teichmüller space T_g is the set of equivalence classes of pairs (X, φ) where X is a Riemann surface and φ: S → X a marking; two markings are equivalent if the change of marking is isotopic to a conformal map. T_g is a complex manifold of dimension 3g−3, homeomorphic to ℝ<sup>6g−6</sup>. The Teichmüller metric is defined by the infimum of log K over all quasiconformal maps in the homotopy class; Teichmüller's theorem guarantees a unique extremal map whose dilatation is of the form μ = k φ/|φ| for a holomorphic quadratic differential φ. The mapping class group Mod(S) acts properly discontinuously on T_g, and the quotient M_g = T_g/Mod(S) is the moduli space of Riemann surfaces. In competitive exams, one may be asked to: (a) verify that a given Beltrami coefficient yields a K‑quasiconformal map; (b) compute the Teichmüller distance between two tori using their period matrices; (c) explain why the extremal quasiconformal map for a given quadratic differential is unique up to conformal automorphisms.</p>
+
+
+<h3>The Loewner Equation and Schramm‑Loewner Evolution</h3>
+<p>The Loewner (Loewner‑Kufarev) equation describes the evolution of conformal maps g_t : 𝔻 ∖ γ[0,t] → 𝔻 driven by a continuous real‑valued function λ(t) on the unit circle. For a simple curve γ starting at the boundary, the maps satisfy ∂_t g_t(z) = g_t(z) (λ(t) + g_t(z)) / (λ(t) − g_t(z)) with g<sub>0</sub>(z) = z. In 1999 Oded Schramm introduced a stochastic version with λ(t) = √κ B_t (B_t standard Brownian motion); the resulting random curves are Schramm‑Loewner Evolution (SLE_κ). The parameter κ determines the geometry: κ ∈ (0,4] gives simple curves, κ ∈ (4,8) gives self‑touching curves, and κ ≥ 8 gives space‑filling curves. SLE<sub>6</sub> is the scaling limit of critical percolation; SLE<sub>8</sub>/3 and SLE<sub>3</sub> correspond to self‑avoiding walks and Ising interfaces. The Loewner equation provides a powerful tool for proving conformal invariance of these limits. In competitive examinations, candidates may be asked to: (a) derive the Loewner differential equation for a slit map; (b) explain why the driving function must be continuous for a simple curve; (c) state the relationship between κ and the fractal dimension of the SLE trace (dimension = 1 + κ/8 for κ ≤ 8); (d) discuss the domain Markov property and conformal invariance characterizing SLE. A common trap is confusing the chordal Loewner equation in the upper half‑plane (driving function on ℝ) with the radial version in the disc; the two are related by a conformal map but the driving functions transform via a non‑linear Möbius transformation.</p>
+
+
+<h3>Toeplitz Operators and the Brown–Halmos Theorem</h3>
+<p>For a symbol φ ∈ L^∞(∂𝔻), the Toeplitz operator T_φ on H²(𝔻) is defined by T_φ f = P(φ f) where P is the orthogonal projection from L² onto H². The matrix of T_φ with respect to the standard orthonormal basis {z^n} has entries φ(j−k) (Fourier coefficients). Toeplitz operators are not normal in general; T_φ* = T<sub>φ</sub>. The commutator [T_φ, T_ψ] = T_φ T_ψ − T_ψ T_φ is compact iff φ, ψ ∈ H^∞ + C(∂𝔻) and the symbols satisfy a certain winding condition.</p>
+<p>The Brown–Halmos theorem (1963) characterises when the product of two Toeplitz operators is again a Toeplitz operator: T_φ T_ψ = T<sub>φψ</sub> holds for all φ, ψ ∈ L^∞ iff either φ ∈ H^∞ or ψ ∈ H^∞. In other words, the Toeplitz map φ ↦ T_φ is a homomorphism on the subalgebra H^∞ and on its conjugate, but not on the whole L^∞. The proof uses the fact that T_φ T_ψ − T<sub>φψ</sub> = H<sub>φ</sub>^* H_ψ where H_φ is the Hankel operator with symbol φ. Since Hankel operators are compact exactly when the symbol lies in H^∞ + C, the product is Toeplitz precisely when one of the Hankel operators vanishes.</p>
+<p>In competitive examinations, a typical question gives two symbols, e.g. φ(z)=z̄ and ψ(z)=z, and asks whether T_φ T_ψ is Toeplitz. Here φ ∉ H^∞, ψ=z̄ ∉ H^∞, so the product is not Toeplitz; indeed T<sub>z̄</sub> T_z = I − P<sub>0</sub> where P<sub>0</sub> projects onto constants. Another common trap: assuming T_φ is invertible iff φ is invertible in L^∞. The correct criterion (Coburn, Douglas) is that T_φ is Fredholm with index −wind(φ) when φ ∈ C(∂𝔻) and φ ≠ 0; for general L^∞ symbols the spectrum can be much larger.</p>
+<p>The Brown–Halmos theorem also leads to the description of the C*‑algebra generated by Toeplitz operators with continuous symbols: it is the Toeplitz algebra, an extension of C(∂𝔻) by the compact operators. The associated exact sequence 0 → K → 𝒯 → C(∂𝔻) → 0 is the Toeplitz extension, whose index map recovers the winding number. This algebraic viewpoint is often tested in advanced papers.</p>
+
+
+<h3>The Corona Problem in Several Complex Variables</h3>
+<p>The corona problem asks whether the maximal ideal space of H^∞(Ω) coincides with the closure of Ω for a domain Ω ⊂ ℂⁿ. For the unit disc (n=1), Carleson proved the corona theorem: given f<sub>1</sub>,…,f_N ∈ H^∞(𝔻) with ∑ |f_k| ≥ δ > 0, there exist g<sub>1</sub>,…,g_N ∈ H^∞(𝔻) such that ∑ f_k g_k = 1 and ∑ ‖g_k‖_∞ ≤ C/δ, with C independent of N. For the unit ball 𝔹_n (n ≥ 2), the corona theorem also holds (Amar; Costea), proved via the ∂-equation and Hörmander's L² estimates; the optimal constant grows with dimension. For the polydisc 𝔻ⁿ (n ≥ 2), the corona theorem fails: Varopoulos constructed three functions in H^∞(𝔻²) with ∑ |f_k|² ≥ δ > 0 having no bounded solution to ∑ f_k g_k = 1. The obstruction is topological: the maximal ideal space of H^∞(𝔻ⁿ) contains the Šilov boundary (∂𝔻)ⁿ plus additional corona points. For n=2 the corona is non-empty; for n≥3 the structure is more complex. The failure relates to the polydisc not being a domain of holomorphy in the same sense as the ball. Current status: the corona theorem holds for strictly pseudoconvex domains with smooth boundary (Catlin; McNeal), for the ball, and for the polydisc with two functions (Treil). For three or more functions on the polydisc it fails. The corona problem is equivalent to the Bézout equation in H^∞. In operator theory, the disc corona theorem is equivalent to connectedness of the joint spectrum of a commuting tuple of contractions; the polydisc failure implies existence of commuting contractions with disconnected joint spectrum. Examination questions often test the ball vs. polydisc distinction, the role of the ∂-Neumann problem, and the Toeplitz corona theorem (which holds for the polydisc: if ∑ T<sub>f_k</sub>^* T<sub>f_k</sub> ≥ δ I on H²(𝔻ⁿ), there exist bounded operators X_k with ∑ T<sub>f_k</sub> X_k = I). The Toeplitz version is easier because it allows operator solutions.</p>
+
+
+<h3>The Riemann–Hilbert Problem and Its Role in Integrable Systems</h3>
+<p>The Riemann–Hilbert problem asks for a piecewise holomorphic matrix function M(z) on ℂ\Σ, where Σ is an oriented contour, satisfying a jump condition M_+(z)=M_-(z)V(z) for z∈Σ and a normalization M(z)→I as z→∞. Here V(z) is a given jump matrix. Hilbert's 21st problem (1900) concerned the existence of linear differential equations with prescribed monodromy; the modern formulation by Birkhoff (1913) and later by Gakhov (1966) turned it into a boundary value problem for analytic functions. The solution of the Riemann–Hilbert problem is equivalent to the inverse scattering transform for integrable nonlinear PDEs such as the Korteweg–de Vries equation, the nonlinear Schrödinger equation, and the sine‑Gordon equation. In the isomonodromic deformation method (Jimbo–Miwa–Ueno, 1981), the compatibility condition of a Lax pair yields Painlevé equations, which appear as the monodromy‑preserving deformations of a Riemann–Hilbert problem with rational jump matrices. The Deift–Zhou steepest descent method (1993) provides rigorous asymptotics for oscillatory Riemann–Hilbert problems, enabling the analysis of long‑time behavior of solutions to integrable PDEs and the derivation of Tracy–Widom distributions in random matrix theory. The Fokas unified transform (1997) extends the method to boundary value problems for linear and integrable nonlinear PDEs on finite intervals. In all these contexts, the Riemann–Hilbert problem serves as a nonlinear Fourier transform: the jump matrix encodes the spectral data, and solving the factorization problem reconstructs the solution. The theory also connects to the theory of orthogonal polynomials, where the Riemann–Hilbert characterization of the polynomials (Fokas–Its–Kitaev, 1992) yields strong asymptotics via the same steepest descent machinery.</p>
+
+<div class="example-box">
+<div class="ex-title">Worked Example: Riemann–Hilbert Problem for the Airy Equation</div>
+<div class="ex-text">Find a 2×2 matrix M(z) analytic in ℂ\ℝ with jump M_+(x)=M_-(x) ( 1 1 ; 0 1 ) for x>0 and M_+(x)=M_-(x) ( 1 0 ; 1 1 ) for x<0, normalized by M(z)→I as z→∞. Show that the (1,1) entry satisfies the Airy equation y''=zy.</div>
+<div class="ex-soln">Define M(z) by the standard Airy parametrix: for Im z>0 set M(z)= ( Ai(z) Ai(ωz) ; Ai'(z) ω Ai'(ωz) ) with ω=e<sup>2πi/3</sup>, and for Im z<0 use the conjugate. The jump matrices follow from the Airy function connection formulas Ai(ωz)+Ai(ω²z)=Ai(z) and the Wronskian Ai(z)Ai'(ωz)−Ai'(z)Ai(ωz)=1/(2πi). One verifies directly that the jumps match the prescribed upper‑triangular and lower‑triangular matrices. The first column of M solves the first‑order system d/dz ( y ; y' ) = ( 0 1 ; z 0 ) ( y ; y' ), hence y=Ai(z) satisfies y''=zy. The normalization at infinity follows from the known asymptotics Ai(z)∼(1/2√π) z<sup>−1/4</sup> e<sup>−2/3 z<sup>3/2</sup></sup>. Thus the constructed M solves the Riemann–Hilbert problem and its (1,1) entry is the Airy function.</div>
+</div>
+
+<div class="tip-box">
+<div class="tip-title">Exam Strategy</div>
+<div class="tip-text">When a question asks to set up a Riemann–Hilbert problem for a given Lax pair, first write the associated linear system Ψ_x=UΨ, Ψ_t=VΨ. The jump matrix is the scattering matrix S(λ) obtained from the Jost solutions. Remember the normalization Ψ→I as λ→∞. The steepest descent steps are: (1) factorize the jump matrix, (2) open lenses to move oscillatory exponentials off the real axis, (3) construct a global parametrix (often a model Riemann–Hilbert problem solvable in closed form), (4) build local parametrices near stationary phase points using Airy or Bessel functions, (5) estimate the error matrix. Memorize the Airy and Bessel model problems; they appear in virtually every asymptotic analysis.</div></div>
+<!-- course-addon:end --></div>
+ </div>
+ </div>
+ </div>
+
+ <script>
+ var practiceQs = [
+ {
+ id: 11001,
+ text: "🌀 What is (2 + 3i) + (4 − i)?",
+ opts: [
+ {l: "A", t: "6 + 2i", c: true},
+ {l: "B", t: "8 − 3i", c: false},
+ {l: "C", t: "6 + 4i", c: false},
+ {l: "D", t: "2 + 4i", c: false}
+ ],
+ sol: "(2+3i)+(4−i) = (2+4) + (3−1)i = <strong>6 + 2i</strong>. Add real parts and imaginary parts separately."
+ },
+ {
+ id: 11002,
+ text: "🌀 What is (1 + i)(2 − 3i)?",
+ opts: [
+ {l: "A", t: "5 − i", c: true},
+ {l: "B", t: "−1 − i", c: false},
+ {l: "C", t: "2 − 3i", c: false},
+ {l: "D", t: "5 + i", c: false}
+ ],
+ sol: "(1+i)(2−3i) = 1×2 + 1×(−3i) + i×2 + i×(−3i) = 2 − 3i + 2i − 3i² = 2 − i + 3 = <strong>5 − i</strong>. (Since i² = −1)"
+ },
+ {
+ id: 11003,
+ text: "🌀 What is the complex conjugate of 3 − 4i?",
+ opts: [
+ {l: "A", t: "−3 + 4i", c: false},
+ {l: "B", t: "3 + 4i", c: true},
+ {l: "C", t: "−3 − 4i", c: false},
+ {l: "D", t: "4 − 3i", c: false}
+ ],
+ sol: "The complex conjugate flips the sign of the imaginary part: 3 − 4i → <strong>3 + 4i</strong>. The product zz̄ = |z|² = 9 + 16 = 25."
+ },
+ {
+ id: 11004,
+ text: "🌀 What is (1 + i)⁴?",
+ opts: [
+ {l: "A", t: "4", c: false},
+ {l: "B", t: "−4", c: true},
+ {l: "C", t: "4i", c: false},
+ {l: "D", t: "−4i", c: false}
+ ],
+ sol: "Polar form: 1+i = √2 e^{iπ/4}. (1+i)⁴ = (√2)⁴ e^{iπ} = 4 × (−1) = <strong>−4</strong>. Much easier in polar form!"
+ },
+ {
+ id: 11005,
+ text: "🌀 How many solutions does z⁵ = 1 have?",
+ opts: [
+ {l: "A", t: "1", c: false},
+ {l: "B", t: "2", c: false},
+ {l: "C", t: "5", c: true},
+ {l: "D", t: "Infinite", c: false}
+ ],
+ sol: "The equation z⁵ = 1 has <strong>5</strong> solutions — the 5th roots of unity. They are equally spaced on the unit circle at angles 2πk/5 for k = 0,1,2,3,4."
+ },
+ {
+ id: 11006,
+ text: "🎯 If f(z) = u + iv is analytic, which equations must hold?",
+ opts: [
+ {l: "A", t: "uₓ = vᵧ, uᵧ = vₓ", c: false},
+ {l: "B", t: "uₓ = vᵧ, uᵧ = −vₓ", c: true},
+ {l: "C", t: "uₓ = −vᵧ, uᵧ = vₓ", c: false},
+ {l: "D", t: "uₓ = uᵧ, vₓ = vᵧ", c: false}
+ ],
+ sol: "The <strong>Cauchy-Riemann equations</strong>: ∂u/∂x = ∂v/∂y and ∂u/∂y = −∂v/∂x. These guarantee the derivative is the same from every direction."
+ },
+ {
+ id: 11007,
+ text: "🎯 What is the value of ∮_C 1/z dz where C is the unit circle?",
+ opts: [
+ {l: "A", t: "0", c: false},
+ {l: "B", t: "πi", c: false},
+ {l: "C", t: "2πi", c: true},
+ {l: "D", t: "2π", c: false}
+ ],
+ sol: "1/z has a simple pole at z = 0 with residue 1. By the residue theorem: ∮ = 2πi × 1 = <strong>2πi</strong>. This is the fundamental contour integral."
+ },
+ {
+ id: 11008,
+ text: "🔍 What type of singularity does f(z) = e^{1/z} have at z = 0?",
+ opts: [
+ {l: "A", t: "Removable", c: false},
+ {l: "B", t: "Pole", c: false},
+ {l: "C", t: "Essential", c: true},
+ {l: "D", t: "Branch point", c: false}
+ ],
+ sol: "e^{1/z} has an <strong>essential singularity</strong> at z = 0. Its Laurent series has infinitely many negative powers. By Picard's theorem, it takes every complex value (except 0) in any neighborhood of 0."
+ },
+ {
+ id: 11009,
+ text: "🔍 What is the residue of f(z) = 1/(z²−1) at z = 1?",
+ opts: [
+ {l: "A", t: "1", c: false},
+ {l: "B", t: "1/2", c: true},
+ {l: "C", t: "−1/2", c: false},
+ {l: "D", t: "0", c: false}
+ ],
+ sol: "Factor: 1/(z²−1) = 1/((z−1)(z+1)). At z = 1 (simple pole): Res = lim (z−1)×1/((z−1)(z+1)) = 1/(1+1) = <strong>1/2</strong>."
+ },
+ {
+ id: 11010,
+ text: "🌀 What is e^{iπ/2} equal to?",
+ opts: [
+ {l: "A", t: "−1", c: false},
+ {l: "B", t: "i", c: true},
+ {l: "C", t: "−i", c: false},
+ {l: "D", t: "1", c: false}
+ ],
+ sol: "By Euler's formula: e^{iπ/2} = cos(π/2) + i sin(π/2) = 0 + i×1 = <strong>i</strong>. This is why multiplying by i rotates by 90°."
+ },
+ {
+ id: 11011,
+ text: "🌀 |3 + 4i| = ?",
+ opts: [
+ {l: "A", t: "3", c: false},
+ {l: "B", t: "4", c: false},
+ {l: "C", t: "5", c: true},
+ {l: "D", t: "7", c: false}
+ ],
+ sol: "|3 + 4i| = √(3² + 4²) = √(9 + 16) = √25 = <strong>5</strong>. The modulus is the distance from the origin in the complex plane."
+ },
+ {
+ id: 11012,
+ text: "🌍 Which function is central to the Riemann Hypothesis?",
+ opts: [
+ {l: "A", t: "The Gamma function", c: false},
+ {l: "B", t: "The Riemann zeta function ζ(s)", c: true},
+ {l: "C", t: "The exponential function", c: false},
+ {l: "D", t: "The sine function", c: false}
+ ],
+ sol: "The <strong>Riemann zeta function</strong> ζ(s) is central. The Riemann Hypothesis states that all non-trivial zeros of ζ(s) have real part 1/2. Its proof would unlock the deepest secrets of prime numbers."
+ }
+ ];
+
+ var answered = {}, correctCount = 0;
+
+ function renderPractice() {
+ var c = document.getElementById('practice-qs'), h = '';
+ for (var i = 0; i < practiceQs.length; i++) {
+ var q = practiceQs[i], o = '';
+ for (var j = 0; j < q.opts.length; j++) {
+ o += '<div role="button" tabindex="0" class="q-opt" data-qid="'+q.id+'" data-idx="'+j+'" onclick="selectOpt('+q.id+','+j+')">'+q.opts[j].l+'. '+q.opts[j].t+'</div>';
+ }
+ h += '<div class="q-card" id="q-'+q.id+'"><div class="q-num" style="font-size:.9em;color:var(--text-muted);margin-bottom:6px"><span>Question '+(i+1)+' of '+practiceQs.length+'</span></div><div class="q-text">'+q.text+'</div><div class="q-opts">'+o+'</div><div class="q-soln" id="soln-'+q.id+'"><strong>Answer: '+getCorrectLabel(q)+'</strong><br>'+q.sol+'</div><div class="q-result" id="result-'+q.id+'"></div></div>';
+ }
+ c.innerHTML = h;
+ updateScore();
+ }
+
+ function getCorrectLabel(q) {
+ for (var i = 0; i < q.opts.length; i++) {
+ if (q.opts[i].c) return q.opts[i].l+'. '+q.opts[i].t;
+ }
+ return '';
+ }
+
+ function selectOpt(qId, idx) {
+ if (answered[qId]) return;
+ answered[qId] = true;
+ var q = practiceQs.filter(function(x){return x.id === qId})[0];
+ var opts = document.querySelectorAll('#q-'+qId+'.q-opt');
+ var isCorrect = q.opts[idx].c;
+ for (var i = 0; i < opts.length; i++) opts[i].classList.add('disabled');
+ if (isCorrect) {
+ opts[idx].classList.add('correct');
+ document.getElementById('result-'+qId).textContent = '✅ Correct!';
+ document.getElementById('result-'+qId).className = 'q-result correct';
+ correctCount++;
+ } else {
+ opts[idx].classList.add('wrong');
+ document.getElementById('result-'+qId).textContent = '❌ Not quite. Read the solution!';
+ document.getElementById('result-'+qId).className = 'q-result wrong';
+ for (var i = 0; i < q.opts.length; i++) {
+ if (q.opts[i].c) opts[i].classList.add('correct');
+ }
+ }
+ document.getElementById('soln-'+qId).classList.add('show');
+ updateScore();
+ }
+
+ function updateScore() {
+ var t = Object.keys(answered).length;
+ var el = document.getElementById('score-display');
+ if (!el) {
+ el = document.createElement('div');
+ el.id = 'score-display';
+ el.style.cssText = 'font-size:.9em;color:var(--text-sec);margin-bottom:10px;padding:10px 14px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius)';
+ document.getElementById('practice-qs').before(el);
+ }
+ el.innerHTML = '<span style="font-weight:700">📊 Progress:</span> Attempted: '+t+'/'+practiceQs.length+' | ✅ Correct: '+correctCount+' | 🎯 Accuracy: '+(t>0?Math.round(correctCount/t*100):0)+'%';
+ }
+
+ function resetPractice() {
+ if (!confirm('Reset all answers?')) return;
+ answered = {}; correctCount = 0;
+ document.querySelectorAll('#practice-qs.q-opt').forEach(function(e){e.className = 'q-opt'});
+ document.querySelectorAll('#practice-qs.q-soln').forEach(function(e){e.classList.remove('show')});
+ document.querySelectorAll('#practice-qs.q-result').forEach(function(e){e.textContent = ''; e.className = 'q-result'});
+ var el = document.getElementById('score-display');
+ if (el) el.textContent = '';
+ renderPractice();
+ }
+
+ function toggleStep(header) {
+ var content = header.nextElementSibling;
+ var arrow = header.querySelector('.arrow');
+ if (content.classList.contains('open')) {
+ content.classList.remove('open');
+ arrow.classList.remove('open');
+ } else {
+ content.classList.add('open');
+ arrow.classList.add('open');
+ }
+ }
+
+ renderPractice();
+ </script>
+<!-- vlymbooq-watermark --><style>#vlymbooq-mark{position:fixed;right:12px;bottom:10px;z-index:60;font:600 11px/1 Inter,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:rgba(242,230,208,.34);text-shadow:0 1px 2px rgba(0,0,0,.6);pointer-events:none;user-select:none}</style><div id="vlymbooq-mark" aria-hidden="true">vlymbooq</div><!-- owner-copy-unlock --><script>(function(){function unlock(){try{var raw=localStorage.getItem("sb_user");if(!raw)return false;var u=JSON.parse(raw);var email=String((u&&u.email)||(u&&u.user&&u.user.email)||"").toLowerCase();if(email!=="red835699@gmail.com")return false;if(!document.getElementById("owner-copy-unlock-style")){var st=document.createElement("style");st.id="owner-copy-unlock-style";st.textContent="body{-webkit-user-select:text!important;-moz-user-select:text!important;user-select:text!important;-webkit-touch-callout:default!important}";(document.head||document.documentElement).appendChild(st);}if(document.body&&document.body.hasAttribute("oncontextmenu"))document.body.removeAttribute("oncontextmenu");document.documentElement.classList.add("owner-copy-unlocked");return true;}catch(e){return false;}}function stop(e){if(document.documentElement.classList.contains("owner-copy-unlocked"))e.stopPropagation();}document.addEventListener("copy",stop,true);document.addEventListener("cut",stop,true);document.addEventListener("selectstart",stop,true);document.addEventListener("contextmenu",stop,true);if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",unlock);else unlock();setTimeout(unlock,1500);setTimeout(unlock,4000);})();</script>
+</body>
+</html>

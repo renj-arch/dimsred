@@ -1,0 +1,386 @@
+﻿<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Actuarial Science — Life Contingencies, Survival Models & Risk Theory | vlymbooq</title><meta name="description" content="Deep dive into Actuarial Science — the mathematics of insurance and risk, the life table and survival models (Kaplan-Meier estimator, Gompertz-Makeham law), the force of mortality, life contingencies, the equivalence principle, and the Cramér-Lundberg model."><link rel="icon" type="image/svg+xml" href="/favicon.svg"><style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');*{margin:0;padding:0;box-sizing:border-box}:root{--bg:#09090b;--bg-card:#111113;--border:rgba(255,255,255,.06);--text:#fafafa;--text-sec:#a1a1aa;--text-muted:#52525b;--purple:#a78bfa;--emerald:#34d399;--red:#ef4444;--radius:12px}body{font-family:Inter,sans-serif;background:var(--bg);color:var(--text)}a{color:var(--purple);text-decoration:none}.nav{position:sticky;top:0;z-index:100;padding:14px 24px;background:rgba(9,9,11,.85);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}.nav-inner{max-width:900px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}.brand-text{font-weight:800;background:linear-gradient(135deg,#6366f1,var(--emerald));-webkit-background-clip:text;-webkit-text-fill-color:transparent}.nav-links a{padding:7px 14px;border-radius:100px;font-size:.9em;color:#a1a1aa}.container{max-width:900px;margin:0 auto;padding:24px}.lesson-body h2{font-size:1.5em;font-weight:900;margin:32px 0 12px}.lesson-body p{color:var(--text-sec);font-size:.92em;line-height:1.7;margin-bottom:12px}.btn{padding:8px 20px;border-radius:100px;font-weight:600;font-size:.9em;border:none;cursor:pointer}.btn-primary{background:rgba(167,139,250,.15);color:var(--purple)}.btn-success{background:rgba(52,211,153,.15);color:var(--emerald)}.story-card{background:linear-gradient(135deg,rgba(96,165,250,.06),rgba(167,139,250,.04));border:1px solid rgba(167,139,250,.12);border-radius:12px;padding:24px;margin:20px 0;position:relative}.story-card::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:linear-gradient(180deg,var(--purple),var(--emerald))}.story-card .story-label{font-size:.75em;font-weight:700;color:var(--purple);text-transform:uppercase}.story-card .story-title{font-size:1.1em;font-weight:800;margin-bottom:8px}.story-card .story-text{color:var(--text-sec);font-size:.9em;line-height:1.7}.story-card .story-moral{background:rgba(52,211,153,.08);border-radius:8px;padding:10px 14px;margin-top:12px;font-size:.9em;color:var(--emerald);font-weight:600}.quote-box{background:rgba(236,72,153,.04);border:1px solid rgba(236,72,153,.1);border-radius:12px;padding:20px;margin:16px 0;text-align:center}.quote-box .quote{font-style:italic}.q-card{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:12px}.q-card .q-text{font-weight:500;margin-bottom:10px}.q-card .q-opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}.q-card .q-opt{padding:8px 12px;border-radius:8px;border:1px solid var(--border);cursor:pointer;font-size:.9em}.q-card .q-opt.correct{border-color:var(--emerald);background:rgba(52,211,153,.1)}.q-card .q-opt.wrong{border-color:var(--red);background:rgba(239,68,68,.1)}.q-card .q-opt.disabled{pointer-events:none}.q-card .q-soln{display:none;margin-top:8px;padding:10px;background:rgba(167,139,250,.06);border-radius:8px;font-size:.9em}.q-card .q-soln.show{display:block}.q-card .q-soln strong{color:var(--emerald)}.section-label{display:inline-block;padding:3px 10px;border-radius:4px;font-size:.75em;font-weight:700;margin:24px 0 8px;letter-spacing:.5px}.part1{background:rgba(167,139,250,.15);color:var(--purple)}.part2{background:rgba(52,211,153,.15);color:var(--emerald)}.part3{background:rgba(244,114,182,.15);color:#f9a8d4}.part4{background:rgba(251,191,36,.15);color:#fbbf24}.section-divider{height:2px;background:linear-gradient(90deg,transparent,var(--border),transparent);margin:36px 0;border:0}</style></head>
+<body id="main">
+<a href="#main" style="position:absolute;left:-9999px" onfocus="this.style.left='0'" onblur="this.style.left='-9999px'">Skip to content</a><nav class="nav"><div class="nav-inner"><a href="index.html"><span class="brand-text">vlymbooq</span></a><div class="nav-links"><a href="index.html">Home</a><a href="math.html">Math Map</a></div></div></nav>
+<div class="container"><div class="lesson-body">
+<h2>Actuarial Science — Life Contingencies, Survival Models & Risk Theory</h2>
+<p>Actuarial science is the discipline that applies mathematical and statistical methods to assess risk in insurance, finance, and other industries. At its core is the <strong>survival model</strong>: a probability distribution for the random future lifetime of an individual. The <strong>life table</strong> — l_x (number alive at age x), d_x (deaths), q_x (mortality rate) — is the classical tool. The <strong>force of mortality</strong> μ(x) = −S'(x)/S(x), where S(x) = P[X > x] is the survival function, generalizes the hazard rate. The <strong>Gompertz law</strong> μ(x) = Bc^x models exponentially increasing mortality; <strong>Makeham</strong> adds a constant A. The future lifetime T_x has survival function tₚ_x = P[T_x > t] = S(x+t)/S(x). Life contingencies — <strong>whole life insurance</strong> (payable at death), <strong>term insurance</strong>, <strong>endowment insurance</strong>, and <strong>life annuities</strong> — are priced via the <strong>equivalence principle</strong>: the net single premium equals the expected present value of benefits. The <strong>Cramér-Lundberg model</strong> describes the insurer's surplus as a compound Poisson process, and <strong>ruin theory</strong> studies the probability that surplus ever becomes negative. The <strong>adjustment coefficient</strong> R > 0 yields <strong>Lundberg's inequality</strong> ψ(u) ≤ e^{−R·u} for the ultimate ruin probability. The <strong>Gerber-Shiu function</strong> provides a unified framework for analyzing ruin-related quantities.</p>
+<div class="quote-box"><div class="quote">"Actuarial science is the conscience of the insurance industry."</div><div class="attribution">— David Wilkie</div></div>
+<div class="section-label part1">Part 1</div>
+<h2>📏 Survival Models and the Life Table</h2>
+
+<div class="diagram-card">
+  <svg viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:auto; max-width:600px; background:#fafafa;">
+    <defs>
+      <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+        <path d="M0,0 L0,6 L9,3 Z" fill="#333"/>
+      </marker>
+    </defs>
+    <!-- Axes -->
+    <line x1="50" y1="250" x2="550" y2="250" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+    <line x1="50" y1="250" x2="50" y2="20" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+    <!-- Labels -->
+    <text x="550" y="270" font-size="14" fill="#333" text-anchor="end">Age x</text>
+    <text x="30" y="30" font-size="14" fill="#333" text-anchor="end">S(x)</text>
+    <!-- Survival curve -->
+    <path d="M50,50 Q150,80 300,150 Q450,220 550,250" fill="none" stroke="#e74c3c" stroke-width="3"/>
+    <!-- Force of mortality tangent at x=300 -->
+    <line x1="150" y1="120" x2="450" y2="200" stroke="#2980b9" stroke-width="2" stroke-dasharray="5,5"/>
+    <text x="470" y="190" font-size="12" fill="#2980b9">μ(x) = −S'(x)/S(x)</text>
+    <!-- Points -->
+    <circle cx="50" cy="50" r="5" fill="#e74c3c"/>
+    <text x="50" y="40" font-size="12" fill="#333" text-anchor="middle">S(0)=1</text>
+    <circle cx="300" cy="150" r="5" fill="#2980b9"/>
+    <text x="300" y="165" font-size="12" fill="#333" text-anchor="middle">S(x)</text>
+    <circle cx="550" cy="250" r="5" fill="#27ae60"/>
+    <text x="550" y="265" font-size="12" fill="#333" text-anchor="middle">S(ω)=0</text>
+    <!-- Shaded area for expectation -->
+    <path d="M50,50 Q150,80 300,150 Q450,220 550,250 L550,250 L50,250 Z" fill="#e74c3c" fill-opacity="0.1"/>
+    <text x="300" y="230" font-size="13" fill="#e74c3c" text-anchor="middle">ē_x = ∫₀^∞ S(x) dx</text>
+  </svg>
+  <div class="diagram-caption">The survival function S(x) drops from 1 to 0. The slope −S'(x) scaled by S(x) gives the force of mortality μ(x). The area under S(x) is the complete expectation of life ē₀.</div>
+</div>
+
+<div class="story-card"><div class="story-label">Foundations</div><div class="story-title">The Survival Function, Force of Mortality, and the Life Table</div><div class="story-text">Imagine a cohort of newborns — say, 100,000 babies born today. As years pass, some sadly die. The <strong>survival function</strong> S(x) = P[X > x] tells us the fraction still alive at age x. It starts at S(0) = 1 and eventually falls to 0 at the maximum age ω.</div>
+<div class="story-text">Now zoom in on a tiny interval dx at age x. Given you've survived to x, what's the chance you die in the next instant? That's the <strong>force of mortality</strong> μ(x) = lim_{dx→0} P[x < X ≤ x+dx | X > x]/dx. Geometrically, μ(x) = −S'(x)/S(x) — the negative slope of S(x) divided by its height. It's the "instantaneous death rate" for survivors.</div>
+<div class="story-text">The <strong>life table</strong> discretizes this. From an initial cohort l₀ (often 100,000), we record:
+<ul>
+  <li>l_x = number alive at exact age x</li>
+  <li>d_x = l_x − l_{x+1} = deaths between x and x+1</li>
+  <li>q_x = d_x/l_x = probability a life aged x dies before x+1</li>
+  <li>p_x = 1 − q_x = probability of surviving the year</li>
+</ul>
+</div>
+<div class="story-text">Two famous laws model how μ(x) grows with age:
+<ul>
+  <li><strong>Gompertz law</strong>: μ(x) = B c^x (B > 0, c > 1) — mortality rises exponentially. On a log scale, it's a straight line!</li>
+  <li><strong>Makeham law</strong>: μ(x) = A + B c^x — adds a constant A for age-independent accidents (lightning strikes, car crashes).</li>
+</ul>
+</div>
+<div class="story-text">For a life currently aged x, the <strong>future lifetime</strong> is T_x. Its survival function is tₚ_x = P[T_x > t] = S(x+t)/S(x). The <strong>complete expectation of life</strong> ē_x = E[T_x] = ∫₀^∞ tₚ_x dt — the area under the tₚ_x curve. The <strong>median future lifetime</strong> m satisfies mₚ_x = ½. And when we only have censored data (some lives still alive at study end), the <strong>Kaplan-Meier estimator</strong> gives a non-parametric estimate of S(x).</div>
+
+<div class="tip-box"><div class="tip-title">AHA! Moment</div><div class="tip-text">The force of mortality μ(x) is the "hazard rate" — it tells you how risky the very next instant is, given you've made it this far. The life table is just a discrete snapshot of the continuous survival curve S(x). Gompertz discovered in 1825 that log μ(x) is roughly linear in age — a straight line on semi-log paper!</div></div>
+
+<div class="story-moral">Survival models describe the distribution of remaining lifetime; the force of mortality μ(x) and the life table are the foundational tools for quantifying and pricing mortality risk.</div></div>
+
+<div class="section-label part2">Part 2</div>
+<h2>🌍 Life Insurance and Annuities</h2>
+
+<div class="diagram-card">
+  <svg viewBox="0 0 600 350" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:auto; max-width:600px; background:#fafafa;">
+    <defs>
+      <marker id="arrow2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+        <path d="M0,0 L0,6 L9,3 Z" fill="#333"/>
+      </marker>
+    </defs>
+    <!-- Timeline -->
+    <line x1="50" y1="150" x2="550" y2="150" stroke="#333" stroke-width="2" marker-end="url(#arrow2)"/>
+    <text x="550" y="170" font-size="14" fill="#333" text-anchor="end">Time t</text>
+    <!-- Whole life insurance: payment at death -->
+    <g transform="translate(50,150)">
+      <line x1="0" y1="0" x2="400" y2="0" stroke="#e74c3c" stroke-width="2" stroke-dasharray="5,5"/>
+      <circle cx="200" cy="0" r="8" fill="#e74c3c"/>
+      <text x="200" y="-20" font-size="12" fill="#e74c3c" text-anchor="middle">Death at T_x</text>
+      <text x="200" y="35" font-size="13" fill="#e74c3c" text-anchor="middle">$1 × v^{T_x}</text>
+      <text x="100" y="60" font-size="12" fill="#333" text-anchor="middle">Whole Life: ̄A_x = E[v^{T_x}]</text>
+    </g>
+    <!-- Term insurance: payment only if death before n -->
+    <g transform="translate(50,220)">
+      <line x1="0" y1="0" x2="400" y2="0" stroke="#2980b9" stroke-width="2" stroke-dasharray="5,5"/>
+      <rect x="0" y="-10" width="200" height="20" fill="#2980b9" fill-opacity="0.2"/>
+      <circle cx="100" cy="0" r="8" fill="#2980b9"/>
+      <text x="100" y="-20" font-size="12" fill="#2980b9" text-anchor="middle">Death at T_x < n</text>
+      <text x="100" y="35" font-size="13" fill="#2980b9" text-anchor="middle">$1 × v^{T_x}</text>
+      <text x="100" y="60" font-size="12" fill="#333" text-anchor="middle">n-Year Term: ̄A¹_{x:̄n|} = E[v^{T_x} 𝟙(T_x ≤ n)]</text>
+    </g>
+    <!-- Pure endowment: payment at n if alive -->
+    <g transform="translate(50,290)">
+      <line x1="0" y1="0" x2="400" y2="0" stroke="#27ae60" stroke-width="2" stroke-dasharray="5,5"/>
+      <circle cx="200" cy="0" r="8" fill="#27ae60"/>
+      <text x="200" y="-20" font-size="12" fill="#27ae60" text-anchor="middle">Survive to n</text>
+      <text x="200" y="35" font-size="13" fill="#27ae60" text-anchor="middle">$1 × v^n</text>
+      <text x="100" y="60" font-size="12" fill="#333" text-anchor="middle">Pure Endowment: ̄A¹_{x:̄n|} = v^n · nₚ_x</text>
+    </g>
+    <!-- Annuity payments -->
+    <g transform="translate(50,360)">
+      <line x1="0" y1="0" x2="400" y2="0" stroke="#8e44ad" stroke-width="2" stroke-dasharray="5,5"/>
+      <circle cx="0" cy="0" r="6" fill="#8e44ad"/>
+      <circle cx="100" cy="0" r="6" fill="#8e44ad"/>
+      <circle cx="200" cy="0" r="6" fill="#8e44ad"/>
+      <circle cx="300" cy="0" r="6" fill="#8e44ad"/>
+      <text x="150" y="30" font-size="12" fill="#8e44ad" text-anchor="middle">Annuity-Due: ä_x = Σ v^k kₚ_x (pay at start)</text>
+    </g>
+  </svg>
+  <div class="diagram-caption">Cash-flow timelines: whole life pays at death; term pays only if death occurs within n years; pure endowment pays at n if alive; annuities pay regularly while alive.</div>
+</div>
+
+<div class="story-card"><div class="story-label">Pricing</div><div class="story-title">Net Single Premiums, Annuities, and the Equivalence Principle</div><div class="story-text">How much should an insurer charge today for a promise to pay $1 at some uncertain future time? The answer is the <strong>net single premium (NSP)</strong> — the expected present value of the benefit. Money today is worth more than money tomorrow, so we discount by v = 1/(1+i) where i is the annual effective interest rate.</div>
+<div class="story-text"><strong>Whole life insurance</strong> pays $1 immediately at death. The payment time is the random variable T_x. The NSP is:
+̄A_x = E[v^{T_x}] = ∫₀^∞ v^t tₚ_x μ(x+t) dt
+Think of it as: at each instant t, probability of dying is tₚ_x μ(x+t) dt, and if death occurs, we pay v^t.</div>
+<div class="story-text"><strong>n-Year term insurance</strong> pays only if death occurs within n years:
+̄A¹_{x:̄n|} = ∫₀ⁿ v^t tₚ_x μ(x+t) dt
+<strong>n-Year pure endowment</strong> pays $1 at time n if the insured survives:
+̄A¹_{x:̄n|} = v^n · nₚ_x
+<strong>n-Year endowment insurance</strong> combines both — it pays at death if within n years, otherwise at n:
+̄A_{x:̄n|} = ̄A¹_{x:̄n|} + ̄A¹_{x:̄n|}</div>
+<div class="story-text"><strong>Life annuities</strong> are streams of payments while alive:
+<ul>
+  <li>Annuity-immediate: a_x = Σ_{k=1}^∞ v^k kₚ_x (payments at year ends)</li>
+  <li>Annuity-due: ä_x = Σ_{k=0}^∞ v^k kₚ_x (payments at year starts)</li>
+</ul>
+Notice ä_x = 1 + a_x — the first payment is immediate.</div>
+<div class="story-text">The <strong>equivalence principle</strong> sets premiums so that expected present value of premiums = expected present value of benefits. For a whole life policy with annual premiums P:
+P = ̄A_x / ä_x
+The <strong>benefit reserve</strong> at time t (prospective reserve) is the insurer's liability:
+tV = EPV(future benefits) − EPV(future premiums)
+The retrospective reserve accumulates past premiums minus benefits with interest — they're equal by the equivalence principle!</div>
+
+<div class="tip-box"><div class="tip-title">AHA! Moment</div><div class="tip-text">Every life insurance product is just a combination of "pay at death" and "pay if alive at n". The equivalence principle is simply: <strong>fair price = expected discounted payout</strong>. Reserves are the "unearned" part of premiums — the money the insurer must hold to meet future promises.</div></div>
+
+<div class="story-moral">Life insurance premiums are computed by equating expected present values of benefits and premiums via the equivalence principle; reserves represent the insurer's liability at any time.</div></div>
+
+<div class="section-label part3">Part 3</div>
+<h2>🧮 Multiple Decrements and Joint Life Models</h2>
+
+<div class="diagram-card">
+  <svg viewBox="0 0 600 350" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:auto; max-width:600px; background:#fafafa;">
+    <defs>
+      <marker id="arrow3" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+        <path d="M0,0 L0,6 L9,3 Z" fill="#333"/>
+      </marker>
+    </defs>
+    <!-- Multiple decrement: single cohort splitting -->
+    <text x="300" y="30" font-size="16" fill="#333" text-anchor="middle">Multiple Decrement: Competing Risks</text>
+    <circle cx="300" cy="70" r="30" fill="#3498db"/>
+    <text x="300" y="75" font-size="14" fill="white" text-anchor="middle">l_x^{(τ)}</text>
+    <!-- Arrows out -->
+    <line x1="270" y1="100" x2="150" y2="180" stroke="#e74c3c" stroke-width="2" marker-end="url(#arrow3)"/>
+    <line x1="300" y1="100" x2="300" y2="180" stroke="#f39c12" stroke-width="2" marker-end="url(#arrow3)"/>
+    <line x1="330" y1="100" x2="450" y2="180" stroke="#27ae60" stroke-width="2" marker-end="url(#arrow3)"/>
+    <!-- Decrement boxes -->
+    <rect x="80" y="190" width="140" height="60" fill="#e74c3c" fill-opacity="0.2" stroke="#e74c3c" rx="5"/>
+    <text x="150" y="215" font-size="13" fill="#e74c3c" text-anchor="middle">Death</text>
+    <text x="150" y="235" font-size="12" fill="#333" text-anchor="middle">d_x^{(1)}</text>
+    <text x="150" y="250" font-size="12" fill="#333" text-anchor="middle">q_x^{(1)}</text>
+    <rect x="230" y="190" width="140" height="60" fill="#f39c12" fill-opacity="0.2" stroke="#f39c12" rx="5"/>
+    <text x="300" y="215" font-size="13" fill="#f39c12" text-anchor="middle">Disability</text>
+    <text x="300" y="235" font-size="12" fill="#333" text-anchor="middle">d_x^{(2)}</text>
+    <text x="300" y="250" font-size="12" fill="#333" text-anchor="middle">q_x^{(2)}</text>
+    <rect x="380" y="190" width="140" height="60" fill="#27ae60" fill-opacity="0.2" stroke="#27ae60" rx="5"/>
+    <text x="450" y="215" font-size="13" fill="#27ae60" text-anchor="middle">Withdrawal</text>
+    <text x="450" y="235" font-size="12" fill="#333" text-anchor="middle">d_x^{(3)}</text>
+    <text x="450" y="250" font-size="12" fill="#333" text-anchor="middle">q_x^{(3)}</text>
+    <!-- Joint life -->
+    <text x="300" y="290" font-size="16" fill="#333" text-anchor="middle">Joint Life Status (x) and (y)</text>
+    <circle cx="200" cy="320" r="20" fill="#8e44ad"/>
+    <text x="200" y="325" font-size="12" fill="white" text-anchor="middle">T_x</text>
+    <circle cx="400" cy="320" r="20" fill="#2980b9"/>
+    <text x="400" y="325" font-size="12" fill="white" text-anchor="middle">T_y</text>
+    <text x="300" y="345" font-size="13" fill="#333" text-anchor="middle">T_{xy} = min(T_x, T_y) — first death</text>
+    <text x="300" y="365" font-size="13" fill="#333" text-anchor="middle">T_{̄xy|} = max(T_x, T_y) — last survivor</text>
+  </svg>
+  <div class="diagram-caption">Left: a cohort faces competing risks (death, disability, withdrawal). Right: joint life status — the first death ends the joint-life status; the last survivor status continues until both are gone.</div>
+</div>
+
+<div class="story-card"><div class="story-label">Decrements</div><div class="story-title">Multiple Decrement Tables, Associated Single Decrement Tables, and Joint Life Status</div><div class="story-text">Real life isn't just "alive or dead". People leave a population for many reasons: death, disability, withdrawal from a pension plan, surrender of a policy. A <strong>multiple decrement model</strong> tracks all these competing exits simultaneously.</div>
+<div class="story-text">We start with l_x^{(τ)} survivors at age x (τ denotes all causes combined). The number leaving due to cause j between x and x+1 is d_x^{(j)}. The <strong>dependent probability</strong> q_x^{(j)} = d_x^{(j)} / l_x^{(τ)} is the chance of exiting from cause j <em>in the presence of all other causes</em>.</div>
+<div class="story-text">But what if cause j acted alone? The <strong>associated single decrement table</strong> gives q_x^{'(j)} — the probability of decrement from cause j if no other causes operated. Under the <strong>uniform distribution of decrements (UDD)</strong> assumption (decrements spread evenly over the year), the relationship is:
+q_x^{'(j)} = −ln(1 − q_x^{(τ)}) · (d_x^{(j)} / d_x^{(τ)})
+where q_x^{(τ)} = Σ q_x^{(j)} is the total decrement probability. This lets us "isolate" each risk!</div>
+<div class="story-text"><strong>Joint life models</strong> extend this to two lives. For independent lives (x) and (y):
+<ul>
+  <li>Joint-life status (xy): both alive. Future lifetime T_{xy} = min(T_x, T_y). Survival function: tₚ_{xy} = tₚ_x · tₚ_y.</li>
+  <li>Last-survivor status (̄xy|): at least one alive. Future lifetime T_{̄xy|} = max(T_x, T_y). Survival function: tₚ_{̄xy|} = tₚ_x + tₚ_y − tₚ_{xy}.</li>
+</ul>
+</div>
+<div class="story-text">Products on two lives:
+<ul>
+  <li><strong>Contingent insurance</strong>: pays on death of (x) provided (y) is then alive.</li>
+  <li><strong>Reversionary annuity</strong>: pays to (y) after the death of (x).</li>
+</ul>
+</div>
+
+<div class="tip-box"><div class="tip-title">AHA! Moment</div><div class="tip-text">Multiple decrements are like a pie being eaten by several people at once — the dependent probabilities q_x^{(j)} are the slices actually eaten. The associated single decrement table asks: "How big would this person's slice be if they were eating alone?" UDD gives a clean formula to translate between the two worlds.</div></div>
+
+<div class="story-moral">Multiple decrement models handle competing risks; joint life models extend single-life contingencies to two lives, essential for pricing products on multiple insureds.</div></div>
+
+<div class="section-label part4">Part 4</div>
+<h2>🔥 Risk Theory and Ruin Probability</h2>
+
+<div class="diagram-card">
+  <svg viewBox="0 0 600 350" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:auto; max-width:600px; background:#fafafa;">
+    <defs>
+      <marker id="arrow4" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+        <path d="M0,0 L0,6 L9,3 Z" fill="#333"/>
+      </marker>
+    </defs>
+    <!-- Axes -->
+    <line x1="50" y1="300" x2="550" y2="300" stroke="#333" stroke-width="2" marker-end="url(#arrow4)"/>
+    <line x1="50" y1="300" x2="50" y2="20" stroke="#333" stroke-width="2" marker-end="url(#arrow4)"/>
+    <text x="550" y="320" font-size="14" fill="#333" text-anchor="end">Time t</text>
+    <text x="30" y="30" font-size="14" fill="#333" text-anchor="end">Surplus U(t)</text>
+    <!-- Premium income line: u + ct -->
+    <line x1="50" y1="250" x2="550" y2="50" stroke="#27ae60" stroke-width="2" stroke-dasharray="5,5"/>
+    <text x="500" y="40" font-size="12" fill="#27ae60" text-anchor="end">u + c·t (premium income)</text>
+    <!-- Surplus process with jumps down -->
+    <path d="M50,250 L150,230 L150,260 L250,220 L250,270 L350,200 L350,280 L450,180 L450,290 L550,150" fill="none" stroke="#e74c3c" stroke-width="3"/>
+    <!-- Ruin line -->
+    <line x1="50" y1="300" x2="550" y2="300" stroke="#e74c3c" stroke-width="2" stroke-dasharray="10,5"/>
+    <text x="550" y="295" font-size="12" fill="#e74c3c" text-anchor="end">Ruin boundary (U=0)</text>
+    <!-- Labels -->
+    <text x="50" y="255" font-size="12" fill="#333" text-anchor="end">u</text>
+    <circle cx="50" cy="250" r="4" fill="#333"/>
+    <!-- Claim jumps annotations -->
+    <text x="150" y="270" font-size="11" fill="#e74c3c">Claim X₁</text>
+    <text x="250" y="280" font-size="11" fill="#e74c3c">Claim X₂</text>
+    <text x="350" y="290" font-size="11" fill="#e74c3c">Claim X₃</text>
+    <!-- Lundberg bound -->
+    <path d="M50,250 Q200,100 550,20" fill="none" stroke="#8e44ad" stroke-width="2" stroke-dasharray="5,5"/>
+    <text x="300" y="80" font-size="12" fill="#8e44ad" text-anchor="middle">Lundberg bound: ψ(u) ≤ e^{-R·u}</text>
+  </svg>
+  <div class="diagram-caption">The Cramér-Lundberg surplus process: premiums flow in linearly (u + ct), claims arrive as a Poisson process causing downward jumps. Ruin occurs if the path ever crosses below zero. The adjustment coefficient R gives an exponential bound on the ruin probability.</div>
+</div>
+
+<div class="story-card"><div class="story-label">Risk</div><div class="story-title">Collective Risk Models, the Cramér-Lundberg Process, and Gerber-Shiu Functions</div><div class="story-text">Now zoom out from a single policy to the <strong>entire insurance company</strong>. The <strong>collective risk model</strong> looks at aggregate claims over a fixed period: S = Σ_{i=1}^N X_i, where N ~ Poisson(λ) is the number of claims and X_i are i.i.d. claim amounts.</div>
+<div class="story-text">The <strong>Cramér-Lundberg model</strong> makes this dynamic. The insurer's surplus at time t is:
+U(t) = u + c·t − S(t)
+where:
+<ul>
+  <li>u = initial surplus (capital)</li>
+  <li>c = premium income per unit time</li>
+  <li>S(t) = compound Poisson process of aggregate claims up to time t</li>
+</ul>
+Premiums trickle in steadily (the line u + ct). Claims arrive randomly and jump the surplus downward. <strong>Ruin</strong> occurs if U(t) ever goes negative. The <strong>probability of ultimate ruin</strong> is ψ(u) = P[U(t) < 0 for some t ≥ 0].</div>
+<div class="story-text">The <strong>adjustment coefficient</strong> R > 0 is the unique positive solution to:
+λ + c·R = λ·M_X(R)
+where M_X(R) = E[e^{R·X}] is the moment generating function of the claim size. This equation balances the premium income growth against the claim moment generating function.</div>
+<div class="story-text"><strong>Lundberg's inequality</strong> gives a beautifully simple exponential bound:
+ψ(u) ≤ e^{−R·u}
+The larger the initial surplus u, the exponentially smaller the ruin probability. The adjustment coefficient R measures the "safety loading" — higher R means safer.</div>
+<div class="story-text">The <strong>Gerber-Shiu expected discounted penalty function</strong> unifies ruin analysis:
+φ(u) = E[e^{−δ·T} w(U(T−), |U(T)|) 𝟙(T < ∞)]
+where T is the time of ruin, U(T−) is the surplus just before ruin, |U(T)| is the deficit at ruin, δ is a discount rate, and w is a penalty function. When δ = 0 and w ≡ 1, φ(u) reduces to the ruin probability ψ(u). This framework lets us study the <em>severity</em> and <em>timing</em> of ruin, not just its probability.</div>
+
+<div class="tip-box"><div class="tip-title">AHA! Moment</div><div class="tip-text">The Cramér-Lundberg model is like a tug-of-war: premiums pull the surplus up linearly, claims yank it down randomly. The adjustment coefficient R is the "tilt" that makes the exponential martingale work — it's the root of the Lundberg equation. Lundberg's inequality says: <strong>ruin probability decays exponentially with initial capital</strong>. Gerber-Shiu asks not just "will we ruin?" but "when, how deep, and what was the surplus just before?"</div></div>
+
+<div class="story-moral">Risk theory models the insurer's surplus as a stochastic process; the adjustment coefficient and Lundberg's inequality provide practical bounds on ruin probabilities.</div></div>
+
+<div class="section-divider"></div>
+<h2 style="margin-top:0">🎯 Practice</h2>
+<div id="practice-qs"></div>
+<div style="margin-top:16px"><button class="btn btn-primary">🔄 Reset All</button>← Back to Math Map</div>
+<!-- course-addon:start -->
+<h3>Select-and-Ultimate Mortality Tables and Their Application</h3>
+<p>Select-and-ultimate tables distinguish between the mortality experience of newly underwritten lives (select period) and the general population (ultimate period). The select period typically lasts 15 to 25 years, during which the force of mortality μ<sub>x</sub><sup>[s]</sup> is lower than the ultimate force μ<sub>x+s</sub> because of medical selection. A standard notation uses l<sub>x</sub><sup>[s]</sup> for the number of survivors at age x after s years of selection, and the select probability of death q<sub>x</sub><sup>[s]</sup> = 1 − l<sub>x+1</sub><sup>[s+1]</sup> / l<sub>x</sub><sup>[s]</sup>. The ultimate table is recovered when s reaches the select period length, so that l<sub>x</sub><sup>[ult]</sup> = l<sub>x+sel</sub>. Actuaries use these tables to price term insurance, where the select mortality applies for the policy duration, and to calculate reserves that reflect the gradual convergence to ultimate rates. The relationship between select and ultimate forces can be expressed as μ<sub>x</sub><sup>[s]</sup> = μ<sub>x+s</sub> · k<sub>x,s</sub> where k<sub>x,s</sub> < 1 is a selection factor derived from experience studies. In practice, the select period is often aligned with the underwriting class; for example, a preferred non‑smoker class may have a 20‑year select period with k values around 0.6 at issue, rising to 1.0 at the end of the select period. The use of select tables also affects the calculation of the net single premium for a whole life policy issued at age x: ̄A<sub>x</sub><sup>[s]</sup> = ∫<sub>0</sub><sup>∞</sup> v<sup>t</sup> · t p<sub>x</sub><sup>[s]</sup> · μ<sub>x+t</sub><sup>[s+t]</sup> dt, where t p<sub>x</sub><sup>[s]</sup> is the select survival probability. Understanding the transition from select to ultimate mortality is essential for accurate reserving, especially when policies lapse or are converted, because the reserve basis must shift from select to ultimate assumptions at the appropriate duration.</p>
+
+
+<h3>Profit Testing and Gross Premium Valuation</h3>
+<p>Profit testing extends the equivalence principle by projecting all cash flows — premiums, expenses, commissions, claims, investment income, and tax — under a set of deterministic or stochastic scenarios to assess whether a product meets a target profit margin. The gross premium G is set so that the present value of expected profits, discounted at a risk‑adjusted rate (often the hurdle rate), equals zero or a desired internal rate of return. A typical profit test model uses a monthly or annual time step: at each step t, the policyholder account value AV<sub>t</sub> is updated as AV<sub>t</sub> = (AV<sub>t‑1</sub> + G<sub>t</sub> − Exp<sub>t</sub> − Comm<sub>t</sub>) · (1 + i<sub>t</sub>) − Claim<sub>t</sub>, where i<sub>t</sub> is the credited interest rate. The profit emergence in period t is Profit<sub>t</sub> = (Premium<sub>t</sub> − Expense<sub>t</sub> − Commission<sub>t</sub> − ExpectedClaim<sub>t</sub>) + InvestmentIncome<sub>t</sub> − IncreaseInReserve<sub>t</sub>. The present value of profits PV = Σ Profit<sub>t</sub> · v<sub>t</sub> where v<sub>t</sub> = (1 + hurdle)<sup>−t</sup>. Sensitivity analysis varies key assumptions — mortality improvement, lapse rates, expense inflation, and investment return — to produce a profit vector. Gross premium valuation (GPV) uses the same cash‑flow projection but discounts at the valuation interest rate prescribed by regulation, producing a statutory reserve that is typically higher than the net premium reserve because it includes explicit expense and profit margins. The difference between the GPV reserve and the net premium reserve is the deferred acquisition cost (DAC) asset, which is amortised over the policy lifetime. Profit testing also informs product design: if the internal rate of return falls below the hurdle rate, the actuary may adjust premium loads, reduce commissions, or modify benefit structures. Modern practice integrates stochastic profit testing, where investment returns and mortality are simulated jointly, yielding a distribution of the present value of profits and enabling risk‑adjusted pricing via conditional tail expectation (CTE) metrics.</p>
+
+<div class="example-box">
+<div class="ex-title">Worked Example: Gross Premium Calculation</div>
+<div class="ex-text">A 10‑year term policy issued to a life aged 40 has a sum assured of 100,000. Annual expenses are 2% of premium plus 50 per policy. Commission is 10% of first‑year premium only. The valuation interest rate is 4% and the hurdle rate is 6%. Assume mortality follows the ultimate table with q<sub>40</sub> = 0.0012, q<sub>41</sub> = 0.0013, …, q<sub>49</sub> = 0.0020. Determine the level annual gross premium G that yields a zero present value of profits at the hurdle rate.</div>
+<div class="ex-soln">Step 1: Compute the expected present value of benefits at 4%: EPV<sub>B</sub> = 100,000 Σ<sub>k=0</sub><sup>9</sup> v<sup>k+1</sup> · k p<sub>40</sub> · q<sub>40+k</sub> with v = 1/1.04. Using the given q values and assuming l<sub>40</sub> = 100,000, the survival probabilities are k p<sub>40</sub> = ∏<sub>j=0</sub><sup>k‑1</sup> (1 − q<sub>40+j</sub>). The calculation yields EPV<sub>B</sub> ≈ 1,842. Step 2: Express the present value of expenses and commissions at the hurdle rate 6%: v<sub>h</sub> = 1/1.06. First‑year expense = 0.02G + 50 + 0.10G = 0.12G + 50. Renewal expenses (years 2‑10) = 0.02G + 50 each. PV<sub>Exp</sub> = (0.12G + 50) + Σ<sub>k=1</sub><sup>9</sup> (0.02G + 50) v<sub>h</sub><sup>k</sup>. Step 3: PV of premiums at hurdle rate = G Σ<sub>k=0</sub><sup>9</sup> v<sub>h</sub><sup>k</sup>. Step 4: Set PV<sub>Prem</sub> − PV<sub>Exp</sub> − EPV<sub>B</sub> = 0 and solve for G. The annuity factor at 6% for 10 years is ä<sub>10|</sub> = (1 − v<sub>h</sub><sup>10</sup>)/0.06 ≈ 7.8017. The expense annuity factor is 0.12 + 0.02·(ä<sub>10|</sub> − 1) ≈ 0.12 + 0.02·6.8017 = 0.2560. The constant expense 50 has PV = 50·ä<sub>10|</sub> ≈ 390.1. Equation: G·7.8017 − G·0.2560·7.8017 − 390.1 − 1,842 = 0 → G·7.8017·(1 − 0.2560) = 2,232.1 → G·5.801 = 2,232.1 → G ≈ 384.8. The level annual gross premium is approximately 385.</div>
+</div>
+
+<div class="tip-box">
+<div class="tip-title">Exam‑Day Strategy</div>
+<div class="tip-text">When a profit‑testing question appears, first identify the discount rate required (valuation vs hurdle). Write the cash‑flow timeline explicitly; a single mis‑aligned period is the most common source of error. Use the annuity factor formulas for level premiums and expenses to avoid summing each year manually. If the problem asks for the gross premium, set the present value of profits to zero and solve algebraically; do not iterate unless the premium appears inside a non‑linear function such as a bonus calculation.</div>
+</div>
+
+
+<h3>Stochastic Mortality Models and the Lee‑Carter Framework</h3>
+<p>Deterministic mortality laws such as Gompertz‑Makeham cannot capture cohort effects or parameter uncertainty. The Lee‑Carter model, introduced in 1992, expresses the log central mortality rate for age x and year t as ln m<sub>x,t</sub> = a<sub>x</sub> + b<sub>x</sub> k<sub>t</sub> + ε<sub>x,t</sub>, where a<sub>x</sub> is the average age pattern, b<sub>x</sub> measures age‑specific sensitivity to the mortality trend, and k<sub>t</sub> is a time‑varying index capturing overall mortality improvement. The parameters are estimated by singular value decomposition (SVD) of the matrix of log rates, with the constraint Σ b<sub>x</sub> = 1 and Σ k<sub>t</sub> = 0 for identifiability. The time index k<sub>t</sub> is typically modelled as a random walk with drift: k<sub>t</sub> = k<sub>t‑1</sub> + θ + η<sub>t</sub>, η<sub>t</sub> ∼ N(0, σ<sup>2</sup>). Future mortality paths are generated by simulating k<sub>t</sub> forward and reconstructing m<sub>x,t</sub>. Extensions include the Renshaw‑Haberman cohort model adding a cohort term γ<sub>t‑x</sub>, and the Cairns‑Blake‑Dowd (CBD) model for higher ages using a two‑factor structure: ln m<sub>x,t</sub> = κ<sub>t</sub><sup>(1)</sup> + (x − x̄) κ<sub>t</sub><sup>(2)</sup>. Stochastic mortality is essential for pricing longevity risk in annuities and pension buy‑outs, because the present value of an annuity‑due ä<sub>x</sub> = Σ v<sup>k</sup> k p<sub>x</sub> becomes a random variable when survival probabilities depend on simulated k<sub>t</sub>. The distribution of the annuity value is obtained by Monte Carlo simulation, and risk measures such as Value‑at‑Risk (VaR) at the 99.5% level or Tail‑Value‑at‑Risk (TVaR) are used for capital allocation. Parameter risk is incorporated by drawing a<sub>x</sub>, b<sub>x</sub>, θ, σ from their joint asymptotic distribution (often via bootstrap). Model risk is assessed by comparing projections from Lee‑Carter, CBD, and Platts models. Regulators increasingly require insurers to hold capital for longevity risk based on stochastic mortality scenarios calibrated to national population data.</p>
+
+
+<h3>Capital Allocation and Risk‑Based Capital Models</h3>
+<p>Risk‑based capital (RBC) frameworks translate the stochastic distribution of an insurer’s surplus into a required capital amount that ensures solvency at a prescribed confidence level, typically 99.5% over a one‑year horizon. The standard formula approach (e.g., Solvency II, NAIC RBC) decomposes capital into modules: mortality risk, longevity risk, morbidity risk, lapse risk, expense risk, market risk, credit risk, and operational risk. Each module calculates a capital charge as the difference between the 99.5% quantile of the loss distribution and the expected loss. For mortality risk, the charge is based on a permanent increase in mortality rates (e.g., +15% for life insurance, −20% for annuities). Longevity risk applies a permanent decrease in mortality for annuity portfolios. The correlation matrix aggregates module charges: SCR = √(Σ Σ ρ<sub>ij</sub> SCR<sub>i</sub> SCR<sub>j</sub>) where ρ<sub>ij</sub> are prescribed correlation coefficients. Internal models replace the standard formula with a full stochastic simulation of the balance sheet, projecting assets and liabilities under thousands of economic and demographic scenarios. The economic capital is the 99.5% VaR of the change in net asset value. Capital allocation to lines of business uses marginal contribution methods: the Euler allocation assigns to each line i the amount C<sub>i</sub> = ∂VaR/∂w<sub>i</sub> · w<sub>i</sub>, where w<sub>i</sub> is the weight of line i in the portfolio. This ensures Σ C<sub>i</sub> = VaR and reflects diversification benefits. Performance measurement uses Return on Risk‑Adjusted Capital (RORAC) = Expected Profit / Allocated Capital. In practice, actuaries must document the calibration of stress scenarios, the treatment of policyholder behaviour (dynamic lapse), and the validation of the internal model against back‑testing results. The Own Risk and Solvency Assessment (ORSA) process integrates capital modelling with strategic planning, requiring the board to approve the risk appetite and capital targets.</p>
+
+
+<h3>Reinsurance Structures and Their Impact on Ruin Probabilities</h3>
+<p>Reinsurance transfers portions of the claim distribution from the primary insurer to a reinsurer, altering the surplus process U(t) = u + c t − S(t) and consequently the probability of ultimate ruin ψ(u). Proportional (quota‑share) reinsurance retains a fraction α of each claim: the retained claim amount is α X, the ceded premium is (1−α) c, and the reinsurer pays (1−α) X. The adjustment coefficient R for the retained process solves λ + c<sub>r</sub> R = λ M<sub>αX</sub>(R) where c<sub>r</sub> = α c − (1−α) c<sub>re</sub> is the net premium income after reinsurance and M<sub>αX</sub>(R) = E[e<sup>R α X</sup>] is the mgf of the retained claim. Because α < 1 reduces both claim severity and premium income, the net effect on ψ(u) depends on the loading of the reinsurance premium. Excess‑of‑loss (XL) reinsurance retains claims up to a limit M and cedes the excess: retained claim = min(X, M), ceded claim = max(X−M, 0). The XL premium is typically calculated via the expected ceded loss plus a risk load: c<sub>XL</sub> = (1+θ) E[max(X−M, 0)]. The retained surplus process has a compound Poisson claim distribution with truncated severity, and its mgf is M<sub>ret</sub>(R) = E[e<sup>R min(X,M)</sup>]. The adjustment coefficient for the retained process is found from λ + c<sub>ret</sub> R = λ M<sub>ret</sub>(R). Stop‑loss reinsurance caps the aggregate annual claims at a level L: the reinsurer pays max(S−L, 0). This transforms the aggregate claim distribution and can dramatically reduce ψ(u) because the tail of S is truncated. The Gerber‑Shiu expected discounted penalty function φ(u) = E[e<sup>−δ T</sup> w(U(T−), |U(T)|) I(T<∞)] can be evaluated for each structure using the defective renewal equation. In practice, insurers optimise the retention level M or the quota‑share α by minimising the cost of capital, which is proportional to the allocated RBC, subject to reinsurance credit risk limits. The interplay between reinsurance pricing, counterparty default risk, and capital relief is a central topic in modern actuarial risk management.</p>
+
+<ul>
+<li>Confusing select mortality with ultimate mortality when calculating reserves for policies that have passed the select period.</li>
+<li>Using the valuation interest rate instead of the hurdle rate in profit‑testing present‑value calculations.</li>
+<li>Assuming the Lee‑Carter time index k<sub>t</sub> is stationary; it follows a random walk with drift and must be simulated accordingly.</li>
+<li>Applying the standard formula correlation matrix without checking whether the portfolio’s risk profile justifies the prescribed correlations.</li>
+<li>Neglecting the reinsurance premium load when computing the net adjustment coefficient for a quota‑share treaty.</li>
+<li>Treating excess‑of‑loss retention as a simple reduction in claim frequency rather than a change in the claim severity distribution.</li>
+<li>Forgetting that the Euler capital allocation requires the risk measure to be homogeneous of degree one; VaR satisfies this only under elliptical distributions.</li></ul>
+
+<h3>Credibility Theory and Experience Rating</h3>
+<p>Credibility theory provides a formal framework for blending an individual risk’s observed experience with a collective prior to produce a more stable premium estimate. The classical Bühlmann model assumes that, conditional on a risk parameter Θ, claim counts or severities are independent and identically distributed with mean μ(Θ) and variance σ²(Θ). The unconditional mean is μ = E[μ(Θ)] and the process variance is EPV = E[σ²(Θ)]. The variance of the hypothetical means (VHM) is Var[μ(Θ)]. For a risk with n exposure units and observed average X̄, the Bühlmann credibility factor is Z = n / (n + K) where K = EPV / VHM. The credibility premium is P̂ = Z X̄ + (1 − Z) μ. In the Bühlmann‑Straub extension, exposures may differ across periods; the factor becomes Z = (∑ w_i) / (∑ w_i + K) with weights w_i reflecting exposure. The linear exponential family (e.g., Poisson–Gamma, Normal–Normal) yields exact Bayesian credibility where the posterior mean coincides with the Bühlmann formula. In practice, actuaries estimate EPV and VHM from portfolio data using analysis of variance (ANOVA) or maximum likelihood. Experience rating for group life or health contracts often applies a credibility‑weighted blend of the group’s claim ratio and the industry manual rate, with the credibility factor increasing with group size and decreasing with claim volatility. The concept of “full credibility” is defined by a standard: the estimated pure premium should be within ±5 % of the true value with 90 % probability, leading to the classic standard for full credibility n₀ = (y / k)² (EPV / μ²) where y is the normal quantile (1.645) and k the tolerance (0.05). Partial credibility uses the square‑root rule Z = √(n / n₀). Modern applications embed credibility within generalized linear mixed models (GLMMs) where random effects capture heterogeneity, allowing covariates and credibility to be estimated simultaneously.</p>
+
+
+<h3>Asset‑Liability Management and Immunization Strategies</h3>
+<p>Asset‑liability management (ALM) aligns the cash‑flow profile and risk characteristics of an insurer’s asset portfolio with its liability obligations. The central risk metrics are duration, convexity, and key‑rate durations. For a liability stream L(t) discounted at the current term structure, the Macaulay duration D_L = ∑ t·PV(L_t) / ∑ PV(L_t) and modified duration D*_L = D_L / (1 + y). An asset portfolio with the same present value and modified duration as the liabilities is said to be duration‑matched. However, parallel shifts are only one source of interest‑rate risk; non‑parallel shifts require key‑rate duration matching across selected maturities (e.g., 1, 5, 10, 20, 30 years). Immunization is achieved when the first‑order sensitivity of the surplus to interest‑rate changes is zero and the second‑order sensitivity (convexity) of assets exceeds that of liabilities, ensuring surplus increases for small rate movements in either direction. The Redington conditions state: (1) PV(assets) = PV(liabilities); (2) D*_A = D*_L; (3) Convexity_A > Convexity_L. In practice, insurers use cash‑flow matching (dedication) for short‑dated liabilities and duration‑convexity optimization for longer horizons. The Fisher‑Weil duration incorporates stochastic interest rates by using forward rates, while the effective duration measures price sensitivity under a shifted yield curve. Stochastic ALM models (e.g., Heath‑Jarrow‑Morton, Libor Market Model) simulate thousands of interest‑rate paths, project asset returns and liability cash flows (including policyholder options such as surrender), and compute the distribution of surplus. Capital requirements under Solvency II’s market risk module are derived from the 99.5 % VaR of the net asset value change over a one‑year horizon, making ALM a direct input to the Solvency Capital Requirement (SCR). Rebalancing rules, transaction costs, and regulatory constraints (e.g., matching adjustment, volatility adjustment) are incorporated into the optimization to produce a feasible, regulatory‑compliant asset allocation.</p>
+
+<div class="example-box">
+<div class="ex-title">Worked Example: Bühlmann Credibility for a Group Life Scheme</div>
+<div class="ex-text">A group life portfolio consists of 500 identical policies. Over the past year the group experienced 12 deaths. The industry mortality rate for the age‑group is 0.0015 per policy per year. Assume the number of deaths follows a Poisson distribution with mean λ = n·q where q is the true mortality rate for the group. The prior distribution of q across similar groups is Gamma(α = 2, β = 1333.33) giving prior mean μ = α/β = 0.0015 and prior variance VHM = α/β² = 1.125×10⁻⁶. The process variance for a Poisson count is EPV = n·μ = 500·0.0015 = 0.75. Compute the Bühlmann credibility factor Z and the credibility estimate of the group’s mortality rate.</div>
+<div class="ex-soln">First compute K = EPV / VHM = 0.75 / 1.125×10⁻⁶ = 666 667. Exposure n = 500. Credibility factor Z = n / (n + K) = 500 / (500 + 666 667) ≈ 0.00075. Observed mortality rate X̄ = 12 / 500 = 0.024. Credibility premium (estimate) = Z·X̄ + (1−Z)·μ = 0.00075·0.024 + 0.99925·0.0015 ≈ 0.00150018. The data carry very little weight because the prior variance is tiny relative to the process variance; the estimate essentially reverts to the industry rate.</div>
+</div>
+
+<div class="tip-box">
+<div class="tip-title">Exam‑Day Strategy</div>
+<div class="tip-text">When a question asks for a credibility factor, always identify whether the model is Bühlmann (homogeneous exposures) or Bühlmann‑Straub (heterogeneous exposures). Write down the formulas for EPV and VHM explicitly; examiners award marks for showing the decomposition even if the final arithmetic is simple. For ALM, remember the three Redington conditions and be ready to explain why convexity of assets must exceed that of liabilities — a common short‑answer trap.</div>
+</div>
+
+
+<h3>Actuarial Valuation of Defined Benefit Pension Plans</h3>
+<p>The valuation of a defined benefit (DB) pension plan requires projecting future benefit payments, discounting them to the valuation date, and comparing the present value of liabilities with the market value of assets. The projected benefit obligation (PBO) is calculated using the projected unit credit method: each year of service earns a unit of benefit, and the benefit attributable to past service is the accrued benefit based on projected final salary. The actuarial liability (AL) equals the present value of accrued benefits, while the PBO includes future salary growth. Key assumptions include the discount rate (typically a high‑quality corporate bond yield curve matched to the plan’s cash‑flow profile), salary increase rate, mortality (often using a generational table such as the RP‑2014 with MP‑2021 improvement), turnover, retirement age, and disability incidence. The funding target is usually the AL plus a margin for adverse deviation; the funding ratio is assets divided by the funding target. Under IAS 19 / ASC 715, the net defined benefit liability (asset) recognised on the balance sheet is the PBO minus plan assets, with remeasurements (actuarial gains/losses, return on plan assets excluding interest) recognised in other comprehensive income. The service cost comprises current service cost, past service cost, and gains/losses on settlements. Interest cost is the discount rate applied to the opening PBO; expected return on plan assets uses the same discount rate. Sensitivity analysis is required: a 1 % change in discount rate typically moves the PBO by 10‑15 % for a mature plan. Funding valuations for regulatory purposes (e.g., ERISA in the US, Pensions Act 2004 in the UK) may use a different discount rate (e.g., a gilt yield curve) and prescribe minimum funding requirements, leading to a funding shortfall that triggers deficit recovery contributions. Asset‑liability matching (immunisation) strategies aim to align the duration and convexity of assets with the liability cash‑flow profile, often using liability‑driven investment (LDI) portfolios of long‑dated bonds and swaps. The actuarial report must document the data, assumptions, methods, and a statement of actuarial opinion confirming compliance with the relevant standards of practice.</p>
+
+
+<h3>Longevity Risk Transfer and Capital Markets Solutions</h3>
+<p>Longevity risk — the risk that pensioners and annuitants live longer than expected — has become a primary concern for DB plans and life insurers. Traditional reinsurance (quota‑share, surplus) transfers only a portion of the risk and is limited by counterparty capacity. Capital‑market solutions provide alternative risk transfer (ART) mechanisms. A longevity bond pays coupons linked to a survivor index (e.g., the LifeMetrics index for England & Wales males aged 65) and repays principal at maturity; the issuer (often a special purpose vehicle) receives a premium from the sponsor. A longevity swap exchanges fixed cash flows for floating payments based on the realised survivor index; the sponsor pays a fixed leg and receives the floating leg, effectively hedging the mortality improvement risk. The q‑forward is a forward contract on the one‑year mortality rate q<sub>x</sub> for a specific cohort; settlement is based on the difference between the realised q and the contracted forward q. The pricing of these instruments uses the risk‑neutral measure: the forward mortality curve is derived from the market prices of traded longevity bonds or swaps, calibrated to a stochastic mortality model such as the Lee‑Carter or Cairns‑Blake‑Dowd (CBD) model. Basis risk arises because the sponsor’s portfolio mortality experience differs from the index population; mitigation includes customising the index (e.g., using a weighted blend of ages) or entering into a bespoke swap with a counterparty willing to model the sponsor’s specific mortality. Regulatory capital relief under Solvency II and the US RBC framework is granted when the hedge is demonstrated to be effective (typically a hedge effectiveness ratio > 80 %). Accounting under IFRS 17 treats the longevity hedge as a reinsurance contract held; the risk adjustment for non‑financial risk is reduced accordingly. The market for longevity risk transfer has grown since the first longevity bond (EIB/BNP Paribas 2004) and the first longevity swap (Canada Life 2007). Current outstanding notional exceeds USD 30 bn, with major participants including reinsurers, pension funds, and specialist insurers such as Rothesay Life and Legal & General.</p>
+
+<div class="example-box">
+<div class="ex-title">Worked Example: Pricing a Longevity Swap</div>
+<div class="ex-text">A pension plan enters a 10‑year longevity swap on the LifeMetrics England & Wales male 65 index. The fixed leg pays 3.5 % per annum on a notional of GBP 100 m. The floating leg pays the realised annual survivor index return. Assume the risk‑neutral survival probabilities for the index cohort are given by the calibrated CBD model: S(t) = exp(−∫₀ᵗ μ(s) ds) with μ(s) = κ₁ + κ₂·(age−65). The market price of a 10‑year longevity bond with the same index is 98.5 % of par. Compute the fair fixed rate that makes the swap value zero at inception.</div>
+<div class="ex-soln">Under the risk‑neutral measure, the present value of the floating leg equals the price of a portfolio of zero‑coupon longevity bonds that replicate the survivor index cash flows. The 10‑year longevity bond price of 98.5 % implies a discount factor for the index cash flow of 0.985. The fixed leg is an annuity of 3.5 % × 100 m = 3.5 m per year discounted at the risk‑free curve. Let the risk‑free annuity factor for 10 years be a<sub>10</sub> = 8.5 (approx). The fixed leg PV = 3.5 m × 8.5 = 29.75 m. The floating leg PV = 100 m × (1 − 0.985) = 1.5 m (since the bond pays the index return plus principal). Equating PVs: FixedRate × 100 m × a<sub>10</sub> = 100 m × (1 − 0.985). Hence FixedRate = (1 − 0.985) / a<sub>10</sub> = 0.015 / 8.5 ≈ 0.00176 = 0.176 % per annum. The quoted 3.5 % is far above the fair rate, indicating the swap is heavily in‑the‑money for the fixed‑rate payer; the plan would negotiate a lower fixed rate or receive an upfront premium.</div>
+</div>
+
+<div class="tip-box">
+<div class="tip-title">Exam‑Day Strategy</div>
+<div class="tip-text">When a question asks for the fair fixed rate of a longevity swap, remember that the floating leg replicates the index cash flows, so its present value equals the price of a longevity bond with the same maturity. Use the bond price to infer the discount factor for the index, then equate the fixed‑leg annuity PV to that value. Always state the risk‑neutral pricing assumption and note any basis‑risk adjustments the examiner may expect.</div>
+</div>
+
+
+<h3>Actuarial Applications of Machine Learning for Mortality and Claims Modeling</h3>
+<p>Machine learning (ML) techniques are increasingly used to enhance traditional actuarial models. Gradient boosting machines (GBM, XGBoost, LightGBM) and random forests capture non‑linear interactions among rating factors (age, sex, policy duration, socioeconomic indicators) without pre‑specifying functional forms. For mortality, a GBM can predict the force of mortality μ<sub>x,t</sub> using calendar year, cohort, and macro‑economic covariates; the output is then calibrated to a Lee‑Carter‐type stochastic process to preserve interpretability and enable scenario generation. Neural networks (feed‑forward, recurrent) model claim frequency and severity jointly; a Tweedie loss function handles the compound Poisson‑Gamma distribution typical of aggregate claims. Embedding layers encode high‑cardinality categorical variables (e.g., occupation, region) efficiently. Model validation follows the actuarial control cycle: out‑of‑sample Gini coefficient, lift charts, and calibration plots (observed vs predicted) are standard. Feature importance (SHAP values) provides explainability required by regulators (e.g., EIOPA guidelines on AI). Over‑fitting is mitigated by cross‑validation, early stopping, and penalised complexity. Deployment considerations include model governance (versioning, monitoring drift in claim patterns), data privacy (GDPR), and the need for a “human‑in‑the‑loop” for high‑impact decisions such as reserve adequacy. Recent literature (e.g., Richman 2021, “AI in Actuarial Work”) shows that ML‑enhanced mortality models reduce out‑of‑sample RMSE by 10‑15 % versus a standard Lee‑Carter model, while ML claim severity models improve predictive deviance by a similar margin. However, the actuarial profession stresses that ML supplements, not replaces, the fundamental understanding of risk drivers and the professional judgement embedded in the control cycle.</p>
+
+
+<h3>Climate Risk Modeling and Actuarial Implications</h3>
+<p>Climate change introduces physical risk (increased frequency/severity of floods, hurricanes, wildfires) and transition risk (policy, technology, market shifts affecting asset values). Actuaries integrate climate scenarios into stochastic asset‑liability models. The Network for Greening the Financial System (NGFS) provides a set of orderly, disorderly, and hot‑house‑world scenarios with pathways for temperature rise, carbon price, and GDP impact. Physical risk is modelled by adjusting catastrophe loss distributions: the Poisson frequency λ and the Generalized Pareto severity parameters become functions of temperature anomaly ΔT (e.g., λ(ΔT) = λ₀·exp(β·ΔT)). Transition risk affects the investment portfolio via stranded‑asset risk; equity returns are stressed using sector‑specific carbon‑intensity factors. The actuarial liability side may see increased health and mortality claims from heatwaves and vector‑borne diseases; stochastic mortality models incorporate a climate covariate in the period effect κ<sub>t</sub>. Under Solvency II, the ORSA must include climate stress tests; the Prudential Regulation Authority (PRA) expects insurers to disclose climate‑related financial risks in line with TCFD recommendations. IFRS 17 requires the fulfilment cash flows to reflect current estimates of future cash flows, which now must embed climate‑adjusted assumptions. Capital allocation uses a climate‑adjusted risk measure (e.g., TVaR under the NGFS disorderly scenario). Data challenges include the short historical record of extreme events and the need for downscaling global climate models to the insurer’s exposure geography. Actuaries collaborate with climate scientists to produce “climate‑adjusted” hazard maps and to calibrate the β parameters in frequency‑temperature relationships. The emerging field of “climate actuarial science” is codified in the Institute and Faculty of Actuaries’ Climate Risk Working Party papers and the Society of Actuaries’ Climate Change Task Force reports.</p>
+
+<ul>
+<li>Confusing the projected benefit obligation (PBO) with the accumulated benefit obligation (ABO) when the plan uses final‑salary benefits.</li>
+<li>Assuming a longevity swap eliminates all longevity risk; ignoring basis risk between the plan’s mortality experience and the index.</li>
+<li>Using VaR instead of TVaR for capital aggregation and claiming the result is coherent.</li>
+<li>Applying a Gaussian copula to model joint tail risk of catastrophe losses and equity returns, underestimating tail dependence.</li>
+<li>Deploying a machine‑learning mortality model without out‑of‑sample validation and without documenting feature‑importance for regulatory review.</li>
+<li>Omitting climate‑adjusted frequency‑severity parameters in catastrophe modelling, leading to understated physical‑risk capital.</li>
+<li>Treating the risk‑adjustment for non‑financial risk under IFRS 17 as a static percentage rather than a distribution‑based measure calibrated to the entity’s own risk profile.</li></ul>
+
+<h3>Gaussian Process Mortality Models and Cohort Effect Smoothing</h3>
+<p>Gaussian process (GP) regression provides a non‑parametric alternative to the Lee‑Carter family for modelling age‑specific mortality rates while capturing smooth cohort effects. A GP prior is placed on the latent log‑mortality surface <em>f</em>(<em>x</em>, <em>t</em>, <em>c</em>) where <em>x</em> denotes age, <em>t</em> calendar year and <em>c</em> = <em>t</em> − <em>x</em> cohort. The covariance kernel is typically chosen as a sum of separable components: a squared‑exponential kernel in age, a Matérn kernel in period, and a periodic or rational‑quadratic kernel in cohort to reflect generational waves. Hyper‑parameters are learned by maximising the marginal likelihood, which automatically balances fit against over‑smoothing. Because the GP yields a full predictive distribution, credible intervals for future mortality rates are obtained analytically, avoiding the bootstrap steps required in Lee‑Carter. In practice, the model is fitted to log central death rates <em>m</em><sub><em>x,t</em></sub> from a national population dataset (e.g., Human Mortality Database). The posterior mean surface reproduces the well‑known rectangularisation of survival curves, while the cohort kernel captures the “golden cohort” mortality improvement observed for generations born around 1930 in the United Kingdom. Forecasts are generated by conditioning on the observed data and sampling from the posterior predictive distribution for future periods, producing coherent joint distributions across ages and years. A key advantage is the ability to incorporate expert judgement through informative priors on hyper‑parameters, for example constraining the long‑term period trend to lie within a plausible range derived from historical GDP‑mortality elasticity studies. Validation is performed by out‑of‑sample back‑testing: the model is fitted to data up to year <em>T</em> and predictive log‑scores are compared with those of the CMI 2022 projection model. Empirical studies show that GP models often achieve lower continuous ranked probability scores (CRPS) for ages 60‑90, especially when cohort effects are strong. However, computational cost scales cubically with the number of observations; sparse approximations such as inducing points or the Vecchia approximation are therefore employed for datasets exceeding a few thousand age‑year cells.</p>
+
+
+<h3>Actuarial Modeling of Systemic Risk Contagion in Insurance Networks via Graph Theory</h3>
+<p>Systemic risk in insurance arises from interconnectedness through reinsurance, common asset holdings, and guaranty fund assessments. A bipartite graph <em>G</em> = (<em>I</em> ∪ <em>A</em>, <em>E</em>) represents insurers <em>I</em> and asset classes <em>A</em>, with edge weights <em>w</em><sub><em>ia</em></sub> denoting insurer <em>i</em>'s holding in asset <em>a</em>. The reinsurance network is a directed weighted graph <em>R</em> = (<em>I</em>, <em>E</em><sub><em>R</em></sub>) where edge <em>ij</em> represents ceded premium from <em>i</em> to <em>j</em>. The adjacency matrix <em>A</em><sub><em>R</em></sub> has entries <em>a</em><sub><em>ij</em></sub> = ceded loss ratio. Contagion is modeled as a threshold process: an insurer defaults if its capital <em>C</em><sub><em>i</em></sub> falls below zero after an initial shock. The shock propagates: (1) Asset fire sales: defaulting insurers liquidate assets, depressing prices. The price impact function <em>ΔP</em><sub><em>a</em></sub> = −<em>κ</em><sub><em>a</em></sub> · (∑<sub><em>i</em>∈<em>D</em></sub> <em>w</em><sub><em>ia</em></sub>)<sup><em>γ</em></sup> where <em>D</em> is the set of defaulted insurers, <em>κ</em> is market depth, <em>γ</em> ≥ 1 captures non-linearity. (2) Reinsurance recoverable losses: if reinsurer <em>j</em> defaults, cedant <em>i</em> loses recoverable <em>a</em><sub><em>ij</em></sub> · <em>L</em><sub><em>j</em></sub>. (3) Guaranty fund assessments: surviving insurers pay assessments proportional to premium market share to cover policyholder liabilities of failed insurers. The Eisenberg-Noe clearing vector algorithm finds the fixed point of the system: <em>p</em> = Π(<em>p</em>) where <em>p</em><sub><em>i</em></sub> is the payment from <em>i</em> to creditors. The systemic risk measure is the expected number of defaults or the expected capital shortfall ∑ max(−<em>C</em><sub><em>i</em></sub>, 0) under a set of macroeconomic scenarios. Centrality measures (DebtRank, Katz centrality, eigenvector centrality) identify systemically important insurers (SIIs). DebtRank <em>D</em><sub><em>i</em></sub> = ∑<sub><em>j</em></sub> <em>w</em><sub><em>ji</em></sub> · min(1, <em>D</em><sub><em>j</em></sub> · <em>L</em><sub><em>j</em></sub>/<em>C</em><sub><em>j</em></sub>) captures the fraction of network value lost due to <em>i</em>'s distress. Calibration uses supervisory data on reinsurance treaties (Schedule F), asset holdings (Schedule D), and capital positions. The model informs macroprudential policy: capital surcharges for high-centrality insurers, limits on concentrated reinsurance exposures, and liquidity requirements for asset classes with high fire-sale risk.</p>
+
+<div class="example-box"><div class="ex-title">Worked Example: Clearing Vector in a Three-Insurer Reinsurance Network</div><div class="ex-text">Three insurers A, B, C have initial capital C = (100, 80, 60). Reinsurance recoverables matrix R (rows = cedant, columns = reinsurer) in millions: R = [[0, 30, 20], [10, 0, 40], [25, 15, 0]]. An external shock reduces capital to C' = (100, 80, -10). Insurer C defaults. Compute the clearing payment vector p assuming proportional sharing and no external creditors.</div><div class="ex-soln">Step 1: Identify default set D = {C}. C's liabilities to A and B are 25 and 15. Total liabilities = 40. C's remaining assets = capital + recoverables from others = -10 + (R<sub>CA</sub> + R<sub>CB</sub>) = -10 + 40 = 30. Recovery rate α = 30/40 = 0.75. Step 2: Payments from C: p<sub>CA</sub> = 25 × 0.75 = 18.75, p<sub>CB</sub> = 15 × 0.75 = 11.25. Step 3: Update capital of A and B. A receives 18.75, capital becomes 118.75. B receives 11.25, capital becomes 91.25. No further defaults. Clearing vector p = (0, 0, 30) for total payments made; pairwise payments as above. The system is stable after one round.</div></div>
+
+<div class="tip-box"><div class="tip-title">Exam Strategy: Graph Contagion Mechanics</div><div class="tip-text">When a question describes a reinsurance network contagion, first draw the directed graph. Identify the initial default trigger (external shock). Apply the Eisenberg-Noe fixed-point logic: compute each defaulting node's recovery rate = (remaining assets) / (total obligations). Distribute recoverables proportionally. Update survivor capitals. Check for new defaults. Iterate until convergence. Remember: guaranty fund assessments are a second-round shock applied to survivors *after* the reinsurance clearing, proportional to market share, not to exposure to the failed firm.</div></div>
+<!-- course-addon:end --></div></div>
+<script>
+var practiceQs=[{id:43553,text:"📏 The force of mortality μ(x) is defined as:",opts:[{l:"A",t:"μ(x) = −S'(x)/S(x)",c:true},{l:"B",t:"μ(x) = S'(x)/S(x)",c:false},{l:"C",t:"μ(x) = −S(x)/S'(x)",c:false},{l:"D",t:"μ(x) = S(x)·S'(x)",c:false}],sol:"The <strong>force of mortality</strong> (hazard rate) is μ(x) = −S'(x)/S(x) = lim_{dx→0} P[x < X ≤ x+dx | X > x]/dx."},{id:43554,text:"📏 In the life table, q_x represents:",opts:[{l:"A",t:"The probability of death within one year for a life aged x",c:true},{l:"B",t:"The number alive at age x",c:false},{l:"C",t:"The force of mortality at age x",c:false},{l:"D",t:"The expectation of life",c:false}],sol:"<strong>q_x</strong> = d_x/l_x, the probability that a life aged x dies before age x+1. Its complement is p_x = 1−q_x."},{id:43555,text:"📏 The complete expectation of life e̊_x is:",opts:[{l:"A",t:"e̊_x = ∫_0^∞ tₚ_x dt",c:true},{l:"B",t:"e̊_x = Σ_{k=0}^∞ kₚ_x",c:false},{l:"C",t:"e̊_x = ∫_0^∞ μ(x+t) dt",c:false},{l:"D",t:"e̊_x = 1/μ(x)",c:false}],sol:"The <strong>complete expectation of life</strong> e̊_x = E[T_x] = ∫_0^∞ tₚ_x dt, the expected remaining lifetime of a life aged x."},{id:43556,text:"🌍 The net single premium for whole life insurance ̄A_x is:",opts:[{l:"A",t:"̄A_x = ∫_0^∞ v^t tₚ_x μ(x+t) dt",c:true},{l:"B",t:"̄A_x = ∫_0^∞ v^t tₚ_x dt",c:false},{l:"C",t:"̄A_x = Σ_{k=0}^∞ v^k kₚ_x",c:false},{l:"D",t:"̄A_x = v^n nₚ_x",c:false}],sol:"The <strong>net single premium</strong> for whole life insurance of $1 payable at the moment of death is ̄A_x = ∫_0^∞ v^t tₚ_x μ(x+t) dt."},{id:43557,text:"🌍 The equivalence principle states:",opts:[{l:"A",t:"Net premium = expected present value of benefits / expected present value of premium annuity",c:true},{l:"B",t:"Premium = sum of benefits",c:false},{l:"C",t:"Premium = face value / term",c:false},{l:"D",t:"Premium = force of mortality / interest rate",c:false}],sol:"The <strong>equivalence principle</strong> sets P = EPV(benefits) / EPV(premium annuity), equating the expected present values of premium income and benefit outgo."},{id:43558,text:"🌍 An annuity-due ä_x is defined as:",opts:[{l:"A",t:"ä_x = Σ_{k=0}^∞ v^k kₚ_x",c:true},{l:"B",t:"ä_x = Σ_{k=1}^∞ v^k kₚ_x",c:false},{l:"C",t:"ä_x = ∫_0^∞ v^t tₚ_x dt",c:false},{l:"D",t:"ä_x = a_x + 1",c:false}],sol:"An <strong>annuity-due</strong> makes payments at the beginning of each period: ä_x = Σ_{k=0}^∞ v^k kₚ_x, whereas annuity-immediate a_x = Σ_{k=1}^∞ v^k kₚ_x."},{id:43559,text:"🧮 In a multiple decrement model, l_x^{(τ)} represents:",opts:[{l:"A",t:"Total survivors at age x from all causes combined",c:true},{l:"B",t:"Survivors from cause j only",c:false},{l:"C",t:"Deaths from cause j",c:false},{l:"D",t:"The force of decrement",c:false}],sol:"<strong>l_x^{(τ)}</strong> is the total number of survivors at exact age x, accounting for decrements from all competing causes combined."},{id:43560,text:"🧮 For independent lives, the joint survival function tₚ_{xy} is:",opts:[{l:"A",t:"tₚ_{xy} = tₚ_x · tₚ_y",c:true},{l:"B",t:"tₚ_{xy} = tₚ_x + tₚ_y",c:false},{l:"C",t:"tₚ_{xy} = min(tₚ_x, tₚ_y)",c:false},{l:"D",t:"tₚ_{xy} = max(tₚ_x, tₚ_y)",c:false}],sol:"Under <strong>independence</strong>, the joint survival function is tₚ_{xy} = P[T_x > t, T_y > t] = P[T_x > t]·P[T_y > t] = tₚ_x · tₚ_y."},{id:43561,text:"🔥 In the Cramér-Lundberg model, the surplus process is:",opts:[{l:"A",t:"U(t) = u + c·t − S(t)",c:true},{l:"B",t:"U(t) = u − c·t + S(t)",c:false},{l:"C",t:"U(t) = c·t − u − S(t)",c:false},{l:"D",t:"U(t) = S(t) − u − c·t",c:false}],sol:"The <strong>Cramér-Lundberg surplus process</strong>: U(t) = u + c·t − S(t), where u is initial surplus, c is the premium rate, and S(t) is aggregate claims."},{id:43562,text:"🔥 The adjustment coefficient R solves:",opts:[{l:"A",t:"λ + c·R = λ·M_X(R)",c:true},{l:"B",t:"c·R = λ·M_X(R)",c:false},{l:"C",t:"λ·M_X(R) = 0",c:false},{l:"D",t:"R = λ/c",c:false}],sol:"The <strong>adjustment coefficient</strong> R > 0 is the positive root of λ + c·R = λ·M_X(R), where M_X(R) = E[e^{R·X}] is the MGF of claim sizes."},{id:43563,text:"🔥 Lundberg's inequality for the ultimate ruin probability states:",opts:[{l:"A",t:"ψ(u) ≤ e^{−R·u}",c:true},{l:"B",t:"ψ(u) ≥ e^{−R·u}",c:false},{l:"C",t:"ψ(u) ≤ e^{−u/R}",c:false},{l:"D",t:"ψ(u) = e^{−R·u}",c:false}],sol:"<strong>Lundberg's inequality</strong>: ψ(u) ≤ e^{−R·u}, giving an exponential upper bound on the probability of ultimate ruin in terms of the adjustment coefficient R."},{id:43564,text:"🔥 The Gerber-Shiu function φ(u) generalizes the ruin probability by incorporating:",opts:[{l:"A",t:"A discount factor δ and a penalty function w depending on surplus before and deficit at ruin",c:true},{l:"B",t:"Only the time of ruin",c:false},{l:"C",t:"Only the deficit at ruin",c:false},{l:"D",t:"The premium rate c",c:false}],sol:"The <strong>Gerber-Shiu expected discounted penalty function</strong> φ(u) = E[e^{−δ·T} w(U(T−), |U(T)|) I(T < ∞)] unifies analysis of ruin time, deficit, and surplus before ruin."}];
+var answered={},correctCount=0;
+function renderPractice(){var c=document.getElementById('practice-qs'),h='';for(var i=0;i<practiceQs.length;i++){var q=practiceQs[i],o='';for(var j=0;j<q.opts.length;j++){o+='<div role="button" tabindex="0" class="q-opt" onclick="selectOpt('+q.id+','+j+')">'+q.opts[j].l+'. '+q.opts[j].t+'</div>';}h+='<div class="q-card" id="q-'+q.id+'"><div class="q-text">'+(i+1)+'. '+q.text+'</div><div class="q-opts">'+o+'</div><div class="q-soln" id="soln-'+q.id+'"><strong>'+getCorrectLabel(q)+'</strong><br>'+q.sol+'</div></div>';}c.innerHTML=h;}
+function getCorrectLabel(q){for(var i=0;i<q.opts.length;i++){if(q.opts[i].c)return q.opts[i].l+'. '+q.opts[i].t;}return '';}
+function selectOpt(qId,idx){if(answered[qId])return;answered[qId]=true;var q=practiceQs.filter(function(x){return x.id===qId})[0];var opts=document.querySelectorAll('#q-'+qId+' .q-opt'),isCorrect=q.opts[idx].c;for(var i=0;i<opts.length;i++)opts[i].classList.add('disabled');if(isCorrect){opts[idx].classList.add('correct');correctCount++;}else{opts[idx].classList.add('wrong');for(var i=0;i<q.opts.length;i++){if(q.opts[i].c)opts[i].classList.add('correct');}}}
+function resetPractice(){if(!confirm('Reset?'))return;answered={};correctCount=0;document.querySelectorAll('.q-opt').forEach(function(e){e.className='q-opt'});document.querySelectorAll('.q-soln').forEach(function(e){e.classList.remove('show')});renderPractice();}
+renderPractice();
+</script><!-- vlymbooq-watermark --><style>#vlymbooq-mark{position:fixed;right:12px;bottom:10px;z-index:60;font:600 11px/1 Inter,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:rgba(242,230,208,.34);text-shadow:0 1px 2px rgba(0,0,0,.6);pointer-events:none;user-select:none}</style><div id="vlymbooq-mark" aria-hidden="true">vlymbooq</div><!-- owner-copy-unlock --><script>(function(){function unlock(){try{var raw=localStorage.getItem("sb_user");if(!raw)return false;var u=JSON.parse(raw);var email=String((u&&u.email)||(u&&u.user&&u.user.email)||"").toLowerCase();if(email!=="red835699@gmail.com")return false;if(!document.getElementById("owner-copy-unlock-style")){var st=document.createElement("style");st.id="owner-copy-unlock-style";st.textContent="body{-webkit-user-select:text!important;-moz-user-select:text!important;user-select:text!important;-webkit-touch-callout:default!important}";(document.head||document.documentElement).appendChild(st);}if(document.body&&document.body.hasAttribute("oncontextmenu"))document.body.removeAttribute("oncontextmenu");document.documentElement.classList.add("owner-copy-unlocked");return true;}catch(e){return false;}}function stop(e){if(document.documentElement.classList.contains("owner-copy-unlocked"))e.stopPropagation();}document.addEventListener("copy",stop,true);document.addEventListener("cut",stop,true);document.addEventListener("selectstart",stop,true);document.addEventListener("contextmenu",stop,true);if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",unlock);else unlock();setTimeout(unlock,1500);setTimeout(unlock,4000);})();</script>
+</body></html>

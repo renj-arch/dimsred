@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Micro-Test Studio — Smart Topic Practice, Analytics &amp; Mistake Notebook | vlymbooq</title>
+<meta name="description" content="vlymbooq Micro-Test Studio: pick an exam and topic, configure a timed or untimed micro-test, get instant explanations, analyse your performance and practise your mistakes. 24 exams, thousands of questions, nothing leaves your browser.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; script-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; form-action 'self'; base-uri 'self'">
+<meta name="theme-color" content="#0C0F12">
+<link rel="canonical" href="https://vlymbooq.qzz.io/micro-test.html">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Malayalam:wght@400;600&display=swap" rel="stylesheet">
+<script>
+  (function () {
+    try {
+      var p = JSON.parse(localStorage.getItem('microtest_prefs_v1') || '{}');
+      var t = p.theme === 'light' || p.theme === 'dark' ? p.theme : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', t);
+      if (p.fontScale) document.documentElement.style.setProperty('--font-scale', String(p.fontScale));
+    } catch (e) {}
+  })();
+</script>
+<link rel="stylesheet" href="css/micro.css">
+<script defer src="js/micro-test.js"></script>
+</head>
+<body class="mi">
+<a class="mi-skip" href="#miApp">Skip to content</a>
+
+<div class="mi-shell" id="miShell">
+  <aside class="mi-sidebar" id="miSidebar" aria-label="Micro-Test Studio navigation">
+    <div class="mi-side-head">
+      <a class="mi-brand" href="/" aria-label="vlymbooq home">
+        <span class="mi-mark" aria-hidden="true">V</span>
+        <span class="mi-brand-text"><span class="mi-brand-word">VLYMBOOQ</span><span class="mi-brand-sub">Micro-Test Studio</span></span>
+      </a>
+      <button type="button" class="mi-iconbtn mi-collapse" data-action="toggle-sidebar" aria-label="Collapse sidebar" title="Collapse sidebar">
+        <svg class="mi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M9.5 4.5v15"/></svg>
+      </button>
+      <button type="button" class="mi-iconbtn mi-menu-btn" id="miNavClose" aria-label="Close menu" style="display:none">✕</button>
+    </div>
+    <nav class="mi-nav" aria-label="Studio">
+      <span class="mi-nav-label">Studio</span>
+      <a class="mi-nav-link" href="#/dashboard" data-nav="dashboard"><svg class="mi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="8" rx="1.2"/><rect x="13.5" y="3.5" width="7" height="5" rx="1.2"/><rect x="13.5" y="11.5" width="7" height="9" rx="1.2"/><rect x="3.5" y="14.5" width="7" height="6" rx="1.2"/></svg><span>Dashboard</span></a>
+      <a class="mi-nav-link" href="#/explore" data-nav="explore"><svg class="mi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m15.2 8.8-1.9 5.5-5.5 1.9 1.9-5.5z"/></svg><span>Examinations</span></a>
+      <a class="mi-nav-link" href="#/analytics" data-nav="analytics"><svg class="mi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6M20 16v-9"/></svg><span>Performance</span></a>
+      <a class="mi-nav-link" href="#/review" data-nav="review"><svg class="mi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5h11a2 2 0 0 1 2 2V20H7a2 2 0 0 1-2-2z"/><path d="M5 17.5h13M8.5 8h6M8.5 11.5h4"/></svg><span>Mistakes &amp; saved</span></a>
+      <button type="button" class="mi-nav-link" data-action="open-search" style="width:100%;text-align:left"><svg class="mi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>Command palette</span><span class="mi-ext">⌘K</span></button>
+      <div class="mi-side-eco">
+        <span class="mi-nav-label">Vlymbooq ecosystem</span>
+        <a class="mi-nav-link" href="/"><span>Homepage</span><span class="mi-ext">↗</span></a>
+        <a class="mi-nav-link" href="/dashboard.html"><span>Learning dashboard</span><span class="mi-ext">↗</span></a>
+        <a class="mi-nav-link" href="/performance.html"><span>Performance</span><span class="mi-ext">↗</span></a>
+        <a class="mi-nav-link" href="/mistakes.html"><span>Mistake review</span><span class="mi-ext">↗</span></a>
+        <a class="mi-nav-link" href="/recall.html"><span>Recall deck</span><span class="mi-ext">↗</span></a>
+        <a class="mi-nav-link" href="/adaptive.html"><span>Adaptive plan</span><span class="mi-ext">↗</span></a>
+        <a class="mi-nav-link" href="/ask.html"><span>Ask Vlymbooq</span><span class="mi-ext">↗</span></a>
+        <a class="mi-nav-link" href="/upsc/"><span>UPSC hub</span><span class="mi-ext">↗</span></a>
+        <a class="mi-nav-link" href="/divinity"><span>DIVINITY</span><span class="mi-ext">↗</span></a>
+      </div>
+    </nav>
+    <div class="mi-side-foot">
+      <div class="mi-note" style="padding:10px 11px;font-size:.74rem">
+        <svg class="mi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 19 6v6c0 4-3 6.8-7 8.5-4-1.7-7-4.5-7-8.5V6z"/><path d="m9 12 2.2 2.2L15.2 10"/></svg>
+        <span>Local-first: attempts, notes and mistakes stay in this browser. No account needed.</span>
+      </div>
+    </div>
+  </aside>
+  <div class="mi-scrim" id="miScrim" hidden></div>
+
+  <div class="mi-main-wrap">
+    <header class="mi-topbar">
+      <button type="button" class="mi-iconbtn mi-menu-btn" id="miMenuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="miSidebar">
+        <svg class="mi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div class="mi-crumb" id="miCrumb"><span>Micro-Test Studio</span><span class="sep">/</span><b>Dashboard</b></div>
+      <div class="mi-top-actions">
+        <button type="button" class="mi-searchbtn" data-action="open-search" aria-label="Open command palette and search"><svg class="mi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>Search exams, topics, actions…</span><kbd>⌘K</kbd></button>
+        <button type="button" class="mi-iconbtn" id="miThemeBtn" data-action="toggle-theme" aria-label="Switch colour theme"></button>
+        <div class="mi-profile-wrap">
+          <button type="button" class="mi-avatar" id="miProfileBtn" aria-label="Profile and settings" aria-expanded="false" aria-controls="miProfilePop"><span id="miAvatar" style="display:inline-flex;align-items:center;gap:8px"></span></button>
+          <div class="mi-profile-pop" id="miProfilePop" hidden></div>
+        </div>
+      </div>
+    </header>
+
+    <main id="miApp" class="mi-main" tabindex="-1">
+      <div class="mi-stack" aria-hidden="true">
+        <div class="mi-skeleton" style="height:14px;width:120px"></div>
+        <div class="mi-skeleton" style="height:46px;width:60%"></div>
+        <div class="mi-skeleton" style="height:110px;border-radius:18px"></div>
+        <div class="mi-skeleton" style="height:180px;border-radius:18px"></div>
+      </div>
+      <p class="sr-only" role="status">Loading Micro-Test Studio…</p>
+    </main>
+
+    <footer class="mi-foot">
+      <span>© <span id="miYear">2027</span> vlymbooq · Micro-Test Studio · built on the site’s existing topic bank.</span>
+      <span><a href="/">Homepage</a> · <a href="/dashboard.html">Dashboard</a> · <a href="/recall.html">Recall</a> · <a href="/ask.html">Ask</a> · <a href="/sitemap.xml">Sitemap</a></span>
+    </footer>
+  </div>
+</div>
+
+<nav class="mi-tabbar" aria-label="Mobile primary">
+  <a href="#/dashboard" data-nav="dashboard"><svg class="mi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="8" rx="1.2"/><rect x="13.5" y="3.5" width="7" height="5" rx="1.2"/><rect x="13.5" y="11.5" width="7" height="9" rx="1.2"/><rect x="3.5" y="14.5" width="7" height="6" rx="1.2"/></svg>Home</a>
+  <a href="#/explore" data-nav="explore"><svg class="mi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m15.2 8.8-1.9 5.5-5.5 1.9 1.9-5.5z"/></svg>Exams</a>
+  <button type="button" data-action="open-search" style="display:grid;justify-items:center;gap:3px;padding:5px 10px;min-width:56px;min-height:48px;border-radius:10px;color:var(--muted);font-size:.62rem;font-weight:700;background:none;border:0"><svg class="mi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>Search</button>
+  <a href="#/analytics" data-nav="analytics"><svg class="mi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6M20 16v-9"/></svg>Stats</a>
+  <a href="#/review" data-nav="review"><svg class="mi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5h11a2 2 0 0 1 2 2V20H7a2 2 0 0 1-2-2z"/><path d="M5 17.5h13M8.5 8h6M8.5 11.5h4"/></svg>Vault</a>
+</nav>
+
+<div id="miModalRoot"></div>
+<div id="miPaletteRoot"></div>
+<div class="mi-toast" id="miToast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <div style="padding:90px 22px 40px;max-width:760px;margin:0 auto;color:#C8C4B9;font-family:system-ui,sans-serif">
+    <h1 style="color:#F2EEE4;font-size:1.9rem;margin-bottom:10px">Micro-Test Studio needs JavaScript</h1>
+    <p style="line-height:1.7">The interactive micro-tests, timer and analytics run in your browser. You can still open the rest of vlymbooq:</p>
+    <p style="line-height:2"><a href="/" style="color:#8FD9C5">Homepage</a> · <a href="/dashboard.html" style="color:#8FD9C5">Dashboard</a> · <a href="/mock-test.html" style="color:#8FD9C5">Mock tests</a> · <a href="/engineering.html" style="color:#8FD9C5">Engineering</a> · <a href="/upsc/" style="color:#8FD9C5">UPSC</a></p>
+  </div>
+</noscript>
+
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js').catch(function(){})}</script>
+<!-- vlymbooq-watermark --><style>#vlymbooq-mark{position:fixed;right:12px;bottom:10px;z-index:60;font:600 11px/1 Inter,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:rgba(242,230,208,.34);text-shadow:0 1px 2px rgba(0,0,0,.6);pointer-events:none;user-select:none}</style><div id="vlymbooq-mark" aria-hidden="true">vlymbooq</div><!-- owner-copy-unlock --><script>(function(){function unlock(){try{var raw=localStorage.getItem("sb_user");if(!raw)return false;var u=JSON.parse(raw);var email=String((u&&u.email)||(u&&u.user&&u.user.email)||"").toLowerCase();if(email!=="red835699@gmail.com")return false;if(!document.getElementById("owner-copy-unlock-style")){var st=document.createElement("style");st.id="owner-copy-unlock-style";st.textContent="body{-webkit-user-select:text!important;-moz-user-select:text!important;user-select:text!important;-webkit-touch-callout:default!important}";(document.head||document.documentElement).appendChild(st);}if(document.body&&document.body.hasAttribute("oncontextmenu"))document.body.removeAttribute("oncontextmenu");document.documentElement.classList.add("owner-copy-unlocked");return true;}catch(e){return false;}}function stop(e){if(document.documentElement.classList.contains("owner-copy-unlocked"))e.stopPropagation();}document.addEventListener("copy",stop,true);document.addEventListener("cut",stop,true);document.addEventListener("selectstart",stop,true);document.addEventListener("contextmenu",stop,true);if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",unlock);else unlock();setTimeout(unlock,1500);setTimeout(unlock,4000);})();</script>
+</body>
+</html>

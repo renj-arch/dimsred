@@ -1,0 +1,712 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Category Theory — The Mathematics of Mathematics | vlymbooq</title>
+    <meta name="description" content="Deep dive into Category Theory — categories, functors, natural transformations, Yoneda lemma, limits, adjunctions, monads, and the universal language of mathematics.">
+    <meta property="og:image" content="https://vlymbooq.qzz.io/logo.png">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" href="/logo.png">
+    <link rel="canonical" href="https://vlymbooq.qzz.io/lesson-category-theory.html">
+    <style>
+        @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
+        *{margin:0;padding:0;box-sizing:border-box}
+        :root{--bg:#09090b;--bg-card:#111113;--bg-elevated:#0c0c0f;--border:rgba(255,255,255,.06);--text:#fafafa;--text-sec:#a1a1aa;--text-muted:#52525b;--purple:#a78bfa;--emerald:#34d399;--amber:#f59e0b;--red:#ef4444;--cyan:#22d3ee;--pink:#ec4899;--radius:12px;--radius-lg:16px}
+        body{font-family:Inter,-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+        a{color:var(--purple);text-decoration:none}
+        .nav{position:sticky;top:0;z-index:100;padding:14px 24px;background:rgba(9,9,11,.85);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+        .nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+        .brand{display:flex;align-items:center;gap:8px}
+        .brand-icon{width:28px;height:28px;border-radius:6px;flex-shrink:0}
+        .brand-text{font-weight:800;font-size:1.05em;background:linear-gradient(135deg,#6366f1,var(--emerald));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+        .nav-links{display:flex;gap:2px;align-items:center;flex-wrap:wrap}
+        .nav-links a{padding:7px 14px;border-radius:100px;font-size:.9em;font-weight:500;color:#a1a1aa;transition:all .2s;white-space:nowrap}
+        .nav-links a:hover{color:var(--text);background:rgba(255,255,255,.04)}
+        .container{max-width:1000px;margin:0 auto;padding:24px}
+        .flex-row{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
+        .flex-row .main{grid-column:2;min-width:0}
+        .flex-row .side{grid-column:1;width:220px}.flex-row>*:not(.side):not(.main){grid-column:1 / -1;min-width:0}
+        @media(max-width:768px){.flex-row{grid-template-columns:1fr}.flex-row .side{width:100%}}
+        .sidebar-nav{position:sticky;top:72px}
+        .sidebar-nav a{display:block;padding:6px 10px;font-size:.9em;color:var(--text-sec);border-radius:6px;margin-bottom:2px}
+        .sidebar-nav a:hover,.sidebar-nav a.active{background:rgba(255,255,255,.04);color:var(--text)}
+        .sidebar-nav .s-title{font-size:.75em;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px;padding-left:10px;letter-spacing:.5px}
+        .sidebar-nav .s-tag{font-size:.58em;margin-left:4px;opacity:.6}
+        .lesson-body{padding:20px 0}
+        .lesson-body h2{font-size:1.5em;font-weight:900;margin:32px 0 12px;line-height:1.3}
+        .lesson-body h3{font-size:1.15em;font-weight:700;margin:20px 0 10px;color:var(--emerald)}
+        .lesson-body h4{font-size:1em;font-weight:600;margin:16px 0 8px;color:var(--purple)}
+        .main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.lesson-body p{color:var(--text-sec);font-size:.92em;line-height:1.7;margin-bottom:12px}
+        .main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.lesson-body ul{padding-left:20px;color:var(--text-sec);font-size:1.02em;line-height:1.8;margin-bottom:12px}
+        .btn{padding:8px 20px;border-radius:100px;font-weight:600;font-size:.9em;border:none;cursor:pointer}
+        .btn-primary{background:rgba(167,139,250,.15);color:var(--purple)}
+        .btn-primary:hover{background:rgba(167,139,250,.25)}
+        .btn-success{background:rgba(52,211,153,.15);color:var(--emerald)}
+        .btn-success:hover{background:rgba(52,211,153,.25)}
+        @media print{.nav,.sidebar-nav{display:none!important}.container{padding:0}}
+
+        .story-card{background:linear-gradient(135deg,rgba(96,165,250,.06),rgba(167,139,250,.04));border:1px solid rgba(167,139,250,.12);border-radius:var(--radius-lg);padding:24px;margin:20px 0;position:relative;overflow:hidden}
+        .story-card::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:linear-gradient(180deg,var(--purple),var(--emerald));border-radius:0 2px 2px 0}
+        .story-card .story-label{font-size:.75em;font-weight:700;color:var(--purple);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+        .story-card .story-title{font-size:1.1em;font-weight:800;margin-bottom:8px}
+        .story-card .story-text{color:var(--text-sec);font-size:.9em;line-height:1.7}
+        .story-card .story-moral{background:rgba(52,211,153,.08);border-radius:8px;padding:10px 14px;margin-top:12px;font-size:.9em;color:var(--emerald);font-weight:600}
+
+        .insight-box{background:rgba(52,211,153,.04);border:1px solid rgba(52,211,153,.1);border-radius:var(--radius);padding:16px;margin:16px 0;text-align:center}
+        .insight-box .insight-label{font-size:.75em;font-weight:700;color:var(--emerald);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+        .insight-box .insight-text{font-size:1.05em;font-weight:600;line-height:1.5}
+        .insight-box .insight-sub{font-size:.9em;color:var(--text-muted);margin-top:4px}
+
+        .diagram-box{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;margin:16px 0;text-align:center;overflow:hidden}
+        .diagram-box svg{max-width:100%;height:auto;display:block;margin:0 auto}
+        .diagram-box .diagram-caption{font-size:.9em;color:var(--text-muted);margin-top:10px;line-height:1.5}
+
+        .step-reveal{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin:14px 0}
+        .step-reveal .step-header{display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none}
+        .step-reveal .step-number{width:28px;height:28px;border-radius:50%;background:rgba(167,139,250,.12);color:var(--purple);display:flex;align-items:center;justify-content:center;font-size:.9em;font-weight:700;flex-shrink:0}
+        .step-reveal .step-header .arrow{font-size:.75em;color:var(--text-muted);transition:transform .3s}
+        .step-reveal .step-header .arrow.open{transform:rotate(90deg)}
+        .step-reveal .step-content{display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--border);color:var(--text-sec);font-size:.9em;line-height:1.7}
+        .step-reveal .step-content.open{display:block}
+
+        .q-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:12px}
+        .q-card .q-text{font-size:.9em;margin-bottom:10px;line-height:1.6;font-weight:500}
+        .q-card .q-opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+        @media(max-width:500px){.q-card .q-opts{grid-template-columns:1fr}}
+        .q-card .q-opt{padding:8px 12px;border-radius:8px;border:1px solid var(--border);cursor:pointer;font-size:.9em;transition:all .15s;text-align:left}
+        .q-card .q-opt:hover{border-color:rgba(255,255,255,.15)}
+        .q-card .q-opt.correct{border-color:var(--emerald);background:rgba(52,211,153,.1)}
+        .q-card .q-opt.wrong{border-color:var(--red);background:rgba(239,68,68,.1);color:var(--red)}
+        .q-card .q-opt.disabled{pointer-events:none;opacity:.7}
+        .q-card .q-soln{display:none;margin-top:8px;padding:10px;background:rgba(167,139,250,.06);border-radius:8px;font-size:.9em;color:var(--text-sec);line-height:1.6}
+        .q-card .q-soln.show{display:block}
+        .q-card .q-soln strong{color:var(--emerald)}
+        .q-card .q-result{font-size:.9em;font-weight:600;margin-top:8px}
+        .q-card .q-result.correct{color:var(--emerald)}
+        .q-card .q-result.wrong{color:var(--red)}
+
+        @keyframes fade-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+        .fade-in{animation:fade-in .5s ease forwards}
+
+        .section-divider{height:1px;background:var(--border);margin:32px 0}
+        .section-label{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:100px;font-size:.75em;font-weight:700;letter-spacing:.5px;margin-bottom:8px}
+        .section-label.part1{background:rgba(236,72,153,.1);color:var(--pink)}
+        .section-label.part2{background:rgba(167,139,250,.1);color:var(--purple)}
+        .section-label.part3{background:rgba(52,211,153,.1);color:var(--emerald)}
+        .section-label.part4{background:rgba(245,158,11,.1);color:var(--amber)}
+
+        .math{font-family:'JetBrains Mono',monospace;color:var(--purple);font-weight:700;font-size:.95em}
+        .math-block{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px 16px;margin:10px 0;text-align:center;font-family:'JetBrains Mono',monospace;font-size:.9em;color:var(--purple);font-weight:700;line-height:1.6}
+        .example-box{background:rgba(245,158,11,.04);border:1px solid rgba(245,158,11,.1);border-radius:var(--radius);padding:16px;margin:14px 0}
+        .example-box .ex-label{font-size:.75em;font-weight:700;color:var(--amber);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+        .example-box .ex-text{font-size:.9em;color:var(--text-sec);line-height:1.7}
+        .formula-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+        @media(max-width:500px){.formula-grid{grid-template-columns:1fr}}
+        .formula-card{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px;text-align:center}
+        .formula-card .f-label{font-size:.75em;color:var(--text-muted);margin-bottom:2px}
+        .formula-card .f-math{font-family:'JetBrains Mono',monospace;font-size:.9em;color:var(--purple);font-weight:700}
+
+        .quote-box{background:rgba(236,72,153,.04);border:1px solid rgba(236,72,153,.1);border-radius:var(--radius);padding:20px;margin:16px 0;text-align:center}
+        .quote-box .quote{font-size:.95em;font-style:italic;color:var(--text);line-height:1.6}
+        .quote-box .attribution{font-size:.9em;color:var(--text-muted);margin-top:6px}
+    </style>
+</head>
+<body id="main">
+<a href="#main" style="position:absolute;left:-9999px" onfocus="this.style.left='0'" onblur="this.style.left='-9999px'">Skip to content</a>
+    <nav class="nav">
+        <div class="nav-inner">
+            <a href="index.html" class="brand">
+                <svg class="brand-icon" viewBox="0 0 80 80" fill="none"><rect x="8" y="8" width="64" height="64" rx="16" stroke="url(#g)" stroke-width="4"/><path d="M28 52V28l12 14 12-14v24" stroke="url(#g)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="g" x1="8" y1="8" x2="72" y2="72"><stop stop-color="#a78bfa"/><stop offset="1" stop-color="#34d399"/></linearGradient></defs></svg>
+                <span class="brand-text">vlymbooq</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="math.html">Math Map</a>
+                <a href="index.html#exams">Exams</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="flex-row">
+            <div class="side">
+                <div class="sidebar-nav">
+                    <div class="s-title">Math Lessons</div>
+                    <a href="math.html">← Math Concept Map</a>
+                    <a href="lesson-arithmetic.html">Arithmetic <span class="s-tag">📚</span></a>
+                    <a href="lesson-geometry.html">Geometry <span class="s-tag">📚</span></a>
+                    <a href="lesson-number-theory.html">Number Theory <span class="s-tag">🔬</span></a>
+                    <a href="lesson-linear-algebra.html">Linear Algebra <span class="s-tag">🔬</span></a>
+                    <a href="lesson-complex-analysis.html">Complex Analysis <span class="s-tag">🔬</span></a>
+                    <a href="lesson-abstract-algebra.html">Abstract Algebra <span class="s-tag">🔬</span></a>
+                    <a href="lesson-graph-theory.html">Graph Theory <span class="s-tag">🔬</span></a>
+                    <a href="lesson-real-analysis.html">Real Analysis <span class="s-tag">🔬</span></a>
+                    <a href="lesson-topology.html">Topology <span class="s-tag">🔬</span></a>
+                    <a href="lesson-diff-geometry.html">Diff Geometry <span class="s-tag">🔬</span></a>
+                    <a href="lesson-game-theory.html">Game Theory <span class="s-tag">🔬</span></a>
+                    <a href="lesson-info-theory.html">Info Theory <span class="s-tag">🔬</span></a>
+                    <a href="lesson-measure-theory.html">Measure Theory <span class="s-tag">🔬</span></a>
+                    <a href="lesson-category-theory.html" class="active" style="color:var(--text);font-weight:600">Category Theory <span class="s-tag">🔬</span></a>
+                    <a href="lesson-set-theory.html">Set Theory &amp; Logic <span class="s-tag">🔬</span></a>
+                    <a href="lesson-functional-analysis.html">Functional Analysis <span class="s-tag">🔬</span></a>
+                    <a href="#">Algebra <span class="s-tag">📖</span></a>
+                    <a href="#">Calculus <span class="s-tag">📖</span></a>
+                    <a href="#">Trigonometry <span class="s-tag">📖</span></a>
+                    <a href="#">Probability &amp; Stats <span class="s-tag">📖</span></a>
+                    <a href="#">Coordinate Geo <span class="s-tag">🎯</span></a>
+                    <a href="#">Vector &amp; 3D <span class="s-tag">🎯</span></a>
+                    <a href="#">Sets &amp; Relations <span class="s-tag">🎯</span></a>
+                    <a href="#">Reasoning <span class="s-tag">🎯</span></a>
+                </div>
+            </div>
+            <div class="main">
+                <div class="lesson-body">
+<!-- course-figure:category-theory-figure -->
+<figure class="lesson-figure" data-figure="category-theory-figure" style="margin:18px 0 22px;padding:14px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.03)">
+  <div style="background:#fbf7ec;border-radius:8px;padding:10px;overflow-x:auto">
+    <svg viewBox="0 0 760 420" role="img" aria-label="Category Theory Foundations for Governance and Policy Analysis"><defs><marker id="arrowhead-lesson-category-theory-figure" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#1f2937"/></marker></defs><rect x="0" y="0" width="100%" height="100%" fill="#fffdf7"/><g><rect x="35" y="100" width="150" height="80" rx="3" fill="none" stroke="#1f2937" stroke-width="2"/><text x="110" y="131.875" text-anchor="middle" font-size="13" font-weight="650" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="110" dy="0">Categories,</tspan><tspan x="110" dy="16.25">Objects, Morphisms</tspan></text><rect x="215" y="100" width="150" height="80" rx="3" fill="none" stroke="#1f2937" stroke-width="2"/><text x="290" y="123.75" text-anchor="middle" font-size="13" font-weight="650" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="290" dy="0">Natural</tspan><tspan x="290" dy="16.25">Transformations &amp;</tspan><tspan x="290" dy="16.25">Yoneda</tspan></text><rect x="395" y="100" width="150" height="80" rx="3" fill="none" stroke="#1f2937" stroke-width="2"/><text x="470" y="131.875" text-anchor="middle" font-size="13" font-weight="650" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="470" dy="0">Limits, Colimits,</tspan><tspan x="470" dy="16.25">Universals</tspan></text><rect x="575" y="100" width="150" height="80" rx="3" fill="none" stroke="#1f2937" stroke-width="2"/><text x="650" y="131.875" text-anchor="middle" font-size="13" font-weight="650" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="650" dy="0">Adjoint Functors &amp;</tspan><tspan x="650" dy="16.25">Monads</tspan></text><path d="M 185 140 L 215 140" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrowhead-lesson-category-theory-figure)"/><path d="M 365 140 L 395 140" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrowhead-lesson-category-theory-figure)"/><path d="M 545 140 L 575 140" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrowhead-lesson-category-theory-figure)"/></g><g><text x="200" y="130" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="200" dy="0">morphisms</tspan></text><text x="380" y="130" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="380" dy="0">transform</tspan></text><text x="560" y="130" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="560" dy="0">adjunction</tspan></text><text x="35" y="300" text-anchor="middle" font-size="11" font-weight="600" fill="#334155" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="35" dy="0">Art. 243: Local bodies as objects</tspan></text><text x="35" y="330" text-anchor="middle" font-size="11" font-weight="600" fill="#334155" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="35" dy="0">Def: Universal property = unique mediating morphism</tspan></text></g><text class="vlymbooq-svg" x="752" y="414" text-anchor="end" font-size="9" fill="#1f2937" fill-opacity="0.42" font-family="'Segoe Print','Bradley Hand',cursive">vlymbooq</text></svg>
+  </div>
+  <figcaption style="margin-top:10px;font-size:.9em;color:var(--text-sec,#c8ccd2)">
+    <strong>Category Theory Foundations for Governance and Policy Analysis</strong> — The diagram maps core category theory structures to governance concepts, showing how objects, morphisms, and universal properties model institutional relationships.
+    &middot; <a href="./figures/svg-category-theory-figure.html" style="color:var(--emerald,#34d399)">Open the full diagram &rarr;</a>
+  </figcaption>
+</figure>
+
+                <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px">
+                    <span style="padding:2px 10px;border-radius:4px;background:rgba(244,114,182,.15);color:#f9a8d4;font-size:.75em;font-weight:700">🔬 Scientist</span>
+                    <span style="font-size:.9em;color:var(--text-muted)">Pure mathematics — no exam syllabus</span>
+                </div>
+
+                <h2>Category Theory — The Mathematics of Mathematics</h2>
+                <p style="font-size:.95em;color:var(--text-sec);margin-bottom:16px">Category theory studies mathematical structure itself — the patterns that appear across every branch of mathematics. Where algebra studies groups and topology studies spaces, category theory studies the <strong>relationships</strong> between them. It provides a universal language: functors, natural transformations, adjunctions, and the Yoneda lemma. Once you see category-theoretic patterns, they appear everywhere — in logic, programming languages, physics, and even biology. Category theory doesn't just describe mathematics; it reveals the architecture of mathematical thought.</p>
+
+                <div class="quote-box">
+                    <div class="quote">"Category theory is the mathematics of mathematics. It provides a language that lets us see the deep structural analogies between different areas of math."</div>
+                    <div class="attribution">— Saunders Mac Lane</div>
+                </div>
+
+                <!-- ========== PART 1: CATEGORIES & FUNCTORS ========== -->
+                <div class="section-label part1">Part 1</div>
+                <h2>🔗 Categories, Objects, and Morphisms</h2>
+
+                <div class="story-card">
+                    <div class="story-label">The Arrow's the Thing</div>
+                    <div class="story-title">Eilenberg & Mac Lane — The 1945 Insight That Changed Mathematics</div>
+                    <div class="story-text">In 1945, Samuel Eilenberg and Saunders Mac Lane were working on a problem in algebraic topology. They realized that to understand the relationship between homology and homotopy, they needed a new language — one focused not on what mathematical objects <em>are</em>, but on the <strong>arrows</strong> between them. A <strong>category</strong> consists of objects, morphisms (arrows) between objects, and a composition operation that is associative and has identities. The category <strong>Set</strong> has sets as objects and functions as morphisms. <strong>Grp</strong> has groups and group homomorphisms. <strong>Top</strong> has topological spaces and continuous maps. <strong>Vectₖ</strong> has vector spaces over k and linear maps. The crucial insight: mathematical objects are defined by how they relate to other objects, not by their internal structure. A group is defined by what a homomorphism from it can do — not by its elements.</div>
+                    <div class="story-moral">In category theory, an object is what it does — it's defined by its relationships, not its internal structure.</div>
+                </div>
+
+                <h3>Definition of a Category</h3>
+                <p>A category C consists of a collection of objects Ob(C), a set of morphisms Hom_C(A,B) for each pair of objects, composition ∘: Hom(B,C) × Hom(A,B) → Hom(A,C) that is associative, and identity morphisms id_A: A → A such that id∘f = f = f∘id. A morphism f: A → B is an <strong>isomorphism</strong> if it has a two-sided inverse. An <strong>initial object</strong> has exactly one morphism to every object (like the empty set in Set). A <strong>terminal object</strong> has exactly one morphism from every object (like a singleton set). Initial and terminal objects, when they exist, are unique up to unique isomorphism — a theme that pervades category theory.</p>
+
+                <div class="formula-grid">
+                    <div class="formula-card"><div class="f-label">Category</div><div class="f-math">Objects + morphisms + composition</div></div>
+                    <div class="formula-card"><div class="f-label">Functor</div><div class="f-math">F: C → D, preserves structure</div></div>
+                    <div class="formula-card"><div class="f-label">Composition</div><div class="f-math">(h∘g)∘f = h∘(g∘f)</div></div>
+                    <div class="formula-card"><div class="f-label">Identity</div><div class="f-math">f∘id = f = id∘f</div></div>
+                </div>
+
+                <h3>Functors — Maps Between Categories</h3>
+                <p>A <strong>functor</strong> F: C → D sends objects to objects and morphisms to morphisms, preserving composition and identities. The <strong>forgetful functor</strong> U: Grp → Set sends a group to its underlying set, "forgetting" the group structure. The <strong>free group functor</strong> F: Set → Grp sends a set to the free group generated by it. These form an adjunction. The <strong>power set functor</strong> P: Set → Set sends a set to its power set and a function f: X → Y to the direct image function P(f)(A) = {f(a) : a ∈ A}. The <strong>dual vector space functor</strong> (−)*: Vect_k → Vect_k sends a vector space to its linear dual. Functors are everywhere — once you learn to see them, you can't unsee them.</p>
+
+                <div class="step-reveal">
+                    <div role="button" tabindex="0" class="step-header" onclick="toggleStep(this)">
+                        <div class="step-number">✨</div>
+                        <span style="font-size:.9em;font-weight:600">The Hom Functor — The Most Important Functor</span>
+                        <span class="arrow">▶</span>
+                    </div>
+                    <div class="step-content">
+                        For a fixed object A in category C, the <strong>hom functor</strong> Hom(A, −): C → Set sends an object X to the set of morphisms Hom(A,X), and a morphism f: X → Y to the function Hom(A,f): Hom(A,X) → Hom(A,Y) given by g ↦ f∘g.<br><br>
+                        The <strong>Yoneda lemma</strong> says: for any functor F: C → Set, the set of natural transformations from Hom(A,−) to F is in bijection with F(A). In particular, Hom(A,−) ≅ Hom(B,−) iff A ≅ B.<br><br>
+                        This means: an object is completely determined by its <strong>relationships</strong> to all other objects. If two objects have the same "pattern of relationships," they're essentially the same. This is the deepest insight in category theory.
+                    </div>
+                </div>
+
+                <div class="section-divider"></div>
+
+                <!-- ========== PART 2: NATURAL TRANSFORMATIONS ========== -->
+                <div class="section-label part2">Part 2</div>
+                <h2>🔄 Natural Transformations and the Yoneda Lemma</h2>
+
+                <div class="story-card">
+                    <div class="story-label">The Goal of Category Theory</div>
+                    <div class="story-title">Natural Transformations — Why the Determinant Is "Natural"</div>
+                    <div class="story-text">Given two functors F, G: C → D, a <strong>natural transformation</strong> α: F → G is a family of morphisms α_X: F(X) → G(X) for each X in C, such that for every morphism f: X → Y in C, the diagram commutes: G(f)∘α_X = α_Y∘F(f). This "naturality condition" captures the idea that the transformation is independent of the specific object. The classic example: the determinant is a natural transformation from the general linear group functor GLₙ to the multiplicative group functor (−)*. For any ring homomorphism f: R → S, det(f(A)) = f(det(A)). The naturality of the determinant is why we can talk about "the determinant" without specifying the ring. Eilenberg and Mac Lane invented category theory precisely to make this notion of "natural" precise.</div>
+                    <div class="story-moral">A natural transformation is a family of maps that all work the same way — the "naturality" is that it doesn't depend on which object you're looking at.</div>
+                </div>
+
+                <h3>Natural Isomorphisms and Equivalence</h3>
+                <p>A natural transformation α is a <strong>natural isomorphism</strong> if each component α_X is an isomorphism. Two categories C and D are <strong>equivalent</strong> if there exist functors F: C → D, G: D → C and natural isomorphisms GF ≅ id_C and FG ≅ id_D. Equivalence is the right notion of "sameness" for categories — it's weaker than isomorphism (which requires strict equality) but captures all categorical properties. The classic example: the category of finite-dimensional vector spaces is equivalent to its opposite via the dual functor — but it's not isomorphic to it.</p>
+
+                <div class="insight-box">
+                    <div class="insight-label">Yoneda Lemma</div>
+                    <div class="insight-text">Nat(Hom(A,−), F) ≅ F(A) for any functor F: C → Set</div>
+                    <div class="insight-sub">"An object is determined by its relationships." This is the most important theorem in category theory.</div>
+                </div>
+
+                <div class="section-divider"></div>
+
+                <!-- ========== PART 3: LIMITS ========== -->
+                <div class="section-label part3">Part 3</div>
+                <h2>📐 Limits, Colimits, and Universal Properties</h2>
+
+                <div class="story-card">
+                    <div class="story-label">The Universal View</div>
+                    <div class="story-title">Limits and Colimits — How to Define Things by Their Properties</div>
+                    <div class="story-text">A <strong>limit</strong> of a diagram is the universal cone — the object that has a unique morphism from any other cone. The <strong>product</strong> A×B is the limit of the diagram with two objects and no morphisms: it has projections π₁: A×B → A, π₂: A×B → B, and for any X with maps to A and B, there's a unique map X → A×B. The <strong>equalizer</strong> of f,g: A → B is the limit of the diagram A ⇒ B — the largest subobject where f and g agree. The <strong>pullback</strong> is the limit of A → C ← B. Dually, <strong>colimits</strong> include coproducts (disjoint unions), coequalizers, and pushouts. The key insight: objects defined by universal properties (like products, equalizers, pullbacks) are unique up to unique isomorphism. This is why categorical definitions are so powerful — they specify exactly what an object does, not how it's built.</div>
+                    <div class="story-moral">Universal properties define objects by their relationships, not their construction. This is the categorical way: tell me what it does, not what it is.</div>
+                </div>
+
+                <h3>Examples of Universal Constructions</h3>
+                <p>In Set, the product is the Cartesian product A×B. In Grp, the product is the direct product of groups (with componentwise operations). In Top, the product has the product topology. The coproduct in Set is the disjoint union; in Grp, it's the free product; in Top, the disjoint union with the coproduct topology. The <strong>equalizer</strong> of f,g: A → B in Set is {a ∈ A : f(a) = g(a)}. The <strong>coequalizer</strong> is the quotient of B by the smallest equivalence relation identifying f(a) and g(a). The <strong>pullback</strong> of f: A → C and g: B → C is {(a,b) : f(a) = g(b)} — it's the solution set of an equation, which is why pullbacks are central to algebraic geometry.</p>
+
+                <div class="formula-grid">
+                    <div class="formula-card"><div class="f-label">Product</div><div class="f-math">Limit of two objects</div></div>
+                    <div class="formula-card"><div class="f-label">Coproduct</div><div class="f-math">Colimit of two objects</div></div>
+                    <div class="formula-card"><div class="f-label">Equalizer</div><div class="f-math">Limit: A ⇒ B → Eq</div></div>
+                    <div class="formula-card"><div class="f-label">Pullback</div><div class="f-math">Limit of A → C ← B</div></div>
+                </div>
+
+                <div class="step-reveal">
+                    <div role="button" tabindex="0" class="step-header" onclick="toggleStep(this)">
+                        <div class="step-number">✨</div>
+                        <span style="font-size:.9em;font-weight:600">Why Products and Coproducts Are Not the Same</span>
+                        <span class="arrow">▶</span>
+                    </div>
+                    <div class="step-content">
+                        In Set, the product A×B and coproduct A⊔B are very different: product = ordered pairs, coproduct = disjoint union.<br><br>
+                        In the category of vector spaces Vect_k, the product and coproduct of finitely many spaces <strong>coincide</strong> — both are the direct sum V⊕W. This reflects the fact that finite products and coproducts coincide in additive categories (biproducts).<br><br>
+                        In Grp, the product is the direct product G×H (componentwise multiplication), and the coproduct is the free product G∗H (words with letters from G and H). They are very different — the free product of ℤ₂ and ℤ₂ is the infinite dihedral group, while ℤ₂×ℤ₂ is the Klein four-group.<br><br>
+                        The difference between products and coproducts captures deep structural differences between categories.
+                    </div>
+                </div>
+
+                <div class="section-divider"></div>
+
+                <!-- ========== PART 4: ADJOINTS & MONADS ========== -->
+                <div class="section-label part4">Part 4</div>
+                <h2>🌌 Adjoint Functors and Monads — The Grand Unification</h2>
+
+                <div class="story-card">
+                    <div class="story-label">The Most Important Concept</div>
+                    <div class="story-title">Adjunctions — The Mathematics of "Best Approximation"</div>
+                    <div class="story-text">An <strong>adjunction</strong> F ⊣ G consists of functors F: C → D, G: D → C such that Hom_D(F(X), Y) ≅ Hom_C(X, G(Y)) naturally in X and Y. This says: F is the "free" or "best" way to get from C to D, and G is the "forgetful" way back. The free group functor is left adjoint to the forgetful functor from Grp to Set. The free vector space functor is left adjoint to the forgetful functor to Set. The product functor (−)×A is left adjoint to the exponential functor (−)^A in cartesian closed categories. Adjunctions are everywhere because they capture the idea of <strong>universal solutions to optimization problems</strong> — the free functor gives the most efficient way to add structure, and its right adjoint forgets structure. Saunders Mac Lane said "Adjoint functors arise everywhere" — and he was right.</div>
+                    <div class="story-moral">Adjoint functors are the mathematical formalization of "free" and "forgetful" — they're everywhere in mathematics because they capture the essence of structure and its absence.</div>
+                </div>
+
+                <h3>Monads — Algebraic Theories</h3>
+                <p>A <strong>monad</strong> on a category C consists of an endofunctor T: C → C with natural transformations η: id → T (unit) and μ: T² → T (multiplication) satisfying the same laws as a monoid (associativity and unit). Every adjunction F ⊣ G gives a monad T = GF on C with unit η and multiplication GεF (where ε is the counit). Monads capture <strong>algebraic theories</strong> categorically: the monad for groups on Set sends a set X to the underlying set of the free group on X, and the multiplication sends a word of words to a flattened word. In functional programming, monads (like Maybe, List, IO) are used to structure effects — and they satisfy exactly the same categorical axioms. The <strong>Eilenberg-Moore category</strong> of algebras for a monad reconstructs the category of algebraic structures (groups, rings, etc.) from the monad. This is how category theory captures universal algebra.</p>
+
+                <div class="insight-box">
+                    <div class="insight-label">The Triangle Identities</div>
+                    <div class="insight-text">For an adjunction F ⊣ G with unit η and counit ε: Gε∘ηG = id_G and εF∘Fη = id_F</div>
+                    <div class="insight-sub">These identities capture the "zig-zag" of going back and forth between categories — you always return where you started.</div>
+                </div>
+
+                <h3>Category Theory in Practice</h3>
+                <p>Category theory is not just abstract nonsense. In <strong>functional programming</strong>, Haskell's typeclass system is deeply categorical: Functor, Applicative (lax monoidal functor), Monad, and Comonad come directly from category theory. In <strong>quantum mechanics</strong>, the category of Hilbert spaces with tensor product forms a symmetric monoidal category, and quantum protocols are described by string diagrams. In <strong>machine learning</strong>, backpropagation can be understood as a functor between categories of smooth functions and parameterized functions. In <strong>logic</strong>, the Curry-Howard correspondence links types (category of types and programs) to proofs (category of propositions and derivations). The <strong>Grothendieck construction</strong> in algebraic geometry uses category theory to build geometric objects from algebraic data. Modern mathematics is unthinkable without category theory — it's the lingua franca of the 21st century.</p>
+
+                <div class="step-reveal">
+                    <div role="button" tabindex="0" class="step-header" onclick="toggleStep(this)">
+                        <div class="step-number">✨</div>
+                        <span style="font-size:.9em;font-weight:600">The Free-Forgetful Adjunction</span>
+                        <span class="arrow">▶</span>
+                    </div>
+                    <div class="step-content">
+                        Let F: Set → Grp be the free group functor (F(X) = the group of reduced words from X), and U: Grp → Set the forgetful functor (U(G) = underlying set).<br><br>
+                        The adjunction F ⊣ U means: Hom_Grp(F(X), G) ≅ Hom_Set(X, U(G)). A group homomorphism from the free group on X to G is uniquely determined by where it sends each generator (each element of X).<br><br>
+                        The unit η_X: X → U(F(X)) sends each generator to the corresponding one-letter word. The counit ε_G: F(U(G)) → G sends a word of group elements to their product in G (this is the "evaluation" map).<br><br>
+                        This adjunction captures the essence of "free" vs "forgetful" — and it generalizes to free vector spaces, free modules, free rings, and many other constructions.
+                    </div>
+                </div>
+
+                <div class="quote-box">
+                    <div class="quote">"Category theory is the soul of mathematics. It teaches us to see the forest instead of the trees, the patterns instead of the formulas."</div>
+                    <div class="attribution">— Inspired by Eugenia Cheng</div>
+                </div>
+
+                <div class="section-divider"></div>
+
+                <!-- ========== PRACTICE ========== -->
+                <h2 style="margin-top:0">🎯 Practice — Check Your Category Theory Intuition</h2>
+                <p style="color:var(--text-sec);margin-bottom:16px">These puzzles build categorical thinking.</p>
+
+                <div id="practice-qs"></div>
+
+                <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap">
+                    <button class="btn btn-primary" onclick="resetPractice()">🔄 Reset All</button>
+                    <a href="math.html" class="btn btn-success">← Back to Math Map</a>
+                </div>
+
+                <!-- course-addon:start -->
+<h3>Higher Categories and ∞‑Categories</h3>
+<p>Ordinary categories capture composition of 1‑morphisms strictly. In many geometric and algebraic contexts one needs to keep track of higher homotopies between morphisms, leading to the notion of an <em>n‑category</em> where k‑morphisms exist for 0 ≤ k ≤ n and composition is associative and unital up to coherent higher equivalences. A <em>strict n‑category</em> requires all higher associativity and unit laws to hold on the nose; a <em>weak n‑category</em> (or <em>bicategory</em> for n = 2) replaces equalities by specified invertible higher cells satisfying coherence axioms. The most widely used model for ∞‑categories is the theory of <em>quasicategories</em> (also called ∞‑categories in the sense of Joyal and Lurie): a simplicial set satisfying the inner horn filling condition. In a quasicategory the 0‑simplices are objects, 1‑simplices are morphisms, and higher simplices encode composable strings together with chosen homotopies. The homotopy category of a quasicategory is obtained by identifying 1‑simplices that are connected by a 2‑simplex; this recovers an ordinary category. The <em>homotopy hypothesis</em> states that ∞‑groupoids (∞‑categories in which every morphism is invertible) model homotopy types of spaces. Model structures on simplicial sets (the Joyal model structure) and on complete Segal spaces provide equivalent frameworks. Higher categories appear naturally in derived algebraic geometry, topological quantum field theory, and the study of (∞,1)‑toposes.</p>
+
+
+<h3>Enriched Categories and Internal Hom</h3>
+<p>Let <strong>V</strong> be a monoidal category (with tensor product ⊗ and unit I). A <em>V‑enriched category</em> C consists of a class of objects and, for each pair X, Y, a hom‑object C(X, Y) in V, together with composition morphisms C(Y, Z) ⊗ C(X, Y) → C(X, Z) and identity morphisms I → C(X, X) satisfying the usual associativity and unit diagrams internal to V. When V = Set with cartesian product we recover ordinary categories. Important examples include categories enriched over Ab (pre‑additive categories), over Top (topological categories), over Cat (2‑categories), and over chain complexes (dg‑categories). If V is closed monoidal, i.e. the functor – ⊗ A has a right adjoint [A, –] (the internal hom), then a V‑enriched category C is <em>tensored</em> and <em>cotensored</em> when the functors C(X, –) and C(–, Y) have left and right adjoints respectively. The internal hom [A, B] in V plays the role of an object of morphisms; for instance in the category of chain complexes the internal hom is the complex of graded maps with differential (df)(x) = d(f(x)) – (–1)<sup>|f|</sup> f(dx). Enriched Yoneda lemma states that for a V‑functor F: C → V the object of natural transformations from the representable C(X, –) to F is isomorphic to F(X) in V. This generalises the ordinary Yoneda lemma and is the basis for weighted limits and colimits in enriched category theory.</p>
+
+<div class="example-box">
+<div class="ex-title">Computing a Left Kan Extension along a Terminal Functor</div>
+<div class="ex-text">Let C be the terminal category 1 (one object * and its identity). Let K: 1 → E be the unique functor picking an object e₀ in a small category E. Let D be a cocomplete category and F: 1 → D the functor selecting an object d ∈ D. Compute the left Kan extension Lan_K F: E → D and describe its value at an arbitrary object e ∈ E.</div>
+<div class="ex-soln">The left Kan extension is given pointwise by the colimit over the comma category (K ↓ e). Since K is the functor from the terminal category, (K ↓ e) is isomorphic to the slice category E/e whose objects are morphisms f: e' → e in E and whose morphisms are commutative triangles. The diagram (K ↓ e) → D sends every object to the constant object d (because F(*) = d) and every morphism to id_d. The colimit of a constant diagram at d indexed by a category I is the coproduct of copies of d indexed by the set of connected components of I. In a slice category E/e the connected components correspond to the set of morphisms into e modulo the equivalence generated by factorisation; when E is a poset this is simply the set of morphisms. Hence (Lan_K F)(e) ≅ ∐<sub>f: e' → e</sub> d, the coproduct in D of one copy of d for each morphism into e. The universal property of the Kan extension follows from the universal property of this coproduct.</div>
+</div>
+
+<div class="tip-box">
+<div class="tip-title">Exam‑Day Strategy</div>
+<div class="tip-text">When a problem asks for a Kan extension, first identify the indexing functor K. If K is dense (e.g. the Yoneda embedding) the extension is uniquely determined by a colimit formula; write down the comma category explicitly and recognise whether the diagram is constant, representable, or a known shape. This reduces the computation to a familiar limit or colimit.</div>
+</div>
+
+
+<h3>Topos Theory and Internal Logic</h3>
+<p>An <em>elementary topos</em> is a category E that has finite limits, is cartesian closed, and possesses a <em>subobject classifier</em> Ω — an object together with a monomorphism true: 1 → Ω such that every monomorphism m: A → X is the pullback of true along a unique classifying map χ_m: X → Ω. The existence of Ω makes the lattice of subobjects Sub(X) a Heyting algebra naturally in X; the internal logic of a topos is intuitionistic higher‑order logic. The <em>power object</em> P X is defined as Ω^X; its elements correspond to subobjects of X. The Mitchell‑Bénabou language allows one to write formulas with variables ranging over objects of E, using the internal connectives ∧, ∨, →, ∀, ∃ interpreted via the Heyting structure on subobject lattices. A geometric morphism f: F → E between toposes consists of an adjoint pair (f^*, f_*) with f^* left exact; it corresponds to a continuous map of the associated locales. Grothendieck toposes are categories of sheaves on a site; they are exactly the toposes that arise as categories of sheaves for a Grothendieck topology. The <em>classifying topos</em> of a geometric theory T is a topos Set[T] such that models of T in any topos E correspond to geometric morphisms E → Set[T]. This establishes a precise equivalence between syntax (geometric theories) and semantics (toposes).</p>
+
+
+<h3>Monoidal Categories and Coherence Theorems</h3>
+<p>A <em>monoidal category</em> (C, ⊗, I, α, λ, ρ) consists of a category C, a bifunctor ⊗: C × C → C, a unit object I, and natural isomorphisms α<sub>A,B,C</sub>: (A ⊗ B) ⊗ C → A ⊗ (B ⊗ C) (associator), λ_A: I ⊗ A → A (left unitor), ρ_A: A ⊗ I → A (right unitor) satisfying the pentagon and triangle axioms. Mac Lane’s <em>coherence theorem</em> asserts that any diagram built from α, λ, ρ and identities commutes; equivalently, every monoidal category is monoidally equivalent to a strict monoidal category where α, λ, ρ are identities. A <em>braided monoidal category</em> adds a natural isomorphism β<sub>A,B</sub>: A ⊗ B → B ⊗ A satisfying the hexagon axioms; if β<sub>B,A</sub> ∘ β<sub>A,B</sub> = id then the braiding is a <em>symmetry</em> and the category is symmetric monoidal. A monoidal category is <em>closed</em> when the functor – ⊗ A has a right adjoint [A, –] (internal hom); the adjunction yields a natural isomorphism C(A ⊗ B, C) ≅ C(A, [B, C]). In a symmetric closed monoidal category the internal hom inherits a monoidal structure making it a <em>cartesian closed</em> category when ⊗ is the cartesian product. Monoidal categories provide the categorical semantics for linear logic, for tensor products in representation theory, and for the composition of quantum processes in categorical quantum mechanics.</p>
+
+<ul>
+<li>Confusing strict and weak higher categories — strict n‑categories are rare in nature; most examples (bicategories, quasicategories) are weak.</li>
+<li>Assuming every enriched category is tensored or cotensored — these require the base V to be closed and the hom‑functors to have adjoints.</li>
+<li>Treating the subobject classifier Ω as a truth‑value object in a classical sense — in a topos Ω is a Heyting algebra, not necessarily Boolean.</li>
+<li>Misapplying the pointwise Kan extension formula when the comma category is not small — the colimit may not exist even if the target is cocomplete.</li>
+<li>Believing Mac Lane’s coherence theorem eliminates all associators — it only guarantees that any two parallel composites of associators and unitors are equal, not that they are identities in the original category.</li>
+<li>Overlooking the distinction between braided and symmetric monoidal categories — the hexagon axioms do not imply β² = id.</li>
+<li>Using the Yoneda embedding as a dense functor without checking that the target category is cocomplete — density guarantees the colimit formula, but existence of the colimit still requires cocompleteness.</li></ul>
+
+<h3>Fibrations and Grothendieck Constructions</h3>
+<p>Building on the concept of functors, fibrations provide a sophisticated framework for organizing families of categories. A fibration formalizes the idea of a "category varying over a base category," much like a fiber bundle in topology describes spaces varying over a base space. Formally, a functor p: E → B is a **Grothendieck fibration** if for every object X in B and every morphism f: Y → p(e) in B (where e is an object in E), there exists a "cartesian lift" of f, which is a morphism g: e' → e in E such that p(g) = f, and for any other morphism h: e'' → e in E with p(h) = f' and p(g') = f' for some g': e'' → e', the morphism g' is unique. This property ensures that the "fibers" (preimages of objects in B under p) behave consistently with respect to morphisms in the base category.</p>
+<p>The **Grothendieck construction** establishes a fundamental equivalence between fibrations and certain types of functors. Specifically, it states that there is an equivalence between the category of Grothendieck fibrations over a base category B (with suitable morphisms between them) and the category of pseudofunctors from B<sup>op</sup> to Cat (the category of small categories). A pseudofunctor F: B<sup>op</sup> → Cat assigns to each object X in B a category F(X) (the fiber over X) and to each morphism f: Y → X in B a functor F(f): F(X) → F(Y) (the "pullback" functor). The Grothendieck construction takes such a pseudofunctor F and produces a category E, whose objects are pairs (X, x) where X is an object in B and x is an object in F(X). Morphisms (X, x) → (Y, y) in E are pairs (f, m) where f: X → Y is a morphism in B and m: x → F(f)(y) is a morphism in F(X). The projection p: E → B maps (X, x) to X and (f, m) to f. This construction yields a fibration, and conversely, any fibration can be decomposed into such a pseudofunctor.</p>
+<p>This powerful correspondence allows us to study families of categories, such as categories of modules over varying rings, categories of sheaves over varying open sets, or categories of representations of varying groups, in a unified categorical framework. For instance, if B is the category of rings and ring homomorphisms, a pseudofunctor F: B<sup>op</sup> → Cat could map a ring R to the category of R-modules, and a ring homomorphism φ: R → S to the restriction of scalars functor F(φ): Mod(S) → Mod(R). The Grothendieck construction then yields a category whose objects are pairs (R, M) where M is an R-module, and whose morphisms capture both ring homomorphisms and module homomorphisms compatible with them. This perspective is crucial in algebraic geometry (descent theory), logic (indexed categories), and type theory (dependent types), providing a robust language for structures that depend parametrically on a base.</p>
+
+
+<h3>Profunctors (Distributors) and Adjunctions</h3>
+<p>Profunctors, also known as distributors, offer a generalization of functors and provide a flexible way to relate categories. While a functor F: C → D maps objects of C to objects of D and morphisms of C to morphisms of D, a profunctor P: C ⇸ D (read as "from C to D") is a functor P: D<sup>op</sup> × C → Set. This means that for every object d in D and c in C, P(d, c) is a set, and for every pair of morphisms d' → d in D and c → c' in C, there is a corresponding function P(d, c) → P(d', c'). Intuitively, a profunctor can be thought of as a "relation" between objects of C and D, or a "bimodule" over categories, where the set P(d, c) represents the "hom-set" between d and c in a generalized sense.</p>
+<p>The composition of profunctors is defined using coends, which are categorical generalizations of sums or integrals. Given P: C ⇸ D and Q: D ⇸ E, their composite Q ∘ P: C ⇸ E is defined by (Q ∘ P)(e, c) = ∫<sup>d ∈ D</sup> Q(e, d) × P(d, c). This coend represents a "sum" over all intermediate objects d in D. Every functor F: C → D can be associated with two canonical profunctors: the profunctor D(F(-), -): C ⇸ D and the profunctor C(-, G(-)): D ⇸ C, where G is a potential right adjoint. The identity profunctor on a category C is given by C(-, -): C ⇸ C.</p>
+<p>A profound application of profunctors lies in their ability to characterize adjoint functors. An adjunction F ⊣ G between categories C and D (where F: C → D is left adjoint to G: D → C) is equivalent to an isomorphism of profunctors D(F(-), -) ≅ C(-, G(-)). This means that the "hom-sets" in D involving F are naturally isomorphic to the "hom-sets" in C involving G. This perspective highlights that adjoint functors are not just pairs of functors with a specific property, but rather represent a fundamental "balance" or "duality" expressed through these generalized hom-sets. Profunctors also provide a natural setting for defining **enriched profunctors**, where the hom-sets P(d, c) are objects in a monoidal category V (e.g., vector spaces, topological spaces), generalizing the concept of enriched categories. They are essential tools in areas like categorical algebra, theoretical computer science (e.g., for formalizing relations between type theories), and the study of generalized metrics and relations.</p>
+
+<div class="example-box">
+<div class="ex-title">Profunctor Composition and Adjunction Equivalence</div>
+<div class="ex-text">
+Consider two categories, Set (sets and functions) and Mon (monoids and monoid homomorphisms). Let F: Set → Mon be the free monoid functor, which sends a set X to the free monoid X* (strings over X) and a function f: X → Y to the monoid homomorphism f*: X* → Y* that applies f to each character. Let U: Mon → Set be the forgetful functor, which sends a monoid M to its underlying set and a monoid homomorphism to its underlying function.
+<br><br>
+Demonstrate how the adjunction F ⊣ U can be expressed using profunctors. Specifically, write down the profunctors involved and the natural isomorphism that characterizes the adjunction.
+</div>
+<div class="ex-soln">
+The free monoid functor F: Set → Mon is left adjoint to the forgetful functor U: Mon → Set. This means there is a natural isomorphism:
+<br>
+Mon(F(X), M) ≅ Set(X, U(M))
+<br>
+for any set X and any monoid M.
+<br><br>
+To express this using profunctors, we consider the two profunctors associated with the adjoint pair:
+<br>
+1. The profunctor associated with F: Set ⇸ Mon is P<sub>F</sub>: Mon<sup>op</sup> × Set → Set, defined as P<sub>F</sub>(M, X) = Mon(F(X), M). This profunctor maps a monoid M and a set X to the set of monoid homomorphisms from the free monoid on X to M.
+<br><br>
+2. The profunctor associated with U: Mon ⇸ Set is P<sub>U</sub>: Set<sup>op</sup> × Mon → Set, defined as P<sub>U</sub>(X, M) = Set(X, U(M)). This profunctor maps a set X and a monoid M to the set of functions from X to the underlying set of M.
+<br><br>
+The condition for F ⊣ U to be an adjunction is precisely that there is a natural isomorphism between these two profunctors, but with a slight re-indexing to match the domain/codomain convention. The standard way to state it is that the hom-profunctor D(F(-), -): C ⇸ D is naturally isomorphic to C(-, G(-)): C ⇸ D.
+<br><br>
+In our case, C = Set and D = Mon. So we are looking for an isomorphism between:
+<br>
+Mon(F(X), M) and Set(X, U(M)).
+<br><br>
+Let's define the profunctor P<sub>adj</sub>: Set ⇸ Mon as P<sub>adj</sub>(M, X) = Mon(F(X), M).
+<br>
+And the profunctor Q<sub>adj</sub>: Set ⇸ Mon as Q<sub>adj</sub>(M, X) = Set(X, U(M)).
+<br><br>
+The adjunction F ⊣ U is precisely the statement that there is a natural isomorphism P<sub>adj</sub> ≅ Q<sub>adj</sub>.
+<br><br>
+This means that for every set X and every monoid M, there is a bijection between the set of monoid homomorphisms from F(X) to M and the set of functions from X to U(M), and this bijection is natural in both X and M. This is the universal property of the free monoid: any function from a set X to the underlying set of a monoid M extends uniquely to a monoid homomorphism from the free monoid F(X) to M.
+</div>
+</div>
+
+<div class="tip-box">
+<div class="tip-title">Mastering Adjunctions through Universal Properties</div>
+<div class="tip-text">
+When encountering an adjunction F ⊣ G, always think of its two equivalent formulations: the natural isomorphism of hom-sets (Mon(F(X), M) ≅ Set(X, U(M))) and the universal property involving initial/terminal objects in comma categories. The hom-set isomorphism is often more direct for proving an adjunction exists, while the universal property provides intuition about how the adjoint functors "optimize" or "complete" structures. For example, the free monoid F(X) is the "most general" monoid generated by X, and the forgetful functor U(M) simply strips away the monoid structure. Understanding both perspectives deeply will allow you to recognize and apply adjunctions in diverse contexts, from algebra to logic and computer science.
+</div>
+</div>
+
+
+<h3>Common Traps in Advanced Category Theory</h3>
+<ul>
+ <li><strong>Confusing Fibrations with Indexed Categories:</strong> While the Grothendieck construction establishes an equivalence between fibrations p: E → B and pseudofunctors F: B<sup>op</sup> → Cat (indexed categories), it's crucial to remember that a fibration is a *functor* with specific lifting properties, whereas an indexed category is a *pseudofunctor*. They are two sides of the same coin, but their definitions and initial intuition are distinct.</li>
+ <li><strong>Overlooking Coherence in Operads:</strong> The axioms for operads (associativity, identity, equivariance) are not trivial. Simply defining a collection of operations and composition maps is insufficient; these maps must satisfy specific commutative diagrams to ensure the algebraic structure is well-behaved and consistent.</li>
+ <li><strong>Assuming All Monads are Operadic:</strong> While every operad gives rise to a monad, the converse is not true. Monads are more general. Operads specifically capture algebraic structures with multi-input operations and a notion of "arity," whereas monads can describe structures like lists or trees that don't fit this multi-input composition pattern directly.</li>
+ <li><strong>Misinterpreting Profunctor Composition:</strong> The composition of profunctors involves a coend (or a colimit), which is a generalization of a sum. It's not a simple pointwise composition. Understanding the coend formula ∫<sup>d ∈ D</sup> Q(e, d) × P(d, c) is critical for correctly working with profunctors.</li>
+ <li><strong>Ignoring the "Internal" Context for Internal Categories:</strong> An internal category in C is not just a category whose objects and morphisms are objects of C. It's a specific diagram in C that satisfies the categorical axioms *within* C. The nature of the category C (e.g., Set, Top, Man) fundamentally changes what an "internal category" represents. Forgetting the ambient category C leads to incorrect interpretations.</li>
+ <li><strong>Assuming Internal Groupoids are Always "Sets with Inverses":</strong> While an internal groupoid in Set is a set with an inverse operation, in a general category C, the "inverse" map i: C<sub>1</sub> → C<sub>1</sub> is a morphism in C, and the groupoid axioms are commutative diagrams in C. The structure is much richer and depends on the properties of C.</li></ul>
+
+<h3>Derived Categories and Triangulated Categories</h3>
+<p>The <strong>derived category</strong> D(<strong>A</strong>) of an abelian category <strong>A</strong> (e.g., modules over a ring, sheaves on a scheme) is the localization of the homotopy category K(<strong>A</strong>) of chain complexes at the class of quasi-isomorphisms. Verdier's construction uses the <strong>calculus of fractions</strong> because quasi-isomorphisms do not admit a calculus of left or right fractions in general; instead one works with <strong>roofs</strong> X ← Y → Z where the left arrow is a quasi-isomorphism. The derived category inherits a <strong>triangulated structure</strong>: it has a <strong>shift functor</strong> [1] (degree shift of complexes) and a class of <strong>distinguished triangles</strong> X → Y → Z → X[1] isomorphic to mapping cone triangles. The axioms (TR1–TR4) capture the algebraic shadows of exact sequences: (TR1) every morphism embeds in a distinguished triangle; (TR2) rotation of triangles; (TR3) morphisms of triangles extend; (TR4) the <strong>octahedral axiom</strong> governing composition of morphisms. A <strong>t-structure</strong> on a triangulated category <strong>T</strong> is a pair of full subcategories (<strong>T</strong><sup>≤0</sup>, <strong>T</strong><sup>≥0</sup>) satisfying: (i) Hom(X, Y) = 0 for X ∈ <strong>T</strong><sup>≤0</sup>, Y ∈ <strong>T</strong><sup>≥1</sup>; (ii) <strong>T</strong><sup>≤0</sup> ⊆ <strong>T</strong><sup>≤1</sup>, <strong>T</strong><sup>≥1</sup> ⊆ <strong>T</strong><sup>≥0</sup>; (iii) for every X ∈ <strong>T</strong> there is a distinguished triangle X' → X → X'' → X'[1] with X' ∈ <strong>T</strong><sup>≤0</sup>, X'' ∈ <strong>T</strong><sup>≥1</sup>. The <strong>heart</strong> <strong>T</strong><sup>≤0</sup> ∩ <strong>T</strong><sup>≥0</sup> is an abelian category. The standard t-structure on D(<strong>A</strong>) has heart equivalent to <strong>A</strong>. <strong>Derived functors</strong> are computed by taking projective/injective resolutions (or more generally, cofibrant/fibrant replacements in a model structure on Ch(<strong>A</strong>)) and applying the functor. For a left exact functor F : <strong>A</strong> → <strong>B</strong>, the right derived functors RⁿF are the cohomology objects of the derived functor ℛF : D⁺(<strong>A</strong>) → D⁺(<strong>B</strong>). The <strong>Grothendieck spectral sequence</strong> for a composition of derived functors arises from the filtration of a double complex. <strong>Brown representability</strong> states that a cohomological functor H : <strong>T</strong><sup>op</sup> → <strong>Ab</strong> on a compactly generated triangulated category that sends coproducts to products is representable; this underlies the existence of Brown-Comenetz duality and the construction of <strong>Bousfield localizations</strong>.</p>
+
+<div class="example-box">
+<div class="ex-title">Worked Problem: Quillen Equivalence between Simplicial Sets and Topological Spaces</div>
+<div class="ex-text">Let <strong>sSet</strong> have the Kan-Quillen model structure (weak equivalences = weak homotopy equivalences, fibrations = Kan fibrations, cofibrations = monomorphisms). Let <strong>Top</strong> have the classical model structure (weak equivalences = weak homotopy equivalences, fibrations = Serre fibrations, cofibrations = retracts of relative cell complexes). The geometric realization |−| : <strong>sSet</strong> ⇄ <strong>Top</strong> : Sing is a Quillen adjunction. Prove it is a Quillen equivalence by verifying the derived unit and counit are weak equivalences for all cofibrant X ∈ <strong>sSet</strong> and fibrant Y ∈ <strong>Top</strong>.</div>
+<div class="ex-soln">
+<strong>Step 1: Cofibrant and fibrant objects.</strong> In <strong>sSet</strong>, every object is cofibrant (cofibrations are monomorphisms, ∅ → X is a monomorphism). In <strong>Top</strong>, fibrant objects are all spaces (Serre fibrations to a point are trivial). So we must check: for any simplicial set X, the unit η_X : X → Sing|X| is a weak equivalence; for any space Y, the counit ε_Y : |Sing Y| → Y is a weak equivalence.
+<strong>Step 2: Unit is a weak equivalence.</strong> The map η_X : X → Sing|X| induces isomorphisms on all homotopy groups πₙ. This is a classical theorem: geometric realization preserves homotopy groups of simplicial sets (via the isomorphism πₙ(X, x) ≅ πₙ(|X|, |x|)). Since weak equivalences in <strong>sSet</strong> are precisely maps inducing isomorphisms on all πₙ, η_X is a weak equivalence.
+<strong>Step 3: Counit is a weak equivalence.</strong> The map ε_Y : |Sing Y| → Y is a weak homotopy equivalence for any space Y. This follows from the fact that Sing Y is a Kan complex and the adjunction counit induces isomorphisms on homotopy groups πₙ(|Sing Y|) ≅ πₙ(Sing Y) ≅ πₙ(Y). The first isomorphism holds because geometric realization of a Kan complex preserves homotopy groups; the second is the definition of πₙ(Y) via singular simplices.
+<strong>Step 4: Conclusion.</strong> Since the derived unit and counit are weak equivalences for all cofibrant X and fibrant Y, the Quillen adjunction is a Quillen equivalence. Hence Ho(<strong>sSet</strong>) ≃ Ho(<strong>Top</strong>).
+</div>
+</div>
+
+<div class="tip-box">
+<div class="tip-title">Exam Strategy: Recognizing Model Structures</div>
+<div class="tip-text">When a question asks to verify a model structure, check the five axioms in order: (1) limits/colimits, (2) 2-out-of-3 for weak equivalences, (3) retract closure, (4) lifting properties (use the small object argument for factorizations), (5) factorizations. For Quillen equivalences, remember the criterion: a Quillen adjunction F ⊣ G is a Quillen equivalence iff for every cofibrant X and fibrant Y, a map FX → Y is a weak equivalence in <strong>N</strong> iff X → GY is a weak equivalence in <strong>M</strong>. This is often easier than checking derived unit/counit directly.
+</div>
+</div>
+
+
+<h3>Categorical Semantics of Linear Logic</h3>
+<p>Linear logic (Girard, 1987) rejects the structural rules of weakening and contraction, leading to a resource‑sensitive interpretation of logical connectives. Its categorical semantics is given by *‑autonomous categories (Barr, 1979): a symmetric monoidal closed category (C, ⊗, I, ⊸) equipped with a dualizing object ⊥ such that the canonical map A → (A ⊸ ⊥) ⊸ ⊥ is an isomorphism for every object A. The linear negation is defined as A^⊥ = A ⊸ ⊥, and the multiplicative disjunction (par) is A ⅋ B = (A^⊥ ⊗ B^⊥)^⊥.</p>
+<p>Seely (1989) showed that the categorical model of intuitionistic linear logic is a symmetric monoidal closed category with a comonad ! (the “of course” modality) satisfying the Seely isomorphisms !(A & B) ≅ !A ⊗ !B and !⊤ ≅ I, where & is the additive conjunction (product). The comonad ! provides the structural rules of weakening and contraction on the !‑modal types, recovering ordinary intuitionistic logic as the fragment of !‑coalgebras.</p>
+<p>Models of classical linear logic are *‑autonomous categories with a monoidal comonad ! that is also a monoidal functor and satisfies the same Seely isomorphisms. The category of coherence spaces and linear maps is the original concrete model; the category of finiteness spaces (Ehrhard) and the category of probabilistic coherence spaces (Danos‑Ehrhard) give quantitative models. In each case the tensor product is not the cartesian product, reflecting the resource sensitivity.</p>
+<p>The Chu construction Chu(C, ⊥) builds a *‑autonomous category from any symmetric monoidal closed category C with a chosen object ⊥. Objects are triples (A, B, e : A ⊗ B → ⊥); morphisms are pairs (f : A → A', g : B' → B) making the evident diagram commute. This yields a *‑autonomous category where the dual of (A, B, e) is (B, A, e ∘ σ). The Chu construction embeds any SMCC into a *‑autonomous one, providing a universal model of linear logic.</p>
+<p>Linear logic also admits a game‑semantic interpretation (Hyland‑Ong, Abramsky‑Jagadeesan‑Malacaria) where formulas are games and proofs are strategies. Categorically, this corresponds to a *‑autonomous category of “arenas” and “strategies” with a tensor given by parallel composition. The connection to concurrency theory is deep: the geometry of interaction (Girard) and the categorical semantics of session types (Caires‑Pfenning) both arise from *‑autonomous structure.</p>
+
+
+<h3>Tannakian Categories and the Reconstruction of Algebraic Groups</h3>
+<p>A <em>Tannakian category</em> over a field <strong>k</strong> (Saavedra Rivano, 1972; Deligne–Milne, 1982) is a rigid abelian tensor category <strong>C</strong> (i.e. a <strong>k</strong>‑linear abelian category with a tensor product <strong>⊗</strong> that is exact in each variable, a unit object <strong>1</strong> isomorphic to <strong>k</strong>, and duals <strong>X*</strong> for all <strong>X</strong>) equipped with a <em>fibre functor</em> <strong>ω : C → Vect<sub>k</sub></strong>, a faithful exact <strong>k</strong>‑linear tensor functor. The <em>Tannaka reconstruction theorem</em> states that the group of tensor automorphisms of <strong>ω</strong>, denoted <strong>Aut<sup>⊗</sup>(ω)</strong>, is an affine group scheme over <strong>k</strong>, and the functor <strong>C → Rep<sub>k</sub>(Aut<sup>⊗</sup>(ω))</strong> sending <strong>X</strong> to the representation <strong>ω(X)</strong> with the induced action is an equivalence of tensor categories. If <strong>k</strong> has characteristic zero, Deligne proved that any rigid abelian tensor category with <strong>End(1) = k</strong> and <strong>dim(X) ∈ ℕ</strong> for all <strong>X</strong> admits a fibre functor to <strong>Vect<sub>k</sub></strong> (after possibly extending scalars), so it is Tannakian. In positive characteristic, the condition <strong>dim(X) ∈ ℕ</strong> is not sufficient; one must require the existence of a fibre functor. A <em>neutral Tannakian category</em> is one equipped with a fixed fibre functor to <strong>Vect<sub>k</sub></strong>; the category of such categories with fibre‑functor‑preserving tensor functors is equivalent to the category of affine group schemes over <strong>k</strong>. The fundamental group of a connected scheme <strong>X</strong> with a geometric point <strong>x̄</strong> is recovered as <strong>Aut<sup>⊗</sup>(ω<sub>x̄</sub>)</strong> where <strong>ω<sub>x̄</sub></strong> is the fibre functor on the category of finite étale covers of <strong>X</strong> (Grothendieck’s Galois theory). Tannakian formalism underlies the geometric Langlands program: the category of <strong>D</strong>‑modules on a curve is conjecturally equivalent to the category of representations of the Langlands dual group, and the fibre functor is given by the global sections functor. In motives, the conjectural category of mixed motives over a field is expected to be a Tannakian category whose fundamental group is the motivic Galois group.</p>
+
+
+<h3>Fusion Categories, Modular Tensor Categories, and Topological Quantum Computation</h3>
+<p>A <em>fusion category</em> over an algebraically closed field <strong>k</strong> (typically <strong>ℂ</strong>) is a semisimple rigid monoidal category with finitely many isomorphism classes of simple objects, finite‑dimensional Hom spaces, and simple unit object <strong>1</strong>. The <em>fusion rules</em> are the multiplicities <strong>N<sub>ij</sub><sup>k</sup></strong> in the decomposition <strong>X<sub>i</sub> ⊗ X<sub>j</sub> ≅ ⊕<sub>k</sub> N<sub>ij</sub><sup>k</sup> X<sub>k</sub></strong> for simple objects <strong>X<sub>i</sub></strong>. The <em>Frobenius–Perron dimension</em> <strong>FPdim(X)</strong> is the largest positive eigenvalue of the fusion matrix <strong>N<sub>i</sub></strong>; it satisfies <strong>FPdim(X ⊗ Y) = FPdim(X) FPdim(Y)</strong>. A <em>modular tensor category</em> (MTC) is a braided fusion category with a non‑degenerate <em>S‑matrix</em> <strong>S<sub>ij</sub> = Tr(β<sub>X<sub>j</sub>,X<sub>i</sub></sub> ∘ β<sub>X<sub>i</sub>,X<sub>j</sub></sub>)</strong> (up to normalisation by the global dimension <strong>D = √(Σ<sub>i</sub> FPdim(X<sub>i</sub>)<sup>2</sup>)</strong>). Non‑degeneracy means the matrix <strong>S</strong> is invertible; equivalently, the Müger centre (the symmetric centre of the braiding) is trivial. MTCs are precisely the categories of representations of <em>quantum groups at roots of unity</em> (Andersen–Paradowski, 1995; Kazhdan–Lusztig, 1993) and the categories of anyons in (2+1)‑dimensional topological phases of matter. The <em>Verlinde formula</em> expresses the fusion coefficients via the S‑matrix: <strong>N<sub>ij</sub><sup>k</sup> = Σ<sub>l</sub> S<sub>il</sub> S<sub>jl</sub> S<sub>kl</sub>* / S<sub>0l</sub></strong>. The <em>modular group</em> <strong>SL(2, ℤ)</strong> acts on the space of conformal blocks via the matrices <strong>S</strong> and <strong>T</strong> (where <strong>T<sub>ij</sub> = δ<sub>ij</sub> θ<sub>i</sub></strong> with <strong>θ<sub>i</sub></strong> the topological twist). This projective representation underlies the <em>topological quantum computer</em> (Freedman–Kitaev–Larsen–Wang, 2002): anyons are simple objects, braiding implements unitary gates via the braid group representation <strong>ρ : B<sub>n</sub> → U(⊕<sub>k</sub> Hom(1, X<sub>i<sub>1</sub></sub> ⊗ ⋯ ⊗ X<sub>i<sub>n</sub></sub> ⊗ X<sub>k</sub>*))</strong>, and the non‑degeneracy of <strong>S</strong> ensures that the image of <strong>ρ</strong> is dense in the unitary group for suitable anyon models (e.g. Fibonacci anyons, <strong>SU(2)<sub>3</sub></strong>). The <em>Turaev–Viro invariant</em> (1992) of a 3‑manifold is constructed from a spherical fusion category; the <em>Reshetikhin–Turaev invariant</em> (1991) uses a modular tensor category. The <em>Witten–Chern–Simons theory</em> with gauge group <strong>G</strong> at level <strong>k</strong> yields the MTC <strong>Rep(U<sub>q</sub>(g))</strong> for <strong>q = exp(πi/(k+h∨))</strong>. Classification of fusion categories is an active area: rank ≤ 4 are classified (Ostrik, 2003; Etingof–Nikshych–Ostrik, 2005); the <em>ENO conjecture</em> (proved by Etingof–Nikshych–Ostrik, 2011) states that every fusion category is the category of modules over a semisimple quasi‑Hopf algebra.</p>
+
+<ul>
+<li>Confusing braided monoidal with symmetric monoidal: the braiding need not square to the identity; the hexagon axioms are strictly weaker than the symmetry axiom.</li>
+<li>Assuming every traced monoidal category is compact closed: <strong>Rel</strong> and the category of finite sets and bijections are traced but lack duals for all objects.</li>
+<li>Treating the Curry–Howard–Lambek correspondence as merely syntactic: the categorical semantics validates βη‑equality, but the converse (completeness) requires the free CCC construction and a coherence theorem.</li>
+<li>Overlooking the exactness requirement in Tannakian categories: the tensor product must be exact in each variable; a rigid abelian tensor category without exactness need not be Tannakian.</li>
+<li>Confusing Frobenius–Perron dimension with categorical dimension: in a non‑spherical fusion category the categorical dimension (trace of identity) may be negative or non‑real, while <strong>FPdim</strong> is always positive.</li>
+<li>Assuming every braided fusion category is modular: the symmetric centre may be non‑trivial (e.g. <strong>Rep(G)</strong> for a finite group <strong>G</strong> with the symmetric braiding), in which case the S‑matrix is degenerate.</li>
+<li>Neglecting the spherical condition in state‑sum invariants: the Turaev–Viro invariant requires a spherical fusion category (left and right traces coincide); without it the partition function depends on the triangulation.</li>
+</ul>
+<p>These advanced structures demonstrate how categorical algebra organises quantum symmetries, logical systems, and topological invariants into a unified framework that is both computationally effective and conceptually transparent.</p>
+
+<h3>Homotopy Type Theory and Univalent Foundations</h3>
+<p>Homotopy type theory (HoTT) interprets Martin‑Löf dependent type theory in the language of ∞‑groupoids, turning types into spaces and terms into points. The central principle is the <strong>univalence axiom</strong>, introduced by Voevodsky, which states that equivalent types are equal: for any types A and B, the canonical map (A = B) → (A ≃ B) is an equivalence. This collapses the distinction between isomorphism and equality, allowing transport of structure along paths in the universe. The resulting universe behaves like an ∞‑groupoid, and higher inductive types (HITs) provide constructors for paths and higher paths, enabling the definition of spheres, truncations, and quotients inside the theory. Models of HoTT exist in simplicial sets (the Kan‑Quillen model), cubical sets (with a computational interpretation of univalence), and in any locally cartesian closed ∞‑topos. The computational content of cubical type theory yields a canonicity theorem: every closed term of natural number type reduces to a numeral, making HoTT a candidate for a proof‑assistant foundation that retains both homotopical reasoning and executable programs.</p>
+<p>Univalence reshapes mathematics by turning equivalences into equalities, so that algebraic structures can be transported automatically. For example, the type of groups becomes a 1‑type whose identity type is precisely group isomorphism; the type of categories becomes a 2‑type whose identity is equivalence of categories. This eliminates the need for explicit coherence diagrams when moving between equivalent presentations. The <strong>synthetic homotopy theory</strong> developed in HoTT proves classical results such as the Freudenthal suspension theorem and the Blakers–Massey theorem using only type‑theoretic reasoning, without reference to an external topological model. Moreover, the <strong>modalities</strong> of cohesion (shape, flat, sharp) can be internalised, giving a synthetic differential geometry where infinitesimal objects are first‑class citizens. The interplay between the logical syntax and the ∞‑categorical semantics is captured by the <strong>syntax‑semantics correspondence</strong>: the initial model of HoTT is the ∞‑topos of ∞‑groupoids, and any other model arises by a geometric morphism preserving the type‑theoretic structure.</p>
+<p>Proof assistants based on HoTT (e.g. Cubical Agda, Lean 4 with HoTT library) implement cubical type theory, providing a decidable type‑checking algorithm that respects univalence. The <strong>computational univalence</strong> is realised by a composition operation on cubical sets, which fills open boxes and yields a direct algorithm for transporting terms along equivalences. This makes it possible to formalise large bodies of mathematics — such as the synthetic construction of the real numbers, the classification of covering spaces, and the development of synthetic spectral sequences — while retaining the ability to extract certified programs. The ongoing challenge is to extend the computational interpretation to higher inductive‑inductive types and to integrate classical axioms (choice, excluded middle) in a controlled way via modalities.</p>
+
+
+<h3>The Giry Monad and Categorical Probability Theory</h3>
+<p>The Giry monad 𝒢 on the category Meas of measurable spaces sends a space X to the space of probability measures on X, equipped with the σ‑algebra generated by evaluation maps μ ↦ μ(A). Its unit η<sub>X</sub> : X → 𝒢X maps a point to the Dirac measure δ<sub>x</sub>, and multiplication μ<sub>X</sub> : 𝒢𝒢X → 𝒢X integrates a measure of measures: μ<sub>X</sub>(Φ)(A) = ∫<sub>𝒢X</sub> ν(A) dΦ(ν). The Kleisli category of 𝒢 has measurable spaces as objects and Markov kernels as morphisms; composition is the Chapman‑Kolmogorov equation. This categorical view makes probabilistic constructions functorial: products correspond to independent coupling, and the monoidal structure given by the product of measurable spaces lifts to a commutative monad. The Eilenberg–Moore algebras of 𝒢 are precisely the convex spaces (barycentric algebras) satisfying the axioms of convex combination. Recent work extends 𝒢 to the category of standard Borel spaces, where it becomes a strong monad compatible with the Cartesian closed structure, enabling a categorical semantics for probabilistic programming languages. The Giry monad also admits a commutative monad structure on the category of Polish spaces, which underlies the categorical treatment of disintegration and conditional expectation via the existence of regular conditional probabilities as Kleisli morphisms.</p>
+
+
+<h3>Categorical Cybernetics: Optics, Lenses, and Open Systems</h3>
+<p>Categorical cybernetics formalizes the composition of open, stateful systems using the language of monoidal categories and optics. An <strong>optic</strong> from (S, A) to (T, B) in a monoidal category (C, ⊗, I) is a pair of morphisms get: S → A ⊗ M and put: M ⊗ B → T for some residual object M, modulo the equivalence generated by sliding isomorphisms along M. When C = Set with cartesian product, optics specialize to <strong>lenses</strong> (get: S → A × M, put: M × B → S) modeling bidirectional data access; with C = Vect and ⊗ the tensor product, they become <strong>linear optics</strong> describing quantum channels with classical side‑effects. The category Optic(C) inherits a monoidal structure from C, and the assignment (S, A) ↦ Optic(C)((S, A), –) defines a <strong>Tambara module</strong> — a profunctor equipped with actions of the monoidal structure. Pastro and Street proved that Tambara modules for (C, ⊗) are precisely the coalgebras for the <strong>Pastro–Street monad</strong> on Prof(C), giving a universal characterization of optics as the free Tambara module on a representable. In applied settings, an open dynamical system with state space S, input A, output B, and update map S × A → S × B is a lens in the category of sets and functions; composing such lenses in parallel (tensor) and series (composition) yields the categorical semantics of <strong>compositional cybernetics</strong>. The <strong>category of lenses</strong> Lens(Set) is equivalent to the category of <strong>coalgebras for the costate comonad</strong> Costate_A(S) = A × (S^A), linking bidirectional programming to comonadic structure. Recent work by Capucci, Gavranović, and others extends this to <strong>parameterized optics</strong> where the residual M varies functorially, yielding a framework for <strong>gradient‑based learning</strong>: a neural network layer is an optic in the category of Euclidean spaces and smooth maps, its backward pass is the put map, and the chain rule is precisely optic composition. The <strong>category Para</strong> of parameterized maps (P, f: P × A → B) embeds into optics via the <strong>learner</strong> construction, and gradient descent becomes a dynamical system in the category of learners. This categorical viewpoint unifies automatic differentiation, backpropagation, and the compositional structure of deep learning architectures.</p>
+
+
+<h3>Categorical Approach to Renormalization and the Connes–Kreimer Hopf Algebra</h3>
+<p>Pertur<span>Replace bat with a bird example (e.g., eagle, sparrow) or note bat is a mammal.</span>ive renormalization in quantum field theory organizes Feynman diagrams into a combinatorial Hopf algebra, and the renormalization procedure is the Birkhoff factorization of a loop in the associated pro‑unipotent group. The <strong>Connes–Kreimer Hopf algebra</strong> <span>H</span> has as basis the set of 1‑particle‑irreducible (1PI) Feynman graphs <span>Γ</span> of a given QFT; the product is disjoint union, the unit is the empty graph, and the coproduct is <span>Δ(Γ) = Γ ⊗ 1 + 1 ⊗ Γ + ∑<sub>γ ⊂ Γ</sub> γ ⊗ Γ/γ</span> where the sum runs over all disjoint unions of 1PI subgraphs <span>γ</span> (including the empty set) and <span>Γ/γ</span> is the graph obtained by contracting each component of <span>γ</span> to a point. This coproduct is coassociative and makes <span>H</span> a graded connected Hopf algebra. A <strong>regularization scheme</strong> (e.g., dimensional regularization) assigns to each graph <span>Γ</span> a meromorphic function <span>U(Γ)(z)</span> in a complex parameter <span>z</span> (the dimension), with poles at <span>z = 0</span>. The unrenormalized Feynman rules form a <strong>character</strong> <span>φ : H → A</span> where <span>A</span> is the algebra of meromorphic functions; the convolution product <span>φ * ψ = m_A ∘ (φ ⊗ ψ) ∘ Δ</span> makes the set of characters <span>G(A) = Hom<sub>Alg</sub>(H, A)</span> a group (the <strong>Butcher group</strong>). The <strong>Birkhoff factorization</strong> of <span>φ</span> with respect to the Rota–Baxter operator <span>R : A → A</span> (projection onto the polar part) yields <span>φ = φ_-<sup>∗−1</sup> * φ_+</span> where <span>φ_-</span> takes values in the polar part (counterterms) and <span>φ_+</span> takes values in the holomorphic part (renormalized values). The <strong>renormalized Feynman rules</strong> are <span>φ_+</span>, and the <strong>counterterms</strong> are <span>φ_-</span>. Categorically, <span>H</span> is the <strong>free commutative Hopf algebra</strong> on the set of 1PI graphs modulo the ideal generated by the relations <span>Γ = ∑ γ ⊗ Γ/γ</span> for each graph; equivalently, <span>H</span> is the Hopf algebra of the <strong>group of diffeographisms</strong> of the coupling constants. The <strong>renormalization group</strong> flow is the one‑parameter subgroup <span>θ_t ∈ G(A)</span> generated by the <strong>β‑function</strong> <span>β = ∂_t φ_+ ∘ φ_+<sup>−1</sup></span> evaluated at <span>t = 0</span>. The <strong>locality of counterterms</strong> (counterterms are polynomials in the fields and their derivatives) corresponds to the fact that <span>φ_-</span> factors through the quotient of <span>H</span> by the ideal of graphs with superficial degree of divergence < 0. The <strong>Zimmermann forest formula</strong> is the explicit recursive expression for <span>φ_-</span> in terms of the Rota–Baxter operator: <span>φ_-(Γ) = −R( φ(Γ) + ∑<sub>γ ⊂ Γ</sub> φ_-(γ) φ(Γ/γ) )</span>. In the <strong>categorical formulation</strong> (Kreimer, Yeats; Manchon), the Hopf algebra <span>H</span> is the incidence algebra of the poset of subgraphs, and the Birkhoff factorization is a factorization in the <strong>group of characters of a combinatorial Hopf algebra</strong>, which is a pro‑unipotent group scheme. The <strong>Dyson–Schwinger equations</strong> are fixed‑point equations in the group <span>G(A)</span> for the Green functions; their solutions are the <strong>non‑pertur<span>Replace bat with a bird example (e.g., eagle, sparrow) or note bat is a mammal.</span>ive</strong> renormalized amplitudes.</p>
+<!-- course-addon:end --></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        var practiceQs = [
+            {
+                id: 19001,
+                text: "🔗 A category consists of objects and:",
+                opts: [
+                    {l: "A", t: "Functions", c: false},
+                    {l: "B", t: "Morphisms (arrows)", c: true},
+                    {l: "C", t: "Elements", c: false},
+                    {l: "D", t: "Operations", c: false}
+                ],
+                sol: "A category consists of <strong>objects</strong> and <strong>morphisms</strong> (arrows between objects) with associative composition and identities."
+            },
+            {
+                id: 19002,
+                text: "🔗 A functor F: C → D must preserve:",
+                opts: [
+                    {l: "A", t: "Only objects", c: false},
+                    {l: "B", t: "Composition and identities", c: true},
+                    {l: "C", t: "Only morphisms", c: false},
+                    {l: "D", t: "Limits and colimits", c: false}
+                ],
+                sol: "A functor must preserve <strong>composition</strong> (F(g∘f) = F(g)∘F(f)) and <strong>identities</strong> (F(id_A) = id_{F(A)})."
+            },
+            {
+                id: 19003,
+                text: "🔗 What is an initial object in a category?",
+                opts: [
+                    {l: "A", t: "An object with no morphisms", c: false},
+                    {l: "B", t: "An object with exactly one morphism to every object", c: true},
+                    {l: "C", t: "An object with one morphism from every object", c: false},
+                    {l: "D", t: "The identity object", c: false}
+                ],
+                sol: "An <strong>initial object</strong> 0 has exactly one morphism from 0 to every object. In Set, it's the empty set. In Grp, it's the trivial group."
+            },
+            {
+                id: 19004,
+                text: "🔄 A natural transformation α: F → G is natural if:",
+                opts: [
+                    {l: "A", t: "α is an isomorphism", c: false},
+                    {l: "B", t: "G(f)∘α_X = α_Y∘F(f) for all f", c: true},
+                    {l: "C", t: "F = G", c: false},
+                    {l: "D", t: "α is the identity", c: false}
+                ],
+                sol: "Naturality means the diagram commutes: <strong>G(f)∘α_X = α_Y∘F(f)</strong>. This says the transformation doesn't depend on the specific object."
+            },
+            {
+                id: 19005,
+                text: "🔄 The Yoneda lemma relates natural transformations to:",
+                opts: [
+                    {l: "A", t: "Limits", c: false},
+                    {l: "B", t: "Elements of F(A)", c: true},
+                    {l: "C", t: "Adjunctions", c: false},
+                    {l: "D", t: "Monads", c: false}
+                ],
+                sol: "The Yoneda lemma says Nat(Hom(A,−), F) ≅ <strong>F(A)</strong>. Natural transformations from the hom functor to F correspond to elements of F(A)."
+            },
+            {
+                id: 19006,
+                text: "📐 The product A×B in a category is a type of:",
+                opts: [
+                    {l: "A", t: "Limit", c: true},
+                    {l: "B", t: "Colimit", c: false},
+                    {l: "C", t: "Functor", c: false},
+                    {l: "D", t: "Natural transformation", c: false}
+                ],
+                sol: "The product is a <strong>limit</strong> of a diagram with two objects and no morphisms. It has projection maps to each factor."
+            },
+            {
+                id: 19007,
+                text: "📐 The coproduct in the category of sets is:",
+                opts: [
+                    {l: "A", t: "Cartesian product", c: false},
+                    {l: "B", t: "Disjoint union", c: true},
+                    {l: "C", t: "Power set", c: false},
+                    {l: "D", t: "Function set", c: false}
+                ],
+                sol: "The coproduct in Set is the <strong>disjoint union</strong> (also called sum). It's the colimit of two objects — the universal cocone with inclusion maps."
+            },
+            {
+                id: 19008,
+                text: "🌌 An adjunction F ⊣ G means there's a natural bijection between:",
+                opts: [
+                    {l: "A", t: "Hom(F(X), Y) and Hom(X, G(Y))", c: true},
+                    {l: "B", t: "Hom(X, Y) and Hom(F(X), G(Y))", c: false},
+                    {l: "C", t: "Hom(G(X), Y) and Hom(X, F(Y))", c: false},
+                    {l: "D", t: "Hom(X, F(Y)) and Hom(G(X), F(Y))", c: false}
+                ],
+                sol: "An adjunction F ⊣ G gives a natural bijection <strong>Hom_D(F(X), Y) ≅ Hom_C(X, G(Y))</strong>. F is left adjoint, G is right adjoint."
+            },
+            {
+                id: 19009,
+                text: "🌌 Every adjunction gives rise to a:",
+                opts: [
+                    {l: "A", t: "Limit", c: false},
+                    {l: "B", t: "Monad", c: true},
+                    {l: "C", t: "Pullback", c: false},
+                    {l: "D", t: "Equalizer", c: false}
+                ],
+                sol: "Every adjunction F ⊣ G gives a <strong>monad</strong> T = GF on C, with unit η and multiplication GεF."
+            },
+            {
+                id: 19010,
+                text: "🌌 Which programming concept comes directly from category theory?",
+                opts: [
+                    {l: "A", t: "Recursion", c: false},
+                    {l: "B", t: "Monads", c: true},
+                    {l: "C", t: "Variables", c: false},
+                    {l: "D", t: "Loops", c: false}
+                ],
+                sol: "<strong>Monads</strong> in functional programming (Maybe, List, IO) come directly from category theory. They structure side effects using the same categorical axioms."
+            },
+            {
+                id: 19011,
+                text: "📐 An equalizer of f,g: A → B is:",
+                opts: [
+                    {l: "A", t: "The set where f and g agree", c: true},
+                    {l: "B", t: "The set where f and g differ", c: false},
+                    {l: "C", t: "The image of f", c: false},
+                    {l: "D", t: "The kernel of f", c: false}
+                ],
+                sol: "An <strong>equalizer</strong> is the limit of A ⇒ B — it's the largest subobject where f and g agree. In Set, Eq(f,g) = {a : f(a) = g(a)}."
+            },
+            {
+                id: 19012,
+                text: "🔗 In the category of sets, what is the terminal object?",
+                opts: [
+                    {l: "A", t: "The empty set", c: false},
+                    {l: "B", t: "A singleton set {*}", c: true},
+                    {l: "C", t: "The set of natural numbers", c: false},
+                    {l: "D", t: "The power set of everything", c: false}
+                ],
+                sol: "The <strong>terminal object</strong> in Set is any <strong>singleton set {*}</strong>. There's exactly one function from any set to {*} — the constant function."
+            }
+        ];
+
+        var answered = {}, correctCount = 0;
+
+        function renderPractice() { /* same as other lessons */ var c = document.getElementById('practice-qs'), h = '';
+            for (var i = 0; i < practiceQs.length; i++) {
+                var q = practiceQs[i], o = '';
+                for (var j = 0; j < q.opts.length; j++) {
+                    o += '<div role="button" tabindex="0" class="q-opt" data-qid="'+q.id+'" data-idx="'+j+'" onclick="selectOpt('+q.id+','+j+')">'+q.opts[j].l+'. '+q.opts[j].t+'</div>';
+                }
+                h += '<div class="q-card" id="q-'+q.id+'"><div class="q-num" style="font-size:.9em;color:var(--text-muted);margin-bottom:6px"><span>Question '+(i+1)+' of '+practiceQs.length+'</span></div><div class="q-text">'+q.text+'</div><div class="q-opts">'+o+'</div><div class="q-soln" id="soln-'+q.id+'"><strong>Answer: '+getCorrectLabel(q)+'</strong><br>'+q.sol+'</div><div class="q-result" id="result-'+q.id+'"></div></div>';
+            }
+            c.innerHTML = h; updateScore();
+        }
+        function getCorrectLabel(q) { for (var i = 0; i < q.opts.length; i++) { if (q.opts[i].c) return q.opts[i].l+'. '+q.opts[i].t; } return ''; }
+        function selectOpt(qId, idx) {
+            if (answered[qId]) return;
+            answered[qId] = true;
+            var q = practiceQs.filter(function(x){return x.id === qId})[0];
+            var opts = document.querySelectorAll('#q-'+qId+' .q-opt');
+            var isCorrect = q.opts[idx].c;
+            for (var i = 0; i < opts.length; i++) opts[i].classList.add('disabled');
+            if (isCorrect) {
+                opts[idx].classList.add('correct');
+                document.getElementById('result-'+qId).textContent = '✅ Correct!';
+                document.getElementById('result-'+qId).className = 'q-result correct';
+                correctCount++;
+            } else {
+                opts[idx].classList.add('wrong');
+                document.getElementById('result-'+qId).textContent = '❌ Not quite. Read the solution!';
+                document.getElementById('result-'+qId).className = 'q-result wrong';
+                for (var i = 0; i < q.opts.length; i++) { if (q.opts[i].c) opts[i].classList.add('correct'); }
+            }
+            document.getElementById('soln-'+qId).classList.add('show');
+            updateScore();
+        }
+        function updateScore() {
+            var t = Object.keys(answered).length;
+            var el = document.getElementById('score-display');
+            if (!el) {
+                el = document.createElement('div');
+                el.id = 'score-display';
+                el.style.cssText = 'font-size:.9em;color:var(--text-sec);margin-bottom:10px;padding:10px 14px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius)';
+                document.getElementById('practice-qs').before(el);
+            }
+            el.innerHTML = '<span style="font-weight:700">📊 Progress:</span> Attempted: '+t+'/'+practiceQs.length+' | ✅ Correct: '+correctCount+' | 🎯 Accuracy: '+(t>0?Math.round(correctCount/t*100):0)+'%';
+        }
+        function resetPractice() {
+            if (!confirm('Reset all answers?')) return;
+            answered = {}; correctCount = 0;
+            document.querySelectorAll('#practice-qs .q-opt').forEach(function(e){e.className = 'q-opt'});
+            document.querySelectorAll('#practice-qs .q-soln').forEach(function(e){e.classList.remove('show')});
+            document.querySelectorAll('#practice-qs .q-result').forEach(function(e){e.textContent = ''; e.className = 'q-result'});
+            var el = document.getElementById('score-display');
+            if (el) el.textContent = '';
+            renderPractice();
+        }
+        function toggleStep(header) {
+            var content = header.nextElementSibling;
+            var arrow = header.querySelector('.arrow');
+            if (content.classList.contains('open')) { content.classList.remove('open'); arrow.classList.remove('open'); }
+            else { content.classList.add('open'); arrow.classList.add('open'); }
+        }
+        renderPractice();
+    </script>
+<!-- vlymbooq-watermark --><style>#vlymbooq-mark{position:fixed;right:12px;bottom:10px;z-index:60;font:600 11px/1 Inter,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:rgba(242,230,208,.34);text-shadow:0 1px 2px rgba(0,0,0,.6);pointer-events:none;user-select:none}</style><div id="vlymbooq-mark" aria-hidden="true">vlymbooq</div><!-- owner-copy-unlock --><script>(function(){function unlock(){try{var raw=localStorage.getItem("sb_user");if(!raw)return false;var u=JSON.parse(raw);var email=String((u&&u.email)||(u&&u.user&&u.user.email)||"").toLowerCase();if(email!=="red835699@gmail.com")return false;if(!document.getElementById("owner-copy-unlock-style")){var st=document.createElement("style");st.id="owner-copy-unlock-style";st.textContent="body{-webkit-user-select:text!important;-moz-user-select:text!important;user-select:text!important;-webkit-touch-callout:default!important}";(document.head||document.documentElement).appendChild(st);}if(document.body&&document.body.hasAttribute("oncontextmenu"))document.body.removeAttribute("oncontextmenu");document.documentElement.classList.add("owner-copy-unlocked");return true;}catch(e){return false;}}function stop(e){if(document.documentElement.classList.contains("owner-copy-unlocked"))e.stopPropagation();}document.addEventListener("copy",stop,true);document.addEventListener("cut",stop,true);document.addEventListener("selectstart",stop,true);document.addEventListener("contextmenu",stop,true);if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",unlock);else unlock();setTimeout(unlock,1500);setTimeout(unlock,4000);})();</script>
+</body>
+</html>

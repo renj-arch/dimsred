@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel='stylesheet' href='../../../css/style.css'>
+    
+    <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Thermodynamics &amp; Statistical Physics — GATE GATE Physics (PH) Lesson | vlymbooq</title>
+    <meta name="description" content="Free GATE GATE Physics (PH) Thermodynamics &amp; Statistical Physics lesson with theory, solved examples, shortcut tricks, and practice MCQs.">
+    <meta property="og:image" content="https://vlymbooq.qzz.io/logo.png">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" href="/logo.png">
+    <link rel="canonical" href="https://vlymbooq.qzz.io/gate/course/gate-ph/lesson-stat-thermo.html">
+    <style>
+        @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
+        *{margin:0;padding:0;box-sizing:border-box}
+        :root{--bg:#09090b;--bg-card:#111113;--bg-elevated:#0c0c0f;--border:rgba(255,255,255,.06);--text:#fafafa;--text-sec:#a1a1aa;--text-muted:#52525b;--emerald:#34d399;--radius:12px}
+        body{font-family:Inter,-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+        a{color:var(--purple,#a78bfa);text-decoration:none}
+        .nav{position:sticky;top:0;z-index:100;padding:14px 24px;background:rgba(9,9,11,.85);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+        .nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+        .brand{display:flex;align-items:center;gap:8px}
+        .brand-icon{width:28px;height:28px;border-radius:6px;flex-shrink:0}
+        .brand-text{font-weight:800;font-size:1.05em;background:linear-gradient(135deg,#6366f1,var(--emerald));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+        .nav-links{display:flex;gap:2px;align-items:center;flex-wrap:wrap}
+        .nav-links a{padding:7px 14px;border-radius:100px;font-size:.9em;font-weight:500;color:#a1a1aa;transition:all .2s;white-space:nowrap}
+        .nav-links a:hover{color:var(--text);background:rgba(255,255,255,.04)}
+        .nav-links a.active{color:var(--text);background:rgba(255,255,255,.06)}
+        .container{max-width:1000px;margin:0 auto;padding:24px}
+        .course-header{padding:24px 0;border-bottom:1px solid var(--border);margin-bottom:24px}
+        .course-header .badge{display:inline-flex;padding:4px 12px;border-radius:100px;background:rgba(167,139,250,.12);color:var(--purple,#a78bfa);font-size:.75em;font-weight:600;margin-bottom:8px}
+        .course-header h1{font-size:1.8em;font-weight:900;margin-bottom:8px;line-height:1.2}
+        .course-header .sub{color:var(--text-sec);font-size:.9em;line-height:1.6}
+        .module-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:16px;transition:border-color .2s}
+        .module-card:hover{border-color:rgba(255,255,255,.12)}
+        .module-card .m-title{font-size:1.1em;font-weight:700;margin-bottom:4px}
+        .module-card .m-desc{font-size:.9em;color:var(--text-sec);margin-bottom:10px;line-height:1.5}
+        .module-card .m-topics{display:flex;gap:6px;flex-wrap:wrap}
+        .module-card .m-topics a{padding:4px 12px;border-radius:100px;font-size:.9em;background:rgba(255,255,255,.03);border:1px solid var(--border);color:var(--text-sec);transition:all .2s}
+        .module-card .m-topics a:hover{background:rgba(167,139,250,.1);border-color:var(--purple,#a78bfa);color:var(--purple,#a78bfa)}
+        .lesson-body{padding:20px 0}
+        .lesson-body h2{font-size:1.3em;font-weight:700;margin:20px 0 10px}
+        .lesson-body h3{font-size:1.05em;font-weight:600;margin:16px 0 8px;color:var(--emerald)}
+        .main p,.lesson-body p{color:var(--text-sec);font-size:1.02em;line-height:1.7;margin-bottom:10px}
+        .main ul,.lesson-body ul{padding-left:20px;color:var(--text-sec);font-size:1.02em;line-height:1.8;margin-bottom:12px}
+        .lesson-body table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.95em}
+        .lesson-body caption{caption-side:top;text-align:left;font-weight:700;color:var(--text);padding:4px 0}
+        .lesson-body th,.lesson-body td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
+        .lesson-body th{background:rgba(255,255,255,.05);font-weight:700;color:var(--text)}
+        .example-box{background:rgba(96,165,250,.04);border-left:3px solid var(--purple,#a78bfa);padding:14px 16px;margin:12px 0;border-radius:0 8px 8px 0}
+        .example-box .ex-title{font-weight:600;font-size:.9em;color:var(--pureple,#a78bfa);margin-bottom:4px}
+        .example-box .ex-text{font-size:.9em;color:var(--text-sec);line-height:1.6}
+        .example-box .ex-soln{font-size:.9em;color:var(--emerald);margin-top:6px;font-weight:500}
+        .tip-box{background:rgba(52,211,153,.04);border:1px solid rgba(52,211,153,.1);border-radius:var(--radius);padding:14px 16px;margin:14px 0}
+        .tip-box .tip-title{font-weight:600;font-size:.9em;color:var(--emerald);margin-bottom:4px}
+        .tip-box .tip-text{font-size:.9em;color:var(--text-sec);line-height:1.5}
+        .q-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:12px}
+        .q-card .q-text{font-size:.9em;margin-bottom:10px;line-height:1.6;font-weight:500}
+        .q-card .q-opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+        @media(max-width:500px){.q-card .q-opts{grid-template-columns:1fr}}
+        .q-card .q-opt{padding:8px 12px;border-radius:8px;border:1px solid var(--border);cursor:pointer;font-size:.9em;transition:all .15s}
+        .q-card .q-opt:hover{border-color:rgba(255,255,255,.15)}
+        .q-card .q-opt.correct{border-color:var(--emerald);background:rgba(52,211,153,.1)}
+        .q-card .q-opt.wrong{border-color:#ef4444;background:rgba(239,68,68,.1);color:#ef4444}
+        .q-card .q-opt.disabled{pointer-events:none;opacity:.7}
+        .q-card .q-soln{display:none;margin-top:8px;padding:8px;background:rgba(167,139,250,.06);border-radius:6px;font-size:.9em;color:var(--text-sec)}
+        .q-card .q-soln.show{display:block}
+        .q-card .q-soln strong{color:var(--emerald)}
+        .progress-bar{height:4px;background:rgba(255,255,255,.06);border-radius:4px;overflow:hidden;margin:12px 0}
+        .progress-bar .fill{height:100%;background:linear-gradient(90deg,var(--purple,#a78bfa),var(--emerald));border-radius:4px;transition:width .4s}
+        .sidebar-nav{position:sticky;top:72px}
+        .sidebar-nav a{display:block;padding:6px 10px;font-size:.9em;color:var(--text-sec);border-radius:6px;margin-bottom:2px}
+        .sidebar-nav a:hover,.sidebar-nav a.active{background:rgba(255,255,255,.04);color:var(--text)}
+        .btn{padding:8px 20px;border-radius:100px;font-weight:600;font-size:.9em;border:none;cursor:pointer}
+        .btn-primary{background:rgba(167,139,250,.15);color:var(--purple,#a78bfa)}
+        .btn-primary:hover{background:rgba(167,139,250,.25)}
+        .btn-success{background:rgba(52,211,153,.15);color:var(--emerald)}
+        .btn-success:hover{background:rgba(52,211,153,.25)}
+        .flex-row{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
+        .flex-row .main{grid-column:2;min-width:0}
+        .flex-row .side{grid-column:1;width:220px}.flex-row>*:not(.side):not(.main){grid-column:1 / -1;min-width:0}
+        @media(max-width:768px){.flex-row{grid-template-columns:1fr}.flex-row .side{width:100%}}
+        .diagram-box{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin:16px 0;text-align:center}
+        .diagram-box svg{max-width:100%;height:auto}
+        .diagram-box .diagram-caption{font-size:.9em;color:var(--text-muted);margin-top:8px}
+        .download-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 18px;border-radius:100px;font-weight:600;font-size:.9em;border:1px solid var(--border);cursor:pointer;background:var(--bg-card);color:var(--text-sec);transition:all .2s}
+        .download-btn:hover{background:rgba(255,255,255,.06);color:var(--text)}
+        @media print{.nav,.sidebar-nav,.download-btn{display:none!important}.container{padding:0}.lesson-body h3{break-after:avoid}.q-card{break-inside:avoid}.q-card .q-soln{display:block!important}.q-card .q-opt.disabled{opacity:1}.q-card .q-opt.correct{border-color:#34d399}.q-card .q-result{display:none}}
+    </style>
+</head>
+<body>
+    <nav class="nav"><div class="nav-inner"><a href="/index.html" class="brand"><img src="/logo.png" alt="" class="brand-icon"><span class="brand-text">vlymbooq</span></a><div class="nav-links"><a href="/index.html">Home</a><a href="/dashboard.html">Dashboard</a><a href="/dashboard.html">Community</a><a href="/gate/">GATE</a><a href="../index.html" class="active">Course</a></div></div></nav>
+    <div class="container">
+        <div class="flex-row">
+            <div class="side">
+                <div class="sidebar-nav">
+                    <div style="font-size:.75em;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px;padding-left:10px">GATE Physics (PH)</div>
+                    <a href="lesson-math-physics.html">Mathematical Physics & Mechanics</a>
+                    <a href="lesson-em-quantum.html">Electromagnetism & Quantum Mechanics</a>
+                    <a href="lesson-stat-thermo.html" class="active">Thermodynamics & Statistical Physics</a>
+                </div>
+            </div>
+            <div class="main">
+                <div style="margin-bottom:16px">
+                    <div style="font-size:.75em;font-weight:600;color:var(--text-muted);margin-bottom:4px">Module 14 &middot; GATE GATE Physics (PH)</div>
+                    <h1 style="font-size:1.5em;font-weight:900">Thermodynamics &amp; Statistical Physics</h1>
+<!-- lesson-freshness --><div style="margin:6px 0 18px;font-size:.76em;letter-spacing:.04em;color:var(--muted,#9aa0a6)">Updated 1 Jan 2027 &#183; 4,563 words &#183; 4 sections &#183; illustrated</div>
+                    <div style="margin-top:6px"><span title="Date this lesson content last changed. A notice appears if it changes after your last visit." style="display:inline-block;font-size:.75em;color:#93c5fd;background:#172554;border:1px solid #1e3a8a;border-radius:999px;padding:2px 9px">Updated 1 Jan 2027</span></div>
+                    <div id="lesson-meta" hidden data-version="065b8e6b254a" data-updated="2027-01-01" data-updated-label="1 Jan 2027" data-headings="[&quot;Foundations of Classical Thermodynamics and Thermodynamic Potentials&quot;,&quot;1.1 The Zeroth and First Laws of Thermodynamics&quot;,&quot;1.2 The Second Law, Entropy, and Thermodynamic Potentials&quot;,&quot;1.3 Maxwell Relations and Thermodynamic Stability&quot;,&quot;Statistical Mechanics and Ensembles&quot;,&quot;2.1 Microcanonical and Canonical Ensembles&quot;,&quot;2.2 Grand Canonical Ensemble and Fluctuations&quot;,&quot;2.3 Partition Functions and Equipartition Theorem&quot;,&quot;Quantum Statistics: Bose-Einstein and Fermi-Dirac Distributions&quot;,&quot;3.1 Distinguishability and Quantum Distribution Functions&quot;,&quot;3.2 Fermi Gas and Degenerate Electrons&quot;,&quot;3.3 Bose-Einstein Condensation and Photon Statistics&quot;,&quot;Phase Transitions and Critical Phenomena&quot;,&quot;4.1 Classification of Phase Transitions and Ehrenfest Scheme&quot;,&quot;4.2 Van Der Waals Equation and Liquid-Gas Transitions&quot;,&quot;4.3 Critical Exponents and Universality&quot;,&quot;Third Law of Thermodynamics and Residual Entropy&quot;,&quot;Chemical Potential and Phase Equilibrium in Multicomponent Systems&quot;]"></div>
+                    <div id="lesson-new" hidden style="margin-top:10px;background:#0b1220;border:1px solid #1e3a8a;border-radius:10px;padding:10px 13px;font-size:.9em;color:#dbeafe"></div>
+                    <div style="color:var(--text-sec);font-size:.9em;margin-top:4px">Laws of thermodynamics, ensembles, quantum statistics and phase transitions.</div>
+                    <div style="display:flex;gap:10px;margin-top:8px;flex-wrap:wrap">
+                        <span style="font-size:.75em;color:var(--text-muted)">Thermodynamics · Ensembles · Bose/Fermi · Phase Transitions</span>
+                    </div>
+                    <div style="display:flex;gap:8px;margin-top:10px">
+                        <button onclick="window.print()" class="download-btn">&#x1f4c4; Download PDF</button>
+                        <a href="../../mock-tests/index.html" class="download-btn">&#x1f3af; Take Mock Test</a>
+                    </div>
+                </div>
+                <div class="lesson-body">
+<!-- course-figure:thermal-physics-figure-2 -->
+<figure class="lesson-figure" data-figure="thermal-physics-figure-2" style="margin:18px 0 22px;padding:14px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.03)">
+  <div style="background:#fbf7ec;border-radius:8px;padding:10px;overflow-x:auto">
+    <svg viewBox="0 0 760 420" role="img" aria-label="Thermal Properties, Kinetic Theory Thermodynamics — chain"><defs><marker id="arrowhead-lesson-thermal-physics-figure-2" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#1f2937"/></marker></defs><rect x="0" y="0" width="100%" height="100%" fill="#fffdf7"/><g><rect x="60" y="170" width="190" height="70" rx="3" fill="none" stroke="#1f2937" stroke-width="2"/><text x="155" y="196.875" text-anchor="middle" font-size="13" font-weight="650" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="155" dy="0">Thermal Expansion</tspan><tspan x="155" dy="16.25">and Calorimetry</tspan></text><rect x="285" y="170" width="190" height="70" rx="3" fill="none" stroke="#1f2937" stroke-width="2"/><text x="380" y="196.875" text-anchor="middle" font-size="13" font-weight="650" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="380" dy="0">Kinetic Theory of</tspan><tspan x="380" dy="16.25">Gases</tspan></text><rect x="510" y="170" width="190" height="70" rx="3" fill="none" stroke="#1f2937" stroke-width="2"/><text x="605" y="196.875" text-anchor="middle" font-size="13" font-weight="650" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="605" dy="0">First Law of</tspan><tspan x="605" dy="16.25">Thermodynamics</tspan></text><path d="M 250 205 L 285 205" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrowhead-lesson-thermal-physics-figure-2)"/><path d="M 475 205 L 510 205" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrowhead-lesson-thermal-physics-figure-2)"/></g><g><text x="380" y="34" text-anchor="middle" font-size="16" font-weight="600" fill="#334155" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="380" dy="0">Thermal Properties, Kinetic Theory Thermodynamics</tspan></text><text x="267.5" y="197" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="267.5" dy="0">leads to</tspan></text><text x="492.5" y="197" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="492.5" dy="0">produces</tspan></text><text x="380" y="300" text-anchor="middle" font-size="12" font-weight="600" fill="#334155" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="380" dy="0">Read it left to right; write the labels, then the links.</tspan></text><text x="380" y="330" text-anchor="middle" font-size="12" font-weight="600" fill="#334155" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="380" dy="0">Redraw from memory in three boxes and two arrows.</tspan></text></g><text class="vlymbooq-svg" x="752" y="414" text-anchor="end" font-size="9" fill="#1f2937" fill-opacity="0.42" font-family="'Segoe Print','Bradley Hand',cursive">vlymbooq</text></svg>
+  </div>
+  <figcaption style="margin-top:10px;font-size:.9em;color:var(--text-sec,#c8ccd2)">
+    <strong>Thermal Properties, Kinetic Theory Thermodynamics — chain</strong> — A three-stage chain drawn from the lesson headings.
+    &middot; <a href="../../../figures/svg-thermal-physics-figure-2.html" style="color:var(--emerald,#34d399)">Open the full diagram &rarr;</a>
+  </figcaption>
+</figure>
+                    <h3>Learning Objectives</h3>
+                    <ul>
+                        <li>Understand the fundamental concepts of Thermodynamics &amp; Statistical Physics</li>
+                        <li>Apply key formulas and techniques to solve problems</li>
+                        <li>Practice with exam-level questions to build speed and accuracy</li>
+                    </ul>
+<h2>Foundations of Classical Thermodynamics and Thermodynamic Potentials</h2>
+
+
+<!-- lesson-toc --><style>.lesson-toc{background:var(--card2,#111);border:1px solid var(--border,rgba(255,255,255,.08));border-radius:12px;padding:14px 18px;margin:14px 0}.lesson-toc .t{font-weight:700;font-size:.9em;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted,#71717a);margin-bottom:8px}.lesson-toc ol{margin:0;padding-left:20px}.lesson-toc li{font-size:.9em;line-height:1.9}.lesson-toc a{color:var(--purple,#a78bfa);text-decoration:none}.lesson-toc a:hover{text-decoration:underline}</style><nav class="lesson-toc"><div class="t">Contents</div><ol><li><a href="#ls-1">1.1 The Zeroth and First Laws of Thermodynamics</a></li><li><a href="#ls-2">1.2 The Second Law, Entropy, and Thermodynamic Potentials</a></li><li><a href="#ls-3">1.3 Maxwell Relations and Thermodynamic Stability</a></li><li><a href="#ls-4">2.1 Microcanonical and Canonical Ensembles</a></li><li><a href="#ls-5">2.2 Grand Canonical Ensemble and Fluctuations</a></li><li><a href="#ls-6">2.3 Partition Functions and Equipartition Theorem</a></li><li><a href="#ls-7">3.1 Distinguishability and Quantum Distribution Functions</a></li><li><a href="#ls-8">3.2 Fermi Gas and Degenerate Electrons</a></li><li><a href="#ls-9">3.3 Bose-Einstein Condensation and Photon Statistics</a></li><li><a href="#ls-10">4.1 Classification of Phase Transitions and Ehrenfest Scheme</a></li><li><a href="#ls-11">4.2 Van Der Waals Equation and Liquid-Gas Transitions</a></li><li><a href="#ls-12">4.3 Critical Exponents and Universality</a></li><li><a href="#ls-13">Third Law of Thermodynamics and Residual Entropy</a></li><li><a href="#ls-14">Chemical Potential and Phase Equilibrium in Multicomponent Systems</a></li></ol></nav>
+<h3 id="ls-1">1.1 The Zeroth and First Laws of Thermodynamics</h3>
+<p>Thermodynamics provides the macroscopic framework for understanding energy transformations, heat, and work across physical systems. The zeroth law of thermodynamics establishes the foundational concept of temperature by defining thermal equilibrium. When two thermodynamic systems are separately in thermal equilibrium with a third system, they are also in thermal equilibrium with each other. This transitive property permits the construction of thermometers and the assignment of a numerical scale of temperature. Without the zeroth law, the measurement of temperature and the concept of thermal isolation would lack a rigorous empirical and logical foundation.</p>
+
+<p>Building upon temperature and mechanical concepts, the first law of thermodynamics is the statement of the conservation of energy applied to thermodynamic systems. It asserts that the change in the internal energy (U) of a system is equal to the heat added to the system (Q) minus the work done by the system (W), expressed differentially as dU = dQ - dW. Internal energy is a state function, meaning its differential dU is exact, and its change depends solely on the initial and final equilibrium states of the system, regardless of the intermediate path. In contrast, heat and work are path functions whose inexact differentials (represented as dQ and dW) depend entirely on the specific thermodynamic process taken between those states. Recognizing work as generalized forces multiplied by generalized displacements, such as pressure multiplied by volume change (PdV) for hydrostatic systems, allows the first law to govern cyclic and non-cyclic energy conversions alike.</p>
+
+<h3 id="ls-2">1.2 The Second Law, Entropy, and Thermodynamic Potentials</h3>
+<p>While the first law restricts energy transformations to those that conserve total energy, it places no restriction on the direction of spontaneous processes. The second law of thermodynamics resolves this by introducing entropy (S), a state function that measures the unavailability of a system's thermal energy for conversion into mechanical work. Expressed through the Clausius statement, heat cannot spontaneously flow from a colder body to a warmer body without the intervention of external work. Alternatively, the Kelvin-Planck statement dictates that no cyclic engine operating in cycles can convert all absorbed heat entirely into work. Quantitatively, the change in entropy for a reversible process is defined as dS = dQ<sub>rev</sub> / T, and the second law requires that for any real or irreversible process in an isolated system, the total entropy change is strictly greater than zero (dS > 0), reaching a maximum at thermodynamic equilibrium.</p>
+
+<p>To analyze systems under varying constraints of temperature, volume, pressure, and particle number, physicists utilize thermodynamic potentials. These potentials are Legendre transformations of the internal energy U, chosen to yield natural variables that are experimentally controllable in a laboratory. The enthalpy (H = U + PV) is useful for processes occurring at constant pressure, with natural variables S and P. The Helmholtz free energy (F = U - TS) represents the maximum useful work obtainable from a closed isothermal system, with natural variables T and V. The Gibbs free energy (G = H - TS) governs systems at constant temperature and pressure, determining spontaneity through changes in dG. Finally, the grand potential (phi = U - TS - Mu × N, where Mu is chemical potential and N is particle number) is indispensable for open systems in contact with both a thermal and particle reservoir. Maxwell relations, derived from the exactness of the differentials of these potentials, connect measurable quantities like thermal expansion coefficients and specific heats to unmeasurable derivatives of entropy.</p>
+
+<h3 id="ls-3">1.3 Maxwell Relations and Thermodynamic Stability</h3>
+<p>The mathematical foundation of thermodynamics rests heavily on the properties of exact differentials. Because state functions possess exact differentials, applying Euler's reciprocity theorem to the potentials yields the powerful set of Maxwell relations. For instance, starting from the internal energy differential dU = TdS - PdV, we obtain the Maxwell relation (∂T/∂V)<sub>S</sub> = -(∂P/∂S)<sub>V</sub>. Similar relations emerge from the differentials of Helmholtz free energy (dF = -SdT - PdV), enthalpy (dH = TdS + VdP), and Gibbs free energy (dG = -SdT + VdP). These relations bridge seemingly unrelated physical properties, enabling experimentalists to calculate entropy variations purely by measuring pressure, volume, and temperature responses.</p>
+
+<p>Thermodynamic stability criteria dictate that a system in equilibrium must be stable against small fluctuations in its extensive variables. For an isolated system, entropy must be at a maximum, implying that second-order variations of entropy must be negative, which translates to positive heat capacities (C<sub>V</sub> ≥ 0 and C<sub>P</sub> ≥ 0). Furthermore, mechanical stability requires that the isothermal compressibility must be positive (-1/V)(∂V/∂P)<sub>T</sub> ≥ 0, because a negative compressibility would cause a system to spontaneously expand or collapse under minor pressure fluctuations. These stability criteria impose strict bounds on the equations of state and signal the onset of phase transitions when a stability limit is breached.</p>
+
+<table>
+<caption>Comparison of Standard Thermodynamic Potentials and Their Natural Variables</caption>
+<thead>
+<tr>
+<th>Potential Name</th>
+<th>Symbol</th>
+<th>Mathematical Definition</th>
+<th>Natural Variables</th>
+<th>Useful For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Internal Energy</td>
+<td>U</td>
+<td>Base Potential</td>
+<td>S, V, N</td>
+<td>Isolated systems, adiabatic processes</td>
+</tr>
+<tr>
+<td>Enthalpy</td>
+<td>H</td>
+<td>U + PV</td>
+<td>S, P, N</td>
+<td>Constant pressure processes, chemical reactions</td>
+</tr>
+<tr>
+<td>Helmholtz Free Energy</td>
+<td>F</td>
+<td>U - TS</td>
+<td>T, V, N</td>
+<td>Isothermal processes, closed systems</td>
+</tr>
+<tr>
+<td>Gibbs Free Energy</td>
+<td>G</td>
+<td>H - TS</td>
+<td>T, P, N</td>
+<td>Phase equilibria, constant temperature-pressure reactions</td>
+</tr>
+<tr>
+<td>Grand Potential</td>
+<td>phi</td>
+<td>U - TS - Mu N</td>
+<td>T, V, Mu</td>
+<td>Open systems, grand canonical descriptions</td>
+</tr>
+</tbody>
+</table>
+
+<h2>Statistical Mechanics and Ensembles</h2>
+
+<h3 id="ls-4">2.1 Microcanonical and Canonical Ensembles</h3>
+<p>Statistical mechanics bridges microscopic particle dynamics with macroscopic thermodynamic observables by employing the concept of ensembles—large collections of mental or physical replicas of a system under identical macroscopic constraints. The microcanonical ensemble describes an isolated system characterized by a fixed number of particles (N), a fixed volume (V), and a fixed total energy (E). According to the fundamental postulate of statistical mechanics, all accessible microstates consistent with these fixed constraints are equally probable. The entropy in this ensemble is linked directly to the number of accessible microstates Omega(E, V, N) via the Boltzmann relation S = k<sub>B</sub> ln(Omega), where k<sub>B</sub> is the Boltzmann constant. This establishes the microscopic origin of the second law: systems evolve toward macrostates with a vastly superior number of microstates.</p>
+
+<p>When a system is no longer isolated but instead maintains thermal contact with a much larger heat bath at a constant temperature (T), it is appropriately described by the canonical ensemble. The probability P<sub>i</sub> of finding the system in a specific microstate i with energy E<sub>i</sub> is proportional to the Boltzmann factor exp(-E<sub>i</sub> / k<sub>B</sub>T). The normalization factor required to convert this probability distribution is the canonical partition function, Z = sum over i of exp(-E<sub>i</sub> / k<sub>B</sub>T). The partition function acts as the central generating function of statistical mechanics; all thermodynamic variables can be derived from it. For example, the Helmholtz free energy is related to the partition function by the direct relation F = -k<sub>B</sub>T ln(Z), and internal energy emerges from the temperature derivative of ln(Z).</p>
+
+<h3 id="ls-5">2.2 Grand Canonical Ensemble and Fluctuations</h3>
+<p>Many physical systems allow the exchange of both energy and particles with their surrounding environment, such as in open containers, adsorption phenomena, or quantum gases where particles can enter or leave sub-volumes. The grand canonical ensemble accommodates this by fixing the temperature (T), volume (V), and chemical potential (Mu) of the system while allowing energy and particle number to fluctuate. The probability of finding the system in a microstate with energy E<sub>i</sub> and particle number N<sub>j</sub> is weighted by the grand Boltzmann factor exp(-(E<sub>i</sub> - Mu N<sub>j</sub>) / k<sub>B</sub>T). The corresponding normalization constant is the grand partition function, defined as Z<sub>G</sub> = sum over i,j of exp(-(E<sub>i</sub> - Mu N<sub>j</sub>) / k<sub>B</sub>T).</p>
+
+<p>The logarithm of the grand partition function links directly to the grand potential through the relation phi = -k<sub>B</sub>T ln(Z<sub>G</sub>) = -P V, where P is the pressure. By utilizing derivatives of Z<sub>G</sub> with respect to Mu and T, one can calculate not only average particle numbers and energies but also root-mean-square fluctuations. In the thermodynamic limit, where system size N approaches infinity, the relative fluctuations in extensive quantities like energy and particle number scale as 1/√N, rendering ensemble boundaries largely inconsequential for macroscopic measurements. However, near critical points, fluctuations diverge, making statistical mechanics essential for describing phenomena that classical thermodynamics treats as singularities.</p>
+
+<h3 id="ls-6">2.3 Partition Functions and Equipartition Theorem</h3>
+<p>Evaluating partition functions explicitly requires summing over the quantum states of the system. For a system of N non-interacting distinguishable particles, the total canonical partition function factorizes into Z = (z<sub>1</sub>)<sup>N</sup> / N!, where z<sub>1</sub> is the single-particle partition function and the factorial accounts for the indistinguishability of identical particles to avoid the Gibbs paradox. For systems where translational, rotational, vibrational, and electronic degrees of freedom decouple, the single-particle partition function further factorizes into a product of individual partition functions for each mode, drastically simplifying calculations.</p>
+
+<p>A direct consequence of canonical ensemble statistics in the classical limit is the equipartition theorem. It states that in thermal equilibrium at temperature T, every degree of freedom that appears quadratically in the total energy expression contributes an average energy of (1/2)k<sub>B</sub>T to the total internal energy of the system. For a monatomic ideal gas in three dimensions, each particle has three translational degrees of freedom, yielding an internal energy of U = (3/2)N k<sub>B</sub>T and a heat capacity at constant volume C<sub>V</sub> = (3/2)N k<sub>B</sub>. While the equipartition theorem holds accurately for classical high-temperature regimes, it fails at low temperatures where quantum discretization freezes out vibrational and rotational modes, necessitating quantum statistical frameworks.</p>
+
+<div class="example-box">
+<div class="ex-title">Worked Example: Canonical Partition Function of a Two-Level System</div>
+<div class="ex-text">Consider a system of N independent, distinguishable atoms, each possessing only two non-degenerate energy levels: a ground state with energy E<sub>0</sub> = 0 and an excited state with energy E<sub>1</sub> = epsilon. The system is in thermal equilibrium with a heat reservoir at absolute temperature T. Calculate the canonical partition function for a single atom, the average internal energy of the N-atom system, and the heat capacity C<sub>V</sub> as T approaches infinity.</div>
+<div class="ex-soln">
+<p>Step 1: Write down the single-atom partition function z<sub>1</sub>. For two energy levels with energies 0 and epsilon, the partition function is the sum of Boltzmann factors over all accessible single-particle states: z<sub>1</sub> = exp(-0 / k<sub>B</sub>T) + exp(-epsilon / k<sub>B</sub>T) = 1 + exp(-epsilon / k<sub>B</sub>T).</p>
+<p>Step 2: Determine the total canonical partition function Z for N independent, distinguishable atoms. Since the atoms do not interact and are distinguishable, Z = (z<sub>1</sub>)<sup>N</sup> = (1 + exp(-epsilon / k<sub>B</sub>T))<sup>N</sup>.</p>
+<p>Step 3: Calculate the average internal energy U of the system using the relation U = -(∂/∂beta) ln(Z), where beta = 1 / (k<sub>B</sub>T). Alternatively, use U = N u<sub>1</sub>, where the single-particle average energy u<sub>1</sub> is given by u<sub>1</sub> = -(1/z<sub>1</sub>)(∂z<sub>1</sub>/∂beta) = (epsilon exp(-beta epsilon)) / (1 + exp(-beta epsilon)). Thus, the total internal energy is U = N epsilon / (1 + exp(epsilon / k<sub>B</sub>T)).</p>
+<p>Step 4: Find the heat capacity C<sub>V</sub> by differentiating U with respect to T: C<sub>V</sub> = (∂U/∂T) = N k<sub>B</sub> (epsilon / k<sub>B</sub>T)<sup>2</sup> (exp(epsilon / k<sub>B</sub>T)) / (1 + exp(epsilon / k<sub>B</sub>T))<sup>2</sup>. As temperature T approaches infinity, the exponential term exp(epsilon / k<sub>B</sub>T) approaches 1, leading to C<sub>V</sub> approaching N k<sub>B</sub> (epsilon / 2k<sub>B</sub>T)<sup>2</sup> -> 0, reflecting the saturation of finite-level systems at extreme temperatures.</p>
+</div>
+</div>
+
+<div class="tip-box">
+<div class="tip-title">Exam Strategy for Partition Functions</div>
+<div class="tip-text">When solving exam problems involving partition functions, always check whether particles are distinguishable or indistinguishable before writing down Z. For identical particles, remember to divide by N! (Maxwell-Boltzmann approximation) or switch immediately to grand canonical formulations if particle number is variable. Factorization of Z into translational, rotational, and vibrational components saves critical time during numerical calculations.</div>
+</div>
+
+<!-- course-figure:thermo-kinetics-figure-2 -->
+<figure class="lesson-figure" data-figure="thermo-kinetics-figure-2" style="margin:18px 0 22px;padding:14px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.03)">
+  <div style="background:#fbf7ec;border-radius:8px;padding:10px;overflow-x:auto">
+    <svg viewBox="0 0 760 420" role="img" aria-label="Metallurgical Thermodynamics Kinetics — chain"><defs><marker id="arrowhead-lesson-thermo-kinetics-figure-2" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#1f2937"/></marker></defs><rect x="0" y="0" width="100%" height="100%" fill="#fffdf7"/><g><rect x="60" y="170" width="190" height="70" rx="3" fill="none" stroke="#1f2937" stroke-width="2"/><text x="155" y="196.875" text-anchor="middle" font-size="13" font-weight="650" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="155" dy="0">1. Thermodynamic</tspan><tspan x="155" dy="16.25">Foundations and</tspan></text><rect x="285" y="170" width="190" height="70" rx="3" fill="none" stroke="#1f2937" stroke-width="2"/><text x="380" y="196.875" text-anchor="middle" font-size="13" font-weight="650" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="380" dy="0">2. Phase Equilibria</tspan><tspan x="380" dy="16.25">and</tspan></text><rect x="510" y="170" width="190" height="70" rx="3" fill="none" stroke="#1f2937" stroke-width="2"/><text x="605" y="196.875" text-anchor="middle" font-size="13" font-weight="650" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="605" dy="0">3. Diffusion in</tspan><tspan x="605" dy="16.25">Solids:</tspan></text><path d="M 250 205 L 285 205" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrowhead-lesson-thermo-kinetics-figure-2)"/><path d="M 475 205 L 510 205" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrowhead-lesson-thermo-kinetics-figure-2)"/></g><g><text x="380" y="34" text-anchor="middle" font-size="16" font-weight="600" fill="#334155" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="380" dy="0">Metallurgical Thermodynamics Kinetics</tspan></text><text x="267.5" y="197" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="267.5" dy="0">leads to</tspan></text><text x="492.5" y="197" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="492.5" dy="0">produces</tspan></text><text x="380" y="300" text-anchor="middle" font-size="12" font-weight="600" fill="#334155" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="380" dy="0">Read it left to right; write the labels, then the links.</tspan></text><text x="380" y="330" text-anchor="middle" font-size="12" font-weight="600" fill="#334155" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="380" dy="0">Redraw from memory in three boxes and two arrows.</tspan></text></g><text class="vlymbooq-svg" x="752" y="414" text-anchor="end" font-size="9" fill="#1f2937" fill-opacity="0.42" font-family="'Segoe Print','Bradley Hand',cursive">vlymbooq</text></svg>
+  </div>
+  <figcaption style="margin-top:10px;font-size:.9em;color:var(--text-sec,#c8ccd2)">
+    <strong>Metallurgical Thermodynamics Kinetics — chain</strong> — A three-stage chain drawn from the lesson headings.
+    &middot; <a href="../../../figures/svg-thermo-kinetics-figure-2.html" style="color:var(--emerald,#34d399)">Open the full diagram &rarr;</a>
+  </figcaption>
+</figure>
+<h2>Quantum Statistics: Bose-Einstein and Fermi-Dirac Distributions</h2>
+
+<h3 id="ls-7">3.1 Distinguishability and Quantum Distribution Functions</h3>
+<p>Classical statistical mechanics treats identical particles as fundamentally traceable or distinguishable, a premise that violates the quantum mechanical principle of wave function overlap and particle indistinguishability. When quantum mechanics is imposed, identical particles fall into two distinct classes based on their intrinsic spin: fermions, which possess half-odd-integer spins (like electrons, protons, and neutrons) and obey the Pauli exclusion principle, and bosons, which possess integer spins (like photons, phonons, and alpha particles) and can occupy identical quantum states in arbitrary numbers. This fundamental dichotomy changes the statistical distribution of particles across energy levels.</p>
+
+<p>By maximizing the thermodynamic probability subject to constraints of total particle number and total energy using Lagrange multipliers, one derives the quantum distribution functions. The Bose-Einstein distribution function, governing bosons, is given by n<sub>BE</sub>(E) = 1 / (exp((E - Mu) / k<sub>B</sub>T) - 1), where Mu is the chemical potential. The Fermi-Dirac distribution function, governing fermions, is given by n<sub>FD</sub>(E) = 1 / (exp((E - Mu) / k<sub>B</sub>T) + 1). In both distributions, the denominator dictates the average occupation number of a quantum state of energy E. At absolute zero temperature, the Fermi-Dirac distribution becomes a step function, sharply separating occupied states from unoccupied states up to the Fermi energy, whereas the Bose-Einstein distribution concentrates all particles into the lowest available energy state when the chemical potential approaches the ground state energy.</p>
+
+<h3 id="ls-8">3.2 Fermi Gas and Degenerate Electrons</h3>
+<p>Applying Fermi-Dirac statistics to a system of non-interacting fermions yields the physics of the Fermi gas, which models conduction electrons in metals, degenerate white dwarf stars, and nucleons in atomic nuclei. At absolute zero (T = 0 K), fermions fill all available energy states from zero up to a maximum energy known as the Fermi energy (E<sub>F</sub>). The Fermi energy depends solely on the particle number density (N/V) through the relation E<sub>F</sub> = (hbar<sup>2</sup> / 2m) (3 pi<sup>2</sup> N / V)<sup>2/3</sup>. The density of states g(E), which measures the number of available quantum states per unit energy interval, scales as E<sup>1/2</sup> for a three-dimensional free electron gas.</p>
+
+<p>At temperatures well below the Fermi temperature (T<sub>F</sub> = E<sub>F</sub> / k<sub>B</sub>), known as the degenerate regime, only electrons within a narrow thermal band of order k<sub>B</sub>T around the Fermi surface can be thermally excited. This explains why the electronic heat capacity of metals is linear in temperature (C<sub>V</sub> equal to approximately (pi<sup>2</sup> / 2)(T / T<sub>F</sub>)N k<sub>B</sub>), resolving the historical discrepancy where classical equipartition incorrectly predicted a large constant electronic heat capacity. Furthermore, the high degeneracy pressure exerted by a degenerate Fermi gas supports white dwarf stars against gravitational collapse, a mechanism dictated by quantum statistics rather than thermal pressure.</p>
+
+<h3 id="ls-9">3.3 Bose-Einstein Condensation and Photon Statistics</h3>
+<p>Bosonic systems exhibit vastly different collective behavior due to the lack of occupancy restrictions. When a gas of non-interacting bosons is cooled below a critical temperature, a macroscopic fraction of the total particle population abruptly occupies the single lowest-energy quantum state (usually the zero-momentum ground state). This remarkable phenomenon is known as Bose-Einstein Condensation (BEC). The critical temperature T<sub>c</sub> for an ideal Bose gas in three dimensions is determined by the condition when the chemical potential Mu approaches zero, yielding k<sub>B</sub>T<sub>c</sub> = (2 pi hbar<sup>2</sup> / m) ((N / V) / Zeta(3/2))<sup>2/3</sup>, where Zeta(3/2) is the Riemann zeta function evaluated at 3/2.</p>
+
+<p>A prime example of extreme bosonic behavior is blackbody radiation, which consists of photons—massless spin-1 bosons. Because photons can be created and destroyed freely during interactions with matter, their total particle number is not conserved, forcing their chemical potential to strictly equal zero (Mu = 0). Integrating the Bose-Einstein distribution weighted by the photon density of states yields Planck's radiation law for spectral energy density. Similarly, lattice vibrations in crystalline solids are quantized as quasiparticles called phonons. Phonon statistics govern the low-temperature heat capacity of solids, leading to the Debye T-cubed law (C<sub>V</sub> proportional to T<sup>3</sup>), replacing the classical Dulong-Petit law at cryogenic temperatures.</p>
+
+<table>
+<caption>Comparison of Classical and Quantum Statistical Distributions</caption>
+<thead>
+<tr>
+<th>Statistical Framework</th>
+<th>Applicable Particles</th>
+<th>Spin Characteristics</th>
+<th>Distribution Function n(E)</th>
+<th>Chemical Potential (Mu) Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Maxwell-Boltzmann</td>
+<td>Classical, distinguishable</td>
+<td>Not applicable</td>
+<td>exp(-(E - Mu) / k<sub>B</sub>T)</td>
+<td>Dependent on density and T, often large and negative</td>
+</tr>
+<tr>
+<td>Bose-Einstein</td>
+<td>Bosons, indistinguishable</td>
+<td>Integer (0, 1, 2...)</td>
+<td>1 / (exp((E - Mu) / k<sub>B</sub>T) - 1)</td>
+<td>Must be less than or equal to ground state energy</td>
+</tr>
+<tr>
+<td>Fermi-Dirac</td>
+<td>Fermions, indistinguishable</td>
+<td>Half-odd-integer (1/2, 3/2...)</td>
+<td>1 / (exp((E - Mu) / k<sub>B</sub>T) + 1)</td>
+<td>Can be positive or negative; equals E<sub>F</sub> at T=0 K</td>
+</tr>
+</tbody>
+</table>
+
+<h2>Phase Transitions and Critical Phenomena</h2>
+
+<h3 id="ls-10">4.1 Classification of Phase Transitions and Ehrenfest Scheme</h3>
+<p>Phase transitions represent dramatic macroscopic reorganizations of matter resulting from microscopic interactions, typically triggered by changes in external control parameters like temperature or pressure. Paul Ehrenfest originally classified phase transitions based on the behavior of the thermodynamic potentials and their derivatives. In an Ehrenfest first-order phase transition, the first-order derivatives of the thermodynamic potentials with respect to their natural variables—such as volume (V = (∂G/∂P)<sub>T</sub>) and entropy (S = -(∂G/∂T)<sub>P</sub>)—discontinuous across the transition temperature. This discontinuity corresponds physically to latent heat absorption or release and a sudden volume change, as observed in solid-liquid-gas boiling and melting transitions.</p>
+
+<p>Conversely, continuous phase transitions (often termed second-order transitions in Ehrenfest's older classification) exhibit continuous first derivatives of the free energy, but experience discontinuities or divergences in the second-order derivatives, such as the heat capacity C<sub>P</sub> = -T(∂<sup>2</sup>G/∂T<sup>2</sup>)<sub>P</sub>, isothermal compressibility, or magnetic susceptibility. Examples include the ferromagnetic-paramagnetic transition at the Curie temperature, superfluidity in liquid helium-4, and superconducting phase transitions. Because no latent heat is absorbed during a continuous transition, the system transforms smoothly between phases while experiencing profound microscopic fluctuations across all length scales.</p>
+
+<h3 id="ls-11">4.2 Van Der Waals Equation and Liquid-Gas Transitions</h3>
+<p>The transition between liquid and gas phases provides a classic testing ground for thermodynamic modeling beyond the ideal gas law. The Van Der Waals equation of state modifies the ideal gas law by introducing two parameters: a correction term (a / V<sup>2</sup>) accounting for attractive intermolecular forces that reduce pressure, and a parameter (b) accounting for the finite repulsive volume occupied by the gas molecules themselves. The resulting equation is written as (P + a(N/V)<sup>2</sup>)(V - N b) = N k<sub>B</sub>T. When plotted on a P-V diagram at temperatures below a specific threshold, isotherms generated by the Van Der Waals equation exhibit an unphysical oscillatory wave.</p>
+
+<p>This oscillation is bypassed physically by Maxwell's construction, which replaces the unstable undulating region with a horizontal isobaric plateau representing the coexistence curve where liquid and gas phases exist in equilibrium. At a unique point known as the critical point, defined by the inflection point where both the first and second derivatives of pressure with respect to volume vanish ((∂P/∂V)<sub>T</sub> = 0 and (∂<sup>2</sup>P/∂V<sup>2</sup>)<sub>T</sub> = 0), the distinction between liquid and gas vanishes entirely. The parameters a and b can be expressed directly in terms of the critical temperature T<sub>c</sub>, critical pressure P<sub>c</sub>, and critical volume V<sub>c</sub>, demonstrating how microscopic molecular constants dictate macroscopic critical behavior.</p>
+
+<h3 id="ls-12">4.3 Critical Exponents and Universality</h3>
+<p>Near a continuous phase transition or critical point, thermodynamic observables exhibit power-law behavior characterized by critical exponents. For instance, the heat capacity scales as C<sub>V</sub> proportional to |T - T<sub>c</sub>|<sup>-alpha</sup>, the order parameter (such as magnetization in a ferromagnet) scales as M proportional to (T<sub>c</sub> - T)<sup>beta</sup> for T &lt; T<sub>c</sub>, the isothermal compressibility diverges as kappa<sub>T</sub> proportional to |T - T<sub>c</sub>|<sup>-gamma</sup>, and the spatial correlation length diverges as xi proportional to |T - T<sub>c</sub>|<sup>-nu</sup>. Despite the vast diversity of physical systems—ranging from liquid-gas mixtures and binary fluid alloys to uniaxial ferromagnets—systems sharing spatial dimensionality and symmetry of the order parameter exhibit identical critical exponents, a profound property known as universality.</p>
+
+<p>The theoretical framework explaining universality is the renormalization group theory, pioneered by Kenneth Wilson. Renormalization group methods involve systematically integrating out microscopic degrees of freedom and scaling spatial coordinates to analyze how effective Hamiltonians change under coarse-graining transformations. Fixed points of these transformations determine the critical exponents, proving that microscopic details wash out near critical points, leaving macroscopic behavior governed strictly by global symmetries and spatial dimension. This deep insight unifies disparate branches of condensed matter physics and statistical mechanics under a single theoretical umbrella.</p>
+<h3 id="ls-13">13. Third Law of Thermodynamics and Residual Entropy</h3>
+<p>The Third Law, formulated by Walther Nernst and refined by Max Planck, states that the entropy of a perfect crystalline substance approaches zero as the temperature approaches absolute zero: lim<sub><em>T</em>→0</sub> <em>S</em>(<em>T</em>) = 0. This provides an absolute reference point for entropy, unlike energy which is defined only up to an additive constant. Microscopically, <em>S</em> = <em>k<sub>B</sub></em> ln Ω, where Ω is the number of accessible microstates. At <em>T</em> = 0, the system resides in its ground state. If the ground state is non-degenerate (Ω = 1), then <em>S</em> = 0. However, many real systems exhibit <strong>residual entropy</strong> due to ground state degeneracy. The classic example is ice (H<sub>2</sub>O), where proton disorder in the hydrogen-bond network leads to a macroscopic number of ground state configurations obeying the "ice rules" (two protons near each oxygen, one on each bond). Linus Pauling estimated the residual entropy of ice as <em>S</em><sub>0</sub> = <em>R</em> ln(3/2) ≈ 3.37 J mol<sup>−1</sup> K<sup>−1</sup>, in excellent agreement with calorimetric measurements. Other examples include CO and N<sub>2</sub>O crystals, where dipole orientation disorder persists at 0 K, and spin ice materials like Dy<sub>2</sub>Ti<sub>2</sub>O<sub>7</sub>, where magnetic frustration prevents unique ground state selection. The Third Law also implies the unattainability of absolute zero: no finite sequence of thermodynamic processes can cool a system to <em>T</em> = 0. This follows because the entropy change in any isothermal process vanishes as <em>T</em> → 0 (Nernst heat theorem), making adiabatic demagnetization or similar cooling cycles asymptotically inefficient. Experimentally, temperatures below 100 pK have been achieved in nuclear spin systems, but the thermodynamic temperature of the lattice remains finite.</p>
+
+<div class="example-box">
+<div class="ex-title">Worked Problem: Residual Entropy of Carbon Monoxide</div>
+<div class="ex-text">Solid CO has a small dipole moment. At very low temperatures, the molecules align randomly in two possible orientations (CO or OC) with nearly equal energy. Calculate the molar residual entropy assuming perfect randomness and no long-range order. If the measured residual entropy is 4.6 J mol<sup>−1</sup> K<sup>−1</sup>, what does the discrepancy imply?</div>
+<div class="ex-soln">For <em>N</em> molecules each with 2 orientations, Ω = 2<sup><em>N</em></sup>. Molar entropy <em>S</em> = <em>k<sub>B</sub></em> ln(2<sup><em>N<sub>A</sub></em></sup>) = <em>R</em> ln 2 = 8.314 × 0.693 = 5.76 J mol<sup>−1</sup> K<sup>−1</sup>. The measured value (4.6 J mol<sup>−1</sup> K<sup>−1</sup>) is lower, implying that the orientations are not perfectly random; weak dipole-dipole interactions induce partial short-range order or the system falls out of equilibrium (glass transition) before reaching the true ground state, freezing in a subset of configurations.</div>
+</div>
+
+<div class="tip-box">
+<div class="tip-title">Exam Strategy: Third Law Traps</div>
+<div class="tip-text">Examiners often ask: "Does the Third Law violate the Second Law?" Answer: No. The Second Law states Δ<em>S</em><sub>universe</sub> ≥ 0 for spontaneous processes; the Third Law sets the zero of the entropy scale. Another trap: "Entropy of a perfect crystal is zero at 0 K." True only if the ground state is non-degenerate. Always check for "perfect crystal" vs "any substance" wording. For residual entropy problems, count microstates per particle (Ω<sub>1</sub>) and use <em>S</em> = <em>R</em> ln Ω<sub>1</sub>.</div>
+</div>
+
+
+<h3 id="ls-14">14. Chemical Potential and Phase Equilibrium in Multicomponent Systems</h3>
+<p>Extending thermodynamics to open, multicomponent systems introduces the chemical potential <em>μ<sub>i</sub></em> = (∂<em>G</em>/∂<em>n<sub>i</sub></em>)<sub><em>T,P,n<sub>j≠i</sub></em></sub> as the fundamental intensive variable governing mass transfer and chemical equilibrium. For a system with <em>r</em> components and <em>φ</em> phases, the Gibbs phase rule <em>F</em> = <em>r</em> − <em>φ</em> + 2 gives the number of intensive degrees of freedom. At phase equilibrium, the temperature, pressure, and chemical potential of each component must be uniform across all phases: <em>T</em><sup>(α)</sup> = <em>T</em><sup>(β)</sup>, <em>P</em><sup>(α)</sup> = <em>P</em><sup>(β)</sup>, <em>μ<sub>i</sub></em><sup>(α)</sup> = <em>μ<sub>i</sub></em><sup>(β)</sup>. The chemical potential of component <em>i</em> in a mixture is expressed as <em>μ<sub>i</sub></em> = <em>μ<sub>i</sub></em><sup>0</sup>(<em>T,P</em>) + <em>RT</em> ln <em>a<sub>i</sub></em>, where <em>a<sub>i</sub></em> = <em>γ<sub>i</sub>x<sub>i</sub></em> is the activity, <em>γ<sub>i</sub></em> the activity coefficient, and <em>x<sub>i</sub></em> the mole fraction. For an ideal solution, <em>γ<sub>i</sub></em> = 1 (Raoult's law); for a dilute solute, <em>γ<sub>i</sub></em> → constant (Henry's law). The Gibbs-Duhem relation, Σ<sub>i</sub> <em>n<sub>i</sub></em> d<em>μ<sub>i</sub></em> = −<em>S</em> d<em>T</em> + <em>V</em> d<em>P</em>, imposes a constraint among the chemical potentials: at constant <em>T</em> and <em>P</em>, Σ<sub>i</sub> <em>x<sub>i</sub></em> d<em>μ<sub>i</sub></em> = 0. This means the chemical potentials in a binary mixture cannot vary independently; measuring one determines the other. In electrolyte solutions, the mean ionic activity coefficient <em>γ</em><sub>±</sub> is defined via the Debye-Hückel limiting law: ln <em>γ</em><sub>±</sub> = −|<em>z</em><sub>+</sub><em>z</em><sub>−</sub>| <em>A</em> √<em>I</em>, where <em>I</em> = ½ Σ <em>c<sub>i</sub>z<sub>i</sub></em><sup>2</sup> is the ionic strength. This captures the long-range electrostatic screening absent in neutral solutions.</p>
+
+        <script>
+        (function(){try{
+          var m=document.getElementById("lesson-meta");if(!m)return;
+          var cur=m.getAttribute("data-version")||"";
+          var label=m.getAttribute("data-updated-label")||"";
+          var heads=JSON.parse(m.getAttribute("data-headings")||"[]");
+          var k="vlymbooq-lesson-seen:"+location.pathname;
+          var prev=null;try{prev=JSON.parse(localStorage.getItem(k)||"null");}catch(e){}
+          var box=document.getElementById("lesson-new");
+          if(prev&&prev.v&&prev.v!==cur){
+            var old=prev.h||[];var added=heads.filter(function(x){return old.indexOf(x)===-1;});
+            var html="<strong>This lesson was updated"+(label?" on "+label:"")+".</strong> ";
+            if(added.length){html+="New since your last visit:<ul style=\"margin:6px 0 8px;padding-left:18px\">"+added.slice(0,8).map(function(x){return "<li>"+x.replace(/</g,"&lt;")+"</li>";}).join("")+"</ul>";}
+            else{html+="The explanations and practice were revised.";}
+            html+="<button type=\"button\" id=\"lesson-new-ok\" style=\"margin-top:2px;background:#1d4ed8;color:#fff;border:0;border-radius:7px;padding:5px 11px;font-size:.9em;cursor:pointer\">Got it</button>";
+            box.innerHTML=html;box.hidden=false;
+            var save=function(){try{localStorage.setItem(k,JSON.stringify({v:cur,h:heads,at:Date.now()}));}catch(e){}box.hidden=true;};
+            document.getElementById("lesson-new-ok").onclick=save;
+            return; // keep the old version stored until acknowledged
+          }
+          localStorage.setItem(k,JSON.stringify({v:cur,h:heads,at:Date.now()}));
+        }catch(e){}})();
+        </script>
+                </div>
+                <h3 style="margin-top:24px;margin-bottom:12px;font-size:1.1em">Practice Questions</h3>
+                <div id="practice-qs"></div>
+                <div style="display:flex;gap:10px;margin-top:10px">
+                    <button onclick="resetPractice()" class="btn btn-primary">Reset</button>
+                    <button onclick="markComplete()" class="btn btn-success" id="complete-btn">Mark Lesson Complete</button>
+                </div>
+                <div style="display:flex;justify-content:space-between;margin-top:30px;padding-top:16px;border-top:1px solid var(--border)">
+                    <a href="lesson-em-quantum.html" class="btn btn-primary">&#x2190; Electromagnetism &amp; Quantum Mechanics</a>
+                    <a href="../index.html" class="btn btn-success">&#x2190; Course Home</a>
+                </div>
+            </div>
+        </div>
+        <script>
+        var practiceQs = [{"id":101,"text":"Which of the following thermodynamic quantities is represented by an exact differential?","options":[{"l":"a","t":"Internal energy","c":true},{"l":"b","t":"Heat added","c":false},{"l":"c","t":"Work done","c":false},{"l":"d","t":"Path function","c":false}],"sol":"According to the first law of thermodynamics, dU = dQ - dW. The lesson states that internal energy (U) is a state function, which means its differential dU is exact and its change depends only on the initial and final equilibrium states. In contrast, heat (Q) and work (W) are path functions whose differentials are inexact because their values depend entirely on the specific thermodynamic process taken between those states."},{"id":102,"text":"The Helmholtz free energy (F) is a thermodynamic potential defined as F = U - TS. Its natural variables are:","options":[{"l":"a","t":"Entropy and Pressure","c":false},{"l":"b","t":"Temperature and Volume","c":true},{"l":"c","t":"Temperature and Pressure","c":false},{"l":"d","t":"Entropy and Volume","c":false}],"sol":"Thermodynamic potentials are Legendre transformations of the internal energy U, chosen to yield natural variables that are experimentally controllable. For the Helmholtz free energy F = U - TS, the differential form is dF = -SdT - PdV. This identifies Temperature (T) and Volume (V) as the natural variables. This potential represents the maximum useful work obtainable from a closed isothermal system."},{"id":103,"text":"At the critical point of a fluid described by the Van der Waals equation of state, which condition must be satisfied?","options":[{"l":"a","t":"(∂P/∂V)ₜ = 0 and (∂²P/∂V²)ₜ = 0","c":true},{"l":"b","t":"(∂P/∂V)ₜ > 0 and (∂²P/∂V²)ₜ = 0","c":false},{"l":"c","t":"(∂P/∂V)ₜ = 0 and (∂²P/∂V²)ₜ < 0","c":false},{"l":"d","t":"(∂P/∂V)ₜ < 0 and (∂²P/∂V²)ₜ = 0","c":false}],"sol":"The critical point in a Van der Waals system is the unique point where the distinction between liquid and gas phases vanishes. On a P-V diagram, this is defined as the inflection point of the isotherm. Mathematically, an inflection point occurs where both the first derivative of pressure with respect to volume and the second derivative of pressure with respect to volume vanish at constant temperature, expressed as (∂P/∂V)ₜ = 0 and (∂²P/∂V²)ₜ = 0."},{"id":104,"text":"For an isolated system undergoing a real or irreversible process, the second law of thermodynamics requires that the total change in entropy (dS) must be:","options":[{"l":"a","t":"Strictly equal to zero","c":false},{"l":"b","t":"Strictly less than zero","c":false},{"l":"c","t":"Strictly greater than zero","c":true},{"l":"d","t":"Equal to the heat transfer","c":false}],"sol":"The second law of thermodynamics introduces entropy (S) as a state function. While for a reversible process the change in entropy is dS = dQ/T, the law dictates that for any real or irreversible process occurring in an isolated system, the total entropy change is strictly greater than zero (dS > 0). The entropy of such a system continues to increase until it reaches a maximum at thermodynamic equilibrium."},{"id":105,"text":"In the Ehrenfest classification of phase transitions, a second-order transition is identified by a discontinuity in which of the following?","options":[{"l":"a","t":"Entropy","c":false},{"l":"b","t":"Specific Volume","c":false},{"l":"c","t":"Heat Capacity","c":true},{"l":"d","t":"Enthalpy","c":false}],"sol":"According to the Ehrenfest scheme, phase transitions are classified by the lowest-order derivative of the Gibbs free energy that shows a discontinuity. First-order transitions involve discontinuities in first-order derivatives like entropy and volume, resulting in latent heat. Second-order (continuous) transitions have continuous first-order derivatives but exhibit discontinuities or divergences in second-order derivatives, such as the heat capacity (Cₚ), isothermal compressibility, or magnetic susceptibility."},{"id":106,"text":"The residual molar entropy of a perfect crystal of carbon monoxide (CO) at 0 K, assuming completely random orientation of dipoles (CO or OC) with equal energy, is closest to:","options":[{"l":"a","t":"5.76 J mol⁻¹ K⁻¹","c":true},{"l":"b","t":"4.60 J mol⁻¹ K⁻¹","c":false},{"l":"c","t":"3.37 J mol⁻¹ K⁻¹","c":false},{"l":"d","t":"0 J mol⁻¹ K⁻¹","c":false}],"sol":"For N molecules each having 2 possible orientations (CO or OC), the total number of microstates is Ω = 2ᴺ. The molar entropy is S = k_B ln(2ᴺᴬ) = R ln 2. Using R = 8.314 J mol⁻¹ K⁻¹ and ln 2 ≈ 0.693, S = 8.314 × 0.693 ≈ 5.76 J mol⁻¹ K⁻¹. The measured value (4.6 J mol⁻¹ K⁻¹) is lower due to weak dipole interactions causing partial ordering or glassy freezing, but the theoretical maximum for perfect randomness is R ln 2."},{"id":107,"text":"According to the Third Law of Thermodynamics, the entropy of a perfect crystalline substance approaches zero as T → 0 K. This statement is strictly valid only if the ground state of the crystal is:","options":[{"l":"a","t":"Non-degenerate","c":true},{"l":"b","t":"Degenerate","c":false},{"l":"c","t":"Metastable","c":false},{"l":"d","t":"Amorphous","c":false}],"sol":"The Third Law states S → 0 as T → 0 for a perfect crystal. Microscopically, S = k_B ln Ω, where Ω is the number of accessible microstates. At T = 0, the system is in its ground state. If the ground state is non-degenerate, Ω = 1, so S = k_B ln 1 = 0. If the ground state is degenerate (Ω > 1), the system possesses residual entropy (S₀ = k_B ln Ω > 0). Examples like ice, CO, and spin ice exhibit residual entropy precisely because of ground state degeneracy (proton disorder, dipole orientation, magnetic frustration)."},{"id":108,"text":"For a binary mixture of components A and B at constant temperature and pressure, the Gibbs-Duhem equation imposes the following constraint on the chemical potentials:","options":[{"l":"a","t":"x_A dμ_A + x_B dμ_B = 0","c":true},{"l":"b","t":"dμ_A = dμ_B","c":false},{"l":"c","t":"μ_A + μ_B = 0","c":false},{"l":"d","t":"x_A μ_A + x_B μ_B = 0","c":false}],"sol":"The Gibbs-Duhem relation is Σ n_i dμ_i = -S dT + V dP. At constant T and P, this reduces to Σ n_i dμ_i = 0. Dividing by the total number of moles n_total gives Σ x_i dμ_i = 0. For a binary mixture, this becomes x_A dμ_A + x_B dμ_B = 0. This shows the chemical potentials cannot vary independently; a change in μ_A necessitates a compensating change in μ_B weighted by their mole fractions."},{"id":109,"text":"The chemical potential of component i in a real solution is expressed as μ_i = μ_i⁰(T,P) + RT ln a_i, where a_i = γ_i x_i. For an ideal solution, the activity coefficient γ_i is:","options":[{"l":"a","t":"1","c":true},{"l":"b","t":"0","c":false},{"l":"c","t":"∞","c":false},{"l":"d","t":"Constant but not equal to 1","c":false}],"sol":"For an ideal solution, the interactions between all molecules are identical (A-A, B-B, A-B). This leads to Raoult's law: P_i = x_i P_i⁰. The chemical potential is μ_i = μ_i⁰ + RT ln x_i. Comparing with the general form μ_i = μ_i⁰ + RT ln a_i = μ_i⁰ + RT ln(γ_i x_i), we see that for an ideal solution, the activity a_i equals the mole fraction x_i, which requires the activity coefficient γ_i = 1. For a dilute solute obeying Henry's law, γ_i approaches a constant (Henry's law constant / P_i⁰), not necessarily 1."},{"id":110,"text":"Linus Pauling estimated the residual molar entropy of ice (H₂O) at 0 K to be S₀ = R ln(3/2) ≈ 3.37 J mol⁻¹ K⁻¹. This residual entropy arises due to:","options":[{"l":"a","t":"Proton disorder in the hydrogen-bond network obeying ice rules","c":true},{"l":"b","t":"Zero-point vibrational energy of the lattice","c":false},{"l":"c","t":"Isotopic mixing of H, D, and T in natural water","c":false},{"l":"d","t":"Vacancy defects in the crystal structure","c":false}],"sol":"Pauling's model for ice residual entropy considers the configurational degeneracy of protons in the hydrogen-bond network. The 'ice rules' state: (1) two protons are covalently bonded to each oxygen, and (2) one proton lies on each O-O bond. For N water molecules, the number of configurations satisfying these rules is Ω ≈ (3/2)ᴺ. The molar entropy is S = k_B ln Ω = R ln(3/2). This is a ground state degeneracy effect, distinct from zero-point energy (which contributes to internal energy, not configurational entropy), isotopic mixing (not the primary cause in pure H₂O), or thermal defects (which vanish at 0 K)."}];
+        var answered={},correctCount=0,lessonSlug="stat-thermo";
+        function renderPractice(){var c=document.getElementById("practice-qs"),h="";if(!practiceQs||!practiceQs.length){h="<p style=\"color:var(--text-muted);font-size:.9em\">Practice questions for this lesson are being written. The theory above is complete.</p>"}else{for(var i=0;i<practiceQs.length;i++){var q=practiceQs[i],o="";for(var j=0;j<q.options.length;j++){o+="<div class=\"q-opt\" data-qid=\""+q.id+"\" data-idx=\""+j+"\" onclick=\"selectOpt("+q.id+","+j+")\">"+q.options[j].l+". "+q.options[j].t+"</div>"}h+="<div class=\"q-card\" id=\"q-"+q.id+"\"><div class=\"q-text\">"+(i+1)+". "+q.text+"</div><div class=\"q-opts\">"+o+"</div><div class=\"q-soln\" id=\"soln-"+q.id+"\"><strong>Correct: "+getCL(q)+"</strong><br>"+q.sol+"</div><div class=\"q-result\" id=\"result-"+q.id+"\"></div></div>"}}c.innerHTML=h;updateProgress()}
+        function getCL(q){for(var i=0;i<q.options.length;i++){if(q.options[i].c)return q.options[i].l+". "+q.options[i].t}return""}
+        function selectOpt(qId,idx){if(answered[qId])return;answered[qId]=true;var q=practiceQs.filter(function(x){return x.id===qId})[0];var opts=document.querySelectorAll("#q-"+qId+" .q-opt");var cr=q.options[idx].c;for(var i=0;i<opts.length;i++)opts[i].classList.add("disabled");if(cr){opts[idx].classList.add("correct");document.getElementById("result-"+qId).textContent="\u2713 Correct";correctCount++}else{opts[idx].classList.add("wrong");document.getElementById("result-"+qId).textContent="\u2717 Wrong";for(var i=0;i<q.options.length;i++){if(q.options[i].c)opts[i].classList.add("correct")}}document.getElementById("soln-"+qId).classList.add("show");updateProgress()}
+        function updateProgress(){var t=Object.keys(answered).length;var s=document.getElementById("score-display");if(!s){s=document.createElement("div");s.id="score-display";s.style.cssText="font-size:.9em;color:var(--text-sec);margin-bottom:10px";document.getElementById("practice-qs").before(s)}s.textContent="Attempted: "+t+"/"+(practiceQs.length||0)+" | Correct: "+correctCount+" | Accuracy: "+(t>0?Math.round(correctCount/t*100):0)+"%"}
+        function resetPractice(){if(!confirm("Reset all answers?"))return;answered={};correctCount=0;document.querySelectorAll("#practice-qs .q-opt").forEach(function(e){e.className="q-opt"});document.querySelectorAll("#practice-qs .q-soln").forEach(function(e){e.classList.remove("show")});document.querySelectorAll("#practice-qs .q-result").forEach(function(e){e.textContent="";e.className="q-result"});var s=document.getElementById("score-display");if(s)s.textContent="";renderPractice()}
+        function markComplete(){try{var done=JSON.parse(localStorage.getItem("gate-course-done")||"[]");if(done.indexOf(lessonSlug)===-1){done.push(lessonSlug);localStorage.setItem("gate-course-done",JSON.stringify(done));document.getElementById("complete-btn").textContent="\u2713 Completed!";document.getElementById("complete-btn").style.opacity="0.6"}}catch(e){alert("Progress saved locally")}}
+        renderPractice();
+        try{var done=JSON.parse(localStorage.getItem("gate-course-done")||"[]");if(done.indexOf(lessonSlug)!==-1){document.getElementById("complete-btn").textContent="\u2713 Completed!";document.getElementById("complete-btn").style.opacity="0.6"}}catch(e){}
+        </script>
+    </div>
+<script src="/js/teaser-embed.js" defer></script>
+<script>
+/* vlymbooq-lesson-watch */
+(function(){try{
+  var body=document.querySelector(".lesson-body");if(!body)return;
+  var heads=[].slice.call(body.querySelectorAll("h2,h3")).map(function(h){return (h.textContent||"").replace(/\s+/g," ").trim();}).filter(Boolean);
+  if(!heads.length)return;
+  var key="vlymbooq-lesson-seen:"+location.pathname;
+  var prev=null;try{prev=JSON.parse(localStorage.getItem(key)||"null");}catch(e){}
+  var save=function(){try{localStorage.setItem(key,JSON.stringify({h:heads,at:Date.now()}));}catch(e){}};
+  var lower=function(a){return a.map(function(x){return String(x).toLowerCase();});};
+  if(!prev||!Array.isArray(prev.h)||!prev.h.length){save();return;}
+  var oldL=lower(prev.h),newL=lower(heads);
+  var added=heads.filter(function(x){return oldL.indexOf(x.toLowerCase())===-1;});
+  var gone=prev.h.filter(function(x){return newL.indexOf(String(x).toLowerCase())===-1;});
+  if(!added.length&&!gone.length){save();return;}
+  var box=document.createElement("div");
+  box.id="lesson-watch-banner";
+  box.style.cssText="margin:0 0 18px;background:#0b1220;border:1px solid #1e3a8a;border-radius:10px;padding:12px 14px;font-size:.88em;color:#dbeafe;line-height:1.5";
+  var html="<strong>This lesson changed since your last visit.</strong> ";
+  if(added.length){
+    html+="New sections:<ul style=\"margin:6px 0 8px;padding-left:18px\">";
+    added.slice(0,8).forEach(function(x){var d=document.createElement("div");d.textContent=x;html+="<li>"+d.innerHTML+"</li>";});
+    html+="</ul>";
+  }else{html+="Existing sections were revised.";}
+  html+="<button type=\"button\" style=\"background:#1d4ed8;color:#fff;border:0;border-radius:7px;padding:5px 11px;font-size:.92em;cursor:pointer\">Got it</button>";
+  box.innerHTML=html;
+  box.querySelector("button").onclick=function(){save();if(box.parentNode)box.parentNode.removeChild(box);};
+  body.insertBefore(box,body.firstChild);
+}catch(e){}})();
+</script>
+<!-- vlymbooq-watermark --><style>#vlymbooq-mark{position:fixed;right:12px;bottom:10px;z-index:60;font:600 11px/1 Inter,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:rgba(242,230,208,.34);text-shadow:0 1px 2px rgba(0,0,0,.6);pointer-events:none;user-select:none}</style><div id="vlymbooq-mark" aria-hidden="true">vlymbooq</div><!-- owner-copy-unlock --><script>(function(){function unlock(){try{var raw=localStorage.getItem("sb_user");if(!raw)return false;var u=JSON.parse(raw);var email=String((u&&u.email)||(u&&u.user&&u.user.email)||"").toLowerCase();if(email!=="red835699@gmail.com")return false;if(!document.getElementById("owner-copy-unlock-style")){var st=document.createElement("style");st.id="owner-copy-unlock-style";st.textContent="body{-webkit-user-select:text!important;-moz-user-select:text!important;user-select:text!important;-webkit-touch-callout:default!important}";(document.head||document.documentElement).appendChild(st);}if(document.body&&document.body.hasAttribute("oncontextmenu"))document.body.removeAttribute("oncontextmenu");document.documentElement.classList.add("owner-copy-unlocked");return true;}catch(e){return false;}}function stop(e){if(document.documentElement.classList.contains("owner-copy-unlocked"))e.stopPropagation();}document.addEventListener("copy",stop,true);document.addEventListener("cut",stop,true);document.addEventListener("selectstart",stop,true);document.addEventListener("contextmenu",stop,true);if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",unlock);else unlock();setTimeout(unlock,1500);setTimeout(unlock,4000);})();</script>
+</body>
+</html>

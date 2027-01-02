@@ -1,0 +1,479 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Algebraic Topology — Homotopy, Homology & Cohomology | vlymbooq</title>
+<meta name="description" content="Deep dive into Algebraic Topology — fundamental group, covering spaces, singular homology, cellular homology, cohomology, Poincaré duality, and applications.">
+<meta property="og:image" content="https://vlymbooq.qzz.io/logo.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" href="/logo.png">
+<link rel="canonical" href="https://vlymbooq.qzz.io/lesson-algebraic-topology.html">
+<style>@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");*{margin:0;padding:0;box-sizing:border-box}:root{--bg:#09090b;--bg-card:#111113;--bg-elevated:#0c0c0f;--border:rgba(255,255,255,.06);--text:#fafafa;--text-sec:#a1a1aa;--text-muted:#52525b;--purple:#a78bfa;--emerald:#34d399;--amber:#f59e0b;--red:#ef4444;--cyan:#22d3ee;--pink:#ec4899;--radius:12px;--radius-lg:16px}
+body{font-family:Inter,-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}a{color:var(--purple);text-decoration:none}
+.nav{position:sticky;top:0;z-index:100;padding:14px 24px;background:rgba(9,9,11,.85);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}.nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:8px}.brand-icon{width:28px;height:28px;border-radius:6px;flex-shrink:0}.brand-text{font-weight:800;font-size:1.05em;background:linear-gradient(135deg,#6366f1,var(--emerald));-webkit-background-clip:text;-webkit-text-fill-color:transparent}.nav-links{display:flex;gap:2px;align-items:center;flex-wrap:wrap}.nav-links a{padding:7px 14px;border-radius:100px;font-size:.9em;font-weight:500;color:#a1a1aa;transition:all .2s;white-space:nowrap}.nav-links a:hover{color:var(--text);background:rgba(255,255,255,.04)}.container{max-width:1000px;margin:0 auto;padding:24px}.flex-row{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}.flex-row .main{grid-column:2;min-width:0}.flex-row .side{grid-column:1;width:220px}.flex-row>*:not(.side):not(.main){grid-column:1 / -1;min-width:0}@media(max-width:768px){.flex-row{grid-template-columns:1fr}.flex-row .side{width:100%}}.sidebar-nav{position:sticky;top:72px}.sidebar-nav a{display:block;padding:6px 10px;font-size:.9em;color:var(--text-sec);border-radius:6px;margin-bottom:2px}.sidebar-nav a:hover,.sidebar-nav a.active{background:rgba(255,255,255,.04);color:var(--text)}.sidebar-nav .s-title{font-size:.75em;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px;padding-left:10px;letter-spacing:.5px}.sidebar-nav .s-tag{font-size:.58em;margin-left:4px;opacity:.6}.lesson-body{padding:20px 0}.lesson-body h2{font-size:1.5em;font-weight:900;margin:32px 0 12px;line-height:1.3}.lesson-body h3{font-size:1.15em;font-weight:700;margin:20px 0 10px;color:var(--emerald)}.lesson-body h4{font-size:1em;font-weight:600;margin:16px 0 8px;color:var(--purple)}.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.lesson-body p{color:var(--text-sec);font-size:.92em;line-height:1.7;margin-bottom:12px}.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.lesson-body ul{padding-left:20px;color:var(--text-sec);font-size:1.02em;line-height:1.8;margin-bottom:12px}.btn{padding:8px 20px;border-radius:100px;font-weight:600;font-size:.9em;border:none;cursor:pointer}.btn-primary{background:rgba(167,139,250,.15);color:var(--purple)}.btn-primary:hover{background:rgba(167,139,250,.25)}.btn-success{background:rgba(52,211,153,.15);color:var(--emerald)}.btn-success:hover{background:rgba(52,211,153,.25)}@media print{.nav,.sidebar-nav{display:none!important}.container{padding:0}}
+.story-card{background:linear-gradient(135deg,rgba(96,165,250,.06),rgba(167,139,250,.04));border:1px solid rgba(167,139,250,.12);border-radius:var(--radius-lg);padding:24px;margin:20px 0;position:relative;overflow:hidden}.story-card::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:linear-gradient(180deg,var(--purple),var(--emerald));border-radius:0 2px 2px 0}.story-card .story-label{font-size:.75em;font-weight:700;color:var(--purple);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}.story-card .story-title{font-size:1.1em;font-weight:800;margin-bottom:8px}.story-card .story-text{color:var(--text-sec);font-size:.9em;line-height:1.7}.story-card .story-moral{background:rgba(52,211,153,.08);border-radius:8px;padding:10px 14px;margin-top:12px;font-size:.9em;color:var(--emerald);font-weight:600}
+.insight-box{background:rgba(52,211,153,.04);border:1px solid rgba(52,211,153,.1);border-radius:var(--radius);padding:16px;margin:16px 0;text-align:center}.insight-box .insight-label{font-size:.75em;font-weight:700;color:var(--emerald);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}.insight-box .insight-text{font-size:1.05em;font-weight:600;line-height:1.5}.insight-box .insight-sub{font-size:.9em;color:var(--text-muted);margin-top:4px}
+.step-reveal{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin:14px 0}.step-reveal .step-header{display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none}.step-reveal .step-number{width:28px;height:28px;border-radius:50%;background:rgba(167,139,250,.12);color:var(--purple);display:flex;align-items:center;justify-content:center;font-size:.9em;font-weight:700;flex-shrink:0}.step-reveal .step-header .arrow{font-size:.75em;color:var(--text-muted);transition:transform .3s}.step-reveal .step-header .arrow.open{transform:rotate(90deg)}.step-reveal .step-content{display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--border);color:var(--text-sec);font-size:.9em;line-height:1.7}.step-reveal .step-content.open{display:block}
+.q-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:12px}.q-card .q-text{font-size:.9em;margin-bottom:10px;line-height:1.6;font-weight:500}.q-card .q-opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}@media(max-width:500px){.q-card .q-opts{grid-template-columns:1fr}}.q-card .q-opt{padding:8px 12px;border-radius:8px;border:1px solid var(--border);cursor:pointer;font-size:.9em;transition:all .15s;text-align:left}.q-card .q-opt:hover{border-color:rgba(255,255,255,.15)}.q-card .q-opt.correct{border-color:var(--emerald);background:rgba(52,211,153,.1)}.q-card .q-opt.wrong{border-color:var(--red);background:rgba(239,68,68,.1);color:var(--red)}.q-card .q-opt.disabled{pointer-events:none;opacity:.7}.q-card .q-soln{display:none;margin-top:8px;padding:10px;background:rgba(167,139,250,.06);border-radius:8px;font-size:.9em;color:var(--text-sec);line-height:1.6}.q-card .q-soln.show{display:block}.q-card .q-soln strong{color:var(--emerald)}.q-card .q-result{font-size:.9em;font-weight:600;margin-top:8px}.q-card .q-result.correct{color:var(--emerald)}.q-card .q-result.wrong{color:var(--red)}
+@keyframes fade-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}.fade-in{animation:fade-in .5s ease forwards}
+.section-divider{height:1px;background:var(--border);margin:32px 0}.section-label{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:100px;font-size:.75em;font-weight:700;letter-spacing:.5px;margin-bottom:8px}.section-label.part1{background:rgba(236,72,153,.1);color:var(--pink)}.section-label.part2{background:rgba(167,139,250,.1);color:var(--purple)}.section-label.part3{background:rgba(52,211,153,.1);color:var(--emerald)}.section-label.part4{background:rgba(245,158,11,.1);color:var(--amber)}
+.math{font-family:'JetBrains Mono',monospace;color:var(--purple);font-weight:700;font-size:.95em}.math-block{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px 16px;margin:10px 0;text-align:center;font-family:'JetBrains Mono',monospace;font-size:.9em;color:var(--purple);font-weight:700;line-height:1.6}.example-box{background:rgba(245,158,11,.04);border:1px solid rgba(245,158,11,.1);border-radius:var(--radius);padding:16px;margin:14px 0}.example-box .ex-label{font-size:.75em;font-weight:700;color:var(--amber);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}.example-box .ex-text{font-size:.9em;color:var(--text-sec);line-height:1.7}.formula-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}@media(max-width:500px){.formula-grid{grid-template-columns:1fr}}.formula-card{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px;text-align:center}.formula-card .f-label{font-size:.75em;color:var(--text-muted);margin-bottom:2px}.formula-card .f-math{font-family:'JetBrains Mono',monospace;font-size:.9em;color:var(--purple);font-weight:700}
+.quote-box{background:rgba(236,72,153,.04);border:1px solid rgba(236,72,153,.1);border-radius:var(--radius);padding:20px;margin:16px 0;text-align:center}.quote-box .quote{font-size:.95em;font-style:italic;color:var(--text);line-height:1.6}.quote-box .attribution{font-size:.9em;color:var(--text-muted);margin-top:6px}
+</style></head>
+<body id="main">
+<a href="#main" style="position:absolute;left:-9999px" onfocus="this.style.left='0'" onblur="this.style.left='-9999px'">Skip to content</a><nav class="nav"><div class="nav-inner"><a href="index.html" class="brand"><svg class="brand-icon" viewBox="0 0 80 80" fill="none"><rect x="8" y="8" width="64" height="64" rx="16" stroke="url(#g)" stroke-width="4"/><path d="M28 52V28l12 14 12-14v24" stroke="url(#g)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="g" x1="8" y1="8" x2="72" y2="72"><stop stop-color="#a78bfa"/><stop offset="1" stop-color="#34d399"/></linearGradient></defs></svg><span class="brand-text">vlymbooq</span></a><div class="nav-links"><a href="index.html">Home</a><a href="math.html">Math Map</a><a href="index.html#exams">Exams</a></div></div></nav>
+<div class="container"><div class="flex-row"><div class="side"><div class="sidebar-nav"><div class="s-title">Math Lessons</div>
+<a href="math.html">← Math Concept Map</a>
+<a href="lesson-arithmetic.html">Arithmetic <span class="s-tag">📚</span></a>
+<a href="lesson-geometry.html">Geometry <span class="s-tag">📚</span></a>
+<a href="lesson-number-theory.html">Number Theory <span class="s-tag">🔬</span></a>
+<a href="lesson-linear-algebra.html">Linear Algebra <span class="s-tag">🔬</span></a>
+<a href="lesson-complex-analysis.html">Complex Analysis <span class="s-tag">🔬</span></a>
+<a href="lesson-abstract-algebra.html">Abstract Algebra <span class="s-tag">🔬</span></a>
+<a href="lesson-graph-theory.html">Graph Theory <span class="s-tag">🔬</span></a>
+<a href="lesson-real-analysis.html">Real Analysis <span class="s-tag">🔬</span></a>
+<a href="lesson-topology.html">Topology <span class="s-tag">🔬</span></a>
+<a href="lesson-diff-geometry.html">Diff Geometry <span class="s-tag">🔬</span></a>
+<a href="lesson-game-theory.html">Game Theory <span class="s-tag">🔬</span></a>
+<a href="lesson-info-theory.html">Info Theory <span class="s-tag">🔬</span></a>
+<a href="lesson-measure-theory.html">Measure Theory <span class="s-tag">🔬</span></a>
+<a href="lesson-category-theory.html">Category Theory <span class="s-tag">🔬</span></a>
+<a href="lesson-set-theory.html">Set Theory &amp; Logic <span class="s-tag">🔬</span></a>
+<a href="lesson-functional-analysis.html">Functional Analysis <span class="s-tag">🔬</span></a>
+<a href="lesson-algebraic-topology.html" class="active" style="color:var(--text);font-weight:600">Algebraic Topology <span class="s-tag">🔬</span></a>
+<a href="#">Algebra <span class="s-tag">📖</span></a>
+<a href="#">Calculus <span class="s-tag">📖</span></a>
+<a href="#">Trigonometry <span class="s-tag">📖</span></a>
+<a href="#">Probability &amp; Stats <span class="s-tag">📖</span></a>
+<a href="#">Coordinate Geo <span class="s-tag">🎯</span></a>
+<a href="#">Vector &amp; 3D <span class="s-tag">🎯</span></a>
+<a href="#">Sets &amp; Relations <span class="s-tag">🎯</span></a>
+<a href="#">Reasoning <span class="s-tag">🎯</span></a>
+</div></div>
+<div class="main"><div class="lesson-body">
+<!-- layman-intro -->
+<section class="layman-intro" style="background:rgba(52,211,153,.06);border:1px solid rgba(52,211,153,.22);border-left:4px solid #34d399;border-radius:10px;padding:14px 16px;margin:14px 0">
+<div style="font-size:.76em;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#34d399;margin-bottom:6px">Start here — in plain words</div>
+<p>Algebraic topology studies shapes by attaching algebraic objects that stay the same under continuous deformations.</p>
+<ol>
+<li>Imagine a coffee mug and a donut: they can be stretched into each other without tearing, so they share the same “hole count.”</li>
+<li>It lets mathematicians tell spaces apart and solve geometric problems by doing algebra instead.</li>
+<li>Remember: spaces with different algebraic invariants cannot be continuously deformed into each other.</li>
+</ol>
+</section>
+
+<div style="display:flex;align-items:center;gap:8px;margin-bottom:16px"><span style="padding:2px 10px;border-radius:4px;background:rgba(244,114,182,.15);color:#f9a8d4;font-size:.75em;font-weight:700">🔬 Scientist</span><span style="font-size:.9em;color:var(--text-muted)">Pure mathematics — no exam syllabus</span></div>
+<h2>Algebraic Topology — Attaching Algebraic Invariants to Spaces</h2>
+<p style="font-size:.95em;color:var(--text-sec);margin-bottom:16px">Algebraic topology uses algebra to study topological spaces. It assigns algebraic objects — groups, rings, modules — to spaces in a way that's invariant under homeomorphism. This transforms geometric questions into algebraic ones. Two spaces are different if their algebraic invariants differ. The field began with Poincaré's 1895 Analysis Situs and has since grown into a vast web of connections between topology, algebra, and geometry.</p>
+<div class="quote-box"><div class="quote">"Algebraic topology is the art of turning topology into algebra and then solving the algebra."</div><div class="attribution">— Dennis Sullivan</div></div>
+
+<div class="section-label part1">Part 1</div>
+<h2>🔄 Homotopy and the Fundamental Group</h2>
+
+<div class="diagram-card">
+<svg viewBox="0 0 400 220" width="100%" height="auto" style="max-width:400px;display:block;margin:0 auto 12px;" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#34d399"/>
+    </marker>
+    <marker id="arrowhead-red" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#f87171"/>
+    </marker>
+  </defs>
+  <!-- Coffee mug -->
+  <g transform="translate(30, 30)">
+    <path d="M 0 80 Q 0 120 40 120 L 80 120 Q 120 120 120 80 L 120 20 Q 120 0 100 0 L 20 0 Q 0 0 0 20 Z" fill="none" stroke="#64748b" stroke-width="2"/>
+    <path d="M 120 30 Q 150 30 150 60 Q 150 90 120 90" fill="none" stroke="#64748b" stroke-width="2"/>
+    <circle cx="60" cy="100" r="20" fill="none" stroke="#34d399" stroke-width="2" stroke-dasharray="4 4"/>
+    <text x="60" y="145" text-anchor="middle" font-size="12" fill="#64748b">Coffee Mug</text>
+  </g>
+  <animateTransform attributeName="transform" type="translate" from="30,30" to="30,30" dur="2s" repeatCount="indefinite"/>
+  
+  <!-- Arrow between -->
+  <line x1="180" y1="110" x2="220" y2="110" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <text x="200" y="100" text-anchor="middle" font-size="14" fill="#34d399" font-weight="bold">≃</text>
+  <text x="200" y="130" text-anchor="middle" font-size="11" fill="#94a3b8">continuous deformation</text>
+  
+  <!-- Donut -->
+  <g transform="translate(250, 30)">
+    <ellipse cx="60" cy="100" rx="40" ry="30" fill="none" stroke="#64748b" stroke-width="2"/>
+    <ellipse cx="60" cy="100" rx="20" ry="15" fill="none" stroke="#34d399" stroke-width="2" stroke-dasharray="4 4"/>
+    <ellipse cx="60" cy="70" rx="40" ry="10" fill="none" stroke="#64748b" stroke-width="2"/>
+    <ellipse cx="60" cy="130" rx="40" ry="10" fill="none" stroke="#64748b" stroke-width="2"/>
+    <text x="60" y="145" text-anchor="middle" font-size="12" fill="#64748b">Donut (Torus)</text>
+  </g>
+  
+  <!-- Loop on donut -->
+  <g transform="translate(250, 30)">
+    <ellipse cx="60" cy="100" rx="20" ry="15" fill="none" stroke="#f87171" stroke-width="3" marker-end="url(#arrowhead-red)"/>
+    <text x="60" y="75" text-anchor="middle" font-size="11" fill="#f87171">loop = generator of π₁</text>
+  </g>
+</svg>
+<div class="diagram-caption">A coffee mug and a donut are homotopy equivalent — both have exactly one hole. The fundamental group π₁ captures this: π₁(mug) ≅ π₁(donut) ≅ ℤ.</div>
+</div>
+
+<div class="story-card">
+<div class="story-label">Loops and Deformations</div>
+<div class="story-title">The Fundamental Group — Detecting Holes via Loops</div>
+<div class="story-text">Two continuous maps f,g: X → Y are <strong>homotopic</strong> (f ≃ g) if one can be continuously deformed into the other. A <strong>homotopy</strong> is a map H: X×[0,1] → Y with H(x,0)=f(x), H(x,1)=g(x). The <strong>fundamental group</strong> π₁(X,x₀) has elements that are homotopy classes of loops (paths starting and ending at x₀). The group operation is concatenation of loops. For the circle S¹, π₁(S¹) ≅ ℤ — loops are classified by winding number. For S², π₁(S²) = 0 — every loop shrinks to a point (the sphere is simply connected). The fundamental group of the figure-8 is the free group on two generators F₂. The <strong>Seifert-van Kampen theorem</strong> computes π₁ of a union: if X = U ∪ V with U∩V path-connected, then π₁(X) is the amalgamated free product of π₁(U) and π₁(V) over π₁(U∩V). This is the main computational tool for fundamental groups.</div>
+<div class="story-moral">The fundamental group captures 1-dimensional holes — loops that can't be shrunk to a point.</div>
+</div>
+
+<div class="tip-box"><div class="tip-title">AHA! Moment</div><div class="tip-text">Think of a lasso on a donut: if you loop it through the hole, you can't pull it off without cutting the donut. That "stuckness" is exactly what π₁ measures — each integer in ℤ counts how many times your loop winds through the hole. On a sphere, every lasso slips off; π₁ = 0.</div></div>
+
+<div class="section-label part2">Part 2</div>
+<h2>🏗️ Covering Spaces — Unwinding the Structure</h2>
+
+<div class="diagram-card">
+<svg viewBox="0 0 400 280" width="100%" height="auto" style="max-width:400px;display:block;margin:0 auto 12px;" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrow-down" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#34d399"/>
+    </marker>
+  </defs>
+  <!-- Real line R covering S1 -->
+  <g transform="translate(50, 20)">
+    <!-- R line -->
+    <line x1="0" y1="0" x2="300" y2="0" stroke="#64748b" stroke-width="2"/>
+    <!-- Tick marks on R -->
+    <g stroke="#34d399" stroke-width="2">
+      <line x1="0" y1="-8" x2="0" y2="8"/>
+      <line x1="50" y1="-8" x2="50" y2="8"/>
+      <line x1="100" y1="-8" x2="100" y2="8"/>
+      <line x1="150" y1="-8" x2="150" y2="8"/>
+      <line x1="200" y1="-8" x2="200" y2="8"/>
+      <line x1="250" y1="-8" x2="250" y2="8"/>
+      <line x1="300" y1="-8" x2="300" y2="8"/>
+    </g>
+    <text x="0" y="-15" text-anchor="middle" font-size="12" fill="#34d399">0</text>
+    <text x="50" y="-15" text-anchor="middle" font-size="12" fill="#34d399">1</text>
+    <text x="100" y="-15" text-anchor="middle" font-size="12" fill="#34d399">2</text>
+    <text x="150" y="-15" text-anchor="middle" font-size="12" fill="#34d399">3</text>
+    <text x="250" y="-15" text-anchor="middle" font-size="12" fill="#34d399">n</text>
+    <text x="150" y="25" text-anchor="middle" font-size="13" fill="#64748b" font-weight="bold">ℝ (universal cover)</text>
+    
+    <!-- Arrows down to S1 -->
+    <g stroke="#f87171" stroke-width="1.5" marker-end="url(#arrow-down)">
+      <line x1="25" y1="10" x2="100" y2="80"/>
+      <line x1="75" y1="10" x2="100" y2="80"/>
+      <line x1="125" y1="10" x2="100" y2="80"/>
+      <line x1="175" y1="10" x2="100" y2="80"/>
+      <line x1="225" y1="10" x2="100" y2="80"/>
+      <line x1="275" y1="10" x2="100" y2="80"/>
+    </g>
+    
+    <!-- Circle S1 -->
+    <circle cx="100" cy="130" r="40" fill="none" stroke="#64748b" stroke-width="2"/>
+    <circle cx="100" cy="130" r="40" fill="none" stroke="#34d399" stroke-width="2" stroke-dasharray="4 4" stroke-dashoffset="0">
+      <animate attributeName="stroke-dashoffset" from="0" to="251" dur="4s" repeatCount="indefinite"/>
+    </circle>
+    <text x="100" y="190" text-anchor="middle" font-size="13" fill="#64748b" font-weight="bold">S¹ (base space)</text>
+    <text x="100" cy="210" text-anchor="middle" font-size="11" fill="#f87171">p(t) = e²πⁱᵗ</text>
+    
+    <!-- Deck transformation -->
+    <text x="320" y="0" text-anchor="middle" font-size="12" fill="#f87171" transform="rotate(-90, 320, 0)">Deck transform: t ↦ t+1</text>
+  </g>
+</svg>
+<div class="diagram-caption">The real line ℝ covers the circle S¹ via p(t) = e²πⁱᵗ. Each integer n ∈ ℤ maps to the same point on S¹ — the fiber p⁻¹(x) ≅ ℤ. The deck transformation group (t ↦ t+1) is exactly π₁(S¹) ≅ ℤ.</div>
+</div>
+
+<div class="story-card">
+<div class="story-label">The Universal Cover</div>
+<div class="story-title">Covering Spaces — When a Space Unrolls Into Its Universal Version</div>
+<div class="story-text">A <strong>covering space</strong> of X is a space X̃ with a map p: X̃ → X such that every point x ∈ X has a neighborhood U evenly covered by p (p⁻¹(U) is a disjoint union of copies of U). The circle S¹ is covered by ℝ via p(t) = e²πⁱᵗ. The universal cover of the torus is ℝ². Covering spaces are intimately tied to the fundamental group: for reasonable spaces, connected coverings correspond to subgroups of π₁. The <strong>universal cover</strong> X̃ is the simply connected covering (π₁(X̃) = 0). The deck transformation group of the universal cover is π₁(X). The lifting criterion: a map f: Y → X lifts to X̃ iff f_*(π₁(Y)) ⊆ p_*(π₁(X̃)). This connects covering space theory to Galois theory — the analogy is precise and leads to the <strong>étale fundamental group</strong> in algebraic geometry.</div>
+<div class="story-moral">Covering spaces unwind the holes of a space into a simply connected version — the fundamental group acts as symmetries of the unrolling.</div>
+</div>
+
+<div class="tip-box"><div class="tip-title">AHA! Moment</div><div class="tip-text">Imagine unwinding a spring: the spring is S¹, the straight wire is ℝ. Every point on the spring corresponds to infinitely many points on the wire (one per coil). The fundamental group π₁(S¹) = ℤ counts which coil you're on. The universal cover "unrolls" all holes so nothing gets stuck — it's simply connected.</div></div>
+
+<div class="section-label part3">Part 3</div>
+<h2>🧮 Homology — Counting Holes Algebraically</h2>
+
+<div class="diagram-card">
+<svg viewBox="0 0 400 260" width="100%" height="auto" style="max-width:400px;display:block;margin:0 auto 12px;" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrow-boundary" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#f87171"/>
+    </marker>
+  </defs>
+  <!-- 2-simplex (triangle) -->
+  <g transform="translate(50, 30)">
+    <polygon points="100,10 180,100 20,100" fill="rgba(52,211,153,0.1)" stroke="#34d399" stroke-width="2"/>
+    <text x="100" y="60" text-anchor="middle" font-size="14" fill="#34d399">σ (2-simplex)</text>
+    
+    <!-- Boundary arrows -->
+    <g stroke="#f87171" stroke-width="2" marker-end="url(#arrow-boundary)">
+      <line x1="100" y1="15" x2="140" y2="55"/>   <!-- top to right -->
+      <line x1="160" y1="90" x2="60" y2="90"/>    <!-- right to left -->
+      <line x1="60" y1="90" x2="100" y2="15"/>    <!-- left to top -->
+    </g>
+    <text x="140" y="40" font-size="11" fill="#f87171">∂₁</text>
+    <text x="100" y="105" font-size="11" fill="#f87171">∂₂</text>
+    <text x="40" y="40" font-size="11" fill="#f87171">∂₀</text>
+    
+    <text x="100" y="130" text-anchor="middle" font-size="12" fill="#64748b">∂₂(σ) = ∂₁ - ∂₂ + ∂₀ (alternating sum of edges)</text>
+    <text x="100" y="150" text-anchor="middle" font-size="12" fill="#64748b">∂₁∘∂₂ = 0  (boundary of boundary is zero)</text>
+  </g>
+  
+  <!-- Chain complex diagram -->
+  <g transform="translate(50, 180)">
+    <text x="0" y="0" font-size="12" fill="#64748b">Chain complex:  ... → C₂ → C₁ → C₀ → 0</text>
+    <text x="0" y="20" font-size="12" fill="#34d399">Zₙ = ker ∂ₙ  (cycles = loops with no boundary)</text>
+    <text x="0" y="40" font-size="12" fill="#f87171">Bₙ = im ∂ₙ₊₁ (boundaries = boundaries of higher simplices)</text>
+    <text x="0" y="60" font-size="13" font-weight="bold" fill="#64748b">Hₙ = Zₙ / Bₙ  (holes = cycles modulo boundaries)</text>
+  </g>
+</svg>
+<div class="diagram-caption">A 2-simplex σ and its boundary ∂σ. The boundary map ∂ takes an n-simplex to the alternating sum of its (n−1)-faces. The key identity ∂∘∂ = 0 means "the boundary of a boundary is empty" — this makes homology well-defined.</div>
+</div>
+
+<div class="story-card">
+<div class="story-label">The Groups Hₙ</div>
+<div class="story-title">Homology — Holes of Any Dimension</div>
+<div class="story-text">While the fundamental group detects 1-dimensional holes, <strong>homology groups</strong> Hₙ(X) detect holes in every dimension. A <strong>singular n-simplex</strong> is a continuous map σ: Δⁿ → X from the standard n-simplex. The <strong>boundary map</strong> ∂ₙ: Cₙ → C_{n−1} sends an n-simplex to the alternating sum of its (n−1)-dimensional faces. The <strong>singular chain complex</strong> is ... → C₂ → C₁ → C₀ → 0 with ∂_{n−1}∘∂ₙ = 0. Define cycles Zₙ = ker ∂ₙ, boundaries Bₙ = im ∂_{n+1}. The nth <strong>homology group</strong> Hₙ(X) = Zₙ / Bₙ captures n-dimensional cycles modulo boundaries. H₀ counts path components. H₁ is the abelianization of π₁. For a surface of genus g, H₁ ≅ ℤ²ᵍ. The <strong>Euler characteristic</strong> χ = Σ (−1)ⁿ rank(Hₙ). <strong>Cellular homology</strong> computes Hₙ from a CW structure — it's much more computable than singular homology. For a CW complex with cₙ n-cells, χ = Σ (−1)ⁿ cₙ.</div>
+<div class="story-moral">Homology groups detect holes in every dimension — they're abelian, computable, and functorial.</div>
+</div>
+
+<div class="tip-box"><div class="tip-title">AHA! Moment</div><div class="tip-text">Think of a hollow sphere (S²). A rubber band (1-cycle) slips off — no 1D hole, so H₁ = 0. But a balloon skin (2-cycle) encloses a void — that's a 2D hole! H₂(S²) ≅ ℤ counts this void. Homology generalizes "hole counting" to all dimensions: H₀ = components, H₁ = loops, H₂ = voids, H₃ = 3D cavities, etc.</div></div>
+
+<div class="section-label part4">Part 4</div>
+<h2>🌌 Cohomology and Poincaré Duality</h2>
+
+<div class="diagram-card">
+<svg viewBox="0 0 400 280" width="100%" height="auto" style="max-width:400px;display:block;margin:0 auto 12px;" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrow-dual" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#f472b6"/>
+    </marker>
+  </defs>
+  <!-- Torus with two cycles -->
+  <g transform="translate(50, 30)">
+    <!-- Torus as square with identifications -->
+    <rect x="0" y="0" width="150" height="150" fill="none" stroke="#64748b" stroke-width="2"/>
+    <!-- a-cycle (meridian) -->
+    <line x1="75" y1="0" x2="75" y2="150" stroke="#34d399" stroke-width="3" marker-end="url(#arrow-dual)"/>
+    <text x="85" y="75" font-size="13" fill="#34d399" font-weight="bold">a</text>
+    <!-- b-cycle (longitude) -->
+    <line x1="0" y1="75" x2="150" y2="75" stroke="#f87171" stroke-width="3" marker-end="url(#arrow-dual)"/>
+    <text x="75" y="65" font-size="13" fill="#f87171" font-weight="bold">b</text>
+    
+    <text x="75" y="170" text-anchor="middle" font-size="12" fill="#64748b">Torus T² = S¹ × S¹</text>
+    <text x="75" y="190" text-anchor="middle" font-size="11" fill="#94a3b8">a and b intersect at one point</text>
+    
+    <!-- Cup product -->
+    <text x="75" y="215" text-anchor="middle" font-size="13" fill="#f472b6" font-weight="bold">a ⌣ b ∈ H²(T²) ≅ ℤ</text>
+    <text x="75" y="235" text-anchor="middle" font-size="11" fill="#94a3b8">Cup product = algebraic intersection number</text>
+    
+    <!-- Poincaré duality table -->
+    <g transform="translate(220, 30)">
+      <text x="0" y="0" font-size="12" fill="#64748b" font-weight="bold">Poincaré Duality on T² (n=2)</text>
+      <table style="font-size:11px;color:#64748b;font-family:monospace" x="0" y="20">
+        <tr><td>H⁰ ≅ ℤ</td><td>←→</td><td>H₂ ≅ ℤ</td></tr>
+        <tr><td>H¹ ≅ ℤ²</td><td>←→</td><td>H₁ ≅ ℤ²</td></tr>
+        <tr><td>H² ≅ ℤ</td><td>←→</td><td>H₀ ≅ ℤ</td></tr>
+      </table>
+      <text x="0" y="100" font-size="11" fill="#f472b6">Hᵏ ≅ H_{2−k} — dimensions flip!</text>
+    </g>
+  </g>
+</svg>
+<div class="diagram-caption">On the torus, the two generating 1-cycles a (meridian) and b (longitude) intersect once. Their cup product a ⌣ b generates H²(T²) ≅ ℤ. Poincaré duality pairs Hᵏ with H_{n−k} — it's a perfect pairing via intersection/cup product.</div>
+</div>
+
+<div class="story-card">
+<div class="story-label">The Dual Perspective</div>
+<div class="story-title">Cohomology — Cup Products and the Structure of Space</div>
+<div class="story-text"><strong>Cohomology</strong> Hⁿ(X) is the dual of homology: Hⁿ(X) = Hom(Hₙ(X), ℤ) (with more nuance). But cohomology has extra structure that homology lacks: the <strong>cup product</strong> ⌣: Hᵖ × H^q → H^{p+q}, making the cohomology of a space into a <strong>graded ring</strong>. The cup product captures how holes interact — it's the algebraic version of intersection of cycles. <strong>Poincaré duality</strong> says for a closed oriented n-manifold M, Hᵏ(M) ≅ H_{n−k}(M). For a surface of genus g, H₀ ≅ ℤ, H₁ ≅ ℤ²ᵍ, H₂ ≅ ℤ, and Poincaré duality pairs H¹ with H₁. The <strong>Künneth formula</strong> computes Hₙ(X×Y) from Hₚ(X) and H_q(Y). <strong>Leray-Serre spectral sequences</strong> compute cohomology of fiber bundles. Modern algebraic topology extends these ideas to extraordinary cohomology theories like K-theory (vector bundles) and cobordism. The <strong>Atiyah-Singer index theorem</strong> connects the analysis of elliptic operators on a manifold to its topology — one of the deepest results of 20th-century mathematics.</div>
+<div class="story-moral">Cohomology rings and Poincaré duality give a complete algebraic picture of a manifold's topology — the cup product tells us how cycles intersect.</div>
+</div>
+
+<div class="tip-box"><div class="tip-title">AHA! Moment</div><div class="tip-text">Homology asks "what cycles exist?" Cohomology asks "what functions measure cycles?" The cup product lets you multiply these measuring functions: if α measures a-cycle and β measures b-cycle, then α ⌣ b measures their intersection. On a closed oriented manifold, Poincaré duality says every k-dimensional hole has a dual (n−k)-dimensional hole — they're partners in a perfect dance.</div></div>
+
+<div class="section-divider"></div>
+<h2 style="margin-top:0">🎯 Practice — Check Your Algebraic Topology Intuition</h2>
+<p style="color:var(--text-sec);margin-bottom:16px">These puzzles build algebraic topology intuition.</p>
+<div id="practice-qs"></div>
+<div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary">🔄 Reset All</button>← Back to Math Map</div>
+<!-- course-addon:start -->
+<h3>Higher Homotopy Groups and the Hurewicz Theorem</h3>
+<p>The fundamental group π₁(X, x₀) captures only 1-dimensional holes. For n ≥ 2, the higher homotopy groups πₙ(X, x₀) are defined as homotopy classes of maps (Sⁿ, s₀) → (X, x₀) where Sⁿ is the n-sphere with basepoint s₀. Unlike π₁, all higher homotopy groups are abelian — the Eckmann-Hilton argument shows that the two natural compositions (horizontal and vertical concatenation of n-cubes) coincide and are commutative. The groups πₙ(Sⁿ) ≅ ℤ for all n ≥ 1, generated by the identity map. However, πₙ(Sᵏ) for n > k are notoriously complex: π₃(S²) ≅ ℤ (the Hopf fibration), π₄(S³) ≅ ℤ/2, π₅(S³) ≅ ℤ/2, and the stable homotopy groups of spheres πₙ₊ₖ(Sⁿ) for large n form one of the central computational challenges of algebraic topology.</p>
+<p>The Hurewicz theorem provides the fundamental bridge between homotopy and homology. For a path-connected space X, the Hurewicz homomorphism h: πₙ(X) → Hₙ(X) sends a homotopy class [f: Sⁿ → X] to the image of the fundamental class [Sⁿ] under f_*: Hₙ(Sⁿ) → Hₙ(X). The theorem states: if X is (n−1)-connected (i.e., πᵢ(X) = 0 for i < n), then h is an isomorphism for i = n and an epimorphism for i = n+1. In particular, for a simply connected space, π₂(X) ≅ H₂(X) and π₃(X) → H₃(X) is surjective. This allows computation of low-dimensional homotopy groups via homology, which is often more tractable. The relative Hurewicz theorem extends this to pairs (X, A) and is essential for the proof of the Whitehead theorem: a map between simply connected CW complexes inducing isomorphisms on all homotopy groups is a homotopy equivalence.</p>
+<p>Postnikov towers decompose a space into its homotopy groups. A Postnikov tower for X is a sequence of spaces Xₙ with maps X → Xₙ inducing isomorphisms on πᵢ for i ≤ n and πᵢ(Xₙ) = 0 for i > n. Each stage Xₙ is obtained from Xₙ₋₁ by attaching cells of dimension ≥ n+2 to kill higher homotopy groups. The k-invariants (Postnikov invariants) are cohomology classes in Hⁿ⁺¹(Xₙ₋₁; πₙ(X)) that classify the fibration Xₙ → Xₙ₋₁. This reduces the classification of homotopy types to algebraic data: a sequence of groups πₙ and k-invariants. For simply connected spaces of finite type, this gives a complete algebraic model.</p>
+
+
+<h3>Fibrations, Cofibrations, and the Long Exact Sequence of Homotopy Groups</h3>
+<p>A fibration in the sense of Serre is a map p: E → B with the homotopy lifting property for all CW complexes: given a homotopy H: X × I → B and a lift of H₀: X → E, there exists a lift H̃: X × I → E extending the given lift. The fiber F = p⁻¹(b₀) over a basepoint b₀ ∈ B sits in a long exact sequence of homotopy groups: ... → πₙ₊₁(B) → πₙ(F) → πₙ(E) → πₙ(B) → πₙ₋₁(F) → ... This is the primary tool for computing homotopy groups of total spaces from fibers and bases, or vice versa. The connecting homomorphism πₙ₊₁(B) → πₙ(F) sends a map (Dⁿ⁺¹, ∂Dⁿ⁺¹) → (B, b₀) to the restriction of its lift to ∂Dⁿ⁺¹ ≅ Sⁿ, which lands in F.</p>
+<p>Classic examples: the path-loop fibration ΩX → PX → X where PX is the space of paths starting at x₀ (contractible) and ΩX is the loop space. This gives πₙ(ΩX) ≅ πₙ₊₁(X). The Hopf fibrations S¹ → S³ → S², S³ → S⁷ → S⁴, S⁷ → S¹⁵ → S⁸ arise from division algebras (ℂ, ℍ, 𝕆) and yield π₃(S²) ≅ ℤ, π₇(S⁴) ≅ ℤ ⊕ ℤ/12, etc. The fibration SO(n) → SO(n+1) → Sⁿ gives πₙ(SO(n+1)) ≅ πₙ(SO(n)) ⊕ πₙ(Sⁿ) for n ≥ 3, leading to Bott periodicity: πₖ₊₈(O) ≅ πₖ(O) for the stable orthogonal group O = colim SO(n).</p>
+<p>Cofibrations are the dual notion: a map i: A → X with the homotopy extension property. The mapping cone Cᵢ = X ∪ᵢ CA gives a cofibration sequence A → X → Cᵢ → ΣA → ΣX → ... where Σ is suspension. This induces a long exact sequence in homology and, for simply connected spaces, in homotopy. The Puppe sequence extends this to an infinite sequence of cofibrations. Fibrations and cofibrations form a model category structure on topological spaces (Quillen), where weak equivalences are weak homotopy equivalences. This abstract framework underlies modern homotopy theory and allows the construction of derived functors like Ext and Tor in topological contexts.</p>
+
+<div class="example-box">
+<div class="ex-title">Worked Computation: π₃(S²) via the Hopf Fibration</div>
+<div class="ex-text">Use the Hopf fibration S¹ → S³ → S² to compute π₃(S²).</div>
+<div class="ex-soln">The Hopf fibration is a fiber sequence S¹ → S³ → S². The long exact sequence in homotopy gives: ... → π₃(S¹) → π₃(S³) → π₃(S²) → π₂(S¹) → π₂(S³) → ... Since S¹ is a K(ℤ,1), πₙ(S¹) = 0 for n ≥ 2. Thus π₃(S¹) = 0 and π₂(S¹) = 0. Also π₂(S³) = 0 (S³ is 2-connected). The sequence reduces to 0 → π₃(S³) → π₃(S²) → 0. Since π₃(S³) ≅ ℤ (generated by the identity), the map is an isomorphism. Therefore π₃(S²) ≅ ℤ. The generator corresponds to the Hopf map η: S³ → S², which has Hopf invariant 1.</div>
+</div>
+
+<div class="tip-box">
+<div class="tip-title">Exam Strategy: Long Exact Sequences</div>
+<div class="tip-text">When a fibration F → E → B appears, immediately write the long exact sequence of homotopy groups. Identify which terms vanish (e.g., πₙ(S¹)=0 for n≥2, πₙ(Sᵏ)=0 for n&lt;k). The connecting homomorphism often gives the only nontrivial map. For spheres, remember πₙ(Sⁿ)=ℤ and πₙ(Sᵏ)=0 for n&lt;k. The Hopf fibrations S¹→S³→S², S³→S⁷→S⁴, S⁷→S¹⁵→S⁸ are the only sphere fibrations with sphere fibers and total spaces (Adams' theorem).&lt;/div&gt;
+</div>
+
+
+<h3>Spectral Sequences — The Serre Spectral Sequence</h3>
+<p>Spectral sequences are the computational engine of modern algebraic topology. A spectral sequence is a sequence of differential graded modules (Eʳ, dʳ) with dʳ of bidegree (r, 1−r) such that Eʳ⁺¹ = H(Eʳ, dʳ). The Serre spectral sequence applies to a fibration F → E → B with B a path-connected CW complex and the action of π₁(B) on H*(F) trivial (e.g., B simply connected). It has E₂-page E₂<sup>p,q</sup> = Hᵖ(B; H^q(F)) converging to H<sup>p+q</sup>(E). The differentials dʳ: Eʳ<sup>p,q</sup> → Eʳ<sup>p+r, q−r+1</sup> measure the failure of cohomology classes on the base to lift to the total space, or the obstruction to extending classes from the fiber.</p>
+<p>The filtration on E comes from the preimages of the skeleta of B: Fₚ = p⁻¹(B⁽ᵖ⁾). The associated graded pieces are H*(Fₚ, Fₚ₋₁) ≅ H*(B⁽ᵖ⁾, B⁽ᵖ⁻¹⁾; H*(F)) ≅ Cᵖ(B; H*(F)), giving the E₁-page. The E₂-page is the cohomology of this complex, i.e., H*(B; H*(F)). Convergence means there is a filtration on H*(E) whose associated graded is E_∞. The edge homomorphisms give the restriction H*(E) → H*(F) (q-axis) and the map H*(B) → H*(E) induced by a section (p-axis), when a section exists.</p>
+<p>Applications: The Serre spectral sequence computes H*(ΩX) from the path-loop fibration ΩX → PX → X, yielding the loop space homology. For the Hopf fibration S¹ → S³ → S², E₂<sup>p,q</sup> = Hᵖ(S²; H^q(S¹)) has nonzero entries only at (0,0), (0,1), (2,0), (2,1). The differential d₂: E₂<sup>0,1</sup> → E₂<sup>2,0</sup> must be an isomorphism for convergence to H*(S³) (which is ℤ in degrees 0 and 3). This identifies the generator of H²(S²) as the transgression of the generator of H¹(S¹). The Leray-Serre spectral sequence generalizes to homology with local coefficients when π₁(B) acts nontrivially on H*(F). The Eilenberg-Moore spectral sequence computes H*(F) from H*(E) and H*(B) when E → B is a principal fibration.</p>
+
+
+<h3>Characteristic Classes of Vector Bundles</h3>
+<p>Characteristic classes measure the twisting of a vector bundle ξ: E → B. They are cohomology classes in H*(B) that are natural under pullback: f* c(ξ) = c(f*ξ). For real vector bundles, the Stiefel-Whitney classes wᵢ(ξ) ∈ Hⁱ(B; ℤ/2) are defined via the Thom isomorphism and the Wu formula. The total Stiefel-Whitney class w = 1 + w₁ + w₂ + ... satisfies w(ξ ⊕ η) = w(ξ) ⌣ w(η) (Whitney sum formula). The first class w₁ detects orientability: w₁(ξ) = 0 iff ξ is orientable. The second class w₂ detects spin structures: a manifold is spin iff w₂(TM) = 0. For the tangent bundle of ℝPⁿ, w(TℝPⁿ) = (1 + a)ⁿ⁺¹ where a generates H¹(ℝPⁿ; ℤ/2).</p>
+<p>For complex vector bundles, Chern classes cᵢ(ξ) ∈ H²ⁱ(B; ℤ) are defined via the splitting principle: any bundle splits as a sum of line bundles after pulling back to a suitable space (the flag bundle). The total Chern class c = 1 + c₁ + c₂ + ... satisfies c(ξ ⊕ η) = c(ξ) ⌣ c(η). The top Chern class cₙ(ξ) is the Euler class of the underlying real 2n-bundle. For the tautological line bundle γ over ℂPⁿ, c₁(γ) = -x where x generates H²(ℂPⁿ; ℤ). The tangent bundle of ℂPⁿ has c(TℂPⁿ) = (1 + x)ⁿ⁺¹. Pontryagin classes pᵢ(ξ) ∈ H⁴ⁱ(B; ℤ) for real bundles are defined by pᵢ(ξ) = (-1)ⁱ c₂ᵢ(ξ ⊗ ℂ). They capture the "complexified" twisting and appear in the Hirzebruch signature theorem: the signature of a 4k-manifold is ⟨Lₖ(p₁, ..., pₖ), [M]⟩ where Lₖ is the Hirzebruch L-polynomial.</p>
+<p>The Euler class e(ξ) ∈ Hⁿ(B; ℤ) for an oriented rank-n bundle is the obstruction to a nowhere-zero section. It satisfies e(ξ ⊕ η) = e(ξ) ⌣ e(η) and e(ξ) = 0 if ξ has a nonvanishing section. For the tangent bundle of a closed oriented manifold M, ⟨e(TM), [M]⟩ = χ(M) (Poincaré-Hopf). The Thom isomorphism H*(B) ≅ H<sup>*+n</sup>(E, E₀) (where E₀ is the complement of the zero section) gives the Thom class u ∈ Hⁿ(E, E₀) whose restriction to each fiber is the generator. The Euler class is the pullback of u by the zero section. The Gysin sequence for a sphere bundle S(ξ) → B relates H*(B) and H*(S(ξ)) via the Euler class.</p>
+
+
+<h3>K-Theory: Generalized Cohomology and Vector Bundle Classification</h3>
+<p>K-theory is a sophisticated generalized cohomology theory that provides powerful invariants for topological spaces, particularly in the context of vector bundles. Unlike ordinary cohomology, which is built from chain complexes of abelian groups, K-theory is constructed directly from the algebraic structure of vector bundles over a given space. The fundamental idea is to classify vector bundles up to stable isomorphism, meaning two bundles are considered equivalent if they become isomorphic after adding trivial bundles to both. This leads to the definition of the Grothendieck group K⁰(X) of a compact Hausdorff space X.</p>
+<p>For a compact Hausdorff space X, K⁰(X) is defined as the Grothendieck group completion of the set of isomorphism classes of complex vector bundles over X, under the operation of Whitney sum. Intuitively, K⁰(X) captures the "difference" between vector bundles. Elements of K⁰(X) are formal differences [E] - [F] of vector bundle isomorphism classes. This construction endows K⁰(X) with the structure of a commutative ring, where multiplication is given by the tensor product of vector bundles. The group K¹(X) is defined as K⁰(SX), where SX is the suspension of X, or more generally, as the group of stable homotopy classes of maps from X to the space of Fredholm operators. Together, K⁰ and K¹ form the foundation of topological K-theory.</p>
+<p>A cornerstone of K-theory is <strong>Bott periodicity</strong>, a remarkable theorem stating that K-theory is periodic with period two. Specifically, for a pointed space X, K̃ⁿ⁺²(X) ≅ K̃ⁿ(X), where K̃ denotes reduced K-theory. This means that all higher K-groups Kⁿ(X) can be expressed in terms of K⁰(X) and K¹(X). For complex K-theory, Kⁿ(X) ≅ K⁰(X) if n is even, and Kⁿ(X) ≅ K¹(X) if n is odd. For real K-theory, the periodicity is eight, leading to eight distinct K-groups. Bott periodicity is a deep result with profound implications, connecting K-theory to the topology of classical groups and providing a powerful computational tool.</p>
+<p>K-theory is intimately related to characteristic classes. The Chern character, ch: K⁰(X) → H*(X; ℚ), is a natural transformation that maps K-theory classes to rational cohomology classes. It is a ring homomorphism and an isomorphism after tensoring with ℚ, making K-theory a "rationalized" version of cohomology in some sense. The Chern character allows us to translate information from K-theory into the more familiar language of cohomology, and vice-versa. For a line bundle L, ch(L) = e<sup>c₁(L)</sup> = 1 + c₁(L) + c₁(L)²/2! + ..., where c₁(L) is the first Chern class. For a general vector bundle E, ch(E) is defined via the splitting principle. The Todd class, Td(E), is another important characteristic class that appears in the context of the Riemann-Roch theorem and the Atiyah-Singer Index Theorem.</p>
+<p>The <strong>Atiyah-Singer Index Theorem</strong> is one of the most celebrated results in 20th-century mathematics, linking topological invariants (K-theory classes, characteristic classes) to analytical invariants (the index of elliptic differential operators). It states that for an elliptic operator D on a compact manifold M, its analytical index (a number computed from the operator's properties) is equal to its topological index (a number computed from the characteristic classes of the manifold and the symbol of the operator, often involving K-theory). This theorem provides a powerful bridge between analysis, geometry, and topology, demonstrating the profound utility of K-theory in modern mathematics and physics, particularly in quantum field theory and string theory.</p>
+
+
+<h3>Bordism Theory: Classifying Manifolds Geometrically</h3>
+<p>Bordism theory offers a geometric approach to classifying manifolds, distinct from the algebraic invariants provided by homology or homotopy groups. Two closed n-dimensional manifolds M₀ and M₁ are said to be <strong>bordant</strong> if their disjoint union M₀ ⊔ M₁ forms the boundary of some (n+1)-dimensional manifold W. The manifold W is called a bordism between M₀ and M₁. If M₀ is bordant to M₁, we write M₀ ~ M₁. This relation is an equivalence relation, and the equivalence classes form an abelian group under disjoint union, known as the n-th <strong>bordism group</strong>, denoted Ωⁿ. Different versions of bordism exist depending on the additional structure imposed on the manifolds, such as orientability (oriented bordism Ωⁿ<sub>SO</sub>), framed manifolds (framed bordism Ωⁿ<sub>Fr</sub>), or manifolds with a stable trivialization of their tangent bundle (stable bordism).</p>
+<p>The structure of bordism groups is often complex, but they are deeply connected to other areas of algebraic topology. A fundamental result is <strong>Thom's theorem</strong>, which establishes an isomorphism between the oriented bordism groups Ωⁿ<sub>SO</sub> and the stable homotopy groups of the Thom space MSO(n). More generally, for a given structure G (e.g., SO for oriented, O for unoriented, U for complex), the bordism groups Ωⁿ<sub>G</sub> are isomorphic to the stable homotopy groups πⁿ(MG), where MG is the Thom spectrum associated with the structure G. This connection is crucial because it translates a geometric classification problem (bordism) into an algebraic one (stable homotopy groups), which can then be approached using spectral sequences and other tools of stable homotopy theory.</p>
+<p>A key insight in bordism theory is that characteristic numbers are bordism invariants. For an oriented n-manifold M, its Pontryagin numbers (products of Pontryagin classes evaluated on the fundamental class [M]) and Euler characteristic are invariants. Similarly, for an unoriented n-manifold, its Stiefel-Whitney numbers (products of Stiefel-Whitney classes evaluated on the fundamental class [M]) are invariants. A fundamental theorem by René Thom states that two oriented manifolds are bordant if and only if all their Pontryagin numbers and their Euler characteristic agree. For unoriented manifolds, two manifolds are bordant if and only if all their Stiefel-Whitney numbers agree. This means that these characteristic numbers provide a complete set of invariants for classifying manifolds up to bordism.</p>
+<p>The computation of bordism groups can be quite involved. For example, the unoriented bordism groups Ωⁿ<sub>O</sub> were computed by Thom, showing that they are polynomial rings over ℤ/2 generated by classes of projective spaces. The oriented bordism groups Ωⁿ<sub>SO</sub> are more complex, involving torsion and free parts. The study of bordism groups has led to significant advancements in understanding the structure of manifolds and their classification. For instance, the concept of bordism is central to the classification of exotic spheres (manifolds homeomorphic to standard spheres but not diffeomorphic), which are distinguished by their bordism properties and characteristic numbers. Bordism theory provides a powerful framework for understanding the global properties of manifolds by relating them to the boundaries of higher-dimensional manifolds, offering a unique perspective on geometric topology.</p>
+
+<div class="example-box">
+<div class="ex-title">Computing Bordism Invariants</div>
+<div class="ex-text">Consider the real projective plane ℙ²(ℝ). It is a closed, unoriented 2-manifold. Determine its Stiefel-Whitney numbers and explain their significance in unoriented bordism.</div>
+<div class="ex-soln">
+The Stiefel-Whitney classes wᵢ(M) ∈ Hⁱ(M; ℤ/2) are invariants of an unoriented manifold M. For ℙ²(ℝ), we know its cohomology ring H*(ℙ²(ℝ); ℤ/2) ≅ ℤ/2[x]/(x³), where x is the generator in H¹(ℙ²(ℝ); ℤ/2).
+The total Stiefel-Whitney class for ℙ²(ℝ) is given by w(ℙ²(ℝ)) = (1 + x)³.
+Expanding this, we get w(ℙ²(ℝ)) = 1 + 3x + 3x² + x³.
+Since we are in ℤ/2 cohomology, 3x = x and 3x² = x².
+So, w(ℙ²(ℝ)) = 1 + x + x² + x³.
+This implies:
+<ul>
+ <li>w₀(ℙ²(ℝ)) = 1</li>
+ <li>w₁(ℙ²(ℝ)) = x ∈ H¹(ℙ²(ℝ); ℤ/2)</li>
+ <li>w₂(ℙ²(ℝ)) = x² ∈ H²(ℙ²(ℝ); ℤ/2)</li>
+ <li>w₃(ℙ²(ℝ)) = x³ = 0 (since H³(ℙ²(ℝ); ℤ/2) = 0)</li>
+</ul>
+The Stiefel-Whitney numbers are obtained by taking products of these classes such that the total degree is equal to the dimension of the manifold (n=2 in this case), and then evaluating on the fundamental class [ℙ²(ℝ)] ∈ H₂(ℙ²(ℝ); ℤ/2).
+The possible products are:
+<ol>
+ <li>w₁²: ⟨w₁(ℙ²(ℝ)) ⌣ w₁(ℙ²(ℝ)), [ℙ²(ℝ)]⟩ = ⟨x ⌣ x, [ℙ²(ℝ)]⟩ = ⟨x², [ℙ²(ℝ)]⟩. Since x² is the generator of H²(ℙ²(ℝ); ℤ/2), this pairing is 1.</li>
+ <li>w₂: ⟨w₂(ℙ²(ℝ)), [ℙ²(ℝ)]⟩ = ⟨x², [ℙ²(ℝ)]⟩. This pairing is also 1.</li>
+</ol>
+Thus, the non-zero Stiefel-Whitney numbers for ℙ²(ℝ) are w₁² = 1 and w₂ = 1.
+Significance: According to Thom's theorem, two unoriented n-manifolds are bordant if and only if they have the same Stiefel-Whitney numbers. Since ℙ²(ℝ) has non-zero Stiefel-Whitney numbers, it is not bordant to the empty set (which has all numbers zero). This confirms that ℙ²(ℝ) is a non-bounding manifold in unoriented bordism. For instance, the torus T² has w(T²) = 1, so all its Stiefel-Whitney numbers are zero, meaning T² is bordant to the empty set (it bounds a solid torus). ℙ²(ℝ) is distinct from T² in unoriented bordism.
+</div>
+</div>
+
+<div class="tip-box">
+<div class="tip-title">Distinguishing Generalized Cohomology Theories</div>
+<div class="tip-text">When encountering generalized cohomology theories like K-theory or bordism, focus on their defining properties, the objects they classify (e.g., vector bundles for K-theory, manifolds for bordism), and their key theorems (e.g., Bott periodicity, Thom's theorem). Understand how they relate to ordinary cohomology (e.g., via Chern character or characteristic numbers). Examiners often test the conceptual understanding of what these theories measure and how their invariants are computed or interpreted.</div>
+</div>
+
+
+<h3>Morse Theory: Connecting Critical Points to Topology</h3>
+<p>Morse theory, developed by Marston Morse, is a powerful technique that bridges differential topology and algebraic topology. It provides a method to understand the topology of a smooth manifold by analyzing the critical points of a smooth function defined on it. The central idea is that the topology of a manifold can be built up by attaching "handles" at each critical point of a well-behaved function, and the homology groups of the manifold can be computed from the number of critical points of different types.</p>
+<p>A smooth function f: M → ℝ on a manifold M is called a <strong>Morse function</strong> if all its critical points are non-degenerate. A critical point p is where the gradient ∇f(p) = 0. It is non-degenerate if the Hessian matrix of f at p (the matrix of second partial derivatives) is non-singular. The <strong>index</strong> of a non-degenerate critical point p is the number of negative eigenvalues of the Hessian matrix at p. This index corresponds to the dimension of the "unstable manifold" at p, which is the space of directions in which f decreases most rapidly.</p>
+<p>The fundamental theorem of Morse theory states that if f is a Morse function on a compact manifold M, then the number of critical points of index k, denoted cₖ, is related to the Betti numbers bₖ(M) (the rank of the k-th homology group Hₖ(M; ℤ)) by the <strong>Morse inequalities</strong>:
+c₀ ≥ b₀
+c₁ ≥ b₁
+...
+cₙ ≥ bₙ
+And the alternating sum of the number of critical points equals the Euler characteristic of the manifold:
+χ(M) = Σ (-1)ᵏ cₖ = Σ (-1)ᵏ bₖ(M).</p>
+<p>These inequalities provide lower bounds for the number of critical points required for a given topology. If a manifold has a "perfect" Morse function, meaning cₖ = bₖ for all k, then the Morse inequalities become equalities, and the homology of the manifold is directly read off from the critical points. For example, a sphere Sⁿ has two critical points for a height function: a minimum (index 0) and a maximum (index n). Thus, c₀=1, cₙ=1, and all other cₖ=0. This perfectly matches the homology of Sⁿ: b₀=1, bₙ=1, and other bₖ=0, so χ(Sⁿ) = 1 + (-1)ⁿ.</p>
+<p>Morse theory also provides a geometric way to understand the structure of manifolds through <strong>handle decompositions</strong>. If f is a Morse function on M, then M can be constructed by starting with a manifold with boundary Mᵃ = f⁻¹((-∞, a]) and attaching k-handles at each critical point of index k. Specifically, if f has a single critical point of index k at level c, then M<sup>c+ε</sup> is obtained from M<sup>c-ε</sup> by attaching a k-handle. This process allows one to visualize the manifold's structure and its homology in terms of these attached handles. For instance, a 2-torus can be constructed by attaching one 0-handle (a disk), two 1-handles (cylinders), and one 2-handle (a disk) in a specific way, corresponding to c₀=1, c₁=2, c₂=1, which matches its homology b₀=1, b₁=2, b₂=1.</p>
+<p>Applications of Morse theory are widespread. It is used to prove the existence of geodesics on Riemannian manifolds, to study the topology of loop spaces, and to classify manifolds. For example, the h-cobordism theorem, a cornerstone of high-dimensional topology, relies heavily on Morse theory. It also forms the basis for Floer homology in symplectic geometry and plays a role in understanding the topology of algebraic varieties. The ability to translate topological questions into analytical ones about critical points makes Morse theory an indispensable tool in modern geometry and topology.</p>
+
+<h4>Common Traps in Advanced Algebraic Topology</h4>
+<ul>
+ <li>Confusing K-theory with ordinary cohomology: K-theory is a generalized cohomology theory based on vector bundles, not chain complexes. While related via the Chern character, they are distinct.</li>
+ <li>Misapplying Bott periodicity: Remember it's period 2 for complex K-theory (Kⁿ ≅ Kⁿ⁺²) and period 8 for real K-theory.</li>
+ <li>Assuming all manifolds are bordant to the empty set: Only manifolds with vanishing characteristic numbers (Pontryagin for oriented, Stiefel-Whitney for unoriented) are bordant to the empty set.</li>
+ <li>Forgetting the "stable" aspect of bordism groups: Bordism groups are often isomorphic to stable homotopy groups of Thom spectra, emphasizing their connection to stable phenomena.</li>
+ <li>Ignoring the "rational" aspect in rational homotopy theory: Results apply to homotopy groups tensored with ℚ, not necessarily the integral homotopy groups, which retain torsion information.</li>
+ <li>Confusing Sullivan's CDGAs with Quillen's DGLAs: While dual, understand which algebraic structure corresponds to which approach and their respective strengths.</li>
+ <li>Misinterpreting the index of a Morse critical point: The index is the number of negative eigenvalues of the Hessian, not simply the dimension of the manifold or the critical point's "level".</li>
+ <li>Assuming all Morse functions are "perfect": While ideal for computation, many Morse functions are not perfect, and the Morse inequalities provide bounds, not necessarily equalities, for general functions.</li>
+ <li>Overlooking the non-degeneracy condition for Morse functions: A critical point must be non-degenerate for the index to be well-defined and for Morse theory to apply directly.</li></ul>
+
+<h3>Intersection Cohomology and Poincaré Duality for Singular Spaces</h3>
+<p>Intersection cohomology, introduced by Goresky and MacPherson, restores Poincaré duality for singular algebraic or topological spaces. For a stratified pseudomanifold X of dimension n, one defines a perversity function p̄ assigning to each stratum of codimension c an integer p̄(c) satisfying p̄(2) = 0 and p̄(c) ≤ p̄(c+1) ≤ p̄(c)+1. The intersection chain complex IC̄_p̄(X) consists of chains that meet strata of codimension c in dimension at most dim(chain) − c + p̄(c). Its homology groups IH̄_p̄^k(X) are the intersection homology groups; cohomology is defined by dualising. The two extreme perversities are the zero perversity p̄₀(c)=0 (giving ordinary homology for a manifold) and the top perversity p̄_t(c)=c−2 (giving Borel–Moore homology). The fundamental theorem states that for any perversity p̄, there is a Poincaré duality isomorphism IH̄_p̄^k(X) ≅ IH̄<sub>p̄^∨</sub><sup>n−k</sup>(X) where p̄^∨ is the complementary perversity p̄^∨(c) = c−2−p̄(c). In particular, middle perversities (lower middle m̄(c)=⌊(c−2)/2⌋ and upper middle n̄(c)=⌈(c−2)/2⌉) are self‑dual up to a shift. Intersection cohomology carries a pure Hodge structure when X is a complex projective variety, and the decomposition theorem of Beilinson‑Bernstein‑Deligne‑Gabber asserts that the pushforward of the intersection complex under a proper map splits into a direct sum of shifted intersection complexes of subvarieties. This theorem underlies many results in the topology of algebraic maps, including the hard Lefschetz theorem for singular varieties. Intersection cohomology also appears in the geometric Langlands program and in the study of character sheaves. For exam purposes, one should be able to state the axioms of a perversity, describe the allowable chain conditions, and explain why ordinary homology fails Poincaré duality on a cone over a manifold (the cone point creates a stratum of codimension n+1 where the link has non‑trivial homology). The intersection cohomology of the cone is trivial in middle degrees, restoring duality.</p>
+
+<ul>
+<li>Confusing the Borel construction with the actual quotient X/G: the Borel construction is homotopy invariant, while X/G can have terrible homotopy type.</li>
+<li>Assuming the Adams spectral sequence always collapses at E₂: many differentials are non‑trivial and must be identified using Massey products or geometric input.</li>
+<li>Treating the Steenrod algebra as commutative: it is a non‑commutative Hopf algebra; Ext computations require careful handling of the algebra structure.</li>
+<li>Forgetting that intersection cohomology depends on the choice of perversity: different perversities give different groups, and only complementary perversities are dual.</li>
+<li>Misapplying the localisation theorem without inverting the appropriate Euler classes: the isomorphism holds only after localisation.</li>
+<li>Confusing stable homotopy groups of spheres with unstable homotopy groups: suspension is an isomorphism only in the stable range (Freudenthal suspension theorem).</li>
+<li>Neglecting the completion step in the Adams spectral sequence: the target is the p‑completed homotopy groups, not the integral groups.</li></ul>
+
+<h3>Topological Modular Forms and Elliptic Cohomology</h3>
+<p>Topological modular forms (TMF) is a connective spectrum whose homotopy groups are built from the ring of integral modular forms, providing a topological refinement of elliptic cohomology. The construction begins with the moduli stack M<sub>ell</sub> of elliptic curves over Spec ℤ, compactified to M̄<sub>ell</sub> by adding nodal cubics. The Goerss-Hopkins-Miller theorem produces a sheaf of E_∞ ring spectra O<sup>top</sup> on M̄<sub>ell</sub> (in the étale topology) whose global sections are TMF = Γ(M̄<sub>ell</sub>, O<sup>top</sup>). The homotopy groups πₖTMF are computable via the descent spectral sequence E₂<sup>s,t</sup> = H^s(M̄<sub>ell</sub>; ω<sup>⊗t/2</sup>) ⇒ π<sub>t-s</sub>TMF, where ω is the line bundle of invariant differentials. The E₂-page is the cohomology of M̄<sub>ell</sub> with coefficients in powers of ω; for t odd the cohomology vanishes. The ring of modular forms MF^* = ⊕ₖ H⁰(M̄<sub>ell</sub>; ω<sup>⊗k</sup>) maps to π<sub>2k</sub>TMF via the edge homomorphism; the cusp form Δ ∈ MF<sup>12</sup> maps to an element in π<sub>24</sub>TMF which is not invertible (TMF is connective). Inverting Δ gives the periodic version TMF[Δ<sup>-1</sup>] ≃ tmf, the non-connective topological modular forms, whose homotopy groups are the ring of modular forms over ℤ with Δ inverted. The string orientation σ: MString → TMF is a map of E_∞ ring spectra constructed by Ando-Hopkins-Rezk-Strickland; it refines the Witten genus, a genus MString_* → MF^* taking values in modular forms. The Witten genus of a string manifold vanishes if the manifold admits a metric of positive Ricci curvature (Stolz conjecture, proved in many cases). The homotopy groups of TMF have been computed through a range: πₖTMF for k ≤ 60 are known explicitly and exhibit rich torsion (2, 3, and 5-primary). At p=2, TMF<sub>(2)</sub> splits as a sum of copies of BP⟨2⟩ (the truncated Brown-Peterson spectrum at height 2); at p=3, it relates to the Morava E-theory E₂. The Adams-Novikov spectral sequence for TMF has E₂-page Ext<sub>Γ</sub>(MF^*, MF^*) where Γ is the Hopf algebroid of modular forms; this was used by Behrens and others to compute πₖTMF. TMF also carries an action of the group SL₂(ℤ) via the modular group action on M<sub>ell</sub>, and the homotopy fixed points under the congruence subgroup Γ₀(p) give the spectra TMF₀(p) used in the study of the K(2)-local sphere.</p>
+
+
+<h3>The Cobordism Hypothesis and Fully Extended Topological Quantum Field Theories</h3>
+<p>The cobordism hypothesis, conjectured by Baez–Dolan and proved by Lurie, classifies fully extended topological quantum field theories (TQFTs) valued in a symmetric monoidal (∞,n)-category <strong>C</strong>. A fully extended TQFT is a symmetric monoidal functor <strong>Z : Bord<sub>n</sub> → C</strong>, where <strong>Bord<sub>n</sub></strong> is the (∞,n)-category of n‑dimensional cobordisms. The hypothesis states that the space of such functors is equivalent to the space of fully dualizable objects of <strong>C</strong>. An object <strong>X ∈ C</strong> is fully dualizable if it admits duals at every level up to n; this means <strong>X</strong> has a dual <strong>X<sup>∨</sup></strong>, the evaluation and coevaluation maps have adjoints, and so on. For <strong>n = 2</strong>, a fully dualizable object in a symmetric monoidal 2‑category is precisely a Calabi–Yau object, and the resulting TQFT is a 2‑dimensional conformal field theory. For <strong>n = 3</strong>, the classification involves modular tensor categories and yields the Reshetikhin–Turaev TQFTs. In the stable homotopy setting, taking <strong>C = Sp</strong> (the ∞-category of spectra) with the smash product, the fully dualizable objects are precisely the finite spectra; the corresponding TQFTs are the invertible field theories classified by the Anderson dual of the sphere spectrum. The hypothesis also provides a conceptual proof of the Atiyah–Segal axioms for TQFTs and connects them to the cobordism groups <strong>Ω<sub>n</sub><sup>SO</sup></strong> and <strong>Ω<sub>n</sub><sup>Spin</sup></strong>. Recent work by Freed–Hopkins uses the cobordism hypothesis to relate anomaly cancellation in quantum field theory to the trivialization of certain invertible field theories, giving a topological interpretation of the Green–Schwarz mechanism.</p>
+
+<ul>
+<li>Confusing Bousfield localization with nilpotent completion: localization is a left adjoint, completion is a right adjoint; they agree only on nilpotent spectra.</li>
+<li>Assuming every <strong>E<sub>∞</sub></strong> ring spectrum is a commutative ring spectrum in the strict sense; the correct statement is that it is commutative up to all higher homotopies.</li>
+<li>Thinking the Dundas–Goodwillie–McCarthy theorem applies to arbitrary ring spectra; it requires connective ring spectra and a nilpotent extension.</li>
+<li>Believing that derived schemes are just schemes with a cotangent complex; the structure sheaf takes values in <strong>E<sub>∞</sub></strong> ring spectra, not merely in simplicial commutative rings.</li>
+<li>Overlooking the fully dualizable condition in the cobordism hypothesis: not every object in a symmetric monoidal (∞,n)-category yields a TQFT; duals must exist at every level.</li>
+<li>Mixing up the string orientation and the sigma orientation: the string orientation lands in connective <strong>TMF</strong>, while the sigma orientation lands in periodic <strong>tmf</strong> and inverts Δ.</li>
+<li>Assuming the fracture square holds for all spectra; it is valid for finite spectra and more generally for <strong>E</strong>-nilpotent spectra, but fails for arbitrary spectra.</li></ul>
+
+<h3>The Adams Spectral Sequence and the Role of the Ext Chart in Organizing Computations</h3>
+<p>An Ext chart (or Adams chart) is a graphical representation of the bigraded Ext groups Ext<sub>A</sub><sup>s,t</sup>(F<sub>p</sub>,F<sub>p</sub>) used as the E<sub>2</sub>-page of the Adams spectral sequence. The horizontal axis usually denotes the stem t‑s, the vertical axis the filtration s, and each dot represents a generator of Ext. Lines connecting dots indicate multiplication by h<sub>0</sub> (the Bockstein at odd primes, or Sq¹ at p = 2) or by other permanent cycles. The chart is produced by computer algebra systems such as the “ext” program of Bruner or the “Adams” package in Sage. Reading an Ext chart requires familiarity with the conventions: a dot at (s, t‑s) corresponds to a class in filtration s and stem t‑s; a vertical line of dots indicates a tower of h<sub>0</sub>-multiples; a diagonal line often indicates multiplication by h<sub>1</sub> or h<sub>2</sub>. Differential patterns are shown by arrows: a d<sub>r</sub> differential goes r steps up in filtration and r‑1 steps to the right in stem. Hidden extensions (e.g., a 2‑extension or 3‑extension) are indicated by curved lines or by labeling the target class with a bracket. The Ext chart for the 2‑primary Steenrod algebra up to stem 60 is a standard reference; it displays the famous “boomerang” pattern of the h<sub>i</sub> towers, the Mahowald invariant, and the periodic families detected by the image of J. For the 3‑primary case the chart is less regular but still organizes the computation of π<sub>*</sub><sup>S</sup> ⊗ Z<sub>(3)</sub>. In practice, a student should be able to locate a given class on the chart, read off its filtration and stem, identify possible differentials by looking for target classes in the correct bidegree, and recognise hidden extensions by the presence of lines that are not accounted for by multiplication. Mastery of Ext charts is essential for any serious work in stable homotopy theory.</p>
+
+
+<h3>The Farrell–Jones Isomorphism Conjecture and the Assembly Map in Algebraic K‑Theory</h3>
+<p>The Farrell–Jones conjecture, formulated in 1993 by F. Thomas Farrell and Lowell E. Jones, is a far‑reaching generalization of the Borel conjecture on the topological rigidity of aspherical manifolds. It asserts that for any group G and any ring R (with involution for L‑theory), the assembly map</p>
+<span>
+H_*^G(E<sub>VCYC</sub>G; K_R) → K_*(R[G])
+</span>
+<p>is an isomorphism. Here E<sub>VCYC</sub>G is the classifying space for the family of virtually cyclic subgroups of G, H_*^G denotes equivariant homology with coefficients in the algebraic K‑theory spectrum K_R, and K_*(R[G]) is the algebraic K‑theory of the group ring R[G]. The conjecture has two flavors: the K‑theoretic version (for K_*) and the L‑theoretic version (for the quadratic L‑groups L_*(R[G])). The assembly map is constructed by applying the equivariant homology theory to the projection E<sub>VCYC</sub>G → * and using the identification of the homology of a point with K_*(R[G]).</p>
+<p>The conjecture implies several fundamental results: the Whitehead group Wh(G) = K<sub>1</sub>(ℤ[G])/{±G} vanishes, the projective class group tilde{K}<sub>0</sub>(ℤ[G]) vanishes, and the Bass–Nil groups NK_*(R[G]) vanish. These vanishings are exactly the algebraic obstructions to the s‑cobordism theorem and the Borel conjecture. For a torsion‑free group G, the classifying space E<sub>VCYC</sub>G coincides with the universal cover EG, so the assembly map becomes H_*(BG; K_R) → K_*(R[G]), and the conjecture reduces to the statement that the algebraic K‑theory of the group ring is the homology of the classifying space with coefficients in the K‑theory of the coefficient ring — a "K‑theoretic Novikov conjecture".</p>
+<p>The Farrell–Jones conjecture is known for a wide class of groups: hyperbolic groups (Bartels–Lück–Reich, 2008), CAT(0) groups (Bartels–Lück, 2012), linear groups over fields (Wegner, 2015), and more generally for groups acting properly on finite‑dimensional CAT(0) spaces. The proofs use the machinery of controlled topology and the theory of flows on the boundary of the group. The conjecture remains open for general groups, but it is known to be inherited under free products, direct products, and directed colimits. A key technique is the "transitivity principle": if the conjecture holds for all subgroups in a family ℋ and for the group G with respect to ℋ, then it holds for G with respect to a larger family. The conjecture is also closely related to the Baum–Connes conjecture in operator K‑theory, which replaces algebraic K‑theory with the topological K‑theory of the reduced C^*‑algebra C^*_r(G). The two conjectures are linked by the assembly map for the algebraic K‑theory of the ring ℂ and the trace map to topological K‑theory.</p>
+
+
+<h3>Floer Homology and Symplectic Topology</h3>
+<p>Floer homology provides a powerful infinite-dimensional analogue of finite-dimensional Morse homology, designed to study symplectic manifolds and infinite-dimensional configuration spaces where standard Morse theory breaks down due to lack of compactness. Introduced by Andreas Floer, the theory constructs chain complexes whose generators are critical points of an action functional—such as periodic orbits of Hamiltonian vector fields or intersection points of Lagrangian submanifolds—and whose differential counts solutions to perturbed Cauchy-Riemann equations, commonly known as pseudoholomorphic curves. Let (W, ω) be a symplectic manifold, and consider the loop space LM equipped with the symplectic action functional whose critical points correspond to 1-periodic solutions of a time-dependent Hamiltonian vector field. The gradient flow equations for this functional are the nonlinear Cauchy-Riemann equations on a cylinder, and the moduli spaces of solutions with specific energy bounds form compactified manifolds with boundaries whose codimension-one strata correspond to broken trajectories.</p>
+<div class="example-box"><div class="ex-title">Analytical Integration via Symplectic Geometry</div><div class="ex-text">Calculate the rank contribution to Hamiltonian Floer homology for a non-degenerate Hamiltonian on a compact, monotone symplectic manifold where all periodic orbits are isolated, given that the Conley-Zehnder index shift across a generic cobordism trajectory is exactly 1.</div><div class="ex-soln">Step 1: Identify the chain complex generators as the 1-periodic orbits of the Hamiltonian vector field. Step 2: Assign a grading to each generator using the Conley-Zehnder index μ(γ) ∈ Z. Step 3: Define the boundary operator ∂ by counting rigid pseudoholomorphic cylinders connecting orbits γ_- and γ_+ with index difference μ(γ_+) - μ(γ_-) = 1. Step 4: Verify that ∂<sup>2</sup> = 0 by analyzing the ends of 2-dimensional moduli spaces of pseudoholomorphic strips. Step 5: Conclude that the differential lowers the grading by 1, and the resulting homology groups HF_*(H, ω) are invariant under Hamiltonian isotopies.</div></div>
+<div class="tip-box"><div class="tip-title">Mastering Spectral Invariants</div><div class="tip-text">When tackling problems involving symplectic capacities or Hamiltonian dynamics, always check whether the underlying manifold is monotone or exact. Exact symplectic manifolds require careful control over behavior at infinity using action filters, whereas closed compact manifolds allow the direct application of Stokes' theorem without boundary flux terms.</div></div>
+<p>Lagrangian Floer homology operates on a similar principle but focuses on pairs of Lagrangian submanifolds L<sub>0</sub>, L<sub>1</sub> intersecting transversally in a symplectic manifold W. The chain complex is generated by intersection points p ∈ L<sub>0</sub> ∩ L<sub>1</sub>, and the differential counts holomorphic strips in W with boundary conditions mapping the edges of the strip to L<sub>0</sub> and L<sub>1</sub>. The foundational difficulty in establishing this theory is bubbling analysis, where holomorphic spheres or disks bubble off during Gromov compactness limits, requiring monotonicity conditions or virtual perturbation techniques (such as Kuranishi structures) to achieve transversality. The resulting invariants resolve the Arnold conjecture regarding the minimum number of fixed points for Hamiltonian diffeomorphisms and provide deep structural insights into the Fukaya category, a central object in mirror symmetry.</p></div>
+<!-- course-addon:end --></div></div></div></div>
+
+<script>
+var practiceQs=[
+{id:22001,text:"🔄 π₁(S¹) is isomorphic to:",opts:[{l:"A",t:"0 (trivial)",c:false},{l:"B",t:"ℤ",c:true},{l:"C",t:"ℤ×ℤ",c:false},{l:"D",t:"F₂",c:false}],sol:"π₁(S¹) ≅ <strong>ℤ</strong>. Loops around the circle are classified by their winding number — how many times they go around."},
+{id:22002,text:"🔄 Two maps f,g: X→Y are homotopic if:",opts:[{l:"A",t:"They have the same image",c:false},{l:"B",t:"One can be continuously deformed into the other",c:true},{l:"C",t:"They're both continuous",c:false},{l:"D",t:"They agree on a dense set",c:false}],sol:"A <strong>homotopy</strong> H: X×[0,1]→Y with H(·,0)=f and H(·,1)=g is a continuous deformation between the two maps."},
+{id:22003,text:"🏗️ The universal cover of the circle S¹ is:",opts:[{l:"A",t:"S¹ itself",c:false},{l:"B",t:"ℝ",c:true},{l:"C",t:"ℝ²",c:false},{l:"D",t:"A point",c:false}],sol:"The universal cover of S¹ is <strong>ℝ</strong> via p(t)=e^{2πit}. Each integer translates to a full loop around the circle."},
+{id:22004,text:"🧮 H₀(X) counts:",opts:[{l:"A",t:"1-dimensional holes",c:false},{l:"B",t:"Path components",c:true},{l:"C",t:"2-dimensional holes",c:false},{l:"D",t:"The Euler characteristic",c:false}],sol:"H₀(X) ≅ ℤ^{c} where c is the number of <strong>path components</strong> of X. It detects disconnectedness."},
+{id:22005,text:"🧮 For a surface of genus g, H₁ ≅:",opts:[{l:"A",t:"ℤ",c:false},{l:"B",t:"ℤ^{g}",c:false},{l:"C",t:"ℤ^{2g}",c:true},{l:"D",t:"ℤ^{g²}",c:false}],sol:"For a closed orientable surface of genus g, H₁ ≅ <strong>ℤ^{2g}</strong> — there are 2g independent 1-dimensional cycles."},
+{id:22006,text:"🧮 The Euler characteristic of a torus is:",opts:[{l:"A",t:"2",c:false},{l:"B",t:"1",c:false},{l:"C",t:"0",c:true},{l:"D",t:"−2",c:false}],sol:"χ = rank(H₀) − rank(H₁) + rank(H₂) = 1 − 2 + 1 = <strong>0</strong>. For genus g: χ = 2−2g."},
+{id:22007,text:"🌌 Poincaré duality pairs Hᵏ with:",opts:[{l:"A",t:"H^{n−k}",c:false},{l:"B",t:"H_{n−k}",c:true},{l:"C",t:"Hⁿ",c:false},{l:"D",t:"π₁",c:false}],sol:"For a closed oriented n-manifold, <strong>Hᵏ ≅ H_{n−k}</strong>. Cohomology is dual to homology in complementary dimensions."},
+{id:22008,text:"🌌 The cup product makes cohomology into:",opts:[{l:"A",t:"A group",c:false},{l:"B",t:"A graded ring",c:true},{l:"C",t:"A vector space",c:false},{l:"D",t:"A homotopy group",c:false}],sol:"The cup product ⌣: Hᵖ×H^q→H^{p+q} gives cohomology the structure of a <strong>graded commutative ring</strong>."},
+{id:22009,text:"🔄 The Seifert-van Kampen theorem computes π₁ of:",opts:[{l:"A",t:"A product",c:false},{l:"B",t:"A union",c:true},{l:"C",t:"A quotient",c:false},{l:"D",t:"A covering space",c:false}],sol:"The Seifert-van Kampen theorem computes π₁(X) when X = U∪V with U∩V path-connected, as an <strong>amalgamated free product</strong>."},
+{id:22010,text:"🏗️ Coverings of X correspond to:",opts:[{l:"A",t:"Subspaces of X",c:false},{l:"B",t:"Subgroups of π₁(X)",c:true},{l:"C",t:"Homotopy classes",c:false},{l:"D",t:"Homology classes",c:false}],sol:"For reasonable spaces, connected covering spaces correspond to <strong>subgroups of the fundamental group</strong>. The universal cover corresponds to the trivial subgroup."},
+{id:22011,text:"🧮 H₁(X) is the abelianization of:",opts:[{l:"A",t:"H₀(X)",c:false},{l:"B",t:"π₁(X)",c:true},{l:"C",t:"H₂(X)",c:false},{l:"D",t:"The Euler characteristic",c:false}],sol:"H₁(X) is the <strong>abelianization of π₁(X)</strong>, denoted π₁/[π₁,π₁]. This is why H₁ is always abelian while π₁ may not be."},
+{id:22012,text:"🌌 The Atiyah-Singer index theorem connects:",opts:[{l:"A",t:"Homotopy and homology",c:false},{l:"B",t:"Analysis on manifolds to topology",c:true},{l:"C",t:"Algebra and geometry",c:false},{l:"D",t:"Galois theory and covering spaces",c:false}],sol:"The <strong>Atiyah-Singer index theorem</strong> says the analytic index of an elliptic operator equals a topological index computed from characteristic classes — one of the deepest results of the 20th century."}
+];
+var answered={},correctCount=0;
+function renderPractice(){var c=document.getElementById('practice-qs'),h='';for(var i=0;i<practiceQs.length;i++){var q=practiceQs[i],o='';for(var j=0;j<q.opts.length;j++){o+='<div role="button" tabindex="0" class="q-opt" data-qid="'+q.id+'" data-idx="'+j+'" onclick="selectOpt('+q.id+','+j+')">'+q.opts[j].l+'. '+q.opts[j].t+'</div>';}h+='<div class="q-card" id="q-'+q.id+'"><div class="q-num" style="font-size:.9em;color:var(--text-muted);margin-bottom:6px"><span>Question '+(i+1)+' of '+practiceQs.length+'</span></div><div class="q-text">'+q.text+'</div><div class="q-opts">'+o+'</div><div class="q-soln" id="soln-'+q.id+'"><strong>Answer: '+getCorrectLabel(q)+'</strong><br>'+q.sol+'</div><div class="q-result" id="result-'+q.id+'"></div></div>';}c.innerHTML=h;updateScore();}
+function getCorrectLabel(q){for(var i=0;i<q.opts.length;i++){if(q.opts[i].c)return q.opts[i].l+'. '+q.opts[i].t;}return '';}
+function selectOpt(qId,idx){if(answered[qId])return;answered[qId]=true;var q=practiceQs.filter(function(x){return x.id===qId})[0];var opts=document.querySelectorAll('#q-'+qId+' .q-opt');var isCorrect=q.opts[idx].c;for(var i=0;i<opts.length;i++)opts[i].classList.add('disabled');if(isCorrect){opts[idx].classList.add('correct');document.getElementById('result-'+qId).textContent='✅ Correct!';document.getElementById('result-'+qId).className='q-result correct';correctCount++;}else{opts[idx].classList.add('wrong');document.getElementById('result-'+qId).textContent='❌ Not quite. Read the solution!';document.getElementById('result-'+qId).className='q-result wrong';for(var i=0;i<q.opts.length;i++){if(q.opts[i].c)opts[i].classList.add('correct');}}document.getElementById('soln-'+qId).classList.add('show');updateScore();}
+function updateScore(){var t=Object.keys(answered).length;var el=document.getElementById('score-display');if(!el){el=document.createElement('div');el.id='score-display';el.style.cssText='font-size:.9em;color:var(--text-sec);margin-bottom:10px;padding:10px 14px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius)';document.getElementById('practice-qs').before(el);}el.innerHTML='<span style="font-weight:700">📊 Progress:</span> Attempted: '+t+'/'+practiceQs.length+' | ✅ Correct: '+correctCount+' | 🎯 Accuracy: '+(t>0?Math.round(correctCount/t*100):0)+'%';}
+function resetPractice(){if(!confirm('Reset all answers?'))return;answered={};correctCount=0;document.querySelectorAll('#practice-qs .q-opt').forEach(function(e){e.className='q-opt'});document.querySelectorAll('#practice-qs .q-soln').forEach(function(e){e.classList.remove('show')});document.querySelectorAll('#practice-qs .q-result').forEach(function(e){e.textContent='';e.className='q-result'});var el=document.getElementById('score-display');if(el)el.textContent='';renderPractice();}
+function toggleStep(header){var content=header.nextElementSibling;var arrow=header.querySelector('.arrow');if(content.classList.contains('open')){content.classList.remove('open');arrow.classList.remove('open');}else{content.classList.add('open');arrow.classList.add('open');}}
+renderPractice();
+</script><!-- vlymbooq-watermark --><style>#vlymbooq-mark{position:fixed;right:12px;bottom:10px;z-index:60;font:600 11px/1 Inter,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:rgba(242,230,208,.34);text-shadow:0 1px 2px rgba(0,0,0,.6);pointer-events:none;user-select:none}</style><div id="vlymbooq-mark" aria-hidden="true">vlymbooq</div><!-- owner-copy-unlock --><script>(function(){function unlock(){try{var raw=localStorage.getItem("sb_user");if(!raw)return false;var u=JSON.parse(raw);var email=String((u&&u.email)||(u&&u.user&&u.user.email)||"").toLowerCase();if(email!=="red835699@gmail.com")return false;if(!document.getElementById("owner-copy-unlock-style")){var st=document.createElement("style");st.id="owner-copy-unlock-style";st.textContent="body{-webkit-user-select:text!important;-moz-user-select:text!important;user-select:text!important;-webkit-touch-callout:default!important}";(document.head||document.documentElement).appendChild(st);}if(document.body&&document.body.hasAttribute("oncontextmenu"))document.body.removeAttribute("oncontextmenu");document.documentElement.classList.add("owner-copy-unlocked");return true;}catch(e){return false;}}function stop(e){if(document.documentElement.classList.contains("owner-copy-unlocked"))e.stopPropagation();}document.addEventListener("copy",stop,true);document.addEventListener("cut",stop,true);document.addEventListener("selectstart",stop,true);document.addEventListener("contextmenu",stop,true);if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",unlock);else unlock();setTimeout(unlock,1500);setTimeout(unlock,4000);})();</script>
+</body></html>

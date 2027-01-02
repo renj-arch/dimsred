@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Geometry — Shapes, Spaces &amp; Theorems | vlymbooq</title>
+    <meta name="description" content="Master Geometry for competitive exams. Lines & Angles, Triangles, Circles, Polygons, Mensuration, and 3D with story-driven intuition.">
+    <meta property="og:image" content="https://vlymbooq.qzz.io/logo.png">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" href="/logo.png">
+    <link rel="canonical" href="https://vlymbooq.qzz.io/lesson-geometry.html">
+    <style>
+        @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
+        *{margin:0;padding:0;box-sizing:border-box}
+        :root{--bg:#09090b;--bg-card:#111113;--bg-elevated:#0c0c0f;--border:rgba(255,255,255,.06);--text:#fafafa;--text-sec:#a1a1aa;--text-muted:#52525b;--purple:#a78bfa;--emerald:#34d399;--amber:#f59e0b;--red:#ef4444;--cyan:#22d3ee;--radius:12px;--radius-lg:16px}
+        body{font-family:Inter,-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+        a{color:var(--purple);text-decoration:none}
+        .nav{position:sticky;top:0;z-index:100;padding:14px 24px;background:rgba(9,9,11,.85);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+        .nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+        .brand{display:flex;align-items:center;gap:8px}
+        .brand-icon{width:28px;height:28px;border-radius:6px;flex-shrink:0}
+        .brand-text{font-weight:800;font-size:1.05em;background:linear-gradient(135deg,#6366f1,var(--emerald));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+        .nav-links{display:flex;gap:2px;align-items:center;flex-wrap:wrap}
+        .nav-links a{padding:7px 14px;border-radius:100px;font-size:.9em;font-weight:500;color:#a1a1aa;transition:all .2s;white-space:nowrap}
+        .nav-links a:hover{color:var(--text);background:rgba(255,255,255,.04)}
+        .nav-links a.active{color:var(--text);background:rgba(255,255,255,.06)}
+        .container{max-width:1000px;margin:0 auto;padding:24px}
+        .flex-row{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
+        .flex-row .main{grid-column:2;min-width:0}
+        .flex-row .side{grid-column:1;width:220px}.flex-row>*:not(.side):not(.main){grid-column:1 / -1;min-width:0}
+        @media(max-width:768px){.flex-row{grid-template-columns:1fr}.flex-row .side{width:100%}}
+        .sidebar-nav{position:sticky;top:72px}
+        .sidebar-nav a{display:block;padding:6px 10px;font-size:.9em;color:var(--text-sec);border-radius:6px;margin-bottom:2px}
+        .sidebar-nav a:hover,.sidebar-nav a.active{background:rgba(255,255,255,.04);color:var(--text)}
+        .sidebar-nav .s-title{font-size:.75em;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px;padding-left:10px;letter-spacing:.5px}
+        .lesson-body{padding:20px 0}
+        .lesson-body h2{font-size:1.5em;font-weight:900;margin:32px 0 12px;line-height:1.3}
+        .lesson-body h3{font-size:1.15em;font-weight:700;margin:20px 0 10px;color:var(--emerald)}
+        .lesson-body h4{font-size:1em;font-weight:600;margin:16px 0 8px;color:var(--purple)}
+        .main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.main p,.lesson-body p{color:var(--text-sec);font-size:.92em;line-height:1.7;margin-bottom:12px}
+        .main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.main ul,.lesson-body ul{padding-left:20px;color:var(--text-sec);font-size:1.02em;line-height:1.8;margin-bottom:12px}
+        .btn{padding:8px 20px;border-radius:100px;font-weight:600;font-size:.9em;border:none;cursor:pointer}
+        .btn-primary{background:rgba(167,139,250,.15);color:var(--purple)}
+        .btn-primary:hover{background:rgba(167,139,250,.25)}
+        .btn-success{background:rgba(52,211,153,.15);color:var(--emerald)}
+        .btn-success:hover{background:rgba(52,211,153,.25)}
+        @media print{.nav,.sidebar-nav{display:none!important}.container{padding:0}}
+
+        .story-card{background:linear-gradient(135deg,rgba(96,165,250,.06),rgba(167,139,250,.04));border:1px solid rgba(167,139,250,.12);border-radius:var(--radius-lg);padding:24px;margin:20px 0;position:relative;overflow:hidden}
+        .story-card::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:linear-gradient(180deg,var(--purple),var(--emerald));border-radius:0 2px 2px 0}
+        .story-card .story-label{font-size:.75em;font-weight:700;color:var(--purple);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+        .story-card .story-title{font-size:1.1em;font-weight:800;margin-bottom:8px}
+        .story-card .story-text{color:var(--text-sec);font-size:.9em;line-height:1.7}
+        .story-card .story-moral{background:rgba(52,211,153,.08);border-radius:8px;padding:10px 14px;margin-top:12px;font-size:.9em;color:var(--emerald);font-weight:600}
+
+        .insight-box{background:rgba(52,211,153,.04);border:1px solid rgba(52,211,153,.1);border-radius:var(--radius);padding:16px;margin:16px 0;text-align:center}
+        .insight-box .insight-label{font-size:.75em;font-weight:700;color:var(--emerald);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+        .insight-box .insight-text{font-size:1.05em;font-weight:600;line-height:1.5}
+        .insight-box .insight-sub{font-size:.9em;color:var(--text-muted);margin-top:4px}
+
+        .diagram-box{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;margin:16px 0;text-align:center;overflow:hidden}
+        .diagram-box svg{max-width:100%;height:auto;display:block;margin:0 auto}
+        .diagram-box .diagram-caption{font-size:.9em;color:var(--text-muted);margin-top:10px;line-height:1.5}
+
+        .step-reveal{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin:14px 0}
+        .step-reveal .step-header{display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none}
+        .step-reveal .step-number{width:28px;height:28px;border-radius:50%;background:rgba(167,139,250,.12);color:var(--purple);display:flex;align-items:center;justify-content:center;font-size:.9em;font-weight:700;flex-shrink:0}
+        .step-reveal .step-header .arrow{font-size:.75em;color:var(--text-muted);transition:transform .3s}
+        .step-reveal .step-header .arrow.open{transform:rotate(90deg)}
+        .step-reveal .step-content{display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--border);color:var(--text-sec);font-size:.9em;line-height:1.7}
+        .step-reveal .step-content.open{display:block}
+
+        .q-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:12px}
+        .q-card .q-text{font-size:.9em;margin-bottom:10px;line-height:1.6;font-weight:500}
+        .q-card .q-opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+        @media(max-width:500px){.q-card .q-opts{grid-template-columns:1fr}}
+        .q-card .q-opt{padding:8px 12px;border-radius:8px;border:1px solid var(--border);cursor:pointer;font-size:.9em;transition:all .15s;text-align:left}
+        .q-card .q-opt:hover{border-color:rgba(255,255,255,.15)}
+        .q-card .q-opt.correct{border-color:var(--emerald);background:rgba(52,211,153,.1)}
+        .q-card .q-opt.wrong{border-color:var(--red);background:rgba(239,68,68,.1);color:var(--red)}
+        .q-card .q-opt.disabled{pointer-events:none;opacity:.7}
+        .q-card .q-soln{display:none;margin-top:8px;padding:10px;background:rgba(167,139,250,.06);border-radius:8px;font-size:.9em;color:var(--text-sec);line-height:1.6}
+        .q-card .q-soln.show{display:block}
+        .q-card .q-soln strong{color:var(--emerald)}
+        .q-card .q-result{font-size:.9em;font-weight:600;margin-top:8px}
+        .q-card .q-result.correct{color:var(--emerald)}
+        .q-card .q-result.wrong{color:var(--red)}
+        .q-badge{display:inline-block;padding:2px 8px;border-radius:100px;font-size:.75em;font-weight:600;margin-bottom:6px}
+        .q-badge.easy{background:rgba(52,211,153,.1);color:var(--emerald)}
+        .q-badge.medium{background:rgba(245,158,11,.1);color:var(--amber)}
+        .q-badge.hard{background:rgba(239,68,68,.1);color:var(--red)}
+
+        @keyframes fade-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+        @keyframes slide-up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+        .fade-in{animation:fade-in .5s ease forwards}
+        .slide-up{animation:slide-up .6s ease forwards}
+
+        .progress-tracker{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap}
+        .progress-tracker .p-step{display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:100px;font-size:.75em;border:1px solid var(--border);color:var(--text-muted);transition:all .3s}
+        .progress-tracker .p-step.done{border-color:var(--emerald);color:var(--emerald);background:rgba(52,211,153,.06)}
+        .progress-tracker .p-step.active{border-color:var(--purple);color:var(--purple);background:rgba(167,139,250,.08)}
+        .section-divider{height:1px;background:var(--border);margin:32px 0}
+        .section-label{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:100px;font-size:.75em;font-weight:700;letter-spacing:.5px;margin-bottom:8px}
+        .section-label.part1{background:rgba(167,139,250,.1);color:var(--purple)}
+        .section-label.part2{background:rgba(52,211,153,.1);color:var(--emerald)}
+        .section-label.part3{background:rgba(245,158,11,.1);color:var(--amber)}
+        .section-label.part4{background:rgba(34,211,238,.1);color:var(--cyan)}
+
+        .math{font-family:'JetBrains Mono',monospace;color:var(--purple);font-weight:700;font-size:.95em}
+        .math-block{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px 16px;margin:10px 0;text-align:center;font-family:'JetBrains Mono',monospace;font-size:.9em;color:var(--purple);font-weight:700;line-height:1.6}
+        .example-box{background:rgba(245,158,11,.04);border:1px solid rgba(245,158,11,.1);border-radius:var(--radius);padding:16px;margin:14px 0}
+        .example-box .ex-label{font-size:.75em;font-weight:700;color:var(--amber);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+        .example-box .ex-text{font-size:.9em;color:var(--text-sec);line-height:1.7}
+        .formula-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+        @media(max-width:500px){.formula-grid{grid-template-columns:1fr}}
+        .formula-card{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px;text-align:center}
+        .formula-card .f-label{font-size:.75em;color:var(--text-muted);margin-bottom:2px}
+        .formula-card .f-math{font-family:'JetBrains Mono',monospace;font-size:.9em;color:var(--purple);font-weight:700}
+    </style>
+</head>
+<body id="main">
+<a href="#main" style="position:absolute;left:-9999px" onfocus="this.style.left='0'" onblur="this.style.left='-9999px'">Skip to content</a>
+    <nav class="nav">
+        <div class="nav-inner">
+            <a href="index.html" class="brand">
+                <svg class="brand-icon" viewBox="0 0 80 80" fill="none"><rect x="8" y="8" width="64" height="64" rx="16" stroke="url(#g)" stroke-width="4"/><path d="M28 52V28l12 14 12-14v24" stroke="url(#g)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="g" x1="8" y1="8" x2="72" y2="72"><stop stop-color="#a78bfa"/><stop offset="1" stop-color="#34d399"/></linearGradient></defs></svg>
+                <span class="brand-text">vlymbooq</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="math.html">Math Map</a>
+                <a href="index.html#exams">Exams</a>
+                <a href="micro-test.html">Drill</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="flex-row">
+            <div class="side">
+                <div class="sidebar-nav">
+                    <div class="s-title">Math Lessons</div>
+                    <a href="math.html">← Math Concept Map</a>
+                    <a href="lesson-arithmetic.html">Arithmetic</a>
+                    <a href="lesson-geometry.html" class="active" style="color:var(--text);font-weight:600">Geometry</a>
+                    <a href="lesson-number-theory.html">Number Theory</a>
+                    <a href="lesson-linear-algebra.html">Linear Algebra</a>
+                    <a href="lesson-complex-analysis.html">Complex Analysis</a>
+                    <a href="lesson-abstract-algebra.html">Abstract Algebra</a>
+                    <a href="lesson-graph-theory.html">Graph Theory</a>
+                    <a href="lesson-topology.html">Topology <span class="s-tag">🔬</span></a>
+                    <a href="lesson-diff-geometry.html">Diff Geometry <span class="s-tag">🔬</span></a>
+                    <a href="lesson-game-theory.html">Game Theory <span class="s-tag">🔬</span></a>
+                    <a href="lesson-info-theory.html">Info Theory <span class="s-tag">🔬</span></a>
+                    <a href="lesson-measure-theory.html">Measure Theory <span class="s-tag">🔬</span></a>
+                    <a href="lesson-category-theory.html">Category Theory <span class="s-tag">🔬</span></a>
+                    <a href="lesson-set-theory.html">Set Theory &amp; Logic <span class="s-tag">🔬</span></a>
+                    <a href="lesson-functional-analysis.html">Functional Analysis <span class="s-tag">🔬</span></a>
+                    <a href="#">Algebra</a>
+                    <a href="#">Calculus</a>
+                    <a href="#">Coordinate Geometry</a>
+                    <a href="#">Trigonometry</a>
+                    <a href="#">Inverse Trigonometry</a>
+                    <a href="#">App of Derivatives</a>
+                    <a href="#">Integration</a>
+                    <a href="#">Diff Equations</a>
+                    <a href="#">Vector &amp; 3D</a>
+                    <a href="#">Probability &amp; Stats</a>
+                    <a href="#">Sets, Relations &amp; Functions</a>
+                    <a href="#">Mathematical Reasoning</a>
+                </div>
+            </div>
+            <div class="main">
+                <div class="lesson-body">
+<!-- course-figure:geometry-figure -->
+<figure class="lesson-figure" data-figure="geometry-figure" style="margin:18px 0 22px;padding:14px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.03)">
+  <div style="background:#fbf7ec;border-radius:8px;padding:10px;overflow-x:auto">
+    <svg viewBox="0 0 760 420" role="img" aria-label="Drainage Patterns: Geometric Classification for GS1"><defs><marker id="arrowhead-lesson-geometry-figure" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#1f2937"/></marker></defs><rect x="0" y="0" width="100%" height="100%" fill="#fffdf7"/><g><line x1="40" y1="100" x2="120" y2="100" stroke="#1f2937" stroke-width="1.5"/><line x1="80" y1="60" x2="40" y2="100" stroke="#1f2937" stroke-width="1.5"/><line x1="80" y1="60" x2="120" y2="100" stroke="#1f2937" stroke-width="1.5"/><line x1="60" y1="80" x2="40" y2="100" stroke="#1f2937" stroke-width="1.5"/><line x1="100" y1="80" x2="120" y2="100" stroke="#1f2937" stroke-width="1.5"/><line x1="200" y1="60" x2="200" y2="140" stroke="#1f2937" stroke-width="1.5"/><line x1="240" y1="60" x2="240" y2="140" stroke="#1f2937" stroke-width="1.5"/><line x1="280" y1="60" x2="280" y2="140" stroke="#1f2937" stroke-width="1.5"/><line x1="220" y1="80" x2="200" y2="100" stroke="#1f2937" stroke-width="1.5"/><line x1="220" y1="80" x2="240" y2="100" stroke="#1f2937" stroke-width="1.5"/><line x1="260" y1="80" x2="240" y2="100" stroke="#1f2937" stroke-width="1.5"/><line x1="260" y1="80" x2="280" y2="100" stroke="#1f2937" stroke-width="1.5"/><circle cx="480" cy="100" r="40" fill="none" stroke="#1f2937" stroke-width="2"/><line x1="480" y1="60" x2="480" y2="100" stroke="#1f2937" stroke-width="1.5"/><line x1="480" y1="100" x2="520" y2="60" stroke="#1f2937" stroke-width="1.5"/><line x1="480" y1="100" x2="440" y2="60" stroke="#1f2937" stroke-width="1.5"/><line x1="480" y1="100" x2="510" y2="130" stroke="#1f2937" stroke-width="1.5"/><line x1="480" y1="100" x2="450" y2="130" stroke="#1f2937" stroke-width="1.5"/><line x1="480" y1="100" x2="500" y2="100" stroke="#1f2937" stroke-width="1.5"/><line x1="480" y1="100" x2="460" y2="100" stroke="#1f2937" stroke-width="1.5"/><circle cx="640" cy="100" r="40" fill="none" stroke="#1f2937" stroke-width="2"/><line x1="600" y1="80" x2="640" y2="100" stroke="#1f2937" stroke-width="1.5"/><line x1="680" y1="80" x2="640" y2="100" stroke="#1f2937" stroke-width="1.5"/><line x1="600" y1="120" x2="640" y2="100" stroke="#1f2937" stroke-width="1.5"/><line x1="680" y1="120" x2="640" y2="100" stroke="#1f2937" stroke-width="1.5"/><line x1="60" y1="250" x2="140" y2="250" stroke="#1f2937" stroke-width="1.5"/><line x1="60" y1="290" x2="140" y2="290" stroke="#1f2937" stroke-width="1.5"/><line x1="60" y1="250" x2="60" y2="290" stroke="#1f2937" stroke-width="1.5"/><line x1="100" y1="250" x2="100" y2="290" stroke="#1f2937" stroke-width="1.5"/><line x1="140" y1="250" x2="140" y2="290" stroke="#1f2937" stroke-width="1.5"/><line x1="200" y1="250" x2="280" y2="250" stroke="#1f2937" stroke-width="1.5"/><line x1="200" y1="270" x2="280" y2="270" stroke="#1f2937" stroke-width="1.5"/><line x1="200" y1="290" x2="280" y2="290" stroke="#1f2937" stroke-width="1.5"/></g><g><text x="80" y="20" text-anchor="middle" font-size="14" font-weight="600" fill="#334155" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="80" dy="0">Dendritic</tspan></text><text x="240" y="20" text-anchor="middle" font-size="14" font-weight="600" fill="#334155" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="240" dy="0">Trellis</tspan></text><text x="400" y="20" text-anchor="middle" font-size="14" font-weight="600" fill="#334155" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="400" dy="0">Radial</tspan></text><text x="560" y="20" text-anchor="middle" font-size="14" font-weight="600" fill="#334155" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="560" dy="0">Centripetal</tspan></text><text x="80" y="210" text-anchor="middle" font-size="14" font-weight="600" fill="#334155" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="80" dy="0">Rectangular</tspan></text><text x="240" y="210" text-anchor="middle" font-size="14" font-weight="600" fill="#334155" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="240" dy="0">Parallel</tspan></text><text x="115.64999999999999" y="350" text-anchor="middle" font-size="11" font-weight="600" fill="#334155" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="115.64999999999999" dy="0">Dendritic: homogeneous rock (Ganga)</tspan></text><text x="122.02999999999999" y="370" text-anchor="middle" font-size="11" font-weight="600" fill="#334155" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="122.02999999999999" dy="0">Trellis: folded strata (Appalachians)</tspan></text><text x="300" y="350" text-anchor="middle" font-size="11" font-weight="600" fill="#334155" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="300" dy="0">Radial: volcanic cones / domes</tspan></text><text x="300" y="370" text-anchor="middle" font-size="11" font-weight="600" fill="#334155" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="300" dy="0">Centripetal: interior basins (Ladakh)</tspan></text><text x="520" y="350" text-anchor="middle" font-size="11" font-weight="600" fill="#334155" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="520" dy="0">Rectangular: jointed/faulted bedrock</tspan></text><text x="520" y="370" text-anchor="middle" font-size="11" font-weight="600" fill="#334155" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive"><tspan x="520" dy="0">Parallel: uniform steep slope (coasts)</tspan></text></g><text class="vlymbooq-svg" x="752" y="414" text-anchor="end" font-size="9" fill="#1f2937" fill-opacity="0.42" font-family="'Segoe Print','Bradley Hand',cursive">vlymbooq</text></svg>
+  </div>
+  <figcaption style="margin-top:10px;font-size:.9em;color:var(--text-sec,#c8ccd2)">
+    <strong>Drainage Patterns: Geometric Classification for GS1</strong> — Six drainage patterns defined by rock structure and slope — key for river-system questions.
+    &middot; <a href="./figures/svg-geometry-figure.html" style="color:var(--emerald,#34d399)">Open the full diagram &rarr;</a>
+  </figcaption>
+</figure>
+<!-- layman-intro -->
+<section class="layman-intro" style="background:rgba(52,211,153,.06);border:1px solid rgba(52,211,153,.22);border-left:4px solid #34d399;border-radius:10px;padding:14px 16px;margin:14px 0">
+<div style="font-size:.76em;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#34d399;margin-bottom:6px">Start here — in plain words</div>
+<p>Geometry is the study of shapes, sizes, and the positions of objects in space.</p>
+<ol>
+<li>Think of a pizza slice: the crust is a line, the tip is a point, and the slice itself shows angles and area.</li>
+<li>Understanding geometry helps you read maps, design buildings, and solve everyday problems like fitting furniture.</li>
+<li>Remember: geometry is everywhere—look around, and you’ll see it in the world.</li>
+</ol>
+</section>
+
+
+                <div class="progress-tracker">
+                    <div class="p-step active" id="p-step-0">📐 Lines &amp; Angles</div>
+                    <div class="p-step" id="p-step-1">🔺 Triangles</div>
+                    <div class="p-step" id="p-step-2">⭕ Circles</div>
+                    <div class="p-step" id="p-step-3">📏 Mensuration &amp; 3D</div>
+                </div>
+
+                <h2>Geometry — Shapes, Spaces &amp; Theorems</h2>
+                <p style="font-size:.95em;color:var(--text-sec);margin-bottom:16px">Geometry is the study of shapes and their properties. From the pyramids of Egypt to modern architecture, geometry describes the physical world. Every competitive exam tests geometry — SSC CGL has 8-10 questions, Banking 5-6, CDS/NDA 10-12, and CTET 8-10.</p>
+
+                <!-- ========== PART 1: LINES & ANGLES ========== -->
+                <div class="section-label part1">Part 1</div>
+                <h2>📐 Lines &amp; Angles</h2>
+
+                <div class="story-card">
+                    <div class="story-label">Where It All Begins</div>
+                    <div class="story-title">The Egyptian Rope-Stretchers</div>
+                    <div class="story-text">Every year the Nile flooded, washing away farmland boundaries. The Egyptians needed to re-mark fields. They used stretched ropes — straight lines — to measure and divide land. They discovered that a rope with knots at 3, 4, and 5 units made a perfect right angle. That was geometry's birth: <strong>measuring the earth</strong> (geo = earth, metry = measure).</div>
+                    <div class="story-moral">Geometry started as a practical tool: dividing land, building structures, measuring distances.</div>
+                </div>
+
+                <h3>Angle Basics</h3>
+                <p>An angle is formed when two rays meet at a point. Measured in degrees (°), a full circle is 360°.</p>
+
+                <div class="formula-grid">
+                    <div class="formula-card"><div class="f-label">Acute</div><div class="f-math">0° &lt; θ &lt; 90°</div></div>
+                    <div class="formula-card"><div class="f-label">Right</div><div class="f-math">θ = 90°</div></div>
+                    <div class="formula-card"><div class="f-label">Obtuse</div><div class="f-math">90° &lt; θ &lt; 180°</div></div>
+                    <div class="formula-card"><div class="f-label">Straight</div><div class="f-math">θ = 180°</div></div>
+                    <div class="formula-card"><div class="f-label">Reflex</div><div class="f-math">180° &lt; θ &lt; 360°</div></div>
+                    <div class="formula-card"><div class="f-label">Complementary</div><div class="f-math">Sum = 90°</div></div>
+                    <div class="formula-card"><div class="f-label">Supplementary</div><div class="f-math">Sum = 180°</div></div>
+                    <div class="formula-card"><div class="f-label">Vertically Opposite</div><div class="f-math">Equal</div></div>
+                </div>
+
+                <h3>Parallel Lines &amp; Transversals</h3>
+                <p>When a transversal cuts two parallel lines, specific angle pairs are equal:</p>
+                <ul>
+                    <li><strong>Corresponding angles</strong> (F-pattern): equal</li>
+                    <li><strong>Alternate interior angles</strong> (Z-pattern): equal</li>
+                    <li><strong>Co-interior angles</strong> (C-pattern): supplementary (sum = 180°)</li>
+                </ul>
+
+                <div class="diagram-box">
+                    <svg viewBox="0 0 480 220" style="max-width:460px">
+                        <line x1="40" y1="40" x2="440" y2="40" stroke="var(--purple)" stroke-width="2"/>
+                        <line x1="40" y1="160" x2="440" y2="160" stroke="var(--purple)" stroke-width="2"/>
+                        <line x1="80" y1="10" x2="400" y2="200" stroke="var(--amber)" stroke-width="1.5"/>
+                        <text x="200" y="32" font-size="11" fill="var(--text-muted)">L₁</text>
+                        <text x="200" y="152" font-size="11" fill="var(--text-muted)">L₂</text>
+                        <text x="220" y="134" font-size="10" fill="var(--amber)">Transversal</text>
+                        <circle cx="150" cy="40" r="20" fill="none" stroke="var(--emerald)" stroke-width="1" stroke-dasharray="3,2"/>
+                        <circle cx="310" cy="160" r="20" fill="none" stroke="var(--emerald)" stroke-width="1" stroke-dasharray="3,2"/>
+                        <text x="140" y="20" font-size="9" fill="var(--emerald)">Corresponding</text>
+                        <text x="300" y="140" font-size="9" fill="var(--emerald)">Corresponding</text>
+                    </svg>
+                    <div class="diagram-caption">Corresponding angles are equal when a transversal cuts parallel lines.</div>
+                </div>
+
+                <div class="insight-box">
+                    <div class="insight-label">Angle Sum Property</div>
+                    <div class="insight-text">Sum of angles in a triangle = 180°<br>Sum of angles in a quadrilateral = 360°<br>Sum of exterior angles (any polygon) = 360°</div>
+                </div>
+
+                <div class="step-reveal">
+                    <div role="button" tabindex="0" class="step-header" onclick="toggleStep(this)">
+                        <div class="step-number">1</div>
+                        <span style="font-size:.9em;font-weight:600">Two complementary angles differ by 20°. Find the larger angle.</span>
+                        <span class="arrow">▶</span>
+                    </div>
+                    <div class="step-content">
+                        Let angles be x and y with x + y = 90° and x − y = 20°.<br>
+                        Adding: 2x = 110°, so x = 55°. Then y = 90° − 55° = 35°.<br>
+                        Larger angle = <strong>55°</strong>.
+                    </div>
+                </div>
+
+                <div class="section-divider"></div>
+
+                <!-- ========== PART 2: TRIANGLES ========== -->
+                <div class="section-label part2">Part 2</div>
+                <h2>🔺 Triangles — The Strongest Shape</h2>
+
+                <div class="story-card">
+                    <div class="story-label">Nature's Favorite Shape</div>
+                    <div class="story-title">Why Bridges Use Triangles</div>
+                    <div class="story-text">A square frame wobbles. Add a diagonal — two triangles — and it's rigid. Triangles are the only polygon that cannot change shape without changing side lengths. That's why bridges, cranes, and roof trusses use triangles. A triangle is <strong>the simplest rigid structure</strong> in engineering.</div>
+                    <div class="story-moral">Triangles are uniquely rigid. That's why they're everywhere in construction.</div>
+                </div>
+
+                <h3>Types of Triangles (by sides)</h3>
+                <ul>
+                    <li><strong>Equilateral</strong>: all sides equal, all angles = 60°</li>
+                    <li><strong>Isosceles</strong>: two sides equal, base angles equal</li>
+                    <li><strong>Scalene</strong>: all sides different</li>
+                </ul>
+
+                <h3>Types (by angles)</h3>
+                <ul>
+                    <li><strong>Acute</strong>: all angles &lt; 90°</li>
+                    <li><strong>Right</strong>: one angle = 90° (hypotenuse opposite right angle)</li>
+                    <li><strong>Obtuse</strong>: one angle &gt; 90°</li>
+                </ul>
+
+                <h3>Congruence (Same Size &amp; Shape)</h3>
+                <div class="formula-grid">
+                    <div class="formula-card"><div class="f-label">SSS</div><div class="f-math">Three sides equal</div></div>
+                    <div class="formula-card"><div class="f-label">SAS</div><div class="f-math">Two sides + included ∠</div></div>
+                    <div class="formula-card"><div class="f-label">ASA</div><div class="f-math">Two angles + included side</div></div>
+                    <div class="formula-card"><div class="f-label">AAS</div><div class="f-math">Two angles + non-included side</div></div>
+                    <div class="formula-card"><div class="f-label">RHS</div><div class="f-math">Right + Hypotenuse + Side</div></div>
+                </div>
+
+                <h3>Similarity (Same Shape, Any Size)</h3>
+                <p>Two triangles are similar if corresponding angles are equal and sides are in proportion.</p>
+
+                <div class="insight-box">
+                    <div class="insight-label">Similarity Shortcuts</div>
+                    <div class="insight-text">AA (two angles equal) ⇒ triangles are similar</div>
+                    <div class="insight-sub">No need to check sides! If angles match, similarity follows automatically.</div>
+                </div>
+
+                <h3>Pythagoras Theorem</h3>
+                <p>In a right triangle: <span class="math">a² + b² = c²</span>, where c is the hypotenuse (longest side).</p>
+
+                <div class="diagram-box">
+                    <svg viewBox="0 0 400 180" style="max-width:380px">
+                        <polygon points="50,150 200,150 50,30" fill="rgba(167,139,250,.08)" stroke="var(--purple)" stroke-width="2"/>
+                        <text x="115" y="170" font-size="11" fill="var(--text-sec)" text-anchor="middle">a (base)</text>
+                        <text x="36" y="100" font-size="11" fill="var(--text-sec)" text-anchor="end">b (height)</text>
+                        <text x="100" y="70" font-size="11" fill="var(--emerald)" text-anchor="middle">c (hypotenuse)</text>
+                        <rect x="45" y="148" width="8" height="8" fill="var(--amber)" opacity=".6"/>
+                        <line x1="20" y1="150" x2="230" y2="150" stroke="rgba(255,255,255,.08)" stroke-width="1" stroke-dasharray="4,3"/>
+                        <rect x="182" y="30" width="8" height="8" fill="var(--amber)" opacity=".6"/>
+                        <text x="250" y="80" font-size="11" fill="var(--emerald)">Square of longest side</text>
+                        <text x="250" y="100" font-size="11" fill="var(--emerald)">= sum of squares</text>
+                        <text x="250" y="120" font-size="11" fill="var(--emerald)">of the other two sides</text>
+                    </svg>
+                    <div class="diagram-caption">Pythagoras: a² + b² = c². Works only for right triangles.</div>
+                </div>
+
+                <div class="formula-grid">
+                    <div class="formula-card"><div class="f-label">Pythagorean Triplet</div><div class="f-math">(3,4,5), (5,12,13), (7,24,25), (8,15,17)</div></div>
+                    <div class="formula-card"><div class="f-label">Common Ratios</div><div class="f-math">30-60-90: 1:√3:2<br>45-45-90: 1:1:√2</div></div>
+                </div>
+
+                <div class="step-reveal">
+                    <div role="button" tabindex="0" class="step-header" onclick="toggleStep(this)">
+                        <div class="step-number">2</div>
+                        <span style="font-size:.9em;font-weight:600">Find the height of an equilateral triangle of side 12 cm.</span>
+                        <span class="arrow">▶</span>
+                    </div>
+                    <div class="step-content">
+                        In an equilateral triangle, the altitude splits it into two 30-60-90 right triangles.<br>
+                        Half the base = 6 cm. Using the 30-60-90 ratio 1:√3:2:<br>
+                        Short leg (half-base) = 6, long leg (height) = 6√3.<br>
+                        Height = <strong>6√3 cm</strong>.<br><br>
+                        General formula: Height of equilateral triangle = (√3/2) × side.
+                    </div>
+                </div>
+
+                <h3>Key Centers of a Triangle</h3>
+                <ul>
+                    <li><strong>Centroid</strong> (G): intersection of medians — divides each median in ratio 2:1</li>
+                    <li><strong>Incenter</strong> (I): intersection of angle bisectors — center of incircle</li>
+                    <li><strong>Circumcenter</strong> (O): intersection of perpendicular bisectors — center of circumcircle</li>
+                    <li><strong>Orthocenter</strong> (H): intersection of altitudes</li>
+                </ul>
+
+                <div class="section-divider"></div>
+
+                <!-- ========== PART 3: CIRCLES ========== -->
+                <div class="section-label part3">Part 3</div>
+                <h2>⭕ Circles — The Perfect Shape</h2>
+
+                <div class="story-card">
+                    <div class="story-label">Wheels &amp; Cycles</div>
+                    <div class="story-title">Why Circles Are Everywhere</div>
+                    <div class="story-text">A circle is the set of all points at a fixed distance (radius) from a center. The wheel — humanity's greatest invention — works because every point on a circle's rim is the same distance from the axle. That gives smooth rotation. The Babylonians divided the circle into 360° because it's divisible by 1, 2, 3, 4, 5, 6, 8, 9, 10, 12, 15, 18, 20, 24, 30, 36, 45, 60, 72, 90, 120, and 180 — the most divisible number possible.</div>
+                    <div class="story-moral">The circle's symmetry and the divisibility of 360 make it the natural unit for angles.</div>
+                </div>
+
+                <h3>Circle Theorems — The Exam Shortcuts</h3>
+
+                <div class="diagram-box">
+                    <svg viewBox="0 0 420 210" style="max-width:400px">
+                        <circle cx="120" cy="105" r="80" fill="none" stroke="var(--purple)" stroke-width="1.5"/>
+                        <text x="120" y="105" font-size="10" fill="var(--text-muted)" text-anchor="middle">O</text>
+                        <line x1="120" y1="105" x2="190" y2="75" stroke="var(--amber)" stroke-width="1.5"/>
+                        <line x1="120" y1="105" x2="55" y2="60" stroke="var(--amber)" stroke-width="1.5"/>
+                        <text x="198" y="73" font-size="10" fill="var(--amber)">r</text>
+                        <text x="48" y="56" font-size="10" fill="var(--amber)">r</text>
+                        <text x="120" y="205" font-size="10" fill="var(--text-muted)" text-anchor="middle">All radii are equal</text>
+
+                        <circle cx="320" cy="105" r="80" fill="none" stroke="var(--emerald)" stroke-width="1.5"/>
+                        <rect x="308" y="55" width="24" height="24" fill="rgba(52,211,153,.15)" rx="4"/>
+                        <text x="308" y="95" font-size="9" fill="var(--emerald)">Angle in a</text>
+                        <text x="308" y="108" font-size="9" fill="var(--emerald)">semicircle</text>
+                        <text x="310" y="130" font-size="9" fill="var(--emerald)">= 90°</text>
+                        <line x1="280" y1="105" x2="360" y2="105" stroke="rgba(52,211,153,.3)" stroke-width="1" stroke-dasharray="4,3"/>
+                        <line x1="280" y1="105" x2="320" y2="160" stroke="rgba(52,211,153,.3)" stroke-width="1" stroke-dasharray="4,3"/>
+                        <line x1="320" y1="160" x2="360" y2="105" stroke="rgba(52,211,153,.3)" stroke-width="1" stroke-dasharray="4,3"/>
+                    </svg>
+                    <div class="diagram-caption">Left: All radii equal. Right: Angle in a semicircle is always 90°.</div>
+                </div>
+
+                <div class="formula-grid">
+                    <div class="formula-card"><div class="f-label">Tangent-Radius</div><div class="f-math">Tangent ⟂ radius at point of contact</div></div>
+                    <div class="formula-card"><div class="f-label">Two Tangents</div><div class="f-math">From external point, tangents are equal</div></div>
+                    <div class="formula-card"><div class="f-label">Angle in Semicircle</div><div class="f-math">Angle in semicircle = 90°</div></div>
+                    <div class="formula-card"><div class="f-label">Equal Chords</div><div class="f-math">Equal chords subtend equal angles at center</div></div>
+                    <div class="formula-card"><div class="f-label">Cyclic Quadrilateral</div><div class="f-math">Opposite angles sum to 180°</div></div>
+                    <div class="formula-card"><div class="f-label">Alternate Segment</div><div class="f-math">Angle between tangent and chord = angle in alternate segment</div></div>
+                </div>
+
+                <div class="insight-box">
+                    <div class="insight-label">Tangent Length Formula</div>
+                    <div class="insight-text">Length of tangent from external point P to circle center O: PT² = OP² − r²</div>
+                </div>
+
+                <div class="step-reveal">
+                    <div role="button" tabindex="0" class="step-header" onclick="toggleStep(this)">
+                        <div class="step-number">3</div>
+                        <span style="font-size:.9em;font-weight:600">Two circles of radii 8 cm and 6 cm touch externally. Find distance between their centers.</span>
+                        <span class="arrow">▶</span>
+                    </div>
+                    <div class="step-content">
+                        When circles touch externally, distance between centers = sum of radii.<br>
+                        Distance = 8 + 6 = <strong>14 cm</strong>.<br><br>
+                        For internal tangency: distance = difference of radii = |8 − 6| = <strong>2 cm</strong>.
+                    </div>
+                </div>
+
+                <div class="section-divider"></div>
+
+                <!-- ========== PART 4: MENSURATION & 3D ========== -->
+                <div class="section-label part4">Part 4</div>
+                <h2>📏 Mensuration &amp; 3D Geometry</h2>
+
+                <div class="story-card">
+                    <div class="story-label">Measuring Everything</div>
+                    <div class="story-title">The King's Dilemma</div>
+                    <div class="story-text">A king ordered a gold crown. He gave the goldsmith pure gold. The crown came back the right weight, but was it pure gold? Archimedes realized: submerge the crown in water. The volume of water displaced equals the crown's volume. Compare density = mass/volume with pure gold's density. He ran naked through the streets shouting "Eureka!" — Greek for "I found it!" That was the birth of <strong>mensuration</strong>: measuring volume by displacement.</div>
+                    <div class="story-moral">Density = mass/volume. Volume of irregular objects = water displaced.</div>
+                </div>
+
+                <h3>Perimeter &amp; Area (2D Shapes)</h3>
+
+                <div class="formula-grid">
+                    <div class="formula-card"><div class="f-label">Square</div><div class="f-math">A = a², P = 4a</div></div>
+                    <div class="formula-card"><div class="f-label">Rectangle</div><div class="f-math">A = l × b, P = 2(l+b)</div></div>
+                    <div class="formula-card"><div class="f-label">Triangle</div><div class="f-math">A = ½ × b × h</div></div>
+                    <div class="formula-card"><div class="f-label">Circle</div><div class="f-math">A = πr², C = 2πr</div></div>
+                    <div class="formula-card"><div class="f-label">Trapezium</div><div class="f-math">A = ½(a+b) × h</div></div>
+                    <div class="formula-card"><div class="f-label">Parallelogram</div><div class="f-math">A = b × h</div></div>
+                    <div class="formula-card"><div class="f-label">Rhombus</div><div class="f-math">A = ½ × d₁ × d₂</div></div>
+                    <div class="formula-card"><div class="f-label">Sector</div><div class="f-math">A = (θ/360) × πr²</div></div>
+                </div>
+
+                <div class="insight-box">
+                    <div class="insight-label">Heron's Formula</div>
+                    <div class="insight-text">Area of triangle with sides a, b, c: A = √[s(s−a)(s−b)(s−c)] where s = (a+b+c)/2</div>
+                    <div class="insight-sub">Useful when you know three sides but not the height.</div>
+                </div>
+
+                <h3>Surface Area &amp; Volume (3D Shapes)</h3>
+
+                <div class="formula-grid">
+                    <div class="formula-card"><div class="f-label">Cube</div><div class="f-math">V = a³, SA = 6a²</div></div>
+                    <div class="formula-card"><div class="f-label">Cuboid</div><div class="f-math">V = l × b × h, SA = 2(lb+bh+hl)</div></div>
+                    <div class="formula-card"><div class="f-label">Cylinder</div><div class="f-math">V = πr²h, CSA = 2πrh</div></div>
+                    <div class="formula-card"><div class="f-label">Cone</div><div class="f-math">V = ⅓πr²h, CSA = πrl</div></div>
+                    <div class="formula-card"><div class="f-label">Sphere</div><div class="f-math">V = ⁴⁄₃πr³, SA = 4πr²</div></div>
+                    <div class="formula-card"><div class="f-label">Hemisphere</div><div class="f-math">V = ⅔πr³, CSA = 2πr²</div></div>
+                </div>
+
+                <p style="font-size:.9em;color:var(--text-muted);margin:8px 0"><em>Note: CSA = Curved Surface Area. For a cone, l = slant height = √(r² + h²).</em></p>
+
+                <div class="example-box">
+                    <div class="ex-label">Volume Combination Problem</div>
+                    <div class="ex-text">A sphere of radius 6 cm is melted and recast into a cylinder of height 8 cm. Find the cylinder's radius.<br>
+                    Volume stays same in melting and recasting.<br>
+                    Sphere volume = ⁴⁄₃π(6)³ = 288π cm³.<br>
+                    Cylinder volume = πr² × 8 = 8πr².<br>
+                    Equate: 8πr² = 288π → r² = 36 → <strong>r = 6 cm</strong>.</div>
+                </div>
+
+                <div class="step-reveal">
+                    <div role="button" tabindex="0" class="step-header" onclick="toggleStep(this)">
+                        <div class="step-number">4</div>
+                        <span style="font-size:.9em;font-weight:600">Find the area of a triangle with sides 13 cm, 14 cm, 15 cm.</span>
+                        <span class="arrow">▶</span>
+                    </div>
+                    <div class="step-content">
+                        Semi-perimeter s = (13 + 14 + 15)/2 = 42/2 = 21.<br>
+                        Heron's formula: A = √[21(21−13)(21−14)(21−15)]<br>
+                        = √[21 × 8 × 7 × 6]<br>
+                        = √(21 × 336) = √7056 = <strong>84 cm²</strong>.<br><br>
+                        This is a well-known triple — area is always 84 for a 13-14-15 triangle.
+                    </div>
+                </div>
+
+                <div class="section-divider"></div>
+
+                <!-- ========== PRACTICE ========== -->
+                <h2 style="margin-top:0">🎯 Practice — 12 Questions</h2>
+                <p style="color:var(--text-sec);margin-bottom:16px">Test your understanding. Click an option to see if you're right.</p>
+
+                <div id="practice-qs"></div>
+
+                <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap">
+                    <button class="btn btn-primary" onclick="resetPractice()">🔄 Reset All</button>
+                    <a href="math.html" class="btn btn-success">← Back to Math Map</a>
+                    <a href="lesson-arithmetic.html" class="btn btn-primary">← Arithmetic</a>
+                    <a href="#" class="btn btn-primary">Algebra →</a>
+                </div>
+
+                <!-- course-addon:start -->
+<h3>Coordinate Geometry – Distance, Section Formula, and Locus</h3>
+<p>Coordinate geometry translates geometric problems into algebraic equations, allowing the use of algebraic manipulation to solve for lengths, mid‑points, and loci. The distance between two points <strong>P(x₁, y₁)</strong> and <strong>Q(x₂, y₂)</strong> in the Cartesian plane is derived from the Pythagorean theorem: <strong>PQ = √[(x₂−x₁)² + (y₂−y₁)²]</strong>. This formula extends to three dimensions as <strong>√[(x₂−x₁)² + (y₂−y₁)² + (z₂−z₁)²]</strong>. The section formula gives the coordinates of a point dividing a line segment internally in the ratio <strong>m:n</strong> as <strong>((mx₂+nx₁)/(m+n), (my₂+ny₁)/(m+n))</strong>; for external division the signs of <strong>m</strong> and <strong>n</strong> are opposite. The midpoint is the special case <strong>m=n</strong>, yielding <strong>((x₁+x₂)/2, (y₁+y₂)/2)</strong>.</p>
+<p>A locus is the set of all points satisfying a given geometric condition. For example, the locus of points equidistant from two fixed points <strong>A</strong> and <strong>B</strong> is the perpendicular bisector of <strong>AB</strong>. The locus of points at a constant distance <strong>r</strong> from a fixed point <strong>O</strong> is a circle with equation <strong>(x−h)² + (y−k)² = r²</strong> where <strong>O(h,k)</strong>. The locus of points where the sum of distances to two fixed points (foci) is constant is an ellipse; the difference of distances constant gives a hyperbola. These definitions lead directly to the standard equations of conics.</p>
+<p>The slope of a line through <strong>P(x₁,y₁)</strong> and <strong>Q(x₂,y₂)</strong> is <strong>m = (y₂−y₁)/(x₂−x₁)</strong>. Two lines are parallel iff their slopes are equal; they are perpendicular iff the product of their slopes is <strong>−1</strong> (provided neither is vertical). The equation of a line in slope‑intercept form is <strong>y = mx + c</strong>; in point‑slope form <strong>y−y₁ = m(x−x₁)</strong>; and in intercept form <strong>x/a + y/b = 1</strong>. The general form <strong>Ax + By + C = 0</strong> is useful for finding the distance from a point <strong>(x₀,y₀)</strong> to the line: <strong>|Ax₀+By₀+C|/√(A²+B²)</strong>.</p>
+<p>Applications include finding the area of a triangle given vertices <strong>(x₁,y₁), (x₂,y₂), (x₃,y₃)</strong> via the determinant formula <strong>Area = ½|x₁(y₂−y₃)+x₂(y₃−y₁)+x₃(y₁−y₂)|</strong>. The condition for collinearity of three points is that this area equals zero. The centroid of a triangle with vertices <strong>(x₁,y₁), (x₂,y₂), (x₃,y₃)</strong> is <strong>((x₁+x₂+x₃)/3, (y₁+y₂+y₃)/3)</strong>. The circumcenter and orthocenter can also be located by solving perpendicular bisector and altitude equations respectively.</p>
+<p>Examiners often combine coordinate geometry with other topics: a circle may be defined by three points, requiring the solution of a system of three equations to find its centre and radius; a triangle’s area may be asked after a transformation such as a rotation of axes. Mastery of algebraic manipulation, especially completing the square to convert general second‑degree equations into standard forms, is essential for speed.</p>
+
+
+<h3>Conic Sections – Parabola, Ellipse, Hyperbola</h3>
+<p>Conic sections arise from intersecting a plane with a double‑napped right circular cone. The angle of the plane relative to the cone’s axis determines the curve: a plane parallel to a generator yields a parabola; a plane cutting both nappes yields a hyperbola; a plane cutting one nappe at an angle less than the generator yields an ellipse; a plane perpendicular to the axis yields a circle (a special ellipse). Each conic can be defined by a focus‑directrix property: the set of points where the distance to a fixed point (focus) equals <strong>e</strong> times the distance to a fixed line (directrix). The eccentricity <strong>e</strong> characterises the conic: <strong>e = 1</strong> for parabola, <strong>0 < e < 1</strong> for ellipse, <strong>e > 1</strong> for hyperbola, and <strong>e = 0</strong> for circle.</p>
+<p>The standard equation of a parabola with vertex at the origin and axis along the x‑axis is <strong>y² = 4ax</strong> (focus <strong>(a,0)</strong>, directrix <strong>x = −a</strong>). If the axis is along the y‑axis the equation is <strong>x² = 4ay</strong>. The latus rectum length is <strong>|4a|</strong>. For an ellipse centred at the origin with major axis along the x‑axis: <strong>x²/a² + y²/b² = 1</strong> where <strong>a > b</strong>. The foci are at <strong>(±c,0)</strong> with <strong>c² = a²−b²</strong>. Eccentricity <strong>e = c/a</strong>. The latus rectum length is <strong>2b²/a</strong>. For a hyperbola centred at the origin with transverse axis along the x‑axis: <strong>x²/a² − y²/b² = 1</strong>. Foci at <strong>(±c,0)</strong> with <strong>c² = a²+b²</strong>. Eccentricity <strong>e = c/a > 1</strong>. The asymptotes are the lines <strong>y = ±(b/a)x</strong>.</p>
+<p>Parametric representations simplify many problems: parabola <strong>(at², 2at)</strong>, ellipse <strong>(a cosθ, b sinθ)</strong>, hyperbola <strong>(a secθ, b tanθ)</strong> or <strong>(a cosh t, b sinh t)</strong>. The equation of the tangent to a conic at a point <strong>(x₁,y₁)</strong> on it can be written by replacing <strong>x² → xx₁</strong>, <strong>y² → yy₁</strong>, <strong>x → (x+x₁)/2</strong>, <strong>y → (y+y₁)/2</strong> in the standard equation (the “T = 0” method). The chord of contact from an external point <strong>(x₀,y₀)</strong> is obtained similarly. The director circle of an ellipse is <strong>x²+y² = a²+b²</strong>; for a hyperbola it is <strong>x²+y² = a²−b²</strong> (real only if <strong>a > b</strong>).</p>
+<p>Important properties: the reflection property of a parabola – rays parallel to the axis reflect through the focus; for an ellipse, rays from one focus reflect to the other focus; for a hyperbola, rays directed toward one focus reflect as if coming from the other focus. These properties underlie applications in optics and satellite dish design. The polar equation of a conic with one focus at the pole is <strong>r = ed/(1+e cosθ)</strong> where <strong>d</strong> is the distance from the focus to the directrix.</p>
+<p>Examiners frequently ask for the locus of the midpoint of a chord of a conic that passes through a fixed point, or the equation of a common tangent to two conics. Solving these requires eliminating parameters or using the condition that a line <strong>y = mx + c</strong> touches a conic (discriminant zero). For a parabola <strong>y² = 4ax</strong>, the condition of tangency is <strong>c = a/m</strong>. For an ellipse <strong>x²/a² + y²/b² = 1</strong>, the condition is <strong>c² = a²m² + b²</strong>. For a hyperbola <strong>x²/a² − y²/b² = 1</strong>, the condition is <strong>c² = a²m² − b²</strong>.</p>
+
+<div class="example-box">
+<div class="ex-title">Worked Example – Common Tangent to Parabola and Ellipse</div>
+<div class="ex-text">Find the equation of a line that is tangent to both the parabola y² = 8x and the ellipse x²/9 + y²/4 = 1.</div>
+<div class="ex-soln">For the parabola y² = 8x, we have 4a = 8 ⇒ a = 2. A tangent in slope form is y = mx + a/m = mx + 2/m. For the ellipse x²/9 + y²/4 = 1, the tangency condition for y = mx + c is c² = a²m² + b² = 9m² + 4. Substitute c = 2/m: (2/m)² = 9m² + 4 ⇒ 4/m² = 9m² + 4. Multiply by m²: 4 = 9m⁴ + 4m² ⇒ 9m⁴ + 4m² − 4 = 0. Let u = m² ≥ 0: 9u² + 4u − 4 = 0. Solve: u = [−4 ± √(16 + 144)]/(18) = [−4 ± √160]/18 = [−4 ± 4√10]/18 = [−2 ± 2√10]/9. Only the positive root is valid: u = (−2 + 2√10)/9 = 2(√10−1)/9. Thus m = ±√u. The corresponding c = 2/m. Hence there are two common tangents symmetric about the x‑axis. Their equations are y = mx + 2/m with m = ±√[2(√10−1)/9].</div>
+</div>
+
+<div class="tip-box">
+<div class="tip-title">Exam‑Day Strategy</div>
+<div class="tip-text">Memorise the tangency conditions for the three standard conics in slope form; they turn a locus or common‑tangent problem into a simple algebraic equation in m. When a problem gives a point and asks for the chord of contact, write the “T = 0” equation directly instead of finding the two tangents separately. For ellipse and hyperbola, keep the director‑circle equations handy to test whether a given point lies outside the conic (real tangents exist only if the point satisfies the director‑circle inequality).</div>
+</div>
+
+
+<h3>Advanced Circle Theorems – Power of a Point and Radical Axis</h3>
+<p>The power of a point <strong>P</strong> with respect to a circle of radius <strong>r</strong> and centre <strong>O</strong> is defined as <strong>Pow(P) = OP² − r²</strong>. If <strong>P</strong> lies outside the circle, the power equals the square of the length of the tangent from <strong>P</strong> to the circle; if <strong>P</strong> lies inside, the power is negative and its absolute value equals the product of the segments of any chord through <strong>P</strong>. For a secant through <strong>P</strong> intersecting the circle at <strong>A</strong> and <strong>B</strong>, <strong>PA × PB = |Pow(P)|</strong>. This theorem unifies tangent‑secant and intersecting‑chord results.</p>
+<p>The radical axis of two circles is the locus of points having equal power with respect to both circles. Given circles <strong>C₁: x²+y²+2g₁x+2f₁y+c₁=0</strong> and <strong>C₂: x²+y²+2g₂x+2f₂y+c₂=0</strong>, subtracting the equations eliminates the quadratic terms and yields the linear equation of the radical axis: <strong>2(g₁−g₂)x + 2(f₁−f₂)y + (c₁−c₂) = 0</strong>. This line is perpendicular to the line joining the centres. If the circles intersect, the radical axis is the common chord; if they touch, it is the common tangent at the point of contact; if they are separate, it lies between them.</p>
+<p>The radical centre of three circles (taken in pairs) is the unique point where the three radical axes concur, provided the centres are not collinear. This point has equal power with respect to all three circles. It is the centre of the unique circle orthogonal to all three given circles. Orthogonal circles satisfy <strong>2g₁g₂ + 2f₁f₂ = c₁ + c₂</strong> (derived from the condition that the radius of one circle drawn to the intersection point is tangent to the other).</p>
+<p>Coaxial systems are families of circles sharing the same radical axis. The limiting points of a coaxial system are the two points (real or imaginary) that have zero power with respect to every circle in the system; they are the point circles of the family. Any circle orthogonal to two circles of a coaxial system is orthogonal to the whole system. These concepts appear in problems asking for the equation of a circle cutting three given circles orthogonally, or for the locus of centres of circles touching two given circles.</p>
+<p>Applications: Given two intersecting circles, the length of the common chord can be found using the distance between centres <strong>d</strong> and radii <strong>r₁, r₂</strong>: chord length = <strong>2√[r₁² − ((r₁²−r₂²+d²)/(2d))²]</strong>. The radical axis also provides a quick way to find the equation of a circle passing through the intersection points of two given circles: <strong>C₁ + λC₂ = 0</strong> (where <strong>C₁=0</strong> and <strong>C₂=0</strong> are the circle equations) represents the family of circles through their intersections; the radical axis corresponds to <strong>λ = −1</strong>.</p>
+
+
+<h3>Solid Geometry – Frustum, Prism, Pyramid, and Composite Solids</h3>
+<p>A frustum is the portion of a cone or pyramid that remains after the top is cut off by a plane parallel to the base. For a conical frustum with radii <strong>R</strong> (lower base) and <strong>r</strong> (upper base) and height <strong>h</strong>, the slant height <strong>l = √[(R−r)² + h²]</strong>. Volume <strong>V = (πh/3)(R² + Rr + r²)</strong>. Curved surface area <strong>CSA = π(R+r)l</strong>. Total surface area adds the areas of the two circular bases: <strong>TSA = π(R+r)l + πR² + πr²</strong>. For a pyramidal frustum with base areas <strong>A₁</strong> and <strong>A₂</strong> and height <strong>h</strong>, volume <strong>V = (h/3)(A₁ + A₂ + √(A₁A₂))</strong>. The lateral surface area is the sum of the areas of the trapezoidal faces.</p>
+<p>A prism is a polyhedron with two congruent parallel polygonal bases and rectangular lateral faces. For a right prism, the lateral edges are perpendicular to the bases. Volume <strong>V = Base Area × Height</strong>. Lateral surface area <strong>LSA = Perimeter of Base × Height</strong>. Total surface area <strong>TSA = LSA + 2 × Base Area</strong>. A right circular cylinder is a prism with a circular base; its formulas match the cylinder formulas already known.</p>
+<p>A pyramid has a polygonal base and triangular faces meeting at a common vertex. For a right pyramid (vertex projected onto the centroid of the base), the slant height of each triangular face can be found using the apothem of the base and the pyramid height. Volume <strong>V = (1/3) × Base Area × Height</strong>. Lateral surface area is the sum of the areas of the triangular faces; for a regular pyramid with base perimeter <strong>P</strong> and slant height <strong>l</strong>, <strong>LSA = ½Pl</strong>. The total surface area adds the base area.</p>
+<p>Composite solids are formed by combining or removing basic solids. Typical exam problems: a cylinder with a conical cavity drilled through its axis; a hemisphere mounted on a cylinder; a cube with a hemispherical depression on each face. The key principle is that volumes add or subtract, while surface areas require careful accounting of which faces become internal and are no longer exposed. For example, when a cone is removed from a cylinder sharing the same base and height, the remaining volume is <strong>V_cyl − V_cone = πr²h − (1/3)πr²h = (2/3)πr²h</strong>. The new total surface area is the cylinder’s curved surface plus the cone’s curved surface plus the base of the cylinder (the top base is removed).</p>
+<p>Another common scenario: a solid sphere of radius <strong>R</strong> is melted and recast into a number of identical smaller spheres or into a wire (cylinder). Volume conservation gives <strong>n × (4/3)πr³ = (4/3)πR³</strong> ⇒ <strong>r = R/∛n</strong>. For a wire of length <strong>L</strong> and radius <strong>r</strong>, <strong>πr²L = (4/3)πR³</strong> ⇒ <strong>r = √[(4R³)/(3L)]</strong>. These problems test algebraic manipulation and unit consistency.</p>
+
+
+<h3>Transformation Geometry – Reflection, Rotation, Translation, and Scaling</h3>
+<p>Transformation geometry studies how figures move in the plane or space while preserving certain properties. An isometry (rigid motion) preserves distances and angles; the four basic plane isometries are translation, rotation, reflection, and glide reflection. A translation by vector <strong>v = (a,b)</strong> maps <strong>(x,y) → (x+a, y+b)</strong>. A rotation about the origin by angle <strong>θ</strong> (counter‑clockwise) maps <strong>(x,y) → (x cosθ − y sinθ, x sinθ + y cosθ)</strong>. A reflection across the x‑axis maps <strong>(x,y) → (x,−y)</strong>; across the y‑axis <strong>(−x,y)</strong>; across the line <strong>y = x</strong> maps <strong>(x,y) → (y,x)</strong>; across <strong>y = −x</strong> maps <strong>(−y,−x)</strong>. A glide reflection is a reflection followed by a translation parallel to the mirror line.</p>
+<p>These transformations can be represented by 2×2 matrices (for linear part) plus a translation vector. Rotation matrix: <strong>[[cosθ, −sinθ],[sinθ, cosθ]]</strong>. Reflection across a line through the origin with unit direction vector <strong>u = (cosα, sinα)</strong> has matrix <strong>[[cos2α, sin2α],[sin2α, −cos2α]]</strong>. Composition of transformations corresponds to matrix multiplication (for the linear parts) and vector addition for translations. The determinant of the linear part is +1 for rotations and translations (orientation‑preserving) and −1 for reflections and glide reflections (orientation‑reversing).</p>
+<p>Scaling (dilation) about the origin by factor <strong>k</strong> maps <strong>(x,y) → (kx, ky)</strong>. It is not an isometry unless <strong>|k| = 1</strong>. A similarity transformation is a composition of an isometry and a scaling; it preserves angles and ratios of lengths. The matrix of a similarity is <strong>k × R</strong> where <strong>R</strong> is an orthogonal matrix (rotation or reflection). In coordinate geometry, a homothety with centre <strong>C(x₀,y₀)</strong> and ratio <strong>k</strong> maps <strong>P(x,y) → (x₀ + k(x−x₀), y₀ + k(y−y₀))</strong>.</p>
+<p>Invariants under isometries: distances, angles, area, orientation (for proper isometries). Under similarities: angles, ratios of lengths, ratio of areas = k². Under affine transformations (which include shear), parallelism and ratios of segments on parallel lines are preserved, but angles and lengths are not. Exam questions often ask: “Triangle ABC is reflected in the line y = 2x + 1 and then rotated 90° about the origin. Find the coordinates of the image of vertex A.” The efficient method is to apply the transformation matrices sequentially or to find the single equivalent transformation matrix.</p>
+<p>In three dimensions, the basic isometries are translation, rotation about an axis, reflection in a plane, and rotatory reflection (improper rotation). A rotation about the z‑axis by angle <strong>θ</strong> has matrix <strong>[[cosθ, −sinθ, 0],[sinθ, cosθ, 0],[0,0,1]]</strong>. Reflection in the xy‑plane is <strong>diag(1,1,−1)</strong>. The composition of two reflections in intersecting planes is a rotation about their line of intersection by twice the angle between the planes. These facts are useful for solving problems involving symmetry of polyhedra or for finding the image of a point after multiple reflections.</p>
+
+<ul>
+<li>Confusing the power of a point formula with the tangent length formula; remember power = OP² − r², tangent² = power only when P is outside.</li>
+<li>Forgetting that the radical axis is a line, not a segment; it extends infinitely even if the circles do not intersect.</li>
+<li>Using the frustum volume formula for a truncated pyramid without adjusting for base shapes; the pyramidal frustum uses base areas, not radii.</li>
+<li>Neglecting to subtract the area of the base that becomes internal when two solids are joined; total surface area is not simply the sum of individual surface areas.</li>
+<li>Applying 2D rotation matrices to 3D problems without adding the third coordinate; always embed the 2D matrix in a 3×3 identity block for the unchanged axis.</li>
+<li>Assuming a similarity transformation preserves area; area scales by k², not by k.</li>
+<li>Master these pitfalls to avoid losing marks on geometry questions.</li></ul>
+
+<h3>Projective Geometry – Cross Ratio and Harmonic Bundles</h3>
+<p>The cross ratio of four collinear points <strong>A, B, C, D</strong> is defined as <strong>(A, B; C, D) = (AC / BC) ÷ (AD / BD)</strong>, where directed segments are used. It is invariant under any projective transformation (perspectivity or projectivity). For four concurrent lines <strong>a, b, c, d</strong> meeting at a point, the cross ratio of the lines equals the cross ratio of their intersections with any transversal. This duality is the cornerstone of projective proofs.</p>
+<p>A harmonic bundle occurs when the cross ratio equals <strong>−1</strong>. In a complete quadrilateral, the two diagonal points and the two intersections of opposite sides form a harmonic range. The polar of a point with respect to a conic can be constructed using harmonic conjugates: if <strong>P</strong> lies outside a circle, the tangents from <strong>P</strong> touch the circle at <strong>T₁, T₂</strong>; the line <strong>T₁T₂</strong> is the polar of <strong>P</strong>, and for any secant through <strong>P</strong> meeting the circle at <strong>X, Y</strong>, the points <strong>P, X, Y, Q</strong> (where <strong>Q</strong> is the intersection of the secant with the polar) are harmonic.</p>
+<p>Projective transformations preserve collinearity, concurrency, and cross ratio but not distances or angles. A projectivity between two lines is uniquely determined by the images of three points. The fundamental theorem of projective geometry states that any bijection between two lines preserving cross ratio is a projectivity. This allows one to map a difficult configuration to a simpler one (e.g., sending a conic to a circle) while keeping incidence relations intact.</p>
+<p>In competitive problems, the cross ratio often appears disguised as a ratio of ratios. Recognising a harmonic division (cross ratio <strong>−1</strong>) can instantly give a relation such as <strong>1/PA + 1/PB = 2/PC</strong> for a point <strong>P</strong> on a line with harmonic conjugates <strong>A, B, C</strong>. The concept of pole and polar with respect to a circle or general conic is a direct application of harmonic bundles and is frequently tested in the form “find the equation of the polar of (x₁, y₁) w.r.t. the circle x² + y² + 2gx + 2fy + c = 0”.</p>
+
+<div class="example-box">
+<div class="ex-title">Cross Ratio in a Complete Quadrilateral</div>
+<div class="ex-text">Given a complete quadrilateral formed by four lines, let the three diagonal points be D₁, D₂, D₃. Prove that the pairs of opposite sides intersect the line D₁D₂ in harmonic conjugates.</div>
+<div class="ex-soln">Let the four lines be ℓ₁, ℓ₂, ℓ₃, ℓ₄. Opposite sides are (ℓ₁, ℓ₂) and (ℓ₃, ℓ₄); their intersections are A = ℓ₁∩ℓ₂ and B = ℓ₃∩ℓ₄. The other two opposite pairs give intersections C = ℓ₁∩ℓ₃ with D = ℓ₂∩ℓ₄, and E = ℓ₁∩ℓ₄ with F = ℓ₂∩ℓ₃. The three diagonal points are D₁ = A∩B, D₂ = C∩D, D₃ = E∩F. Consider the pencil of lines through D₁: D₁A, D₁C, D₁E, D₁B. Project this pencil onto line D₁D₂ from point D₃. The intersections are A′ = D₁A∩D₁D₂ = D₁, C′ = D₁C∩D₁D₂, E′ = D₁E∩D₁D₂, B′ = D₁B∩D₁D₂ = D₂. Because the original four lines form a complete quadrilateral, the cross ratio (A, C; E, B) = −1. Projective invariance gives (D₁, C′; E′, D₂) = −1, i.e., C′ and E′ are harmonic conjugates with respect to D₁ and D₂. Hence the intersections of the two remaining opposite side pairs with D₁D₂ form a harmonic range.</div>
+</div>
+
+<div class="tip-box">
+<div class="tip-title">Exam‑Day Strategy</div>
+<div class="tip-text">When a problem asks for a relation among four collinear points or four concurrent lines, compute the cross ratio using directed segments. If the value simplifies to −1, you have a harmonic bundle — immediately write down the harmonic conjugate relations (e.g., 1/PA + 1/PB = 2/PC). For pole‑polar questions, remember the polar of (x₁, y₁) w.r.t. x² + y² + 2gx + 2fy + c = 0 is xx₁ + yy₁ + g(x + x₁) + f(y + y₁) + c = 0. Memorise this formula; it saves derivation time.</div>
+</div>
+
+
+<h3>Spherical Geometry – Great Circles and Spherical Triangles</h3>
+<p>On a sphere of radius <strong>R</strong>, the shortest path between two points is an arc of a great circle — the intersection of the sphere with a plane through its centre. The angle between two great circles is measured by the dihedral angle of their planes, equivalently the angle between their tangents at the intersection point. A spherical triangle is formed by three great‑circle arcs; its sides are angular measures (in radians or degrees) equal to the central angles subtended by the arcs.</p>
+<p>The spherical law of cosines for sides: <strong>cos a = cos b cos c + sin b sin c cos A</strong>, where <strong>a, b, c</strong> are side lengths (angular) and <strong>A</strong> is the angle opposite side <strong>a</strong>. The spherical law of cosines for angles: <strong>cos A = −cos B cos C + sin B sin C cos a</strong>. The spherical law of sines: <strong>sin a / sin A = sin b / sin B = sin c / sin C</strong>. These formulas reduce to the planar versions when the sides are small compared with <strong>R</strong>.</p>
+<p>Area of a spherical triangle on a unit sphere is given by Girard’s theorem: <strong>Area = A + B + C − π</strong> (spherical excess). On a sphere of radius <strong>R</strong>, multiply by <strong>R²</strong>. The sum of angles of a spherical triangle exceeds <strong>π</strong> and can be as large as <strong>3π</strong> (for a triangle covering almost the whole sphere). This excess is directly proportional to the area, a fact used in navigation and geodesy.</p>
+<p>Right spherical triangles (one angle = π/2) obey Napier’s rules: arrange the five parts (two legs, complement of hypotenuse, complements of the two non‑right angles) in a circle; the sine of any middle part equals the product of the tangents of the adjacent parts, and also equals the product of the cosines of the opposite parts. These rules give quick solutions for navigation problems where a course and distance are given.</p>
+<p>Spherical polygons and the concept of spherical excess extend to polygons: the area of a spherical n‑gon equals the sum of its interior angles minus <strong>(n−2)π</strong>. This is useful when a problem asks for the area of a region bounded by several great‑circle arcs, such as a spherical quadrilateral formed by two meridians and two parallels.</p>
+
+
+<h3>Geometric Inequalities – Euler's Inequality and Erdős–Mordell</h3>
+<p>Euler’s inequality states that for any triangle, the distance <strong>d</strong> between the circumcentre <strong>O</strong> and the incentre <strong>I</strong> satisfies <strong>OI² = R(R − 2r)</strong>, where <strong>R</strong> is the circumradius and <strong>r</strong> the inradius. Consequently <strong>R ≥ 2r</strong>, with equality only for the equilateral triangle. This inequality is a staple in olympiad‑style geometry and appears in competitive exams as a quick bound: “If the inradius of a triangle is 3, what is the minimum possible circumradius?” Answer: <strong>6</strong>.</p>
+<p>The Erdős–Mordell inequality: for any point <strong>P</strong> inside triangle <strong>ABC</strong>, let <strong>x, y, z</strong> be the distances from <strong>P</strong> to the sides <strong>BC, CA, AB</strong> respectively, and let <strong>PA, PB, PC</strong> be the distances to the vertices. Then <strong>PA + PB + PC ≥ 2(x + y + z)</strong>. Equality holds only when the triangle is equilateral and <strong>P</strong> is its centre. A common proof uses the fact that the pedal triangle of <strong>P</strong> has perimeter at most half the sum of the distances to the vertices.</p>
+<p>Weitzenböck’s inequality: <strong>a² + b² + c² ≥ 4√3 Δ</strong>, where <strong>Δ</strong> is the area of the triangle. This follows from the fact that among all triangles with given side lengths, the equilateral maximises area. It is often combined with the inequality <strong>a² + b² + c² ≥ 4Rr + 4r²</strong> (Leibniz) to bound <strong>R</strong> and <strong>r</strong> in terms of sides.</p>
+<p>Another useful bound: in any triangle, <strong>sin A + sin B + sin C ≤ 3√3/2</strong> and <strong>cos A + cos B + cos C ≤ 3/2</strong>. These follow from Jensen’s inequality applied to the concave functions sin and cos on <strong>(0, π)</strong>. They appear in problems asking for the maximum value of a trigonometric expression subject to <strong>A + B + C = π</strong>.</p>
+<p>When solving inequality problems, first identify whether the quantity is symmetric or cyclic. Symmetric expressions often attain extremum at the equilateral triangle; cyclic ones may attain extremum at an isosceles or right triangle. Use known inequalities (Euler, Erdős–Mordell, Weitzenböck) as lemmas to avoid lengthy algebraic manipulations.</p>
+
+
+<h3>Differential Geometry of Curves and Surfaces – Curvature and Geodesics</h3>
+<p>For a regular plane curve γ(s) parametrised by arc length s, the curvature κ(s) = |γ''(s)| measures the rate of change of the unit tangent vector. The signed curvature κₛ = det(γ', γ'') distinguishes orientation; a circle of radius R has constant curvature 1/R. The total curvature of a closed convex curve equals 2π (the turning tangent theorem). For a space curve, the Frenet–Serret frame (T, N, B) satisfies T' = κ N, N' = −κ T + τ B, B' = −τ N, where τ is the torsion. A curve lies in a plane iff τ ≡ 0. On a surface, the first fundamental form I = E du² + 2F du dv + G dv² encodes lengths and angles; the second fundamental form II = L du² + 2M du dv + N dv² encodes normal curvature. The Gaussian curvature K = (LN − M²) / (EG − F²) is intrinsic (Theorema Egregium). The mean curvature H = (EN − 2FM + GL) / (2(EG − F²)) is extrinsic. Geodesics are curves of zero geodesic curvature; they satisfy the Euler–Lagrange equations derived from the energy functional ∫ (E u'² + 2F u' v' + G v'²) dt. On a sphere, geodesics are great circles; on a cylinder, they are helices (including straight lines and circles). The Gauss–Bonnet theorem relates total Gaussian curvature to topology: ∫∫_S K dA + ∫_∂S κ_g ds = 2π χ(S), where χ is the Euler characteristic. In exam problems, computing the curvature of a parametric curve (e.g., κ = |x' y'' − y' x''| / (x'² + y'²)<sup>3/2</sup>) and recognising that a curve with constant non‑zero curvature and zero torsion is a circular arc are frequent shortcuts.</p>
+
+
+<h3>Computational Geometry – Convex Hull and Voronoi Diagrams</h3>
+<p>The convex hull of a finite point set P ⊂ ℝ² is the smallest convex polygon containing P. It can be computed in O(n log n) time by Graham’s scan (sort by polar angle about the lowest point, then maintain a stack discarding right turns) or by the divide‑and‑conquer algorithm. The hull vertices appear in counter‑clockwise order; the area of the hull is given by the shoelace formula ∑ (x_i y<sub>i+1</sub> − x<sub>i+1</sub> y_i) / 2. The dual structure is the Voronoi diagram: for each site p_i ∈ P, its Voronoi cell V_i = { x ∈ ℝ² : |x − p_i| ≤ |x − p_j| ∀ j ≠ i } is a convex polygon (possibly unbounded). The Voronoi diagram and the Delaunay triangulation are planar duals; an edge of the Delaunay triangulation connects two sites whose Voronoi cells share a boundary segment. Delaunay triangulation maximises the minimum angle among all triangulations of P, a property useful for mesh generation. The empty‑circle criterion characterises Delaunay edges: an edge (p_i, p_j) is Delaunay iff there exists a circle through p_i and p_j containing no other site in its interior. In competitive programming, typical tasks include finding the diameter of a point set (rotating calipers on the convex hull), counting lattice points inside the hull (Pick’s theorem: Area = I + B/2 − 1), or determining the nearest neighbour for each point (Voronoi adjacency). The complexity lower bound for convex hull in the algebraic decision tree model is Ω(n log n), so any algorithm claiming linear time must exploit additional structure (e.g., integer coordinates with bounded range allowing bucket sort).</p>
+
+
+<h3>Pappus's Hexagon Theorem and Its Dual</h3>
+<p>Pappus's theorem is a fundamental result in projective geometry. It states: given two lines ℓ₁ and ℓ₂, choose three points A, B, C on ℓ₁ and three points D, E, F on ℓ₂. Then the three intersection points X = AE ∩ BD, Y = AF ∩ CD, Z = BF ∩ CE are collinear. The line containing X, Y, Z is called the Pappus line. The theorem is self‑dual: interchanging points and lines yields the dual statement, which is exactly the same configuration. A proof using coordinates: place ℓ₁ as the x‑axis and ℓ₂ as the y‑axis, assign coordinates A = (a,0), B = (b,0), C = (c,0), D = (0,d), E = (0,e), F = (0,f). Compute the equations of the six lines and their intersections; the collinearity condition reduces to a determinant that vanishes identically. Pappus's theorem is equivalent to the commutativity of multiplication in the coordinate field, so it holds in any projective plane over a field but fails in non‑Desarguesian planes. In competitive geometry, Pappus's theorem is a powerful tool for proving collinearity without heavy computation. It often appears in problems where a hexagon is inscribed in a degenerate conic (two lines). A typical trap is to assume the theorem requires the six points to be in convex position; the theorem holds for any ordering of the three points on each line, but the resulting Pappus line changes. Another error is to confuse Pappus's theorem with Pascal's theorem (which deals with a hexagon inscribed in a non‑degenerate conic); the two are distinct, though Pascal's theorem reduces to Pappus's when the conic degenerates into two lines.</p>
+
+<ul>
+<li>Assuming Carnot's theorem uses unsigned distances; the signed convention is essential for exterior points.</li>
+<li>Applying Euler's formula OI² = R(R − 2r) to excenters without changing the sign to OIₐ² = R(R + 2rₐ).</li>
+<li>Confusing the Newton line of a complete quadrilateral with the Gauss line of a cyclic quadrilateral; they coincide only in special configurations.</li>
+<li>Using Monge's theorem for internal homothety centers and expecting the same line as for external centers.</li>
+<li>Treating Pappus's theorem as a special case of Pascal's theorem without verifying that the conic has degenerated into two lines.</li>
+<li>Forgetting that Monge's theorem fails when two circles are concentric, leading to an undefined external homothety center.</li>
+<li>Mislabeling the three points on each line in Pappus's theorem, which changes the Pappus line and can invalidate a collinearity claim.</li></ul>
+
+<h3>Geometric Constructions: Ruler, Compass, and the Classical Problems</h3>
+<p>Classical geometric construction restricts tools to an unmarked straightedge (ruler) and a collapsing compass. A point is constructible if its coordinates lie in a field extension of ℚ obtained by a tower of quadratic extensions; equivalently, its coordinates are expressible using integers, +, −, ×, ÷, and √. The three famous impossible constructions are: (1) Doubling the cube: construct ∛2. This requires solving <em>x</em>³ = 2, a cubic irreducible over ℚ, not a tower of quadratics. (2) Trisecting an arbitrary angle: construct cos(θ/3) given cos θ. The triple-angle formula cos θ = 4 cos³(θ/3) − 3 cos(θ/3) gives a cubic equation for cos(θ/3); for θ = 60°, cos 20° satisfies 8<em>x</em>³ − 6<em>x</em> − 1 = 0, irreducible. (3) Squaring the circle: construct √π. Since π is transcendental (Lindemann 1882), √π is not algebraic, hence not constructible. However, specific angles can be trisected (e.g., 90° → 30°) and specific cubes can be doubled using marked ruler (neusis) or other curves (conchoid, quadratrix). Constructible regular polygons: Gauss (1796) proved a regular <em>n</em>-gon is constructible iff <em>n</em> = 2<sup>k</sup> ∏ <em>F</em><sub>i</sub> where <em>F</em><sub>i</sub> are distinct Fermat primes (<em>F</em><sub>0</sub>=3, <em>F</em><sub>1</sub>=5, <em>F</em><sub>2</sub>=17, <em>F</em><sub>3</sub>=257, <em>F</em><sub>4</sub>=65537). The 17-gon construction uses Gaussian periods: the 16 primitive 17th roots of unity are partitioned into sums of 8, 4, 2, 1 roots, each sum constructible via quadratic equations. The Mohr–Mascheroni theorem states that any construction possible with ruler and compass is possible with compass alone (no straightedge). The Poncelet–Steiner theorem states that any construction possible with ruler and compass is possible with straightedge alone, provided a single circle with its center is given. These are existence theorems; actual constructions can be extremely complex. In contests, construction problems usually ask for a sequence of steps to construct a triangle given certain elements (e.g., <em>a</em>, <em>h<sub>a</sub></em>, <em>m<sub>a</sub></em>) or to construct a point satisfying a condition (e.g., "Construct point <em>P</em> on side <em>BC</em> such that <em>AP</em> bisects ∠<em>BAC</em> and <em>BP</em>/<em>PC</em> = <em>AB</em>/<em>AC</em>"). The standard technique is analysis: assume the construction is done, derive relations, then reverse to give a synthesis. For example, to construct triangle <em>ABC</em> given <em>a</em> = <em>BC</em>, <em>b</em>−<em>c</em>, and ∠<em>A</em>: draw base <em>BC</em> = <em>a</em>. The locus of <em>A</em> with ∠<em>BAC</em> = given angle is an arc of a circle. The locus of <em>A</em> with <em>AB</em> − <em>AC</em> = constant is a hyperbola with foci <em>B</em>, <em>C</em>. Intersection gives <em>A</em>. Since hyperbola is not ruler-compass constructible in general, this specific problem may be impossible unless the constant relates to the circle radius. A constructible variant: given <em>a</em>, <em>b</em>+<em>c</em>, ∠<em>A</em> — the locus <em>AB</em>+<em>AC</em> = constant is an ellipse, also not generally constructible. But given <em>a</em>, <em>b</em>/<em>c</em>, ∠<em>A</em> is constructible via Apollonius circle. The key exam skill is recognizing which triples of data determine a constructible triangle: (SSS), (SAS), (ASA), (AAS), (RHS) are constructible; (SSA) may give 0, 1, or 2 triangles; (AAA) gives similarity only. Problems giving <em>h<sub>a</sub></em>, <em>m<sub>a</sub></em>, <em>t<sub>a</sub></em> (altitude, median, angle bisector from <em>A</em>) are constructible because each defines a locus (line parallel to <em>BC</em>, circle with diameter <em>BC</em>, Apollonius circle) that are ruler-compass constructible.</p>
+
+<ul>
+<li>Confusing the Fermat point (minimizes sum of distances) with the Torricelli point (same point, but sometimes Torricelli refers to the construction using equilateral triangles); they are identical for triangles with all angles &lt; 120°.</li>
+<li>Assuming Brahmagupta's formula applies to any quadrilateral; it requires cyclicity. Using it on a non-cyclic quadrilateral gives an incorrect area.</li>
+<li>Forgetting that the Taylor circle center is the midpoint of <em>OK</em>, not the nine-point center or the centroid.</li>
+<li>Treating the hyperbolic Pythagorean theorem as cosh <em>c</em> = cosh <em>a</em> + cosh <em>b</em> instead of cosh <em>c</em> = cosh <em>a</em> cosh <em>b</em>.</li>
+<li>Believing that a regular 7-gon or 9-gon is constructible with ruler and compass; only Fermat prime factors are allowed.</li>
+<li>Misapplying Bretschneider's formula by using adjacent angles instead of opposite angles in the cosine term.</li>
+<li>Overlooking that the Lemoine point is the symmedian point, not the centroid or incenter, and its trilinears are <em>a</em> : <em>b</em> : <em>c</em>, not 1/<em>a</em> : 1/<em>b</em> : 1/<em>c</em>.</li></ul>
+
+<h3>Helly's Theorem and Its Consequences in Convex Geometry</h3>
+<p>Helly's theorem, proved by Eduard Helly in 1913, states that for a finite family of at least <em>d</em> + 1 convex sets in ℝ<sup>d</sup>, if every subfamily of size <em>d</em> + 1 has a non‑empty intersection, then the whole family has a non‑empty intersection. The theorem is sharp: the condition “every <em>d</em> + 1 intersect” cannot be weakened to “every <em>d</em> intersect”. In the plane (<em>d</em> = 2) the hypothesis becomes “every three convex sets meet”, and the conclusion is that all of them meet. The proof uses Radon’s theorem (see next section) and induction on the number of sets. A common examiner twist is to present an infinite family of compact convex sets; the finite‑intersection property together with compactness yields the same conclusion, but the compactness hypothesis is essential — without it the theorem fails (e.g. a nested sequence of open half‑planes). Helly’s theorem underpins many results in discrete geometry: Carathéodory’s theorem on convex hulls, the colorful Helly theorem of Lovász, and the fractional Helly theorem of Katchalski and Liu. In competitive problems the theorem is often invoked to reduce a global intersection question to a check of all triples (or <em>d</em> + 1‑tuples) of constraints, turning a potentially exponential verification into a polynomial one.</p>
+<p>Applications appear in linear programming feasibility, where each constraint defines a half‑space; Helly’s theorem guarantees that infeasibility can be certified by at most <em>d</em> + 1 constraints. In computational geometry the theorem motivates algorithms for intersection of convex polygons: if every three polygons intersect, a point common to all can be found in linear time using LP‑type algorithms. Examiners may ask for a counterexample when convexity is dropped — a family of non‑convex sets can satisfy the pairwise intersection condition yet have empty total intersection. Another trap is to assume the theorem holds for arbitrary (non‑compact) closed sets; the standard counterexample uses a sequence of closed half‑planes whose intersection is empty although every three intersect. Remember that the theorem’s hypothesis requires convexity and the finite‑intersection condition for <em>d</em> + 1 sets; dropping either leads to false statements.</p>
+
+
+<h3>Catalan Numbers and Polygon Triangulations</h3>
+<p>In advanced combinatorics applied to discrete geometry, the Catalan numbers frequently govern the number of ways to decompose geometric structures. The n-th Catalan number, denoted by C_n = (1)/(n+1)binom{2n}{n}, provides the exact count of valid triangulations of a convex polygon with n+2 sides into triangles by means of non-intersecting diagonals. For instance, a convex quadrilateral (n=2, sides 4) can be triangulated in C<sub>2</sub> = (1)/(3)binom{4}{2} = 2 distinct ways. A pentagon (n=3, sides 5) admits C<sub>3</sub> = 5 distinct triangulations. This enumeration principle extends directly to dissections of polygons, binary trees, and parenthesizations of algebraic expressions.</p>
+<p>Beyond simple polygon triangulation, Catalan numbers enumerate the number of planar rooted trees with n+1 vertices, non-crossing partitions of a set of n labeled elements on a circle, and the number of paths on an n × n grid that do not cross the main diagonal (Dyck paths). When an examiner asks for the number of ways to divide a convex n-gon into triangles using diagonals that do not intersect in their interiors, the correct substitution into the formula uses n-2 as the index for an n-sided polygon, yielding C<sub>n-2</sub> = (1)/(n-1)binom{2n-4}{n-2}. Memorizing the initial sequence of Catalan numbers ($1, 1, 2, 5, 14, 42, 132, 429, 1430, 4862$) allows rapid identification of geometric recurrence relations without expanding large binomial coefficients during high-stakes testing.</p>
+
+
+<h3>Differential Geometry of Curves and Curvature in Planar Geometry</h3>
+<p>Moving beyond static polygons and circles, differential geometry introduces the study of smooth curves in the plane through calculus and local approximations. The central quantitative descriptor of a curve at any given point is its <strong>curvature</strong>, denoted by the Greek letter kappa (κ). For a planar curve given in Cartesian coordinates by a twice-differentiable function y = f(x), the curvature at any point x is defined precisely by the formula κ = |y''| / (1 + (y')²)<sup>3/2</sup>. This formula measures how sharply the curve bends away from being a straight line. For a straight line, the second derivative y'' is zero, yielding a curvature of zero. For a circle of radius R, the curvature is constant at every point and equals exactly 1/R, reflecting the intuitive notion that smaller circles bend more sharply and thus possess higher curvature.</p>
+<p>Closely tied to the concept of curvature is the <strong>osculating circle</strong> (or circle of curvature) at a given point on a curve. This is the unique circle that best approximates the curve at that point, sharing not only the same tangent line (first derivative match) but also the same curvature (second derivative match). The center of the osculating circle is called the center of curvature, and its radius is the radius of curvature, denoted by R = 1/κ. The locus of all centers of curvature for a given curve forms a new curve known as the <strong>evolute</strong> of the original curve. Conversely, the original curve is called an involute of its evolute. A fundamental theorem in differential geometry states that the normal lines to a curve are precisely the tangent lines to its evolute, meaning the string unwinding from the evolute (generating the involute) stays taut along the normals.</p>
+<p>Another vital invariant of planar curves is <strong>arc length</strong>, which provides the natural parameterization for studying curves independently of their coordinate representation. The arc length s of a smooth curve from a starting point x = a to x = b is given by the integral of the differential line element ds = √(1 + (y')²) dx. When curves are expressed in polar coordinates (r, θ), the arc length element transforms to ds = √(r² + (dr/dθ)²) dθ, and the curvature formula takes the modified form κ = |r² + 2(dr/dθ)² - r(d²r/dθ²)| / (r² + (dr/dθ)²)<sup>3/2</sup>. These differential tools allow examiners to test properties of smooth loci—such as catenaries, cycloids, and logarithmic spirals—by connecting geometric tangency to analytic derivatives. Understanding that the normal to a curve points toward the center of the osculating circle provides an immediate geometric bridge between algebraic calculus and classical Euclidean geometry.</p>
+
+
+<h3>Configuration Space Geometry of Linkages and Configuration Manifolds</h3>
+<p>In advanced geometrical analysis, a planar linkage—a collection of rigid bars connected by flexible joints—does not merely move in physical space; its collective motion traces out a smooth algebraic variety known as a configuration space or configuration manifold. When examining closed-chain linkages, such as four-bar or multi-bar linkages, the position of each joint is subject to distance constraints imposed by the rigid bars. These algebraic constraints transform the degrees of freedom from a simple sum of individual joint rotations into an interconnected manifold defined by polynomial equations in the coordinates of the joints. For instance, a planar four-bar linkage with four rigid links and four revolute joints possesses a single degree of freedom, meaning its entire operational range forms a one-dimensional differentiable manifold embedded in a higher-dimensional ambient space.</p>
+<p>The topology of this configuration manifold is rarely trivial. Depending on the link lengths—governed by Grashof's law for four-bar linkages—the manifold may be a simple closed loop homeomorphic to a circle, or it may contain singular points where the Jacobian matrix of the constraint equations drops rank. At these singularities, the linkage can change its assembly mode, self-intersect, or branch into alternative continuous paths. Advanced geometric modeling utilizes quaternion algebra and Study coordinates to parameterize the Euclidean displacement group, mapping spatial rigid body motions onto a quadric hypersurface within a seven-dimensional projective space. Through this mapping, the forward and inverse kinematics of complex robotic manipulators are reduced to intersecting algebraic surfaces, enabling precise computation of reachable workspaces and singularity loci.</p>
+<p>Examiners test this concept by probing the distinction between degrees of freedom predicted by Grübler's formula for planar mechanisms and the actual mobility of overconstrained linkages, such as the Bricard or Sarrus linkages. While Grübler's formula provides a quick heuristic based on link counts and joint types, symmetric or geometric alignments can introduce instantaneous mobility that violates standard mobility counts. Understanding the algebraic geometry underlying linkage motions prevents candidates from falling into traps regarding redundant constraints and singular configurations.</p>
+
+
+<h3>Tensor Calculus and Covariant Differentiation on Manifolds</h3>
+<p>The language of modern differential geometry and general relativity is <strong>tensor calculus</strong>. A tensor of type (r, s) at a point p on a manifold M is a multilinear map T: (T_p*M)ʳ × (T_pM)ˢ → ℝ. In coordinates, components transform as T'<sup>i₁...iᵣ</sup><sub>j₁...jₛ</sub> = (∂x'<sup>i₁</sup>/∂x<sup>k₁</sup>) ... (∂x<sup>lₛ</sup>/∂x'<sup>jₛ</sup>) T<sup>k₁...kᵣ</sup><sub>l₁...lₛ</sub>. The <strong>metric tensor</strong> g<sub>ij</sub> (covariant, type (0,2)) and its inverse g<sup>ij</sup> (contravariant, type (2,0)) raise and lower indices: v_i = g<sub>ij</sub> v^j, v^i = g<sup>ij</sup> v_j. The fundamental operation is <strong>covariant differentiation</strong> ∇_k, which generalizes the partial derivative to preserve tensor character. For a vector field V^i, ∇_k V^i = ∂_k V^i + Γ^i<sub>kj</sub> V^j. For a covector ω_i, ∇_k ω_i = ∂_k ω_i − Γ^j<sub>ki</sub> ω_j. For a general tensor, add a +Γ term for each upper index and a −Γ term for each lower index.</p>
+<p>The <strong>Riemann curvature tensor</strong> R^i<sub>jkl</sub> measures the failure of covariant derivatives to commute: (∇_k ∇_l − ∇_l ∇_k) V^j = R^j<sub>ikl</sub> V^i − T^m<sub>kl</sub> ∇_m V^j, where T^m<sub>kl</sub> = Γ^m<sub>kl</sub> − Γ^m<sub>lk</sub> is the torsion tensor (zero for the Levi-Civita connection). In a torsion-free, metric-compatible connection (∇_k g<sub>ij</sub> = 0), the Christoffel symbols are the Levi-Civita symbols given earlier. The Riemann tensor has symmetries: R<sub>ijkl</sub> = −R<sub>jikl</sub> = −R<sub>ijlk</sub> = R<sub>klij</sub>, and the first Bianchi identity R<sub>i[jkl]</sub> = 0 (cyclic sum). Contracting indices gives the <strong>Ricci tensor</strong> R<sub>jl</sub> = R^i<sub>jil</sub> and the <strong>scalar curvature</strong> R = g<sup>jl</sup> R<sub>jl</sub>. In two dimensions, the Riemann tensor has only one independent component: R<sub>1212</sub> = K (EG − F²), where K is the Gaussian curvature. In three dimensions, the Ricci tensor determines the full Riemann tensor. In four dimensions (spacetime), the <strong>Weyl tensor</strong> C<sub>ijkl</sub> captures the conformally invariant part of curvature.</p>
+<p>Competitive examinations focusing on mathematical physics or advanced geometry test the ability to compute Christoffel symbols and curvature components for given metrics (e.g., Schwarzschild, FLRW, Poincaré half-plane). A standard shortcut: for a diagonal metric ds² = Σ h_i² (dx^i)², the non-zero Christoffel symbols (i ≠ j) are Γ^i<sub>jj</sub> = −h_j ∂_i h_j / h_i², Γ^i<sub>ij</sub> = Γ^i<sub>ji</sub> = ∂_j h_i / h_i, and Γ^i<sub>ii</sub> = ∂_i h_i / h_i. The Riemann tensor components can then be computed via R^i<sub>jkl</sub> = ∂_k Γ^i<sub>jl</sub> − ∂_l Γ^i<sub>jk</sub> + Γ^i<sub>km</sub> Γ^m<sub>jl</sub> − Γ^i<sub>lm</sub> Γ^m<sub>jk</sub>. The <strong>Killing equation</strong> ∇_i ξ_j + ∇_j ξ_i = 0 identifies symmetries (isometries); each independent Killing vector field corresponds to a conserved quantity along geodesics (Noether's theorem).</p>
+
+
+<h3>Twisted K-Theory and Index Theorems in Gauge Topography</h3>
+<p>K-theory, originally introduced by Michael Atiyah and Friedrich Hirzebruch as an extraordinary generalized cohomology theory based on vector bundles rather than open sets, provides a natural algebraic framework for classifying topological phases of matter and anomalies in quantum field theory. Twisted K-theory extends this by introducing a twist parameter—typically classified by a third integral cohomology class H<sup>3</sup>(M; ℤ)—which modifies the notion of vector bundle isomorphisms and module structures over operator algebras. In geometric analysis, twisted K-theory naturally accommodates the gauge potentials of electromagnetic and non-Abelian gauge fields, where the transition functions of the bundles are modified by a 2-cocycle phase factor derived from the Dixmier-Douady invariant of the bundle gerbe.</p>
+
+<p>The index of an elliptic differential operator D: Γ(E) → Γ(F) between sections of vector bundles E and F over a compact manifold M is defined as the difference between the dimension of its kernel and the dimension of its cokernel: Index(D) = dim(ker D) − dim(coker D). The Atiyah-Singer Index Theorem equates this analytical index, which requires solving partial differential equations, to a topological index computed entirely via the integration of characteristic classes over the manifold:</p>
+
+<p>Index(D) = ∫_M ch(symbol(D)) ∧ Td(M)</p>
+
+<p>where ch is the Chern character and Td(M) is the Todd class of the complexified tangent bundle. When applied to specific differential operators, this master formula yields classical results as special cases:</p>
+<ul>
+ <li><strong>Dirac Operator:</strong> The index of the twisted Dirac operator coupled to a gauge bundle yields the Hirzebruch signature or the chiral anomaly in gauge theories, depending on the grading of the spinor bundle.</li>
+ <li><strong>Signature Operator:</strong> The index computes the signature of the manifold, linking quadratic forms on middle-dimensional cohomology to Pontryagin classes via the L-genus.</li>
+ <li><strong>De Rham Operator:</strong> The alternating sum of Betti numbers—which is the Euler characteristic χ(M)—is recovered through the Gauss-Bonnet-Chern theorem as the index of the signature complex.</li>
+</ul>
+
+<p>In analytical problem-solving, examiners deploy the index theorem to bypass the intractable direct computation of kernel dimensions for Dirac-type operators on curved backgrounds. By evaluating the local anomalies—such as the Pontryagin numbers in 4k dimensions—one obtains the exact net zero-mode count of fermions in external gravitational and gauge fields. This geometric mechanism underpins the chiral fermion zero modes bound to magnetic monopoles and instantons, demonstrating how global topology constrains local differential operators.</p>
+
+<div class="example-box">
+<div class="ex-title">Evaluating the Index of a Dirac Operator on a 4-Dimensional Spin Manifold</div>
+<div class="ex-text">Calculate the analytical index of the standard Dirac operator coupled to a U(1) gauge bundle with first Chern class c<sub>1</sub> on a closed, oriented 4-dimensional Riemannian spin manifold M, given that the scalar curvature is zero and the Pontryagin class p<sub>1</sub>(TM) = [σ], where σ is the signature of M.</div>
+<div class="ex-soln">
+ <p>1. Identify the Atiyah-Singer index formula for the Dirac operator D_A twisted by a gauge connection with curvature F on a 4-manifold:</p>
+ <p>Index(D_A) = ∫_M ch(E) ∧ Td(TM)</p>
+ <p>2. Express the Chern character of the U(1) bundle E in terms of its first Chern class c<sub>1</sub> = (i/2π)F:</p>
+ <p>ch(E) = exp(c<sub>1</sub>) = 1 + c<sub>1</sub> + (1/2)c<sub>1</sub><sup>2</sup></p>
+ <p>3. Write the Todd class of the tangent bundle TM up to degree 4 using the Pontryagin classes p<sub>1</sub>(TM):</p>
+ <p>Td(TM) = 1 − (1/24)p<sub>1</sub>(TM)</p>
+ <p>Note that the A-hat genus (which appears in the Dirac index formula directly) is given by:</p>
+ <p>Â(TM) = 1 − (1/24)p<sub>1</sub>(TM)</p>
+ <p>4. Multiply the two series and extract the top-degree component (the 4-form) that integrates over the 4-manifold M:</p>
+ <p>[ch(E) ∧ Â(TM)]<sub>4</sub> = (1/2)c<sub>1</sub><sup>2</sup> − (1/24)p<sub>1</sub>(TM)</p>
+ <p>5. Apply the index theorem integral:</p>
+ <p>Index(D_A) = ∫_M ((1/2)c<sub>1</sub><sup>2</sup> − (1/24)p<sub>1</sub>(TM))</p>
+ <p>6. Substitute the topological relations given in the problem statement (recognizing that ∫_M p<sub>1</sub>(TM) = 3σ(M) by the Hirzebruch signature theorem relation for spin manifolds, or evaluating directly as requested by the specific metric data). Thus, the index combines the magnetic flux integral (c<sub>1</sub><sup>2</sup>) with the gravitational Pontryagin density.</p>
+</div>
+</div>
+
+<div class="tip-box">
+<div class="tip-title">Exam-Day Strategy for Characteristic Classes</div>
+<div class="tip-text">When confronted with integrals of characteristic classes (Chern, Pontryagin, Euler) in competitive geometry questions, never attempt direct coordinate integration of the curvature 2-forms unless explicitly forced to. Instead, rewrite the integrand using splitting principles (expressing bundles as direct sums of line bundles) or algebraic expansions like ch(E ⊕ F) = ch(E)ch(F). Always check the dimension of the base manifold: any characteristic class form of degree strictly greater than the manifold dimension integrates to zero, drastically shortening the expansion series.</div></div>
+<!-- course-addon:end --></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        var practiceQs = [
+            // Part 1: Lines & Angles
+            {
+                id: 5001,
+                text: "📐 Two supplementary angles are in ratio 4:5. Find the larger angle.",
+                opts: [
+                    {l: "A", t: "80°", c: false},
+                    {l: "B", t: "100°", c: true},
+                    {l: "C", t: "90°", c: false},
+                    {l: "D", t: "120°", c: false}
+                ],
+                sol: "Supplementary means sum = 180°. 4x + 5x = 9x = 180°, so x = 20°. Larger angle = 5 × 20 = <strong>100°</strong>."
+            },
+            {
+                id: 5002,
+                text: "📐 One angle of a triangle is 65° and the other two are equal. Find the equal angles.",
+                opts: [
+                    {l: "A", t: "57.5°", c: true},
+                    {l: "B", t: "65°", c: false},
+                    {l: "C", t: "50°", c: false},
+                    {l: "D", t: "60°", c: false}
+                ],
+                sol: "Sum of angles = 180°. 65 + 2x = 180 → 2x = 115 → x = <strong>57.5°</strong>."
+            },
+            {
+                id: 5003,
+                text: "📐 In a right triangle, the acute angles are in ratio 1:2. Find the smaller acute angle.",
+                opts: [
+                    {l: "A", t: "30°", c: true},
+                    {l: "B", t: "45°", c: false},
+                    {l: "C", t: "60°", c: false},
+                    {l: "D", t: "36°", c: false}
+                ],
+                sol: "Right triangle: one angle = 90°, so the other two sum to 90°. x + 2x = 3x = 90°, x = <strong>30°</strong>."
+            },
+            // Part 2: Triangles
+            {
+                id: 6001,
+                text: "🔺 What is the height of an equilateral triangle of side 10 cm?",
+                opts: [
+                    {l: "A", t: "5√3 cm", c: true},
+                    {l: "B", t: "10√3 cm", c: false},
+                    {l: "C", t: "5 cm", c: false},
+                    {l: "D", t: "8.66 cm", c: false}
+                ],
+                sol: "Height = (√3/2) × side = (√3/2) × 10 = <strong>5√3 cm</strong> (≈ 8.66 cm)."
+            },
+            {
+                id: 6002,
+                text: "🔺 In triangle ABC, AB = 6 cm, BC = 8 cm, ∠B = 90°. Find AC.",
+                opts: [
+                    {l: "A", t: "10 cm", c: true},
+                    {l: "B", t: "14 cm", c: false},
+                    {l: "C", t: "7 cm", c: false},
+                    {l: "D", t: "12 cm", c: false}
+                ],
+                sol: "By Pythagoras: AC² = AB² + BC² = 36 + 64 = 100. AC = <strong>10 cm</strong>. This is a 6-8-10 triple (classic 3-4-5 scaled by 2)."
+            },
+            {
+                id: 6003,
+                text: "🔺 Triangles with sides 5,6,7 and 10,12,14 are:",
+                opts: [
+                    {l: "A", t: "Congruent", c: false},
+                    {l: "B", t: "Similar with ratio 1:2", c: true},
+                    {l: "C", t: "Neither similar nor congruent", c: false},
+                    {l: "D", t: "Both similar and congruent", c: false}
+                ],
+                sol: "All sides of the second triangle are exactly twice the first (5→10, 6→12, 7→14). So they are <strong>similar with ratio 1:2</strong> (SSS similarity)."
+            },
+            // Part 3: Circles
+            {
+                id: 7001,
+                text: "⭕ A circle has radius 7 cm. A chord is 4 cm from the center. Find chord length.",
+                opts: [
+                    {l: "A", t: "2√33 cm", c: true},
+                    {l: "B", t: "2√45 cm", c: false},
+                    {l: "C", t: "√33 cm", c: false},
+                    {l: "D", t: "4√33 cm", c: false}
+                ],
+                sol: "Draw perpendicular from center to chord. Half-chord = √(r² − d²) = √(49 − 16) = √33. Full chord = <strong>2√33 cm</strong>."
+            },
+            {
+                id: 7002,
+                text: "⭕ Two circles of radii 5 cm and 3 cm touch internally. Distance between centers:",
+                opts: [
+                    {l: "A", t: "8 cm", c: false},
+                    {l: "B", t: "2 cm", c: true},
+                    {l: "C", t: "4 cm", c: false},
+                    {l: "D", t: "15 cm", c: false}
+                ],
+                sol: "For internal tangency: distance = difference of radii = 5 − 3 = <strong>2 cm</strong>."
+            },
+            {
+                id: 7003,
+                text: "⭕ Angle in a semicircle is always:",
+                opts: [
+                    {l: "A", t: "60°", c: false},
+                    {l: "B", t: "45°", c: false},
+                    {l: "C", t: "90°", c: true},
+                    {l: "D", t: "180°", c: false}
+                ],
+                sol: "The angle subtended by a diameter on the circle is always <strong>90°</strong> (right angle)."
+            },
+            // Part 4: Mensuration
+            {
+                id: 8001,
+                text: "📏 Find the area of a circle with circumference 44 cm. (Use π = ²²⁄₇)",
+                opts: [
+                    {l: "A", t: "154 cm²", c: true},
+                    {l: "B", t: "144 cm²", c: false},
+                    {l: "C", t: "121 cm²", c: false},
+                    {l: "D", t: "176 cm²", c: false}
+                ],
+                sol: "C = 2πr = 44 → r = 44/(2π) = 44 × 7/44 = 7 cm. A = πr² = (22/7) × 49 = <strong>154 cm²</strong>."
+            },
+            {
+                id: 8002,
+                text: "📏 Volume of a sphere is 288π cm³. Find its radius.",
+                opts: [
+                    {l: "A", t: "6 cm", c: true},
+                    {l: "B", t: "8 cm", c: false},
+                    {l: "C", t: "4 cm", c: false},
+                    {l: "D", t: "9 cm", c: false}
+                ],
+                sol: "V = ⁴⁄₃πr³ = 288π → r³ = 288 × 3/4 = 216 → r = <strong>6 cm</strong>."
+            },
+            {
+                id: 8003,
+                text: "📏 A cylinder's height is 14 cm and base radius is 7 cm. Find its curved surface area.",
+                opts: [
+                    {l: "A", t: "308 cm²", c: false},
+                    {l: "B", t: "616 cm²", c: true},
+                    {l: "C", t: "154 cm²", c: false},
+                    {l: "D", t: "462 cm²", c: false}
+                ],
+                sol: "CSA = 2πrh = 2 × (22/7) × 7 × 14 = 2 × 22 × 14 = <strong>616 cm²</strong>."
+            },
+            {
+                id: 8004,
+                text: "📏 A cube has surface area 150 cm². Find its volume.",
+                opts: [
+                    {l: "A", t: "125 cm³", c: true},
+                    {l: "B", t: "150 cm³", c: false},
+                    {l: "C", t: "100 cm³", c: false},
+                    {l: "D", t: "75 cm³", c: false}
+                ],
+                sol: "SA = 6a² = 150 → a² = 25 → a = 5 cm. Volume = a³ = <strong>125 cm³</strong>."
+            }
+        ];
+
+        var answered = {}, correctCount = 0;
+
+        function renderPractice() {
+            var c = document.getElementById('practice-qs'), h = '';
+            for (var i = 0; i < practiceQs.length; i++) {
+                var q = practiceQs[i], o = '';
+                for (var j = 0; j < q.opts.length; j++) {
+                    o += '<div role="button" tabindex="0" class="q-opt" data-qid="'+q.id+'" data-idx="'+j+'" onclick="selectOpt('+q.id+','+j+')">'+q.opts[j].l+'. '+q.opts[j].t+'</div>';
+                }
+                h += '<div class="q-card" id="q-'+q.id+'"><div class="q-num" style="font-size:.9em;color:var(--text-muted);margin-bottom:6px"><span>Question '+(i+1)+' of '+practiceQs.length+'</span></div><div class="q-text">'+q.text+'</div><div class="q-opts">'+o+'</div><div class="q-soln" id="soln-'+q.id+'"><strong>Answer: '+getCorrectLabel(q)+'</strong><br>'+q.sol+'</div><div class="q-result" id="result-'+q.id+'"></div></div>';
+            }
+            c.innerHTML = h;
+            updateScore();
+        }
+
+        function getCorrectLabel(q) {
+            for (var i = 0; i < q.opts.length; i++) {
+                if (q.opts[i].c) return q.opts[i].l+'. '+q.opts[i].t;
+            }
+            return '';
+        }
+
+        function selectOpt(qId, idx) {
+            if (answered[qId]) return;
+            answered[qId] = true;
+            var q = practiceQs.filter(function(x){return x.id === qId})[0];
+            var opts = document.querySelectorAll('#q-'+qId+' .q-opt');
+            var isCorrect = q.opts[idx].c;
+            for (var i = 0; i < opts.length; i++) opts[i].classList.add('disabled');
+            if (isCorrect) {
+                opts[idx].classList.add('correct');
+                document.getElementById('result-'+qId).textContent = '✅ Correct! +4';
+                document.getElementById('result-'+qId).className = 'q-result correct';
+                correctCount++;
+            } else {
+                opts[idx].classList.add('wrong');
+                document.getElementById('result-'+qId).textContent = '❌ Not quite. Read the solution!';
+                document.getElementById('result-'+qId).className = 'q-result wrong';
+                for (var i = 0; i < q.opts.length; i++) {
+                    if (q.opts[i].c) opts[i].classList.add('correct');
+                }
+            }
+            document.getElementById('soln-'+qId).classList.add('show');
+            updateScore();
+        }
+
+        function updateScore() {
+            var t = Object.keys(answered).length;
+            var el = document.getElementById('score-display');
+            if (!el) {
+                el = document.createElement('div');
+                el.id = 'score-display';
+                el.style.cssText = 'font-size:.9em;color:var(--text-sec);margin-bottom:10px;padding:10px 14px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius)';
+                document.getElementById('practice-qs').before(el);
+            }
+            el.innerHTML = '<span style="font-weight:700">📊 Progress:</span> Attempted: '+t+'/'+practiceQs.length+' | ✅ Correct: '+correctCount+' | 🎯 Accuracy: '+(t>0?Math.round(correctCount/t*100):0)+'%';
+        }
+
+        function resetPractice() {
+            if (!confirm('Reset all answers?')) return;
+            answered = {}; correctCount = 0;
+            document.querySelectorAll('#practice-qs .q-opt').forEach(function(e){e.className = 'q-opt'});
+            document.querySelectorAll('#practice-qs .q-soln').forEach(function(e){e.classList.remove('show')});
+            document.querySelectorAll('#practice-qs .q-result').forEach(function(e){e.textContent = ''; e.className = 'q-result'});
+            var el = document.getElementById('score-display');
+            if (el) el.textContent = '';
+            renderPractice();
+        }
+
+        function toggleStep(header) {
+            var content = header.nextElementSibling;
+            var arrow = header.querySelector('.arrow');
+            if (content.classList.contains('open')) {
+                content.classList.remove('open');
+                arrow.classList.remove('open');
+            } else {
+                content.classList.add('open');
+                arrow.classList.add('open');
+            }
+        }
+
+        renderPractice();
+    </script>
+<!-- vlymbooq-watermark --><style>#vlymbooq-mark{position:fixed;right:12px;bottom:10px;z-index:60;font:600 11px/1 Inter,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:rgba(242,230,208,.34);text-shadow:0 1px 2px rgba(0,0,0,.6);pointer-events:none;user-select:none}</style><div id="vlymbooq-mark" aria-hidden="true">vlymbooq</div><!-- owner-copy-unlock --><script>(function(){function unlock(){try{var raw=localStorage.getItem("sb_user");if(!raw)return false;var u=JSON.parse(raw);var email=String((u&&u.email)||(u&&u.user&&u.user.email)||"").toLowerCase();if(email!=="red835699@gmail.com")return false;if(!document.getElementById("owner-copy-unlock-style")){var st=document.createElement("style");st.id="owner-copy-unlock-style";st.textContent="body{-webkit-user-select:text!important;-moz-user-select:text!important;user-select:text!important;-webkit-touch-callout:default!important}";(document.head||document.documentElement).appendChild(st);}if(document.body&&document.body.hasAttribute("oncontextmenu"))document.body.removeAttribute("oncontextmenu");document.documentElement.classList.add("owner-copy-unlocked");return true;}catch(e){return false;}}function stop(e){if(document.documentElement.classList.contains("owner-copy-unlocked"))e.stopPropagation();}document.addEventListener("copy",stop,true);document.addEventListener("cut",stop,true);document.addEventListener("selectstart",stop,true);document.addEventListener("contextmenu",stop,true);if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",unlock);else unlock();setTimeout(unlock,1500);setTimeout(unlock,4000);})();</script>
+</body>
+</html>
