@@ -344521,6 +344521,114 @@
         }
       ],
       "sol": "The lesson notes that rounding also produces limit cycles, though with smaller amplitude than truncation, so the first option is false. Magnitude truncation can eliminate zero-input limit cycles in second-order sections. Overflow limit cycles are prevented by saturation arithmetic or scaling, not zero-padding. Granular limit cycles occur with small inputs, while large-amplitude wrap-around describes overflow limit cycles."
+    },
+    {
+      "id": 111,
+      "text": "For the polynomial a(s) = s^4 + 3s^3 + 5s^2 + 4s + 2, how many roots lie in the right half-plane according to the Routh-Hurwitz criterion?",
+      "options": [
+        {
+          "l": "a",
+          "t": "0 roots, because the first column has no sign changes",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "1 root, because the s^1 row contains a negative entry",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "2 roots, because the first column has two sign changes",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "3 roots, because the polynomial is fourth order",
+          "c": false
+        }
+      ],
+      "sol": "Construct the Routh array. The s^4 row is 1, 5, 2 and the s^3 row is 3, 4, 0. The s^2 row gives (3·5 − 1·4)/3 = 11/3 and (3·2 − 1·0)/3 = 2. The s^1 entry is ((11/3)·4 − 3·2)/(11/3) = 26/11, and the s^0 entry is 2. The first column is 1, 3, 11/3, 26/11, 2, all positive, so there are no sign changes. Since the number of sign changes in the first column equals the number of right-half-plane roots, the polynomial has zero RHP roots."
+    },
+    {
+      "id": 112,
+      "text": "For a(s) = s^4 + 3s^3 + 6s^2 + 12s + 8, the s^1 row of the Routh array is entirely zero and the auxiliary polynomial from the s^2 row is 2s^2 + 8. What does this auxiliary equation identify?",
+      "options": [
+        {
+          "l": "a",
+          "t": "A jω-axis root pair at s = ±j2, so the polynomial is not asymptotically stable",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "A jω-axis root pair at s = ±j4, so the polynomial is not asymptotically stable",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Two real symmetric roots at s = ±2, so the polynomial is unstable",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "No RHP or jω-axis roots, so the polynomial is asymptotically stable",
+          "c": false
+        }
+      ],
+      "sol": "When an entire Routh row is zero, the polynomial has roots symmetric about the origin, either ±jω or ±σ. The auxiliary polynomial is formed from the row immediately above, here the s^2 row: 2s^2 + 8 = 0. Solving gives s^2 = −4, hence s = ±j2. Thus the auxiliary equation identifies a pair of jω-axis roots at ω = 2 rad/s; the polynomial is marginally stable, not asymptotically stable. Indeed, it factors as (s^2 + 4)(s^2 + 3s + 2), giving roots −1, −2 and ±j2."
+    },
+    {
+      "id": 113,
+      "text": "An open-loop transfer function has P = 1 pole in the right half-plane. For the closed loop to be stable, how must its Nyquist plot encircle the point −1 + j0?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Once clockwise, because N must equal P",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Once anticlockwise, giving N = −1 and Z = P + N = 0",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Not at all, because open-loop poles do not affect closed-loop stability",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Twice anticlockwise, giving Z = −1",
+          "c": false
+        }
+      ],
+      "sol": "The Nyquist stability relation is Z = P + N, where Z is the number of closed-loop RHP poles, P is the number of open-loop RHP poles, and N is the number of clockwise encirclements of −1 + j0. Stability requires Z = 0. With P = 1, this gives 1 + N = 0, so N = −1. Therefore the mapped contour must encircle −1 once in the anticlockwise direction to compensate for the one unstable open-loop pole."
+    },
+    {
+      "id": 114,
+      "text": "For a unity-feedback loop, at the gain-crossover frequency |L| = 1 and ∠L = −150°; at the phase-crossover frequency ∠L = −180° and |L| = 0.5. What are the phase margin and gain margin?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Phase margin = 30°, gain margin = 6 dB",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "Phase margin = 150°, gain margin = 3 dB",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Phase margin = 30°, gain margin = 3 dB",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Phase margin = −30°, gain margin = 6 dB",
+          "c": false
+        }
+      ],
+      "sol": "At the gain-crossover frequency |L(jω_gc)| = 1, so the phase margin is PM = 180° + ∠L(jω_gc) = 180° − 150° = 30°. At the phase-crossover frequency ∠L(jω_pc) = −180°, the gain margin is GM = 1/|L(jω_pc)| = 1/0.5 = 2, which in decibels is −20 log10(0.5) = 20 log10(2) ≈ 6 dB. Both margins are positive, so the closed loop is stable."
     }
   ],
   "electronics/analog-circuits": [
