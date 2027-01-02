@@ -483,7 +483,7 @@
     qsa('[data-action="open-search"]').forEach(function (b) { b.addEventListener('click', function (e) { e.preventDefault(); openSearchOverlay(); }); });
     var langSel = qs('#langSelect'); if (langSel) { langSel.value = DV.state.lang || 'en'; langSel.addEventListener('change', function () { DV.state.lang = langSel.value; DV.save(); window.location.reload(); }); }
     var drawer = qs('#mobileDrawer'), openBtn = qs('#mobileToggle'), closeBtn = qs('#mobileClose');
-    function setDrawer(open) { if (!drawer) return; drawer.classList.toggle('open', open); drawer.hidden = !open; document.body.classList.toggle('no-scroll', open); if (open) { var f = drawer.querySelector('a, button'); if (f) f.focus(); } else if (openBtn) openBtn.focus(); }
+    function setDrawer(open) { if (!drawer) return; drawer.classList.toggle('open', open); drawer.hidden = !open; document.body.classList.toggle('no-scroll', open); if (openBtn) openBtn.setAttribute('aria-expanded', open ? 'true' : 'false'); if (open) { var f = drawer.querySelector('a, button'); if (f) f.focus(); } else if (openBtn) openBtn.focus(); }
     if (openBtn && drawer) { drawer.hidden = true; openBtn.addEventListener('click', function () { setDrawer(true); }); if (closeBtn) closeBtn.addEventListener('click', function () { setDrawer(false); }); drawer.addEventListener('keydown', function (e) { if (e.key === 'Escape') setDrawer(false); }); }
     var profBtn = qs('#profileBtn'), pop = qs('#profilePop');
     if (profBtn && pop) {
