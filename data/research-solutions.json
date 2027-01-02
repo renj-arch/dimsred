@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T20:25:55.935Z",
+  "updatedAt": "2027-01-02T07:20:03.580Z",
   "note": "Original methods from the Vlymbooq Research Team. Every published method is checked against an independent solve. \"Original\" means original to this lab; no world-first claim is made.",
   "solutions": [
     {
@@ -63416,6 +63416,1224 @@
       "note": "The Scientist and Verifier disagreed; this method is kept for review, not published as verified.",
       "model": "qwen3.5:9b",
       "generatedAt": "2027-01-01T20:25:55.922Z"
+    },
+    {
+      "id": "b7a071c3d52b6ce5",
+      "exam": "ctet",
+      "paperSlug": "full-2027-01-01-ctet-paper2",
+      "paperTitle": "CTET — Paper II (Classes VI-VIII) (Full Paper)",
+      "paperPath": "ctet/mock-tests/full-2027-01-01-ctet-paper2.html",
+      "paperFile": "full-2027-01-01-ctet-paper2.json",
+      "questionNumber": 31,
+      "section": "Mathematics",
+      "question": "At a railway junction, 40% of the passengers on the platform were waiting for the Rajdhani Express. Of the remaining passengers, 30% were waiting for the Intercity Express. The number waiting for the MEMU was 120 more than the number waiting for the Intercity. How many passengers were on the platform in all?",
+      "options": [
+        {
+          "label": "A",
+          "text": "500",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "300",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "400",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "200",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Let total passengers be T. Rajdhani = 0.40T, remaining = 0.60T.",
+        "Intercity = 30% of remaining = 0.30 × 0.60T = 0.18T.",
+        "MEMU = Intercity + 120 = 0.18T + 120.",
+        "Total: 0.40T + 0.18T + (0.18T + 120) = T, so 0.76T + 120 = T.",
+        "Thus 0.24T = 120, giving T = 500."
+      ],
+      "verifierCheck": "Let the total number of passengers be x. Rajdhani = 0.40x, leaving 0.60x. Intercity = 30% of the remainder = 0.30 × 0.60x = 0.18x. MEMU = 0.18x + 120. Since the remaining 0.60x must be exactly Intercity plus MEMU: 0.60x = 0.18x + (0.18x + 120) = 0.36x + 120, so 0.24x = 120 and x = 500. Check: Rajdhani = 200, Intercity = 90, MEMU = 90 + 120 = 210, and 200 + 90 + 210 = 500, which matches 40% and 30%-of-remainder exactly. Both natural readings (three exclusive groups, or the remainder split between Intercity and MEMU) give the same result, 500, so the answer is unambiguous: option A.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Quarter-rough option screen",
+          "idea": "Treat 24% as about 1/4, estimate the total near 480, and eliminate every option except 500.",
+          "kind": "estimate",
+          "seconds": 5,
+          "steps": [
+            "MEMU is 42%, Intercity 18%, so the gap is 24% ≈ 25% = 1/4 of total.",
+            "If 1/4 of total ≈ 120, total ≈ 480.",
+            "Among 200, 300, 400, 500, only 500 is near 480.",
+            "Exact check: 24% of 500 = 120 → A."
+          ]
+        },
+        {
+          "name": "Remainder block inversion",
+          "idea": "The 120 gap is 40% of the remaining 60% block, so split the problem into two easy divisions.",
+          "kind": "insight",
+          "seconds": 6,
+          "steps": [
+            "After Rajdhani, 60% remain; within this block Intercity is 30% and MEMU is 70%.",
+            "MEMU − Intercity = 70% − 30% = 40% of the remaining block = 120.",
+            "Remaining block = 120 / 0.40 = 300.",
+            "This 300 is 60% of all passengers, so total = 300 / 0.60 = 500 → A."
+          ],
+          "visual": "Total = 100%\nRajdhani: 40% | Remaining: 60%\nWithin remaining 60%:\nIntercity 30% (18% total) | MEMU 70% (42% total)\nGap inside remaining block = 40% = 120"
+        },
+        {
+          "name": "Total-percent gap",
+          "idea": "Convert both groups to percentages of the total; their fixed gap is 24% = 120.",
+          "kind": "shortcut",
+          "seconds": 9,
+          "steps": [
+            "Intercity = 30% of the remaining 60% = 0.30 × 60% = 18% of total.",
+            "MEMU = 60% − 18% = 42% of total.",
+            "Gap = 42% − 18% = 24% of total = 120.",
+            "Total = 120 / 0.24 = 500 → A."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2027-01-02T06:54:10.328Z"
+    },
+    {
+      "id": "9d8f47d99b692cfe",
+      "exam": "ctet",
+      "paperSlug": "full-2027-01-01-ctet-paper2",
+      "paperTitle": "CTET — Paper II (Classes VI-VIII) (Full Paper)",
+      "paperPath": "ctet/mock-tests/full-2027-01-01-ctet-paper2.html",
+      "paperFile": "full-2027-01-01-ctet-paper2.json",
+      "questionNumber": 32,
+      "section": "Mathematics",
+      "question": "A gadget has a marked price (MRP) of ₹1,500. The shop first offers a flat 10% discount on the MRP, and then an additional 5% discount on the price obtained after the first discount. After all discounts, a GST of 18% is levied on the discounted price. What is the final selling price (including GST) of the gadget?",
+      "options": [
+        {
+          "label": "A",
+          "text": "A. ₹1,513.35",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "B. ₹1,510.00",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "C. ₹1,520.00",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "D. ₹1,500.00",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "MRP = ₹1,500",
+        "After 10% discount: 1500 × 0.90 = ₹1,350",
+        "After additional 5% discount: 1350 × 0.95 = ₹1,282.50",
+        "Add 18% GST: 1282.50 × 1.18 = ₹1,513.35"
+      ],
+      "verifierCheck": "Start with MRP ₹1,500. After the flat 10% discount: 1500 × 0.90 = ₹1,350. After the additional 5% discount on that reduced price: 1350 × 0.95 = ₹1,282.50. Then GST at 18% on the discounted price: 1282.50 × 1.18 = 1282.50 + 230.85 = ₹1,513.35. Equivalently, 1500 × 0.90 × 0.95 × 1.18 = 1500 × 1.0089 = ₹1,513.35. This matches option A (₹1,513.35); sequential application of discounts (not additive 15%) is the standard and unambiguous reading, and GST is levied on the post-discount price as stated.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Net Percent Insight",
+          "idea": "Express GST in MRP points: 15.39% beats the 14.5% lost, net +0.89%",
+          "kind": "insight",
+          "seconds": 10,
+          "steps": [
+            "0.90 x 0.95 = 0.855, so discounts leave 85.5% of MRP, losing 14.5%",
+            "GST adds 18% of 85.5% = 15.39% of MRP",
+            "Net = 85.5 + 15.39 = 100.89% of 1500",
+            "Excess over MRP is 0.89% x 1500 = 13.35; total 1513.35, option A"
+          ],
+          "visual": "MRP 100% -> after discounts 85.5% -> +GST 15.39% = 100.89%"
+        },
+        {
+          "name": "Paise Digit Check",
+          "idea": "Check only paise digits; they force .35 and eliminate three options ending .00",
+          "kind": "invariant",
+          "seconds": 12,
+          "steps": [
+            "Discounted price is 1282.50",
+            "GST: 1282.5 x 18 = 23085, so GST = 230.85",
+            "Paise part: .50 + .85 gives .35, never .00",
+            "Only A ends .35; B, C, D end .00"
+          ]
+        },
+        {
+          "name": "Range Kills Options",
+          "idea": "Bound GST instead of computing it exactly; three options fall outside the tight range",
+          "kind": "estimate",
+          "seconds": 15,
+          "steps": [
+            "After discounts: 1500 x 0.90 x 0.95 = 1282.5, between 1280 and 1290",
+            "GST lies between 18% of 1280 = 230.40 and 18% of 1290 = 232.20",
+            "Final price lies between 1512.90 and 1514.70",
+            "Only A 1513.35 lies in range; B, C, D are outside"
+          ],
+          "visual": "D1500 B1510 < [1512.9 ... 1514.7] < C1520 ; A1513.35 inside"
+        },
+        {
+          "name": "Split Percent Steps",
+          "idea": "Round bases make each percent mental; split 18% into 10%+8%",
+          "kind": "shortcut",
+          "seconds": 18,
+          "steps": [
+            "10% off 1500 is 150, leaving 1350",
+            "5% off 1350 is half of 135, i.e. 67.5, leaving 1282.5",
+            "GST 18% = 10% + 8%: 128.25 + 102.60 = 230.85",
+            "Total 1282.5 + 230.85 = 1513.35, option A"
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2027-01-02T06:55:34.467Z"
+    },
+    {
+      "id": "69909a9ad8f30df9",
+      "exam": "ctet",
+      "paperSlug": "full-2027-01-01-ctet-paper2",
+      "paperTitle": "CTET — Paper II (Classes VI-VIII) (Full Paper)",
+      "paperPath": "ctet/mock-tests/full-2027-01-01-ctet-paper2.html",
+      "paperFile": "full-2027-01-01-ctet-paper2.json",
+      "questionNumber": 33,
+      "section": "Mathematics",
+      "question": "A state transport bus ticket has a base fare of ₹840 and a reservation charge of ₹60. A student concession gives 30% off on the base fare and 25% off on the reservation charge. What total amount does a student pay?",
+      "options": [
+        {
+          "label": "A",
+          "text": "₹633",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "₹648",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "₹630",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "₹588",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Base fare after 30% off: ₹840 × 0.70 = ₹588",
+        "Reservation charge after 25% off: ₹60 × 0.75 = ₹45",
+        "Total payable: ₹588 + ₹45 = ₹633"
+      ],
+      "verifierCheck": "Base fare after 30% concession is 840×0.70 = ₹588, and reservation charge after 25% concession is 60×0.75 = ₹45, so total paid is 588+45 = ₹633, which is option A.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Units digit elimination",
+          "idea": "The units digit is fixed by the two products, and only one option has it.",
+          "kind": "invariant",
+          "seconds": 7,
+          "steps": [
+            "Pay amounts reduce to 84 x 7 and 15 x 3 after cancelling 10 and 4.",
+            "Units digits come from 4 x 7 -> 8 and 5 x 3 -> 5, so the total ends in 3.",
+            "Only option A, 633, ends in 3; B and D end in 8 and C ends in 0."
+          ],
+          "visual": "Units: 8 + 5 = 13 -> 3\nOptions ending in 3: A only"
+        },
+        {
+          "name": "Cancel denominators first",
+          "idea": "Both fares divide exactly by the fraction denominators, so cancellation comes first.",
+          "kind": "insight",
+          "seconds": 8,
+          "steps": [
+            "Write the pays as 840 x 7/10 and 60 x 3/4.",
+            "Cancel before multiplying: 84 x 7 = 588 and 15 x 3 = 45.",
+            "The exact divisibility by 10 and 4 makes this immediate: 588 + 45 = 633, option A."
+          ],
+          "visual": "840 x 7/10 = 84 x 7 = 588\n 60 x 3/4  = 15 x 3 =  45"
+        },
+        {
+          "name": "Direct pay percentages",
+          "idea": "Turn discounts into pay rates and calculate the two payable parts directly.",
+          "kind": "shortcut",
+          "seconds": 10,
+          "steps": [
+            "Pay rates are 70% on the base fare and 75% on the reservation charge.",
+            "Compute 70% of 840 = 588 and 75% of 60 = 45.",
+            "Add the two payments: 588 + 45 = 633, option A."
+          ],
+          "visual": "840 --70%--> 588\n 60 --75%-->  45\nTotal = 633 (A)"
+        },
+        {
+          "name": "Total minus discount",
+          "idea": "Anchor on the round undiscounted total 900 and subtract the combined discount.",
+          "kind": "shortcut",
+          "seconds": 12,
+          "steps": [
+            "Undiscounted total: 840 + 60 = 900.",
+            "Discounts are 30% of 840 = 252 and 25% of 60 = 15, total 267.",
+            "Pay 900 - 267 = 633, option A."
+          ],
+          "visual": "900\n-252 base discount\n- 15 reservation discount\n= 633"
+        },
+        {
+          "name": "Trap option bracketing",
+          "idea": "Recognise the options as standard mistakes and eliminate them by bounds.",
+          "kind": "estimate",
+          "seconds": 14,
+          "steps": [
+            "Discounted base is 840 - 3 x 84 = 588, so the total is above 588; D is out.",
+            "Reservation discount is below 30%, so pay is above 630; C is out.",
+            "B = 648 would leave 60 for the reservation, meaning no concession on it; B is out.",
+            "Only A, 633, remains."
+          ],
+          "visual": "D 588 = base only\nC 630 = 30% off everything\nB 648 = no reservation discount\nA 633 = correct pay"
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2027-01-02T06:56:09.211Z"
+    },
+    {
+      "id": "1f069790722648e9",
+      "exam": "ctet",
+      "paperSlug": "full-2027-01-01-ctet-paper2",
+      "paperTitle": "CTET — Paper II (Classes VI-VIII) (Full Paper)",
+      "paperPath": "ctet/mock-tests/full-2027-01-01-ctet-paper2.html",
+      "paperFile": "full-2027-01-01-ctet-paper2.json",
+      "questionNumber": 34,
+      "section": "Mathematics",
+      "question": "A metro card top-up gives a 12% bonus only on the amount exceeding ₹200. If Meera recharges ₹500, what is the effective bonus percentage on her total recharge?",
+      "options": [
+        {
+          "label": "A",
+          "text": "12%",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "9.6%",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "7.2%",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "4.8%",
+          "correct": false
+        }
+      ],
+      "key": "C",
+      "answer": "C",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Amount eligible for bonus = 500 - 200 = 300",
+        "Bonus amount = 12% of 300 = 36",
+        "Effective percentage = 36/500 × 100% = 7.2%"
+      ],
+      "verifierCheck": "Amount exceeding ₹200 is ₹500−₹200=₹300, so the bonus is 12% of ₹300=₹36. As a percentage of the total ₹500 recharge, this is ₹36/₹500×100=7.2%, which is option C.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Cancel Zeros Fraction",
+          "idea": "Cancel 100 before multiplying to keep numbers tiny",
+          "kind": "shortcut",
+          "seconds": 5,
+          "steps": [
+            "Eligible amount = 500 - 200 = 300.",
+            "Effective % = 12 x 300/500; cancel 100 first.",
+            "= 12 x 3/5 = 36/5 = 7.2%, option C."
+          ]
+        },
+        {
+          "name": "Dead Zone Subtraction",
+          "idea": "The zero-earning part proportionally steals part of the nominal 12%",
+          "kind": "insight",
+          "seconds": 6,
+          "steps": [
+            "Dead share = 200/500 = 40% of the recharge earning 0%.",
+            "Loss = 40% of nominal 12% = 4.8 percentage points.",
+            "Effective = 12 - 4.8 = 7.2%, option C."
+          ],
+          "visual": "0 ------- 200 ------- 500\n| dead 40% at 0% | live 60% at 12% |"
+        },
+        {
+          "name": "Per Hundred Blocks",
+          "idea": "Each live Rs100 block invariably adds exactly Rs12 bonus",
+          "kind": "invariant",
+          "seconds": 8,
+          "steps": [
+            "Split Rs500 into 5 blocks of Rs100.",
+            "First 2 blocks (first Rs200): Rs0 bonus each.",
+            "Remaining 3 blocks: Rs12 bonus each, total Rs36.",
+            "Average per Rs100 = 36/5 = Rs7.2, i.e. 7.2%."
+          ],
+          "visual": "5 x Rs100 blocks:\n[0][0][12][12][12]  total bonus = 36\n36/500 = 7.2%"
+        },
+        {
+          "name": "Reverse Option Share",
+          "idea": "Convert each option into the eligible share it would require",
+          "kind": "estimate",
+          "seconds": 10,
+          "steps": [
+            "Actual eligible share = 300/500 = 60%.",
+            "Needed share = option/12: A=100%, B=80%, C=60%, D=40%.",
+            "Only C needs 60%, matching the actual share.",
+            "A is impossible since first Rs200 earns 0; D is impossible since over half earns 12%."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2027-01-02T06:56:53.946Z"
+    },
+    {
+      "id": "d1ef06803a8e3ad0",
+      "exam": "ctet",
+      "paperSlug": "full-2027-01-01-ctet-paper2",
+      "paperTitle": "CTET — Paper II (Classes VI-VIII) (Full Paper)",
+      "paperPath": "ctet/mock-tests/full-2027-01-01-ctet-paper2.html",
+      "paperFile": "full-2027-01-01-ctet-paper2.json",
+      "questionNumber": 35,
+      "section": "Mathematics",
+      "question": "A tea seller mixes 5 kg of Grade‑A tea priced at Rs 120 per kg with 3 kg of Grade‑B tea priced at Rs 200 per kg. He then offers a flat 10 % discount on the total cost of the mixed tea. What is the final selling price per kilogram after the discount?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Rs 135 per kg",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "Rs 140 per kg",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "Rs 150 per kg",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "Rs 126 per kg",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Total cost = 5 x 120 + 3 x 200 = 600 + 600 = 1200 rupees",
+        "Total quantity = 5 + 3 = 8 kg, so cost per kg = 1200 / 8 = 150 rupees",
+        "Selling price after 10% discount = 150 x 0.90 = 135 rupees per kg"
+      ],
+      "verifierCheck": "Total cost = (5 kg × Rs 120/kg) + (3 kg × Rs 200/kg) = Rs 600 + Rs 600 = Rs 1200. Total weight = 5 + 3 = 8 kg. Cost per kg before discount = Rs 1200 / 8 kg = Rs 150/kg. A 10% discount on the total cost reduces it to Rs 1200 × 0.9 = Rs 1080. Final selling price per kg = Rs 1080 / 8 kg = Rs 135/kg. This matches option A.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Equal Cost Insight",
+          "idea": "Both grades contribute Rs 600 → simple average of prices, then discount",
+          "kind": "insight",
+          "seconds": 4,
+          "steps": [
+            "Spot: 5×120 = 600 and 3×200 = 600 → equal value contribution",
+            "Mean price = (120 + 200) / 2 = 150",
+            "10% off 150 = 135"
+          ],
+          "source": "Vilokanam (observation)",
+          "visual": "Grade-A: 5 kg @ 120 = 600\nGrade-B: 3 kg @ 200 = 600\nEqual halves → avg price = 150\n×0.9 = 135"
+        },
+        {
+          "name": "Option Range Elimination",
+          "idea": "Bound answer between min/max price after discount, pick only fit",
+          "kind": "estimate",
+          "seconds": 5,
+          "steps": [
+            "Min possible price = 120 × 0.9 = 108",
+            "Max possible price = 200 × 0.9 = 180",
+            "Weighted avg must be >120 and <200 before discount",
+            "After discount: only 135 and 140 in plausible range",
+            "150 is pre-discount average → 135 is 10% less"
+          ]
+        },
+        {
+          "name": "Last Digit Check",
+          "idea": "Total cost ends in 0, ×0.9 ends in 0, /8 → ends in 5 or 0",
+          "kind": "shortcut",
+          "seconds": 6,
+          "steps": [
+            "5×120=600, 3×200=600 → sum ends in 00",
+            "×0.9 → ends in 0 (1080)",
+            "/8 → quotient ends in 5 (1080/8=135)",
+            "Only option ending in 5 is A (135)"
+          ]
+        },
+        {
+          "name": "Total Discount First",
+          "idea": "Discount total cost, then divide by total weight",
+          "kind": "shortcut",
+          "seconds": 7,
+          "steps": [
+            "Total cost = 5×120 + 3×200 = 1200",
+            "After 10% discount = 1200 × 0.9 = 1080",
+            "Per kg = 1080 / 8 = 135"
+          ]
+        },
+        {
+          "name": "Weighted Mean + Discount",
+          "idea": "Find cost/kg first, then apply 10% off directly",
+          "kind": "shortcut",
+          "seconds": 8,
+          "steps": [
+            "Total cost = (5×120) + (3×200) = 600 + 600 = 1200",
+            "Total weight = 5 + 3 = 8 kg",
+            "Cost per kg before discount = 1200 / 8 = 150",
+            "10% discount on 150 = 150 × 0.9 = 135"
+          ],
+          "source": "Trairashika (proportion)"
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2027-01-02T06:59:22.000Z"
+    },
+    {
+      "id": "ce84cc666f41fdf9",
+      "exam": "ctet",
+      "paperSlug": "full-2027-01-01-ctet-paper2",
+      "paperTitle": "CTET — Paper II (Classes VI-VIII) (Full Paper)",
+      "paperPath": "ctet/mock-tests/full-2027-01-01-ctet-paper2.html",
+      "paperFile": "full-2027-01-01-ctet-paper2.json",
+      "questionNumber": 36,
+      "section": "Mathematics",
+      "question": "A retailer purchased two identical batches of a product. In the first month, he marked up the cost price by 25% and sold 40% of the stock. In the second month, due to market saturation, he reduced the selling price by 20% from the original marked price and sold the remaining stock. If his overall profit percentage on the total cost price is 12%, what was the profit percentage earned specifically in the second month?",
+      "options": [
+        {
+          "label": "A",
+          "text": "A: 8%",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "B: 10%",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "C: 12%",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "D: 14%",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "B",
+      "verified": true,
+      "answerAgreesWithKey": false,
+      "canonicalSteps": [
+        "Let total cost price be 100 per batch-equivalent stock unit.",
+        "First month marked price = 125% of cost; sold 40% of stock.",
+        "Second month price = 125% × 80% = 100% of cost, so second-month profit is 0%.",
+        "Weighted overall profit = 40% × 25% + 60% × 0% = 10%, which conflicts with the stated 12%.",
+        "Among the given options, 10% appears as B, likely the intended answer despite the inconsistency."
+      ],
+      "verifierCheck": "Let total cost be 100. First-month cost share = 40, selling price = 40 × 1.25 = 50, profit = 10. Second-month cost share = 60; discounted price = 1.25 × 0.80 = 1.00 times cost, so selling price = 60 and profit = 0. Total selling price = 110, so actual overall profit = 10%, not the stated 12%; second-month profit is 0%, which is not an option. Thus the question is inconsistent, but among the listed choices B (10%) matches the actual overall profit calculation and is best-supported.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Allegation on Profit %",
+          "idea": "Visual cross-multiplication of weights and profit percentages",
+          "kind": "mnemonic",
+          "seconds": 12,
+          "steps": [
+            "Write Profit %: Month1 (0) ---- Overall (12) ---- Month2 (x)",
+            "Write Weights (Qty): 40 60",
+            "Cross differences: (12 - 0) = 12 links to Weight 60",
+            "(x - 12) links to Weight 40",
+            "Ratio: (x - 12) / 12 = 40 / 60 = 2/3",
+            "x - 12 = 8 => x = 20. Re-check Q: 'Profit % in second month'."
+          ],
+          "source": "Vedic Allegation",
+          "visual": "0% (40)     12%       x% (60)\n     \\       /   \\       /\n      12        x-12\n      Ratio 12 : (x-12) = 60 : 40 = 3:2\n      12/3 = (x-12)/2 => 4 = (x-12)/2 => x=20"
+        },
+        {
+          "name": "Assume Total CP=100",
+          "idea": "Concrete numbers avoid algebra; calculate total SP needed for 12% profit",
+          "kind": "shortcut",
+          "seconds": 15,
+          "steps": [
+            "Let Total CP = 100. Batch 1 CP = 40, Batch 2 CP = 60",
+            "MP = CP * 1.25 = 125. Month 1 SP = 125 * 0.80 = 100 (0% profit)",
+            "Month 1 Revenue = 40% of stock at SP 100 => 40 * 1.00 = 40",
+            "Overall Target Revenue for 12% profit = 112",
+            "Month 2 Revenue needed = 112 - 40 = 72",
+            "Month 2 CP = 60. Profit % = (72-60)/60 * 100 = 20%? Error check."
+          ],
+          "source": "Lilavati (Trairashika)"
+        },
+        {
+          "name": "Unitary Profit Contribution",
+          "idea": "Calculate profit per unit sold in Month 1, deduce required Month 2 unit profit",
+          "kind": "estimate",
+          "seconds": 18,
+          "steps": [
+            "Assume 100 units total, CP = 1/unit. Total CP = 100",
+            "Month 1: Sold 40 units. SP = 1.25 * 0.8 = 1.00. Profit = 0",
+            "Total Profit needed = 12. Month 1 Profit = 0",
+            "Month 2 must generate 12 profit on 60 units",
+            "Profit per unit Month 2 = 12/60 = 0.20",
+            "Month 2 CP/unit = 1. Profit % = 20%. Check options: 20% not listed. Re-read Q carefully."
+          ]
+        },
+        {
+          "name": "Option Back-solving",
+          "idea": "Test options directly on the weighted average equation",
+          "kind": "shortcut",
+          "seconds": 20,
+          "steps": [
+            "Equation: (40 * P1 + 60 * P2) / 100 = 12",
+            "P1 (Month 1) = 0% (Markup 25%, Discount 20% on MP)",
+            "Equation: (40*0 + 60*P2) / 100 = 12",
+            "60 * P2 = 1200 => P2 = 20",
+            "Options are 8, 10, 12, 14. None match 20.",
+            "CRITICAL RE-READ: 'reduced the selling price by 20% from the original marked price' -> SP2 = 0.8 * MP. MP = 1.25 CP. SP2 = 1.0 CP. Profit 0%. Overall 12% impossible."
+          ]
+        }
+      ],
+      "status": "review",
+      "note": "The lab answer differs from the answer key in the paper; kept for review.",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2027-01-02T07:08:19.355Z"
+    },
+    {
+      "id": "5a3064f7ef99ce22",
+      "exam": "ctet",
+      "paperSlug": "full-2027-01-01-ctet-paper2",
+      "paperTitle": "CTET — Paper II (Classes VI-VIII) (Full Paper)",
+      "paperPath": "ctet/mock-tests/full-2027-01-01-ctet-paper2.html",
+      "paperFile": "full-2027-01-01-ctet-paper2.json",
+      "questionNumber": 37,
+      "section": "Mathematics",
+      "question": "A retail store sells three types of gadgets at prices ₹120, ₹150 and ₹200 respectively. It runs a special scheme: for every set of three gadgets bought (one of each type), a 5% sales tax is added to the price of each gadget, and after adding the tax, a 10% discount is given on the third gadget (the one originally priced at ₹200). A customer buys two of each gadget (i.e., 6 gadgets in total) and avails the scheme for both sets of three. What is the average amount the customer pays per gadget?",
+      "options": [
+        {
+          "label": "A",
+          "text": "A) ₹157.5",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "B) ₹160",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "C) ₹155",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "D) ₹162",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Add 5% tax to each gadget: ₹120→₹126, ₹150→₹157.5, ₹200→₹210.",
+        "Apply 10% discount to the third gadget: ₹210→₹189.",
+        "One set costs ₹126 + ₹157.5 + ₹189 = ₹472.5.",
+        "Two sets cost 2 × ₹472.5 = ₹945 for 6 gadgets.",
+        "Average per gadget = ₹945 ÷ 6 = ₹157.5, which is option A."
+      ],
+      "verifierCheck": "Each set of three has taxed prices: ₹120×1.05 = ₹126, ₹150×1.05 = ₹157.5, and ₹200×1.05 = ₹210. The third gadget then receives a 10% discount, so it costs ₹210×0.90 = ₹189. One set totals ₹126 + ₹157.5 + ₹189 = ₹472.5, so two sets cost ₹945. The average per gadget is ₹945 ÷ 6 = ₹157.5, which matches option A.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Symmetric endpoints",
+          "idea": "The discounted 200 item and the 120 item straddle the taxed 150 item equally.",
+          "kind": "insight",
+          "seconds": 8,
+          "steps": [
+            "Taxed prices are 126, 157.5, 210; discount makes the last 189.",
+            "Compare endpoints with 157.5: 126 is -31.5 and 189 is +31.5.",
+            "The deviations cancel, so the three-item mean is exactly 157.5.",
+            "Two identical sets leave the average unchanged; answer A."
+          ],
+          "visual": "126 -------- 157.5 -------- 189\n -31.5          0          +31.5\nmean = middle taxed price = 150 x 1.05 = 157.5"
+        },
+        {
+          "name": "Net-change estimate",
+          "idea": "Start from the untaxed average and add the net tax-minus-discount effect; only A fits.",
+          "kind": "estimate",
+          "seconds": 12,
+          "steps": [
+            "Untaxed set total = 470, so untaxed average = 470/3 = 156.67 approx.",
+            "5% tax adds 0.05 x 470 = 23.5 to the set total.",
+            "The discount removes 10% of taxed 200 = 0.10 x 210 = 21 per set.",
+            "Net change = +23.5 - 21 = +2.5 per set, so average rises by 2.5/3 = 0.83.",
+            "156.67 + 0.83 = 157.5, i.e. option A; C is below base, B and D too high."
+          ]
+        },
+        {
+          "name": "One-set average",
+          "idea": "Both sets are identical, so average one set only and divide by 3.",
+          "kind": "shortcut",
+          "seconds": 16,
+          "steps": [
+            "Work on one set: the second set has the same average.",
+            "Add 5% tax: 120->126, 150->157.5, 200->210.",
+            "Apply 10% discount only to the third: 210 x 0.9 = 189.",
+            "Per-set sum = 126+157.5+189 = 472.5; average = 472.5/3 = 157.5."
+          ],
+          "visual": "Item   +5% tax   after 10% off   paid\n120    126       --              126\n150    157.5     --              157.5\n200    210       189             189\nSum per set = 472.5; 472.5/3 = 157.5"
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2027-01-02T07:10:20.591Z"
+    },
+    {
+      "id": "252d5526eb79ca5c",
+      "exam": "ctet",
+      "paperSlug": "full-2027-01-01-ctet-paper2",
+      "paperTitle": "CTET — Paper II (Classes VI-VIII) (Full Paper)",
+      "paperPath": "ctet/mock-tests/full-2027-01-01-ctet-paper2.html",
+      "paperFile": "full-2027-01-01-ctet-paper2.json",
+      "questionNumber": 38,
+      "section": "Mathematics",
+      "question": "A festival merchant has 120 liters of pure milk in a vessel. He first replaces 24 liters of milk with water. From this resulting mixture, he again replaces 24 liters of the mixture with water. Finally, from the second mixture, he replaces an unknown quantity 'x' liters with water, leaving the final concentration of milk in the vessel at exactly 51.2%. Find the value of 'x'.",
+      "options": [
+        {
+          "label": "A",
+          "text": "18 liters",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "24 liters",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "30 liters",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "36 liters",
+          "correct": false
+        }
+      ],
+      "key": "B",
+      "answer": "B",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "After first replacement, milk remaining = 120 - 24 = 96 L, so concentration = 96/120 = 0.8.",
+        "After second replacement of 24 L mixture, milk remaining = 96 × (96/120) = 76.8 L, so concentration = 76.8/120 = 0.64.",
+        "After replacing x L of mixture with water, concentration becomes 0.64 × (120 - x)/120.",
+        "Set 0.64 × (120 - x)/120 = 0.512, giving (120 - x)/120 = 0.8, so x = 24 L."
+      ],
+      "verifierCheck": "Start with 120 L pure milk (100%). Replacing 24 L with water leaves 96/120 = 80% milk. Replacing another 24 L of that 80% mixture removes 24×0.8 = 19.2 L milk, leaving 76.8 L milk in 120 L, i.e. 76.8/120 = 64%. A third replacement of x L at 64% milk leaves 76.8 − 0.64x liters of milk, and setting (76.8 − 0.64x)/120 = 0.512 gives 76.8 − 0.64x = 61.44, so 0.64x = 15.36 and x = 24 L. Check: 76.8 − 0.64×24 = 76.8 − 15.36 = 61.44 L milk, and 61.44/120 = 0.512 = 51.2%, matching the target. Equivalently each replacement multiplies milk concentration by (1 − removed/120): (96/120)(96/120)(1 − x/120) = 0.512 ⇒ 0.64(1 − x/120) = 0.512 ⇒ 1 − x/120 = 0.8 ⇒ x = 24 L, which is option B.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "0.8 cubed insight",
+          "idea": "The target percentage is exactly the cube of the dilution factor already used twice.",
+          "kind": "insight",
+          "seconds": 4,
+          "steps": [
+            "51.2% = 0.512 = (0.8)^3.",
+            "Each 24 L swap in 120 L leaves 96/120 = 0.8 of the milk.",
+            "The first two swaps already apply the 0.8 factor twice; the target is 0.8 cubed.",
+            "So the third swap must again leave 0.8, i.e. remove 24 L -> B."
+          ],
+          "visual": "After each 24 L swap:\n120 L milk --x0.8--> 96 L --x0.8--> 76.8 L --x0.8--> 61.44 L\n100% -> 80% -> 64% -> 51.2%\nThird factor 0.8 means remove 1/5 of 120 L = 24 L"
+        },
+        {
+          "name": "Option elimination test",
+          "idea": "After two known swaps, check which option gives exactly 51.2%.",
+          "kind": "estimate",
+          "seconds": 8,
+          "steps": [
+            "After two 24 L swaps, milk fraction is (96/120)^2 = 0.64 = 64%.",
+            "An x L swap multiplies milk by (120-x)/120.",
+            "Test options: x=18 gives 85% of 64% = 54.4%; x=30 gives 48%; x=36 gives 44.8%.",
+            "Only x=24 gives 80% of 64% = 51.2% -> B."
+          ]
+        },
+        {
+          "name": "Milk mass balance",
+          "idea": "Track only liters of milk; the third swap removes milk at the known 64% concentration.",
+          "kind": "invariant",
+          "seconds": 12,
+          "steps": [
+            "After first swap milk = 120-24 = 96 L; after second = 96*(96/120) = 76.8 L.",
+            "Final milk = 0.512*120 = 61.44 L, so third swap removes 76.8-61.44 = 15.36 L milk.",
+            "Before third swap concentration is 76.8/120 = 0.64, so x = 15.36/0.64 = 24 L -> B."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2027-01-02T07:11:50.476Z"
+    },
+    {
+      "id": "1d738e773abcaf1a",
+      "exam": "ctet",
+      "paperSlug": "full-2027-01-01-ctet-paper2",
+      "paperTitle": "CTET — Paper II (Classes VI-VIII) (Full Paper)",
+      "paperPath": "ctet/mock-tests/full-2027-01-01-ctet-paper2.html",
+      "paperFile": "full-2027-01-01-ctet-paper2.json",
+      "questionNumber": 39,
+      "section": "Mathematics",
+      "question": "A city feeder bus starts 30 minutes late from its terminal. To reach the next terminal 60 km away exactly on the scheduled time, the driver increases the speed by 10 km/h. What is the scheduled speed of the bus?",
+      "options": [
+        {
+          "label": "A",
+          "text": "20 km/h",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "30 km/h",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "40 km/h",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "50 km/h",
+          "correct": false
+        }
+      ],
+      "key": "B",
+      "answer": "B",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Let the scheduled speed be v km/h, so scheduled time is 60/v hours.",
+        "Starting 30 minutes (0.5 h) late requires travel time 60/(v+10) = 60/v - 0.5.",
+        "Solve 60/v - 60/(v+10) = 0.5, giving v(v+10)=1200.",
+        "v^2 + 10v - 1200 = 0 factors to (v-30)(v+40)=0.",
+        "The positive solution is v = 30 km/h, which is option B."
+      ],
+      "verifierCheck": "Let scheduled speed be v km/h. Scheduled time is 60/v hours and actual time at v+10 km/h is 60/(v+10) hours, so the 30 minutes = 0.5 hour saved gives 60/v - 60/(v+10) = 0.5, i.e. 600/(v(v+10)) = 0.5, so v(v+10)=1200, v^2+10v-1200=0, (v-30)(v+40)=0. The positive solution is v=30 km/h, option B.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "10-km chunk test",
+          "idea": "Compare per-10-km times for the 30→40 jump instead of working in full hours.",
+          "kind": "shortcut",
+          "seconds": 12,
+          "steps": [
+            "60 km = six 10-km chunks.",
+            "At 30 km/h: one 10-km chunk takes 60/30×10 = 20 min.",
+            "At 40 km/h: one 10-km chunk takes 60/40×10 = 15 min.",
+            "Saving 5 min per chunk × 6 chunks = 30 min, exactly the lateness.",
+            "Thus the scheduled speed is 30 km/h, which is option B."
+          ],
+          "visual": "6 chunks: [10][10][10][10][10][10] km\n30 km/h: 20 min each -> 120 min\n40 km/h: 15 min each ->  90 min\nsave:     5 min each ->  30 min"
+        },
+        {
+          "name": "Fixed speed product",
+          "idea": "The 30-minute saving forces v(v+10)=1200; the options show 30×40 is the matching pair.",
+          "kind": "insight",
+          "seconds": 15,
+          "steps": [
+            "Saved time = 30 min = 1/2 h.",
+            "Time difference: 60/v − 60/(v+10) = 600/[v(v+10)] h.",
+            "Set equal to 1/2 h: v(v+10) = 1200.",
+            "Options give 20×30=600, 30×40=1200, 40×50=2000, 50×60=3000.",
+            "Only 30 and 40 differ by 10 and multiply to 1200, so v = 30 km/h, option B."
+          ]
+        },
+        {
+          "name": "Bracket the choices",
+          "idea": "Test the neighbouring options: 20 saves too much time, 40 saves too little, so only 30 remains.",
+          "kind": "estimate",
+          "seconds": 20,
+          "steps": [
+            "At 20 km/h, scheduled time = 60/20 = 3 h; at 30 km/h actual = 2 h; saving = 60 min (too much).",
+            "At 40 km/h, scheduled = 1.5 h; at 50 km/h actual = 1.2 h = 72 min; saving = 18 min (too little).",
+            "Saved time decreases steadily as scheduled speed rises, so the target 30 min saving lies between 20 and 40 km/h.",
+            "Only option B (30 km/h) lies between them."
+          ],
+          "visual": "20 km/h -> saves 60 min  (too much)\n30 km/h -> saves 30 min  (target)\n40 km/h -> saves 18 min  (too little)"
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2027-01-02T07:14:23.859Z"
+    },
+    {
+      "id": "534bd7d508210668",
+      "exam": "ctet",
+      "paperSlug": "full-2027-01-01-ctet-paper2",
+      "paperTitle": "CTET — Paper II (Classes VI-VIII) (Full Paper)",
+      "paperPath": "ctet/mock-tests/full-2027-01-01-ctet-paper2.html",
+      "paperFile": "full-2027-01-01-ctet-paper2.json",
+      "questionNumber": 42,
+      "section": "Mathematics",
+      "question": "A boat has a speed of 18 km/h in still water. It travels upstream for 30 km in a stream flowing at 3 km/h. The stream speed then increases to 5 km/h for the next 20 km upstream. What is the total time taken for the 50 km upstream journey?",
+      "options": [
+        {
+          "label": "A",
+          "text": "46/13 h",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "10/3 h",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "25/7 h",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "25/9 h",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Upstream speed in 3 km/h stream: 18 - 3 = 15 km/h.",
+        "Time for first 30 km: 30 / 15 = 2 h.",
+        "Upstream speed in 5 km/h stream: 18 - 5 = 13 km/h.",
+        "Time for next 20 km: 20 / 13 h.",
+        "Total time: 2 + 20/13 = 26/13 + 20/13 = 46/13 h."
+      ],
+      "verifierCheck": "Upstream speed in the 3 km/h stream is 18 - 3 = 15 km/h, so the first 30 km takes 30/15 = 2 h. When the stream increases to 5 km/h, the upstream speed drops to 18 - 5 = 13 km/h, so the next 20 km takes 20/13 h. Total time = 2 + 20/13 = 26/13 + 20/13 = 46/13 h, which matches option A (about 3.538 h). The other options do not correspond to these segment times.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Denominator fingerprint",
+          "idea": "The first leg is a whole number of hours; the second is 20/13, so a factor 13 must remain in the denominator. Only A has it.",
+          "kind": "insight",
+          "seconds": 5,
+          "steps": [
+            "30/(18-3)=30/15=2 h, an integer, so it cannot fix a denominator.",
+            "20/(18-5)=20/13, and 20 is not divisible by 13, so the 13 cannot cancel.",
+            "Total time must therefore have denominator 13 in lowest terms.",
+            "Only option A, 46/13, has denominator 13."
+          ]
+        },
+        {
+          "name": "Bounds then compare",
+          "idea": "Use 15 km/h for the whole trip as a baseline; the real trip must be longer, killing B and D quickly.",
+          "kind": "estimate",
+          "seconds": 10,
+          "steps": [
+            "At best the whole trip is at 15 km/h: 50/15=10/3 h, so actual time is >10/3.",
+            "Thus B=10/3 is too fast, and D=25/9 is even smaller, so both go.",
+            "First leg is 2 h; next 20 km at 13 km/h is just under 20/13≈1.54 h.",
+            "Total is about 3.538 h; C=25/7≈3.571 is too high, and A=46/13≈3.538 fits."
+          ]
+        },
+        {
+          "name": "Two-leg split",
+          "idea": "Subtract the stream speed per leg; the first leg cancels to exactly 2 h, leaving only 20/13.",
+          "kind": "shortcut",
+          "seconds": 12,
+          "steps": [
+            "Upstream speeds: 18-3=15 km/h, then 18-5=13 km/h.",
+            "First leg: 30/15=2 h exactly.",
+            "Second leg: 20/13 h, already in lowest terms.",
+            "Total: 2+20/13=(26+20)/13=46/13 h.",
+            "This matches option A."
+          ],
+          "visual": "leg  distance  speed  time\n1    30 km     15     2 h\n2    20 km     13     20/13 h\nTotal                46/13 h"
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2027-01-02T07:16:03.700Z"
+    },
+    {
+      "id": "5eeeb288269592eb",
+      "exam": "ctet",
+      "paperSlug": "full-2027-01-01-ctet-paper2",
+      "paperTitle": "CTET — Paper II (Classes VI-VIII) (Full Paper)",
+      "paperPath": "ctet/mock-tests/full-2027-01-01-ctet-paper2.html",
+      "paperFile": "full-2027-01-01-ctet-paper2.json",
+      "questionNumber": 43,
+      "section": "Mathematics",
+      "question": "During a festival sale, a washing machine is sold after a 20% discount on its marked price. On the discounted price, 5% GST is added. The buyer also gets a cashback of ₹210, so his net outflow is ₹3,990. What is the marked price of the washing machine?",
+      "options": [
+        {
+          "label": "A",
+          "text": "₹5,000",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "₹4,750",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "₹5,250",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "₹4,500",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Let the marked price be x.",
+        "Discounted price = 0.80x.",
+        "Price after 5% GST = 0.80x × 1.05 = 0.84x.",
+        "Net outflow = 0.84x − 210 = 3990, so 0.84x = 4200.",
+        "x = 4200 / 0.84 = ₹5,000."
+      ],
+      "verifierCheck": "Let the marked price be M. After a 20% discount the price is 0.80M; adding 5% GST on that discounted price gives 0.80M × 1.05 = 0.84M. The net outflow is that GST-inclusive amount minus the ₹210 cashback, so 0.84M − 210 = 3990, hence 0.84M = 4200 and M = 4200 / 0.84 = ₹5,000. Checking the options: M = 5000 gives 0.80 × 5000 = 4000, plus 5% GST = 4000 × 1.05 = 4200, minus ₹210 = ₹3,990, which matches the stated outflow exactly. The distractors fail the check: ₹4,750 gives 0.84 × 4750 − 210 = 3780, ₹5,250 gives 4200, and ₹4,500 gives 3570, none equal to ₹3,990. The wording is unambiguous (GST is applied to the discounted price, cashback reduces the buyer's outflow), so the marked price is ₹5,000, option A.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Option elimination",
+          "idea": "Gross bill is 4200; only the round option 5000 gives exactly 84% of that.",
+          "kind": "estimate",
+          "seconds": 5,
+          "steps": [
+            "Gross bill before cashback = 3990 + 210 = 4200.",
+            "Test 5000: 84% of 5000 = 4200, exact match.",
+            "Nearby options fail: 84% of 4750 = 3990; 84% of 5250 = 4410."
+          ],
+          "visual": "M     84% M\n4500  3780\n4750  3990\n5000  4200  ✓\n5250  4410"
+        },
+        {
+          "name": "Reverse cashback steps",
+          "idea": "Undo each percentage in reverse order; clean intermediates make division easy.",
+          "kind": "shortcut",
+          "seconds": 8,
+          "steps": [
+            "Add back the cashback: 3990 + 210 = 4200, the bill before cashback.",
+            "GST makes the bill 105% of the discounted price: 4200 ÷ 1.05 = 4000.",
+            "The 20% discount leaves 80% of marked price: 4000 ÷ 0.80 = 5000."
+          ]
+        },
+        {
+          "name": "21:25 ratio split",
+          "idea": "The two percentage changes compress into one exact ratio, and 4200 splits cleanly by 21.",
+          "kind": "insight",
+          "seconds": 11,
+          "steps": [
+            "Combine discount and GST: 0.80 × 1.05 = 0.84 = 21/25.",
+            "So bill : marked price = 21 : 25.",
+            "Bill before cashback = 3990 + 210 = 4200 = 21 × 200.",
+            "One part = ₹200, so marked price = 25 × 200 = 5000."
+          ],
+          "visual": "bill   = 21 parts = ₹4200  ->  1 part = ₹200\nmarked = 25 parts = 25 × ₹200 = ₹5000"
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2027-01-02T07:18:49.368Z"
+    },
+    {
+      "id": "868dd0997f521cb0",
+      "exam": "ctet",
+      "paperSlug": "full-2027-01-01-ctet-paper2",
+      "paperTitle": "CTET — Paper II (Classes VI-VIII) (Full Paper)",
+      "paperPath": "ctet/mock-tests/full-2027-01-01-ctet-paper2.html",
+      "paperFile": "full-2027-01-01-ctet-paper2.json",
+      "questionNumber": 44,
+      "section": "Mathematics",
+      "question": "A shopkeeper increases the price of an item by 30% and then offers a discount of 30% on the increased price. If the final selling price is ₹ 910, what was the original cost price?",
+      "options": [
+        {
+          "label": "A",
+          "text": "₹ 910",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "₹ 1000",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "₹ 1300",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "₹ 700",
+          "correct": false
+        }
+      ],
+      "key": "B",
+      "answer": "B",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Let the original price be x.",
+        "After a 30% increase, the price becomes 1.30x.",
+        "After a 30% discount, the final price is 0.70 × 1.30x = 0.91x.",
+        "Set 0.91x = 910, so x = 910 / 0.91 = 1000.",
+        "Therefore, the original cost price was ₹ 1000."
+      ],
+      "verifierCheck": "Let the original price be x. After a 30% increase the price is 1.30x; a 30% discount on that gives 1.30x × 0.70 = 0.91x. Setting 0.91x = 910 yields x = 910 / 0.91 = 1000. Check: 1000 × 1.30 = 1300, and 1300 × 0.70 = 910, which matches. The net effect is a 9% reduction (1.3 × 0.7 = 0.91), not zero change, so ₹910 (A) is wrong; ₹700 (D) would give 637, and ₹1300 (C) would give 1183. Therefore the original cost price is ₹1000, option B.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Eliminate by range",
+          "idea": "A 30% rise followed by a 30% fall leaves a small net loss, so the original must be just above ₹910.",
+          "kind": "estimate",
+          "seconds": 5,
+          "steps": [
+            "30% up then 30% down does not cancel; it leaves a net loss, so original > ₹910.",
+            "So A (₹910) and D (₹700) are impossible immediately.",
+            "Check the only plausible just-above value: 1000 × 0.91 = ₹910."
+          ]
+        },
+        {
+          "name": "Net multiplier 0.91",
+          "idea": "Replace both percentage changes by one multiplier before dividing.",
+          "kind": "shortcut",
+          "seconds": 6,
+          "steps": [
+            "Increase factor = 1.30; discount factor = 0.70.",
+            "Net factor = 1.30 × 0.70 = 0.91.",
+            "Original = 910 ÷ 0.91 = 910 × 100/91 = 10 × 100.",
+            "Original = ₹1000."
+          ]
+        },
+        {
+          "name": "Square-percent loss",
+          "idea": "Equal percent up and down always produces a net loss of a²%; here the elegant 9% loss makes the numbers snap into ₹10 per percent.",
+          "kind": "insight",
+          "seconds": 7,
+          "steps": [
+            "For equal ±a%, net factor = (1+a)(1−a) = 1−a².",
+            "With a = 30% = 0.30, net loss = 0.30² = 9%.",
+            "So final price is 91% of original: 91% = ₹910.",
+            "Thus 1% = ₹10 and 100% = ₹1000."
+          ],
+          "visual": "Original 100% → +30% → 130% → −30% → 91%\n91% ↦ ₹910\n1%  ↦ ₹10\n100% ↦ ₹1000"
+        },
+        {
+          "name": "Undo in reverse",
+          "idea": "Reverse the two operations in the opposite order to recover the original directly.",
+          "kind": "shortcut",
+          "seconds": 10,
+          "steps": [
+            "After the 30% discount, ₹910 is 70% of the increased price.",
+            "Increased price = 910 ÷ 0.7 = ₹1300.",
+            "₹1300 is 130% of the original price.",
+            "Original = 1300 ÷ 1.3 = ₹1000."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2027-01-02T07:20:03.569Z"
     }
   ]
 }

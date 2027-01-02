@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 'use strict';
 /**
- * expand-divinity.js — grow divinity.html a few verified topics every run.
+ * expand-divinity.js — grow divinity/classic.html a few verified topics every run.
  *
  * Rotates a broad topic list across traditions, has a model write 2-3 accurate
  * paragraphs, an independent model verify it, then appends it to a dedicated
@@ -14,7 +14,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
-const PAGE = path.join(ROOT, 'divinity.html');
+const PAGE = path.join(ROOT, 'divinity', 'classic.html');
 const STATE = path.join(ROOT, 'data', 'divinity-state.json');
 const ROUTES = { NVAPI: 'NVIDIA_API_KEY', GROQ: 'GROQ_API_KEY', OPENROUTER: 'OPENROUTER_API_KEY', GH_MODELS: 'GH_MODELS_TOKEN', GEMINI: 'GEMINI_API_KEY' };
 for (const f of Object.keys(ROUTES)) if (process.env[ROUTES[f]] && process.env[f] !== '0') process.env[f] = '1';
