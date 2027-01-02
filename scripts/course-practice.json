@@ -244642,6 +244642,87 @@
         }
       ],
       "sol": "OAS = Z-spread - Option Cost. For a callable bond, the call option benefits the issuer (detrimental to investor), so the option cost is positive. OAS = 180 bps - 45 bps = 135 bps. The OAS represents the spread for credit and liquidity risk only, after removing the optionality component."
+    },
+    {
+      "id": 115,
+      "text": "According to the PSA benchmark model, what is the Conditional Prepayment Rate (CPR) in the 20th month for a pool at 100% PSA?",
+      "options": [
+        {
+          "l": "a",
+          "t": "0.4%",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "4.0%",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "6.0%",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "0.2%",
+          "c": false
+        }
+      ],
+      "sol": "The PSA benchmark model assumes a prepayment ramp for the first 30 months. The formula for CPR during the ramp period (months 1 to 30) is CPR = 0.2% × Month Number. For the 20th month, the calculation is 0.2% × 20 = 4.0%. After month 30, the CPR remains constant at 6% (0.2% × 30). Therefore, at month 20, the CPR is 4.0%."
+    },
+    {
+      "id": 116,
+      "text": "If the Conditional Prepayment Rate (CPR) for a mortgage pool is 6% per annum, what is the approximate Single Monthly Mortality (SMM) rate for a single month?",
+      "options": [
+        {
+          "l": "a",
+          "t": "0.514%",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "0.500%",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "0.051%",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "0.005%",
+          "c": false
+        }
+      ],
+      "sol": "The relationship between CPR and SMM is given by the formula: SMM = 1 - (1 - CPR)^(1/12). Given CPR = 6% = 0.06. First, calculate (1 - CPR) = 0.94. Then take the 12th root: 0.94^(1/12) ≈ 0.99486. Subtract this from 1: 1 - 0.99486 = 0.00514. Converting to percentage: 0.00514 × 100 = 0.514%. The approximation CPR/12 (0.5%) is close but the exact compounding formula yields 0.514%."
+    },
+    {
+      "id": 117,
+      "text": "In a stochastic interest rate model (e.g., binomial tree) used to value an MBS, the Option-Adjusted Spread (OAS) is defined as the constant spread added to which curve so that the average model price equals the market price?",
+      "options": [
+        {
+          "l": "a",
+          "t": "The Treasury par yield curve",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "The risk-free spot curve (or swap curve)",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "The nominal yield curve of the MBS",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "The Z-spread curve",
+          "c": false
+        }
+      ],
+      "sol": "OAS is calculated using a stochastic interest rate model (like a binomial tree or Monte Carlo simulation) that generates many interest rate paths. The OAS is the specific constant spread that, when added to the risk-free spot rate curve (often the Treasury spot curve or swap curve) at every node in the model, results in an average present value (across all simulated paths) that matches the observed market price of the security. It adjusts the risk-free curve, not the par yield curve or the security's own yield curve."
     }
   ],
   "maths/percentage": [
