@@ -355595,6 +355595,141 @@
         }
       ],
       "sol": "For free-surface, gravity-dominated flow, Froude similarity is required: Fr_m = Fr_p. Hence Vp/Vm = √(Lp/Lm) = √25 = 5. The area ratio is Ap/Am = (Lp/Lm)² = 25² = 625. Discharge ratio equals velocity ratio multiplied by area ratio: Qp/Qm = 5 × 625 = 3125, equivalently 25^(5/2)."
+    },
+    {
+      "id": 106,
+      "text": "A centrifugal pump draws from an open reservoir. Atmospheric pressure head is 10.3 m, vapour pressure head is 0.4 m, static suction lift is 3.0 m and suction loss is 1.4 m. The available NPSH is:",
+      "options": [
+        {
+          "l": "a",
+          "t": "8.5 m",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "6.9 m",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "11.5 m",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "5.5 m",
+          "c": true
+        }
+      ],
+      "sol": "Use NPSH_a = (p_surface - p_v)/γ - H_lift - h_f,suction. In head units, (10.3 - 0.4) - 3.0 - 1.4 = 9.9 - 4.4 = 5.5 m. Vapour pressure head is subtracted, so it rising with temperature reduces NPSH_a. Suction lift and suction friction also reduce it, whereas placing the pump below the surface would increase it. The result must exceed NPSH_r by a margin for safe operation."
+    },
+    {
+      "id": 107,
+      "text": "For the same centrifugal pump, speed is increased by 20% under dynamically similar conditions. The factors by which discharge, head and shaft power increase are approximately:",
+      "options": [
+        {
+          "l": "a",
+          "t": "1.20, 1.44, 1.728",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "1.20, 1.20, 1.20",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "1.44, 1.728, 2.074",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "1.20, 1.44, 1.44",
+          "c": false
+        }
+      ],
+      "sol": "For the same impeller under dynamic similarity, Q ∝ N, H ∝ N² and P ∝ N³. With N multiplied by 1.20, Q is multiplied by 1.20, H by 1.20² = 1.44 and shaft power by 1.20³ = 1.728. Thus power rises much faster than discharge. The higher speed also raises required NPSH and can overload the motor, so affinity scaling must be checked against the system curve and cavitation limits."
+    },
+    {
+      "id": 108,
+      "text": "Under the same unit conventions, which turbine has the highest specific speed?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Pelton with a single jet",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Kaplan",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Francis",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Pelton with multiple jets",
+          "c": false
+        }
+      ],
+      "sol": "Specific speed for a turbine, N_s = N√P / H^(5/4) with consistent units, increases as head falls and discharge or power rises. Pelton turbines suit high head and low discharge and have low specific speed. Francis turbines are intermediate. Kaplan turbines suit low head and large discharge and have the highest specific speed. Numerical comparison is valid only when the same power, head and speed units are used in both values."
+    },
+    {
+      "id": 109,
+      "text": "The main function of a draft tube in a reaction turbine is to:",
+      "options": [
+        {
+          "l": "a",
+          "t": "Convert pressure energy into kinetic energy before the runner",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Eliminate cavitation at all runner elevations",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Recover exit kinetic energy as pressure head and permit setting the runner above tailwater",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "Increase discharge independently of runner size and speed",
+          "c": false
+        }
+      ],
+      "sol": "A draft tube is a diffuser following a reaction turbine runner. Its expanding area reduces velocity, converting exit kinetic energy into pressure head. This pressure recovery permits the runner to be placed above tailwater level, gaining effective head without placing the unit below water. It does not eliminate cavitation; excessive setting height increases draft-tube suction and can violate plant cavitation limits, so elevation must be checked."
+    },
+    {
+      "id": 110,
+      "text": "In a dune-bed alluvial channel, using total boundary shear directly in the Shields grain-motion threshold will:",
+      "options": [
+        {
+          "l": "a",
+          "t": "Overstate the force available to move individual grains",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "Understate the skin friction acting on grains",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Exactly equal the skin friction acting on grains",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Make the threshold independent of grain size",
+          "c": false
+        }
+      ],
+      "sol": "On a rippled or dune-covered bed, total boundary shear is partitioned into skin friction acting on individual grains and form drag acting on the bed forms. The Shields threshold for grain motion depends on the skin-friction shear available to grains, compared with submerged grain weight. Using total shear without partitioning credits form drag to grain entrainment and overstates the force moving grains, leading to a false prediction of motion."
     }
   ],
   "gate-cs/networks": [
@@ -356280,6 +356415,141 @@
         }
       ],
       "sol": "ASV is a two-step technique: (1) Pre-concentration (deposition) at a constant potential where the metal ions (Mⁿ⁺) are reduced and concentrated into the mercury electrode (forming an amalgam or film); (2) Stripping (oxidation) where the accumulated metal is re-oxidized back into solution, producing a peak current. The pre-concentration step acts as an electrochemical accumulation, concentrating the analyte from a large volume into the tiny electrode phase. This enrichment factor (often 10⁶–10⁸) lowers the LOD to ppb/sub-ppb levels, far below direct reduction methods where no accumulation occurs."
+    },
+    {
+      "id": 106,
+      "text": "Square-planar PtCl2(NH3)2 gives two well-separated IR-active Pt-Cl stretching bands. This observation supports:",
+      "options": [
+        {
+          "l": "a",
+          "t": "trans geometry, D2h symmetry, with an inversion centre and mutual exclusion",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "cis geometry, C2v symmetry, with two IR-active Pt-Cl stretches",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "trans geometry, with both Pt-Cl stretches both IR and Raman active",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "tetrahedral geometry, with one triply degenerate T2 stretching frequency",
+          "c": false
+        }
+      ],
+      "sol": "Trans-MA2B2 has D2h symmetry and an inversion centre. Its two Pt-Cl stretching combinations separate into a g mode that is Raman active only and a u mode that is IR active only, following mutual exclusion, giving one IR Pt-Cl stretch. Cis-PtCl2(NH3)2 has C2v symmetry and no inversion centre. Both Pt-Cl stretching combinations transform as dipole components and are IR active, so two IR Pt-Cl stretching bands are expected for the cis isomer."
+    },
+    {
+      "id": 107,
+      "text": "Cr2+(aq) + (NH3)5CoCl2+ → CrCl2+ + Co2+ + 5 NH3. Detection of chloride in the substitution-inert Cr(III) product, originating from the Co(III) reactant, primarily proves:",
+      "options": [
+        {
+          "l": "a",
+          "t": "outer-sphere electron transfer with no bond formed between reactants in the activated complex",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "chloride dissociation from Co(III) before electron transfer, followed by independent capture by Cr(III)",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "inner-sphere electron transfer through a chloride-bridged activated complex accompanied by chloride transfer",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "electron transfer governed solely by the Marcus cross relation with f12 taken as unity",
+          "c": false
+        }
+      ],
+      "sol": "Finding the bridging chloride in the substitution-inert Cr(III) product shows that chloride was bound to both metals in the activated complex and transferred during reaction. This is diagnostic of an inner-sphere pathway, not outer-sphere transfer with no bridging ligand. The Marcus cross relation is formulated for outer-sphere self-exchange reactions and cannot be applied directly with f12 assumed unity when bridge formation and ligand transfer contribute to activation."
+    },
+    {
+      "id": 108,
+      "text": "The blue copper site in plastocyanin, with Cu bound by two histidine N atoms, a cysteine S atom and a methionine S atom in distorted tetrahedral geometry, shows an intense absorption near 600 nm. This is best assigned to:",
+      "options": [
+        {
+          "l": "a",
+          "t": "S(Cys) to Cu(II) ligand-to-metal charge transfer; the protein rack imposes an entatic geometry intermediate between Cu(I) and Cu(II) preferences",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "a weak Cu(II) d-d transition in a regular octahedral site undergoing large reorganisation on reduction",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Cu(I) to ligand metal-to-ligand charge transfer from a tetrahedral Cu(I) site with no Cu-S covalency",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "an intervalence charge transfer in a mixed-valence dicopper centre",
+          "c": false
+        }
+      ],
+      "sol": "Cu(I) is d10 and Cu(II) is d9, with different preferred geometries, approximately tetrahedral for Cu(I) and more planar for Cu(II). The protein rack constrains copper in a distorted tetrahedral entatic state, reducing structural reorganisation between oxidation states and facilitating electron transfer. Strong Cu-S(cysteine) covalency gives an intense S to Cu(II) ligand-to-metal charge-transfer band near 600 nm, unlike weak Laporte-forbidden d-d transitions."
+    },
+    {
+      "id": 109,
+      "text": "AgCl shows predominantly cation Frenkel disorder, whereas NaCl shows Schottky disorder. The Frenkel defect in AgCl consists of:",
+      "options": [
+        {
+          "l": "a",
+          "t": "a cation vacancy and an anion vacancy in equal numbers, with a decrease in density",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "an anion vacancy and an anion interstitial, with little change in density",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "an interstitial Ag+ only, charge-compensated by electrons, making AgCl n-type",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "a cation vacancy and an interstitial Ag+, with total ion content and density approximately unchanged",
+          "c": true
+        }
+      ],
+      "sol": "Frenkel disorder is formed when an ion leaves its regular site for an interstitial site, creating a vacancy-interstitial pair while the total number of ions in the crystal remains essentially unchanged, so density changes little. Small polarizable Ag+ readily enters interstitial sites in AgCl, whereas large Cl- does not. Schottky disorder, typical of NaCl, creates equal cation and anion vacancies and lowers the density."
+    },
+    {
+      "id": 110,
+      "text": "Which defect-carrier assignment is correct for metal-deficient wüstite and metal-excess zinc oxide?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Fe1-xO: interstitial Fe2+ donors and electrons; Zn1+xO: cation vacancies and holes",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Fe1-xO: oxide vacancies occupied by electrons and n-type; Zn1+xO: oxide interstitials and holes",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Fe1-xO: Fe vacancies compensated by Fe(III)/holes and p-type; Zn1+xO: interstitial Zn donors and electrons and n-type",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "Fe1-xO: Schottky vacancies only with no carriers; Zn1+xO: Frenkel pairs only with no carriers",
+          "c": false
+        }
+      ],
+      "sol": "Wüstite Fe1-xO is metal deficient. Iron vacancies are charge compensated by Fe(III) centres, equivalent to electron holes, so the oxide is p-type and conductivity increases with iron deficiency. Under zinc-rich conditions Zn1+xO contains excess zinc, commonly represented as interstitial zinc donors that supply electrons to the conduction band, giving n-type behaviour. Metal deficiency and metal excess therefore produce opposite defect and carrier types."
     }
   ],
   "gate-da/math-stats": [
@@ -358555,6 +358825,141 @@
         }
       ],
       "sol": "An underground fire needs fuel, oxygen and heat, and a mine supplies all three through coal, timber, belting, oil, diesel fuel and electrical apparatus. Spontaneous combustion is a special danger in coal liable to self-heating and in sulphide ores, because slow oxidation at ordinary temperatures is exothermic. If the heat generated is carried away by the ventilation as fast as it is produced, the coal merely warms slightly and no fire results. In a goaf, pillar remnant or stockpile the broken mass insulates itself, so heat accumulates, temperature and oxidation rate rise together, and the coal ultimately breaks into flame. Sealing a goaf removes oxygen and check this process, whereas a through-ventilated, freshly broken mass dissipates the heat; control therefore relies on sealing, inertisation and monitoring rather than on open air movement."
+    },
+    {
+      "id": 106,
+      "text": "In the Ground Reaction Curve (GRC) and Support Characteristic Curve (SCC) analysis for a circular tunnel, if the Support Characteristic Curve lies entirely below the Ground Reaction Curve for all displacement values, what does this indicate about the support system?",
+      "options": [
+        {
+          "l": "a",
+          "t": "The support system is excessively stiff and will attract peak rock load",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "The support system has insufficient capacity and will fail to reach equilibrium",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "The support system will allow controlled convergence mobilizing rock mass strength",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "The support system exhibits ideal yielding behavior with adequate energy absorption",
+          "c": false
+        }
+      ],
+      "sol": "The intersection of the GRC and SCC defines the equilibrium point where support pressure equals the mobilized rock pressure. If the SCC lies entirely below the GRC, the support capacity is lower than the rock mass pressure at every displacement level. No intersection point exists, meaning the support cannot arrest the convergence; the tunnel will continue to deform until failure or a new equilibrium is reached at very large, unacceptable displacements. This represents an under-designed support system."
+    },
+    {
+      "id": 107,
+      "text": "According to the empirical formula provided for coal barrier design against water inundation, what is the minimum required thickness (T in meters) of a coal barrier for a mine working at a depth of 200 m (H in meters)?",
+      "options": [
+        {
+          "l": "a",
+          "t": "40 m",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "43 m",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "46 m",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "50 m",
+          "c": false
+        }
+      ],
+      "sol": "The lesson states the empirical formula for coal barrier thickness is T = H/5 + 3, where H is the depth in meters. Substituting H = 200 m: T = 200/5 + 3 = 40 + 3 = 43 m. This formula is specific to coal pillars; rock barriers require tensile/bending strength analysis."
+    },
+    {
+      "id": 108,
+      "text": "Which explosive is specifically characterized in the lesson as dissolving in water, leading to misfires and nitrate pollution if used in wet holes without dewatering or liners?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Emulsion",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Slurry",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "ANFO",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "Gelatin Dynamite",
+          "c": false
+        }
+      ],
+      "sol": "The lesson explicitly lists 'Treating ANFO as water-resistant' as a common error. It states: 'ANFO dissolves in water; using it in wet holes without liners or dewatering leads to misfires, poor fragmentation and nitrate pollution.' Emulsions and slurries are water-resistant and recommended for wet conditions."
+    },
+    {
+      "id": 109,
+      "text": "For Hand-Arm Vibration (HAV), the Exposure Action Value (EAV) and Exposure Limit Value (ELV) are defined as frequency-weighted acceleration A(8) in m/s². What are the correct values?",
+      "options": [
+        {
+          "l": "a",
+          "t": "EAV = 0.5, ELV = 1.15",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "EAV = 2.5, ELV = 5.0",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "EAV = 1.15, ELV = 0.5",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "EAV = 5.0, ELV = 2.5",
+          "c": false
+        }
+      ],
+      "sol": "The lesson provides the specific statutory values for vibration standards. For Hand-Arm Vibration (HAV): EAV = 2.5 m/s² A(8) and ELV = 5 m/s² A(8). For Whole Body Vibration (WBV): EAV = 0.5 m/s² A(8) and ELV = 1.15 m/s² A(8). Option A corresponds to WBV values, and options C and D are incorrect pairings."
+    },
+    {
+      "id": 110,
+      "text": "In the Rock Mass Rating (RMR) system (Bieniawski), which parameter adjustment can reduce the final rating by up to 25 points and is frequently neglected, leading to overestimation of rock mass quality?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Groundwater condition rating",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Joint spacing rating",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Joint orientation adjustment",
+          "c": true
+        },
+        {
+          "l": "d",
+          "t": "Uniaxial compressive strength rating",
+          "c": false
+        }
+      ],
+      "sol": "The lesson explicitly identifies 'Neglecting the joint orientation adjustment in RMR' as a common error. It states: 'The RMR 89 adjustment for joint orientation relative to the excavation axis can reduce the rating by up to 25 points. Omitting it overestimates rock mass quality and leads to under-designed support.' The other parameters (UCS, RQD, spacing, condition, groundwater) are additive positive ratings, whereas the orientation adjustment is a deduction."
     }
   ],
   "gate-mt/thermo-kinetics": [
@@ -359186,6 +359591,114 @@
         }
       ],
       "sol": "Most sedimentary mineral frameworks are essentially non-conductive, while formation water conducts through dissolved ions, so oil or gas replacing water raises resistivity. The laterolog uses electrodes to focus current horizontally into the formation and measures potential drop. This focusing reduces distortion from conductive mud and adjacent beds, performs well in conductive muds and resistive formations, and improves vertical resolution in thin beds. Resistivity remains fluid-sensitive but is not a direct hydrocarbon indicator because porosity, salinity, shale content, temperature and texture also affect it."
+    },
+    {
+      "id": 106,
+      "text": "A basin model with constant heat flow of 65 mW/m² predicts vitrinite reflectance (Ro) of 1.1% at 3,500 m TVD, but measured Ro is 0.85%. The source rock kinetics are standard Type I. What is the immediate modelling step required to resolve this discrepancy?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Reduce the activation energy (Ea) distribution of the kinetic model",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Calibrate the paleo-heat flow history by introducing a decay curve",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Increase the sedimentation rate to accelerate burial heating",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Change the source rock kinetics from Type I to Type II",
+          "c": false
+        }
+      ],
+      "sol": "The model overpredicts maturity (1.1% vs 0.85% measured), indicating the thermal history is too hot. With constant heat flow assumed, the paleo-heat flow is the primary basin property controlling temperature history. Kinetics (Ea) are intrinsic rock properties and should not be adjusted to force a match; doing so violates basin modelling best practices. The correct workflow is thermal calibration first: reduce paleo-heat flow or apply a heat flow decay curve until modelled Ro matches measured Ro. Only after thermal calibration should generation timing be verified. Changing sedimentation rate affects burial history but heat flow is the direct control on temperature."
+    },
+    {
+      "id": 107,
+      "text": "Using Eaton's Ratio method for pore pressure prediction from sonic logs in Tertiary shales, the standard exponent 'n' is 3.0. For Mesozoic shales at greater depth, the exponent typically increases to 3.5–4.0. What is the primary geological reason for this increase in exponent with geological age?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Higher clay content in older shales increases velocity sensitivity",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Increased rock stiffness and reduced porosity contrast between normal and overpressured states",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Lower overburden gradients in ancient basins require higher exponents",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Higher formation water salinity in Mesozoic strata alters acoustic impedance",
+          "c": false
+        }
+      ],
+      "sol": "Eaton's exponent 'n' relates the velocity ratio (V_obs/V_nct) to the effective stress ratio. In older, deeply buried Mesozoic/Paleozoic shales, mechanical and chemical compaction (quartz cementation, pressure solution) significantly reduce porosity and increase rock frame stiffness. This reduces the sensitivity of sonic velocity to pore pressure changes (i.e., the velocity difference between normally pressured and overpressured rock at the same depth is smaller). A higher exponent is mathematically required to amplify this subtle velocity deviation to predict the correct pore pressure. Tertiary shales are softer, more porous, and show a larger velocity response to overpressure, hence n=3.0."
+    },
+    {
+      "id": 108,
+      "text": "Quartz cementation is the most destructive diagenetic process for sandstone reservoir quality at depth. According to the lesson, what is the primary source of silica for this cementation and the critical temperature window for its significant precipitation?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Dissolution of feldspars; 60–80°C",
+          "c": false
+        },
+        {
+          "l": "b",
+          "t": "Pressure solution at stylolites and smectite-to-illite transition; >80–90°C",
+          "c": true
+        },
+        {
+          "l": "c",
+          "t": "Hydrothermal fluids from basement; >150°C",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Biogenic silica dissolution; 40–60°C",
+          "c": false
+        }
+      ],
+      "sol": "The lesson explicitly states quartz cement is sourced 'primarily from pressure solution at stylolites and clay mineral transformations (smectite-to-illite releases silica)'. Chemical compaction (pressure solution/stylolitization) initiates at effective stresses >15–20 MPa and temperatures >80–90°C. The smectite-to-illite transition occurs at 60–120°C, releasing silica. Significant quartz cementation rates (Arrhenius kinetics) require temperatures generally exceeding 80–90°C. Feldspar dissolution provides silica but typically at shallower depths/temperatures and is often a source for kaolinite, not the primary deep quartz cement source. Hydrothermal fluids are not the primary basin-wide source."
+    },
+    {
+      "id": 109,
+      "text": "In a rift basin lacustrine Type I source rock at 3,500 m TVD (120°C), the smectite-to-illite transition is occurring. How does this specific diagenetic reaction contribute to BOTH overpressure generation and quartz cementation in adjacent sandstone reservoirs?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Releases bound water increasing pore pressure; releases silica precipitating as quartz cement",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "Consumes water decreasing pore pressure; consumes silica inhibiting quartz cement",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Releases hydrocarbons increasing pressure; releases alumina precipitating as kaolinite",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Increases shale density increasing overburden; releases magnesium precipitating as dolomite",
+          "c": false
+        }
+      ],
+      "sol": "The smectite-to-illite transition (60–120°C) is a dehydration reaction: Smectite + K+ → Illite + SiO2 (aq) + H2O. The release of bound water (H2O) increases pore fluid volume, contributing to fluid-expansion overpressure (distinct from disequilibrium compaction). Simultaneously, the reaction releases dissolved silica (SiO2) into the pore fluid system. This silica migrates into adjacent sandstone reservoirs (or precipitates locally) and acts as the primary source for quartz cementation, which destroys reservoir porosity at depth (>80–90°C). This dual role links the overpressure 'ramp' in shales to reservoir quality degradation in sands."
     }
   ],
   "gate-pi/manufacturing": [
