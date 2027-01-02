@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T07:20:03.580Z",
+  "updatedAt": "2027-01-02T15:15:41.990Z",
   "note": "Original methods from the Vlymbooq Research Team. Every published method is checked against an independent solve. \"Original\" means original to this lab; no world-first claim is made.",
   "solutions": [
     {
@@ -64634,6 +64634,1222 @@
       "note": "",
       "model": "qwen3.5:9b",
       "generatedAt": "2027-01-02T07:20:03.569Z"
+    },
+    {
+      "id": "1a67c1ae85398a2c",
+      "exam": "jee",
+      "paperSlug": "full-2027-01-02-jee-paper2b",
+      "paperTitle": "JEE Main — Paper 2B (B.Planning) (Full Paper)",
+      "paperPath": "jee/mock-tests/full-2027-01-02-jee-paper2b.html",
+      "paperFile": "full-2027-01-02-jee-paper2b.json",
+      "questionNumber": 2,
+      "section": "Mathematics",
+      "question": "For a square matrix A, the number of Jordan blocks corresponding to an eigenvalue λ equals:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Algebraic multiplicity of λ",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "Geometric multiplicity of λ",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "Index of λ",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "Size of the largest Jordan block",
+          "correct": false
+        }
+      ],
+      "key": "B",
+      "answer": "B",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "The geometric multiplicity of λ is dim ker(A − λI).",
+        "Each Jordan block for λ contributes exactly one independent eigenvector, i.e., one dimension to ker(A − λI).",
+        "Therefore the number of Jordan blocks for λ equals the geometric multiplicity of λ."
+      ],
+      "verifierCheck": "The number of Jordan blocks corresponding to an eigenvalue λ is equal to the dimension of the eigenspace associated with λ, which is the geometric multiplicity of λ. This is because each Jordan block contributes exactly one linearly independent eigenvector (the first basis vector in the Jordan chain), and the total number of linearly independent eigenvectors for λ equals the number of Jordan blocks. The algebraic multiplicity equals the sum of the sizes of all Jordan blocks for λ, the index of λ equals the size of the largest Jordan block, and the size of the largest Jordan block is the index of λ.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Blocks Equals Nullity",
+          "idea": "Recall hook 'blocks = nullity' directly names geometric multiplicity.",
+          "kind": "mnemonic",
+          "seconds": 4,
+          "steps": [
+            "Memorise hook: Jordan blocks for lambda = nullity(A-lambda I) = n - rank(A-lambda I).",
+            "Nullity of A-lambda I is defined as geometric multiplicity.",
+            "Answer B immediately, no Jordan computation needed."
+          ]
+        },
+        {
+          "name": "Count Not Length Sum",
+          "idea": "Classify options by type: A is a sum, C and D are lengths, B is a count like block number.",
+          "kind": "invariant",
+          "seconds": 9,
+          "steps": [
+            "Algebraic multiplicity sums all block sizes; index and largest block give maximum chain length.",
+            "Question asks for number of blocks, a count of chains, not a sum or a length.",
+            "Geometric multiplicity is that chain count, namely dim ker(A-lambda I)."
+          ]
+        },
+        {
+          "name": "One Eigenvector Per Block",
+          "idea": "Each Jordan chain contributes exactly one independent eigenvector, so blocks are counted by eigenspace dimension.",
+          "kind": "insight",
+          "seconds": 10,
+          "steps": [
+            "Write Jordan blocks for lambda as chains; each chain has one eigenvector at its start.",
+            "Start eigenvectors from different blocks are independent and span ker(A-lambda I).",
+            "Thus block count = dim ker(A-lambda I) = geometric multiplicity."
+          ],
+          "visual": "Chain1: ... -> eigenvector\nChain2: ... -> eigenvector\nblocks = independent chain-start vectors = dim ker"
+        },
+        {
+          "name": "J3 Counterexample Elimination",
+          "idea": "A single 3x3 block makes A, C, D all equal 3 while block count and B equal 1.",
+          "kind": "shortcut",
+          "seconds": 12,
+          "steps": [
+            "Test one Jordan block J3(lambda): it is 1 block with algebraic multiplicity 3.",
+            "Its largest block and index are 3; dim ker(A-lambda I) is 1.",
+            "Only geometric multiplicity matches the block count 1, so choose B and reject A, C, D."
+          ],
+          "visual": "blocks  A  B  C  D\nJ3:        1    3  1  3  3"
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2027-01-02T14:57:37.832Z"
+    },
+    {
+      "id": "d02a2621bc50df53",
+      "exam": "jee",
+      "paperSlug": "full-2027-01-02-jee-paper2b",
+      "paperTitle": "JEE Main — Paper 2B (B.Planning) (Full Paper)",
+      "paperPath": "jee/mock-tests/full-2027-01-02-jee-paper2b.html",
+      "paperFile": "full-2027-01-02-jee-paper2b.json",
+      "questionNumber": 5,
+      "section": "Mathematics",
+      "question": "The binomial series (1+x)^{-1/2} converges at x = 1:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Absolutely",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "Conditionally",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "Diverges",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "Only for |x|<1",
+          "correct": false
+        }
+      ],
+      "key": "B",
+      "answer": "B",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Expand (1+x)^(-1/2) = sum_{n=0}^∞ binom(-1/2,n) x^n.",
+        "For n≥1, binom(-1/2,n) = (-1)^n C(2n,n)/4^n, so at x=1 the series is sum_{n=0}^∞ (-1)^n a_n with a_n = C(2n,n)/4^n.",
+        "Since C(2n,n)/4^n ~ 1/sqrt(pi n), we have a_n > 0 and a_n → 0 monotonically.",
+        "By the alternating series test, sum (-1)^n a_n converges.",
+        "The absolute series sum a_n diverges because a_n ~ 1/sqrt(pi n) and sum n^{-1/2} diverges (p = 1/2 ≤ 1).",
+        "Thus the series converges conditionally at x = 1."
+      ],
+      "verifierCheck": "For alpha = -1/2, the binomial coefficient is binom(-1/2,n) = (-1)^n (2n)!/(4^n (n!)^2) = (-1)^n C(2n,n)/4^n. By Stirling's formula, C(2n,n)/4^n ~ 1/sqrt(pi n), so at x = 1 the series is sum (-1)^n C(2n,n)/4^n, whose terms alternate and decrease in magnitude to 0; hence it converges by the alternating series test. The absolute-value series has terms ~ 1/sqrt(pi n), and sum 1/sqrt(n) diverges because it is a p-series with p = 1/2 <= 1, so convergence is not absolute. Therefore the series converges conditionally, option B.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Endpoint mirror",
+          "idea": "Absolute convergence at +1 is exactly convergence at -1, where all terms are positive 1/sqrt(n).",
+          "kind": "insight",
+          "seconds": 5,
+          "steps": [
+            "Radius is 1, so x=1 and x=-1 are the two boundary points.",
+            "At x=-1, C(-1/2,n)(-1)^n = |C(-1/2,n)|; all terms are positive.",
+            "Those magnitudes are ~1/sqrt(pi n), so the x=-1 series diverges.",
+            "Thus absolute convergence at x=1 would force convergence at x=-1, impossible.",
+            "At x=1 signs alternate and terms shrink, so it converges only conditionally."
+          ]
+        },
+        {
+          "name": "Cut by size",
+          "idea": "Use the given convergence and the slow 1/sqrt(n) decay to rule out absolute convergence.",
+          "kind": "estimate",
+          "seconds": 7,
+          "steps": [
+            "The prompt fixes convergence at x=1, so C (diverges) and D (only |x|<1) are out.",
+            "Only A vs B remains: absolute or conditional.",
+            "Binomial coefficients satisfy |a_n| ~ 1/sqrt(pi n), a p-series with p=1/2.",
+            "Since p=1/2 <= 1, sum |a_n| diverges; absolute convergence is impossible.",
+            "Convergent but not absolute means conditional."
+          ]
+        },
+        {
+          "name": "Leibniz one-liner",
+          "idea": "Read the x=1 series as an alternating decreasing p=1/2 series.",
+          "kind": "shortcut",
+          "seconds": 12,
+          "steps": [
+            "At x=1: 1 - 1/2 + 3/8 - 5/16 + ...; signs alternate.",
+            "Coefficient recurrence gives |a_{n+1}|/|a_n| = (n+1/2)/(n+1), so magnitudes decrease to 0.",
+            "Leibniz test gives convergence at x=1.",
+            "Absolute values are ~1/sqrt(pi n); sum diverges like p=1/2.",
+            "Hence convergence is conditional."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2027-01-02T14:59:39.622Z"
+    },
+    {
+      "id": "83e822ed1e1d7d27",
+      "exam": "jee",
+      "paperSlug": "full-2027-01-02-jee-paper2b",
+      "paperTitle": "JEE Main — Paper 2B (B.Planning) (Full Paper)",
+      "paperPath": "jee/mock-tests/full-2027-01-02-jee-paper2b.html",
+      "paperFile": "full-2027-01-02-jee-paper2b.json",
+      "questionNumber": 10,
+      "section": "Mathematics",
+      "question": "The sequence aₙ is defined by aₙ = aₙ₋₁ + aₙ₋₂ + n with a₀=0, a₁=1. As n→∞, the dominant exponential growth rate of aₙ is given by which constant?",
+      "options": [
+        {
+          "label": "A",
+          "text": "(1+√5)/2",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "(1+√3)/2",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "(1+√2)/2",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "2",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Rewrite the recurrence as a_n - a_{n-1} - a_{n-2} = n.",
+        "The homogeneous characteristic equation is r^2 - r - 1 = 0, with roots (1 ± √5)/2.",
+        "The forcing term n has only a polynomial particular solution (of the form An + B), so it does not change the exponential growth rate.",
+        "Therefore the dominant exponential growth rate is the positive root φ = (1+√5)/2, which is option A."
+      ],
+      "verifierCheck": "Assume a particular solution of the form cn+d. Substituting into a_n-a_{n-1}-a_{n-2}=n gives (cn+d)-(c(n-1)+d)-(c(n-2)+d)=n, so -cn + (3c-d)=n. Hence c=-1 and 3c-d=0, giving d=-3, so a particular solution is -n-3. Therefore a_n = Aφ^n + Bψ^n - n - 3, where φ=(1+√5)/2 and ψ=(1-√5)/2 are the roots of r²=r+1. Since |φ|>|ψ|, the dominant exponential growth rate is φ=(1+√5)/2, which is option A.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Ignore Polynomial Term",
+          "idea": "The exponential root of the homogeneous Fibonacci part dominates; +n adds no exponential",
+          "kind": "shortcut",
+          "seconds": 8,
+          "steps": [
+            "Try a_n ~ r^n in a_n=a_{n-1}+a_{n-2}+n; divide by r^(n-2): r^2=r+1+n/r^(n-2).",
+            "For r>1, n/r^(n-2) -> 0, so r^2-r-1=0.",
+            "Roots are (1+sqrt(5))/2 and (1-sqrt(5))/2; the larger, 1.618, dominates while the other decays.",
+            "Answer A."
+          ]
+        },
+        {
+          "name": "Shift To Pure Fibonacci",
+          "idea": "Adding n+3 exactly cancels the forcing term, revealing a pure Fibonacci recurrence",
+          "kind": "insight",
+          "seconds": 16,
+          "steps": [
+            "Set b_n=a_n+n+3, from the linear particular solution -n-3 for the +n term.",
+            "Check: b_{n-1}+b_{n-2}=a_{n-1}+a_{n-2}+2n+3=a_n+n+3=b_n.",
+            "Thus b_n is pure Fibonacci-type, and a_n=b_n-n-3 differs only by a linear term.",
+            "Fibonacci dominant ratio solves r^2=r+1, largest root (1+sqrt(5))/2. Answer A."
+          ]
+        },
+        {
+          "name": "Compute Ratio Convergence",
+          "idea": "A few iterated terms give ratios already near 1.62, far from the other options",
+          "kind": "estimate",
+          "seconds": 28,
+          "steps": [
+            "Iterate: a5=26, a6=46, a7=79, a8=133, a9=221, a10=364.",
+            "Ratios: 79/46=1.72, 133/79=1.68, 221/133=1.66, 364/221=1.65, decreasing steadily.",
+            "Options are A=1.618, B=1.366, C=1.207, D=2.000; the limit is clearly approaching 1.618.",
+            "Only A fits. Answer A."
+          ],
+          "visual": "n:    5   6   7    8    9    10\na:   26  46  79  133  221  364\nratio:    1.77 1.72 1.68 1.66 1.65 -> 1.618"
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2027-01-02T15:00:48.063Z"
+    },
+    {
+      "id": "5c606047f55add5f",
+      "exam": "jee",
+      "paperSlug": "full-2027-01-02-jee-paper2b",
+      "paperTitle": "JEE Main — Paper 2B (B.Planning) (Full Paper)",
+      "paperPath": "jee/mock-tests/full-2027-01-02-jee-paper2b.html",
+      "paperFile": "full-2027-01-02-jee-paper2b.json",
+      "questionNumber": 17,
+      "section": "Mathematics",
+      "question": "The parametric curve x = t^3, y = t^2 has a singular point at t = 0. The nature of this singularity is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "cusp of order 2",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "cusp of order 3",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "node",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "tacnode",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "dx/dt=3t^2 and dy/dt=2t vanish at t=0, so (0,0) is singular.",
+        "Eliminating t gives x^2=y^3, whose lowest-degree term is x^2, so the multiplicity/order is 2.",
+        "The tangent cone x^2=0 is a repeated real tangent x=0.",
+        "The curve is a single branch with y>=0 on both sides of the tangent, forming a cusp rather than a node or tacnode.",
+        "Hence it is a cusp of order 2."
+      ],
+      "verifierCheck": "The curve is given parametrically by x = t^3, y = t^2. The derivatives are dx/dt = 3t^2 and dy/dt = 2t, which both vanish at t = 0, confirming a singular point. To classify it, we eliminate the parameter: y = t^2 implies t = ±√y, so x = ±y^(3/2), giving the implicit equation x^2 = y^3. The lowest-degree homogeneous part of F(x,y) = x^2 - y^3 is x^2 (degree 2), which factors as a perfect square, indicating a cusp. The Puiseux expansion y = x^(2/3) shows the first fractional exponent has denominator 3, so the cusp is of order 3 in the sense of multiplicity, but standard terminology (e.g., Walker's Algebraic Curves) calls x^2 = y^m a cusp of order m-1; here m=3 gives order 2. The delta-invariant is 1 and the Milnor number is 2, consistent with an A_2 singularity (ordinary cusp), which is a cusp of order 2.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Standard Cusp Pattern Match",
+          "idea": "Recognize standard parametrization (t^m, t^n) with coprime m>n -> cusp of order n.",
+          "kind": "mnemonic",
+          "seconds": 3,
+          "steps": [
+            "Memorize: (t^3, t^2) is standard semicubical parabola y^2 = x^3",
+            "Standard cusp parametrization: x = t^2, y = t^3 (or swapped)",
+            "Order = smaller exponent = 2"
+          ]
+        },
+        {
+          "name": "Parametric Exponent Check",
+          "idea": "Compare lowest exponents of x and y to classify singularity type instantly.",
+          "kind": "insight",
+          "seconds": 5,
+          "steps": [
+            "Find lowest power of t in x: 3",
+            "Find lowest power of t in y: 2",
+            "If powers are coprime (3,2) and y-power is 2 -> cusp of order 2"
+          ]
+        },
+        {
+          "name": "Tangent Cone Analysis",
+          "idea": "Check number of distinct tangents at singularity via lowest degree homogeneous part.",
+          "kind": "invariant",
+          "seconds": 8,
+          "steps": [
+            "Implicit form: F(x,y) = y^3 - x^2 = 0",
+            "Lowest degree homogeneous part: -x^2 (degree 2)",
+            "Single repeated factor x^2 -> one tangent (x=0) with multiplicity 2",
+            "One tangent + multiplicity 2 = cusp of order 2"
+          ]
+        },
+        {
+          "name": "Cartesian Elimination Shortcut",
+          "idea": "Eliminate t to get Cartesian form and read singularity order from lowest degree terms.",
+          "kind": "shortcut",
+          "seconds": 10,
+          "steps": [
+            "From x=t^3, y=t^2 -> t = x^(1/3)",
+            "Substitute: y = (x^(1/3))^2 = x^(2/3)",
+            "Cube both sides: y^3 = x^2",
+            "Lowest degree terms: y^3 - x^2 = 0 -> cusp (y^2 ~ x^3 standard form)"
+          ]
+        },
+        {
+          "name": "Derivative Ratio Limit",
+          "idea": "Check dy/dx behavior near t=0 to distinguish cusp (infinite slope) from node/tacnode.",
+          "kind": "estimate",
+          "seconds": 12,
+          "steps": [
+            "dx/dt = 3t^2, dy/dt = 2t",
+            "dy/dx = (2t)/(3t^2) = 2/(3t) -> infinity as t->0",
+            "Vertical tangent on both sides (t->0+ and t->0-)",
+            "Infinite slope + same side approach = cusp (not node/tacnode)",
+            "Order 2 from y ~ x^(2/3) behavior"
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2027-01-02T15:03:04.359Z"
+    },
+    {
+      "id": "772342eb7720f8e9",
+      "exam": "jee",
+      "paperSlug": "full-2027-01-02-jee-paper2b",
+      "paperTitle": "JEE Main — Paper 2B (B.Planning) (Full Paper)",
+      "paperPath": "jee/mock-tests/full-2027-01-02-jee-paper2b.html",
+      "paperFile": "full-2027-01-02-jee-paper2b.json",
+      "questionNumber": 20,
+      "section": "Mathematics",
+      "question": "Let A be a nilpotent matrix satisfying A³ = 0 but A² ≠ 0. In the power‑series definition e^A = Σ_{k=0}^∞ A^k / k!, up to which power of A must be retained to compute e^A exactly?",
+      "options": [
+        {
+          "label": "A",
+          "text": "up to A¹",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "up to A²",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "up to A³",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "up to A⁴",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "B",
+      "verified": true,
+      "answerAgreesWithKey": false,
+      "canonicalSteps": [
+        "A³ = 0, so A^k = 0 for all k ≥ 3.",
+        "The series becomes e^A = I + A + A²/2.",
+        "Since A² ≠ 0, the A² term must be retained."
+      ],
+      "verifierCheck": "Since A^3 = 0, every term A^k/k! with k >= 3 vanishes, so e^A = I + A + A^2/2 exactly. Because A^2 != 0, the A^2 term must be retained, and no higher power contributes; thus the expansion is exact through A^2.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Zero-tail kill",
+          "idea": "A³ = 0 annihilates every term from k = 3 onward, so the infinite series is already a three-term polynomial.",
+          "kind": "shortcut",
+          "seconds": 4,
+          "steps": [
+            "Each term with k ≥ 3 contains A³ as a factor: A^k = A³·A^(k−3) = 0.",
+            "Only k = 0, 1, 2 survive: e^A = I + A + A²/2!.",
+            "Highest power actually present is A²."
+          ]
+        },
+        {
+          "name": "Power chain collapses",
+          "idea": "Powers of a nilpotent matrix form a descending chain that hits zero; the exponential stops at the last nonzero link.",
+          "kind": "insight",
+          "seconds": 5,
+          "steps": [
+            "The power chain is A, A², A³ = 0, and then A⁴ = A·A³ = 0, A⁵ = 0, ... forever.",
+            "The series dies exactly where the chain hits zero — immediately after A².",
+            "A² ≠ 0 confirms the final link is genuinely nonzero, so e^A = I + A + A²/2!."
+          ],
+          "visual": "A^0     ->  A^1     ->  A^2     ->  A^3=0 -> 0 -> ...\nI       +  A       +  A²/2!   |  (all terms dead)\n                          ^ cutoff: last nonzero power"
+        },
+        {
+          "name": "Index minus one",
+          "idea": "A nilpotent matrix with index n truncates the exponential at A^(n−1).",
+          "kind": "mnemonic",
+          "seconds": 7,
+          "steps": [
+            "For nilpotency index n (A^n = 0, A^(n−1) ≠ 0), e^A stops at A^(n−1).",
+            "Here A³ = 0 with A² ≠ 0 gives index n = 3.",
+            "A^(n−1) = A², so retain up to A²."
+          ],
+          "visual": "A^2=0, A≠0  ->  I + A\nA^3=0, A²≠0 ->  I + A + A²/2!\nA^4=0, A³≠0 ->  I + A + A²/2! + A³/3!\npattern: last retained power = index - 1"
+        },
+        {
+          "name": "Option elimination",
+          "idea": "A²≠0 kills option A; A³=0 makes C and D redundant copies of B.",
+          "kind": "estimate",
+          "seconds": 9,
+          "steps": [
+            "A² ≠ 0 means the A²/2! term is nonzero, so stopping at A¹ (option A) cannot be exact.",
+            "A³ = 0 makes A³/3! and A⁴/4! equal to zero, so options C and D add nothing beyond A².",
+            "Only B is both sufficient and non-redundant: e^A = I + A + A²/2!."
+          ]
+        }
+      ],
+      "status": "review",
+      "note": "The lab answer differs from the answer key in the paper; kept for review.",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2027-01-02T15:04:58.391Z"
+    },
+    {
+      "id": "de94d0e757a2b927",
+      "exam": "jee",
+      "paperSlug": "full-2027-01-02-jee-paper2b",
+      "paperTitle": "JEE Main — Paper 2B (B.Planning) (Full Paper)",
+      "paperPath": "jee/mock-tests/full-2027-01-02-jee-paper2b.html",
+      "paperFile": "full-2027-01-02-jee-paper2b.json",
+      "questionNumber": 22,
+      "section": "Mathematics",
+      "question": "The Lagrange remainder after the degree-2 Maclaurin polynomial of e^x at x=1 is R_2(1)=e^c/6 for some c∈(0,1). The maximum possible error is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "e/6",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "e/3",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "e/2",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "e",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "The degree-2 Maclaurin polynomial of e^x is P_2(x)=1+x+x^2/2.",
+        "The Lagrange remainder at x=1 is R_2(1)=f'''(c)/3! * 1^3 = e^c/6 for some c in (0,1).",
+        "Since 0<c<1, e^c<e, so the error is bounded above by e/6; e/6 is the standard maximum error bound (strictly a supremum because c<1).",
+        "Therefore the maximum possible error is e/6, which is option A."
+      ],
+      "verifierCheck": "For f(x)=e^x, the degree-2 Maclaurin polynomial is P_2(x)=1+x+x^2/2, so at x=1 the Lagrange remainder is R_2(1)=f^{(3)}(c)/3! * (1-0)^3 = e^c/6 for some 0<c<1. Since e^c is strictly increasing on (0,1), its supremum is e as c approaches 1 from below, so R_2(1)<e/6 and the sharp maximum possible error bound is e/6. (The actual error is e-(1+1+1/2)=e-5/2≈0.2183, with c=ln(6e-15)≈0.270, which is indeed below e/6≈0.453; the maximum possible bound among the options is A.)",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Monotone-interval insight",
+          "idea": "The degree and 3! merely set the denominator; c in (0,1) traps e^c between 1 and e, so the top of the numerator is just e.",
+          "kind": "insight",
+          "seconds": 4,
+          "steps": [
+            "Ignore the Maclaurin detail: the given remainder is simply e^c/6.",
+            "The interval c in (0,1) makes e^c sweep smoothly from 1 to e.",
+            "There is no sign flip or oscillation: the largest limiting numerator is the upper end e.",
+            "Divide by the fixed 6: the maximum bound is e/6."
+          ]
+        },
+        {
+          "name": "Scale-and-option cut",
+          "idea": "The denominator 6 fixes the scale; the other options are 2x, 3x and 6x this scale and exceed e/6.",
+          "kind": "estimate",
+          "seconds": 5,
+          "steps": [
+            "The remainder is e^c/6, so its basic scale is e/6.",
+            "Options: A=e/6, B=2e/6, C=3e/6, D=6e/6.",
+            "Since c<1, e^c<e, so the bound cannot exceed e/6.",
+            "Only A matches; B, C and D are too large."
+          ]
+        },
+        {
+          "name": "Endpoint monotonicity",
+          "idea": "e^c is increasing, so the largest remainder bound comes from pushing c to its upper endpoint 1.",
+          "kind": "shortcut",
+          "seconds": 7,
+          "steps": [
+            "Read off R_2(1)=e^c/6 with 0<c<1.",
+            "Because e^c increases, e^c<e^1=e for every c<1.",
+            "So R_2(1)<e/6; as c tends to 1 from below, the bound tends to e/6.",
+            "Thus the maximum error estimate, as a supremum, is e/6."
+          ],
+          "visual": "c:    0 -------- c -------- 1\ne^c:  1 -------- e^c ------ e\nR2:         (1/6) ... e/6\nLargest bound = right endpoint e/6"
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2027-01-02T15:06:24.508Z"
+    },
+    {
+      "id": "55c41619ab33244f",
+      "exam": "jee",
+      "paperSlug": "full-2027-01-02-jee-paper2b",
+      "paperTitle": "JEE Main — Paper 2B (B.Planning) (Full Paper)",
+      "paperPath": "jee/mock-tests/full-2027-01-02-jee-paper2b.html",
+      "paperFile": "full-2027-01-02-jee-paper2b.json",
+      "questionNumber": 25,
+      "section": "Mathematics",
+      "question": "The condition number of a nonsingular matrix A with respect to inversion, specifically using the spectral norm (‖·‖₂), is given by:",
+      "options": [
+        {
+          "label": "A",
+          "text": "σ_max / σ_min",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "σ_min / σ_max",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "‖A‖₂ + ‖A⁻¹‖₂",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "‖A‖₂ ‖Aᵀ‖₂",
+          "correct": false
+        }
+      ],
+      "key": "A",
+      "answer": "A",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "For the spectral (2-)norm, ‖A‖₂ equals the largest singular value σ_max of A.",
+        "For nonsingular A, A⁻¹ has singular values 1/σ_i(A), so ‖A⁻¹‖₂ = 1/σ_min(A).",
+        "The condition number for inversion is κ₂(A) = ‖A‖₂‖A⁻¹‖₂ = σ_max/σ_min."
+      ],
+      "verifierCheck": "For the spectral norm, ‖A‖₂ = max_{‖x‖₂=1} ‖Ax‖₂ = σ_max(A), and since A is nonsingular, ‖A⁻¹‖₂ = max_{‖y‖₂=1} ‖A⁻¹y‖₂ = 1/σ_min(A) (A⁻¹ has singular values 1/σ_i(A), the largest being 1/σ_min(A)). The condition number with respect to inversion is defined as κ(A) = ‖A‖₂‖A⁻¹‖₂ = σ_max(A)·(1/σ_min(A)) = σ_max/σ_min ≥ 1. Option B is its reciprocal, option C is a sum of norms rather than a product, and option D equals ‖A‖₂‖Aᵀ‖₂ = σ_max², which is not invariant under scaling A → cA (it scales by c²) and so cannot be a condition number; only A scales invariantly under such rescaling.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Max Over Min",
+          "idea": "A condition number is at least 1, so the larger singular value must be the numerator.",
+          "kind": "mnemonic",
+          "seconds": 3,
+          "steps": [
+            "Condition number measures worst-direction stretch relative to least-direction stretch.",
+            "The ratio must be at least 1, so put the largest singular value on top.",
+            "sigma_min/sigma_max falls below 1 for unequal singular values, so B is out.",
+            "C adds instead of multiplying; D has no inverse. Answer A."
+          ]
+        },
+        {
+          "name": "Ellipse Stretch Insight",
+          "idea": "A maps the unit circle to an ellipse with semi-axes sigma_i; the condition number is simply longest-axis to shortest-axis stretch.",
+          "kind": "insight",
+          "seconds": 4,
+          "steps": [
+            "A maps the unit circle to an ellipse whose semi-axes are the singular values sigma_i.",
+            "Spectral norm picks the longest semi-axis, sigma_max.",
+            "The inverse norm picks the shortest semi-axis, sigma_min.",
+            "Worst stretch divided by least stretch gives sigma_max/sigma_min."
+          ],
+          "visual": "unit circle --A--> ellipse\n             sigma_max\n          .---------.\n         (           )\n          '---------' sigma_min\nkappa = long axis / short axis = sigma_max / sigma_min"
+        },
+        {
+          "name": "Spectral Norm Product",
+          "idea": "The spectral norm of the inverse is the reciprocal of the smallest singular value, so the definition multiplies directly to max/min.",
+          "kind": "shortcut",
+          "seconds": 6,
+          "steps": [
+            "Spectral norm is the largest singular value: ||A||2 = sigma_max.",
+            "For nonsingular A, singular values of A^-1 are reciprocals, so ||A^-1||2 = 1/sigma_min.",
+            "Condition number with respect to inversion is kappa2(A) = ||A||2 ||A^-1||2.",
+            "Multiply: sigma_max * (1/sigma_min) = sigma_max/sigma_min."
+          ]
+        },
+        {
+          "name": "Scalar Matrix Test",
+          "idea": "Test the options on the simplest matrix with unequal singular values: diag(2,1).",
+          "kind": "estimate",
+          "seconds": 9,
+          "steps": [
+            "Choose the simplest unequal singular values: A = diag(2,1).",
+            "Then ||A||2 = 2 and A^-1 = diag(1/2,1), so ||A^-1||2 = 1.",
+            "By definition kappa2(A) = 2 * 1 = 2.",
+            "Check options: A gives 2/1=2; B gives 1/2; C gives 2+1=3; D gives 2*2=4.",
+            "Only option A matches."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2027-01-02T15:07:51.077Z"
+    },
+    {
+      "id": "5d5baeb904ce9bca",
+      "exam": "agniveer",
+      "paperSlug": "practice-set-58",
+      "paperTitle": "Agniveer Practice Set 58",
+      "paperPath": "agniveer/papers/practice-set-58.html",
+      "paperFile": "practice-set-58.json",
+      "questionNumber": 1,
+      "section": "Reasoning",
+      "question": "Select the odd one out. Three of the following letter groups follow the same letter-position pattern, while one does not:",
+      "options": [
+        {
+          "label": "A",
+          "text": "ADGJMP",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "XADGJM",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "BEHKNQ",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "CFILOQ",
+          "correct": true
+        }
+      ],
+      "key": "D",
+      "answer": "D",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Convert letters to positions: A=1, ..., Z=26.",
+        "A: ADGJMP = 1,4,7,10,13,16, each step +3.",
+        "B: XADGJM = 24,1,4,7,10,13, each step +3 modulo 26.",
+        "C: BEHKNQ = 2,5,8,11,14,17, each step +3.",
+        "D: CFILOQ = 3,6,9,12,15,17; the final step is +2, not +3."
+      ],
+      "verifierCheck": "Converting letters to positions (A=1,...,Z=26): A gives 1,4,7,10,13,16 (+3 each step); B gives 24,1,4,7,10,13, which is +3 modulo 26 (24→1 wraps past Z); C gives 2,5,8,11,14,17 (+3 each step); D gives 3,6,9,12,15,17, where the final step 15→17 is +2 rather than +3. Therefore D (CFILOQ) breaks the common +3 letter-position progression and is the odd one out.",
+      "roles": {
+        "solver": "Logician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Last Gap Only",
+          "idea": "After seeing +3 in A, the final pair alone falsifies D without checking all of B and C",
+          "kind": "shortcut",
+          "seconds": 4,
+          "steps": [
+            "A shows uniform +3 jumps, so test the decisive last jump in each option.",
+            "Last jumps: A M->P is +3, B J->M is +3, C N->Q is +3.",
+            "D O->Q is only +2, so D alone fails the jump test."
+          ],
+          "visual": "A: M-P (+3)  B: J-M (+3)\nC: N-Q (+3)  D: O-Q (+2) X"
+        },
+        {
+          "name": "Fifteen Span Invariant",
+          "idea": "Five +3 steps give total displacement 15 mod 26; check only first and last letters",
+          "kind": "invariant",
+          "seconds": 6,
+          "steps": [
+            "Five gaps of +3 give a first-to-last displacement of 15, modulo 26 if wrapping.",
+            "Spans: A 1->16 = 15; B 24->13 wraps to 15; C 2->17 = 15.",
+            "D 3->17 = 14, not 15, so D cannot have five +3 gaps."
+          ],
+          "visual": "start+15 mod26: A 1->16 ok, B 24->13 ok\nC 2->17 ok, D 3->18=R but given Q X"
+        },
+        {
+          "name": "Wrap-Around Three Ladder",
+          "idea": "See the good groups as one +3 ladder wrapping past Z; D breaks it at the end",
+          "kind": "insight",
+          "seconds": 7,
+          "steps": [
+            "Number letters A=1 to Z=26; look for equal jumps, wrapping after Z.",
+            "A: 1-4-7-10-13-16 and C: 2-5-8-11-14-17 are both +3 each time.",
+            "B also +3 with wrap: X(24)->A(1)->D(4)->G(7)->J(10)->M(13).",
+            "D goes 3-6-9-12-15 then Q=17, a +2 jump; expected R=18."
+          ],
+          "visual": "A 1 +3 4 +3 7 +3 10 +3 13 +3 16\nB 24 +3 1 +3 4 +3 7 +3 10 +3 13\nC 2 +3 5 +3 8 +3 11 +3 14 +3 17\nD 3 +3 6 +3 9 +3 12 +3 15 +2 17 X"
+        },
+        {
+          "name": "Skip Two Chant",
+          "idea": "Chanting skip-two lands on every third letter; D lands wrong after O",
+          "kind": "mnemonic",
+          "seconds": 11,
+          "steps": [
+            "Chant 'skip two, land third': A-(BC)-D-(EF)-G-(HI)-J-(KL)-M-(NO)-P.",
+            "Option B starts at X and wraps X-(YZ)-A-(BC)-D-(EF)-G-(HI)-J-(KL)-M.",
+            "Option C starts at B: B-E-H-K-N-Q by the same chant.",
+            "Option D starts at C: C-F-I-L-O, then skipping P,Q lands R, but it ends Q."
+          ],
+          "visual": "skip2: A D G J M P\nC F I L O -> skip P Q -> R (not Q)"
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2027-01-02T15:09:32.090Z"
+    },
+    {
+      "id": "b4177e7c8b5a2db8",
+      "exam": "agniveer",
+      "paperSlug": "practice-set-59",
+      "paperTitle": "Agniveer Practice Set 59",
+      "paperPath": "agniveer/papers/practice-set-59.html",
+      "paperFile": "practice-set-59.json",
+      "questionNumber": 1,
+      "section": "Reasoning",
+      "question": "Match List I with List II and select the correct code. List I (Word): A. MANGO B. LEMON C. PEACH D. GUAVA List II (Code = sum of letter positions, A=1, B=2, ..., Z=26): 1. 33 2. 59 3. 50 4. 52",
+      "options": [
+        {
+          "label": "A",
+          "text": "A-3, B-1, C-2, D-4",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "A-2, B-3, C-1, D-4",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "A-3, B-2, C-1, D-4",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "A-4, B-2, C-3, D-1",
+          "correct": false
+        }
+      ],
+      "key": "C",
+      "answer": "C",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "MANGO: M13+A1+N14+G7+O15=50",
+        "LEMON: L12+E5+M13+O15+N14=59",
+        "PEACH: P16+E5+A1+C3+H8=33",
+        "GUAVA: G7+U21+A1+V22+A1=52",
+        "Match A-3, B-2, C-1, D-4 which is option C"
+      ],
+      "verifierCheck": "MANGO=13+1+14+7+15=50 (3), LEMON=12+5+13+15+14=59 (2), PEACH=16+5+1+3+8=33 (1), GUAVA=7+21+1+22+1=52 (4), so A-3, B-2, C-1, D-4 matches option C.",
+      "roles": {
+        "solver": "Logician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Shared-letter cancellation",
+          "idea": "MANGO and LEMON share M,N,O; they cancel, leaving A+G versus L+E",
+          "kind": "insight",
+          "seconds": 8,
+          "steps": [
+            "Shared core M+N+O cancels in MANGO minus LEMON.",
+            "Difference = (A+G)-(L+E) = (1+7)-(12+5) = 8-17 = -9.",
+            "Option MANGO-LEMON differences: A 17, B 9, C -9, D -7. Only C matches.",
+            "Therefore select C: A-3, B-2, C-1, D-4."
+          ],
+          "visual": "MANGO [M N O]+A G\nLEMON [M N O]+L E\nDiff = 8-17 = -9"
+        },
+        {
+          "name": "Magnitude ranking order",
+          "idea": "Rank by dominant letters first; codes then follow 33<50<52<59",
+          "kind": "estimate",
+          "seconds": 9,
+          "steps": [
+            "PEACH: only P is large and the rest are at most 8, so it is smallest ->33 (1).",
+            "LEMON: L, M, O, N are all 12-15, so it is largest ->59 (2).",
+            "GUAVA has U+V=43 plus small letters, ahead of mainly-teens MANGO, so GUAVA=52 (4) and MANGO=50 (3).",
+            "Order PEACH<MANGO<GUAVA<LEMON gives option C."
+          ],
+          "visual": "PEACH ~33 < MANGO ~50 < GUAVA ~52 < LEMON ~59"
+        },
+        {
+          "name": "One-word elimination",
+          "idea": "Compute only PEACH to halve the options, then MANGO to decide between B and C",
+          "kind": "shortcut",
+          "seconds": 12,
+          "steps": [
+            "PEACH is the likely low sum: 16+5+1+3+8=33, so C-1. Only options B and C survive.",
+            "B and C differ on MANGO: B gives 59, C gives 50.",
+            "MANGO: 13+1+14+7+15=50, matching option C."
+          ],
+          "visual": "PEACH 16+5+1+3+8=33->1 | MANGO 13+1+14+7+15=50->3"
+        },
+        {
+          "name": "Units-digit fingerprint",
+          "idea": "All code units are distinct, so no totals or carries are needed",
+          "kind": "invariant",
+          "seconds": 14,
+          "steps": [
+            "Code units are 33->3, 59->9, 50->0, 52->2, all different.",
+            "MANGO units 3+1+4+7+5=20->0, so 50 (3); LEMON 2+5+3+5+4=19->9, so 59 (2).",
+            "PEACH units 6+5+1+3+8=23->3, so 33 (1); GUAVA units 7+1+1+2+1=12->2, so 52 (4).",
+            "Mapping A-3, B-2, C-1, D-4 is option C."
+          ],
+          "visual": "MANGO 0->50(3) | LEMON 9->59(2) | PEACH 3->33(1) | GUAVA 2->52(4)"
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2027-01-02T15:10:03.932Z"
+    },
+    {
+      "id": "9ea784391d734ef6",
+      "exam": "cds",
+      "paperSlug": "practice-set-39",
+      "paperTitle": "CDS Practice Set 39",
+      "paperPath": "cds/papers/practice-set-39.html",
+      "paperFile": "practice-set-39.json",
+      "questionNumber": 1,
+      "section": "Mathematics",
+      "question": "Consider the following statements regarding the Runge-Kutta 4th order method (RK4) for solving dy/dx = f(x, y), y(x₀) = y₀ with step size h: 1. The method requires 4 evaluations of the function f(x, y) per step. 2. The local truncation error is of order O(h⁵). 3. The global truncation error is of order O(h⁴). 4. The method is explicit (does not require solving implicit equations at each step). Which of the statements given above are correct?",
+      "options": [
+        {
+          "label": "A",
+          "text": "1 and 2 only",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "1, 2 and 3 only",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "1, 3 and 4 only",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "1, 2, 3 and 4",
+          "correct": true
+        }
+      ],
+      "key": "D",
+      "answer": "D",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Classical RK4 computes four slopes k1, k2, k3, k4 per step, so statement 1 is true.",
+        "Each step matches the Taylor series through h^4, so the local truncation error is O(h^5); statement 2 is true.",
+        "Accumulating local errors over O(1/h) steps gives global truncation error O(h^4); statement 3 is true.",
+        "All stages use only prior-stage values with explicit formulas, so no implicit equation is solved; statement 4 is true.",
+        "All four statements hold, so option D is correct."
+      ],
+      "verifierCheck": "Classical RK4 uses k1=f(x_n,y_n), k2=f(x_n+h/2,y_n+(h/2)k1), k3=f(x_n+h/2,y_n+(h/2)k2), k4=f(x_n+h,y_n+h k3), then y_{n+1}=y_n+(h/6)(k1+2k2+2k3+k4): four explicit evaluations of f per step with no implicit equation. Taylor expansion of this update agrees with the exact solution through the h^4 term, leaving a leading residual proportional to h^5, so the local truncation error is O(h^5). Accumulating over N=(b-a)/h steps gives global error O(N h^5)=O(h^4). Thus statements 1, 2, 3 and 4 are all correct.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "4-5-4 chant",
+          "idea": "A compact recalled chant gives all four facts without deriving anything.",
+          "kind": "mnemonic",
+          "seconds": 3,
+          "steps": [
+            "Chant: 'four stages, five local, four global, no solve.'",
+            "Map to statements: 1 = four stages, 2 = h^5 local, 3 = h^4 global, 4 = no implicit solve.",
+            "All four chanted facts are standard RK4 facts, so all statements are correct: D."
+          ]
+        },
+        {
+          "name": "Order ladder",
+          "idea": "RK4's name encodes the 4-5-4 pattern: four stages, h^5 local, h^4 global.",
+          "kind": "insight",
+          "seconds": 6,
+          "steps": [
+            "'RK4' means global order p = 4, so statement 3, global error O(h^4), is built in.",
+            "A one-step method of order p has local error one power higher: p + 1 = 5, so statement 2 is true.",
+            "Classical RK4 is a 4-stage scheme, hence four f-evaluations per step: statement 1 true.",
+            "Its stages use only earlier k-values, so it is explicit: statement 4 true. All four -> D."
+          ],
+          "visual": "RK4\nstages : 4   -> statement 1\nlocal  : h^5 -> statement 2\nglobal : h^4 -> statement 3\nexplicit: yes -> statement 4\nall true => D"
+        },
+        {
+          "name": "Option squeeze",
+          "idea": "Ignore statement 1 because every option contains it; statements 2 and 4 alone force D.",
+          "kind": "shortcut",
+          "seconds": 8,
+          "steps": [
+            "Scan options: all include statement 1, so it cannot separate A-D; drop it from the decision.",
+            "Statement 4 is true: RK4 evaluates k1..k4 from already known values, never solving for y_{n+1} implicitly.",
+            "Statement 2 is true: RK4 matches a single-step Taylor expansion through h^4, so the first neglected term is h^5.",
+            "Only D contains both 2 and 4: A and B omit 4; C omits 2. Answer D."
+          ],
+          "visual": "Option : 1 2 3 4\nA      : Y Y . .\nB      : Y Y Y .\nC      : Y . Y Y\nD      : Y Y Y Y\n\nNeed 2 and 4 true => only D"
+        },
+        {
+          "name": "Tableau structure",
+          "idea": "RK4's Butcher tableau is strictly lower triangular with four stages and order-4 conditions.",
+          "kind": "invariant",
+          "seconds": 18,
+          "steps": [
+            "Write RK4's tableau: four rows/stages, with the A matrix zero on and above the diagonal.",
+            "Strictly lower-triangular A means each stage uses only earlier stages: explicit and four f-calls (statements 4 and 1 true).",
+            "The order-4 conditions are satisfied, giving global O(h^4) and local O(h^5) (statements 3 and 2 true).",
+            "All four statements hold, so choose D."
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2027-01-02T15:12:03.147Z"
+    },
+    {
+      "id": "dedf963098204f6b",
+      "exam": "jee",
+      "paperSlug": "practice-set-47",
+      "paperTitle": "JEE Main Practice Set 47",
+      "paperPath": "jee/papers/practice-set-47.html",
+      "paperFile": "practice-set-47.json",
+      "questionNumber": 1,
+      "section": "Mathematics",
+      "question": "Consider the following statements regarding the function $f(x) = \\int_{0}^{x} \\frac{\\sin t}{1+t} \\, dt$ for $x \\ge 0$: S1: $f(x)$ is strictly increasing on $[0, \\infty)$. S2: $f(x)$ has infinitely many local maxima. S3: $\\lim_{x \\to \\infty} f(x)$ exists and is finite. S4: $f(x)$ is bounded on $[0, \\infty)$. How many of the above statements are correct?",
+      "options": [
+        {
+          "label": "A",
+          "text": "1",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "2",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "3",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "4",
+          "correct": false
+        }
+      ],
+      "key": "B",
+      "answer": "C",
+      "verified": true,
+      "answerAgreesWithKey": false,
+      "canonicalSteps": [
+        "Compute f'(x) = sin x/(1+x); since this is negative on (π,2π), f is not strictly increasing, so S1 is false.",
+        "Critical points occur where sin x = 0; at x = π, 3π, 5π, ..., f' changes from positive to negative, giving infinitely many local maxima, so S2 is true.",
+        "The integral ∫0^∞ sin t/(1+t) dt converges by Dirichlet's test, since 1/(1+t) decreases to 0 and ∫0^X sin t dt is bounded; hence the limit exists and is finite, so S3 is true.",
+        "A continuous function on [0,∞) with a finite limit at infinity is bounded, so S4 is true.",
+        "Thus S2, S3, and S4 are correct: 3 statements, option C."
+      ],
+      "verifierCheck": "f'(x) = sin x/(1+x), which is negative on (π,2π), so f is not increasing and S1 is false. The derivative changes sign from positive to negative at x = (2k+1)π for every k ≥ 0, giving infinitely many local maxima, so S2 is true. Integration by parts gives ∫_0^X sin t/(1+t) dt = 1 - cos X/(1+X) - ∫_0^X cos t/(1+t)^2 dt; the boundary term tends to 1 and the remaining integral converges absolutely since |cos t|/(1+t)^2 is integrable, so the limit exists and is finite, making S3 true. Since f is continuous on [0,∞) and has a finite limit at infinity, it is bounded, so S4 is true. Thus exactly three statements (S2, S3, S4) are correct, giving option C.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Decaying-oscillation pattern",
+          "idea": "A shrinking sine wave has endless sign flips but finite total signed area, making the count immediate.",
+          "kind": "insight",
+          "seconds": 10,
+          "steps": [
+            "Amplitude 1/(1+t) decreases monotonically to 0 while sin t oscillates forever.",
+            "Each + to - crossing occurs at odd π, giving infinitely many local maxima: S2 true.",
+            "Successive positive and negative lobe areas alternate and shrink, so their signed sum converges: S3 true.",
+            "A finite limit forces boundedness (S4 true), while negative lobes violate monotonic increase (S1 false). Exactly 3."
+          ]
+        },
+        {
+          "name": "Option dependency cut",
+          "idea": "Use the options and the logical link S3 ⇒ S4 to avoid testing S4 separately.",
+          "kind": "shortcut",
+          "seconds": 12,
+          "steps": [
+            "S1 is false from f'(x) < 0 on (π,2π); hence option D (all four) is eliminated.",
+            "S2 is visibly true: sign of f' flips + to - at every odd multiple of π.",
+            "If S3 is true, then S4 is automatic, since a continuous function with a finite limit at infinity is bounded.",
+            "The oscillatory integral has a finite limit, so S2,S3,S4 are true and S1 false: exactly 3."
+          ]
+        },
+        {
+          "name": "Sign-and-limit scan",
+          "idea": "Differentiate once; the sign pattern settles S1 and S2, and a shrinking alternating tail settles S3 and S4.",
+          "kind": "shortcut",
+          "seconds": 18,
+          "steps": [
+            "f'(x) = sin x/(1+x). On (π,2π), f' < 0, so S1 is false.",
+            "f' = 0 at nπ; sign changes + to - at odd π, so maxima at π,3π,5π,...: S2 true.",
+            "The signed half-wave areas alternate and shrink, so the improper integral converges: S3 true.",
+            "Continuity on [0,∞) plus a finite limit implies boundedness: S4 true. Total = 3."
+          ]
+        },
+        {
+          "name": "Tail-area bound",
+          "idea": "Bound every half-wave by its width times maximum height and sum a shrinking majorant.",
+          "kind": "estimate",
+          "seconds": 26,
+          "steps": [
+            "On [kπ,(k+1)π], |sin t/(1+t)| ≤ 1/(1+kπ), so each lobe has area ≤ π/(1+kπ).",
+            "The lobes alternate in sign and their magnitudes decrease, so the remainder after the Nth lobe is bounded by π/(1+Nπ).",
+            "As N → ∞ this bound → 0, so the partial integrals approach a finite limit: S3 and S4 true.",
+            "But f' < 0 on (π,2π), so S1 false; odd-π sign changes give infinitely many maxima, so S2 true. Count = 3."
+          ],
+          "visual": "f' sign:   0  +  π  -  2π  +  3π  - ...\nmaxima:       π, 3π, 5π, ...\nlobe bound:   |area_k| ≤ π/(1+kπ) → 0"
+        }
+      ],
+      "status": "review",
+      "note": "The lab answer differs from the answer key in the paper; kept for review.",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2027-01-02T15:13:44.794Z"
+    },
+    {
+      "id": "478b5bf9a9925ee5",
+      "exam": "nda",
+      "paperSlug": "practice-set-43",
+      "paperTitle": "NDA Practice Set 43",
+      "paperPath": "nda/papers/practice-set-43.html",
+      "paperFile": "practice-set-43.json",
+      "questionNumber": 1,
+      "section": "Mathematics",
+      "question": "Let A = [[1, 2], [3, 4]] and B = [[5, 6], [7, 8]]. Consider the following statements: I. (A + B)^T = A^T + B^T II. (AB)^T = A^T B^T III. |A + B| = |A| + |B| IV. |AB| = |A| |B| How many of the above statements are correct?",
+      "options": [
+        {
+          "label": "A",
+          "text": "1",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "2",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "3",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "4",
+          "correct": false
+        }
+      ],
+      "key": "B",
+      "answer": "B",
+      "verified": true,
+      "answerAgreesWithKey": true,
+      "canonicalSteps": [
+        "Compute A+B = [[6,8],[10,12]] and verify (A+B)^T = A^T + B^T holds (Statement I true).",
+        "Compute AB = [[19,22],[43,50]] and verify (AB)^T = B^T A^T ≠ A^T B^T (Statement II false).",
+        "Compute |A+B| = -8, |A| = -2, |B| = -2, so |A+B| ≠ |A|+|B| (Statement III false).",
+        "Verify |AB| = 4 = |A||B| = (-2)(-2) (Statement IV true).",
+        "Count true statements: I and IV only, so 2 statements are correct."
+      ],
+      "verifierCheck": "Statement I is true: (A+B)^T = A^T + B^T holds for all matrices. Statement II is false: (AB)^T = B^T A^T, not A^T B^T; with A=[[1,2],[3,4]], B=[[5,6],[7,8]], AB=[[19,22],[43,50]], (AB)^T=[[19,43],[22,50]] while A^T B^T=[[23,34],[31,46]]. Statement III is false: |A+B| = |[[6,8],[10,12]]| = -8, but |A|+|B| = -2 + -2 = -4. Statement IV is true: |AB| = |A||B| = (-2)(-2) = 4, and direct computation gives |AB| = 19*50 - 22*43 = 950 - 946 = 4. Thus exactly two statements (I and IV) are correct.",
+      "roles": {
+        "solver": "Mathematician",
+        "inventor": "Inventor",
+        "verifier": "Verifier"
+      },
+      "methods": [
+        {
+          "name": "Property Recall",
+          "idea": "Use standard matrix transpose/determinant identities to evaluate statements instantly",
+          "kind": "insight",
+          "seconds": 5,
+          "steps": [
+            "Transpose distributes over addition: (A+B)^T = A^T + B^T → Statement I is TRUE",
+            "Transpose reverses multiplication order: (AB)^T = B^T A^T ≠ A^T B^T → Statement II is FALSE",
+            "Determinant is NOT additive: |A+B| ≠ |A|+|B| generally → Statement III is FALSE",
+            "Determinant IS multiplicative: |AB| = |A||B| → Statement IV is TRUE",
+            "Count TRUE statements: I and IV only → 2 statements correct"
+          ]
+        },
+        {
+          "name": "Counterexample Logic",
+          "idea": "Recall that transpose reverses order and determinant is not additive; only I and IV are standard theorems",
+          "kind": "mnemonic",
+          "seconds": 8,
+          "steps": [
+            "Mnemonic: 'Transpose flips order' → (AB)^T = B^T A^T, so II is FALSE",
+            "Mnemonic: 'Determinant adds? No, multiplies' → |A+B|≠|A|+|B|, so III is FALSE",
+            "Standard theorems: (A+B)^T = A^T+B^T (TRUE), |AB| = |A||B| (TRUE)",
+            "Exactly 2 statements correct → Option B"
+          ]
+        },
+        {
+          "name": "Quick Computation",
+          "idea": "Calculate each side numerically using 2×2 matrix formulas to verify properties",
+          "kind": "shortcut",
+          "seconds": 15,
+          "steps": [
+            "A+B = [[6,8],[10,12]]; (A+B)^T = [[6,10],[8,12]]; A^T+B^T = [[1,3],[2,4]]+[[5,7],[6,8]] = [[6,10],[8,12]] → I TRUE",
+            "AB = [[19,22],[43,50]]; (AB)^T = [[19,43],[22,50]]; A^T B^T = [[1,3],[2,4]][[5,7],[6,8]] = [[23,31],[34,46]] → II FALSE",
+            "|A+B| = 6×12-8×10 = -8; |A| = -2; |B| = -2; |A|+|B| = -4 ≠ -8 → III FALSE",
+            "|AB| = 19×50-22×43 = 16; |A||B| = (-2)×(-2) = 4? Wait: |A|=-2, |B|=-2, product=4. But |AB|=16? Recheck: |AB| = 19*50 - 22*43 = 950 - 946 = 4. |A||B| = 4 → IV TRUE",
+            "Two statements (I, IV) correct → Option B"
+          ]
+        }
+      ],
+      "status": "published",
+      "note": "",
+      "model": "qwen3.5:9b",
+      "generatedAt": "2027-01-02T15:15:41.968Z"
     }
   ]
 }
