@@ -69,67 +69,36 @@
       "id": 336,
       "q": 2,
       "section": "Engineering",
-      "text": "In a closed-loop op-amp circuit with feedback to the inverting input and the non-inverting input grounded, why is the inverting terminal called a virtual ground?",
+      "text": "For a two-port RF amplifier, which expression gives the Rollett stability factor K?",
       "options": [
         {
           "label": "A",
-          "text": "It is physically connected to ground through the feedback resistor",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "The high open-loop gain forces the differential input voltage toward zero, so the inverting terminal stays very close to the grounded reference",
+          "text": "K = (1 - |S11|^2 - |S22|^2 + |Δ|^2) / (2|S12 S21|), where Δ = S11S22 - S12S21",
           "correct": true
         },
         {
+          "label": "B",
+          "text": "K = (1 + |S11|^2 + |S22|^2 - |Δ|^2) / (2|S12 S21|)",
+          "correct": false
+        },
+        {
           "label": "C",
-          "text": "The ideal op-amp has zero input impedance, which short-circuits the inverting terminal to ground",
+          "text": "K = |S21|^2 / ((1 - |S11|^2)(1 - |S22|^2))",
           "correct": false
         },
         {
           "label": "D",
-          "text": "The infinite output impedance holds the inverting terminal at ground potential",
+          "text": "K = (1 - |S11|^2)(1 - |S22|^2) / |S12 S21|",
           "correct": false
         }
       ],
-      "solution": "Correct answer: The high open-loop gain forces the differential input voltage toward zero, so the inverting terminal stays very close to the grounded reference.",
+      "solution": "Correct answer: K = (1 - |S11|^2 - |S22|^2 + |Δ|^2) / (2|S12 S21|), where Δ = S11S22 - S12S21.",
       "source": "course",
       "lesson": "engineering/course/electronics/lesson-electronic-devices.html"
     },
     {
       "id": 304,
       "q": 3,
-      "section": "Engineering",
-      "text": "In electrical measurement, why is the null method generally more accurate than the deflection method?",
-      "options": [
-        {
-          "label": "A",
-          "text": "The detector has low sensitivity and the circuit is loaded heavily.",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "The reading is taken when no current flows through the detector, so loading is avoided and detector sensitivity can be high.",
-          "correct": true
-        },
-        {
-          "label": "C",
-          "text": "It directly converts the unknown quantity into a digital reading without comparison.",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "It uses a standard cell to calibrate every deflection reading automatically.",
-          "correct": false
-        }
-      ],
-      "solution": "Correct answer: The reading is taken when no current flows through the detector, so loading is avoided and detector sensitivity can be high..",
-      "source": "course",
-      "lesson": "engineering/course/electrical/lesson-power-systems.html"
-    },
-    {
-      "id": 309,
-      "q": 4,
       "section": "Engineering",
       "text": "In the operation of an analog-to-digital converter, what is the theoretical signal-to-quantization-noise ratio (SQNR) increase per bit of resolution added to the ADC?",
       "options": [
@@ -159,8 +128,535 @@
       "lesson": "engineering/course/electrical/lesson-power-systems.html"
     },
     {
+      "id": 309,
+      "q": 4,
+      "section": "Engineering",
+      "text": "A DC comparator bridge achieves a voltage ratio accuracy of 0.1 ppm by balancing ampere-turns on a high-permeability toroidal core. If the turns ratio Nx/Nr is 100:1, what fundamental physical principle ensures the voltage ratio Vx/Vr is known to the same precision, assuming negligible core nonlinearity and perfect winding symmetry?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Faraday's law of induction applied to the detector winding",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "The geometric integer ratio of the winding turns Nx/Nr",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "The zero-flux condition enforced by the feedback amplifier",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "The use of a superconducting shield around the toroidal core",
+          "correct": false
+        }
+      ],
+      "solution": "Correct answer: The geometric integer ratio of the winding turns Nx/Nr.",
+      "source": "course",
+      "lesson": "engineering/course/electrical/lesson-power-systems.html"
+    },
+    {
       "id": 332,
       "q": 5,
+      "section": "Engineering",
+      "text": "Which statement correctly distinguishes a monostable multivibrator from a bistable multivibrator?",
+      "options": [
+        {
+          "label": "A",
+          "text": "A monostable has two stable states, while a bistable has one stable state and one quasi-stable state",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "A monostable has one stable state and one quasi-stable state, while a bistable has two stable states",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "Both have no stable states and require continuous external triggering to produce output",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "An astable has one stable state, while a bistable has one quasi-stable state",
+          "correct": false
+        }
+      ],
+      "solution": "Correct answer: A monostable has one stable state and one quasi-stable state, while a bistable has two stable states.",
+      "source": "course",
+      "lesson": "engineering/course/electronics/lesson-digital-circuits.html"
+    },
+    {
+      "id": 355,
+      "q": 6,
+      "section": "Engineering",
+      "text": "Which statement correctly distinguishes setup and hold violation fixes in static timing analysis?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Setup violations are independent of clock period and are fixed by inserting delay buffers in the data path.",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "Hold violations can always be fixed by increasing the clock period.",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "Setup violations can be fixed by reducing combinational delay or increasing clock period, while hold violations require delay buffers and are independent of clock period.",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "Positive clock skew always tightens both setup and hold checks.",
+          "correct": false
+        }
+      ],
+      "solution": "Correct answer: Setup violations can be fixed by reducing combinational delay or increasing clock period, while hold violations require delay buffers and are independent of clock period..",
+      "source": "course",
+      "lesson": "engineering/course/electronics/lesson-signals-systems.html"
+    },
+    {
+      "id": 315,
+      "q": 7,
+      "section": "Engineering",
+      "text": "A boost converter operates in Continuous Conduction Mode (CCM) with an input voltage of 24 V and a duty cycle of 0.4. Neglecting all losses, what is the average output voltage?",
+      "options": [
+        {
+          "label": "A",
+          "text": "9.6 V",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "14.4 V",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "40 V",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "60 V",
+          "correct": false
+        }
+      ],
+      "solution": "Correct answer: 40 V.",
+      "source": "course",
+      "lesson": "engineering/course/electronics/lesson-analog-circuits.html"
+    },
+    {
+      "id": 352,
+      "q": 8,
+      "section": "Engineering",
+      "text": "Using the consensus theorem, which expression is equivalent to A·B + Ā·C + B·C?",
+      "options": [
+        {
+          "label": "A",
+          "text": "A·B + Ā·C",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "A·B + B·C",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "Ā·C + B·C",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "A·B + Ā·C + A·C",
+          "correct": false
+        }
+      ],
+      "solution": "Correct answer: A·B + Ā·C.",
+      "source": "course",
+      "lesson": "engineering/course/electronics/lesson-signals-systems.html"
+    },
+    {
+      "id": 365,
+      "q": 9,
+      "section": "Engineering",
+      "text": "Compared with a bulk FinFET, a gate-all-around (GAA) transistor improves electrostatic control primarily because:",
+      "options": [
+        {
+          "label": "A",
+          "text": "The gate surrounds the channel on all sides, removing the bottom-body leakage path and further reducing SS and DIBL",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "The fin is made taller and narrower, increasing the effective channel width per footprint",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "The source and drain are replaced by p+ and n+ regions that inject minority carriers into the channel",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "The gate dielectric is replaced by a ferroelectric layer that provides negative capacitance",
+          "correct": false
+        }
+      ],
+      "solution": "Correct answer: The gate surrounds the channel on all sides, removing the bottom-body leakage path and further reducing SS and DIBL.",
+      "source": "course",
+      "lesson": "engineering/course/mechanical/lesson-engineering-thermodynamics.html"
+    },
+    {
+      "id": 378,
+      "q": 10,
+      "section": "Engineering",
+      "text": "In a decimation-by-M multirate system, why is an anti-aliasing filter placed before the downsampler?",
+      "options": [
+        {
+          "label": "A",
+          "text": "To remove spectral images created by upsampling",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "To limit the input bandwidth so that downsampling does not cause spectral overlap",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "To eliminate zero-input limit cycles in the decimator",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "To pre-warp the cutoff frequency for the bilinear transform",
+          "correct": false
+        }
+      ],
+      "solution": "Correct answer: To limit the input bandwidth so that downsampling does not cause spectral overlap.",
+      "source": "course",
+      "lesson": "engineering/course/mechanical/lesson-fluid-mechanics-me.html"
+    },
+    {
+      "id": 320,
+      "q": 11,
+      "section": "Engineering",
+      "text": "In small-signal modeling of a boost or buck-boost converter, a right-half-plane zero is best described as one that:",
+      "options": [
+        {
+          "label": "A",
+          "text": "adds phase lead while reducing magnitude, thereby increasing phase margin",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "adds phase lag while raising magnitude, so it limits loop bandwidth instead of improving phase margin",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "is identical to a left-half-plane zero in both magnitude and phase",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "arises from the output capacitor ESR and can be cancelled by a feedforward zero",
+          "correct": false
+        }
+      ],
+      "solution": "Correct answer: adds phase lag while raising magnitude, so it limits loop bandwidth instead of improving phase margin.",
+      "source": "course",
+      "lesson": "engineering/course/electronics/lesson-communication.html"
+    },
+    {
+      "id": 419,
+      "q": 12,
+      "section": "Engineering",
+      "text": "In a MEMS capacitive accelerometer, what is the primary failure mechanism caused by trapped charge in insulation layers, and how does it manifest in the sensor output?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Stiction causing permanent adhesion of proof mass; manifests as zero output",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "Dielectric charging causing bias drift; manifests as offset shift over time",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "Fracture of thin flexures due to shock; manifests as open circuit",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "Package-induced stress from CTE mismatch; manifests as scale factor error",
+          "correct": false
+        }
+      ],
+      "solution": "Correct answer: Dielectric charging causing bias drift; manifests as offset shift over time.",
+      "source": "course",
+      "lesson": "engineering/course/mechanical/lesson-theory-of-machines.html"
+    },
+    {
+      "id": 398,
+      "q": 13,
+      "section": "Engineering",
+      "text": "For a perfect-model Smith predictor, Y/R = [C(s)Gm(s)/(1 + C(s)Gm(s))]e^(-θs). What is the physical consequence for a setpoint change?",
+      "options": [
+        {
+          "label": "A",
+          "text": "The transport delay is removed from the plant, so the measured output responds immediately",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "The loop remains oscillatory whenever θ is comparable to τ",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "An aggressive, well-damped delay-free response is followed by the unavoidable transport delay",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "Integral action is eliminated because prediction supplies the steady-state gain",
+          "correct": false
+        }
+      ],
+      "solution": "Correct answer: An aggressive, well-damped delay-free response is followed by the unavoidable transport delay.",
+      "source": "course",
+      "lesson": "engineering/course/mechanical/lesson-industrial-engineering.html"
+    },
+    {
+      "id": 376,
+      "q": 14,
+      "section": "Engineering",
+      "text": "A digital lowpass filter is to be designed by the bilinear transform with sampling period T = 1 s. Its digital cutoff is specified as ω_c = 0.4π rad/sample. What analog cutoff frequency Ω_c must be used for the analog prototype?",
+      "options": [
+        {
+          "label": "A",
+          "text": "2 tan(0.2π)",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "2 tan(0.4π)",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "tan(0.2π)",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "0.4π",
+          "correct": false
+        }
+      ],
+      "solution": "Correct answer: 2 tan(0.2π).",
+      "source": "course",
+      "lesson": "engineering/course/mechanical/lesson-fluid-mechanics-me.html"
+    },
+    {
+      "id": 416,
+      "q": 15,
+      "section": "Engineering",
+      "text": "A pH transmitter with automatic temperature compensation (ATC) monitors a sample whose temperature swings between 10 °C and 60 °C. What does ATC actually correct, and what remains uncorrected?",
+      "options": [
+        {
+          "label": "A",
+          "text": "It corrects both the electrode slope and the sample chemistry, making the indicated pH independent of sample temperature",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "It corrects the temperature dependence of the sample chemistry, such as dissociation equilibria, leaving only the electrode slope error",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "It corrects the electrode slope (Nernst response) only; the temperature dependence of the sample's own chemistry, such as acid dissociation and buffer equilibria, remains uncorrected",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "It corrects only the liquid-junction potential, while the slope must be manually re-set at a second temperature",
+          "correct": false
+        }
+      ],
+      "solution": "Correct answer: It corrects the electrode slope (Nernst response) only; the temperature dependence of the sample's own chemistry, such as acid dissociation and buffer equilibria, remains uncorrected.",
+      "source": "course",
+      "lesson": "engineering/course/mechanical/lesson-strength-of-materials.html"
+    },
+    {
+      "id": 347,
+      "q": 16,
+      "section": "Engineering",
+      "text": "A band-limited channel with impulse response h = [0.2, 1.0, 0.3] at symbol-spaced intervals is corrupted by AWGN of variance 0.01. A 3-tap linear MMSE equaliser is designed using the Wiener-Hopf equations. What is the value of the central tap weight c₀?",
+      "options": [
+        {
+          "label": "A",
+          "text": "0.912",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "1.000",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "0.875",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "0.950",
+          "correct": false
+        }
+      ],
+      "solution": "Correct answer: 0.912.",
+      "source": "course",
+      "lesson": "engineering/course/electronics/lesson-microprocessors.html"
+    },
+    {
+      "id": 426,
+      "q": 17,
+      "section": "Engineering",
+      "text": "A differential amplifier uses four resistors with a nominal ratio R2/R1 = 10. If the resistors have a tolerance of 0.1 percent, what is the approximate maximum common-mode rejection ratio (CMRR) limited by resistor mismatch, regardless of the op-amp's intrinsic CMRR?",
+      "options": [
+        {
+          "label": "A",
+          "text": "46 dB",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "66 dB",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "86 dB",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "106 dB",
+          "correct": false
+        }
+      ],
+      "solution": "Correct answer: 66 dB.",
+      "source": "course",
+      "lesson": "engineering/course/mining/lesson-mine-ventilation.html"
+    },
+    {
+      "id": 388,
+      "q": 18,
+      "section": "Engineering",
+      "text": "Consider a Domino CMOS logic gate implementing a complex AOI (AND-OR-Invert) function. The gate uses a clocked PMOS precharge transistor and a clocked NMOS evaluation transistor (footer) at the bottom of the pull-down network (PDN). During the evaluation phase (CLK = 1), the dynamic node discharges conditionally through the PDN. What is the primary reason for including the clocked NMOS evaluation transistor (footer) in this configuration, compared to a configuration without it?",
+      "options": [
+        {
+          "label": "A",
+          "text": "To eliminate the body effect on the PDN NMOS transistors during evaluation.",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "To prevent crowbar current from V_DD to GND through the precharge PMOS and the PDN during evaluation if inputs rise early.",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "To increase the precharge speed by reducing the effective resistance to V_DD.",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "To reduce the clock load capacitance by isolating the PDN from the clock signal.",
+          "correct": false
+        }
+      ],
+      "solution": "Correct answer: To prevent crowbar current from V_DD to GND through the precharge PMOS and the PDN during evaluation if inputs rise early..",
+      "source": "course",
+      "lesson": "engineering/course/mechanical/lesson-ic-engines.html"
+    },
+    {
+      "id": 353,
+      "q": 19,
+      "section": "Engineering",
+      "text": "Which ADC architecture uses a single comparator, a DAC, and a binary search algorithm to resolve one bit per cycle, completing an N-bit conversion in N cycles?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Flash ADC",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "Successive-approximation register (SAR) ADC",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "Pipeline ADC",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "Sigma-delta ADC",
+          "correct": false
+        }
+      ],
+      "solution": "Correct answer: Successive-approximation register (SAR) ADC.",
+      "source": "course",
+      "lesson": "engineering/course/electronics/lesson-signals-systems.html"
+    },
+    {
+      "id": 341,
+      "q": 20,
+      "section": "Engineering",
+      "text": "What is the primary function of an arrayed waveguide grating in a dense Wavelength-Division Multiplexing (WDM) optical network?",
+      "options": [
+        {
+          "label": "A",
+          "text": "To combine dozens of distinct optical carrier wavelengths onto a single strand of fiber",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "To perform successive interference cancellation on overlapping optical power signals",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "To convert high-frequency optical signals directly into baseband digital data without a local oscillator",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "To compensate for chromatic dispersion and polarization-mode dispersion across silica fibers",
+          "correct": false
+        }
+      ],
+      "solution": "Correct answer: To combine dozens of distinct optical carrier wavelengths onto a single strand of fiber.",
+      "source": "course",
+      "lesson": "engineering/course/electronics/lesson-electronic-devices.html"
+    },
+    {
+      "id": 327,
+      "q": 21,
       "section": "Engineering",
       "text": "In the OPF formulation described, which of the following is listed as an inequality constraint rather than the objective function or an equality constraint?",
       "options": [
@@ -190,8 +686,8 @@
       "lesson": "engineering/course/electronics/lesson-digital-circuits.html"
     },
     {
-      "id": 355,
-      "q": 6,
+      "id": 350,
+      "q": 22,
       "section": "Engineering",
       "text": "Which pair correctly gives the number of binary bits represented by one octal digit and one hexadecimal digit, respectively?",
       "options": [
@@ -221,225 +717,39 @@
       "lesson": "engineering/course/electronics/lesson-signals-systems.html"
     },
     {
-      "id": 315,
-      "q": 7,
+      "id": 302,
+      "q": 23,
       "section": "Engineering",
-      "text": "A Current Transformer (CT) with a rated burden of 15 VA is connected to a metering load of 10 VA. The CT secondary is accidentally open-circuited while primary current flows. Which of the following describes the most immediate and severe consequence?",
+      "text": "AC potentiometers are more complex than DC potentiometers mainly because they must balance:",
       "options": [
         {
           "label": "A",
-          "text": "capacitive, which increases gain and eliminates circulating current",
+          "text": "only the magnitude of the unknown AC voltage",
           "correct": false
         },
         {
           "label": "B",
-          "text": "inductive, which permits primary-switch ZVS and allows gain regulation by frequency control",
-          "correct": true
-        },
-        {
-          "label": "C",
-          "text": "purely resistive, so frequency control has no effect on gain",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "dominated by the magnetizing inductance, which prevents galvanic isolation",
-          "correct": false
-        }
-      ],
-      "solution": "Correct answer: inductive, which permits primary-switch ZVS and allows gain regulation by frequency control.",
-      "source": "course",
-      "lesson": "engineering/course/electronics/lesson-analog-circuits.html"
-    },
-    {
-      "id": 352,
-      "q": 8,
-      "section": "Engineering",
-      "text": "A Low Earth Orbit (LEO) satellite constellation operates at 550 km altitude. Compared to a Geostationary Earth Orbit (GEO) satellite at 35,786 km, which factor necessitates the most significant adaptation in the 5G NR Non-Terrestrial Network (NTN) physical layer design?",
-      "options": [
-        {
-          "label": "A",
-          "text": "Increased free-space path loss due to lower altitude",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "Rapid satellite handover and high Doppler shift requiring pre-compensation",
-          "correct": true
-        },
-        {
-          "label": "C",
-          "text": "Higher atmospheric attenuation from rain fade at Ku/Ka bands",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "Reduced satellite EIRP requiring larger user terminal antennas",
-          "correct": false
-        }
-      ],
-      "solution": "Correct answer: Rapid satellite handover and high Doppler shift requiring pre-compensation.",
-      "source": "course",
-      "lesson": "engineering/course/electronics/lesson-signals-systems.html"
-    },
-    {
-      "id": 365,
-      "q": 9,
-      "section": "Engineering",
-      "text": "A silicon PN junction diode has a p-side doping concentration of 10^16 cm^-3 and an n-side doping concentration of 10^18 cm^-3. Given the intrinsic carrier concentration n_i = 1.5 x 10^10 cm^-3 at 300 K, what is the approximate built-in potential V_bi?",
-      "options": [
-        {
-          "label": "A",
-          "text": "0.75 V",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "0.81 V",
-          "correct": true
-        },
-        {
-          "label": "C",
-          "text": "0.68 V",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "0.92 V",
-          "correct": false
-        }
-      ],
-      "solution": "Correct answer: 0.81 V.",
-      "source": "course",
-      "lesson": "engineering/course/mechanical/lesson-engineering-thermodynamics.html"
-    },
-    {
-      "id": 378,
-      "q": 10,
-      "section": "Engineering",
-      "text": "For an arbitrary signal x(t), the odd part x_o(t) is given by which expression?",
-      "options": [
-        {
-          "label": "A",
-          "text": "[x(t) + x(-t)]/2",
-          "correct": true
-        },
-        {
-          "label": "B",
-          "text": "[x(t) - x(-t)]/2",
+          "text": "only the phase angle of the unknown AC voltage",
           "correct": false
         },
         {
           "label": "C",
-          "text": "x(t) + x(-t)",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "x(t) - x(-t)",
-          "correct": false
-        }
-      ],
-      "solution": "Correct answer: [x(t) + x(-t)]/2.",
-      "source": "course",
-      "lesson": "engineering/course/mechanical/lesson-fluid-mechanics-me.html"
-    },
-    {
-      "id": 320,
-      "q": 11,
-      "section": "Engineering",
-      "text": "A boost converter operates in Continuous Conduction Mode (CCM) with an input voltage of 24 V and a duty cycle of 0.4. Neglecting all losses, what is the average output voltage?",
-      "options": [
-        {
-          "label": "A",
-          "text": "9.6 V",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "14.4 V",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "40 V",
+          "text": "both magnitude and phase of the unknown AC voltage",
           "correct": true
         },
         {
           "label": "D",
-          "text": "60 V",
+          "text": "the frequency and waveform of the unknown AC voltage",
           "correct": false
         }
       ],
-      "solution": "Correct answer: 40 V.",
+      "solution": "Correct answer: both magnitude and phase of the unknown AC voltage.",
       "source": "course",
-      "lesson": "engineering/course/electronics/lesson-communication.html"
+      "lesson": "engineering/course/electrical/lesson-power-systems.html"
     },
     {
-      "id": 419,
-      "q": 12,
-      "section": "Engineering",
-      "text": "During a pipe-prover run the corrected prover volume is 500.00 L while the turbine meter under test indicates 498.6 L over the same pass. A later batch at effectively identical conditions indicates 25,000 L. What are the meter factor and the corrected batch volume?",
-      "options": [
-        {
-          "label": "A",
-          "text": "MF = 0.9972; corrected batch volume = 24,930.1 L",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "MF = 1.0028; corrected batch volume = 25,070.2 L",
-          "correct": true
-        },
-        {
-          "label": "C",
-          "text": "MF = 1.0028; corrected batch volume = 24,930.1 L",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "MF = 0.9972; corrected batch volume = 25,070.2 L",
-          "correct": false
-        }
-      ],
-      "solution": "Correct answer: MF = 1.0028; corrected batch volume = 25,070.2 L.",
-      "source": "course",
-      "lesson": "engineering/course/mechanical/lesson-theory-of-machines.html"
-    },
-    {
-      "id": 398,
-      "q": 13,
-      "section": "Engineering",
-      "text": "In a standard feedback control loop, which component is responsible for converting the process variable into a standardized signal such as 4–20 mA or a digital fieldbus protocol?",
-      "options": [
-        {
-          "label": "A",
-          "text": "The controller",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "The final control element",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "The primary sensing element or transmitter",
-          "correct": true
-        },
-        {
-          "label": "D",
-          "text": "The process itself",
-          "correct": false
-        }
-      ],
-      "solution": "Correct answer: The primary sensing element or transmitter.",
-      "source": "course",
-      "lesson": "engineering/course/mechanical/lesson-industrial-engineering.html"
-    },
-    {
-      "id": 376,
-      "q": 14,
+      "id": 371,
+      "q": 24,
       "section": "Engineering",
       "text": "In the MESI protocol, what does the Exclusive state signify and permit?",
       "options": [
@@ -466,346 +776,36 @@
       ],
       "solution": "Correct answer: The line is clean and held by only one cache; a local write can silently upgrade it to Modified without bus traffic..",
       "source": "course",
-      "lesson": "engineering/course/mechanical/lesson-fluid-mechanics-me.html"
-    },
-    {
-      "id": 416,
-      "q": 15,
-      "section": "Engineering",
-      "text": "For a Pt100 platinum resistance thermometer whose sensitivity is approximately 0.385 Ω per degree Celsius, what is the approximate temperature reading error introduced by a total lead resistance of 1 Ω if a simple two-wire connection is used?",
-      "options": [
-        {
-          "label": "A",
-          "text": "2.6 °C",
-          "correct": true
-        },
-        {
-          "label": "B",
-          "text": "0.385 °C",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "1.0 °C",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "3.85 °C",
-          "correct": false
-        }
-      ],
-      "solution": "Correct answer: 2.6 °C.",
-      "source": "course",
-      "lesson": "engineering/course/mechanical/lesson-strength-of-materials.html"
-    },
-    {
-      "id": 347,
-      "q": 16,
-      "section": "Engineering",
-      "text": "According to the Friis transmission equation and receiver cascade rules in communication systems, why does the noise figure of the first amplifier stage dominate the entire receiver chain?",
-      "options": [
-        {
-          "label": "A",
-          "text": "Because its noise figure is multiplied by the cumulative gain of all subsequent stages",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "Because the noise contributions of downstream stages are divided by the preceding stages cumulative gain",
-          "correct": true
-        },
-        {
-          "label": "C",
-          "text": "Because the local oscillator inherently cancels out noise from all downstream mixers",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "Because thermal degradation and component aging only occur at the antenna-stage interface",
-          "correct": false
-        }
-      ],
-      "solution": "Correct answer: Because the noise contributions of downstream stages are divided by the preceding stages cumulative gain.",
-      "source": "course",
-      "lesson": "engineering/course/electronics/lesson-microprocessors.html"
-    },
-    {
-      "id": 426,
-      "q": 17,
-      "section": "Engineering",
-      "text": "A strain gauge bridge (R = 350 Ω, GF = 2.1) is excited with 5 V DC. The instrumentation amplifier has voltage noise 8 nV/√Hz, current noise 0.2 pA/√Hz, and gain 1000. The low-pass filter is 2nd-order Butterworth with f3dB = 1 kHz. Ignoring 1/f noise, what are the RMS output noise and minimum detectable strain?",
-      "options": [
-        {
-          "label": "A",
-          "text": "56.5 µV RMS and 104 µε",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "272 µV RMS and 104 µε",
-          "correct": true
-        },
-        {
-          "label": "C",
-          "text": "272 µV RMS and 10.4 µε",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "272 mV RMS and 1040 µε",
-          "correct": false
-        }
-      ],
-      "solution": "Correct answer: 272 µV RMS and 104 µε.",
-      "source": "course",
-      "lesson": "engineering/course/mining/lesson-mine-ventilation.html"
-    },
-    {
-      "id": 388,
-      "q": 18,
-      "section": "Engineering",
-      "text": "An open-loop transfer function has P = 1 pole in the right half-plane. For the closed loop to be stable, how must its Nyquist plot encircle the point −1 + j0?",
-      "options": [
-        {
-          "label": "A",
-          "text": "Once clockwise, because N must equal P",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "Once anticlockwise, giving N = −1 and Z = P + N = 0",
-          "correct": true
-        },
-        {
-          "label": "C",
-          "text": "Not at all, because open-loop poles do not affect closed-loop stability",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "Twice anticlockwise, giving Z = −1",
-          "correct": false
-        }
-      ],
-      "solution": "Correct answer: Once anticlockwise, giving N = −1 and Z = P + N = 0.",
-      "source": "course",
-      "lesson": "engineering/course/mechanical/lesson-ic-engines.html"
-    },
-    {
-      "id": 353,
-      "q": 19,
-      "section": "Engineering",
-      "text": "In a CDMA (IS-95) system employing universal frequency reuse (N = 1), the reverse link capacity is primarily limited by which phenomenon, and what is the consequence of adding users beyond the pole capacity?",
-      "options": [
-        {
-          "label": "A",
-          "text": "Thermal noise; call blocking probability increases according to Erlang-B formula",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "Co-channel interference from adjacent cells; SIR drops below the minimum required for demodulation",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "Self-interference from multipath; RAKE receiver fingers are exhausted causing frame erasures",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "Multiple access interference (near-far effect); noise rise increases until the system becomes interference-limited and all users' SIR degrades",
-          "correct": true
-        }
-      ],
-      "solution": "Correct answer: Multiple access interference (near-far effect); noise rise increases until the system becomes interference-limited and all users' SIR degrades.",
-      "source": "course",
-      "lesson": "engineering/course/electronics/lesson-signals-systems.html"
-    },
-    {
-      "id": 341,
-      "q": 20,
-      "section": "Engineering",
-      "text": "For a two-port RF amplifier, which expression gives the Rollett stability factor K?",
-      "options": [
-        {
-          "label": "A",
-          "text": "K = (1 - |S11|^2 - |S22|^2 + |Δ|^2) / (2|S12 S21|), where Δ = S11S22 - S12S21",
-          "correct": true
-        },
-        {
-          "label": "B",
-          "text": "K = (1 + |S11|^2 + |S22|^2 - |Δ|^2) / (2|S12 S21|)",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "K = |S21|^2 / ((1 - |S11|^2)(1 - |S22|^2))",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "K = (1 - |S11|^2)(1 - |S22|^2) / |S12 S21|",
-          "correct": false
-        }
-      ],
-      "solution": "Correct answer: K = (1 - |S11|^2 - |S22|^2 + |Δ|^2) / (2|S12 S21|), where Δ = S11S22 - S12S21.",
-      "source": "course",
-      "lesson": "engineering/course/electronics/lesson-electronic-devices.html"
-    },
-    {
-      "id": 327,
-      "q": 21,
-      "section": "Engineering",
-      "text": "Why is a three-phase balanced power system represented by a single line diagram in power system studies?",
-      "options": [
-        {
-          "label": "A",
-          "text": "Because the three phases carry identical currents and voltages with only a 120-degree phase displacement, so one phase represents all three.",
-          "correct": true
-        },
-        {
-          "label": "B",
-          "text": "Because transformer turns ratios eliminate the need to model phase differences.",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "Because unbalanced faults are ignored in all power system studies.",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "Because the neutral conductor carries the entire load current under balanced conditions.",
-          "correct": false
-        }
-      ],
-      "solution": "Correct answer: Because the three phases carry identical currents and voltages with only a 120-degree phase displacement, so one phase represents all three..",
-      "source": "course",
-      "lesson": "engineering/course/electronics/lesson-digital-circuits.html"
-    },
-    {
-      "id": 350,
-      "q": 22,
-      "section": "Engineering",
-      "text": "A cellular system uses a cluster size N = 7 with a cell radius R = 2 km and a path-loss exponent of 4. Considering only the first tier of six co-channel interferers at equal distance, what is the worst-case signal-to-interference ratio (SIR) in dB?",
-      "options": [
-        {
-          "label": "A",
-          "text": "10.2 dB",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "14.4 dB",
-          "correct": true
-        },
-        {
-          "label": "C",
-          "text": "18.6 dB",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "22.8 dB",
-          "correct": false
-        }
-      ],
-      "solution": "Correct answer: 14.4 dB.",
-      "source": "course",
-      "lesson": "engineering/course/electronics/lesson-signals-systems.html"
-    },
-    {
-      "id": 302,
-      "q": 23,
-      "section": "Engineering",
-      "text": "In the covariant formulation of electrodynamics, the homogeneous Maxwell equations ∇·B=0 and ∇×E=-∂B/∂t are expressed as:",
-      "options": [
-        {
-          "label": "A",
-          "text": "∂_μ F μν =0",
-          "correct": true
-        },
-        {
-          "label": "B",
-          "text": "∂_μ F̃ μν =0",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "∂_μ F μν = J μ",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "∂_μ F̃ μν = J μ",
-          "correct": false
-        }
-      ],
-      "solution": "Correct answer: ∂_μ F μν =0.",
-      "source": "course",
-      "lesson": "engineering/course/electrical/lesson-power-systems.html"
-    },
-    {
-      "id": 371,
-      "q": 24,
-      "section": "Engineering",
-      "text": "For a discrete-time state-space model, using x[n] = T z[n] with a non-singular matrix T, the transformed system matrix becomes which of the following?",
-      "options": [
-        {
-          "label": "A",
-          "text": "T A T^-1",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "T^-1 A T",
-          "correct": true
-        },
-        {
-          "label": "C",
-          "text": "A T",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "T A",
-          "correct": false
-        }
-      ],
-      "solution": "Correct answer: T^-1 A T.",
-      "source": "course",
       "lesson": "engineering/course/mechanical/lesson-engineering-thermodynamics.html"
     },
     {
       "id": 312,
       "q": 25,
       "section": "Engineering",
-      "text": "In second-order transducers involving mass and spring or inductance and resistance, what is the primary consequence of selecting an underdamped system configuration?",
+      "text": "A 6½-digit Digital Multimeter (DMM) uses a Sigma-Delta (ΔΣ) ADC with a 2nd-order modulator and an Over-Sampling Ratio (OSR) of 256. The input signal is a 1 kHz sinusoid. Which statement correctly describes a fundamental limitation of this architecture compared to a Sampling DMM (digitizing multimeter) using a SAR ADC?",
       "options": [
         {
           "label": "A",
-          "text": "A sluggish step response without any overshoot or settling delay",
+          "text": "The ΔΣ DMM cannot measure true-RMS values of distorted waveforms",
           "correct": false
         },
         {
           "label": "B",
-          "text": "Oscillatory behavior with overshoot before settling",
-          "correct": true
+          "text": "The ΔΣ DMM has higher aperture jitter, degrading high-frequency SNR",
+          "correct": false
         },
         {
           "label": "C",
-          "text": "Complete elimination of resonance phenomena in the frequency domain",
-          "correct": false
+          "text": "The ΔΣ DMM has longer latency due to digital filter settling time",
+          "correct": true
         },
         {
           "label": "D",
-          "text": "Instantaneous response with zero time delay and infinite bandwidth",
+          "text": "The ΔΣ DMM requires a thermal RMS converter for AC voltage traceability",
           "correct": false
         }
       ],
-      "solution": "Correct answer: Oscillatory behavior with overshoot before settling.",
+      "solution": "Correct answer: The ΔΣ DMM has longer latency due to digital filter settling time.",
       "source": "course",
       "lesson": "engineering/course/electronics/lesson-analog-circuits.html"
     },
@@ -813,30 +813,30 @@
       "id": 377,
       "q": 26,
       "section": "Engineering",
-      "text": "Which statement correctly distinguishes RAW from WAR/WAW hazards?",
+      "text": "A 256-sample record of a signal sampled at f_s = 8 kHz is zero-padded to 1024 samples before computing the DFT. Which statement is correct?",
       "options": [
         {
           "label": "A",
-          "text": "RAW is a name dependency often eliminated by register renaming; WAR/WAW are true data dependencies resolved by forwarding.",
+          "text": "The true frequency resolution improves from 31.25 Hz to 7.8125 Hz.",
           "correct": false
         },
         {
           "label": "B",
-          "text": "RAW is a true data dependency resolved by forwarding; WAR/WAW are name dependencies often eliminated by register renaming in out-of-order cores.",
+          "text": "Zero-padding interpolates the DTFT samples, but true resolution remains f_s/256 = 31.25 Hz.",
           "correct": true
         },
         {
           "label": "C",
-          "text": "RAW, WAR, and WAW are all true data dependencies and all require forwarding.",
+          "text": "Zero-padding eliminates spectral leakage caused by non-integer periods.",
           "correct": false
         },
         {
           "label": "D",
-          "text": "RAW and WAW are name dependencies, while WAR is a true data dependency resolved by forwarding.",
+          "text": "Zero-padding converts the DFT into a radix-2 FFT with bit-reversed input.",
           "correct": false
         }
       ],
-      "solution": "Correct answer: RAW is a true data dependency resolved by forwarding; WAR/WAW are name dependencies often eliminated by register renaming in out-of-order cores..",
+      "solution": "Correct answer: Zero-padding interpolates the DTFT samples, but true resolution remains f_s/256 = 31.25 Hz..",
       "source": "course",
       "lesson": "engineering/course/mechanical/lesson-fluid-mechanics-me.html"
     },
@@ -844,35 +844,30 @@
       "id": 318,
       "q": 27,
       "section": "Engineering",
-      "text": "A thyristor has a turn-off time tq of 80 µs. The circuit applies a reverse voltage across the device for 60 µs after the anode current reaches zero. What is the outcome?",
+      "text": "In an LLC resonant converter, operation near or slightly above the series resonant frequency fr is preferred because the tank impedance is then:",
       "options": [
         {
           "label": "A",
-          "text": "The thyristor turns off successfully because the reverse voltage duration exceeds the reverse recovery time trr.",
+          "text": "capacitive, which increases gain and eliminates circulating current",
           "correct": false
         },
         {
           "label": "B",
-          "text": "The thyristor turns off successfully because the circuit provides a reverse voltage.",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "the cost-function weighting factor λ must be normalised at every sampling instant",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "Commutation failure occurs because the circuit reverse bias duration is less than the turn-off time tq.",
+          "text": "inductive, which permits primary-switch ZVS and allows gain regulation by frequency control",
           "correct": true
         },
         {
+          "label": "C",
+          "text": "purely resistive, so frequency control has no effect on gain",
+          "correct": false
+        },
+        {
           "label": "D",
-          "text": "The thyristor enters the forward blocking region immediately after the anode current reaches zero.",
+          "text": "dominated by the magnetizing inductance, which prevents galvanic isolation",
           "correct": false
         }
       ],
-      "solution": "Correct answer: Commutation failure occurs because the circuit reverse bias duration is less than the turn-off time tq..",
+      "solution": "Correct answer: inductive, which permits primary-switch ZVS and allows gain regulation by frequency control.",
       "source": "course",
       "lesson": "engineering/course/electronics/lesson-communication.html"
     },
@@ -911,30 +906,30 @@
       "id": 401,
       "q": 29,
       "section": "Engineering",
-      "text": "A Safety Instrumented Function (SIF) is required to achieve SIL 2. If the target Probability of Failure on Demand (PFDavg) for SIL 2 is 0.01 to 0.001, and the SIF architecture uses a 1oo2 (one-out-of-two) voting configuration for the final elements, what is the primary effect of this voting logic on the system's PFDavg compared to a single final element (1oo1), assuming identical component failure rates and proof test intervals?",
+      "text": "A step test fitted to FOPDT form gives Kp, τ and θ for a loop. When is a Smith predictor preferred over ordinary PID tuning?",
       "options": [
         {
           "label": "A",
-          "text": "Increases PFDavg due to increased complexity",
+          "text": "When θ/τ is very small, because ordinary PID cannot handle delay-free plants",
           "correct": false
         },
         {
           "label": "B",
-          "text": "Decreases PFDavg due to redundancy",
+          "text": "When θ/τ approaches or exceeds unity, whereas for small θ/τ ordinary PID is simpler and safer",
           "correct": true
         },
         {
           "label": "C",
-          "text": "Has no effect on PFDavg",
+          "text": "When θ = 0, to add phase lag to stabilise the loop",
           "correct": false
         },
         {
           "label": "D",
-          "text": "Makes PFDavg calculation impossible",
+          "text": "When model parameters cannot be identified, because the predictor needs no model",
           "correct": false
         }
       ],
-      "solution": "Correct answer: Decreases PFDavg due to redundancy.",
+      "solution": "Correct answer: When θ/τ approaches or exceeds unity, whereas for small θ/τ ordinary PID is simpler and safer.",
       "source": "course",
       "lesson": "engineering/course/mechanical/lesson-machine-design.html"
     },
@@ -942,30 +937,30 @@
       "id": 411,
       "q": 30,
       "section": "Engineering",
-      "text": "A result is computed as Y = (A · B) / C, where A, B and C are independently measured and each carries a relative standard uncertainty of 2.0%. The relative standard uncertainty of Y is:",
+      "text": "For a Pt100 platinum resistance thermometer whose sensitivity is approximately 0.385 Ω per degree Celsius, what is the approximate temperature reading error introduced by a total lead resistance of 1 Ω if a simple two-wire connection is used?",
       "options": [
         {
           "label": "A",
-          "text": "2.0%",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "3.5%",
+          "text": "2.6 °C",
           "correct": true
         },
         {
+          "label": "B",
+          "text": "0.385 °C",
+          "correct": false
+        },
+        {
           "label": "C",
-          "text": "6.0%",
+          "text": "1.0 °C",
           "correct": false
         },
         {
           "label": "D",
-          "text": "12.0%",
+          "text": "3.85 °C",
           "correct": false
         }
       ],
-      "solution": "Correct answer: 3.5%.",
+      "solution": "Correct answer: 2.6 °C.",
       "source": "course",
       "lesson": "engineering/course/mechanical/lesson-strength-of-materials.html"
     }
