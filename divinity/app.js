@@ -14,6 +14,10 @@
       try { fn(root, data); }
       catch (e) { if (window.console) console.error(e); root.innerHTML = DV.errorBlock('An error occurred while rendering this page (' + (e && e.message ? e.message : 'unknown error') + ').'); }
       DV.initReveal(root);
+      if (location.hash && /^#[A-Za-z][\w-]*$/.test(location.hash)) {
+        var target = document.getElementById(location.hash.slice(1));
+        if (target) { try { target.scrollIntoView({ block: 'start' }); } catch (e) {} }
+      }
     }).catch(function (e) {
       root.innerHTML = DV.errorBlock('The knowledge data could not be loaded (' + (e && e.message ? e.message : 'network error') + '). Please check your connection and reload.');
     });
