@@ -339380,6 +339380,141 @@
         }
       ],
       "sol": "In reactors coupled with waste-heat boilers, rapid temperature swings induced by aggressive controller tuning can cause thermal fatigue, micro-cracking, and catastrophic mechanical failure. Consequently, constraint-handling algorithms must incorporate thermal gradient limits alongside traditional valve saturation and composition specifications."
+    },
+    {
+      "id": 110,
+      "text": "For a first-order lag process transfer function 1 / (tau*s + 1), what are the exact magnitude ratio and phase angle values at the corner frequency where omega = 1/tau?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Magnitude ratio of 0.707 (3 dB attenuation) and phase angle of -45 degrees",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "Magnitude ratio of 1.0 (0 dB attenuation) and phase angle of 0 degrees",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Magnitude ratio of 0.500 (6 dB attenuation) and phase angle of -90 degrees",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Magnitude ratio of 0.353 (9 dB attenuation) and phase angle of -180 degrees",
+          "c": false
+        }
+      ],
+      "sol": "According to the lesson text, for a first-order lag process 1 / (tau*s + 1) evaluated at the corner frequency omega = 1/tau, the magnitude ratio is given by AR = 1 / sqrt(2) approx 0.707, which represents a 3 dB attenuation, and the phase angle is exactly phi = -45 degrees. At low frequencies omega << 1/tau, AR approx 1 and phi approx 0 degrees, whereas at high frequencies omega >> 1/tau, the phase approaches -90 degrees. Therefore, the correct combination is a magnitude ratio of 0.707 and a phase angle of -45 degrees."
+    },
+    {
+      "id": 111,
+      "text": "How does pure transport delay (dead time) represented by exp(-theta*s) affect the frequency response characteristics of an LTI process?",
+      "options": [
+        {
+          "l": "a",
+          "t": "It leaves signal amplitude completely unattenuated (AR = 1) while introducing a non-linear phase lag that grows unbounded with frequency.",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "It introduces an exponential magnitude roll-off of -20 dB/decade and a constant phase shift of -90 degrees across all frequencies.",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "It attenuates the magnitude ratio by a factor of exp(-theta*omega) and maintains a constant phase shift of zero degrees.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "It causes both the magnitude ratio and phase angle to oscillate between positive and negative limits proportional to the delay time theta.",
+          "c": false
+        }
+      ],
+      "sol": "The lesson explicitly states that pure transport delay given by exp(-theta*s) does not attenuate signal amplitude, meaning AR = 1 for all frequencies omega. However, it introduces a non-linear phase lag that grows unbounded with frequency, calculated as phi = -omega*theta radians. This progressive phase lag restricts closed-loop bandwidth and feedback stability."
+    },
+    {
+      "id": 112,
+      "text": "According to the Bode Stability Criterion, what specific condition must be satisfied by the open-loop magnitude ratio AR_OL at the phase crossover frequency omega_co for a closed-loop system to be stable?",
+      "options": [
+        {
+          "l": "a",
+          "t": "AR_OL must be strictly less than 1.0 at omega = omega_co where the open-loop phase shift reaches -180 degrees.",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "AR_OL must be exactly equal to 1.0 at omega = omega_co where the open-loop phase shift reaches -90 degrees.",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "AR_OL must be greater than or equal to 1.0 at omega = omega_co where the open-loop phase shift reaches -45 degrees.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "AR_OL must approach zero asymptotically as omega approaches infinity regardless of the phase angle.",
+          "c": false
+        }
+      ],
+      "sol": "The Bode Stability Criterion states that a closed-loop system is stable if the open-loop magnitude ratio AR_OL is strictly less than 1.0 at the phase crossover frequency omega_co, which is defined as the frequency where the phase shift phi_OL equals -180 degrees. If AR_OL >= 1 at omega_co, the closed-loop system is unstable because negative feedback aligns in-phase with the original error signal."
+    },
+    {
+      "id": 113,
+      "text": "In the Nyquist Stability Criterion, Cauchy's Principle of the Argument relates the number of closed-loop unstable right-half plane poles Z, the number of open-loop unstable poles P, and the number of net clockwise encirclements N of the critical point (-1, 0j). Which equation governs this relationship?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Z = N + P",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "P = N + Z",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "N = Z * P",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Z = N - P",
+          "c": false
+        }
+      ],
+      "sol": "The lesson states that Cauchy's Principle of the Argument relates the number of closed-loop unstable right-half plane poles Z, the number of open-loop unstable poles P, and the number of net clockwise encirclements N of the critical point (-1, 0j) by the exact relation Z = N + P. For closed-loop stability, we require Z = 0, which dictates that the polar plot must encircle the critical point in a counter-clockwise direction exactly P times."
+    },
+    {
+      "id": 114,
+      "text": "How are the Gain Margin (GM) and Phase Margin (PM) quantitatively defined in terms of crossover frequencies and open-loop magnitude or phase values?",
+      "options": [
+        {
+          "l": "a",
+          "t": "GM = 1 / AR_OL(omega_co) evaluated at the phase crossover frequency, and PM = 180 degrees + phi_OL(omega_gc) evaluated at the gain crossover frequency.",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "GM = 180 degrees - phi_OL(omega_co) evaluated at the phase crossover frequency, and PM = 1 / AR_OL(omega_gc) evaluated at the gain crossover frequency.",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "GM = -20 log 10(omega_gc) evaluated at the gain crossover frequency, and PM = AR_OL(omega_co) evaluated at the phase crossover frequency.",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "GM = AR_OL(omega_gc) * phi_OL(omega_co) and PM = omega_co / omega_gc.",
+          "c": false
+        }
+      ],
+      "sol": "According to the robustness metrics table in the lesson, the Gain Margin (GM) is the factor by which open-loop gain can be increased before instability, defined as GM = 1 / AR_OL(omega_co) measured at the phase crossover frequency omega_co where phi_OL = -180 degrees. The Phase Margin (PM) is the additional phase lag required at the gain crossover frequency omega_gc (where AR_OL(omega_gc) = 1) to bring the system to instability, defined as PM = 180 degrees + phi_OL(omega_gc)."
     }
   ],
   "civil/environmental": [
@@ -339652,6 +339787,114 @@
         }
       ],
       "sol": "The design and operation of suspended-growth biological wastewater treatment processes depend heavily on kinetic models, where biological solids retention time (sludge age) dictates microbial growth and substrate utilization, contrasting with hydraulic retention time."
+    },
+    {
+      "id": 111,
+      "text": "A 450 mm diameter sewer is laid with an invert depth of 2.2 m and a manhole is required at a pipe junction. According to standard manhole design provisions, the maximum spacing of manholes and the internal diameter of the circular chamber should be:",
+      "options": [
+        {
+          "l": "a",
+          "t": "Spacing 90 m (mechanical rodding); internal diameter 1200 mm",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "Spacing 30 m (manual rodding); internal diameter 1200 mm",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Spacing 90 m (mechanical rodding); internal diameter 1500 mm",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Spacing 150 m (winching/bucketing); internal diameter 1500 mm",
+          "c": false
+        }
+      ],
+      "sol": "Manhole spacing is governed by the capability of cleaning equipment: about 30 m for sewers ≤ 300 mm (manual rodding), 90 m for 300–600 mm (mechanical rodding), and 150 m for larger diameters (winching/bucketing). A 450 mm sewer therefore falls in the 300–600 mm band, giving a maximum spacing of 90 m. The chamber diameter depends on depth: 900 mm for depth ≤ 1.5 m, 1200 mm for 1.5–2.5 m, and 1500 mm for depth > 2.5 m. With depth 2.2 m, the chamber internal diameter is 1200 mm (minimum working headroom 1.8 m). Hence 90 m spacing with a 1200 mm chamber, confirming option A."
+    },
+    {
+      "id": 112,
+      "text": "A submersible pump with an inlet bell diameter of 150 mm draws 0.06 m³/s from a wet well. Using the submergence criterion S ≥ D + 0.574 Q/√D (Q in m³/s), the minimum submergence above the pump inlet required to prevent vortex formation is closest to:",
+      "options": [
+        {
+          "l": "a",
+          "t": "0.24 m",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "0.15 m",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "0.39 m",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "0.09 m",
+          "c": false
+        }
+      ],
+      "sol": "Apply S ≥ D + 0.574 Q/√D with D = 0.15 m and Q = 0.06 m³/s. First, √D = √0.15 = 0.3873. Then the velocity-dependent term is 0.574 × 0.06 / 0.3873 = 0.03444 / 0.3873 = 0.0889 m. Adding the bell diameter term: S ≥ 0.15 + 0.0889 = 0.2389 m, i.e. about 0.24 m. Option B (0.15 m) omits the vortex term entirely and would allow air entrainment; option D uses only the vortex term; option C overestimates. Adequate submergence prevents vortex formation and air drawing into the pump suction, and the wet well volume itself is sized to limit pump starts per hour (typically 6–10 for motors) using V_w = Q_p/(4 N_max)."
+    },
+    {
+      "id": 113,
+      "text": "A 10 ha urban catchment comprises 4 ha of asphalt (C = 0.9), 2 ha of roofs (C = 0.6) and 4 ha of lawns (C = 0.25). The design rainfall intensity corresponding to the time of concentration is 60 mm/h. Using the Rational Method, the peak runoff is:",
+      "options": [
+        {
+          "l": "a",
+          "t": "0.97 m³/s",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "1.67 m³/s",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "0.83 m³/s",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "0.42 m³/s",
+          "c": false
+        }
+      ],
+      "sol": "For a composite catchment, first compute the weighted runoff coefficient: C_w = Σ(C_i A_i)/ΣA_i = (0.9 × 4 + 0.6 × 2 + 0.25 × 4)/10 = (3.6 + 1.2 + 1.0)/10 = 5.8/10 = 0.58. Then apply the Rational Method Q_p = C i A/360, with i in mm/h for the design storm duration equal to the time of concentration and A in hectares: Q_p = 0.58 × 60 × 10/360 = 348/360 = 0.967 ≈ 0.97 m³/s. Option B wrongly assumes C = 1.0; option C uses the lower bound 0.7 for asphalt; option D applies the lawn coefficient to the whole area. The Rational Method is restricted to catchments of roughly 50–80 ha."
+    },
+    {
+      "id": 114,
+      "text": "In a storm sewer, the hydraulic grade line at a downstream manhole is 100.20 m. For the upstream reach, the friction loss is 0.68 m and the manhole/junction loss is 0.07 m; velocity head recovery is neglected. The upstream manhole cover is at 101.60 m. The upstream HGL and its assessment are:",
+      "options": [
+        {
+          "l": "a",
+          "t": "HGL = 100.95 m; clearance of 0.65 m below the cover satisfies the requirement of 0.3–0.5 m, so the reach is acceptable",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "HGL = 99.45 m; clearance of 2.15 m below the cover, so the reach is acceptable",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "HGL = 100.95 m; clearance of 0.65 m is unacceptable because the HGL must remain at least 1.0 m below the cover",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "HGL = 100.95 m; clearance of 0.65 m is unacceptable because the HGL must stay below the pipe crown as well as the cover",
+          "c": false
+        }
+      ],
+      "sol": "The HGL is computed stepwise from the downstream outlet upstream using HGL(u/s) = HGL(d/s) + h_f + h_m − h_j. With h_j neglected for conservatism: HGL(u/s) = 100.20 + 0.68 + 0.07 = 100.95 m. The clearance below the upstream cover is 101.60 − 100.95 = 0.65 m, which exceeds the required minimum of 0.3–0.5 m below cover or road surface level, so surcharging and flooding are avoided and the reach is acceptable as designed. Option B wrongly subtracts the losses; option C misstates the criterion; option D confuses the open-channel flow condition (y/D ≤ 0.8–0.85 for air venting) with the HGL clearance criterion against surcharging."
     }
   ],
   "electrical/electrical-machines": [
@@ -342644,6 +342887,141 @@
         }
       ],
       "sol": "A common trap in advanced analysis is calculating flywheel energy fluctuations using mean turning moment values without identifying the exact points of maximum and minimum accumulated energy on the crank-effort diagram."
+    },
+    {
+      "id": 111,
+      "text": "In the kinematic synthesis of mechanisms, what is the primary purpose of employing Chebyshev spacing of precision points?",
+      "options": [
+        {
+          "l": "a",
+          "t": "To minimize the maximum structural error by evenly distributing the error peaks across the interval",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "To eliminate structural error completely at the boundaries of the interval",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "To ensure that the transmission angle remains within 30 and 60 degrees throughout the stroke",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "To maximize the number of precision positions up to six without requiring least-squares optimization",
+          "c": false
+        }
+      ],
+      "sol": "In function generation, precision points are discrete input-output angle pairs where the mechanism matches the target function exactly. Between these points, structural error exists. Chebyshev spacing of precision points minimizes the maximum structural error by distributing the error peaks evenly across the interval."
+    },
+    {
+      "id": 112,
+      "text": "What is the conventional maximum pressure angle limit established for translating followers during the kinematic synthesis of cam profiles?",
+      "options": [
+        {
+          "l": "a",
+          "t": "30 degrees",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "45 degrees",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "60 degrees",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "90 degrees",
+          "c": false
+        }
+      ],
+      "sol": "For translating followers, a high pressure angle increases side thrust on the guide, leading to excessive friction, wear, and potential jamming. Consequently, the maximum pressure angle is conventionally limited to 30 degrees for translating followers, while oscillating followers allow 35 to 45 degrees."
+    },
+    {
+      "id": 113,
+      "text": "For a standard 20-degree full-depth involute gear system, what is the minimum number of teeth on the pinion to avoid interference when meshing with a rack?",
+      "options": [
+        {
+          "l": "a",
+          "t": "18",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "14",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "24",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "30",
+          "c": false
+        }
+      ],
+      "sol": "Undercutting occurs when the tip of the mating gear cuts into the flank of the pinion near its base. For a 20-degree full-depth involute system, the minimum number of teeth on the pinion to avoid interference with a rack is 18."
+    },
+    {
+      "id": 114,
+      "text": "What is the stability criterion for a governor based on its controlling force curve plotting controlling force F versus radius r?",
+      "options": [
+        {
+          "l": "a",
+          "t": "dF/dr > F/r (slope of the tangent greater than the slope of the radius vector)",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "dF/dr < F/r (slope of the tangent less than the slope of the radius vector)",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "dF/dr = 0 (controlling force remains invariant with radius)",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "dF/dr + F/r = 1 (sum of tangent and radius vector slopes equals unity)",
+          "c": false
+        }
+      ],
+      "sol": "A governor is stable if the controlling force increases with radius at a rate greater than the radius vector itself. Mathematically, this condition is expressed as dF/dr > F/r, meaning the slope of the tangent to the controlling force curve is greater than the slope of the radius vector from the origin."
+    },
+    {
+      "id": 115,
+      "text": "In Holzer's method for analyzing torsional vibration of multi-rotor systems, what represents the boundary condition for a free-free shaft at both ends?",
+      "options": [
+        {
+          "l": "a",
+          "t": "Zero torque at both ends",
+          "c": true
+        },
+        {
+          "l": "b",
+          "t": "Zero angular displacement at both ends",
+          "c": false
+        },
+        {
+          "l": "c",
+          "t": "Maximum angular acceleration at both ends",
+          "c": false
+        },
+        {
+          "l": "d",
+          "t": "Equal and opposite torsional stiffness at both ends",
+          "c": false
+        }
+      ],
+      "sol": "For a free-free shaft (both ends free), the physical boundary conditions require that the external torque applied at both terminal rotors is zero. Thus, the torque starts at zero at the first rotor (T1 = 0) and the residual torque after the last rotor (Tn+1) must equal zero at the correct natural frequency."
     }
   ],
   "workshop/basic-workshop": [
