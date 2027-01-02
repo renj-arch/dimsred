@@ -142,7 +142,7 @@
     var id = param('id'); var s = data.scriptures.find(function (x) { return x.id === id; });
     if (!s) return notFound(root, 'Scripture', BASE + 'scriptures.html', 'All scriptures');
     var key = 'scriptures:' + s.id; DV.recordHistory(key);
-    var LANG = { vedas: 'sa', upanishads: 'sa', gita: 'sa', tipitaka: 'pi', gurugranth: 'pa', bible: 'he', quran: 'ar', torah: 'he', avesta: 'ae', taoteching: 'zh' };
+    var LANG = { vedas: 'sa', upanishads: 'sa', gita: 'sa', tripitaka: 'pi', tipitaka: 'pi', gurugranth: 'pa', bible: 'he', quran: 'ar', torah: 'he', avesta: 'ae', taoteching: 'zh' };
     var lang = LANG[s.id] || '';
     var passages = s.passages || [];
     var rel = DV.relatedByConnections(key);
